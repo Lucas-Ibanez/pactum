@@ -1,0 +1,3707 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index d847bc5..ee0d67d 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,5 @@
+ import { abertura } from './gerado/abertura';
+-import VisaoGeral from './telas/VisaoGeral';
++import Jornada from './telas/Jornada';
+ import { textos } from './textos/pt-BR';
+ 
+ export default function App() {
+@@ -8,7 +8,7 @@ export default function App() {
+       <a className="pular" href="#conteudo">
+         {textos.pular}
+       </a>
+-      <VisaoGeral />
++      <Jornada />
+       <footer className="rodape">
+         {textos.rodape.cenario} {abertura.versao} ·{' '}
+         <span className="referencia">
+diff --git a/src/cena/CampusIsometrico.tsx b/src/cena/CampusIsometrico.tsx
+index 045430a..85e2fb7 100644
+--- a/src/cena/CampusIsometrico.tsx
++++ b/src/cena/CampusIsometrico.tsx
+@@ -1,3 +1,4 @@
++import type { DestaquePalco } from '../telas/useJornada';
+ import {
+   VIEWBOX_ALTURA,
+   VIEWBOX_LARGURA,
+@@ -9,12 +10,12 @@ import {
+ import type { CaixaIsometrica } from './primitivas';
+ 
+ export interface CampusIsometricoProps {
+-  readonly aguaEmFoco: boolean;
++  readonly destaque: DestaquePalco;
+ }
+ 
+ type Coordenada3D = readonly [number, number, number];
+ 
+-/** Pontos 3D de ancoragem usados tanto pelas guias do SVG quanto pelos pinos HTML. */
++/** Pontos 3D de ancoragem usados tanto pelas guias do SVG quanto pelos rótulos HTML. */
+ const ANCORA_ACORDO_BASE_3D: Coordenada3D = [16.8, 5.4, 3.65];
+ const ANCORA_ACORDO_PINO_3D: Coordenada3D = [15.8, 4.6, 5.2];
+ 
+@@ -266,6 +267,27 @@ const LOTE_CAMPUS = poligonoIso([
+   [8.5, 21.5],
+ ]);
+ 
++const CONTORNO_CAMPUS = poligonoIso([
++  [8.0, 1.7, 0.05],
++  [25.5, 1.7, 0.05],
++  [25.5, 22.0, 0.05],
++  [8.0, 22.0, 0.05],
++]);
++
++const CONTORNO_ACORDO = poligonoIso([
++  [9.6, 3.2, 0.05],
++  [23.8, 3.2, 0.05],
++  [23.8, 17.6, 0.05],
++  [9.6, 17.6, 0.05],
++]);
++
++const CONTORNO_UM01 = poligonoIso([
++  [12.3, 21.1, 0.05],
++  [16.3, 21.1, 0.05],
++  [16.3, 24.4, 0.05],
++  [12.3, 24.4, 0.05],
++]);
++
+ const PATIO_INTERNO = poligonoIso([
+   [10.0, 8.6],
+   [23.2, 8.6],
+@@ -339,7 +361,11 @@ const GUIA_UM01_FIM = projetarIso(
+   ANCORA_UM01_PINO_3D[2],
+ );
+ 
+-export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps) {
++export default function CampusIsometrico({ destaque }: CampusIsometricoProps) {
++  const um01EmDestaque = destaque === 'um01';
++  const acordoEmDestaque = destaque === 'acordo';
++  const campusEmDestaque = destaque === 'campus';
++
+   return (
+     <svg
+       className="cena-svg"
+@@ -391,6 +417,14 @@ export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps)
+       <polygon points={PATIO_INTERNO} className="cena-patio" />
+       <polygon points={CAMINHO_ACESSO_INTERNO} className="cena-patio" />
+ 
++      {/* Contorno de destaque do campus ou do acordo no plano do terreno */}
++      {campusEmDestaque && (
++        <polygon points={CONTORNO_CAMPUS} className="cena-contorno-destaque" />
++      )}
++      {acordoEmDestaque && (
++        <polygon points={CONTORNO_ACORDO} className="cena-contorno-destaque" />
++      )}
++
+       {/* Via de acesso e ligação à rede pública de água */}
+       <polygon points={CALCADA_VIA} className="cena-calcada" />
+       <polygon points={VIA_PRINCIPAL} className="cena-via" />
+@@ -416,15 +450,24 @@ export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps)
+       ))}
+ 
+       {/* Três volumes do campus */}
+-      <BlocoVolume geometria={VOLUME_1_CORPO} prefixoClasse="cena-volume" />
+-      <BlocoVolume geometria={VOLUME_1_TOPO} prefixoClasse="cena-cobertura" />
+-
+-      <BlocoVolume geometria={VOLUME_2_CORPO} prefixoClasse="cena-volume" />
+-      <BlocoVolume geometria={VOLUME_2_TOPO} prefixoClasse="cena-cobertura" />
+-
+-      <BlocoVolume geometria={VOLUME_3_CORPO} prefixoClasse="cena-volume" />
+-      <BlocoVolume geometria={VOLUME_3_TOPO} prefixoClasse="cena-cobertura" />
+-      <BlocoVolume geometria={VOLUME_3_PORTICO} prefixoClasse="cena-cobertura" />
++      <g
++        className={
++          acordoEmDestaque ? 'cena-volumes-grupo ativo' : 'cena-volumes-grupo'
++        }
++      >
++        <BlocoVolume geometria={VOLUME_1_CORPO} prefixoClasse="cena-volume" />
++        <BlocoVolume geometria={VOLUME_1_TOPO} prefixoClasse="cena-cobertura" />
++
++        <BlocoVolume geometria={VOLUME_2_CORPO} prefixoClasse="cena-volume" />
++        <BlocoVolume geometria={VOLUME_2_TOPO} prefixoClasse="cena-cobertura" />
++
++        <BlocoVolume geometria={VOLUME_3_CORPO} prefixoClasse="cena-volume" />
++        <BlocoVolume geometria={VOLUME_3_TOPO} prefixoClasse="cena-cobertura" />
++        <BlocoVolume
++          geometria={VOLUME_3_PORTICO}
++          prefixoClasse="cena-cobertura"
++        />
++      </g>
+ 
+       {/* Cerca frontal com abertura no portão de acesso */}
+       {CERCA_FRENTE.map((segmento) => (
+@@ -439,8 +482,11 @@ export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps)
+         <ArvoreEsquematica key={arvore.id} arvore={arvore} />
+       ))}
+ 
+-      {/* Gabinete do medidor UM-01 junto ao acesso, ligado à rede pela via */}
+-      <g className={aguaEmFoco ? 'cena-um01-grupo ativo' : 'cena-um01-grupo'}>
++      {/* Contorno e gabinete do medidor UM-01 junto ao acesso, ligado à rede pela via */}
++      {um01EmDestaque && (
++        <polygon points={CONTORNO_UM01} className="cena-contorno-destaque" />
++      )}
++      <g className={um01EmDestaque ? 'cena-um01-grupo ativo' : 'cena-um01-grupo'}>
+         <BlocoVolume geometria={UM01_BASE} prefixoClasse="cena-um01-base" />
+         <BlocoVolume geometria={UM01_GABINETE} prefixoClasse="cena-um01" />
+         <BlocoVolume geometria={UM01_REGISTRO} prefixoClasse="cena-um01-base" />
+@@ -454,42 +500,42 @@ export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps)
+         <ArvoreEsquematica key={arvore.id} arvore={arvore} />
+       ))}
+ 
+-      {/* Guias discretas ligando cada ponto do campus ao seu pino HTML */}
+-      <g>
+-        <line
+-          x1={GUIA_ACORDO_INICIO.x}
+-          y1={GUIA_ACORDO_INICIO.y}
+-          x2={GUIA_ACORDO_FIM.x}
+-          y2={GUIA_ACORDO_FIM.y}
+-          className="cena-guia-pino"
+-        />
+-        <circle
+-          cx={GUIA_ACORDO_INICIO.x}
+-          cy={GUIA_ACORDO_INICIO.y}
+-          r={4}
+-          className="cena-ponto-ancora"
+-        />
+-
+-        <line
+-          x1={GUIA_UM01_INICIO.x}
+-          y1={GUIA_UM01_INICIO.y}
+-          x2={GUIA_UM01_FIM.x}
+-          y2={GUIA_UM01_FIM.y}
+-          className={
+-            aguaEmFoco ? 'cena-guia-pino cena-guia-pino-ativo' : 'cena-guia-pino'
+-          }
+-        />
+-        <circle
+-          cx={GUIA_UM01_INICIO.x}
+-          cy={GUIA_UM01_INICIO.y}
+-          r={4.5}
+-          className={
+-            aguaEmFoco
+-              ? 'cena-ponto-ancora cena-ponto-ancora-ativo'
+-              : 'cena-ponto-ancora'
+-          }
+-        />
+-      </g>
++      {/* Guia do destaque ativo ligando o ponto ao rótulo HTML */}
++      {acordoEmDestaque && (
++        <g>
++          <line
++            x1={GUIA_ACORDO_INICIO.x}
++            y1={GUIA_ACORDO_INICIO.y}
++            x2={GUIA_ACORDO_FIM.x}
++            y2={GUIA_ACORDO_FIM.y}
++            className="cena-guia-pino cena-guia-pino-ativo"
++          />
++          <circle
++            cx={GUIA_ACORDO_INICIO.x}
++            cy={GUIA_ACORDO_INICIO.y}
++            r={4.5}
++            className="cena-ponto-ancora cena-ponto-ancora-ativo"
++          />
++        </g>
++      )}
++
++      {um01EmDestaque && (
++        <g>
++          <line
++            x1={GUIA_UM01_INICIO.x}
++            y1={GUIA_UM01_INICIO.y}
++            x2={GUIA_UM01_FIM.x}
++            y2={GUIA_UM01_FIM.y}
++            className="cena-guia-pino cena-guia-pino-ativo"
++          />
++          <circle
++            cx={GUIA_UM01_INICIO.x}
++            cy={GUIA_UM01_INICIO.y}
++            r={4.5}
++            className="cena-ponto-ancora cena-ponto-ancora-ativo"
++          />
++        </g>
++      )}
+     </svg>
+   );
+ }
+diff --git b/src/cena/Palco.tsx b/src/cena/Palco.tsx
+new file mode 100644
+index 0000000..399eb6a
+--- /dev/null
++++ b/src/cena/Palco.tsx
+@@ -0,0 +1,64 @@
++import type { DestaquePalco } from '../telas/useJornada';
++import { textos } from '../textos/pt-BR';
++import CampusIsometrico, {
++  POSICAO_PINO_ACORDO,
++  POSICAO_PINO_UM01,
++} from './CampusIsometrico';
++import { VIEWBOX_ALTURA, VIEWBOX_LARGURA } from './primitivas';
++
++export interface PalcoProps {
++  readonly destaque: DestaquePalco;
++}
++
++export default function Palco({ destaque }: PalcoProps) {
++  return (
++    <section
++      className="palco-campus"
++      aria-labelledby="titulo-mapa-campus"
++      data-destaque={destaque}
++    >
++      <div className="palco-cabecalho">
++        <h2 id="titulo-mapa-campus">{textos.campusCena.titulo}</h2>
++        <p className="mapa-legenda">{textos.campusCena.legenda}</p>
++      </div>
++
++      <div className="palco-quadro">
++        <div
++          className="cena-palco"
++          data-destaque={destaque}
++          style={{ aspectRatio: `${VIEWBOX_LARGURA} / ${VIEWBOX_ALTURA}` }}
++        >
++          <CampusIsometrico destaque={destaque} />
++
++          {destaque === 'um01' && (
++            <div
++              className="rotulo-palco rotulo-palco-um01"
++              data-destaque="um01"
++              style={{
++                left: POSICAO_PINO_UM01.left,
++                top: POSICAO_PINO_UM01.top,
++              }}
++            >
++              <span className="rotulo-palco-codigo">
++                {textos.campusCena.rotuloUm01}
++              </span>
++            </div>
++          )}
++
++          {destaque === 'acordo' && (
++            <div
++              className="rotulo-palco rotulo-palco-acordo"
++              data-destaque="acordo"
++              style={{
++                left: POSICAO_PINO_ACORDO.left,
++                top: POSICAO_PINO_ACORDO.top,
++              }}
++            >
++              <span>{textos.campusCena.rotuloAcordo}</span>
++            </div>
++          )}
++        </div>
++      </div>
++    </section>
++  );
++}
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index 7fa0877..b4c787c 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -12,8 +12,10 @@
+   box-sizing: border-box;
+ }
+ 
++html,
+ body {
+   margin: 0;
++  height: 100%;
+   background: var(--p-canvas);
+   color: var(--p-text);
+   font-size: var(--p-type-body-size);
+@@ -21,6 +23,10 @@ body {
+   font-weight: var(--p-type-body-weight);
+ }
+ 
++#root {
++  height: 100%;
++}
++
+ button {
+   font: inherit;
+ }
+@@ -31,7 +37,9 @@ button {
+ }
+ 
+ .pactum-ui {
+-  min-height: 100dvh;
++  position: relative;
++  height: 100dvh;
++  max-height: 100dvh;
+   display: flex;
+   flex-direction: column;
+ }
+@@ -64,6 +72,7 @@ button {
+   border-radius: var(--p-radius-sm);
+   padding: var(--p-space-3) var(--p-space-4);
+   min-height: 44px;
++  min-width: 44px;
+   display: inline-flex;
+   align-items: center;
+   font-weight: 500;
+@@ -77,6 +86,7 @@ button {
+ 
+ /* Cabeçalho institucional em grafite */
+ .cabecalho {
++  flex-shrink: 0;
+   background: var(--p-canvas);
+   color: var(--p-text);
+   border-bottom: 1px solid var(--p-border);
+@@ -85,47 +95,37 @@ button {
+ .cabecalho-interior {
+   max-width: 1440px;
+   margin: 0 auto;
+-  padding: var(--p-space-4) var(--p-space-8);
+-  display: flex;
+-  flex-direction: column;
+-  gap: var(--p-space-3);
+-}
+-
+-.cabecalho-topo {
++  padding: var(--p-space-2) var(--p-space-8);
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--p-space-6);
+-  flex-wrap: wrap;
+ }
+ 
+ .cabecalho-identidade {
+   display: flex;
+   align-items: center;
+-  gap: var(--p-space-6);
+-  flex-wrap: wrap;
++  gap: var(--p-space-5);
+   min-width: 0;
+ }
+ 
+ .cabecalho-logo {
+-  width: 168px;
++  width: 152px;
+   max-width: 100%;
+   height: auto;
+   display: block;
+-  margin: var(--p-space-2) 0;
+ }
+ 
+ .cabecalho-contexto {
+   display: flex;
+   align-items: baseline;
+   gap: var(--p-space-3);
+-  flex-wrap: wrap;
+   min-width: 0;
+ }
+ 
+ .cabecalho-campus {
+-  font-size: var(--p-type-body-size);
+-  line-height: var(--p-type-body-line);
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
+   font-weight: 500;
+   color: var(--p-text);
+ }
+@@ -139,102 +139,38 @@ button {
+ .cabecalho-tempo {
+   display: flex;
+   align-items: baseline;
+-  gap: var(--p-space-4);
+-  flex-wrap: wrap;
++  gap: var(--p-space-3);
+   min-width: 0;
+   font-size: var(--p-type-table-size);
+   line-height: var(--p-type-table-line);
+ }
+ 
+-.cabecalho-periodo {
+-  color: var(--p-text-muted);
+-}
+-
+ .cabecalho-posicao {
+   color: var(--p-text);
+   font-weight: 500;
++  white-space: nowrap;
+ }
+ 
+-/* Navegação principal */
+-.nav-principal {
+-  border-top: 1px solid var(--p-border);
+-  padding-top: var(--p-space-3);
+-}
+-
+-.nav-lista {
+-  list-style: none;
+-  margin: 0;
+-  padding: 0;
+-  display: flex;
+-  align-items: center;
+-  gap: var(--p-space-3);
+-  flex-wrap: wrap;
+-}
+-
+-.nav-item {
+-  display: inline-flex;
+-  align-items: center;
+-  min-width: 0;
+-}
+-
+-.nav-link-atual {
+-  display: inline-flex;
+-  align-items: center;
+-  min-height: 44px;
+-  padding: 0 var(--p-space-4);
+-  border-radius: var(--p-radius-sm);
+-  background: var(--p-selection);
+-  color: var(--p-selection-text);
+-  border: 1px solid var(--p-primary);
+-  font-size: var(--p-type-label-size);
+-  line-height: var(--p-type-label-line);
+-  font-weight: 500;
+-  text-decoration: none;
+-}
+-
+-.nav-item-futuro {
+-  display: inline-flex;
+-  align-items: baseline;
+-  gap: var(--p-space-2);
+-  padding: var(--p-space-2) var(--p-space-3);
+-  border-radius: var(--p-radius-sm);
+-  background: var(--p-surface);
+-  border: 1px solid var(--p-border);
+-  color: var(--p-text-muted);
+-  flex-wrap: wrap;
+-}
+-
+-.nav-nome-futuro {
+-  font-size: var(--p-type-table-size);
+-  line-height: var(--p-type-table-line);
+-  font-weight: 500;
+-  color: var(--p-text-muted);
+-}
+-
+-.nav-motivo-futuro {
+-  font-size: var(--p-type-meta-size);
+-  line-height: var(--p-type-meta-line);
+-  color: var(--p-text-muted);
+-}
+-
+-/* Conteúdo principal */
+-.conteudo-principal {
+-  flex: 1 0 auto;
++/* Conteúdo principal da jornada — sem rolagem do documento */
++.jornada-principal {
++  flex: 1 1 0;
++  min-height: 0;
+   width: 100%;
+   max-width: 1440px;
+   margin: 0 auto;
+-  padding: var(--p-space-6) var(--p-space-8) var(--p-space-10);
++  padding: var(--p-space-3) var(--p-space-8);
+   display: flex;
+   flex-direction: column;
+-  gap: var(--p-space-6);
++  gap: var(--p-space-3);
+ }
+ 
+ /* Aviso de URL */
+ .aviso-url {
++  flex-shrink: 0;
+   display: flex;
+-  align-items: flex-start;
++  align-items: center;
+   gap: var(--p-space-3);
+-  padding: var(--p-space-3) var(--p-space-4);
++  padding: var(--p-space-2) var(--p-space-4);
+   border-radius: var(--p-radius-md);
+   background: var(--p-warning-bg);
+   color: var(--p-warning-text);
+@@ -246,274 +182,221 @@ button {
+ 
+ .aviso-url-icone {
+   flex-shrink: 0;
+-  margin-top: 1px;
+ }
+ 
+-/* Contexto da visão geral */
+-.contexto-visao {
+-  display: flex;
+-  align-items: flex-end;
+-  justify-content: space-between;
+-  gap: var(--p-space-4);
+-  flex-wrap: wrap;
++/* Progresso da jornada (7 etapas) */
++.progresso-jornada {
++  flex-shrink: 0;
++  overflow: visible;
+ }
+ 
+-.contexto-texto {
++.lista-etapas {
++  list-style: none;
++  margin: 0;
++  padding: 2px 0;
+   display: flex;
+-  flex-direction: column;
+-  gap: var(--p-space-1);
++  align-items: stretch;
++  gap: var(--p-space-2);
++}
++
++.item-etapa {
++  flex: 1 1 auto;
+   min-width: 0;
++  display: flex;
+ }
+ 
+-.rotulo {
+-  color: var(--p-primary);
++.etapa-botao,
++.etapa-futura {
++  width: 100%;
++  min-height: 44px;
++  min-width: 44px;
++  padding: var(--p-space-2) var(--p-space-3);
++  border-radius: var(--p-radius-sm);
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: var(--p-space-2);
+   font-size: var(--p-type-label-size);
+   line-height: var(--p-type-label-line);
+   font-weight: 500;
+-  margin: 0;
+-}
+-
+-h1 {
+-  font-size: var(--p-type-h1-size);
+-  line-height: var(--p-type-h1-line);
+-  font-weight: var(--p-type-h1-weight);
+-  margin: 0;
+-  color: var(--p-text);
++  white-space: nowrap;
+ }
+ 
+-h2 {
+-  font-size: var(--p-type-h2-size);
+-  line-height: var(--p-type-h2-line);
+-  font-weight: var(--p-type-h2-weight);
+-  margin: 0;
++.etapa-botao {
++  border: 1px solid var(--p-control-border);
++  background: var(--p-surface);
+   color: var(--p-text);
++  cursor: pointer;
++  transition:
++    background-color var(--p-duration-standard) var(--p-ease-standard),
++    border-color var(--p-duration-standard) var(--p-ease-standard),
++    color var(--p-duration-standard) var(--p-ease-standard);
+ }
+ 
+-h3 {
+-  font-size: var(--p-type-h3-size);
+-  line-height: var(--p-type-h3-line);
+-  font-weight: var(--p-type-h3-weight);
+-  margin: 0;
+-  color: var(--p-text);
++.etapa-botao:hover {
++  background: var(--p-surface-subtle);
++  border-color: var(--p-primary);
+ }
+ 
+-p {
+-  line-height: var(--p-type-body-line);
+-  margin: 0;
++.etapa-botao.atual {
++  background: var(--p-selection);
++  border-color: var(--p-primary);
++  color: var(--p-selection-text);
++  box-shadow: inset 0 0 0 1px var(--p-primary);
+ }
+ 
+-.introducao {
+-  max-width: 68ch;
++.etapa-futura {
++  border: 1px solid var(--p-border);
++  background: var(--p-surface);
+   color: var(--p-text-muted);
+-  font-size: var(--p-type-body-size);
+-  line-height: var(--p-type-body-line);
++  cursor: default;
+ }
+ 
+-.posicao-evento {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: var(--p-space-2);
+-  padding: var(--p-space-2) var(--p-space-4);
+-  border-radius: var(--p-radius-sm);
++.etapa-marcador {
++  width: 8px;
++  height: 8px;
++  border-radius: var(--p-radius-pill);
++  flex-shrink: 0;
++  border: 1.5px solid var(--p-control-border);
+   background: var(--p-surface);
+-  border: 1px solid var(--p-border);
+-  font-size: var(--p-type-label-size);
+-  line-height: var(--p-type-label-line);
+-  font-weight: 500;
+-  color: var(--p-text);
+-  white-space: nowrap;
+ }
+ 
+-.referencia {
+-  font-family:var(--p-font-mono);
+-  font-size: var(--p-type-code-size);
+-  line-height: var(--p-type-code-line);
+-  font-weight: var(--p-type-code-weight);
+-  overflow-wrap: anywhere;
++.etapa-botao.visitada .etapa-marcador {
++  background: var(--p-control-border);
+ }
+ 
+-/* Painel de acontecimento e controles */
+-.painel-historia {
+-  background: var(--p-surface);
+-  border: 1px solid var(--p-border);
+-  border-radius: var(--p-radius-md);
+-  padding: var(--p-space-6);
+-  display: grid;
+-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+-  gap: var(--p-space-6);
+-  align-items: start;
++.etapa-botao.atual .etapa-marcador {
++  border-color: var(--p-primary);
++  background: var(--p-primary);
+ }
+ 
+-.acontecimento-atual {
+-  display: flex;
+-  flex-direction: column;
+-  gap: var(--p-space-2);
+-  min-width: 0;
++.etapa-futura .etapa-marcador {
++  border-color: var(--p-border);
++  background: var(--p-canvas);
+ }
+ 
+-.meta-acontecimento {
+-  font-size: var(--p-type-table-size);
+-  line-height: var(--p-type-table-line);
+-  color: var(--p-text-muted);
++.etapa-nome {
++  overflow: hidden;
++  text-overflow: ellipsis;
+ }
+ 
+-.ator-acontecimento {
++/* Tipografia de títulos */
++h1,
++.jornada-titulo {
++  flex-shrink: 0;
++  font-size: var(--p-type-h1-size);
++  line-height: 1.2;
++  font-weight: var(--p-type-h1-weight);
++  margin: 0;
+   color: var(--p-text);
+-  font-weight: 500;
+ }
+ 
+-.descricao-acontecimento {
+-  font-size: var(--p-type-body-size);
+-  line-height: var(--p-type-body-line);
++h2 {
++  font-size: var(--p-type-h3-size);
++  line-height: var(--p-type-h3-line);
++  font-weight: 600;
++  margin: 0;
+   color: var(--p-text);
+-  max-width: 65ch;
+-}
+-
+-.controles-bloco {
+-  display: flex;
+-  flex-direction: column;
+-  gap: var(--p-space-3);
+-  align-items: flex-end;
+-  min-width: 0;
+-}
+-
+-.controles-historia {
+-  display: flex;
+-  flex-wrap: wrap;
+-  justify-content: flex-end;
+-  gap: var(--p-space-3);
+ }
+ 
+-.fim-historia {
++h3 {
+   font-size: var(--p-type-table-size);
+   line-height: var(--p-type-table-line);
+-  font-weight: 500;
+-  color: var(--p-text-muted);
+-  background: var(--p-surface-subtle);
+-  border: 1px solid var(--p-border);
+-  border-radius: var(--p-radius-sm);
+-  padding: var(--p-space-2) var(--p-space-3);
+-}
+-
+-/* Botões */
+-.botao {
+-  display: inline-flex;
+-  justify-content: center;
+-  align-items: center;
+-  gap: var(--p-space-2);
+-  padding: var(--p-space-2) var(--p-space-4);
+-  min-height: 44px;
+-  min-width: 44px;
+-  color: var(--p-on-primary);
+-  background: var(--p-primary);
+-  border: 1px solid var(--p-primary);
+-  border-radius: var(--p-radius-sm);
+-  font-size: var(--p-type-label-size);
+-  line-height: var(--p-type-label-line);
+-  font-weight: var(--p-type-label-weight);
+-  cursor: pointer;
+-  transition:
+-    background-color var(--p-duration-standard) var(--p-ease-standard),
+-    border-color var(--p-duration-standard) var(--p-ease-standard),
+-    color var(--p-duration-standard) var(--p-ease-standard);
+-}
+-
+-.botao:hover:not(:disabled) {
+-  background: var(--p-primary-hover);
+-  border-color: var(--p-primary-hover);
+-}
+-
+-.botao:active:not(:disabled) {
+-  background: var(--p-primary-active);
+-  border-color: var(--p-primary-active);
+-}
+-
+-.botao:disabled {
+-  background: var(--p-disabled-bg);
+-  border-color: var(--p-border);
+-  color: var(--p-disabled-text);
+-  cursor: not-allowed;
++  font-weight: 600;
++  margin: 0;
++  color: var(--p-text);
+ }
+ 
+-.secundario {
+-  background: var(--p-surface);
+-  border-color: var(--p-control-border);
+-  color: var(--p-text);
++p {
++  line-height: var(--p-type-body-line);
++  margin: 0;
+ }
+ 
+-.secundario:hover:not(:disabled) {
+-  background: var(--p-surface-subtle);
+-  border-color: var(--p-text);
++.rotulo {
++  color: var(--p-primary);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 500;
++  margin: 0;
+ }
+ 
+-.secundario:active:not(:disabled) {
+-  background: var(--p-selection);
+-  border-color: var(--p-primary);
++.referencia {
++  font-family:var(--p-font-mono);
++  font-size: var(--p-type-code-size);
++  line-height: var(--p-type-code-line);
++  font-weight: var(--p-type-code-weight);
++  overflow-wrap: anywhere;
+ }
+ 
+-/* Composição principal: cena à esquerda (55-60%) e cartões à direita no desktop */
+-.bloco-principal-visao {
++/* Duas colunas centrais: palco ~55% à esquerda, narrativa e assuntos ~45% à direita */
++.jornada-colunas {
++  flex: 1 1 0;
++  min-height: 0;
+   display: grid;
+-  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+-  gap: var(--p-space-6);
+-  align-items: start;
++  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
++  gap: var(--p-space-5);
++  align-items: stretch;
+ }
+ 
+-.coluna-cartoes {
++/* Região do palco (mapa esquemático do campus) */
++.palco-campus {
++  height: 100%;
++  min-height: 0;
+   min-width: 0;
+-}
+-
+-/* Região do mapa esquemático do campus */
+-.mapa-campus {
+   background: var(--p-surface);
+   border: 1px solid var(--p-border);
+   border-radius: var(--p-radius-md);
+-  padding: var(--p-space-6);
++  padding: var(--p-space-4);
+   display: flex;
+   flex-direction: column;
+-  gap: var(--p-space-4);
+-  min-width: 0;
++  gap: var(--p-space-3);
+ }
+ 
+-.mapa-cabecalho {
++.palco-cabecalho {
++  flex-shrink: 0;
+   display: flex;
+-  align-items: flex-start;
++  align-items: baseline;
+   justify-content: space-between;
+   gap: var(--p-space-4);
+-  flex-wrap: wrap;
+-}
+-
+-.mapa-cabecalho-texto {
+-  display: flex;
+-  flex-direction: column;
+-  gap: var(--p-space-1);
+-  min-width: 0;
+ }
+ 
+ .mapa-legenda {
+   font-size: var(--p-type-table-size);
+   line-height: var(--p-type-table-line);
+   color: var(--p-text-muted);
++  white-space: nowrap;
+ }
+ 
+-.mapa-area-cena[hidden] {
+-  display: none;
++.palco-quadro {
++  flex: 1 1 0;
++  min-height: 0;
++  min-width: 0;
++  container-type: size;
++  display: flex;
++  align-items: center;
++  justify-content: center;
+ }
+ 
+ .cena-palco {
+   position: relative;
+-  width: 100%;
++  width: min(100cqw, calc(100cqh * 800 / 520));
++  height: min(100cqh, calc(100cqw * 520 / 800));
+   aspect-ratio: 800 / 520;
+   border: 1px solid var(--p-border);
+   border-radius: var(--p-radius-md);
+   background: var(--p-scene-bg);
++  transition: border-color var(--p-duration-standard) var(--p-ease-standard);
++}
++
++.cena-palco[data-destaque="campus"] {
++  border: 2px solid var(--p-primary);
+ }
+ 
+ .cena-svg {
+   display: block;
+   width: 100%;
+   height: 100%;
+-  border-radius: calc(var(--p-radius-md) - 1px);
++  border-radius: calc(var(--p-radius-md) - 2px);
+ }
+ 
+ /* Camadas da cena isométrica (apenas tokens --p-*, sem cor literal) */
+@@ -541,6 +424,14 @@ p {
+   stroke-linejoin: round;
+ }
+ 
++.cena-contorno-destaque {
++  fill: none;
++  stroke: var(--p-primary);
++  stroke-width: 2.5;
++  stroke-dasharray: 6 4;
++  stroke-linejoin: round;
++}
++
+ .cena-patio {
+   fill: var(--p-surface-subtle);
+   stroke: var(--p-border);
+@@ -620,6 +511,13 @@ p {
+   stroke-linejoin: round;
+ }
+ 
++.cena-volumes-grupo.ativo .cena-volume-topo,
++.cena-volumes-grupo.ativo .cena-volume-esquerda,
++.cena-volumes-grupo.ativo .cena-volume-direita {
++  stroke: var(--p-primary);
++  stroke-width: 1.75;
++}
++
+ .cena-cobertura-topo {
+   fill: var(--p-canvas);
+   stroke: var(--p-control-border);
+@@ -790,227 +688,213 @@ p {
+   stroke-width: 2;
+ }
+ 
+-/* Pinos HTML posicionados sobre a cena */
+-.pino-campus {
++/* Rótulo HTML não interativo do destaque da etapa sobre o palco */
++.rotulo-palco {
+   position: absolute;
+   transform: translate(-50%, -50%);
+-  min-width: 44px;
+-  min-height: 44px;
+-  padding: var(--p-space-2) var(--p-space-3);
+-  border-radius: var(--p-radius-md);
+-  border: 1.5px solid var(--p-control-border);
+-  background: var(--p-surface);
+-  color: var(--p-text);
++  padding: var(--p-space-1) var(--p-space-3);
++  border-radius: var(--p-radius-sm);
++  border: 2px solid var(--p-primary);
++  background: var(--p-selection);
++  color: var(--p-selection-text);
+   box-shadow: var(--p-shadow-popover);
+-  cursor: pointer;
+-  text-align: left;
+-  transition:
+-    border-color var(--p-duration-standard) var(--p-ease-standard),
+-    background-color var(--p-duration-standard) var(--p-ease-standard),
+-    box-shadow var(--p-duration-standard) var(--p-ease-standard);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 600;
++  white-space: nowrap;
++  pointer-events: none;
+ }
+ 
+-.pino-campus:hover {
+-  border-color: var(--p-primary);
+-  background: var(--p-canvas);
++.rotulo-palco-codigo {
++  font-family:var(--p-font-mono);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
+ }
+ 
+-.pino-campus.ativo {
+-  border-color: var(--p-primary);
+-  background: var(--p-selection);
+-  color: var(--p-selection-text);
+-  box-shadow:
+-    0 0 0 2px var(--p-primary),
+-    var(--p-shadow-popover);
++/* Coluna direita com rolagem contida e rotulada */
++.coluna-narrativa {
++  height: 100%;
++  min-height: 0;
++  min-width: 0;
++  overflow-y: auto;
++  overscroll-behavior: contain;
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-3);
++  padding: 4px;
+ }
+ 
+-.pino-um01 {
+-  display: inline-flex;
++/* Guia da analista Laura Narume */
++.guia-analista {
++  flex-shrink: 0;
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-left: 4px solid var(--p-primary);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-4);
++  display: flex;
+   flex-direction: column;
+-  align-items: flex-start;
+-  justify-content: center;
+-  gap: var(--p-space-1);
+-  max-width: min(230px, 60%);
++  gap: var(--p-space-3);
+ }
+ 
+-.pino-um01-codigo {
+-  font-family:var(--p-font-mono);
+-  font-size: var(--p-type-code-size);
+-  line-height: var(--p-type-code-line);
+-  font-weight: var(--p-type-code-weight);
+-  color: var(--p-text);
++.guia-cabecalho {
++  display: flex;
++  align-items: center;
++  gap: var(--p-space-3);
+ }
+ 
+-.pino-um01.ativo .pino-um01-codigo {
+-  color: var(--p-selection-text);
++.guia-retrato {
++  flex-shrink: 0;
++  width: 52px;
++  height: 52px;
++  display: block;
+ }
+ 
+-.pino-um01-status {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: var(--p-space-1);
+-  padding: 2px var(--p-space-2);
+-  border-radius: var(--p-radius-xs);
+-  font-size: var(--p-type-label-size);
+-  line-height: var(--p-type-label-line);
+-  font-weight: 500;
++.guia-retrato-fundo {
++  fill: var(--p-selection);
++  stroke: var(--p-primary);
++  stroke-width: 2;
+ }
+ 
+-.pino-acordo {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: var(--p-space-2);
+-  font-size: var(--p-type-label-size);
+-  line-height: var(--p-type-label-line);
+-  font-weight: 500;
+-  white-space: nowrap;
++.guia-retrato-moldura {
++  fill: none;
++  stroke: var(--p-accent);
++  stroke-width: 1.5;
+ }
+ 
+-/* Lista equivalente dos pontos do campus */
+-.pontos-campus {
+-  border-top: 1px solid var(--p-border);
+-  padding-top: var(--p-space-4);
++.guia-retrato-traco {
++  fill: none;
++  stroke: var(--p-selection-text);
++  stroke-width: 3.5;
++  stroke-linecap: round;
++  stroke-linejoin: round;
++}
++
++.guia-identidade {
+   display: flex;
+   flex-direction: column;
+-  gap: var(--p-space-3);
++  gap: 2px;
+   min-width: 0;
+ }
+ 
+-.pontos-campus-titulo {
+-  font-size: var(--p-type-h3-size);
+-  line-height: var(--p-type-h3-line);
+-  font-weight: var(--p-type-h3-weight);
++.guia-nome {
++  font-size: var(--p-type-body-size);
++  line-height: 1.3;
++  font-weight: 600;
+   color: var(--p-text);
+ }
+ 
+-.lista-pontos-campus {
+-  list-style: none;
+-  margin: 0;
+-  padding: 0;
++.guia-cargo {
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 500;
++  color: var(--p-text-muted);
++}
++
++.guia-fala {
++  font-size: var(--p-type-body-size);
++  line-height: 1.45;
++  color: var(--p-text);
++}
++
++/* Acontecimento atual (etapas 2 a 6) */
++.acontecimento-jornada {
++  flex-shrink: 0;
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-3) var(--p-space-4);
+   display: flex;
+   flex-direction: column;
++  gap: var(--p-space-1);
+ }
+ 
+-.item-ponto-campus {
++.acontecimento-topo {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--p-space-3);
+-  flex-wrap: wrap;
+-  padding: var(--p-space-3) 0;
+-  border-top: 1px solid var(--p-border);
+-}
+-
+-.item-ponto-campus:first-child {
+-  border-top: 0;
+-  padding-top: 0;
+ }
+ 
+-.item-ponto-campus:last-child {
+-  padding-bottom: 0;
++.posicao-evento {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--p-space-1);
++  padding: 2px var(--p-space-2);
++  border-radius: var(--p-radius-sm);
++  background: var(--p-canvas);
++  border: 1px solid var(--p-border);
++  font-size: var(--p-type-meta-size);
++  line-height: var(--p-type-meta-line);
++  font-weight: 500;
++  color: var(--p-text);
++  white-space: nowrap;
+ }
+ 
+-.item-ponto-info {
+-  display: flex;
+-  align-items: center;
+-  gap: var(--p-space-2);
+-  flex-wrap: wrap;
+-  min-width: 0;
++.meta-acontecimento {
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  color: var(--p-text-muted);
+ }
+ 
+-.item-ponto-nome {
+-  font-size: var(--p-type-body-size);
+-  line-height: var(--p-type-body-line);
+-  font-weight: 500;
++.ator-acontecimento {
+   color: var(--p-text);
++  font-weight: 500;
+ }
+ 
+-.botao-ponto-lista {
+-  min-width: 44px;
+-  min-height: 44px;
++.descricao-acontecimento {
++  font-size: var(--p-type-table-size);
++  line-height: 1.4;
++  color: var(--p-text);
+ }
+ 
+-/* Grade de cartões de assunto */
++/* Grade e cartões de assunto */
+ .grade-assuntos {
+-  display: grid;
+-  grid-template-columns: minmax(0, 1fr);
+-  gap: var(--p-space-6);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-3);
+ }
+ 
+ .cartao-assunto {
+   background: var(--p-surface);
+   border: 1px solid var(--p-border);
+   border-radius: var(--p-radius-md);
+-  padding: var(--p-space-6);
++  padding: var(--p-space-4);
+   display: flex;
+   flex-direction: column;
+-  gap: var(--p-space-4);
++  gap: var(--p-space-3);
+   min-width: 0;
+-  transition:
+-    border-color var(--p-duration-standard) var(--p-ease-standard),
+-    box-shadow var(--p-duration-standard) var(--p-ease-standard);
+-}
+-
+-.cartao-assunto[data-foco="true"] {
+-  border-color: var(--p-primary);
+-  box-shadow: 0 0 0 2px var(--p-primary);
+ }
+ 
+ .cartao-cabecalho {
+   display: flex;
+-  align-items: flex-start;
++  align-items: center;
+   justify-content: space-between;
+   gap: var(--p-space-3);
+   flex-wrap: wrap;
+ }
+ 
+-.botao-destacar {
+-  display: inline-flex;
+-  align-items: center;
+-  justify-content: center;
+-  gap: var(--p-space-2);
+-  min-height: 44px;
+-  min-width: 44px;
+-  padding: var(--p-space-2) var(--p-space-3);
+-  border-radius: var(--p-radius-sm);
+-  border: 1px solid var(--p-control-border);
+-  background: var(--p-surface);
++.descricao-obrigacao {
++  font-size: var(--p-type-table-size);
++  line-height: 1.45;
+   color: var(--p-text);
+-  font-size: var(--p-type-label-size);
+-  line-height: var(--p-type-label-line);
+-  font-weight: var(--p-type-label-weight);
+-  cursor: pointer;
+-  transition:
+-    background-color var(--p-duration-standard) var(--p-ease-standard),
+-    border-color var(--p-duration-standard) var(--p-ease-standard),
+-    color var(--p-duration-standard) var(--p-ease-standard);
+-}
+-
+-.botao-destacar:hover {
+-  background: var(--p-surface-subtle);
+-}
+-
+-.botao-destacar.ativo {
+-  background: var(--p-selection);
+-  border-color: var(--p-primary);
+-  color: var(--p-selection-text);
+ }
+ 
+ /* Blocos separados de água */
+ .blocos-agua {
+   display: grid;
+-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+-  gap: var(--p-space-4);
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: var(--p-space-3);
+ }
+ 
+ .bloco-agua {
+   background: var(--p-canvas);
+   border: 1px solid var(--p-border);
+   border-radius: var(--p-radius-sm);
+-  padding: var(--p-space-4);
++  padding: var(--p-space-3);
+   display: flex;
+   flex-direction: column;
+-  gap: var(--p-space-2);
++  gap: var(--p-space-1);
+   min-width: 0;
+ }
+ 
+@@ -1018,27 +902,21 @@ p {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+-  gap: var(--p-space-2);
+-}
+-
+-.estado-principal-cartao {
+-  display: flex;
+-  align-items: center;
+-  flex-wrap: wrap;
++  gap: var(--p-space-1);
+ }
+ 
+ .resumo-cartao {
+   display: flex;
+   flex-direction: column;
+-  gap: var(--p-space-2);
++  gap: var(--p-space-1);
+   border-top: 1px solid var(--p-border);
+-  padding-top: var(--p-space-4);
++  padding-top: var(--p-space-3);
+   min-width: 0;
+ }
+ 
+ .linha-dado {
+-  font-size: var(--p-type-body-size);
+-  line-height: var(--p-type-body-line);
++  font-size: var(--p-type-table-size);
++  line-height: 1.4;
+   color: var(--p-text);
+   overflow-wrap: break-word;
+ }
+@@ -1048,8 +926,8 @@ p {
+   align-items: center;
+   gap: var(--p-space-2);
+   flex-wrap: wrap;
+-  font-size: var(--p-type-body-size);
+-  line-height: var(--p-type-body-line);
++  font-size: var(--p-type-table-size);
++  line-height: 1.4;
+   color: var(--p-text);
+ }
+ 
+@@ -1061,8 +939,8 @@ p {
+ .selo-estado {
+   display: inline-flex;
+   align-items: center;
+-  gap: var(--p-space-2);
+-  padding: var(--p-space-1) var(--p-space-3);
++  gap: var(--p-space-1);
++  padding: 2px var(--p-space-2);
+   border-radius: var(--p-radius-sm);
+   font-size: var(--p-type-label-size);
+   line-height: var(--p-type-label-line);
+@@ -1104,8 +982,8 @@ p {
+ .medidor-bloco {
+   display: flex;
+   flex-direction: column;
+-  gap: var(--p-space-2);
+-  margin: var(--p-space-2) 0;
++  gap: var(--p-space-1);
++  margin: var(--p-space-1) 0;
+ }
+ 
+ .medidor-cabecalho {
+@@ -1123,15 +1001,15 @@ p {
+ }
+ 
+ .medidor-percentual {
+-  font-size: var(--p-type-metric-size);
+-  line-height: var(--p-type-metric-line);
++  font-size: var(--p-type-h2-size);
++  line-height: 1.25;
+   font-weight: var(--p-type-metric-weight);
+   color: var(--p-text);
+ }
+ 
+ .medidor-trilha {
+   width: 100%;
+-  height: 12px;
++  height: 10px;
+   border-radius: var(--p-radius-pill);
+   background: var(--p-surface-subtle);
+   border: 1px solid var(--p-control-border);
+@@ -1143,99 +1021,84 @@ p {
+   background: var(--p-primary);
+ }
+ 
+-/* Faixa de capítulos */
+-.faixa-capitulos {
+-  background: var(--p-surface);
+-  border: 1px solid var(--p-border);
+-  border-radius: var(--p-radius-md);
+-  padding: var(--p-space-4);
+-}
+-
+-.lista-capitulos {
+-  list-style: none;
+-  margin: 0;
+-  padding: 0;
+-  display: grid;
+-  grid-template-columns: repeat(5, minmax(0, 1fr));
+-  gap: var(--p-space-3);
+-}
+-
+-.item-capitulo {
+-  min-width: 0;
++/* Controles da jornada (sempre visíveis na base) */
++.controles-jornada {
++  flex-shrink: 0;
+   display: flex;
++  align-items: center;
++  justify-content: flex-start;
++  gap: var(--p-space-3);
++  padding-top: var(--p-space-2);
++  border-top: 1px solid var(--p-border);
+ }
+ 
+-.botao-capitulo {
+-  width: 100%;
++/* Botões */
++.botao {
++  display: inline-flex;
++  justify-content: center;
++  align-items: center;
++  gap: var(--p-space-2);
++  padding: var(--p-space-2) var(--p-space-5);
+   min-height: 44px;
+-  padding: var(--p-space-3);
++  min-width: 44px;
++  color: var(--p-on-primary);
++  background: var(--p-primary);
++  border: 1px solid var(--p-primary);
+   border-radius: var(--p-radius-sm);
+-  border: 1px solid var(--p-control-border);
+-  background: var(--p-surface);
+-  color: var(--p-text);
+   font-size: var(--p-type-label-size);
+   line-height: var(--p-type-label-line);
+-  font-weight: 500;
+-  text-align: left;
++  font-weight: var(--p-type-label-weight);
+   cursor: pointer;
+-  overflow-wrap: break-word;
+   transition:
+     background-color var(--p-duration-standard) var(--p-ease-standard),
+     border-color var(--p-duration-standard) var(--p-ease-standard),
+     color var(--p-duration-standard) var(--p-ease-standard);
+ }
+ 
+-.botao-capitulo:hover {
+-  background: var(--p-surface-subtle);
++.botao:hover:not(:disabled) {
++  background: var(--p-primary-hover);
++  border-color: var(--p-primary-hover);
+ }
+ 
+-.botao-capitulo.ativo {
+-  background: var(--p-selection);
+-  border-color: var(--p-primary);
+-  color: var(--p-selection-text);
+-  box-shadow: inset 0 0 0 1px var(--p-primary);
++.botao:active:not(:disabled) {
++  background: var(--p-primary-active);
++  border-color: var(--p-primary-active);
+ }
+ 
+-/* Cartão do acordo D01 */
+-.cartao {
+-  background: var(--p-surface);
+-  border: 1px solid var(--p-border);
+-  border-radius: var(--p-radius-md);
+-  padding: var(--p-space-6);
++.botao:disabled {
++  background: var(--p-disabled-bg);
++  border-color: var(--p-border);
++  color: var(--p-disabled-text);
++  cursor: not-allowed;
+ }
+ 
+-.cartao-acordo {
+-  display: flex;
+-  align-items: center;
+-  justify-content: space-between;
+-  gap: var(--p-space-6);
+-  flex-wrap: wrap;
++.secundario {
++  background: var(--p-surface);
++  border-color: var(--p-control-border);
++  color: var(--p-text);
+ }
+ 
+-.cartao-acordo-corpo {
+-  display: flex;
+-  flex-direction: column;
+-  gap: var(--p-space-2);
+-  min-width: 0;
+-  max-width: 65ch;
++.secundario:hover:not(:disabled) {
++  background: var(--p-surface-subtle);
++  border-color: var(--p-text);
+ }
+ 
+-.origem {
+-  color: var(--p-text-muted);
+-  font-size: var(--p-type-table-size);
+-  line-height: var(--p-type-table-line);
++.secundario:active:not(:disabled) {
++  background: var(--p-selection);
++  border-color: var(--p-primary);
+ }
+ 
+-/* Rodapé */
++/* Rodapé técnico discreto */
+ .rodape {
++  flex-shrink: 0;
+   width: 100%;
+   max-width: 1440px;
+   margin: 0 auto;
+-  padding: var(--p-space-6) var(--p-space-8);
++  padding: var(--p-space-2) var(--p-space-8);
+   border-top: 1px solid var(--p-border);
+   color: var(--p-text-muted);
+-  font-size: var(--p-type-table-size);
+-  line-height: var(--p-type-table-line);
++  font-size: var(--p-type-meta-size);
++  line-height: var(--p-type-meta-line);
+ }
+ 
+ /* Diálogo do extrato D01 */
+@@ -1275,6 +1138,8 @@ p {
+ }
+ 
+ .titulo-detalhe h2 {
++  font-size: var(--p-type-h2-size);
++  line-height: var(--p-type-h2-line);
+   margin-top: var(--p-space-1);
+ }
+ 
+@@ -1289,6 +1154,8 @@ p {
+ }
+ 
+ .documento h3 {
++  font-size: var(--p-type-h3-size);
++  line-height: var(--p-type-h3-line);
+   margin: var(--p-space-6) 0 var(--p-space-2);
+ }
+ 
+@@ -1320,135 +1187,6 @@ p {
+   overflow: auto;
+ }
+ 
+-/* Responsividade — Tablet (640px a 1023px) */
+-@media (max-width: 1023px) {
+-  .cabecalho-interior {
+-    padding: var(--p-space-4) var(--p-space-6);
+-  }
+-
+-  .conteudo-principal {
+-    padding: var(--p-space-6);
+-  }
+-
+-  .rodape {
+-    padding: var(--p-space-6);
+-  }
+-
+-  .painel-historia {
+-    grid-template-columns: minmax(0, 1fr);
+-  }
+-
+-  .controles-bloco {
+-    align-items: flex-start;
+-  }
+-
+-  .controles-historia {
+-    justify-content: flex-start;
+-  }
+-
+-  .bloco-principal-visao {
+-    display: flex;
+-    flex-direction: column;
+-    gap: var(--p-space-6);
+-  }
+-
+-  .grade-assuntos {
+-    grid-template-columns: minmax(0, 1fr);
+-  }
+-
+-  .lista-capitulos {
+-    grid-template-columns: repeat(2, minmax(0, 1fr));
+-  }
+-}
+-
+-/* Responsividade — Celular (até 639px, inclusive 390px) */
+-@media (max-width: 639px) {
+-  .cabecalho-interior {
+-    padding: var(--p-space-4);
+-    gap: var(--p-space-3);
+-  }
+-
+-  .cabecalho-topo {
+-    gap: var(--p-space-3);
+-  }
+-
+-  .cabecalho-identidade {
+-    gap: var(--p-space-3);
+-  }
+-
+-  .cabecalho-logo {
+-    width: 148px;
+-  }
+-
+-  .cabecalho-tempo {
+-    flex-direction: column;
+-    gap: var(--p-space-1);
+-  }
+-
+-  .conteudo-principal {
+-    padding: var(--p-space-4) var(--p-space-4) var(--p-space-8);
+-    gap: var(--p-space-4);
+-  }
+-
+-  .painel-historia,
+-  .mapa-campus,
+-  .cartao-assunto,
+-  .cartao,
+-  .detalhe {
+-    padding: var(--p-space-4);
+-  }
+-
+-  .bloco-principal-visao {
+-    gap: var(--p-space-4);
+-  }
+-
+-  .pino-campus {
+-    padding: var(--p-space-1) var(--p-space-2);
+-  }
+-
+-  .pino-um01 {
+-    max-width: 176px;
+-  }
+-
+-  .pino-acordo {
+-    gap: var(--p-space-1);
+-  }
+-
+-  .item-ponto-campus {
+-    flex-direction: column;
+-    align-items: flex-start;
+-  }
+-
+-  .botao-ponto-lista {
+-    width: 100%;
+-  }
+-
+-  .blocos-agua {
+-    grid-template-columns: minmax(0, 1fr);
+-  }
+-
+-  .controles-historia {
+-    width: 100%;
+-    flex-direction: column;
+-  }
+-
+-  .controles-historia .botao {
+-    width: 100%;
+-  }
+-
+-  .lista-capitulos {
+-    grid-template-columns: minmax(0, 1fr);
+-  }
+-
+-  .cartao-acordo .botao {
+-    width: 100%;
+-  }
+-
+-  .rodape {
+-    padding: var(--p-space-4);
+-  }
+-}
+-
+ @media (prefers-reduced-motion: reduce) {
+   *,
+   *::before,
+diff --git b/src/telas/Jornada.tsx b/src/telas/Jornada.tsx
+new file mode 100644
+index 0000000..9e402f0
+--- /dev/null
++++ b/src/telas/Jornada.tsx
+@@ -0,0 +1,181 @@
++import { useCallback, useEffect, useRef, useState } from 'react';
++import { FileWarning } from 'lucide-react';
++import Palco from '../cena/Palco';
++import { textos } from '../textos/pt-BR';
++import Cabecalho from '../ui/Cabecalho';
++import CartaoAcordo from '../ui/CartaoAcordo';
++import CartoesAssunto from '../ui/CartoesAssunto';
++import ControlesHistoria from '../ui/ControlesHistoria';
++import { formatarInstante } from '../ui/formatos';
++import GuiaAnalista from '../ui/GuiaAnalista';
++import ProgressoJornada from '../ui/ProgressoJornada';
++import { useJornada } from './useJornada';
++
++export default function Jornada() {
++  const {
++    tela,
++    etapa,
++    maiorEtapaVisitada,
++    tituloEtapa,
++    falaAtual,
++    destaquePalco,
++    assuntosVisiveis,
++    projecao,
++    eventoAtual,
++    descricaoEvento,
++    atorEvento,
++    indiceEvento,
++    totalEventos,
++    passoChave,
++    avisoUrl,
++    anuncioPasso,
++    avancar,
++    voltar,
++    reiniciar,
++    irParaEtapa,
++  } = useJornada();
++
++  const [acordoAberto, setAcordoAberto] = useState(false);
++  const acionadorAcordoRef = useRef<HTMLButtonElement | null>(null);
++  const acordoEstavaAbertoRef = useRef(false);
++  const colunaNarrativaRef = useRef<HTMLDivElement | null>(null);
++
++  const abrirAcordo = useCallback((acionador: HTMLButtonElement) => {
++    acionadorAcordoRef.current = acionador;
++    setAcordoAberto(true);
++  }, []);
++
++  const alterarAcordoAberto = useCallback((proximoAberto: boolean) => {
++    setAcordoAberto(proximoAberto);
++  }, []);
++
++  const dialogoAcordoAberto = tela === 'inicio' && acordoAberto;
++
++  // Garante retorno do foco ao botão "Ler o acordo" ao fechar o diálogo D01.
++  useEffect(() => {
++    const estavaAberto = acordoEstavaAbertoRef.current;
++    acordoEstavaAbertoRef.current = dialogoAcordoAberto;
++
++    if (estavaAberto && !dialogoAcordoAberto) {
++      const alvo = acionadorAcordoRef.current;
++      if (alvo !== null && alvo.isConnected) {
++        alvo.focus();
++        queueMicrotask(() => {
++          if (alvo.isConnected && document.activeElement !== alvo) {
++            alvo.focus();
++          }
++        });
++      }
++    }
++  }, [dialogoAcordoAberto]);
++
++  // Volta a rolagem contida da coluna direita ao topo a cada mudança de passo.
++  useEffect(() => {
++    if (colunaNarrativaRef.current !== null) {
++      colunaNarrativaRef.current.scrollTop = 0;
++    }
++  }, [passoChave]);
++
++  const instanteCabecalho =
++    eventoAtual !== null && projecao !== null ? projecao.as_of : null;
++  const instanteEvento =
++    eventoAtual !== null ? formatarInstante(eventoAtual.conhecidoEm) : null;
++
++  return (
++    <>
++      <Cabecalho instante={instanteCabecalho} />
++
++      <main id="conteudo" tabIndex={-1} className="jornada-principal">
++        <div
++          role="status"
++          aria-live="polite"
++          className={avisoUrl !== null ? 'aviso-url' : 'somente-leitor'}
++        >
++          {avisoUrl !== null ? (
++            <>
++              <FileWarning
++                aria-hidden="true"
++                focusable="false"
++                size={18}
++                strokeWidth={1.75}
++                className="aviso-url-icone"
++              />
++              <span>{textos.avisosUrl[avisoUrl]}</span>
++            </>
++          ) : (
++            anuncioPasso
++          )}
++        </div>
++
++        <ProgressoJornada
++          etapaAtual={etapa}
++          maiorEtapaVisitada={maiorEtapaVisitada}
++          onIrParaEtapa={irParaEtapa}
++        />
++
++        <h1 className="jornada-titulo">{tituloEtapa}</h1>
++
++        <div className="jornada-colunas">
++          <Palco destaque={destaquePalco} />
++
++          <div
++            ref={colunaNarrativaRef}
++            className="coluna-narrativa"
++            role="region"
++            aria-label={textos.jornada.colunaNarrativaRegiao}
++            tabIndex={0}
++          >
++            <GuiaAnalista fala={falaAtual} />
++
++            {eventoAtual !== null && instanteEvento !== null && (
++              <section
++                className="acontecimento-jornada"
++                aria-labelledby="titulo-acontecimento"
++              >
++                <div className="acontecimento-topo">
++                  <h2 id="titulo-acontecimento">
++                    {textos.jornada.acontecimentoAtual}
++                  </h2>
++                  <p className="posicao-evento valor-numerico">
++                    <span className="referencia">{eventoAtual.id}</span>
++                    <span aria-hidden="true"> · </span>
++                    <span>
++                      {textos.jornada.posicaoEvento(
++                        indiceEvento + 1,
++                        totalEventos,
++                      )}
++                    </span>
++                  </p>
++                </div>
++                <p className="meta-acontecimento">
++                  <span className="valor-numerico">{instanteEvento}</span>
++                  <span aria-hidden="true"> · </span>
++                  <span className="ator-acontecimento">{atorEvento}</span>
++                </p>
++                <p className="descricao-acontecimento">{descricaoEvento}</p>
++              </section>
++            )}
++
++            <CartoesAssunto assuntos={assuntosVisiveis} projecao={projecao} />
++          </div>
++        </div>
++
++        <ControlesHistoria
++          tela={tela}
++          acordoAberto={dialogoAcordoAberto}
++          onAvancar={avancar}
++          onVoltar={voltar}
++          onReiniciar={reiniciar}
++          onAbrirAcordo={abrirAcordo}
++        />
++
++        {tela === 'inicio' && (
++          <CartaoAcordo
++            aberto={dialogoAcordoAberto}
++            onAlterarAberto={alterarAcordoAberto}
++          />
++        )}
++      </main>
++    </>
++  );
++}
+diff --git b/src/telas/useJornada.ts b/src/telas/useJornada.ts
+new file mode 100644
+index 0000000..ce618aa
+--- /dev/null
++++ b/src/telas/useJornada.ts
+@@ -0,0 +1,531 @@
++import { useCallback, useEffect, useRef, useState } from 'react';
++import { ordemEventos } from '../dominio/projetar';
++import type { ProjecaoCaso } from '../dominio/projetar';
++import type { AtorId, Evento, EventoId } from '../dominio/tipos';
++import { pacote } from '../gerado/pacote';
++import {
++  acaoDaTecla,
++  capituloDe,
++  escreverUrl,
++  estadoInicial,
++  lerUrl,
++  projecaoDoCursor,
++  reduzirNavegacao,
++  versaoCenario,
++} from '../replay/navegacao';
++import type { AvisoUrl, Capitulo, EstadoNavegacao } from '../replay/navegacao';
++import { textos } from '../textos/pt-BR';
++import type { EtapaJornada, PassoFala } from '../textos/pt-BR';
++
++export type TelaJornada = 'inicio' | 'evento' | 'conclusao';
++export type DestaquePalco = 'campus' | 'um01' | 'acordo';
++export type AssuntoId = 'agua' | 'aporte' | 'garantia' | 'transicao';
++
++interface PosicaoJornada {
++  readonly tela: TelaJornada;
++  readonly replay: EstadoNavegacao;
++}
++
++interface LeituraUrlJornada {
++  readonly posicao: PosicaoJornada;
++  readonly aviso: AvisoUrl | null;
++}
++
++const eventosPorId: ReadonlyMap<string, Evento> = new Map(
++  pacote.eventos.map((evento) => [evento.id, evento]),
++);
++
++const indicesPorEvento: ReadonlyMap<string, number> = new Map(
++  ordemEventos.map((id, indice) => [id, indice]),
++);
++
++const primeiroEvento = ordemEventos[0] ?? estadoInicial.evento;
++const ultimoEvento =
++  ordemEventos[ordemEventos.length - 1] ?? estadoInicial.evento;
++
++const POSICAO_INICIO: PosicaoJornada = {
++  tela: 'inicio',
++  replay: estadoInicial,
++};
++
++const POSICAO_CONCLUSAO: PosicaoJornada = {
++  tela: 'conclusao',
++  replay: { evento: ultimoEvento, foco: null },
++};
++
++const DESTAQUE_POR_ETAPA: Readonly<Record<EtapaJornada, DestaquePalco>> = {
++  1: 'campus',
++  2: 'um01',
++  3: 'um01',
++  4: 'um01',
++  5: 'acordo',
++  6: 'campus',
++  7: 'campus',
++};
++
++const ASSUNTOS_POR_ETAPA: Readonly<
++  Record<EtapaJornada, readonly AssuntoId[]>
++> = {
++  1: ['agua', 'aporte'],
++  2: ['agua', 'aporte'],
++  3: ['agua', 'aporte'],
++  4: ['agua'],
++  5: ['aporte', 'garantia'],
++  6: ['transicao', 'garantia'],
++  7: ['agua', 'aporte', 'garantia', 'transicao'],
++};
++
++function etapaDe(posicao: PosicaoJornada): EtapaJornada {
++  if (posicao.tela === 'inicio') {
++    return 1;
++  }
++  if (posicao.tela === 'conclusao') {
++    return 7;
++  }
++  const capitulo = capituloDe(posicao.replay.evento);
++  return (capitulo + 1) as EtapaJornada;
++}
++
++function obterEvento(id: string): Evento {
++  const encontrado = eventosPorId.get(id);
++  if (encontrado === undefined) {
++    throw new Error(`Evento ausente no pacote: ${id}`);
++  }
++  return encontrado;
++}
++
++function obterDescricaoEvento(id: string): string {
++  const descricoes: Readonly<Record<string, string>> = textos.eventos;
++  return descricoes[id] ?? '';
++}
++
++function obterNomeAtor(ator: string): string {
++  const nomes: Readonly<Record<string, string>> = textos.atores;
++  const conhecido = nomes[ator as AtorId];
++  if (conhecido !== undefined) {
++    return conhecido;
++  }
++  const atoresPacote: Readonly<Record<string, string>> = pacote.atores;
++  return atoresPacote[ator] ?? ator;
++}
++
++function obterFala(posicao: PosicaoJornada): string {
++  if (posicao.tela === 'inicio') {
++    return textos.jornada.falas.inicio;
++  }
++  if (posicao.tela === 'conclusao') {
++    return textos.jornada.falas.conclusao;
++  }
++  const falas: Readonly<Record<PassoFala, string>> = textos.jornada.falas;
++  return falas[posicao.replay.evento as EventoId] ?? '';
++}
++
++function montarAnuncioPasso(posicao: PosicaoJornada): string {
++  const etapa = etapaDe(posicao);
++  const titulo = textos.jornada.etapas[etapa].titulo;
++  const fala = obterFala(posicao);
++  return textos.jornada.anuncioPasso(titulo, fala);
++}
++
++function posicoesIguais(a: PosicaoJornada, b: PosicaoJornada): boolean {
++  if (a.tela !== b.tela) {
++    return false;
++  }
++  if (a.tela === 'evento') {
++    return a.replay.evento === b.replay.evento;
++  }
++  return true;
++}
++
++function escreverUrlJornada(posicao: PosicaoJornada): string {
++  if (posicao.tela === 'inicio') {
++    const params = new URLSearchParams();
++    params.set('v', versaoCenario);
++    params.set('tela', 'inicio');
++    return `?${params.toString()}`;
++  }
++  if (posicao.tela === 'conclusao') {
++    const params = new URLSearchParams();
++    params.set('v', versaoCenario);
++    params.set('tela', 'conclusao');
++    return `?${params.toString()}`;
++  }
++  return escreverUrl({ evento: posicao.replay.evento, foco: null });
++}
++
++function lerUrlJornada(busca: string): LeituraUrlJornada {
++  const params = new URLSearchParams(busca);
++  const temVersao = params.has('v');
++  const temTela = params.has('tela');
++  const temEvento = params.has('evento');
++  const temFoco = params.has('foco');
++
++  if (!temVersao && !temTela && !temEvento && !temFoco) {
++    return { posicao: POSICAO_INICIO, aviso: null };
++  }
++
++  if (temTela) {
++    const versao = params.get('v');
++    if (!temVersao || versao !== versaoCenario) {
++      return { posicao: POSICAO_INICIO, aviso: 'versao_diferente' };
++    }
++    const telaParam = params.get('tela');
++    if (telaParam === 'inicio') {
++      return { posicao: POSICAO_INICIO, aviso: null };
++    }
++    if (telaParam === 'conclusao') {
++      return { posicao: POSICAO_CONCLUSAO, aviso: null };
++    }
++    return { posicao: POSICAO_INICIO, aviso: 'evento_desconhecido' };
++  }
++
++  const leitura = lerUrl(busca);
++  if (
++    leitura.aviso === 'versao_diferente' ||
++    leitura.aviso === 'evento_desconhecido'
++  ) {
++    return { posicao: POSICAO_INICIO, aviso: leitura.aviso };
++  }
++
++  if (leitura.aviso === 'foco_desconhecido') {
++    return {
++      posicao: {
++        tela: 'evento',
++        replay: { evento: leitura.estado.evento, foco: null },
++      },
++      aviso: 'foco_desconhecido',
++    };
++  }
++
++  if (!temEvento) {
++    return { posicao: POSICAO_INICIO, aviso: null };
++  }
++
++  return {
++    posicao: {
++      tela: 'evento',
++      replay: { evento: leitura.estado.evento, foco: null },
++    },
++    aviso: null,
++  };
++}
++
++function haDialogoAberto(): boolean {
++  return (
++    document.querySelector(
++      '[role="dialog"]:not([hidden]):not([data-closed]), [role="alertdialog"]:not([hidden]):not([data-closed]), dialog[open]',
++    ) !== null
++  );
++}
++
++function alvoExcluidoDeAtalho(alvo: EventTarget | null): boolean {
++  if (haDialogoAberto()) {
++    return true;
++  }
++  if (!(alvo instanceof Element)) {
++    return false;
++  }
++  if (
++    alvo.matches('input, textarea, select') ||
++    alvo.closest('input, textarea, select') !== null ||
++    alvo.closest('[contenteditable]:not([contenteditable="false"])') !== null ||
++    (alvo instanceof HTMLElement && alvo.isContentEditable)
++  ) {
++    return true;
++  }
++  if (
++    alvo.closest(
++      '[role="tablist"], [role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"], dialog[open]',
++    ) !== null
++  ) {
++    return true;
++  }
++  return false;
++}
++
++export interface ResultadoJornada {
++  readonly tela: TelaJornada;
++  readonly etapa: EtapaJornada;
++  readonly maiorEtapaVisitada: EtapaJornada;
++  readonly tituloEtapa: string;
++  readonly falaAtual: string;
++  readonly destaquePalco: DestaquePalco;
++  readonly assuntosVisiveis: readonly AssuntoId[];
++  readonly projecao: ProjecaoCaso | null;
++  readonly eventoAtual: Evento | null;
++  readonly descricaoEvento: string;
++  readonly atorEvento: string;
++  readonly indiceEvento: number;
++  readonly totalEventos: number;
++  readonly passoChave: string;
++  readonly avisoUrl: AvisoUrl | null;
++  readonly anuncioPasso: string;
++  readonly avancar: () => void;
++  readonly voltar: () => void;
++  readonly reiniciar: () => void;
++  readonly irParaEtapa: (destino: EtapaJornada) => void;
++}
++
++export function useJornada(): ResultadoJornada {
++  const [posicao, setPosicao] = useState<PosicaoJornada>(
++    () => lerUrlJornada(window.location.search).posicao,
++  );
++  const [maiorEtapaVisitada, setMaiorEtapaVisitada] = useState<EtapaJornada>(
++    () => etapaDe(lerUrlJornada(window.location.search).posicao),
++  );
++  const [avisoUrl, setAvisoUrl] = useState<AvisoUrl | null>(
++    () => lerUrlJornada(window.location.search).aviso,
++  );
++  const [anuncioPasso, setAnuncioPasso] = useState<string>('');
++
++  const posicaoRef = useRef<PosicaoJornada>(posicao);
++  const maiorEtapaRef = useRef<EtapaJornada>(maiorEtapaVisitada);
++
++  useEffect(() => {
++    posicaoRef.current = posicao;
++  }, [posicao]);
++
++  useEffect(() => {
++    maiorEtapaRef.current = maiorEtapaVisitada;
++  }, [maiorEtapaVisitada]);
++
++  // Quando a URL inicial gerou aviso, reescreve a barra de endereço com a URL canônica.
++  useEffect(() => {
++    if (avisoUrl === null) {
++      return;
++    }
++    const buscaCanonica = escreverUrlJornada(posicaoRef.current);
++    if (window.location.search !== buscaCanonica) {
++      window.history.replaceState(
++        null,
++        '',
++        `${buscaCanonica}${window.location.hash}`,
++      );
++    }
++  }, [avisoUrl]);
++
++  const navegarPara = useCallback(
++    (proxima: PosicaoJornada, opcoes?: { readonly resetarVisitadas?: boolean }) => {
++      const anterior = posicaoRef.current;
++      if (posicoesIguais(anterior, proxima)) {
++        return;
++      }
++
++      const novaEtapa = etapaDe(proxima);
++      const proximaMaior: EtapaJornada = opcoes?.resetarVisitadas
++        ? 1
++        : novaEtapa > maiorEtapaRef.current
++          ? novaEtapa
++          : maiorEtapaRef.current;
++
++      posicaoRef.current = proxima;
++      maiorEtapaRef.current = proximaMaior;
++
++      setPosicao(proxima);
++      setMaiorEtapaVisitada(proximaMaior);
++      setAvisoUrl(null);
++      setAnuncioPasso(montarAnuncioPasso(proxima));
++
++      const buscaCanonica = escreverUrlJornada(proxima);
++      window.history.pushState(null, '', buscaCanonica);
++    },
++    [],
++  );
++
++  const avancar = useCallback(() => {
++    const atual = posicaoRef.current;
++    if (atual.tela === 'conclusao') {
++      return;
++    }
++    if (atual.tela === 'inicio') {
++      navegarPara({ tela: 'evento', replay: estadoInicial });
++      return;
++    }
++    if (atual.replay.evento === ultimoEvento) {
++      navegarPara(POSICAO_CONCLUSAO);
++      return;
++    }
++    const proximoReplay = reduzirNavegacao(atual.replay, { tipo: 'avancar' });
++    navegarPara({ tela: 'evento', replay: proximoReplay });
++  }, [navegarPara]);
++
++  const voltar = useCallback(() => {
++    const atual = posicaoRef.current;
++    if (atual.tela === 'inicio') {
++      return;
++    }
++    if (atual.tela === 'conclusao') {
++      const replayUltimo = reduzirNavegacao(estadoInicial, {
++        tipo: 'irPara',
++        evento: ultimoEvento,
++      });
++      navegarPara({ tela: 'evento', replay: replayUltimo });
++      return;
++    }
++    if (atual.replay.evento === primeiroEvento) {
++      navegarPara(POSICAO_INICIO);
++      return;
++    }
++    const replayAnterior = reduzirNavegacao(atual.replay, { tipo: 'recuar' });
++    navegarPara({ tela: 'evento', replay: replayAnterior });
++  }, [navegarPara]);
++
++  const reiniciar = useCallback(() => {
++    const replayReiniciado = reduzirNavegacao(posicaoRef.current.replay, {
++      tipo: 'reiniciar',
++    });
++    const destino: PosicaoJornada = { tela: 'inicio', replay: replayReiniciado };
++    if (posicoesIguais(posicaoRef.current, destino)) {
++      if (maiorEtapaRef.current !== 1) {
++        maiorEtapaRef.current = 1;
++        setMaiorEtapaVisitada(1);
++      }
++      setAvisoUrl(null);
++      return;
++    }
++    navegarPara(destino, { resetarVisitadas: true });
++  }, [navegarPara]);
++
++  const irParaEtapa = useCallback(
++    (destino: EtapaJornada) => {
++      if (destino > maiorEtapaRef.current) {
++        return;
++      }
++      if (destino === 1) {
++        navegarPara(POSICAO_INICIO);
++        return;
++      }
++      if (destino === 7) {
++        navegarPara(POSICAO_CONCLUSAO);
++        return;
++      }
++      const capitulo = (destino - 1) as Capitulo;
++      const replayDestino = reduzirNavegacao(posicaoRef.current.replay, {
++        tipo: 'saltarCapitulo',
++        capitulo,
++      });
++      navegarPara({ tela: 'evento', replay: replayDestino });
++    },
++    [navegarPara],
++  );
++
++  // Sincroniza ao usar Voltar/Avançar do navegador.
++  useEffect(() => {
++    const aoPopState = (): void => {
++      const leitura = lerUrlJornada(window.location.search);
++      const anterior = posicaoRef.current;
++      const mudou = !posicoesIguais(anterior, leitura.posicao);
++
++      const novaEtapa = etapaDe(leitura.posicao);
++      const proximaMaior: EtapaJornada =
++        novaEtapa > maiorEtapaRef.current ? novaEtapa : maiorEtapaRef.current;
++
++      posicaoRef.current = leitura.posicao;
++      maiorEtapaRef.current = proximaMaior;
++
++      setPosicao(leitura.posicao);
++      setMaiorEtapaVisitada(proximaMaior);
++      setAvisoUrl(leitura.aviso);
++
++      if (leitura.aviso !== null) {
++        setAnuncioPasso('');
++        const buscaCanonica = escreverUrlJornada(leitura.posicao);
++        if (window.location.search !== buscaCanonica) {
++          window.history.replaceState(
++            null,
++            '',
++            `${buscaCanonica}${window.location.hash}`,
++          );
++        }
++        return;
++      }
++
++      if (mudou) {
++        setAnuncioPasso(montarAnuncioPasso(leitura.posicao));
++      }
++    };
++
++    window.addEventListener('popstate', aoPopState);
++    return () => {
++      window.removeEventListener('popstate', aoPopState);
++    };
++  }, []);
++
++  // Atalhos de teclado no documento com as exclusões do contrato.
++  useEffect(() => {
++    const aoKeyDown = (evento: KeyboardEvent): void => {
++      if (alvoExcluidoDeAtalho(evento.target)) {
++        return;
++      }
++      const acao = acaoDaTecla(evento);
++      if (acao === null) {
++        return;
++      }
++      if (acao.tipo === 'avancar') {
++        if (posicaoRef.current.tela === 'conclusao') {
++          return;
++        }
++        evento.preventDefault();
++        avancar();
++        return;
++      }
++      if (acao.tipo === 'recuar') {
++        if (posicaoRef.current.tela === 'inicio') {
++          return;
++        }
++        evento.preventDefault();
++        voltar();
++        return;
++      }
++      if (acao.tipo === 'reiniciar') {
++        evento.preventDefault();
++        reiniciar();
++      }
++    };
++
++    document.addEventListener('keydown', aoKeyDown);
++    return () => {
++      document.removeEventListener('keydown', aoKeyDown);
++    };
++  }, [avancar, voltar, reiniciar]);
++
++  const etapa = etapaDe(posicao);
++  const tituloEtapa = textos.jornada.etapas[etapa].titulo;
++  const falaAtual = obterFala(posicao);
++  const destaquePalco = DESTAQUE_POR_ETAPA[etapa];
++  const assuntosVisiveis = ASSUNTOS_POR_ETAPA[etapa];
++
++  const eventoAtual =
++    posicao.tela === 'evento' ? obterEvento(posicao.replay.evento) : null;
++  const projecao =
++    posicao.tela === 'inicio' ? null : projecaoDoCursor(posicao.replay);
++  const indiceEvento =
++    eventoAtual !== null ? (indicesPorEvento.get(eventoAtual.id) ?? 0) : 0;
++  const totalEventos = ordemEventos.length;
++  const passoChave =
++    posicao.tela === 'evento' ? posicao.replay.evento : posicao.tela;
++
++  return {
++    tela: posicao.tela,
++    etapa,
++    maiorEtapaVisitada,
++    tituloEtapa,
++    falaAtual,
++    destaquePalco,
++    assuntosVisiveis,
++    projecao,
++    eventoAtual,
++    descricaoEvento:
++      eventoAtual !== null ? obterDescricaoEvento(eventoAtual.id) : '',
++    atorEvento: eventoAtual !== null ? obterNomeAtor(eventoAtual.ator) : '',
++    indiceEvento,
++    totalEventos,
++    passoChave,
++    avisoUrl,
++    anuncioPasso,
++    avancar,
++    voltar,
++    reiniciar,
++    irParaEtapa,
++  };
++}
+diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
+index 31a8463..70eee7c 100644
+--- a/src/textos/pt-BR.ts
++++ b/src/textos/pt-BR.ts
+@@ -8,7 +8,15 @@ import type {
+   EventoId,
+   ProcedimentoHidricoCanonico,
+ } from '../dominio/tipos';
+-import type { AvisoUrl, Capitulo } from '../replay/navegacao';
++import type { AvisoUrl } from '../replay/navegacao';
++
++export type EtapaJornada = 1 | 2 | 3 | 4 | 5 | 6 | 7;
++export type PassoFala = 'inicio' | EventoId | 'conclusao';
++
++export interface DefinicaoEtapaTexto {
++  readonly nome: string;
++  readonly titulo: string;
++}
+ 
+ export const textos = {
+   pular: 'Pular para o conteúdo',
+@@ -16,51 +24,100 @@ export const textos = {
+   slogan: 'Compromissos em operação.',
+   campus: 'Campus Horizonte',
+   ficcao: 'Cenário fictício · 2035',
+-  periodoApurado: 'Período apurado: novembro de 2035',
+-  posicaoCabecalho: (instante: string): string => `Posição: ${instante} (Nova York)`,
+-
+-  nav: {
+-    rotulo: 'Seções',
+-    visaoGeral: 'Visão geral',
+-    futuras: ['Acordo', 'Evidências', 'Histórico', 'Custos'] as const,
+-    emEtapaPosterior: 'em etapa posterior',
+-  },
++  posicaoCabecalho: (instante: string): string =>
++    `Posição: ${instante} (Nova York)`,
+ 
+-  visaoGeral: {
+-    titulo: 'Visão geral do Campus Horizonte',
+-    introducao:
+-      'Acompanhamento do acordo HZ-2031-01 em novembro de 2035. O que este campus prometeu, o que conseguimos comprovar e quem pode agir agora?',
++  jornada: {
++    progressoRegiao: 'Etapas da jornada',
++    colunaNarrativaRegiao: 'Narrativa e assuntos da etapa',
+     posicaoEvento: (atual: number, total: number): string =>
+       `Evento ${atual} de ${total}`,
+     acontecimentoAtual: 'Acontecimento atual',
+-    anuncioEvento: (instante: string, descricao: string): string =>
+-      `${instante}: ${descricao}`,
++    anuncioPasso: (tituloEtapa: string, fala: string): string =>
++      `${tituloEtapa}. ${fala}`,
++
++    etapas: {
++      1: {
++        nome: 'Início',
++        titulo: 'Um acordo que precisa ser acompanhado',
++      },
++      2: {
++        nome: 'Evidência incompleta',
++        titulo: 'Fechamento incompleto',
++      },
++      3: {
++        nome: 'Registro recebido',
++        titulo: 'A regra muda o teste',
++      },
++      4: {
++        nome: 'Revisão',
++        titulo: 'Contestar é parte do processo',
++      },
++      5: {
++        nome: 'Garantia',
++        titulo: 'Benefício e garantia',
++      },
++      6: {
++        nome: 'Continuidade',
++        titulo: 'Mudança de proprietário',
++      },
++      7: {
++        nome: 'Conclusão',
++        titulo: 'O que a Pactum entrega',
++      },
++    } satisfies Record<EtapaJornada, DefinicaoEtapaTexto>,
++
++    analista: {
++      nome: 'Laura Narume',
++      cargo: 'Analista da Pactum',
++      retratoAlt:
++        'Retrato ilustrado de Laura Narume, analista da Pactum (personagem fictícia)',
++    },
++
++    falas: {
++      inicio:
++        'Olá, eu sou Laura Narume, analista da Pactum. Estamos em 2035, num cenário fictício. O Campus Horizonte, na Pensilvânia, assumiu dois compromissos com a comunidade: respeitar um limite de uso de água da rede e pagar um aporte de US$ 500 mil a um fundo local. A Pactum acompanha esse acordo para o proprietário e torna o cumprimento examinável por quem tem direito de cobrar. Vou mostrar, passo a passo, o fechamento de novembro.',
++      E00: 'É 3 de dezembro, e estamos fechando novembro. Falta uma leitura de água: temos 29 de 30 dias e 12.420 m³ observados, então o total do mês ainda é desconhecido. O fundo recebeu US$ 350 mil dos US$ 500 mil devidos. Antes de concluir qualquer coisa, eu mostro o que ainda não dá para afirmar.',
++      E01: 'Chegou a leitura que faltava, do dia 15. Agora o mês está completo: 13.000 m³. Olhando só o total, parece dentro do esperado. Mas o acordo tem uma regra própria para os dias de alerta.',
++      E02: 'Separo a janela de alerta, de 11 a 20 de novembro. Nesses dez dias, foram 4.000 m³ diante de um orçamento de 3.500. A média do mês escondia esse excesso.',
++      E03: 'Comunico o achado às partes. Comunicar não é punir: o operador tem prazo para contestar, e eu deixo claro quem pode agir agora.',
++      E04: 'No outro compromisso, a Fundação notifica o saldo de US$ 150 mil. O prazo de cura vai até 10 de dezembro, às 17h. Um compromisso não suspende o outro.',
++      E05: 'O operador contestou a janela da leitura. A contestação entra no processo, mas a leitura continua registrada: nada é apagado para resolver uma divergência.',
++      E06: 'Um especialista examinou a evidência e manteve o achado. A revisão fica identificada, com autor e data.',
++      E07: 'O fiscal pede um plano de correção, com prazo até 12 de dezembro, às 17h. O caminho é corrigir, não aplicar uma sanção automática.',
++      E08: 'A cura venceu sem o pagamento do saldo. O banco confirma que a garantia cobre US$ 500 mil. Só agora a Fundação pode pedir o acionamento.',
++      E09: 'A Fundação autoriza o pedido de US$ 150 mil à garantia. Pedir não é receber: o fundo continua com US$ 350 mil.',
++      E10: 'O banco aceitou os documentos do pedido. Aceite ainda não é dinheiro na conta: o recebido continua em US$ 350 mil.',
++      E11: 'Voltando à água: o proprietário apresentou o plano no prazo. Apresentar um plano não prova que ele funciona.',
++      E12: 'O fiscal registra que o plano chegou a tempo. O achado continua acima da regra; agora acompanhamos a implementação.',
++      E13: 'O banco honrou US$ 150 mil e a garantia baixou para US$ 350 mil, com recomposição devida até 21 de dezembro. O valor está em conciliação: até a Fundação confirmar o crédito, eu não conto como recebido.',
++      E13B: 'A Fundação confirmou o crédito da mesma operação. O fundo chega a US$ 500 mil, sem contar o dinheiro duas vezes.',
++      E14: 'O proprietário anunciou a venda do campus. A venda não transfere as obrigações sozinha: as condições de transição não foram atestadas, a recomposição da garantia segue no prazo e a dívida continua com a Campus Horizonte LLC.',
++      conclusao:
++        'Ao fim, não há um selo de "tudo certo". Há um achado de água em acompanhamento, um aporte recebido sem contar duas vezes e uma venda com pendências identificadas. É isso que a Pactum entrega: clareza para acompanhar e evidência para agir. O proprietário contrata esse serviço se ele custar menos ou entregar a qualidade necessária frente à alternativa; economia real e aceitação pelas partes ainda precisam ser validadas.',
++    } satisfies Record<PassoFala, string>,
++
++    obrigacoesInicio: {
++      agua: 'Compromisso de respeitar o limite de uso de água da rede pública no ponto UM-01, com regra própria para dias de alerta. Acompanhado pela Pactum com registros da SAVH, sob fiscalização do Município de Vale Horizonte.',
++      aporte:
++        'Compromisso financeiro da Campus Horizonte LLC com o programa Fundo Horizonte, administrado pela Fundação Horizonte Comunitário e respaldado por garantia bancária vinculada.',
++    },
+   },
+ 
+   controles: {
+-    regiao: 'Controles da história',
++    regiao: 'Controles da jornada',
++    comecarCaso: 'Começar caso',
++    lerAcordo: 'Ler o acordo',
+     avancar: 'Avançar história',
+-    voltar: 'Voltar um evento',
+-    reiniciar: 'Reiniciar história',
+-    fimDaHistoria: 'Fim da história: este é o último evento.',
+-  },
+-
+-  capitulos: {
+-    regiao: 'Capítulos da história',
+-    titulos: {
+-      1: 'Capítulo 1: Evidência incompleta',
+-      2: 'Capítulo 2: Registro recebido',
+-      3: 'Capítulo 3: Revisão',
+-      4: 'Capítulo 4: Garantia',
+-      5: 'Capítulo 5: Continuidade',
+-    } satisfies Record<Capitulo, string>,
++    voltar: 'Voltar',
++    reiniciar: 'Reiniciar caso',
+   },
+ 
+   avisosUrl: {
+     versao_diferente:
+-      'Este link é de outra versão do cenário. Mostrando a abertura (E00).',
++      'Este link é de outra versão do cenário. Mostrando o início da jornada.',
+     evento_desconhecido:
+-      'Este link aponta para um evento que não existe neste cenário. Mostrando a abertura (E00).',
++      'Este link aponta para um evento que não existe neste cenário. Mostrando o início da jornada.',
+     foco_desconhecido:
+       'O destaque pedido no link não existe. O evento foi mantido, sem destaque.',
+   } satisfies Record<AvisoUrl, string>,
+@@ -99,7 +156,6 @@ export const textos = {
+   } satisfies Record<AtorId, string>,
+ 
+   cartoes: {
+-    destacar: (titulo: string): string => `Destacar ${titulo}`,
+     agua: {
+       titulo: 'Água da rede',
+       periodoNormal: 'Período normal',
+@@ -109,7 +165,8 @@ export const textos = {
+       observados: (volume: string): string => `${volume} observados`,
+       cobertura: (observados: number, esperados: number): string =>
+         `Cobertura: ${observados} de ${esperados} dias`,
+-      volumeObservado: (volume: string): string => `Volume observado: ${volume}`,
++      volumeObservado: (volume: string): string =>
++        `Volume observado: ${volume}`,
+       totalCompleto: (volumeOuDesconhecido: string): string =>
+         `Total completo do mês: ${volumeOuDesconhecido}`,
+       desconhecido: 'desconhecido',
+@@ -177,12 +234,6 @@ export const textos = {
+     conditions_not_attested: 'Condições de transição não atestadas',
+   } satisfies Record<EstadoTransicaoCanonico, string>,
+ 
+-  cartao: 'Acordo do Campus Horizonte',
+-  descricao:
+-    'Partes, obrigações e competências reunidas em um extrato do acordo.',
+-  origemAcordo: (versao: string): string =>
+-    `Origem: D01 · Extratos do acordo · versão do cenário ${versao}`,
+-  abrir: 'Ler acordo e evidência',
+   fechar: 'Fechar detalhe',
+   detalhe: 'Extrato do acordo',
+   sintetico: 'Documento sintético',
+@@ -195,14 +246,8 @@ export const textos = {
+   campusCena: {
+     titulo: 'Mapa esquemático do campus',
+     legenda: 'Representação esquemática',
+-    ocultarMapa: 'Ocultar mapa do campus',
+-    mostrarMapa: 'Mostrar mapa do campus',
+-    codigoUm01: 'UM-01',
+-    pinoUm01Separador: ' — janela de alerta: ',
+-    pinoAcordo: 'Acordo · 2 obrigações',
+-    listaTitulo: 'Pontos do campus',
+-    destacarUm01Lista: 'Destacar UM-01 na lista',
+-    abrirAcordoLista: 'Abrir o acordo pela lista',
++    rotuloUm01: 'UM-01',
++    rotuloAcordo: 'Acordo',
+   },
+ 
+   rodape: {
+diff --git a/src/ui/Cabecalho.tsx b/src/ui/Cabecalho.tsx
+index a4bd331..7280a15 100644
+--- a/src/ui/Cabecalho.tsx
++++ b/src/ui/Cabecalho.tsx
+@@ -2,59 +2,37 @@ import { textos } from '../textos/pt-BR';
+ import { formatarInstante } from './formatos';
+ 
+ export interface CabecalhoProps {
+-  readonly instante: string;
++  readonly instante: string | null;
+ }
+ 
+ export default function Cabecalho({ instante }: CabecalhoProps) {
+-  const instanteFormatado = formatarInstante(instante);
++  const instanteFormatado =
++    instante !== null ? formatarInstante(instante) : null;
+ 
+   return (
+     <header className="cabecalho" data-pactum-theme="dark">
+       <div className="cabecalho-interior">
+-        <div className="cabecalho-topo">
+-          <div className="cabecalho-identidade">
+-            <img
+-              src="/branding/assets/logos/svg/pactum-horizontal-reverse.svg"
+-              alt={textos.marca}
+-              width={168}
+-              height={40}
+-              className="cabecalho-logo"
+-            />
+-            <div className="cabecalho-contexto">
+-              <span className="cabecalho-campus">{textos.campus}</span>{' '}
+-              <span className="cabecalho-ficcao">{textos.ficcao}</span>
+-            </div>
++        <div className="cabecalho-identidade">
++          <img
++            src="/branding/assets/logos/svg/pactum-horizontal-reverse.svg"
++            alt={textos.marca}
++            width={168}
++            height={40}
++            className="cabecalho-logo"
++          />
++          <div className="cabecalho-contexto">
++            <span className="cabecalho-campus">{textos.campus}</span>{' '}
++            <span className="cabecalho-ficcao">{textos.ficcao}</span>
+           </div>
++        </div>
+ 
++        {instanteFormatado !== null && (
+           <div className="cabecalho-tempo">
+-            <span className="cabecalho-periodo">{textos.periodoApurado}</span>{' '}
+             <span className="cabecalho-posicao valor-numerico">
+               {textos.posicaoCabecalho(instanteFormatado)}
+             </span>
+           </div>
+-        </div>
+-
+-        <nav className="nav-principal" aria-label={textos.nav.rotulo}>
+-          <ul className="nav-lista">
+-            <li className="nav-item">
+-              <a
+-                href="#conteudo"
+-                className="nav-link-atual"
+-                aria-current="page"
+-              >
+-                {textos.nav.visaoGeral}
+-              </a>
+-            </li>
+-            {textos.nav.futuras.map((secao) => (
+-              <li key={secao} className="nav-item nav-item-futuro">
+-                <span className="nav-nome-futuro">{secao}</span>{' '}
+-                <span className="nav-motivo-futuro">
+-                  {textos.nav.emEtapaPosterior}
+-                </span>
+-              </li>
+-            ))}
+-          </ul>
+-        </nav>
++        )}
+       </div>
+     </header>
+   );
+diff --git a/src/ui/CartaoAcordo.tsx b/src/ui/CartaoAcordo.tsx
+index 3676d15..7f62e91 100644
+--- a/src/ui/CartaoAcordo.tsx
++++ b/src/ui/CartaoAcordo.tsx
+@@ -1,7 +1,6 @@
+-import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react';
++import { Component, lazy, Suspense } from 'react';
+ import type { ReactNode } from 'react';
+ import { Dialog } from '@base-ui/react/dialog';
+-import { FileText } from 'lucide-react';
+ import { abertura } from '../gerado/abertura';
+ import { textos } from '../textos/pt-BR';
+ import { formatarInstante } from './formatos';
+@@ -28,110 +27,42 @@ class LimiteDocumento extends Component<
+ }
+ 
+ export interface CartaoAcordoProps {
+-  readonly aberto?: boolean;
+-  readonly onAlterarAberto?: (aberto: boolean) => void;
+-  readonly onAbrir?: (acionador: HTMLButtonElement) => void;
++  readonly aberto: boolean;
++  readonly onAlterarAberto: (aberto: boolean) => void;
+ }
+ 
+ export default function CartaoAcordo({
+   aberto,
+   onAlterarAberto,
+-  onAbrir,
+ }: CartaoAcordoProps) {
+-  const [abertoLocal, setAbertoLocal] = useState(false);
+-  const acionadorLocalRef = useRef<HTMLButtonElement | null>(null);
+-  const estavaAbertoLocalRef = useRef(false);
+-
+-  const controlado = aberto !== undefined && onAlterarAberto !== undefined;
+-  const estaAberto =
+-    aberto !== undefined && onAlterarAberto !== undefined
+-      ? aberto
+-      : abertoLocal;
+-
+-  const alterarAbertura = (proximoAberto: boolean): void => {
+-    if (aberto !== undefined && onAlterarAberto !== undefined) {
+-      onAlterarAberto(proximoAberto);
+-    } else {
+-      setAbertoLocal(proximoAberto);
+-    }
+-  };
+-
+-  useEffect(() => {
+-    if (controlado) {
+-      return;
+-    }
+-    const estavaAberto = estavaAbertoLocalRef.current;
+-    estavaAbertoLocalRef.current = abertoLocal;
+-    if (estavaAberto && !abertoLocal) {
+-      const alvo = acionadorLocalRef.current;
+-      if (alvo !== null && alvo.isConnected) {
+-        alvo.focus();
+-      }
+-    }
+-  }, [abertoLocal, controlado]);
+-
+-  const abrirPeloCartao = (acionador: HTMLButtonElement): void => {
+-    if (onAbrir !== undefined) {
+-      onAbrir(acionador);
+-      return;
+-    }
+-    acionadorLocalRef.current = acionador;
+-    alterarAbertura(true);
+-  };
+-
+   const disponibilidadeFormatada = formatarInstante(
+     abertura.documento.disponivelEm,
+   );
+ 
+   return (
+-    <section className="cartao cartao-acordo" aria-labelledby="titulo-acordo">
+-      <div className="cartao-acordo-corpo">
+-        <span className="referencia">{abertura.acordo} · E00</span>
+-        <h2 id="titulo-acordo">{textos.cartao}</h2>
+-        <p>{textos.descricao}</p>
+-        <p className="origem">{textos.origemAcordo(abertura.versao)}</p>
+-      </div>
+-
+-      <button
+-        type="button"
+-        className="botao secundario"
+-        aria-haspopup="dialog"
+-        aria-expanded={estaAberto}
+-        onClick={(evento) => abrirPeloCartao(evento.currentTarget)}
+-      >
+-        <FileText
+-          aria-hidden="true"
+-          focusable="false"
+-          size={18}
+-          strokeWidth={1.75}
+-        />
+-        <span>{textos.abrir}</span>
+-      </button>
+-
+-      <Dialog.Root open={estaAberto} onOpenChange={alterarAbertura}>
+-        <Dialog.Portal>
+-          <Dialog.Backdrop className="fundo-detalhe" />
+-          <Dialog.Popup className="detalhe">
+-            <header className="titulo-detalhe">
+-              <div>
+-                <p className="rotulo">{textos.sintetico} · D01</p>
+-                <Dialog.Title>{textos.detalhe}</Dialog.Title>
+-              </div>
+-              <Dialog.Close className="botao secundario">
+-                {textos.fechar}
+-              </Dialog.Close>
+-            </header>
+-            <Dialog.Description>
+-              {textos.disponibilidadeAcordo(disponibilidadeFormatada)}
+-            </Dialog.Description>
+-            <LimiteDocumento>
+-              <Suspense fallback={<p aria-live="polite">{textos.carregando}</p>}>
+-                <Documento />
+-              </Suspense>
+-            </LimiteDocumento>
+-          </Dialog.Popup>
+-        </Dialog.Portal>
+-      </Dialog.Root>
+-    </section>
++    <Dialog.Root open={aberto} onOpenChange={onAlterarAberto}>
++      <Dialog.Portal>
++        <Dialog.Backdrop className="fundo-detalhe" />
++        <Dialog.Popup className="detalhe">
++          <header className="titulo-detalhe">
++            <div>
++              <p className="rotulo">{textos.sintetico} · D01</p>
++              <Dialog.Title>{textos.detalhe}</Dialog.Title>
++            </div>
++            <Dialog.Close className="botao secundario">
++              {textos.fechar}
++            </Dialog.Close>
++          </header>
++          <Dialog.Description>
++            {textos.disponibilidadeAcordo(disponibilidadeFormatada)}
++          </Dialog.Description>
++          <LimiteDocumento>
++            <Suspense fallback={<p aria-live="polite">{textos.carregando}</p>}>
++              <Documento />
++            </Suspense>
++          </LimiteDocumento>
++        </Dialog.Popup>
++      </Dialog.Portal>
++    </Dialog.Root>
+   );
+ }
+diff --git a/src/ui/CartoesAssunto.tsx b/src/ui/CartoesAssunto.tsx
+index 5d3019e..b7d7306 100644
+--- a/src/ui/CartoesAssunto.tsx
++++ b/src/ui/CartoesAssunto.tsx
+@@ -1,6 +1,5 @@
+ import type { LucideIcon } from 'lucide-react';
+ import {
+-  Bookmark,
+   Check,
+   ClipboardList,
+   Clock,
+@@ -25,7 +24,7 @@ import type {
+   EstadoTransicaoCanonico,
+   ProcedimentoHidricoCanonico,
+ } from '../dominio/tipos';
+-import type { Foco } from '../replay/navegacao';
++import type { AssuntoId } from '../telas/useJornada';
+ import { textos } from '../textos/pt-BR';
+ import {
+   calcularPercentualRecebido,
+@@ -42,7 +41,9 @@ interface VisualEstado {
+   readonly Icone: LucideIcon;
+ }
+ 
+-const visualStatusAgua: Readonly<Record<StatusBlocoAguaProjecao, VisualEstado>> = {
++const visualStatusAgua: Readonly<
++  Record<StatusBlocoAguaProjecao, VisualEstado>
++> = {
+   within_rule: { tom: 'success', Icone: Check },
+   above_rule: { tom: 'danger', Icone: ShieldAlert },
+   insufficient_evidence: { tom: 'warning', Icone: FileWarning },
+@@ -73,7 +74,9 @@ const visualStatusFinanceiro: Readonly<
+   benefit_received: { tom: 'success', Icone: Check },
+ };
+ 
+-const visualTransicao: Readonly<Record<EstadoTransicaoCanonico, VisualEstado>> = {
++const visualTransicao: Readonly<
++  Record<EstadoTransicaoCanonico, VisualEstado>
++> = {
+   not_announced: { tom: 'neutral', Icone: Minus },
+   conditions_not_attested: { tom: 'warning', Icone: FileWarning },
+ };
+@@ -90,7 +93,7 @@ function SeloEstado({ rotulo, visual }: SeloEstadoProps) {
+       <Icone
+         aria-hidden="true"
+         focusable="false"
+-        size={16}
++        size={15}
+         strokeWidth={1.75}
+         className="selo-icone"
+       />
+@@ -99,31 +102,6 @@ function SeloEstado({ rotulo, visual }: SeloEstadoProps) {
+   );
+ }
+ 
+-interface BotaoDestacarProps {
+-  readonly titulo: string;
+-  readonly ativo: boolean;
+-  readonly onAlternar: () => void;
+-}
+-
+-function BotaoDestacar({ titulo, ativo, onAlternar }: BotaoDestacarProps) {
+-  return (
+-    <button
+-      type="button"
+-      className={ativo ? 'botao-destacar ativo' : 'botao-destacar'}
+-      aria-pressed={ativo}
+-      onClick={onAlternar}
+-    >
+-      <Bookmark
+-        aria-hidden="true"
+-        focusable="false"
+-        size={16}
+-        strokeWidth={1.75}
+-      />
+-      <span>{textos.cartoes.destacar(titulo)}</span>
+-    </button>
+-  );
+-}
+-
+ interface BlocoAguaProps {
+   readonly idTitulo: string;
+   readonly titulo: string;
+@@ -150,21 +128,7 @@ function BlocoAgua({ idTitulo, titulo, bloco }: BlocoAguaProps) {
+   );
+ }
+ 
+-export interface CartoesAssuntoProps {
+-  readonly projecao: ProjecaoCaso;
+-  readonly focoAtual: Foco | null;
+-  readonly onFocar: (foco: Foco | null) => void;
+-}
+-
+-export default function CartoesAssunto({
+-  projecao,
+-  focoAtual,
+-  onFocar,
+-}: CartoesAssuntoProps) {
+-  const alternarFoco = (foco: Foco): void => {
+-    onFocar(focoAtual === foco ? null : foco);
+-  };
+-
++function CartaoAgua({ projecao }: { readonly projecao: ProjecaoCaso }) {
+   const { water } = projecao;
+   const diasObservadosTotal =
+     water.normal.observed_days + water.alert.observed_days;
+@@ -175,242 +139,277 @@ export default function CartoesAssunto({
+       ? textos.cartoes.agua.desconhecido
+       : formatarVolume(water.full_month_total_m3);
+ 
++  return (
++    <section className="cartao-assunto" aria-labelledby="titulo-agua">
++      <div className="cartao-cabecalho">
++        <h2 id="titulo-agua">{textos.cartoes.agua.titulo}</h2>
++      </div>
++
++      <div className="blocos-agua">
++        <BlocoAgua
++          idTitulo="titulo-agua-normal"
++          titulo={textos.cartoes.agua.periodoNormal}
++          bloco={water.normal}
++        />
++        <BlocoAgua
++          idTitulo="titulo-agua-alerta"
++          titulo={textos.cartoes.agua.janelaAlerta}
++          bloco={water.alert}
++        />
++      </div>
++
++      <div className="resumo-cartao">
++        <p className="linha-dado valor-numerico">
++          {textos.cartoes.agua.cobertura(
++            diasObservadosTotal,
++            diasEsperadosTotal,
++          )}
++        </p>
++        <p className="linha-dado valor-numerico">
++          {textos.cartoes.agua.volumeObservado(
++            formatarVolume(water.observed_total_m3),
++          )}
++        </p>
++        <p className="linha-dado valor-numerico">
++          {textos.cartoes.agua.totalCompleto(totalCompletoTexto)}
++        </p>
++        <div className="linha-selo">
++          <span className="prefixo-selo">
++            {textos.cartoes.agua.procedimentoPrefixo}
++          </span>{' '}
++          <SeloEstado
++            rotulo={textos.procedimentoAgua[projecao.water_procedure]}
++            visual={visualProcedimentoAgua[projecao.water_procedure]}
++          />
++        </div>
++      </div>
++    </section>
++  );
++}
++
++function CartaoAporte({ projecao }: { readonly projecao: ProjecaoCaso }) {
+   const percentualRecebido = calcularPercentualRecebido(
+     projecao.benefit_received,
+     projecao.benefit_due,
+   );
+   const percentualFormatado = formatarPercentual(percentualRecebido);
+ 
+-  const visualPrazoRecomposicao: VisualEstado = projecao.replenishment_overdue
+-    ? { tom: 'danger', Icone: ShieldAlert }
+-    : { tom: 'info', Icone: Clock };
+-
+-  const aguaEmFoco = focoAtual === 'agua';
+-  const aporteEmFoco = focoAtual === 'aporte';
+-  const garantiaEmFoco = focoAtual === 'garantia';
+-  const transicaoEmFoco = focoAtual === 'transicao';
+-
+   return (
+-    <div className="grade-assuntos">
+-      {/* 1. Água da rede */}
+-      <section
+-        className="cartao-assunto"
+-        aria-labelledby="titulo-agua"
+-        data-foco={aguaEmFoco ? 'true' : undefined}
+-      >
+-        <div className="cartao-cabecalho">
+-          <h2 id="titulo-agua">{textos.cartoes.agua.titulo}</h2>
+-          <BotaoDestacar
+-            titulo={textos.cartoes.agua.titulo}
+-            ativo={aguaEmFoco}
+-            onAlternar={() => alternarFoco('agua')}
+-          />
+-        </div>
++    <section className="cartao-assunto" aria-labelledby="titulo-aporte">
++      <div className="cartao-cabecalho">
++        <h2 id="titulo-aporte">{textos.cartoes.aporte.titulo}</h2>
++        <SeloEstado
++          rotulo={textos.statusFinanceiro[projecao.financial_status]}
++          visual={visualStatusFinanceiro[projecao.financial_status]}
++        />
++      </div>
+ 
+-        <div className="blocos-agua">
+-          <BlocoAgua
+-            idTitulo="titulo-agua-normal"
+-            titulo={textos.cartoes.agua.periodoNormal}
+-            bloco={water.normal}
+-          />
+-          <BlocoAgua
+-            idTitulo="titulo-agua-alerta"
+-            titulo={textos.cartoes.agua.janelaAlerta}
+-            bloco={water.alert}
+-          />
+-        </div>
++      <div className="resumo-cartao">
++        <p className="linha-dado valor-numerico">
++          {textos.cartoes.aporte.recebido(
++            formatarDinheiro(projecao.benefit_received),
++            formatarDinheiro(projecao.benefit_due),
++          )}
++        </p>
+ 
+-        <div className="resumo-cartao">
+-          <p className="linha-dado valor-numerico">
+-            {textos.cartoes.agua.cobertura(
+-              diasObservadosTotal,
+-              diasEsperadosTotal,
+-            )}
+-          </p>
+-          <p className="linha-dado valor-numerico">
+-            {textos.cartoes.agua.volumeObservado(
+-              formatarVolume(water.observed_total_m3),
+-            )}
+-          </p>
+-          <p className="linha-dado valor-numerico">
+-            {textos.cartoes.agua.totalCompleto(totalCompletoTexto)}
+-          </p>
+-          <div className="linha-selo">
+-            <span className="prefixo-selo">
+-              {textos.cartoes.agua.procedimentoPrefixo}
++        <div className="medidor-bloco">
++          <div className="medidor-cabecalho">
++            <span className="medidor-rotulo">
++              {textos.cartoes.aporte.medidorNome}
+             </span>{' '}
+-            <SeloEstado
+-              rotulo={textos.procedimentoAgua[projecao.water_procedure]}
+-              visual={visualProcedimentoAgua[projecao.water_procedure]}
++            <span className="medidor-percentual valor-numerico">
++              {percentualFormatado}
++            </span>
++          </div>
++          <div
++            role="meter"
++            aria-label={textos.cartoes.aporte.medidorNome}
++            aria-valuemin={0}
++            aria-valuemax={100}
++            aria-valuenow={percentualRecebido}
++            aria-valuetext={percentualFormatado}
++            className="medidor-trilha"
++          >
++            <div
++              className="medidor-preenchimento"
++              style={{
++                width: `${Math.min(100, Math.max(0, percentualRecebido))}%`,
++              }}
+             />
+           </div>
+         </div>
+-      </section>
+ 
+-      {/* 2. Aporte comunitário */}
+-      <section
+-        className="cartao-assunto"
+-        aria-labelledby="titulo-aporte"
+-        data-foco={aporteEmFoco ? 'true' : undefined}
+-      >
+-        <div className="cartao-cabecalho">
+-          <h2 id="titulo-aporte">{textos.cartoes.aporte.titulo}</h2>
+-          <BotaoDestacar
+-            titulo={textos.cartoes.aporte.titulo}
+-            ativo={aporteEmFoco}
+-            onAlternar={() => alternarFoco('aporte')}
+-          />
+-        </div>
+-
+-        <div className="estado-principal-cartao">
+-          <SeloEstado
+-            rotulo={textos.statusFinanceiro[projecao.financial_status]}
+-            visual={visualStatusFinanceiro[projecao.financial_status]}
+-          />
+-        </div>
++        <p className="linha-dado valor-numerico">
++          {textos.cartoes.aporte.aindaDevido(
++            formatarDinheiro(projecao.benefit_open),
++          )}
++        </p>
+ 
+-        <div className="resumo-cartao">
++        {projecao.draw_pending > 0 && (
+           <p className="linha-dado valor-numerico">
+-            {textos.cartoes.aporte.recebido(
+-              formatarDinheiro(projecao.benefit_received),
+-              formatarDinheiro(projecao.benefit_due),
++            {textos.cartoes.aporte.pedidoEmCurso(
++              formatarDinheiro(projecao.draw_pending),
+             )}
+           </p>
++        )}
+ 
+-          <div className="medidor-bloco">
+-            <div className="medidor-cabecalho">
+-              <span className="medidor-rotulo">
+-                {textos.cartoes.aporte.medidorNome}
+-              </span>{' '}
+-              <span className="medidor-percentual valor-numerico">
+-                {percentualFormatado}
+-              </span>
+-            </div>
+-            <div
+-              role="meter"
+-              aria-label={textos.cartoes.aporte.medidorNome}
+-              aria-valuemin={0}
+-              aria-valuemax={100}
+-              aria-valuenow={percentualRecebido}
+-              aria-valuetext={percentualFormatado}
+-              className="medidor-trilha"
+-            >
+-              <div
+-                className="medidor-preenchimento"
+-                style={{ width: `${Math.min(100, Math.max(0, percentualRecebido))}%` }}
+-              />
+-            </div>
+-          </div>
+-
++        {projecao.payment_in_reconciliation > 0 && (
+           <p className="linha-dado valor-numerico">
+-            {textos.cartoes.aporte.aindaDevido(
+-              formatarDinheiro(projecao.benefit_open),
++            {textos.cartoes.aporte.emConciliacao(
++              formatarDinheiro(projecao.payment_in_reconciliation),
+             )}
+           </p>
++        )}
++      </div>
++    </section>
++  );
++}
+ 
+-          {projecao.draw_pending > 0 && (
+-            <p className="linha-dado valor-numerico">
+-              {textos.cartoes.aporte.pedidoEmCurso(
+-                formatarDinheiro(projecao.draw_pending),
+-              )}
+-            </p>
+-          )}
++function CartaoGarantia({ projecao }: { readonly projecao: ProjecaoCaso }) {
++  const visualPrazoRecomposicao: VisualEstado = projecao.replenishment_overdue
++    ? { tom: 'danger', Icone: ShieldAlert }
++    : { tom: 'info', Icone: Clock };
+ 
+-          {projecao.payment_in_reconciliation > 0 && (
+-            <p className="linha-dado valor-numerico">
+-              {textos.cartoes.aporte.emConciliacao(
+-                formatarDinheiro(projecao.payment_in_reconciliation),
+-              )}
+-            </p>
+-          )}
+-        </div>
+-      </section>
++  return (
++    <section className="cartao-assunto" aria-labelledby="titulo-garantia">
++      <div className="cartao-cabecalho">
++        <h2 id="titulo-garantia">{textos.cartoes.garantia.titulo}</h2>
++      </div>
+ 
+-      {/* 3. Garantia */}
+-      <section
+-        className="cartao-assunto"
+-        aria-labelledby="titulo-garantia"
+-        data-foco={garantiaEmFoco ? 'true' : undefined}
+-      >
+-        <div className="cartao-cabecalho">
+-          <h2 id="titulo-garantia">{textos.cartoes.garantia.titulo}</h2>
+-          <BotaoDestacar
+-            titulo={textos.cartoes.garantia.titulo}
+-            ativo={garantiaEmFoco}
+-            onAlternar={() => alternarFoco('garantia')}
+-          />
+-        </div>
++      <div className="resumo-cartao">
++        <p className="linha-dado valor-numerico">
++          {textos.cartoes.garantia.saldo(
++            formatarDinheiro(projecao.guarantee_remaining),
++          )}
++        </p>
++        <p className="linha-dado valor-numerico">
++          {textos.cartoes.garantia.exposicao(
++            formatarDinheiro(projecao.financial_exposure_for_new_draw),
++          )}
++        </p>
+ 
+-        <div className="resumo-cartao">
+-          <p className="linha-dado valor-numerico">
+-            {textos.cartoes.garantia.saldo(
+-              formatarDinheiro(projecao.guarantee_remaining),
+-            )}
+-          </p>
++        {projecao.guarantee_replenishment_due > 0 && (
+           <p className="linha-dado valor-numerico">
+-            {textos.cartoes.garantia.exposicao(
+-              formatarDinheiro(projecao.financial_exposure_for_new_draw),
++            {textos.cartoes.garantia.recomposicaoDevida(
++              formatarDinheiro(projecao.guarantee_replenishment_due),
+             )}
+           </p>
++        )}
+ 
+-          {projecao.guarantee_replenishment_due > 0 && (
+-            <p className="linha-dado valor-numerico">
+-              {textos.cartoes.garantia.recomposicaoDevida(
+-                formatarDinheiro(projecao.guarantee_replenishment_due),
+-              )}
+-            </p>
+-          )}
+-
+-          {projecao.replenishment_deadline !== null && (
+-            <div className="linha-selo">
+-              <span className="valor-numerico">
+-                {textos.cartoes.garantia.prazoRecomposicao(
+-                  formatarInstante(projecao.replenishment_deadline),
+-                )}
+-              </span>{' '}
+-              <SeloEstado
+-                rotulo={
+-                  projecao.replenishment_overdue
+-                    ? textos.cartoes.garantia.vencido
+-                    : textos.cartoes.garantia.noPrazo
+-                }
+-                visual={visualPrazoRecomposicao}
+-              />
+-            </div>
+-          )}
+-        </div>
+-      </section>
+-
+-      {/* 4. Continuidade */}
+-      <section
+-        className="cartao-assunto"
+-        aria-labelledby="titulo-transicao"
+-        data-foco={transicaoEmFoco ? 'true' : undefined}
+-      >
+-        <div className="cartao-cabecalho">
+-          <h2 id="titulo-transicao">{textos.cartoes.continuidade.titulo}</h2>
+-          <BotaoDestacar
+-            titulo={textos.cartoes.continuidade.titulo}
+-            ativo={transicaoEmFoco}
+-            onAlternar={() => alternarFoco('transicao')}
+-          />
+-        </div>
+-
+-        <div className="resumo-cartao">
++        {projecao.replenishment_deadline !== null && (
+           <div className="linha-selo">
+-            <span className="prefixo-selo">
+-              {textos.cartoes.continuidade.transicaoPrefixo}
++            <span className="valor-numerico">
++              {textos.cartoes.garantia.prazoRecomposicao(
++                formatarInstante(projecao.replenishment_deadline),
++              )}
+             </span>{' '}
+             <SeloEstado
+-              rotulo={textos.transicao[projecao.transition]}
+-              visual={visualTransicao[projecao.transition]}
++              rotulo={
++                projecao.replenishment_overdue
++                  ? textos.cartoes.garantia.vencido
++                  : textos.cartoes.garantia.noPrazo
++              }
++              visual={visualPrazoRecomposicao}
+             />
+           </div>
+-          <p className="linha-dado">
+-            {textos.cartoes.continuidade.devedorVigente(projecao.debtor)}
+-          </p>
++        )}
++      </div>
++    </section>
++  );
++}
++
++function CartaoContinuidade({ projecao }: { readonly projecao: ProjecaoCaso }) {
++  return (
++    <section className="cartao-assunto" aria-labelledby="titulo-transicao">
++      <div className="cartao-cabecalho">
++        <h2 id="titulo-transicao">{textos.cartoes.continuidade.titulo}</h2>
++      </div>
++
++      <div className="resumo-cartao">
++        <div className="linha-selo">
++          <span className="prefixo-selo">
++            {textos.cartoes.continuidade.transicaoPrefixo}
++          </span>{' '}
++          <SeloEstado
++            rotulo={textos.transicao[projecao.transition]}
++            visual={visualTransicao[projecao.transition]}
++          />
+         </div>
+-      </section>
++        <p className="linha-dado">
++          {textos.cartoes.continuidade.devedorVigente(projecao.debtor)}
++        </p>
++      </div>
++    </section>
++  );
++}
++
++export interface CartoesAssuntoProps {
++  readonly assuntos: readonly AssuntoId[];
++  readonly projecao: ProjecaoCaso | null;
++}
++
++export default function CartoesAssunto({
++  assuntos,
++  projecao,
++}: CartoesAssuntoProps) {
++  if (projecao === null) {
++    return (
++      <div className="grade-assuntos">
++        {assuntos.map((assunto) => {
++          if (assunto === 'agua') {
++            return (
++              <section
++                key="agua"
++                className="cartao-assunto"
++                aria-labelledby="titulo-agua"
++              >
++                <div className="cartao-cabecalho">
++                  <h2 id="titulo-agua">{textos.cartoes.agua.titulo}</h2>
++                </div>
++                <p className="descricao-obrigacao">
++                  {textos.jornada.obrigacoesInicio.agua}
++                </p>
++              </section>
++            );
++          }
++          if (assunto === 'aporte') {
++            return (
++              <section
++                key="aporte"
++                className="cartao-assunto"
++                aria-labelledby="titulo-aporte"
++              >
++                <div className="cartao-cabecalho">
++                  <h2 id="titulo-aporte">{textos.cartoes.aporte.titulo}</h2>
++                </div>
++                <p className="descricao-obrigacao">
++                  {textos.jornada.obrigacoesInicio.aporte}
++                </p>
++              </section>
++            );
++          }
++          return null;
++        })}
++      </div>
++    );
++  }
++
++  return (
++    <div className="grade-assuntos">
++      {assuntos.map((assunto) => {
++        switch (assunto) {
++          case 'agua':
++            return <CartaoAgua key="agua" projecao={projecao} />;
++          case 'aporte':
++            return <CartaoAporte key="aporte" projecao={projecao} />;
++          case 'garantia':
++            return <CartaoGarantia key="garantia" projecao={projecao} />;
++          case 'transicao':
++            return <CartaoContinuidade key="transicao" projecao={projecao} />;
++          default:
++            return null;
++        }
++      })}
+     </div>
+   );
+ }
+diff --git a/src/ui/ControlesHistoria.tsx b/src/ui/ControlesHistoria.tsx
+index 3b45944..206cd76 100644
+--- a/src/ui/ControlesHistoria.tsx
++++ b/src/ui/ControlesHistoria.tsx
+@@ -1,60 +1,112 @@
+-import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react';
++import { ArrowLeft, ArrowRight, FileText, RotateCcw } from 'lucide-react';
++import type { TelaJornada } from '../telas/useJornada';
+ import { textos } from '../textos/pt-BR';
+ 
+ export interface ControlesHistoriaProps {
+-  readonly ehPrimeiro: boolean;
+-  readonly ehUltimo: boolean;
++  readonly tela: TelaJornada;
++  readonly acordoAberto: boolean;
+   readonly onAvancar: () => void;
+   readonly onVoltar: () => void;
+   readonly onReiniciar: () => void;
++  readonly onAbrirAcordo: (acionador: HTMLButtonElement) => void;
+ }
+ 
+ export default function ControlesHistoria({
+-  ehPrimeiro,
+-  ehUltimo,
++  tela,
++  acordoAberto,
+   onAvancar,
+   onVoltar,
+   onReiniciar,
++  onAbrirAcordo,
+ }: ControlesHistoriaProps) {
+   return (
+-    <div className="controles-bloco">
+-      <div
+-        className="controles-historia"
+-        role="group"
+-        aria-label={textos.controles.regiao}
+-      >
+-        <button
+-          type="button"
+-          className="botao"
+-          onClick={onAvancar}
+-          disabled={ehUltimo}
+-        >
+-          <span>{textos.controles.avancar}</span>
+-          <ArrowRight aria-hidden="true" focusable="false" size={18} strokeWidth={1.75} />
+-        </button>
++    <div
++      className="controles-jornada"
++      role="group"
++      aria-label={textos.controles.regiao}
++    >
++      {tela === 'inicio' && (
++        <>
++          <button type="button" className="botao" onClick={onAvancar}>
++            <span>{textos.controles.comecarCaso}</span>
++            <ArrowRight
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++          </button>
+ 
+-        <button
+-          type="button"
+-          className="botao secundario"
+-          onClick={onVoltar}
+-          disabled={ehPrimeiro}
+-        >
+-          <ArrowLeft aria-hidden="true" focusable="false" size={18} strokeWidth={1.75} />
+-          <span>{textos.controles.voltar}</span>
+-        </button>
++          <button
++            type="button"
++            className="botao secundario"
++            aria-haspopup="dialog"
++            aria-expanded={acordoAberto}
++            onClick={(evento) => onAbrirAcordo(evento.currentTarget)}
++          >
++            <FileText
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++            <span>{textos.controles.lerAcordo}</span>
++          </button>
++        </>
++      )}
++
++      {tela === 'evento' && (
++        <>
++          <button type="button" className="botao" onClick={onAvancar}>
++            <span>{textos.controles.avancar}</span>
++            <ArrowRight
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++          </button>
+ 
+-        <button
+-          type="button"
+-          className="botao secundario"
+-          onClick={onReiniciar}
+-        >
+-          <RotateCcw aria-hidden="true" focusable="false" size={18} strokeWidth={1.75} />
++          <button
++            type="button"
++            className="botao secundario"
++            onClick={onVoltar}
++          >
++            <ArrowLeft
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++            <span>{textos.controles.voltar}</span>
++          </button>
++
++          <button
++            type="button"
++            className="botao secundario"
++            onClick={onReiniciar}
++          >
++            <RotateCcw
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++            <span>{textos.controles.reiniciar}</span>
++          </button>
++        </>
++      )}
++
++      {tela === 'conclusao' && (
++        <button type="button" className="botao" onClick={onReiniciar}>
++          <RotateCcw
++            aria-hidden="true"
++            focusable="false"
++            size={18}
++            strokeWidth={1.75}
++          />
+           <span>{textos.controles.reiniciar}</span>
+         </button>
+-      </div>
+-
+-      {ehUltimo && (
+-        <p className="fim-historia">{textos.controles.fimDaHistoria}</p>
+       )}
+     </div>
+   );
+diff --git b/src/ui/GuiaAnalista.tsx b/src/ui/GuiaAnalista.tsx
+new file mode 100644
+index 0000000..3bb9f90
+--- /dev/null
++++ b/src/ui/GuiaAnalista.tsx
+@@ -0,0 +1,54 @@
++import { textos } from '../textos/pt-BR';
++
++export interface GuiaAnalistaProps {
++  readonly fala: string;
++}
++
++export default function GuiaAnalista({ fala }: GuiaAnalistaProps) {
++  return (
++    <section
++      className="guia-analista"
++      aria-labelledby="titulo-guia-analista"
++    >
++      <div className="guia-cabecalho">
++        <svg
++          className="guia-retrato"
++          viewBox="0 0 64 64"
++          width={56}
++          height={56}
++          role="img"
++          aria-label={textos.jornada.analista.retratoAlt}
++          focusable="false"
++        >
++          <rect
++            x={2}
++            y={2}
++            width={60}
++            height={60}
++            rx={14}
++            className="guia-retrato-fundo"
++          />
++          <rect
++            x={6}
++            y={6}
++            width={52}
++            height={52}
++            rx={10}
++            className="guia-retrato-moldura"
++          />
++          <path d="M 18 21 V 43 H 30" className="guia-retrato-traco" />
++          <path d="M 35 43 V 21 L 46 43 V 21" className="guia-retrato-traco" />
++        </svg>
++
++        <div className="guia-identidade">
++          <p className="guia-nome">{textos.jornada.analista.nome}</p>
++          <h2 id="titulo-guia-analista" className="guia-cargo">
++            {textos.jornada.analista.cargo}
++          </h2>
++        </div>
++      </div>
++
++      <p className="guia-fala">{fala}</p>
++    </section>
++  );
++}
+diff --git b/src/ui/ProgressoJornada.tsx b/src/ui/ProgressoJornada.tsx
+new file mode 100644
+index 0000000..664bbd4
+--- /dev/null
++++ b/src/ui/ProgressoJornada.tsx
+@@ -0,0 +1,54 @@
++import { textos } from '../textos/pt-BR';
++import type { EtapaJornada } from '../textos/pt-BR';
++
++const ETAPAS: readonly EtapaJornada[] = [1, 2, 3, 4, 5, 6, 7];
++
++export interface ProgressoJornadaProps {
++  readonly etapaAtual: EtapaJornada;
++  readonly maiorEtapaVisitada: EtapaJornada;
++  readonly onIrParaEtapa: (etapa: EtapaJornada) => void;
++}
++
++export default function ProgressoJornada({
++  etapaAtual,
++  maiorEtapaVisitada,
++  onIrParaEtapa,
++}: ProgressoJornadaProps) {
++  return (
++    <nav
++      className="progresso-jornada"
++      aria-label={textos.jornada.progressoRegiao}
++    >
++      <ol className="lista-etapas">
++        {ETAPAS.map((numero) => {
++          const ehAtual = numero === etapaAtual;
++          const visitada = numero <= maiorEtapaVisitada;
++          const nome = textos.jornada.etapas[numero].nome;
++
++          return (
++            <li key={numero} className="item-etapa">
++              {visitada ? (
++                <button
++                  type="button"
++                  className={
++                    ehAtual ? 'etapa-botao atual' : 'etapa-botao visitada'
++                  }
++                  aria-current={ehAtual ? 'step' : undefined}
++                  onClick={() => onIrParaEtapa(numero)}
++                >
++                  <span className="etapa-marcador" aria-hidden="true" />
++                  <span className="etapa-nome">{nome}</span>
++                </button>
++              ) : (
++                <span className="etapa-futura">
++                  <span className="etapa-marcador" aria-hidden="true" />
++                  <span className="etapa-nome">{nome}</span>
++                </span>
++              )}
++            </li>
++          );
++        })}
++      </ol>
++    </nav>
++  );
++}

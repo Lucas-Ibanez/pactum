@@ -1,0 +1,301 @@
+{
+  "runId": "T-013-5c5e4f52-713c-46bc-bab8-db4d666c47a3",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-013",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 266645,
+    "output_tokens": 96295,
+    "thinking_tokens": 48501,
+    "cache_read_tokens": 3510464,
+    "total_tokens": 362940
+  },
+  "turnos": 4,
+  "duracaoMs": 860465,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 75,
+  "ferramentasNegadas": [],
+  "invocacoes": 23,
+  "diff": [
+    {
+      "path": "src/App.tsx",
+      "tipo": "alterado",
+      "antes": "05e45d0c0779388400f854e3727d9ba2ea6bdfb0e91252da4b8b07d54a96181d",
+      "depois": "da2007c778ee3ad4a6af80d9780c00c28845a59b13fb0c81c036d57ae3f1be80"
+    },
+    {
+      "path": "src/cena/CampusIsometrico.tsx",
+      "tipo": "alterado",
+      "antes": "c8671ba6914c53c8ce56a639841a743ac2978cfefe53f09779474d8fdedab9d3",
+      "depois": "7c9e48d11cbd800ba66c442a36fe1b401ef2965996275148adaf1e5285491320"
+    },
+    {
+      "path": "src/cena/Palco.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "081c4484f859af6ebefe87bdcad2bc5a4b7ca77b6166f4303afd057b7917ff33"
+    },
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "dd3d6998fa60d996a2e4355f51d0c4836624357fe54d907c1af0064087a751b9",
+      "depois": "4b046804ca7757a966261b1ad5b9de4f67aac32fb11a2cbdf617fb2ea01cb8df"
+    },
+    {
+      "path": "src/telas/Jornada.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "bb0262906fa0d2ffb3b746156d1001e8b3a28d33c29441d0c60438465f92bf1b"
+    },
+    {
+      "path": "src/telas/useJornada.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "d73d746d9b6edd8ad5f1d2fdc94302f00756cb4c0249c3b9f6149d3af05630bd"
+    },
+    {
+      "path": "src/textos/pt-BR.ts",
+      "tipo": "alterado",
+      "antes": "8b2a4bcdff2b83903ef1249ccfb823e82b71cae8ce629d3c5a82e81804d613eb",
+      "depois": "fbc42a310cef538993ae43af6abb5542bebcd0ce9fa23fde8a26d7edce844a6a"
+    },
+    {
+      "path": "src/ui/Cabecalho.tsx",
+      "tipo": "alterado",
+      "antes": "693cf506b50463df068d89d34e4018838daeb874a4820b789ddf1bd7cdac58f3",
+      "depois": "bbe46b9f9479cfdfa1cb913be98a3a33229c68ddaa0747583a32f8bb44d0b168"
+    },
+    {
+      "path": "src/ui/CartaoAcordo.tsx",
+      "tipo": "alterado",
+      "antes": "7340f8483d05c09d01c18ed4778c12cf2486d8a2b992256cf70b885eda7e972a",
+      "depois": "64206ced1ff6107a6ffb217067910ad0b02c21c20d2f05af449054c128c95395"
+    },
+    {
+      "path": "src/ui/CartoesAssunto.tsx",
+      "tipo": "alterado",
+      "antes": "465f0c0173957451c31e95778fc395b000b70ca67dfccac5f7bebd9626aae942",
+      "depois": "047c961750c111242bbb6897c564f32a71afa46d464b546ce43a9c87bc59db6e"
+    },
+    {
+      "path": "src/ui/ControlesHistoria.tsx",
+      "tipo": "alterado",
+      "antes": "63a784227f6c1056c951ee3ed76381c267196627553150c16eb6babb604daf08",
+      "depois": "d0a053b2678f97775bc72f19d305d4f41f590b88e5f027e1a1ef738eb93fe16a"
+    },
+    {
+      "path": "src/ui/GuiaAnalista.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "01854cd80d8209ff4045361178c88b91bb5ab04a9a853c99e1399c3aa7ad2ba0"
+    },
+    {
+      "path": "src/ui/ProgressoJornada.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "4ebd33b90707788aac09017c4defdccde295ff0b71240ab520782a906fe2747d"
+    }
+  ],
+  "escritaAntes": {
+    "src/App.tsx": {
+      "tipo": "arquivo",
+      "bytes": 548,
+      "sha256": "05e45d0c0779388400f854e3727d9ba2ea6bdfb0e91252da4b8b07d54a96181d"
+    },
+    "src/telas/Jornada.tsx": null,
+    "src/telas/useJornada.ts": null,
+    "src/ui/GuiaAnalista.tsx": null,
+    "src/ui/ProgressoJornada.tsx": null,
+    "src/ui/Cabecalho.tsx": {
+      "tipo": "arquivo",
+      "bytes": 2038,
+      "sha256": "693cf506b50463df068d89d34e4018838daeb874a4820b789ddf1bd7cdac58f3"
+    },
+    "src/ui/ControlesHistoria.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1652,
+      "sha256": "63a784227f6c1056c951ee3ed76381c267196627553150c16eb6babb604daf08"
+    },
+    "src/ui/CartoesAssunto.tsx": {
+      "tipo": "arquivo",
+      "bytes": 13018,
+      "sha256": "465f0c0173957451c31e95778fc395b000b70ca67dfccac5f7bebd9626aae942"
+    },
+    "src/ui/CartaoAcordo.tsx": {
+      "tipo": "arquivo",
+      "bytes": 4113,
+      "sha256": "7340f8483d05c09d01c18ed4778c12cf2486d8a2b992256cf70b885eda7e972a"
+    },
+    "src/ui/formatos.ts": {
+      "tipo": "arquivo",
+      "bytes": 2225,
+      "sha256": "f1fa5f9df7c1060c5f597b6ae53bdd0b4de16547e222517dd1f80ba54ddec1a7"
+    },
+    "src/cena/Palco.tsx": null,
+    "src/cena/CampusIsometrico.tsx": {
+      "tipo": "arquivo",
+      "bytes": 13347,
+      "sha256": "c8671ba6914c53c8ce56a639841a743ac2978cfefe53f09779474d8fdedab9d3"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 8167,
+      "sha256": "8b2a4bcdff2b83903ef1249ccfb823e82b71cae8ce629d3c5a82e81804d613eb"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 29064,
+      "sha256": "dd3d6998fa60d996a2e4355f51d0c4836624357fe54d907c1af0064087a751b9"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-013-5c5e4f52-713c-46bc-bab8-db4d666c47a3/candidato.patch",
+    "sha256": "4f13b6d1aa2053d9099b6c9ad35ae09433981b92788c4efa56f26740df14da48"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Transformada a Visão geral em painel na jornada guiada tela a tela de sete etapas conduzida por Laura Narume, conforme API-JORNADA.md (incluindo Esclarecimentos v2.1) e T-013. Implementados useJornada, Jornada, Palco, GuiaAnalista (com retrato SVG provisório das iniciais LN em paths) e ProgressoJornada; adaptados Cabecalho, ControlesHistoria, CartoesAssunto, CartaoAcordo, CampusIsometrico, pt-BR.ts, App.tsx e app.css (somente computador, sem rolagem do documento em 1280x720, 1440x900 e 1920x1080, com rolagem contida na coluna direita rotulada). Nenhuma referência aos arquivos do painel antigo permanece nos módulos ativos. Decisões guiadas pelas skills marca-pactum, interface-pactum, cena-isometrica, vazamento-temporal, shadcn (adaptação Pactum), frontend-design (adaptação Pactum), motion-design (adaptação Pactum), vercel-composition-patterns (adaptação Pactum), vercel-react-view-transitions (adaptação Pactum) e apple-design (adaptação Pactum).",
+    "arquivos": [
+      "src/App.tsx",
+      "src/telas/Jornada.tsx",
+      "src/telas/useJornada.ts",
+      "src/ui/GuiaAnalista.tsx",
+      "src/ui/ProgressoJornada.tsx",
+      "src/ui/Cabecalho.tsx",
+      "src/ui/ControlesHistoria.tsx",
+      "src/ui/CartoesAssunto.tsx",
+      "src/ui/CartaoAcordo.tsx",
+      "src/cena/Palco.tsx",
+      "src/cena/CampusIsometrico.tsx",
+      "src/textos/pt-BR.ts",
+      "src/estilos/app.css"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Sem terminal neste workspace; o orquestrador executará `npm run portao` contra os e2e de T-012. Revisão estática conferiu TypeScript estrito sem any, imports válidos, zero cores literais, font-family sem espaço após dois-pontos e ausência de setState síncrono ou leitura de ref em render (src/telas/useJornada.ts:269-290, src/telas/Jornada.tsx:52-77)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "Etapas 1 a 7, títulos h1, nomes no progresso e 18 falas literais de Laura Narume em src/textos/pt-BR.ts:29-127; derivação por capituloDe + inicio/conclusao, URL (?v=2.0&tela=inicio|conclusao e escreverUrl), avisos iniciando pela frase v1, pushState/popstate, atalhos ArrowRight/ArrowLeft/Home com exclusões e região viva '<título>. <fala>' em src/telas/useJornada.ts:78-490 e src/telas/Jornada.tsx:89-108; retrato LN em formas SVG com role='img' e nome acessível em src/ui/GuiaAnalista.tsx:12-34; progresso com 7 itens, aria-current='step', visitadas como botões e futuras como span em src/ui/ProgressoJornada.tsx:16-49; palco com destaque por etapa (contorno e rótulo HTML UM-01 ou Acordo) e SVGs decorativos aria-hidden/focusable=false sem pinos interativos em src/cena/Palco.tsx:13-53 e src/cena/CampusIsometrico.tsx:354-525; controles por etapa e diálogo D01 na etapa 1 com retorno de foco em src/ui/ControlesHistoria.tsx:20-97, src/ui/CartaoAcordo.tsx:35-66 e src/telas/Jornada.tsx:52-70."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "Estado do caso projetado exclusivamente via reduzirNavegacao e projecaoDoCursor em src/telas/useJornada.ts:348-370,500-501; na etapa 1 projecao é null, cabeçalho omite Posição, acontecimento não é renderizado e CartoesAssunto exibe apenas as descrições das duas obrigações sem valores/status/datas de E00+ (src/telas/Jornada.tsx:79-83,130, src/ui/CartoesAssunto.tsx:346-384); na etapa 7 projeta E14 nos quatro cartões mantendo 'No prazo' (src/telas/useJornada.ts:51-54,75, src/ui/CartoesAssunto.tsx:287-305); apenas a fala do passo atual é renderizada no DOM (src/ui/GuiaAnalista.tsx:43), atendendo à skill vazamento-temporal."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Ordem do DOM acompanha exatamente a visual: cabeçalho -> progresso -> título -> palco -> guia -> acontecimento -> assuntos -> controles (src/telas/Jornada.tsx:86-170); altura cravada em 100dvh sem rolagem do documento em 1280x720, 1440x900 e 1920x1080 com palco proporcional via container-type: size (55%) e coluna narrativa com rolagem contida em region focável tabIndex=0 (45%) em src/estilos/app.css:38-44,148-159,306-352,591-601; media queries de celular removidas; tokens Pactum, cabeçalho grafite com pactum-horizontal-reverse.svg, íris para ação primária, alvos >= 44px, :focus-visible, prefers-reduced-motion e font-family sem espaço após dois-pontos em src/estilos/app.css:4-36,725-775,857-866 (skills marca-pactum, interface-pactum, cena-isometrica, motion-design e apple-design)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Alterados apenas 13 arquivos da lista de escrita permitida (src/ui/formatos.ts preservado intacto por já cumprir integralmente os formatos); src/App.tsx:2 importa apenas Jornada e nenhum módulo alterado referencia VisaoGeral, useReplay, FaixaCapitulos ou MapaCampus; nenhuma dependência adicionada."
+      }
+    ],
+    "riscos": [
+      "Sem terminal disponível neste workspace para executar `npm run portao` (tsc, oxlint, vitest, marca:verificar e Playwright e2e de T-012); validação automática em navegador real depende do orquestrador.",
+      "Os arquivos legados do painel (src/telas/VisaoGeral.tsx, src/telas/useReplay.ts, src/ui/FaixaCapitulos.tsx e src/cena/MapaCampus.tsx) permanecem sem referência até remoção pelo orquestrador após aplicar o candidato.",
+      "O retrato em src/ui/GuiaAnalista.tsx é provisório (SVG inline com iniciais LN em paths) até o recebimento do retrato SVG definitivo do Lucas."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-013",
+  "risco": "R3",
+  "candidatoBase": "ba6ab3079f5c9fee9da8b39332f0326e28437fbe210154109f472034e6ec5e49",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
