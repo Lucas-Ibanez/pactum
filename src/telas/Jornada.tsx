@@ -27,6 +27,7 @@ export default function Jornada() {
     indiceEvento,
     totalEventos,
     passoChave,
+    idVisita,
     avisoUrl,
     anuncioPasso,
     avancar,
@@ -35,28 +36,37 @@ export default function Jornada() {
     irParaEtapa,
   } = useJornada();
 
-  const [acordoAberto, setAcordoAberto] = useState(false);
+  const [acordoAbertoNaVisita, setAcordoAbertoNaVisita] = useState<
+    number | null
+  >(null);
   const acionadorAcordoRef = useRef<HTMLButtonElement | null>(null);
   const acordoEstavaAbertoRef = useRef(false);
   const colunaNarrativaRef = useRef<HTMLDivElement | null>(null);
 
-  const abrirAcordo = useCallback((acionador: HTMLButtonElement) => {
-    acionadorAcordoRef.current = acionador;
-    setAcordoAberto(true);
-  }, []);
+  const abrirAcordo = useCallback(
+    (acionador: HTMLButtonElement) => {
+      acionadorAcordoRef.current = acionador;
+      setAcordoAbertoNaVisita(idVisita);
+    },
+    [idVisita],
+  );
 
-  const alterarAcordoAberto = useCallback((proximoAberto: boolean) => {
-    setAcordoAberto(proximoAberto);
-  }, []);
+  const alterarAcordoAberto = useCallback(
+    (proximoAberto: boolean) => {
+      setAcordoAbertoNaVisita(proximoAberto ? idVisita : null);
+    },
+    [idVisita],
+  );
 
-  const dialogoAcordoAberto = tela === 'inicio' && acordoAberto;
+  const dialogoAcordoAberto =
+    tela === 'inicio' && acordoAbertoNaVisita === idVisita;
 
-  // Garante retorno do foco ao botão "Ler o acordo" ao fechar o diálogo D01.
+  // Garante retorno do foco ao botão "Ler o acordo" ao fechar o diálogo D01 na etapa 1.
   useEffect(() => {
     const estavaAberto = acordoEstavaAbertoRef.current;
     acordoEstavaAbertoRef.current = dialogoAcordoAberto;
 
-    if (estavaAberto && !dialogoAcordoAberto) {
+    if (estavaAberto && !dialogoAcordoAberto && tela === 'inicio') {
       const alvo = acionadorAcordoRef.current;
       if (alvo !== null && alvo.isConnected) {
         alvo.focus();
@@ -67,7 +77,7 @@ export default function Jornada() {
         });
       }
     }
-  }, [dialogoAcordoAberto]);
+  }, [dialogoAcordoAberto, tela]);
 
   // Volta a rolagem contida da coluna direita ao topo a cada mudança de passo.
   useEffect(() => {
@@ -116,7 +126,7 @@ export default function Jornada() {
         <h1 className="jornada-titulo">{tituloEtapa}</h1>
 
         <div className="jornada-colunas">
-          <Palco destaque={destaquePalco} />
+          <Palco etapa={etapa} destaque={destaquePalco} />
 
           <div
             ref={colunaNarrativaRef}
@@ -125,7 +135,7 @@ export default function Jornada() {
             aria-label={textos.jornada.colunaNarrativaRegiao}
             tabIndex={0}
           >
-            <GuiaAnalista fala={falaAtual} />
+            <GuiaAnalista passo={passoChave} fala={falaAtual} />
 
             {eventoAtual !== null && instanteEvento !== null && (
               <section

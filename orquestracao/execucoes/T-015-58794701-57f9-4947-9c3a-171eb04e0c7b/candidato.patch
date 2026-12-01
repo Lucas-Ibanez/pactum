@@ -1,0 +1,584 @@
+diff --git a/src/cena/Palco.tsx b/src/cena/Palco.tsx
+index 399eb6a..f727f28 100644
+--- a/src/cena/Palco.tsx
++++ b/src/cena/Palco.tsx
+@@ -1,5 +1,6 @@
+ import type { DestaquePalco } from '../telas/useJornada';
+ import { textos } from '../textos/pt-BR';
++import type { EtapaJornada } from '../textos/pt-BR';
+ import CampusIsometrico, {
+   POSICAO_PINO_ACORDO,
+   POSICAO_PINO_UM01,
+@@ -7,10 +8,15 @@ import CampusIsometrico, {
+ import { VIEWBOX_ALTURA, VIEWBOX_LARGURA } from './primitivas';
+ 
+ export interface PalcoProps {
++  readonly etapa: EtapaJornada;
+   readonly destaque: DestaquePalco;
+ }
+ 
+-export default function Palco({ destaque }: PalcoProps) {
++export default function Palco({ etapa, destaque }: PalcoProps) {
++  const exibirRotuloDestaque = etapa >= 2 && etapa <= 5;
++  const exibirRotuloUm01 = exibirRotuloDestaque && destaque === 'um01';
++  const exibirRotuloAcordo = exibirRotuloDestaque && destaque === 'acordo';
++
+   return (
+     <section
+       className="palco-campus"
+@@ -30,7 +36,7 @@ export default function Palco({ destaque }: PalcoProps) {
+         >
+           <CampusIsometrico destaque={destaque} />
+ 
+-          {destaque === 'um01' && (
++          {exibirRotuloUm01 && (
+             <div
+               className="rotulo-palco rotulo-palco-um01"
+               data-destaque="um01"
+@@ -45,7 +51,7 @@ export default function Palco({ destaque }: PalcoProps) {
+             </div>
+           )}
+ 
+-          {destaque === 'acordo' && (
++          {exibirRotuloAcordo && (
+             <div
+               className="rotulo-palco rotulo-palco-acordo"
+               data-destaque="acordo"
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index b4c787c..55f5bf3 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -86,6 +86,7 @@ button {
+ 
+ /* Cabeçalho institucional em grafite */
+ .cabecalho {
++  position: relative;
+   flex-shrink: 0;
+   background: var(--p-canvas);
+   color: var(--p-text);
+@@ -725,6 +726,16 @@ p {
+ }
+ 
+ /* Guia da analista Laura Narume */
++@keyframes guia-retrato-troca {
++  from {
++    opacity: 0.72;
++  }
++
++  to {
++    opacity: 1;
++  }
++}
++
+ .guia-analista {
+   flex-shrink: 0;
+   background: var(--p-surface);
+@@ -733,41 +744,29 @@ p {
+   border-radius: var(--p-radius-md);
+   padding: var(--p-space-4);
+   display: flex;
+-  flex-direction: column;
+-  gap: var(--p-space-3);
+-}
+-
+-.guia-cabecalho {
+-  display: flex;
+-  align-items: center;
+-  gap: var(--p-space-3);
++  align-items: flex-start;
++  gap: var(--p-space-4);
+ }
+ 
+ .guia-retrato {
+   flex-shrink: 0;
+-  width: 52px;
+-  height: 52px;
+   display: block;
++  width: 112px;
++  height: 112px;
++  aspect-ratio: 1;
++  object-fit: cover;
++  border-radius: var(--p-radius-md);
++  border: 1px solid var(--p-border);
++  background: var(--p-surface-subtle);
++  animation: guia-retrato-troca var(--p-duration-standard) var(--p-ease-standard);
+ }
+ 
+-.guia-retrato-fundo {
+-  fill: var(--p-selection);
+-  stroke: var(--p-primary);
+-  stroke-width: 2;
+-}
+-
+-.guia-retrato-moldura {
+-  fill: none;
+-  stroke: var(--p-accent);
+-  stroke-width: 1.5;
+-}
+-
+-.guia-retrato-traco {
+-  fill: none;
+-  stroke: var(--p-selection-text);
+-  stroke-width: 3.5;
+-  stroke-linecap: round;
+-  stroke-linejoin: round;
++.guia-conteudo {
++  flex: 1 1 0;
++  min-width: 0;
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-2);
+ }
+ 
+ .guia-identidade {
+@@ -1034,6 +1033,7 @@ p {
+ 
+ /* Botões */
+ .botao {
++  flex-shrink: 0;
+   display: inline-flex;
+   justify-content: center;
+   align-items: center;
+diff --git a/src/telas/Jornada.tsx b/src/telas/Jornada.tsx
+index 9e402f0..02acbe1 100644
+--- a/src/telas/Jornada.tsx
++++ b/src/telas/Jornada.tsx
+@@ -27,6 +27,7 @@ export default function Jornada() {
+     indiceEvento,
+     totalEventos,
+     passoChave,
++    idVisita,
+     avisoUrl,
+     anuncioPasso,
+     avancar,
+@@ -35,28 +36,37 @@ export default function Jornada() {
+     irParaEtapa,
+   } = useJornada();
+ 
+-  const [acordoAberto, setAcordoAberto] = useState(false);
++  const [acordoAbertoNaVisita, setAcordoAbertoNaVisita] = useState<
++    number | null
++  >(null);
+   const acionadorAcordoRef = useRef<HTMLButtonElement | null>(null);
+   const acordoEstavaAbertoRef = useRef(false);
+   const colunaNarrativaRef = useRef<HTMLDivElement | null>(null);
+ 
+-  const abrirAcordo = useCallback((acionador: HTMLButtonElement) => {
+-    acionadorAcordoRef.current = acionador;
+-    setAcordoAberto(true);
+-  }, []);
++  const abrirAcordo = useCallback(
++    (acionador: HTMLButtonElement) => {
++      acionadorAcordoRef.current = acionador;
++      setAcordoAbertoNaVisita(idVisita);
++    },
++    [idVisita],
++  );
+ 
+-  const alterarAcordoAberto = useCallback((proximoAberto: boolean) => {
+-    setAcordoAberto(proximoAberto);
+-  }, []);
++  const alterarAcordoAberto = useCallback(
++    (proximoAberto: boolean) => {
++      setAcordoAbertoNaVisita(proximoAberto ? idVisita : null);
++    },
++    [idVisita],
++  );
+ 
+-  const dialogoAcordoAberto = tela === 'inicio' && acordoAberto;
++  const dialogoAcordoAberto =
++    tela === 'inicio' && acordoAbertoNaVisita === idVisita;
+ 
+-  // Garante retorno do foco ao botão "Ler o acordo" ao fechar o diálogo D01.
++  // Garante retorno do foco ao botão "Ler o acordo" ao fechar o diálogo D01 na etapa 1.
+   useEffect(() => {
+     const estavaAberto = acordoEstavaAbertoRef.current;
+     acordoEstavaAbertoRef.current = dialogoAcordoAberto;
+ 
+-    if (estavaAberto && !dialogoAcordoAberto) {
++    if (estavaAberto && !dialogoAcordoAberto && tela === 'inicio') {
+       const alvo = acionadorAcordoRef.current;
+       if (alvo !== null && alvo.isConnected) {
+         alvo.focus();
+@@ -67,7 +77,7 @@ export default function Jornada() {
+         });
+       }
+     }
+-  }, [dialogoAcordoAberto]);
++  }, [dialogoAcordoAberto, tela]);
+ 
+   // Volta a rolagem contida da coluna direita ao topo a cada mudança de passo.
+   useEffect(() => {
+@@ -116,7 +126,7 @@ export default function Jornada() {
+         <h1 className="jornada-titulo">{tituloEtapa}</h1>
+ 
+         <div className="jornada-colunas">
+-          <Palco destaque={destaquePalco} />
++          <Palco etapa={etapa} destaque={destaquePalco} />
+ 
+           <div
+             ref={colunaNarrativaRef}
+@@ -125,7 +135,7 @@ export default function Jornada() {
+             aria-label={textos.jornada.colunaNarrativaRegiao}
+             tabIndex={0}
+           >
+-            <GuiaAnalista fala={falaAtual} />
++            <GuiaAnalista passo={passoChave} fala={falaAtual} />
+ 
+             {eventoAtual !== null && instanteEvento !== null && (
+               <section
+diff --git a/src/telas/useJornada.ts b/src/telas/useJornada.ts
+index ce618aa..80e056a 100644
+--- a/src/telas/useJornada.ts
++++ b/src/telas/useJornada.ts
+@@ -13,9 +13,9 @@ import {
+   reduzirNavegacao,
+   versaoCenario,
+ } from '../replay/navegacao';
+-import type { AvisoUrl, Capitulo, EstadoNavegacao } from '../replay/navegacao';
++import type { Capitulo, EstadoNavegacao } from '../replay/navegacao';
+ import { textos } from '../textos/pt-BR';
+-import type { EtapaJornada, PassoFala } from '../textos/pt-BR';
++import type { AvisoUrlJornada, EtapaJornada, PassoFala } from '../textos/pt-BR';
+ 
+ export type TelaJornada = 'inicio' | 'evento' | 'conclusao';
+ export type DestaquePalco = 'campus' | 'um01' | 'acordo';
+@@ -28,7 +28,7 @@ interface PosicaoJornada {
+ 
+ interface LeituraUrlJornada {
+   readonly posicao: PosicaoJornada;
+-  readonly aviso: AvisoUrl | null;
++  readonly aviso: AvisoUrlJornada | null;
+ }
+ 
+ const eventosPorId: ReadonlyMap<string, Evento> = new Map(
+@@ -155,12 +155,13 @@ function escreverUrlJornada(posicao: PosicaoJornada): string {
+ 
+ function lerUrlJornada(busca: string): LeituraUrlJornada {
+   const params = new URLSearchParams(busca);
++  params.delete('foco');
++
+   const temVersao = params.has('v');
+   const temTela = params.has('tela');
+   const temEvento = params.has('evento');
+-  const temFoco = params.has('foco');
+ 
+-  if (!temVersao && !temTela && !temEvento && !temFoco) {
++  if (!temVersao && !temTela && !temEvento) {
+     return { posicao: POSICAO_INICIO, aviso: null };
+   }
+ 
+@@ -179,7 +180,8 @@ function lerUrlJornada(busca: string): LeituraUrlJornada {
+     return { posicao: POSICAO_INICIO, aviso: 'evento_desconhecido' };
+   }
+ 
+-  const leitura = lerUrl(busca);
++  const buscaSemFoco = params.toString();
++  const leitura = lerUrl(buscaSemFoco ? `?${buscaSemFoco}` : '');
+   if (
+     leitura.aviso === 'versao_diferente' ||
+     leitura.aviso === 'evento_desconhecido'
+@@ -187,16 +189,6 @@ function lerUrlJornada(busca: string): LeituraUrlJornada {
+     return { posicao: POSICAO_INICIO, aviso: leitura.aviso };
+   }
+ 
+-  if (leitura.aviso === 'foco_desconhecido') {
+-    return {
+-      posicao: {
+-        tela: 'evento',
+-        replay: { evento: leitura.estado.evento, foco: null },
+-      },
+-      aviso: 'foco_desconhecido',
+-    };
+-  }
+-
+   if (!temEvento) {
+     return { posicao: POSICAO_INICIO, aviso: null };
+   }
+@@ -257,8 +249,9 @@ export interface ResultadoJornada {
+   readonly atorEvento: string;
+   readonly indiceEvento: number;
+   readonly totalEventos: number;
+-  readonly passoChave: string;
+-  readonly avisoUrl: AvisoUrl | null;
++  readonly passoChave: PassoFala;
++  readonly idVisita: number;
++  readonly avisoUrl: AvisoUrlJornada | null;
+   readonly anuncioPasso: string;
+   readonly avancar: () => void;
+   readonly voltar: () => void;
+@@ -273,10 +266,11 @@ export function useJornada(): ResultadoJornada {
+   const [maiorEtapaVisitada, setMaiorEtapaVisitada] = useState<EtapaJornada>(
+     () => etapaDe(lerUrlJornada(window.location.search).posicao),
+   );
+-  const [avisoUrl, setAvisoUrl] = useState<AvisoUrl | null>(
++  const [avisoUrl, setAvisoUrl] = useState<AvisoUrlJornada | null>(
+     () => lerUrlJornada(window.location.search).aviso,
+   );
+   const [anuncioPasso, setAnuncioPasso] = useState<string>('');
++  const [idVisita, setIdVisita] = useState<number>(0);
+ 
+   const posicaoRef = useRef<PosicaoJornada>(posicao);
+   const maiorEtapaRef = useRef<EtapaJornada>(maiorEtapaVisitada);
+@@ -325,6 +319,7 @@ export function useJornada(): ResultadoJornada {
+       setMaiorEtapaVisitada(proximaMaior);
+       setAvisoUrl(null);
+       setAnuncioPasso(montarAnuncioPasso(proxima));
++      setIdVisita((atual) => atual + 1);
+ 
+       const buscaCanonica = escreverUrlJornada(proxima);
+       window.history.pushState(null, '', buscaCanonica);
+@@ -427,6 +422,10 @@ export function useJornada(): ResultadoJornada {
+       setMaiorEtapaVisitada(proximaMaior);
+       setAvisoUrl(leitura.aviso);
+ 
++      if (mudou) {
++        setIdVisita((atual) => atual + 1);
++      }
++
+       if (leitura.aviso !== null) {
+         setAnuncioPasso('');
+         const buscaCanonica = escreverUrlJornada(leitura.posicao);
+@@ -502,8 +501,10 @@ export function useJornada(): ResultadoJornada {
+   const indiceEvento =
+     eventoAtual !== null ? (indicesPorEvento.get(eventoAtual.id) ?? 0) : 0;
+   const totalEventos = ordemEventos.length;
+-  const passoChave =
+-    posicao.tela === 'evento' ? posicao.replay.evento : posicao.tela;
++  const passoChave: PassoFala =
++    posicao.tela === 'evento'
++      ? (posicao.replay.evento as EventoId)
++      : posicao.tela;
+ 
+   return {
+     tela: posicao.tela,
+@@ -521,6 +522,7 @@ export function useJornada(): ResultadoJornada {
+     indiceEvento,
+     totalEventos,
+     passoChave,
++    idVisita,
+     avisoUrl,
+     anuncioPasso,
+     avancar,
+diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
+index 70eee7c..0b66918 100644
+--- a/src/textos/pt-BR.ts
++++ b/src/textos/pt-BR.ts
+@@ -12,6 +12,7 @@ import type { AvisoUrl } from '../replay/navegacao';
+ 
+ export type EtapaJornada = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+ export type PassoFala = 'inicio' | EventoId | 'conclusao';
++export type AvisoUrlJornada = Exclude<AvisoUrl, 'foco_desconhecido'>;
+ 
+ export interface DefinicaoEtapaTexto {
+   readonly nome: string;
+@@ -118,9 +119,7 @@ export const textos = {
+       'Este link é de outra versão do cenário. Mostrando o início da jornada.',
+     evento_desconhecido:
+       'Este link aponta para um evento que não existe neste cenário. Mostrando o início da jornada.',
+-    foco_desconhecido:
+-      'O destaque pedido no link não existe. O evento foi mantido, sem destaque.',
+-  } satisfies Record<AvisoUrl, string>,
++  } satisfies Record<AvisoUrlJornada, string>,
+ 
+   /** Descrições da coluna "Ator e acontecimento" de docs/roteiro-v2.md §7, com Pactum no lugar de Pacto. */
+   eventos: {
+diff --git a/src/ui/GuiaAnalista.tsx b/src/ui/GuiaAnalista.tsx
+index 3bb9f90..48f37b7 100644
+--- a/src/ui/GuiaAnalista.tsx
++++ b/src/ui/GuiaAnalista.tsx
+@@ -1,54 +1,44 @@
+ import { textos } from '../textos/pt-BR';
++import { obterRetratoAnalista } from './posesAnalista';
++import type { PassoAnalista } from './posesAnalista';
++
++const TAMANHO_RETRATO = 112;
+ 
+ export interface GuiaAnalistaProps {
++  readonly passo: PassoAnalista;
+   readonly fala: string;
+ }
+ 
+-export default function GuiaAnalista({ fala }: GuiaAnalistaProps) {
++export default function GuiaAnalista({ passo, fala }: GuiaAnalistaProps) {
++  const retrato = obterRetratoAnalista(passo);
++
+   return (
+     <section
+       className="guia-analista"
+       aria-labelledby="titulo-guia-analista"
+     >
+-      <div className="guia-cabecalho">
+-        <svg
+-          className="guia-retrato"
+-          viewBox="0 0 64 64"
+-          width={56}
+-          height={56}
+-          role="img"
+-          aria-label={textos.jornada.analista.retratoAlt}
+-          focusable="false"
+-        >
+-          <rect
+-            x={2}
+-            y={2}
+-            width={60}
+-            height={60}
+-            rx={14}
+-            className="guia-retrato-fundo"
+-          />
+-          <rect
+-            x={6}
+-            y={6}
+-            width={52}
+-            height={52}
+-            rx={10}
+-            className="guia-retrato-moldura"
+-          />
+-          <path d="M 18 21 V 43 H 30" className="guia-retrato-traco" />
+-          <path d="M 35 43 V 21 L 46 43 V 21" className="guia-retrato-traco" />
+-        </svg>
++      <img
++        key={retrato.pose}
++        className="guia-retrato"
++        src={retrato.src}
++        srcSet={retrato.srcset}
++        sizes={`${TAMANHO_RETRATO}px`}
++        alt={textos.jornada.analista.retratoAlt}
++        data-pose={retrato.pose}
++        width={TAMANHO_RETRATO}
++        height={TAMANHO_RETRATO}
++      />
+ 
++      <div className="guia-conteudo">
+         <div className="guia-identidade">
+           <p className="guia-nome">{textos.jornada.analista.nome}</p>
+           <h2 id="titulo-guia-analista" className="guia-cargo">
+             {textos.jornada.analista.cargo}
+           </h2>
+         </div>
+-      </div>
+ 
+-      <p className="guia-fala">{fala}</p>
++        <p className="guia-fala">{fala}</p>
++      </div>
+     </section>
+   );
+ }
+diff --git b/src/ui/posesAnalista.ts b/src/ui/posesAnalista.ts
+new file mode 100644
+index 0000000..00acb0f
+--- /dev/null
++++ b/src/ui/posesAnalista.ts
+@@ -0,0 +1,112 @@
++import analistaAnalisando512 from '../../design/personagens/analista/analista_analisando_512.webp';
++import analistaAnalisando1024 from '../../design/personagens/analista/analista_analisando_1024.webp';
++import analistaApresentando512 from '../../design/personagens/analista/analista_apresentando_512.webp';
++import analistaApresentando1024 from '../../design/personagens/analista/analista_apresentando_1024.webp';
++import analistaAtencao512 from '../../design/personagens/analista/analista_atencao_512.webp';
++import analistaAtencao1024 from '../../design/personagens/analista/analista_atencao_1024.webp';
++import analistaAvatar512 from '../../design/personagens/analista/analista_avatar_512.webp';
++import analistaAvatar1024 from '../../design/personagens/analista/analista_avatar_1024.webp';
++import analistaBoasVindas512 from '../../design/personagens/analista/analista_boas_vindas_512.webp';
++import analistaBoasVindas1024 from '../../design/personagens/analista/analista_boas_vindas_1024.webp';
++import analistaConfirmacao512 from '../../design/personagens/analista/analista_confirmacao_512.webp';
++import analistaConfirmacao1024 from '../../design/personagens/analista/analista_confirmacao_1024.webp';
++import analistaPensativa512 from '../../design/personagens/analista/analista_pensativa_512.webp';
++import analistaPensativa1024 from '../../design/personagens/analista/analista_pensativa_1024.webp';
++import analistaSemDados512 from '../../design/personagens/analista/analista_sem_dados_512.webp';
++import analistaSemDados1024 from '../../design/personagens/analista/analista_sem_dados_1024.webp';
++import type { PassoFala } from '../textos/pt-BR';
++
++export type PoseAnalista =
++  | 'boas_vindas'
++  | 'sem_dados'
++  | 'analisando'
++  | 'atencao'
++  | 'pensativa'
++  | 'apresentando'
++  | 'confirmacao'
++  | 'avatar';
++
++export type PassoAnalista = PassoFala;
++
++interface ArquivosPoseAnalista {
++  readonly w512: string;
++  readonly w1024: string;
++}
++
++export interface RetratoAnalista {
++  readonly pose: PoseAnalista;
++  readonly src: string;
++  readonly srcset: string;
++}
++
++/** Recursos WebP (512w e 1024w) de todas as 8 poses da analista Laura Narume (ASSET-01). */
++export const RECURSOS_POSE_ANALISTA: Readonly<
++  Record<PoseAnalista, ArquivosPoseAnalista>
++> = Object.freeze({
++  boas_vindas: Object.freeze({
++    w512: analistaBoasVindas512,
++    w1024: analistaBoasVindas1024,
++  }),
++  sem_dados: Object.freeze({
++    w512: analistaSemDados512,
++    w1024: analistaSemDados1024,
++  }),
++  analisando: Object.freeze({
++    w512: analistaAnalisando512,
++    w1024: analistaAnalisando1024,
++  }),
++  atencao: Object.freeze({
++    w512: analistaAtencao512,
++    w1024: analistaAtencao1024,
++  }),
++  pensativa: Object.freeze({
++    w512: analistaPensativa512,
++    w1024: analistaPensativa1024,
++  }),
++  apresentando: Object.freeze({
++    w512: analistaApresentando512,
++    w1024: analistaApresentando1024,
++  }),
++  confirmacao: Object.freeze({
++    w512: analistaConfirmacao512,
++    w1024: analistaConfirmacao1024,
++  }),
++  avatar: Object.freeze({
++    w512: analistaAvatar512,
++    w1024: analistaAvatar1024,
++  }),
++});
++
++/** Tabela passo -> pose do Complemento v2.2 de API-JORNADA.md. */
++export const POSE_POR_PASSO: Readonly<Record<PassoAnalista, PoseAnalista>> =
++  Object.freeze({
++    inicio: 'boas_vindas',
++    E00: 'sem_dados',
++    E01: 'analisando',
++    E02: 'atencao',
++    E03: 'apresentando',
++    E04: 'atencao',
++    E05: 'pensativa',
++    E06: 'analisando',
++    E07: 'apresentando',
++    E08: 'atencao',
++    E09: 'pensativa',
++    E10: 'atencao',
++    E11: 'pensativa',
++    E12: 'analisando',
++    E13: 'atencao',
++    E13B: 'confirmacao',
++    E14: 'atencao',
++    conclusao: 'apresentando',
++  });
++
++/** Devolve pose, src (512w) e srcset (512w e 1024w) para o passo atual. */
++export function obterRetratoAnalista(passo: PassoAnalista): RetratoAnalista {
++  const pose = POSE_POR_PASSO[passo];
++  const arquivos = RECURSOS_POSE_ANALISTA[pose];
++  return {
++    pose,
++    src: arquivos.w512,
++    srcset: `${arquivos.w512} 512w, ${arquivos.w1024} 1024w`,
++  };
++}

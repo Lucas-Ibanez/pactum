@@ -1,0 +1,239 @@
+{
+  "runId": "T-015-58794701-57f9-4947-9c3a-171eb04e0c7b",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-015",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 199374,
+    "output_tokens": 57288,
+    "thinking_tokens": 36078,
+    "cache_read_tokens": 1986736,
+    "total_tokens": 256662
+  },
+  "turnos": 4,
+  "duracaoMs": 578427,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 71,
+  "ferramentasNegadas": [],
+  "invocacoes": 17,
+  "diff": [
+    {
+      "path": "src/cena/Palco.tsx",
+      "tipo": "alterado",
+      "antes": "081c4484f859af6ebefe87bdcad2bc5a4b7ca77b6166f4303afd057b7917ff33",
+      "depois": "d6e9faf91ad47f241ffb05a8fb8587852dfc086421969a035637ddf6a54e3471"
+    },
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "4b046804ca7757a966261b1ad5b9de4f67aac32fb11a2cbdf617fb2ea01cb8df",
+      "depois": "88e8241dab3483a9abe2e237b33193b265abf681bd2b2811c51ffbd16d81eea6"
+    },
+    {
+      "path": "src/telas/Jornada.tsx",
+      "tipo": "alterado",
+      "antes": "bb0262906fa0d2ffb3b746156d1001e8b3a28d33c29441d0c60438465f92bf1b",
+      "depois": "c68da699fd1345db3e804815319dbd5395b355ef5f67bab834d40735826e0049"
+    },
+    {
+      "path": "src/telas/useJornada.ts",
+      "tipo": "alterado",
+      "antes": "d73d746d9b6edd8ad5f1d2fdc94302f00756cb4c0249c3b9f6149d3af05630bd",
+      "depois": "433e2083b7cd8c44e4f36600f65cd911a134ac76b5d687c15bbdcacb4306197f"
+    },
+    {
+      "path": "src/textos/pt-BR.ts",
+      "tipo": "alterado",
+      "antes": "fbc42a310cef538993ae43af6abb5542bebcd0ce9fa23fde8a26d7edce844a6a",
+      "depois": "e3631dcc6e8d90aac6082e8235590879198dff39a756708ebee4b7bd22f078ed"
+    },
+    {
+      "path": "src/ui/GuiaAnalista.tsx",
+      "tipo": "alterado",
+      "antes": "01854cd80d8209ff4045361178c88b91bb5ab04a9a853c99e1399c3aa7ad2ba0",
+      "depois": "cff573a9903a24bab746ca01847e4807b7cc6598a74713297f83162150fe5e92"
+    },
+    {
+      "path": "src/ui/posesAnalista.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "f23e36cbee7d1155cea21da662a13130d59005ce1fc7972830c00d219cb84d66"
+    }
+  ],
+  "escritaAntes": {
+    "src/ui/GuiaAnalista.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1409,
+      "sha256": "01854cd80d8209ff4045361178c88b91bb5ab04a9a853c99e1399c3aa7ad2ba0"
+    },
+    "src/ui/posesAnalista.ts": null,
+    "src/telas/Jornada.tsx": {
+      "tipo": "arquivo",
+      "bytes": 5601,
+      "sha256": "bb0262906fa0d2ffb3b746156d1001e8b3a28d33c29441d0c60438465f92bf1b"
+    },
+    "src/telas/useJornada.ts": {
+      "tipo": "arquivo",
+      "bytes": 15236,
+      "sha256": "d73d746d9b6edd8ad5f1d2fdc94302f00756cb4c0249c3b9f6149d3af05630bd"
+    },
+    "src/cena/Palco.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1858,
+      "sha256": "081c4484f859af6ebefe87bdcad2bc5a4b7ca77b6166f4303afd057b7917ff33"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 12176,
+      "sha256": "fbc42a310cef538993ae43af6abb5542bebcd0ce9fa23fde8a26d7edce844a6a"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 23791,
+      "sha256": "4b046804ca7757a966261b1ad5b9de4f67aac32fb11a2cbdf617fb2ea01cb8df"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-015-58794701-57f9-4947-9c3a-171eb04e0c7b/candidato.patch",
+    "sha256": "8c481ed0e82dc43a8ca9e741edef796bceddc308811eaa6114ac5720ad9eb6fb"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Implementado o Complemento v2.2 de API-JORNADA.md na interface da jornada: criado src/ui/posesAnalista.ts importando as 16 WebP (512 e 1024) das 8 poses de Laura Narume direto de design/personagens/analista/ via Vite com a tabela completa dos 18 passos e função obterRetratoAnalista; substituído o SVG provisório em src/ui/GuiaAnalista.tsx por um elemento img acessível com alt exato, data-pose, src 512, srcSet 512w/1024w, sizes 112px, width/height 112 e aspect-ratio 1 sem role redundante nem title e com troca respeitando prefers-reduced-motion; vinculado o diálogo do D01 em src/telas/Jornada.tsx ao contador idVisita de src/telas/useJornada.ts para fechar em qualquer saída da etapa 1 (botão, teclado, progresso ou popstate) sem reabrir sozinho ao voltar; ignorado o parâmetro foco em lerUrlJornada sem aviso e removido foco_desconhecido da jornada e de src/textos/pt-BR.ts; restringido o rótulo de destaque de src/cena/Palco.tsx explicitamente às etapas 2 a 5; ajustado src/estilos/app.css para o retrato 1:1, cabeçalho antes do progresso, alvos de 44 x 44 px e font-family sem espaço após dois-pontos.",
+    "arquivos": [
+      "src/ui/posesAnalista.ts",
+      "src/ui/GuiaAnalista.tsx",
+      "src/telas/Jornada.tsx",
+      "src/telas/useJornada.ts",
+      "src/cena/Palco.tsx",
+      "src/textos/pt-BR.ts",
+      "src/estilos/app.css"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "Revisão estática de TypeScript estrito (sem any, sem variáveis não usadas, tipos alinhados entre PassoFala, PassoAnalista, EtapaJornada e AvisoUrlJornada) e preservação dos contratos v1/v2/v2.1/v2.2 em todos os 7 arquivos; execução efetiva de npm run portao e dos e2e de T-014 delegada ao orquestrador (workspace sem terminal)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/ui/posesAnalista.ts linhas 1-112 importa as 16 WebP das 8 poses pelos caminhos ../../design/personagens/analista/analista_<pose>_<512|1024>.webp, exporta POSE_POR_PASSO (Início, E00-E14 com E13B, Conclusão) e obterRetratoAnalista; src/ui/GuiaAnalista.tsx linhas 12-43 renderiza apenas o img do passo atual com alt exato, data-pose, src 512, srcSet 512w/1024w, sizes='112px', width/height 112, sem role nem title; src/estilos/app.css linhas 729-762 e 1190-1199 aplicam aspect-ratio: 1 e troca discreta de 180 ms desativada por prefers-reduced-motion (orientado por marca-pactum, interface-pactum, vazamento-temporal, motion-design e frontend-design)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/telas/useJornada.ts linhas 156-203, 273, 322 e 425-427 ignoram foco via params.delete('foco') sem aviso, removem foco_desconhecido e incrementam idVisita em navegarPara e popstate; src/textos/pt-BR.ts linhas 15 e 117-122 removem o texto foco_desconhecido; src/telas/Jornada.tsx linhas 39-80 fecham o diálogo D01 ao sair da etapa 1 sem reabrir ao voltar; src/cena/Palco.tsx linhas 15-65 restringem rótulos UM-01 e Acordo às etapas 2 a 5; src/estilos/app.css linhas 5, 88-94, 156-166, 208-223, 324, 710 e 1035-1044 garantem cabeçalho antes do progresso, alvos >= 44x44 px e font-family:var(...) sem espaço (orientado por interface-pactum, cena-isometrica, apple-design e shadcn)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Mantidos sem regressão a ordem do DOM, textos e falas do contrato v2, projeção via projecaoDoCursor sem vazamento temporal (só a pose do passo atual é renderizada), tokens --p-* e contraste/acessibilidade de design/branding/ACCESSIBILITY.md e MOTION.md (orientado por marca-pactum, interface-pactum, vazamento-temporal, motion-design, vercel-composition-patterns e vercel-react-view-transitions)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Alterados exclusivamente os 7 arquivos listados no contrato de escrita (src/ui/posesAnalista.ts, src/ui/GuiaAnalista.tsx, src/telas/Jornada.tsx, src/telas/useJornada.ts, src/cena/Palco.tsx, src/textos/pt-BR.ts, src/estilos/app.css); nenhuma imagem copiada para src/ ou public/; nenhuma dependência adicionada; nenhum HTML bruto inserido."
+      }
+    ],
+    "riscos": [
+      "Ambiente sem terminal impede executar npm run portao (typecheck, build, marca:verificar e e2e T-014); a verificação em tempo de execução fica a cargo do orquestrador.",
+      "Os 16 arquivos WebP em design/personagens/analista/ e a configuração de tipos *.webp (vite/client) não são visíveis neste workspace descartável; assume-se que existem no repositório principal nos caminhos exatos do Complemento v2.2."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-015",
+  "risco": "R3",
+  "candidatoBase": "4690b433ae6fa2be84f9bb7e980ab6cea2c373a8d5a348b183552b46fe0ac719",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

@@ -86,6 +86,7 @@ button {
 
 /* Cabeçalho institucional em grafite */
 .cabecalho {
+  position: relative;
   flex-shrink: 0;
   background: var(--p-canvas);
   color: var(--p-text);
@@ -725,6 +726,16 @@ p {
 }
 
 /* Guia da analista Laura Narume */
+@keyframes guia-retrato-troca {
+  from {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .guia-analista {
   flex-shrink: 0;
   background: var(--p-surface);
@@ -733,41 +744,29 @@ p {
   border-radius: var(--p-radius-md);
   padding: var(--p-space-4);
   display: flex;
-  flex-direction: column;
-  gap: var(--p-space-3);
-}
-
-.guia-cabecalho {
-  display: flex;
-  align-items: center;
-  gap: var(--p-space-3);
+  align-items: flex-start;
+  gap: var(--p-space-4);
 }
 
 .guia-retrato {
   flex-shrink: 0;
-  width: 52px;
-  height: 52px;
   display: block;
+  width: 112px;
+  height: 112px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--p-radius-md);
+  border: 1px solid var(--p-border);
+  background: var(--p-surface-subtle);
+  animation: guia-retrato-troca var(--p-duration-standard) var(--p-ease-standard);
 }
 
-.guia-retrato-fundo {
-  fill: var(--p-selection);
-  stroke: var(--p-primary);
-  stroke-width: 2;
-}
-
-.guia-retrato-moldura {
-  fill: none;
-  stroke: var(--p-accent);
-  stroke-width: 1.5;
-}
-
-.guia-retrato-traco {
-  fill: none;
-  stroke: var(--p-selection-text);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.guia-conteudo {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-2);
 }
 
 .guia-identidade {
@@ -1034,6 +1033,7 @@ p {
 
 /* Botões */
 .botao {
+  flex-shrink: 0;
   display: inline-flex;
   justify-content: center;
   align-items: center;

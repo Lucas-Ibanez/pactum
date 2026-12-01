@@ -1,5 +1,6 @@
 import type { DestaquePalco } from '../telas/useJornada';
 import { textos } from '../textos/pt-BR';
+import type { EtapaJornada } from '../textos/pt-BR';
 import CampusIsometrico, {
   POSICAO_PINO_ACORDO,
   POSICAO_PINO_UM01,
@@ -7,10 +8,15 @@ import CampusIsometrico, {
 import { VIEWBOX_ALTURA, VIEWBOX_LARGURA } from './primitivas';
 
 export interface PalcoProps {
+  readonly etapa: EtapaJornada;
   readonly destaque: DestaquePalco;
 }
 
-export default function Palco({ destaque }: PalcoProps) {
+export default function Palco({ etapa, destaque }: PalcoProps) {
+  const exibirRotuloDestaque = etapa >= 2 && etapa <= 5;
+  const exibirRotuloUm01 = exibirRotuloDestaque && destaque === 'um01';
+  const exibirRotuloAcordo = exibirRotuloDestaque && destaque === 'acordo';
+
   return (
     <section
       className="palco-campus"
@@ -30,7 +36,7 @@ export default function Palco({ destaque }: PalcoProps) {
         >
           <CampusIsometrico destaque={destaque} />
 
-          {destaque === 'um01' && (
+          {exibirRotuloUm01 && (
             <div
               className="rotulo-palco rotulo-palco-um01"
               data-destaque="um01"
@@ -45,7 +51,7 @@ export default function Palco({ destaque }: PalcoProps) {
             </div>
           )}
 
-          {destaque === 'acordo' && (
+          {exibirRotuloAcordo && (
             <div
               className="rotulo-palco rotulo-palco-acordo"
               data-destaque="acordo"

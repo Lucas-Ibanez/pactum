@@ -13,9 +13,9 @@ import {
   reduzirNavegacao,
   versaoCenario,
 } from '../replay/navegacao';
-import type { AvisoUrl, Capitulo, EstadoNavegacao } from '../replay/navegacao';
+import type { Capitulo, EstadoNavegacao } from '../replay/navegacao';
 import { textos } from '../textos/pt-BR';
-import type { EtapaJornada, PassoFala } from '../textos/pt-BR';
+import type { AvisoUrlJornada, EtapaJornada, PassoFala } from '../textos/pt-BR';
 
 export type TelaJornada = 'inicio' | 'evento' | 'conclusao';
 export type DestaquePalco = 'campus' | 'um01' | 'acordo';
@@ -28,7 +28,7 @@ interface PosicaoJornada {
 
 interface LeituraUrlJornada {
   readonly posicao: PosicaoJornada;
-  readonly aviso: AvisoUrl | null;
+  readonly aviso: AvisoUrlJornada | null;
 }
 
 const eventosPorId: ReadonlyMap<string, Evento> = new Map(
@@ -155,12 +155,13 @@ function escreverUrlJornada(posicao: PosicaoJornada): string {
 
 function lerUrlJornada(busca: string): LeituraUrlJornada {
   const params = new URLSearchParams(busca);
+  params.delete('foco');
+
   const temVersao = params.has('v');
   const temTela = params.has('tela');
   const temEvento = params.has('evento');
-  const temFoco = params.has('foco');
 
-  if (!temVersao && !temTela && !temEvento && !temFoco) {
+  if (!temVersao && !temTela && !temEvento) {
     return { posicao: POSICAO_INICIO, aviso: null };
   }
 
@@ -179,22 +180,13 @@ function lerUrlJornada(busca: string): LeituraUrlJornada {
     return { posicao: POSICAO_INICIO, aviso: 'evento_desconhecido' };
   }
 
-  const leitura = lerUrl(busca);
+  const buscaSemFoco = params.toString();
+  const leitura = lerUrl(buscaSemFoco ? `?${buscaSemFoco}` : '');
   if (
     leitura.aviso === 'versao_diferente' ||
     leitura.aviso === 'evento_desconhecido'
   ) {
     return { posicao: POSICAO_INICIO, aviso: leitura.aviso };
-  }
-
-  if (leitura.aviso === 'foco_desconhecido') {
-    return {
-      posicao: {
-        tela: 'evento',
-        replay: { evento: leitura.estado.evento, foco: null },
-      },
-      aviso: 'foco_desconhecido',
-    };
   }
 
   if (!temEvento) {
@@ -257,8 +249,9 @@ export interface ResultadoJornada {
   readonly atorEvento: string;
   readonly indiceEvento: number;
   readonly totalEventos: number;
-  readonly passoChave: string;
-  readonly avisoUrl: AvisoUrl | null;
+  readonly passoChave: PassoFala;
+  readonly idVisita: number;
+  readonly avisoUrl: AvisoUrlJornada | null;
   readonly anuncioPasso: string;
   readonly avancar: () => void;
   readonly voltar: () => void;
@@ -273,10 +266,11 @@ export function useJornada(): ResultadoJornada {
   const [maiorEtapaVisitada, setMaiorEtapaVisitada] = useState<EtapaJornada>(
     () => etapaDe(lerUrlJornada(window.location.search).posicao),
   );
-  const [avisoUrl, setAvisoUrl] = useState<AvisoUrl | null>(
+  const [avisoUrl, setAvisoUrl] = useState<AvisoUrlJornada | null>(
     () => lerUrlJornada(window.location.search).aviso,
   );
   const [anuncioPasso, setAnuncioPasso] = useState<string>('');
+  const [idVisita, setIdVisita] = useState<number>(0);
 
   const posicaoRef = useRef<PosicaoJornada>(posicao);
   const maiorEtapaRef = useRef<EtapaJornada>(maiorEtapaVisitada);
@@ -325,6 +319,7 @@ export function useJornada(): ResultadoJornada {
       setMaiorEtapaVisitada(proximaMaior);
       setAvisoUrl(null);
       setAnuncioPasso(montarAnuncioPasso(proxima));
+      setIdVisita((atual) => atual + 1);
 
       const buscaCanonica = escreverUrlJornada(proxima);
       window.history.pushState(null, '', buscaCanonica);
@@ -427,6 +422,10 @@ export function useJornada(): ResultadoJornada {
       setMaiorEtapaVisitada(proximaMaior);
       setAvisoUrl(leitura.aviso);
 
+      if (mudou) {
+        setIdVisita((atual) => atual + 1);
+      }
+
       if (leitura.aviso !== null) {
         setAnuncioPasso('');
         const buscaCanonica = escreverUrlJornada(leitura.posicao);
@@ -502,8 +501,10 @@ export function useJornada(): ResultadoJornada {
   const indiceEvento =
     eventoAtual !== null ? (indicesPorEvento.get(eventoAtual.id) ?? 0) : 0;
   const totalEventos = ordemEventos.length;
-  const passoChave =
-    posicao.tela === 'evento' ? posicao.replay.evento : posicao.tela;
+  const passoChave: PassoFala =
+    posicao.tela === 'evento'
+      ? (posicao.replay.evento as EventoId)
+      : posicao.tela;
 
   return {
     tela: posicao.tela,
@@ -521,6 +522,7 @@ export function useJornada(): ResultadoJornada {
     indiceEvento,
     totalEventos,
     passoChave,
+    idVisita,
     avisoUrl,
     anuncioPasso,
     avancar,
