@@ -35,3 +35,4 @@
 {"origem":"setup","runId":"BOOT-agy-escrita-f6f5908b-a485-4fa0-b1e9-b637d43dbcf6","tarefa":"BOOT-agy-escrita","tentativa":2,"status":"escrita_isolada_comprovada","executor":"agy","modelos":["gemini-4-neon-high","gemini-4-hydrogen-low"],"chamadasModelo":2}
 {"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T01:34:38.238Z","papel":"general-purpose","agentId":"fixture","modelosObservados":[],"transcricaoLida":false}
 {"origem":"setup","id":"BOOT-completo-228b5abb-2fc2-42ee-97a5-218bad940095","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-001-610fb224-2dea-4081-aa5f-9f1c0822ccc4","tarefa":"T-001","papel":"dominio","executor":"agy","status":"rejeitado","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":185592}

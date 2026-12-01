@@ -16,6 +16,12 @@ export const tipoPorPapel=Object.freeze({dominio:'implementacao',oraculo:'implem
 export const limitesPorTipo=Object.freeze({implementacao:{maxInvocacoes:80,timeoutMs:30*60_000},veredito:{maxInvocacoes:50,timeoutMs:20*60_000},relatorio:{maxInvocacoes:30,timeoutMs:10*60_000}});
 export function aprovacaoValida(c){return c.estado==='autorizada'&&c.aprovacaoPlano?.responsavel==='Lucas'&&typeof c.aprovacaoPlano?.referencia==='string'&&c.aprovacaoPlano.referencia.trim().length>0;}
 
+// O agy 1.5.20 não aplica --json-schema em stream-json: o formato exato vai no prompt.
+export const modelosSaida=Object.freeze({
+  implementacao:'{"status":"concluido","resumo":"o que foi feito","arquivos":["caminho/alterado.ts"],"criterios":[{"id":"C2","atendido":true,"evidencia":"arquivo e trecho"}],"riscos":["risco ou lacuna de fonte"]}  (status: "concluido" ou "bloqueado")',
+  veredito:'{"veredito":"APROVADO","resumo":"síntese do julgamento","criterios":[{"id":"C1","resultado":"atendido","evidencia":"arquivo, trecho ou anexo"}],"achados":[{"severidade":"importante","arquivo":"caminho","descricao":"o problema e por que importa"}]}  (veredito: "APROVADO", "PRONTO_FRACO" ou "REPROVADO"; resultado: "atendido", "parcial" ou "nao_atendido"; severidade: "bloqueante", "importante" ou "menor")',
+  relatorio:'{"resumo":"síntese","achados":["achado com arquivo e trecho"]}'
+});
 export function montarPrompt(c,perfil,papel){
   const tipo=tipoPorPapel[papel];
   const criterios=c.criterios.map(k=>`- ${k.id}: ${k.esperado??k.descricao??''}${k.comando?` (o orquestrador verifica com \`${k.comando}\`)`:''}`).join('\n');
@@ -25,7 +31,7 @@ export function montarPrompt(c,perfil,papel){
     c.anexos?.length?`## Anexos de evidência (somente leitura)\n${c.anexos.map(a=>'- .pactum/anexos/'+a).join('\n')}`:'',
     `## Escrita\n${c.escrita.length?c.escrita.map(e=>'- '+e).join('\n'):'Nenhuma. Papel somente leitura.'}`,
     `## Critérios\n${criterios}`,
-    `## Regras\n- Não há terminal: o orquestrador roda o portão depois. Não tente comandos, rede, MCP ou subagentes.\n- Use as skills em .agents/skills/ do seu papel quando forem úteis.\n- Negativas da guarda são finais; não contorne.\n- Termine respondendo somente com o JSON do esquema exigido (${tipo}).`].filter(Boolean).join('\n\n');
+    `## Regras\n- Não há terminal: o orquestrador roda o portão depois. Não tente comandos, rede, MCP ou subagentes.\n- Use as skills em .agents/skills/ do seu papel quando forem úteis.\n- Negativas da guarda são finais; não contorne.\n- Termine respondendo somente com um objeto JSON com EXATAMENTE estas chaves (sem renomear nem trocar por outras; detalhes extras vão dentro de resumo, evidencia ou riscos/achados):\n${modelosSaida[tipo]}`].filter(Boolean).join('\n\n');
 }
 
 export async function executar({papel,tarefa,dryRun=false},base=raiz){

@@ -1,0 +1,490 @@
+diff --git a/src/dominio/tipos.ts b/src/dominio/tipos.ts
+index e2dec4f..8721bfa 100644
+--- a/src/dominio/tipos.ts
++++ b/src/dominio/tipos.ts
+@@ -58,3 +58,485 @@ export interface Pacote {
+   leituras: Leitura[];
+   lancamentos: Lancamento[];
+ }
++
++/** Identificadores canônicos dos atores na ordem de dados/canonico/cenario.json (actors) e dados/canonico/dados/atores.csv. */
++export type AtorId =
++  | 'owner'
++  | 'operator'
++  | 'municipality'
++  | 'foundation'
++  | 'supplier'
++  | 'pacto'
++  | 'expert'
++  | 'bank'
++  | 'buyer'
++  | 'viewer';
++
++/** Identificadores canônicos das ações na ordem de dados/canonico/cenario.json (permissions) e dados/canonico/dados/permissoes.csv. */
++export type AcaoId =
++  | 'open_review'
++  | 'communicate_finding'
++  | 'refresh_guarantee_status'
++  | 'issue_alert'
++  | 'publish_meter_record'
++  | 'prepare_routine_finding'
++  | 'submit_contestation'
++  | 'issue_technical_opinion'
++  | 'request_corrective_plan'
++  | 'submit_corrective_plan'
++  | 'acknowledge_plan_receipt'
++  | 'issue_financial_notice'
++  | 'prepare_draw_package'
++  | 'authorize_draw'
++  | 'accept_draw_documents'
++  | 'confirm_settlement'
++  | 'confirm_beneficiary_credit'
++  | 'prepare_transition_review'
++  | 'announce_asset_sale';
++
++/** Matriz declarativa de permissões por ação (dados/canonico/cenario.json permissions; dados/canonico/dados/permissoes.csv). */
++export type PermissoesCenario = Record<AcaoId, readonly AtorId[]>;
++
++/** Identificadores dos 16 eventos na ordem canônica de dados/canonico/eventos.json (event_id), preservando E13, E13B e E14. */
++export type EventoId =
++  | 'E00'
++  | 'E01'
++  | 'E02'
++  | 'E03'
++  | 'E04'
++  | 'E05'
++  | 'E06'
++  | 'E07'
++  | 'E08'
++  | 'E09'
++  | 'E10'
++  | 'E11'
++  | 'E12'
++  | 'E13'
++  | 'E13B'
++  | 'E14';
++
++/** Identificador de evento em lançamentos financeiros, incluindo o recebimento antecedente ANT-REC350 (dados/canonico/dados/lancamentos_consolidados.csv event_id; dados/canonico/guia_de_dados.md). */
++export type EventoFinanceiroId = 'ANT-REC350' | EventoId;
++
++/** Identificadores dos 23 documentos na ordem de dados/canonico/documentos_manifesto.json (document_id) e dados/canonico/dados/documentos_indice.csv. */
++export type DocumentoId =
++  | 'D01'
++  | 'D02'
++  | 'D03'
++  | 'D04'
++  | 'D05'
++  | 'D06'
++  | 'D07'
++  | 'D08A'
++  | 'D08F'
++  | 'D09'
++  | 'D10'
++  | 'D11'
++  | 'D12'
++  | 'D13'
++  | 'D14'
++  | 'D15'
++  | 'D16'
++  | 'D22'
++  | 'D17'
++  | 'D18'
++  | 'D19'
++  | 'D20'
++  | 'D21';
++
++/** Cenas narrativas na ordem de dados/canonico/cenario.json (scenes[].scene). */
++export type CenaId = 'S0' | 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6';
++
++/** Identificadores das obrigações e frentes do acordo (dados/canonico/dados/obrigacoes_resumo.json chaves F1, G1, W1, T1). */
++export type ObrigacaoId = 'F1' | 'G1' | 'W1' | 'T1';
++
++/** Chaves monetárias reais preservadas na ordem de dados/canonico/cenario.json (monetary). */
++export type ChaveMonetaria =
++  | 'contribution'
++  | 'initial_receipt'
++  | 'draw_request'
++  | 'initial_guarantee'
++  | 'implementation_fee'
++  | 'annual_fee'
++  | 'client_retained_annual'
++  | 'comparison_annual'
++  | 'pacto_direct_annual_hypothesis';
++
++/** Fuso operacional do cenário com offsets explícitos de Nova York (dados/canonico/cenario.json timezone; docs/roteiro-v2.md §2). */
++export type FusoOperacional = 'America/New_York';
++
++/** Instante narrativo do evento do cursor que define o agora do caso, sem relógio real (dados/canonico/eventos.json recorded_at; docs/stack-v2.md §6.2). */
++export type InstanteEvento = Instante;
++
++/** Instante de conhecimento no replay usado para corte temporal (docs/stack-v2.md §6.2; docs/roteiro-v2.md §7). */
++export type InstanteConhecimento = Instante;
++
++/** Instante de disponibilidade de documento ou leitura para controle de visibilidade (dados/canonico/documentos_manifesto.json available_at; dados/canonico/dados/leituras_completas.csv available_at; docs/stack-v2.md §6.2–6.3). */
++export type InstanteDisponibilidade = Instante;
++
++/** Instante de emissão contextual de documento, distinto da disponibilidade no replay (docs/stack-v2.md §6.2). */
++export type InstanteEmissao = Instante;
++
++/** Instante técnico de registro no build, isolado da cronologia narrativa (docs/stack-v2.md §6.2; docs/mapeamento-dados.md). */
++export type InstanteRegistroBuild = Instante;
++
++/** Competência mensal medida no calendário local, no formato AAAA-MM (dados/canonico/dados/obrigacoes_resumo.json W1.mes). */
++export type CompetenciaMensal = string;
++
++/** Intervalo semiaberto de dias civis [inicioInclusivo; fimExclusivo) (dados/canonico/cenario.json alert; dados/canonico/dados/obrigacoes_resumo.json W1; docs/stack-v2.md §7.1; docs/roteiro-v2.md §5.3). */
++export interface IntervaloDiasCivis {
++  inicioInclusivo: DiaCivil;
++  fimExclusivo: DiaCivil;
++}
++
++/** Referência temporal determinística ancorada exclusivamente no evento do cursor, sem relógio real (docs/stack-v2.md §6.2–6.3; docs/roteiro-v2.md §7). */
++export interface ReferenciaTemporalCenario {
++  eventoCursor: EventoId;
++  ordemCursor: number;
++  agora: InstanteEvento;
++  fuso: FusoOperacional;
++  competencia: CompetenciaMensal;
++}
++
++/** Contrato de filtro temporal que exige cortar por disponibilidade antes de selecionar versão por dia (docs/stack-v2.md §6.3; docs/roteiro-v2.md §6.2 e §20.1 item 2). */
++export interface FiltroDisponibilidade {
++  agora: InstanteConhecimento;
++  criterio: 'disponivel_ate_agora';
++  ordemSelecao: 'filtrar_disponibilidade_antes_de_versao';
++}
++
++/** Valor monetário em centavos inteiros com moeda e base constantes declaradas (docs/stack-v2.md §2.3 e §6.1; dados/canonico/cenario.json money_basis; docs/roteiro-v2.md §2). */
++export interface ValorMonetarioCentavos {
++  centavos: Centavos;
++  moeda: 'USD';
++  baseMonetaria: string;
++}
++
++/** Unidade volumétrica canônica em metros cúbicos inteiros (dados/canonico/dados/leituras_completas.csv unit; docs/stack-v2.md §2.3 e §6.1). */
++export type UnidadeVolume = 'm3';
++
++/** Ponto único de medição de água da rede no cenário (dados/canonico/dados/leituras_completas.csv meter_id; dados/canonico/dados/obrigacoes_resumo.json W1.fronteira). */
++export type PontoMedicaoId = 'UM-01';
++
++/** Volume medido em m³ inteiros acompanhado da unidade declarada na fonte (docs/stack-v2.md §2.3 e §6.1; dados/canonico/dados/leituras_completas.csv volume_m3, unit). */
++export interface VolumeMedidoM3 {
++  valor: M3;
++  unidade: UnidadeVolume;
++}
++
++/** Motivo explícito de ausência de leitura diária, distinta de volume zero (docs/roteiro-v2.md §6.2–6.3; dados/canonico/guia_de_dados.md Leituras; docs/stack-v2.md §6.3). */
++export type MotivoAusenciaMedicao =
++  | 'nao_disponivel_ate_agora'
++  | 'ausente_na_exportacao';
++
++/** Estado diário de medição que separa explicitamente leitura medida (inclusive zero real) de ausência sem imputação (docs/stack-v2.md §6.1 e §7.1; docs/roteiro-v2.md §6.2 e §20.1 item 2; dados/canonico/guia_de_dados.md Leituras). */
++export type LeituraDiariaMedida =
++  | {
++      situacao: 'medido';
++      dia: DiaCivil;
++      ponto: PontoMedicaoId;
++      volume: M3;
++      unidade: UnidadeVolume;
++      registroId: string;
++      documento: DocumentoId;
++      disponivelEm: InstanteDisponibilidade;
++    }
++  | {
++      situacao: 'ausente';
++      dia: DiaCivil;
++      ponto: PontoMedicaoId;
++      unidade: UnidadeVolume;
++      motivo: MotivoAusenciaMedicao;
++    };
++
++/** Total volumétrico que distingue soma completa conhecida de total desconhecido com parcela apenas observada (docs/stack-v2.md §7.1 e §13.1 item 2; docs/roteiro-v2.md §6.2 e §20.1 item 2; dados/canonico/guia_de_dados.md Leituras). */
++export type TotalVolumeM3 =
++  | {
++      situacao: 'conhecido';
++      valor: M3;
++      unidade: UnidadeVolume;
++    }
++  | {
++      situacao: 'desconhecido';
++      observado: M3;
++      diasObservados: number;
++      diasEsperados: number;
++      unidade: UnidadeVolume;
++    };
++
++/** Blocos hídricos apurados separadamente, sem compensação entre eles (docs/stack-v2.md §7.1; docs/roteiro-v2.md §5.3; dados/canonico/dados/obrigacoes_resumo.json W1). */
++export type BlocoAgua = 'normal' | 'alerta';
++
++/** Aplicabilidade da regra hídrica quando o boletim é comprovado ou carece de base (docs/stack-v2.md §7.1 e §13.2; docs/roteiro-v2.md §13). */
++export type StatusAplicabilidadeRegraAgua =
++  | 'aplicavel'
++  | 'aplicabilidade_pendente';
++
++/** Parâmetros contratuais de um bloco hídrico sem fórmulas embutidas (dados/canonico/cenario.json alert; dados/canonico/dados/obrigacoes_resumo.json W1; docs/roteiro-v2.md §5.3). */
++export interface RegraBlocoAgua {
++  bloco: BlocoAgua;
++  limiteDiarioBlocoM3: M3;
++  unidade: UnidadeVolume;
++  vigencia?: IntervaloDiasCivis;
++  documentoBase: DocumentoId;
++  aplicabilidade: StatusAplicabilidadeRegraAgua;
++}
++
++/** Situação de completude da evidência de medição, separada do resultado técnico (docs/stack-v2.md §7.1 e §7.4; docs/roteiro-v2.md §6.2 e §6.4). */
++export type SituacaoCoberturaAgua = 'completa' | 'parcial' | 'sem_dados';
++
++/** Cobertura da evidência de água em dias civis observados, esperados e ausentes (docs/stack-v2.md §7.1 e §7.4; docs/roteiro-v2.md §6.2 e §6.4). */
++export interface CoberturaEvidenciaAgua {
++  situacao: SituacaoCoberturaAgua;
++  diasObservados: number;
++  diasEsperados: number;
++  diasAusentes: readonly DiaCivil[];
++}
++
++/** Classificação técnica do bloco sob faixa didática e casos adversos, preservando chaves canônicas do cenário (docs/stack-v2.md §7.1 e §13.2; docs/roteiro-v2.md §6.4 e §13; dados/canonico/guia_de_dados.md Estados). */
++export type ClassificacaoBlocoAgua =
++  | 'within_rule'
++  | 'above_rule'
++  | 'above_rule_limited_finding'
++  | 'inconclusive'
++  | 'insufficient_evidence'
++  | 'pending_rule_applicability';
++
++/** Apuração delimitada de um bloco hídrico em m³ inteiros com cobertura e classificação separadas (docs/stack-v2.md §7.1 e §7.4; docs/roteiro-v2.md §5.3 e §6.4). */
++export interface ApuracaoBlocoAgua {
++  bloco: BlocoAgua;
++  ponto: PontoMedicaoId;
++  unidade: UnidadeVolume;
++  cobertura: CoberturaEvidenciaAgua;
++  volumeObservado: M3;
++  volumeTotal: TotalVolumeM3;
++  orcamentoBloco: M3;
++  classificacao: ClassificacaoBlocoAgua;
++}
++
++/** Apuração mensal da obrigação W1 mantendo blocos normal e alerta separados e total mensal apenas como contexto (docs/stack-v2.md §7.1; docs/roteiro-v2.md §5.3, §6.1–6.2 e §20.1 itens 2–3). */
++export interface ApuracaoAguaMensal {
++  competencia: CompetenciaMensal;
++  ponto: PontoMedicaoId;
++  unidade: UnidadeVolume;
++  coberturaMensal: CoberturaEvidenciaAgua;
++  totalMensalContexto: TotalVolumeM3;
++  blocoNormal: ApuracaoBlocoAgua;
++  blocoAlerta: ApuracaoBlocoAgua;
++  alertaVigencia: IntervaloDiasCivis;
++  alertaDocumento: DocumentoId;
++}
++
++/** Escopo financeiro da obrigação de aporte ou instrumento de garantia (docs/stack-v2.md §6.1; dados/canonico/dados/obrigacoes_resumo.json F1, G1). */
++export type EscopoFinanceiro = 'F1' | 'G1';
++
++/** Tipos reais de lançamento na ordem de dados/canonico/dados/lancamentos_consolidados.csv (tipo). */
++export type TipoLancamentoFinanceiro =
++  | 'credito_inicial_confirmado'
++  | 'pedido_autorizado'
++  | 'aceite_documental_sem_pagamento'
++  | 'honra_com_credito_a_conciliar'
++  | 'credito_beneficiaria_confirmado';
++
++/** Marcos distintos do acionamento da garantia, incluindo recusa documental como caso adverso (docs/stack-v2.md §6.1, §7.2 e §13.2; docs/roteiro-v2.md §9 e §13). */
++export type TipoMarcoGarantia =
++  | 'pedido_autorizado'
++  | 'aceite_documental'
++  | 'recusa_documental'
++  | 'honra_informada'
++  | 'credito_confirmado';
++
++/** Chave composta de idempotência financeira por escopo, referência e tipo de marco (docs/stack-v2.md §2.3, §6.1 e §7.2). */
++export type ChaveIdempotenciaFinanceira =
++  `${EscopoFinanceiro}:${string}:${TipoMarcoGarantia | TipoLancamentoFinanceiro}`;
++
++/** Resultado do exame de idempotência ao receber marco repetido ou divergente (docs/stack-v2.md §2.3, §7.2 e §13.2; docs/roteiro-v2.md §13 e §20.1 item 7). */
++export type ResultadoIdempotenciaFinanceira =
++  | 'aplicado'
++  | 'duplicado_mesmo_conteudo'
++  | 'divergencia_abre_pendencia';
++
++/** Marco financeiro tipado em centavos inteiros, distinguindo referência contextual de recebimento confirmado (docs/stack-v2.md §6.1 e §7.2; dados/canonico/dados/lancamentos_consolidados.csv). */
++export interface MarcoFinanceiro {
++  escopo: EscopoFinanceiro;
++  evento: EventoFinanceiroId;
++  referencia: string;
++  pedido: string | null;
++  transacao: string | null;
++  tipo: TipoMarcoGarantia | TipoLancamentoFinanceiro;
++  valorCentavos: Centavos;
++  documento: DocumentoId;
++  disponivelEm: InstanteDisponibilidade;
++  ator: AtorId;
++}
++
++/** Marco E13 de honra informada pelo banco e baixa da garantia com valor em conciliação (dados/canonico/eventos.json E13; dados/canonico/dados/lancamentos_consolidados.csv FIN-04; dados/canonico/dados/obrigacoes_resumo.json G1.honra; docs/stack-v2.md §7.2; docs/roteiro-v2.md §9). */
++export interface MarcoHonraE13 {
++  evento: 'E13';
++  ator: 'bank';
++  acao: 'confirm_settlement';
++  documento: 'D16';
++  tipoLancamento: 'honra_com_credito_a_conciliar';
++  pedido: string;
++  transacao: string;
++  valorCentavos: Centavos;
++  registradoEm: InstanteEvento;
++}
++
++/** Marco E13B de confirmação de crédito pela beneficiária pela mesma referência de E13, encerrando conciliação sem nova baixa (dados/canonico/eventos.json E13B; dados/canonico/dados/lancamentos_consolidados.csv FIN-05; dados/canonico/dados/obrigacoes_resumo.json G1.confirmacao_credito; docs/stack-v2.md §7.2; docs/roteiro-v2.md §9). */
++export interface MarcoCreditoConfirmadoE13B {
++  evento: 'E13B';
++  ator: 'foundation';
++  acao: 'confirm_beneficiary_credit';
++  documento: 'D22';
++  tipoLancamento: 'credito_beneficiaria_confirmado';
++  pedido: string;
++  transacao: string;
++  valorCentavos: Centavos;
++  registradoEm: InstanteEvento;
++}
++
++/** Contas financeiras separadas em centavos inteiros, sem misturar recebido confirmado, pedido, conciliação e cobertura (docs/stack-v2.md §7.2; docs/roteiro-v2.md §9; dados/canonico/guia_de_dados.md Financeiro). */
++export interface ContasFinanceiras {
++  devidoCentavos: Centavos;
++  recebidoConfirmadoCentavos: Centavos;
++  saldoSemCreditoConfirmadoCentavos: Centavos;
++  pedidoEmCursoCentavos: Centavos;
++  emConciliacaoCentavos: Centavos;
++  coberturaGarantiaCentavos: Centavos;
++  controleInternoInstrumentoCentavos: Centavos;
++  exposicaoNovoPedidoCentavos: Centavos;
++  recomposicaoDevidaCentavos: Centavos;
++  pendenciaConciliacao: boolean;
++}
++
++/** Pré-condições exigidas além da exposição positiva para autorizar pedido de garantia (docs/stack-v2.md §2.3 e §7.2; docs/roteiro-v2.md §5.2 e §8; dados/canonico/acoes_e_evidencias.md E09). */
++export interface PreCondicoesPedidoGarantia {
++  exposicaoPositiva: boolean;
++  curaEncerrada: boolean;
++  autorizadoPeloTitular: boolean;
++  instrumentoVigente: boolean;
++  saldoAtualizadoConfirmado: boolean;
++  documentosExpedienteDisponiveis: readonly DocumentoId[];
++}
++
++/** Prazos contratuais identificados no cenário (dados/canonico/dados/obrigacoes_resumo.json F1, G1, W1; docs/stack-v2.md §7.3; docs/roteiro-v2.md §5.1–5.2, §7 e §10). */
++export type TipoPrazoContratual =
++  | 'vencimento_aporte'
++  | 'cura_financeira'
++  | 'entrega_plano_corretivo'
++  | 'recomposicao_garantia'
++  | 'proxima_evidencia_plano'
++  | 'vigencia_garantia';
++
++/** Situação de um prazo avaliada contra o instante do evento, onde o início do dia de vencimento às 17h não é atraso (docs/stack-v2.md §7.3; docs/roteiro-v2.md §5.2 e §20.1 item 10). */
++export type SituacaoPrazo =
++  | 'nao_iniciado'
++  | 'no_prazo'
++  | 'cumprido_no_prazo'
++  | 'encerrado_sem_cumprimento'
++  | 'em_atraso';
++
++/** Convenção do calendário didático de prazos do acordo (docs/stack-v2.md §7.3; docs/roteiro-v2.md §5.2; dados/canonico/guia_de_dados.md Tempos; dados/canonico/dados/obrigacoes_resumo.json calendario). */
++export interface RegraCalendarioFicticio {
++  fuso: FusoOperacional;
++  diasUteis: 'segunda_a_sexta_sem_feriados';
++  inicioContagem: 'dia_util_seguinte';
++  horaVencimentoLocal: '17:00:00';
++}
++
++/** Contrato de prazo contratual em dias civis locais avaliado no instante do evento do cursor (docs/stack-v2.md §6.2 e §7.3; docs/roteiro-v2.md §5.2 e §20.1 item 10). */
++export interface PrazoContratual {
++  tipo: TipoPrazoContratual;
++  obrigacao: ObrigacaoId;
++  inicioContagemDia?: DiaCivil;
++  diasUteis?: number;
++  vencimentoDia: DiaCivil;
++  vencimentoEm?: Instante;
++  avaliadoEm: InstanteEvento;
++  situacao: SituacaoPrazo;
++}
++
++/** Eixo procedimental da obrigação de água, separado dos dados e do resultado técnico (docs/stack-v2.md §7.1, §7.4 e §13.1 itens 4–5; docs/roteiro-v2.md §7 e §20.1 itens 4–5; dados/canonico/acoes_e_evidencias.md E00–E07). */
++export type EstadoProcedimentoAgua =
++  | 'aguardando_evidencia'
++  | 'registro_recebido_sem_ficha'
++  | 'ficha_emitida_nao_comunicada'
++  | 'comunicado'
++  | 'em_revisao_contestacao'
++  | 'parecer_emitido_achado_mantido'
++  | 'plano_solicitado';
++
++/** Eixo do plano corretivo, separado do achado de novembro e sem presumir eficácia (docs/stack-v2.md §7.4 e §13.1 item 9; docs/roteiro-v2.md §7, §10 e §20.1 item 9; dados/canonico/dados/obrigacoes_resumo.json W1.plano). */
++export type EstadoPlanoCorretivo =
++  | 'nao_solicitado'
++  | 'solicitado'
++  | 'apresentado_eficacia_desconhecida'
++  | 'recebido_em_acompanhamento';
++
++/** Eixo do aporte financeiro F1, independente do resultado hídrico (docs/stack-v2.md §7.2 e §7.4; docs/roteiro-v2.md §5.1 e §9). */
++export type EstadoAporteFinanceiro =
++  | 'parcial_sem_notificacao'
++  | 'notificado_em_cura'
++  | 'cura_encerrada_em_aberto'
++  | 'em_conciliacao_credito_pendente'
++  | 'recebido_integralmente';
++
++/** Eixo do instrumento de garantia G1, distinto do recebimento confirmado (docs/stack-v2.md §7.2, §7.4 e §13.1 itens 7 e 10; docs/roteiro-v2.md §5.2, §9 e §13). */
++export type EstadoGarantia =
++  | 'cobertura_integral'
++  | 'pedido_autorizado'
++  | 'documentos_aceitos_sem_pagamento'
++  | 'documentos_recusados'
++  | 'honrada_credito_a_confirmar'
++  | 'a_recompor_no_prazo'
++  | 'a_recompor_em_atraso';
++
++/** Eixo de transição societária/contratual do ativo, onde anúncio não conclui assunção (docs/stack-v2.md §7.4 e §13.1 item 10; docs/roteiro-v2.md §10 e §20.1 item 10; dados/canonico/dados/obrigacoes_resumo.json T1). */
++export type EstadoTransicaoAtivo =
++  | 'nao_anunciada'
++  | 'venda_anunciada_condicoes_pendentes';
++
++/** Pendências explícitas visíveis no dossiê de continuidade após anúncio de venda (dados/canonico/acoes_e_evidencias.md E14; docs/roteiro-v2.md §4.1 S5, §10 e §14). */
++export type PendenciaTransicao =
++  | 'assuncao_contratual'
++  | 'consentimentos'
++  | 'acessos_operacionais'
++  | 'recomposicao_garantia'
++  | 'acompanhamento_plano_agua';
++
++/** Marco E14 de venda anunciada mantendo o antigo devedor até atos expressos (dados/canonico/eventos.json E14; dados/canonico/acoes_e_evidencias.md E14; dados/canonico/dados/obrigacoes_resumo.json T1; docs/roteiro-v2.md §10 e §20.1 item 10). */
++export interface MarcoVendaAnunciadaE14 {
++  evento: 'E14';
++  ator: 'owner';
++  acao: 'announce_asset_sale';
++  documento: 'D17';
++  registradoEm: InstanteEvento;
++  devedorAtual: 'owner';
++  compradorPretendido: 'buyer';
++  assuncaoConcluida: false;
++}
++
++/** Eixo de continuidade separando devedor vigente, compradora pretendida e pendências abertas (docs/stack-v2.md §7.4 e §13.1 item 10; docs/roteiro-v2.md §10 e §20.1 item 10; dados/canonico/dados/obrigacoes_resumo.json T1). */
++export interface EstadoContinuidade {
++  transicao: EstadoTransicaoAtivo;
++  devedorVigente: AtorId;
++  compradorPretendido: AtorId | null;
++  assuncaoConcluida: boolean;
++  pendencias: readonly PendenciaTransicao[];
++}
++
++/** Composição explícita dos eixos independentes do caso, sem selo ou status global único (docs/stack-v2.md §7.4; docs/roteiro-v2.md §4, §10 e §20.1). */
++export interface EixosCaso {
++  referenciaTemporal: ReferenciaTemporalCenario;
++  coberturaAgua: CoberturaEvidenciaAgua;
++  resultadoTecnicoAgua: ApuracaoAguaMensal;
++  procedimentoAgua: EstadoProcedimentoAgua;
++  planoCorretivo: EstadoPlanoCorretivo;
++  aporteFinanceiro: EstadoAporteFinanceiro;
++  garantia: EstadoGarantia;
++  contasFinanceiras: ContasFinanceiras;
++  prazos: readonly PrazoContratual[];
++  continuidade: EstadoContinuidade;
++}
