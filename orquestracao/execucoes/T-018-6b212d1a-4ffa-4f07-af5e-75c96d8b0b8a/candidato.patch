@@ -1,0 +1,192 @@
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index d51193f..9577bd5 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -40,6 +40,7 @@ button {
+   position: relative;
+   height: 100dvh;
+   max-height: 100dvh;
++  overflow: clip;
+   display: flex;
+   flex-direction: column;
+ }
+@@ -50,6 +51,8 @@ button {
+ 
+ .somente-leitor {
+   position: absolute;
++  top: 0;
++  left: 0;
+   width: 1px;
+   height: 1px;
+   padding: 0;
+@@ -154,6 +157,7 @@ button {
+ 
+ /* Conteúdo principal da jornada — sem rolagem do documento */
+ .jornada-principal {
++  position: relative;
+   flex: 1 1 0;
+   min-height: 0;
+   width: 100%;
+@@ -335,6 +339,7 @@ p {
+   min-height: 0;
+   display: grid;
+   grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
++  grid-template-rows: minmax(0, 1fr);
+   gap: var(--p-space-5);
+   align-items: stretch;
+ }
+@@ -714,15 +719,17 @@ p {
+ 
+ /* Coluna direita com rolagem contida e rotulada */
+ .coluna-narrativa {
++  position: relative;
+   height: 100%;
+   min-height: 0;
+   min-width: 0;
+   overflow-y: auto;
+   overscroll-behavior: contain;
++  scroll-padding-block: 8px;
+   display: flex;
+   flex-direction: column;
+   gap: var(--p-space-3);
+-  padding: 4px;
++  padding: 6px;
+ }
+ 
+ /* Guia da analista Laura Narume */
+@@ -849,6 +856,7 @@ p {
+ 
+ /* Grade e cartões de assunto */
+ .grade-assuntos {
++  flex-shrink: 0;
+   display: flex;
+   flex-direction: column;
+   gap: var(--p-space-3);
+@@ -1189,10 +1197,13 @@ p {
+ 
+ /* Evidências deste passo (etapas 2 a 6) */
+ .evidencias-passo {
++  position: relative;
+   flex-shrink: 0;
++  min-height: 0;
+   max-height: 280px;
+   overflow-y: auto;
+   overscroll-behavior: contain;
++  scroll-padding-block: 8px;
+   background: var(--p-surface);
+   border: 1px solid var(--p-border);
+   border-radius: var(--p-radius-md);
+@@ -1220,6 +1231,7 @@ p {
+ }
+ 
+ .evidencia-botao {
++  position: relative;
+   width: 100%;
+   min-height: 44px;
+   min-width: 44px;
+diff --git a/src/ui/VisorDocumento.tsx b/src/ui/VisorDocumento.tsx
+index bdae7a2..36b9a17 100644
+--- a/src/ui/VisorDocumento.tsx
++++ b/src/ui/VisorDocumento.tsx
+@@ -1,12 +1,29 @@
+-import { useEffect, useState } from 'react';
++import { Component, lazy, Suspense, useEffect, useState } from 'react';
++import type { ReactNode } from 'react';
+ import { Dialog } from '@base-ui/react/dialog';
+ import { AlertCircle, Info } from 'lucide-react';
+ import { carregarDocumento } from '../gerado/documentos/index';
+ import { textos } from '../textos/pt-BR';
+-import DocumentoMarkdown from './DocumentoMarkdown';
+ import type { EvidenciaPassoItem } from './EvidenciasPasso';
+ import { formatarInstante } from './formatos';
+ 
++const DocumentoMarkdown = lazy(() => import('./DocumentoMarkdown'));
++
++class LimiteDocumentoVisor extends Component<
++  { readonly erroFallback: ReactNode; readonly children: ReactNode },
++  { readonly erro: boolean }
++> {
++  state = { erro: false };
++
++  static getDerivedStateFromError(): { erro: boolean } {
++    return { erro: true };
++  }
++
++  render(): ReactNode {
++    return this.state.erro ? this.props.erroFallback : this.props.children;
++  }
++}
++
+ type EstadoCarga =
+   | { readonly status: 'pronto'; readonly chave: number; readonly conteudo: string }
+   | { readonly status: 'erro'; readonly chave: number };
+@@ -74,6 +91,25 @@ export default function VisorDocumento({
+     documento !== null ? formatarInstante(documento.disponivelEm) : '';
+   const hashCurto = documento !== null ? documento.sha256.slice(0, 12) : '';
+ 
++  const estadoCarregando = (
++    <p role="status" className="visor-estado">
++      {textos.evidencias.carregando}
++    </p>
++  );
++
++  const estadoErro = (
++    <div role="alert" className="visor-estado visor-erro">
++      <AlertCircle
++        aria-hidden="true"
++        focusable="false"
++        size={18}
++        strokeWidth={1.75}
++        className="visor-erro-icone"
++      />
++      <span>{textos.evidencias.falha}</span>
++    </div>
++  );
++
+   return (
+     <Dialog.Root
+       open={aberto}
+@@ -130,30 +166,22 @@ export default function VisorDocumento({
+                 </p>
+               </div>
+ 
+-              {cargaAtual === null && (
+-                <p role="status" className="visor-estado">
+-                  {textos.evidencias.carregando}
+-                </p>
+-              )}
++              {cargaAtual === null && estadoCarregando}
+ 
+-              {cargaAtual?.status === 'erro' && (
+-                <div role="alert" className="visor-estado visor-erro">
+-                  <AlertCircle
+-                    aria-hidden="true"
+-                    focusable="false"
+-                    size={18}
+-                    strokeWidth={1.75}
+-                    className="visor-erro-icone"
+-                  />
+-                  <span>{textos.evidencias.falha}</span>
+-                </div>
+-              )}
++              {cargaAtual?.status === 'erro' && estadoErro}
+ 
+               {cargaAtual?.status === 'pronto' && (
+-                <DocumentoMarkdown
+-                  conteudo={cargaAtual.conteudo}
+-                  rotuloArtigo={tituloVisor}
+-                />
++                <LimiteDocumentoVisor
++                  key={chaveAbertura}
++                  erroFallback={estadoErro}
++                >
++                  <Suspense fallback={estadoCarregando}>
++                    <DocumentoMarkdown
++                      conteudo={cargaAtual.conteudo}
++                      rotuloArtigo={tituloVisor}
++                    />
++                  </Suspense>
++                </LimiteDocumentoVisor>
+               )}
+             </>
+           )}

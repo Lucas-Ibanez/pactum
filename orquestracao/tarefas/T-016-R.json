@@ -1,0 +1,63 @@
+{
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R2",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "src/gerado/documentos/",
+    "src/gerado/manifesto-build.json",
+    "src/gerado/documento-abertura.ts",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/documentos/",
+    "docs/stack-v2.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/T-016.json",
+    "orquestracao/tarefas/T-018.md"
+  ],
+  "anexos": [
+    "orquestracao/execucoes/T-016/diff-compilador.patch",
+    "orquestracao/execucoes/T-016/revisao-baseline.json",
+    "orquestracao/execucoes/BOOT-completo-f36817bc-5d11-4648-8389-3e9aca0dbbbb.json",
+    "orquestracao/execucoes/T-016-22409dac-d123-4966-b631-7132373ab5d3/resposta.md"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato 74fb8fa (conferir anexo BOOT-completo-f36817bc)"
+    },
+    {
+      "id": "C2",
+      "esperado": "src/gerado/documentos/<ID>.ts para os 23 documentos com o .md intacto e index.ts com carregarDocumento por import dinâmico, em ordem crescente de ID"
+    },
+    {
+      "id": "C3",
+      "esperado": "SHA-256 de cada .md conferido contra o manifesto antes de gravar; modo verificar acusa ausente, divergente e sobrando"
+    },
+    {
+      "id": "C4",
+      "esperado": "nenhuma outra saída gerada muda; saída determinística"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente ferramentas/compilar_dados.ts alterado pelo papel; src/gerado gravado pelo orquestrador com o compilador revisado e baseline revisada só para os arquivos novos"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, pode fazer o commit numa branch e disparar o T-016.'"
+  },
+  "id": "T-016-R",
+  "instrucoes": "Revise de forma independente o T-016 (documentos gerados pelo compilador). Candidato: commit 74fb8fa da branch tarefa/T-016. O papel de domínio alterou só ferramentas/compilar_dados.ts (o arquivo não está no seu workspace: todo o diff está no anexo diff-compilador.patch). O orquestrador rodou o compilador revisado, que gerou src/gerado/documentos/<ID>.ts e index.ts (estão no workspace), conferiu os 23 módulos contra os .md, rodou --verificar sem erro e revisou a baseline só para esses arquivos (anexo revisao-baseline.json). Portão: anexo BOOT-completo-f36817bc (código 0, Vitest 68/68, e2e 57/57, guardas 50/50); uma rodada anterior no mesmo commit teve dois timeouts de 30 s em testes longos da jornada no viewport 1440, por lentidão da máquina, registrados em orquestracao/escaladas.md (E2E-TEMPO) e sem relação com o T-016. Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Contrato: Parte A de orquestracao/tarefas/API-EVIDENCIAS.md e orquestracao/tarefas/T-016.json. Confira: (1) cada src/gerado/documentos/<ID>.ts contém exatamente o texto do .md canônico (compare alguns por inteiro, inclusive D01, D07 e D22) e um comentário de gerado; (2) index.ts tem as 23 chaves em ordem crescente de texto com import dinâmico e o tipo do contrato; (3) no diff, o SHA-256 é conferido sobre os bytes antes de gravar, o modo verificar acusa ausente, divergente e sobrando, a saída é determinística, e nenhuma outra saída gerada mudou (documento-abertura.ts e manifesto-build.json inalterados); (4) nenhum relógio, rede ou dependência nova; (5) riscos: o que acontece se src/gerado/documentos/ não existir no modo verificar, ou se um ID tiver caractere fora do padrão. Avalie C1 a C5 do T-016. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "74fb8fa (tarefa/T-016)",
+    "julgamento": "juiz-gemini, contrato T-016-J"
+  }
+}

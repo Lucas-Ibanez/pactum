@@ -1,0 +1,65 @@
+{
+  "id": "T-016",
+  "papel": "dominio",
+  "estado": "autorizada",
+  "risco": "R2",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "ferramentas/compilar_dados.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/T-018.md",
+    "src/gerado/",
+    "src/dominio/tipos.ts",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/documentos/",
+    "docs/stack-v2.md",
+    "docs/mapeamento-dados.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "ferramentas/compilar_dados.ts"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Implemente a Parte A de orquestracao/tarefas/API-EVIDENCIAS.md (leia-a inteira) em ferramentas/compilar_dados.ts, sem mudar nada do que o compilador já gera. Regras: (1) para cada documento de dados/canonico/documentos_manifesto.json, gere src/gerado/documentos/<ID>.ts com um comentário de arquivo gerado na primeira linha e export default com o conteúdo do .md correspondente intacto (use JSON.stringify do texto lido, sem trim, sem normalizar quebras de linha nem acrescentar nada); (2) gere src/gerado/documentos/index.ts exportando carregarDocumento, um objeto com uma chave por ID em ordem crescente de texto, cada uma () => import('./<ID>'), tipado como Readonly<Record<string, () => Promise<{ default: string }>>>; (3) antes de gravar, confira que o SHA-256 dos bytes de cada .md é igual ao sha256 do manifesto e falhe com mensagem clara se não for (reaproveite o sha256 que o compilador já importa de ./lib/arquivos.mjs; esse arquivo não está no seu workspace, mas a função já está importada no topo do compilador); (4) use a mesma função gravar e o mesmo modo verificar que o compilador já usa para as outras saídas, e no modo verificar acuse também arquivo sobrando em src/gerado/documentos/ que não corresponda a um documento do manifesto nem ao index.ts; (5) não altere pacote.ts, parametros.ts, abertura.ts nem documento-abertura.ts; se o manifesto de build registra saídas ou entradas, registre as novas de forma determinística; (6) sem dependência nova, sem relógio, sem rede, saída determinística (mesma entrada, mesmos bytes). Você não grava em src/gerado/: o orquestrador roda o compilador revisado depois. TypeScript estrito, sem any.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 depois de o orquestrador rodar o compilador do candidato e revisar a baseline para os arquivos gerados novos"
+    },
+    {
+      "id": "C2",
+      "esperado": "src/gerado/documentos/<ID>.ts para os 23 documentos com o .md intacto e index.ts com carregarDocumento por import dinâmico, em ordem crescente de ID"
+    },
+    {
+      "id": "C3",
+      "esperado": "SHA-256 de cada .md conferido contra o manifesto antes de gravar; modo verificar acusa ausente, divergente e sobrando"
+    },
+    {
+      "id": "C4",
+      "esperado": "nenhuma outra saída gerada muda (salvo o registro determinístico das novas no manifesto de build); saída determinística"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente ferramentas/compilar_dados.ts alterado pelo papel"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, pode fazer o commit numa branch e disparar o T-016.' (T-016, T-017 e T-018; API-EVIDENCIAS v2.3)."
+  },
+  "cadeia": {
+    "geracao": "orquestrador roda node ferramentas/compilar_dados.ts com o candidato aplicado, confere os 23 arquivos contra os .md e revisa a baseline só para src/gerado/documentos/ e o manifesto de build",
+    "revisao": "revisor-claude, contrato T-016-R",
+    "julgamento": "juiz-gemini, contrato T-016-J",
+    "integracao": "junto com o par T-017/T-018, pelo Lucas"
+  },
+  "apiVersao": "API-EVIDENCIAS v2.3 (Parte A)"
+}

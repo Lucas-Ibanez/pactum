@@ -1,0 +1,917 @@
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index 55f5bf3..d51193f 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -1187,6 +1187,198 @@ p {
+   overflow: auto;
+ }
+ 
++/* Evidências deste passo (etapas 2 a 6) */
++.evidencias-passo {
++  flex-shrink: 0;
++  max-height: 280px;
++  overflow-y: auto;
++  overscroll-behavior: contain;
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-4);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-3);
++  min-width: 0;
++}
++
++.evidencias-lista {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-2);
++}
++
++.evidencia-item {
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-1);
++  min-width: 0;
++}
++
++.evidencia-botao {
++  width: 100%;
++  min-height: 44px;
++  min-width: 44px;
++  display: flex;
++  align-items: flex-start;
++  gap: var(--p-space-2);
++  padding: var(--p-space-2) var(--p-space-3);
++  text-align: left;
++  background: var(--p-surface);
++  color: var(--p-text);
++  border: 1px solid var(--p-control-border);
++  border-radius: var(--p-radius-sm);
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  font-weight: 500;
++  cursor: pointer;
++  transition:
++    background-color var(--p-duration-standard) var(--p-ease-standard),
++    border-color var(--p-duration-standard) var(--p-ease-standard),
++    color var(--p-duration-standard) var(--p-ease-standard);
++}
++
++.evidencia-botao:hover {
++  background: var(--p-surface-subtle);
++  border-color: var(--p-primary);
++}
++
++.evidencia-botao:active {
++  background: var(--p-selection);
++  border-color: var(--p-primary);
++  color: var(--p-selection-text);
++}
++
++.evidencia-icone {
++  flex-shrink: 0;
++  margin-top: 2px;
++  color: var(--p-primary);
++}
++
++.evidencia-botao-texto {
++  min-width: 0;
++  overflow-wrap: break-word;
++}
++
++.evidencia-titulo {
++  font-weight: 500;
++}
++
++.evidencia-disponibilidade {
++  font-size: var(--p-type-meta-size);
++  line-height: var(--p-type-meta-line);
++  color: var(--p-text-muted);
++  padding-left: var(--p-space-1);
++}
++
++/* Visor de evidências */
++.visor-cabecalho-titulo {
++  display: flex;
++  flex-direction: column;
++  align-items: flex-start;
++  gap: var(--p-space-2);
++  flex: 1 1 280px;
++  min-width: 0;
++}
++
++.selo-sintetico {
++  border: 1px solid var(--p-border);
++}
++
++.visor-metadados {
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-1);
++  padding: var(--p-space-3) var(--p-space-4);
++  border-radius: var(--p-radius-sm);
++  background: var(--p-canvas);
++  border: 1px solid var(--p-border);
++}
++
++.visor-meta-linha {
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  color: var(--p-text);
++  overflow-wrap: anywhere;
++}
++
++.visor-meta-rotulo {
++  font-weight: 600;
++  color: var(--p-text-muted);
++}
++
++.visor-estado {
++  margin-top: var(--p-space-5);
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  color: var(--p-text-muted);
++}
++
++.visor-erro {
++  display: flex;
++  align-items: flex-start;
++  gap: var(--p-space-2);
++  padding: var(--p-space-3) var(--p-space-4);
++  border-radius: var(--p-radius-sm);
++  background: var(--p-danger-bg);
++  color: var(--p-danger-text);
++  border: 1px solid var(--p-danger-text);
++  font-weight: 500;
++}
++
++.visor-erro-icone {
++  flex-shrink: 0;
++  margin-top: 2px;
++}
++
++.documento ul,
++.documento ol {
++  margin: var(--p-space-3) 0;
++  padding-left: var(--p-space-6);
++}
++
++.documento li {
++  margin: var(--p-space-1) 0;
++}
++
++.documento code {
++  font-family:var(--p-font-mono);
++  font-size: var(--p-type-table-size);
++  background: var(--p-surface-subtle);
++  padding: 1px 4px;
++  border-radius: var(--p-radius-xs);
++}
++
++.documento pre {
++  overflow-x: auto;
++  padding: var(--p-space-3);
++  background: var(--p-canvas);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-sm);
++}
++
++.documento pre code {
++  background: transparent;
++  padding: 0;
++}
++
++.documento blockquote {
++  margin: var(--p-space-4) 0;
++  padding: var(--p-space-2) var(--p-space-4);
++  border-left: 3px solid var(--p-primary);
++  background: var(--p-canvas);
++}
++
++.documento hr {
++  border: 0;
++  border-top: 1px solid var(--p-border);
++  margin: var(--p-space-5) 0;
++}
++
+ @media (prefers-reduced-motion: reduce) {
+   *,
+   *::before,
+diff --git a/src/telas/Jornada.tsx b/src/telas/Jornada.tsx
+index 02acbe1..d9e8312 100644
+--- a/src/telas/Jornada.tsx
++++ b/src/telas/Jornada.tsx
+@@ -6,9 +6,11 @@ import Cabecalho from '../ui/Cabecalho';
+ import CartaoAcordo from '../ui/CartaoAcordo';
+ import CartoesAssunto from '../ui/CartoesAssunto';
+ import ControlesHistoria from '../ui/ControlesHistoria';
++import EvidenciasPasso from '../ui/EvidenciasPasso';
+ import { formatarInstante } from '../ui/formatos';
+ import GuiaAnalista from '../ui/GuiaAnalista';
+ import ProgressoJornada from '../ui/ProgressoJornada';
++import VisorDocumento from '../ui/VisorDocumento';
+ import { useJornada } from './useJornada';
+ 
+ export default function Jornada() {
+@@ -30,10 +32,16 @@ export default function Jornada() {
+     idVisita,
+     avisoUrl,
+     anuncioPasso,
++    versaoCenario,
++    evidenciasPasso,
++    documentoVisor,
++    chaveVisor,
+     avancar,
+     voltar,
+     reiniciar,
+     irParaEtapa,
++    abrirDocumentoVisor,
++    fecharDocumentoVisor,
+   } = useJornada();
+ 
+   const [acordoAbertoNaVisita, setAcordoAbertoNaVisita] = useState<
+@@ -41,6 +49,8 @@ export default function Jornada() {
+   >(null);
+   const acionadorAcordoRef = useRef<HTMLButtonElement | null>(null);
+   const acordoEstavaAbertoRef = useRef(false);
++  const acionadorVisorRef = useRef<HTMLButtonElement | null>(null);
++  const visitaVisorAbertoRef = useRef<number | null>(null);
+   const colunaNarrativaRef = useRef<HTMLDivElement | null>(null);
+ 
+   const abrirAcordo = useCallback(
+@@ -58,8 +68,17 @@ export default function Jornada() {
+     [idVisita],
+   );
+ 
++  const abrirEvidencia = useCallback(
++    (documentoId: string, acionador: HTMLButtonElement) => {
++      acionadorVisorRef.current = acionador;
++      abrirDocumentoVisor(documentoId);
++    },
++    [abrirDocumentoVisor],
++  );
++
+   const dialogoAcordoAberto =
+     tela === 'inicio' && acordoAbertoNaVisita === idVisita;
++  const dialogoVisorAberto = documentoVisor !== null;
+ 
+   // Garante retorno do foco ao botão "Ler o acordo" ao fechar o diálogo D01 na etapa 1.
+   useEffect(() => {
+@@ -79,6 +98,24 @@ export default function Jornada() {
+     }
+   }, [dialogoAcordoAberto, tela]);
+ 
++  // Garante retorno do foco ao botão que abriu o visor ao fechar no mesmo passo.
++  useEffect(() => {
++    const visitaAnterior = visitaVisorAbertoRef.current;
++    visitaVisorAbertoRef.current = dialogoVisorAberto ? idVisita : null;
++
++    if (visitaAnterior === idVisita && !dialogoVisorAberto) {
++      const alvo = acionadorVisorRef.current;
++      if (alvo !== null && alvo.isConnected) {
++        alvo.focus();
++        queueMicrotask(() => {
++          if (alvo.isConnected && document.activeElement !== alvo) {
++            alvo.focus();
++          }
++        });
++      }
++    }
++  }, [dialogoVisorAberto, idVisita]);
++
+   // Volta a rolagem contida da coluna direita ao topo a cada mudança de passo.
+   useEffect(() => {
+     if (colunaNarrativaRef.current !== null) {
+@@ -167,6 +204,17 @@ export default function Jornada() {
+             )}
+ 
+             <CartoesAssunto assuntos={assuntosVisiveis} projecao={projecao} />
++
++            {tela === 'evento' &&
++              eventoAtual !== null &&
++              evidenciasPasso.length > 0 && (
++                <EvidenciasPasso
++                  eventoId={eventoAtual.id}
++                  evidencias={evidenciasPasso}
++                  documentoAbertoId={documentoVisor?.id ?? null}
++                  onAbrirDocumento={abrirEvidencia}
++                />
++              )}
+           </div>
+         </div>
+ 
+@@ -185,6 +233,15 @@ export default function Jornada() {
+             onAlterarAberto={alterarAcordoAberto}
+           />
+         )}
++
++        {tela === 'evento' && (
++          <VisorDocumento
++            documento={documentoVisor}
++            chaveAbertura={chaveVisor}
++            versaoCenario={versaoCenario}
++            onFechar={fecharDocumentoVisor}
++          />
++        )}
+       </main>
+     </>
+   );
+diff --git a/src/telas/useJornada.ts b/src/telas/useJornada.ts
+index 80e056a..29b6455 100644
+--- a/src/telas/useJornada.ts
++++ b/src/telas/useJornada.ts
+@@ -16,6 +16,7 @@ import {
+ import type { Capitulo, EstadoNavegacao } from '../replay/navegacao';
+ import { textos } from '../textos/pt-BR';
+ import type { AvisoUrlJornada, EtapaJornada, PassoFala } from '../textos/pt-BR';
++import type { EvidenciaPassoItem } from '../ui/EvidenciasPasso';
+ 
+ export type TelaJornada = 'inicio' | 'evento' | 'conclusao';
+ export type DestaquePalco = 'campus' | 'um01' | 'acordo';
+@@ -31,10 +32,22 @@ interface LeituraUrlJornada {
+   readonly aviso: AvisoUrlJornada | null;
+ }
+ 
++interface EstadoVisorAberto {
++  readonly documentoId: string;
++  readonly visita: number;
++  readonly chave: number;
++}
++
++type DocumentoPacote = (typeof pacote.documentos)[number];
++
+ const eventosPorId: ReadonlyMap<string, Evento> = new Map(
+   pacote.eventos.map((evento) => [evento.id, evento]),
+ );
+ 
++const documentosPorId: ReadonlyMap<string, DocumentoPacote> = new Map(
++  pacote.documentos.map((documento) => [documento.id, documento]),
++);
++
+ const indicesPorEvento: ReadonlyMap<string, number> = new Map(
+   ordemEventos.map((id, indice) => [id, indice]),
+ );
+@@ -109,6 +122,38 @@ function obterNomeAtor(ator: string): string {
+   return atoresPacote[ator] ?? ator;
+ }
+ 
++function montarEvidenciasPasso(
++  evento: Evento | null,
++  projecao: ProjecaoCaso | null,
++): readonly EvidenciaPassoItem[] {
++  if (evento === null || projecao === null) {
++    return [];
++  }
++
++  const disponiveis = new Set<string>(projecao.available_documents);
++  const lista: EvidenciaPassoItem[] = [];
++
++  for (const docId of evento.documentos) {
++    if (!disponiveis.has(docId)) {
++      continue;
++    }
++    const meta = documentosPorId.get(docId);
++    if (meta === undefined) {
++      continue;
++    }
++    lista.push({
++      id: meta.id,
++      titulo: meta.titulo,
++      emissor: obterNomeAtor(meta.emissor),
++      disponivelEm: meta.disponivelEm,
++      sha256: meta.sha256,
++      sintetico: meta.sintetico,
++    });
++  }
++
++  return lista;
++}
++
+ function obterFala(posicao: PosicaoJornada): string {
+   if (posicao.tela === 'inicio') {
+     return textos.jornada.falas.inicio;
+@@ -253,10 +298,16 @@ export interface ResultadoJornada {
+   readonly idVisita: number;
+   readonly avisoUrl: AvisoUrlJornada | null;
+   readonly anuncioPasso: string;
++  readonly versaoCenario: string;
++  readonly evidenciasPasso: readonly EvidenciaPassoItem[];
++  readonly documentoVisor: EvidenciaPassoItem | null;
++  readonly chaveVisor: number;
+   readonly avancar: () => void;
+   readonly voltar: () => void;
+   readonly reiniciar: () => void;
+   readonly irParaEtapa: (destino: EtapaJornada) => void;
++  readonly abrirDocumentoVisor: (documentoId: string) => void;
++  readonly fecharDocumentoVisor: () => void;
+ }
+ 
+ export function useJornada(): ResultadoJornada {
+@@ -271,9 +322,15 @@ export function useJornada(): ResultadoJornada {
+   );
+   const [anuncioPasso, setAnuncioPasso] = useState<string>('');
+   const [idVisita, setIdVisita] = useState<number>(0);
++  const [visorAberto, setVisorAberto] = useState<EstadoVisorAberto | null>(
++    null,
++  );
+ 
+   const posicaoRef = useRef<PosicaoJornada>(posicao);
+   const maiorEtapaRef = useRef<EtapaJornada>(maiorEtapaVisitada);
++  const idVisitaRef = useRef<number>(idVisita);
++  const chaveVisorRef = useRef<number>(0);
++  const visorAbertoRef = useRef<boolean>(false);
+ 
+   useEffect(() => {
+     posicaoRef.current = posicao;
+@@ -283,6 +340,10 @@ export function useJornada(): ResultadoJornada {
+     maiorEtapaRef.current = maiorEtapaVisitada;
+   }, [maiorEtapaVisitada]);
+ 
++  useEffect(() => {
++    idVisitaRef.current = idVisita;
++  }, [idVisita]);
++
+   // Quando a URL inicial gerou aviso, reescreve a barra de endereço com a URL canônica.
+   useEffect(() => {
+     if (avisoUrl === null) {
+@@ -312,14 +373,18 @@ export function useJornada(): ResultadoJornada {
+           ? novaEtapa
+           : maiorEtapaRef.current;
+ 
++      const proximaVisita = idVisitaRef.current + 1;
+       posicaoRef.current = proxima;
+       maiorEtapaRef.current = proximaMaior;
++      idVisitaRef.current = proximaVisita;
++      visorAbertoRef.current = false;
+ 
+       setPosicao(proxima);
+       setMaiorEtapaVisitada(proximaMaior);
+       setAvisoUrl(null);
+       setAnuncioPasso(montarAnuncioPasso(proxima));
+-      setIdVisita((atual) => atual + 1);
++      setIdVisita(proximaVisita);
++      setVisorAberto(null);
+ 
+       const buscaCanonica = escreverUrlJornada(proxima);
+       window.history.pushState(null, '', buscaCanonica);
+@@ -327,6 +392,37 @@ export function useJornada(): ResultadoJornada {
+     [],
+   );
+ 
++  const abrirDocumentoVisor = useCallback((documentoId: string) => {
++    const atual = posicaoRef.current;
++    if (atual.tela !== 'evento') {
++      return;
++    }
++    const evento = obterEvento(atual.replay.evento);
++    if (!evento.documentos.includes(documentoId)) {
++      return;
++    }
++    const projecaoAtual = projecaoDoCursor(atual.replay);
++    if (!projecaoAtual.available_documents.includes(documentoId)) {
++      return;
++    }
++    if (!documentosPorId.has(documentoId)) {
++      return;
++    }
++
++    chaveVisorRef.current += 1;
++    visorAbertoRef.current = true;
++    setVisorAberto({
++      documentoId,
++      visita: idVisitaRef.current,
++      chave: chaveVisorRef.current,
++    });
++  }, []);
++
++  const fecharDocumentoVisor = useCallback(() => {
++    visorAbertoRef.current = false;
++    setVisorAberto(null);
++  }, []);
++
+   const avancar = useCallback(() => {
+     const atual = posicaoRef.current;
+     if (atual.tela === 'conclusao') {
+@@ -423,7 +519,11 @@ export function useJornada(): ResultadoJornada {
+       setAvisoUrl(leitura.aviso);
+ 
+       if (mudou) {
+-        setIdVisita((atual) => atual + 1);
++        const proximaVisita = idVisitaRef.current + 1;
++        idVisitaRef.current = proximaVisita;
++        visorAbertoRef.current = false;
++        setIdVisita(proximaVisita);
++        setVisorAberto(null);
+       }
+ 
+       if (leitura.aviso !== null) {
+@@ -453,7 +553,7 @@ export function useJornada(): ResultadoJornada {
+   // Atalhos de teclado no documento com as exclusões do contrato.
+   useEffect(() => {
+     const aoKeyDown = (evento: KeyboardEvent): void => {
+-      if (alvoExcluidoDeAtalho(evento.target)) {
++      if (visorAbertoRef.current || alvoExcluidoDeAtalho(evento.target)) {
+         return;
+       }
+       const acao = acaoDaTecla(evento);
+@@ -506,6 +606,22 @@ export function useJornada(): ResultadoJornada {
+       ? (posicao.replay.evento as EventoId)
+       : posicao.tela;
+ 
++  const evidenciasPasso = montarEvidenciasPasso(eventoAtual, projecao);
++  const documentoVisor =
++    posicao.tela === 'evento' &&
++    visorAberto !== null &&
++    visorAberto.visita === idVisita &&
++    projecao !== null &&
++    projecao.available_documents.includes(visorAberto.documentoId)
++      ? (evidenciasPasso.find((doc) => doc.id === visorAberto.documentoId) ??
++        null)
++      : null;
++  const chaveVisor = visorAberto?.chave ?? 0;
++
++  useEffect(() => {
++    visorAbertoRef.current = documentoVisor !== null;
++  }, [documentoVisor]);
++
+   return {
+     tela: posicao.tela,
+     etapa,
+@@ -525,9 +641,15 @@ export function useJornada(): ResultadoJornada {
+     idVisita,
+     avisoUrl,
+     anuncioPasso,
++    versaoCenario,
++    evidenciasPasso,
++    documentoVisor,
++    chaveVisor,
+     avancar,
+     voltar,
+     reiniciar,
+     irParaEtapa,
++    abrirDocumentoVisor,
++    fecharDocumentoVisor,
+   };
+ }
+diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
+index 0b66918..ea3726b 100644
+--- a/src/textos/pt-BR.ts
++++ b/src/textos/pt-BR.ts
+@@ -242,6 +242,24 @@ export const textos = {
+   falha:
+     'Não foi possível carregar o extrato. Feche o detalhe e tente novamente.',
+ 
++  evidencias: {
++    tituloSecao: 'Evidências deste passo',
++    abrirPrefixo: 'Abrir',
++    abrirDocumento: (id: string, titulo: string): string =>
++      `Abrir ${id} — ${titulo}`,
++    disponivelDesde: (instante: string): string =>
++      `Disponível desde ${instante}`,
++    tituloVisor: (id: string, titulo: string): string => `${id} — ${titulo}`,
++    emissorPrefixo: 'Emissor:',
++    disponivelDesdeCabecalhoPrefixo: 'Disponível desde:',
++    versaoCenarioPrefixo: 'Versão do cenário:',
++    carregando: 'Carregando o documento…',
++    falha: 'Não foi possível carregar o documento. Feche e tente novamente.',
++    fechar: 'Fechar documento',
++    tabelaRegiao: 'Tabela do documento',
++    tabelaLegenda: 'Tabela do documento',
++  },
++
+   campusCena: {
+     titulo: 'Mapa esquemático do campus',
+     legenda: 'Representação esquemática',
+diff --git b/src/ui/DocumentoMarkdown.tsx b/src/ui/DocumentoMarkdown.tsx
+new file mode 100644
+index 0000000..cb4a607
+--- /dev/null
++++ b/src/ui/DocumentoMarkdown.tsx
+@@ -0,0 +1,49 @@
++import Markdown from 'react-markdown';
++import remarkGfm from 'remark-gfm';
++import { textos } from '../textos/pt-BR';
++
++export interface DocumentoMarkdownProps {
++  readonly conteudo: string;
++  readonly rotuloArtigo: string;
++  readonly rotuloTabela?: string;
++  readonly legendaTabela?: string;
++}
++
++export default function DocumentoMarkdown({
++  conteudo,
++  rotuloArtigo,
++  rotuloTabela = textos.evidencias.tabelaRegiao,
++  legendaTabela = textos.evidencias.tabelaLegenda,
++}: DocumentoMarkdownProps) {
++  return (
++    <article className="documento" aria-label={rotuloArtigo}>
++      <Markdown
++        remarkPlugins={[remarkGfm]}
++        skipHtml
++        urlTransform={() => ''}
++        components={{
++          h1: ({ children }) => <h3>{children}</h3>,
++          h2: ({ children }) => <h3>{children}</h3>,
++          a: ({ children }) => <span>{children}</span>,
++          img: () => null,
++          table: ({ children }) => (
++            <div
++              className="tabela-scroll"
++              role="region"
++              aria-label={rotuloTabela}
++              tabIndex={0}
++            >
++              <table>
++                <caption>{legendaTabela}</caption>
++                {children}
++              </table>
++            </div>
++          ),
++          th: ({ children }) => <th scope="col">{children}</th>,
++        }}
++      >
++        {conteudo}
++      </Markdown>
++    </article>
++  );
++}
+diff --git b/src/ui/EvidenciasPasso.tsx b/src/ui/EvidenciasPasso.tsx
+new file mode 100644
+index 0000000..d1c4dda
+--- /dev/null
++++ b/src/ui/EvidenciasPasso.tsx
+@@ -0,0 +1,98 @@
++import { useEffect, useRef } from 'react';
++import { FileText } from 'lucide-react';
++import { textos } from '../textos/pt-BR';
++import { formatarInstante } from './formatos';
++
++export interface EvidenciaPassoItem {
++  readonly id: string;
++  readonly titulo: string;
++  readonly emissor: string;
++  readonly disponivelEm: string;
++  readonly sha256: string;
++  readonly sintetico: boolean;
++}
++
++export interface EvidenciasPassoProps {
++  readonly eventoId: string;
++  readonly evidencias: readonly EvidenciaPassoItem[];
++  readonly documentoAbertoId: string | null;
++  readonly onAbrirDocumento: (
++    documentoId: string,
++    acionador: HTMLButtonElement,
++  ) => void;
++}
++
++export default function EvidenciasPasso({
++  eventoId,
++  evidencias,
++  documentoAbertoId,
++  onAbrirDocumento,
++}: EvidenciasPassoProps) {
++  const secaoRef = useRef<HTMLElement | null>(null);
++
++  useEffect(() => {
++    if (secaoRef.current !== null) {
++      secaoRef.current.scrollTop = 0;
++    }
++  }, [eventoId]);
++
++  if (evidencias.length === 0) {
++    return null;
++  }
++
++  return (
++    <section
++      ref={secaoRef}
++      className="evidencias-passo"
++      aria-labelledby="titulo-evidencias-passo"
++      tabIndex={0}
++    >
++      <h2 id="titulo-evidencias-passo">{textos.evidencias.tituloSecao}</h2>
++
++      <ul className="evidencias-lista">
++        {evidencias.map((doc) => {
++          const disponibilidade = formatarInstante(doc.disponivelEm);
++          const aberto = documentoAbertoId === doc.id;
++          const idDescricao = `evidencia-disponivel-${doc.id}`;
++
++          return (
++            <li key={doc.id} className="evidencia-item">
++              <button
++                type="button"
++                className="evidencia-botao"
++                aria-haspopup="dialog"
++                aria-expanded={aberto}
++                aria-describedby={idDescricao}
++                onClick={(evento) =>
++                  onAbrirDocumento(doc.id, evento.currentTarget)
++                }
++              >
++                <FileText
++                  aria-hidden="true"
++                  focusable="false"
++                  size={16}
++                  strokeWidth={1.75}
++                  className="evidencia-icone"
++                />
++                <span className="evidencia-botao-texto">
++                  <span className="somente-leitor">
++                    {textos.evidencias.abrirPrefixo}{' '}
++                  </span>
++                  <span className="referencia">{doc.id}</span>
++                  <span>{' — '}</span>
++                  <span className="evidencia-titulo">{doc.titulo}</span>
++                </span>
++              </button>
++              <p
++                id={idDescricao}
++                className="evidencia-disponibilidade valor-numerico"
++              >
++                {textos.evidencias.disponivelDesde(disponibilidade)}
++              </p>
++            </li>
++          );
++        })}
++      </ul>
++    </section>
++  );
++}
+diff --git b/src/ui/VisorDocumento.tsx b/src/ui/VisorDocumento.tsx
+new file mode 100644
+index 0000000..bdae7a2
+--- /dev/null
++++ b/src/ui/VisorDocumento.tsx
+@@ -0,0 +1,164 @@
++import { useEffect, useState } from 'react';
++import { Dialog } from '@base-ui/react/dialog';
++import { AlertCircle, Info } from 'lucide-react';
++import { carregarDocumento } from '../gerado/documentos/index';
++import { textos } from '../textos/pt-BR';
++import DocumentoMarkdown from './DocumentoMarkdown';
++import type { EvidenciaPassoItem } from './EvidenciasPasso';
++import { formatarInstante } from './formatos';
++
++type EstadoCarga =
++  | { readonly status: 'pronto'; readonly chave: number; readonly conteudo: string }
++  | { readonly status: 'erro'; readonly chave: number };
++
++export interface VisorDocumentoProps {
++  readonly documento: EvidenciaPassoItem | null;
++  readonly chaveAbertura: number;
++  readonly versaoCenario: string;
++  readonly onFechar: () => void;
++}
++
++export default function VisorDocumento({
++  documento,
++  chaveAbertura,
++  versaoCenario,
++  onFechar,
++}: VisorDocumentoProps) {
++  const [carga, setCarga] = useState<EstadoCarga | null>(null);
++
++  const documentoId = documento?.id ?? null;
++
++  useEffect(() => {
++    if (documentoId === null) {
++      return;
++    }
++
++    let cancelado = false;
++    const carregador = carregarDocumento[documentoId];
++
++    const promessa =
++      carregador !== undefined
++        ? carregador()
++        : Promise.reject(new Error(`Documento indisponível: ${documentoId}`));
++
++    promessa
++      .then((modulo) => {
++        if (!cancelado) {
++          setCarga({
++            status: 'pronto',
++            chave: chaveAbertura,
++            conteudo: modulo.default,
++          });
++        }
++      })
++      .catch(() => {
++        if (!cancelado) {
++          setCarga({ status: 'erro', chave: chaveAbertura });
++        }
++      });
++
++    return () => {
++      cancelado = true;
++    };
++  }, [documentoId, chaveAbertura]);
++
++  const aberto = documento !== null;
++  const cargaAtual =
++    aberto && carga !== null && carga.chave === chaveAbertura ? carga : null;
++
++  const tituloVisor =
++    documento !== null
++      ? textos.evidencias.tituloVisor(documento.id, documento.titulo)
++      : '';
++  const disponibilidadeFormatada =
++    documento !== null ? formatarInstante(documento.disponivelEm) : '';
++  const hashCurto = documento !== null ? documento.sha256.slice(0, 12) : '';
++
++  return (
++    <Dialog.Root
++      open={aberto}
++      onOpenChange={(proximoAberto) => {
++        if (!proximoAberto) {
++          onFechar();
++        }
++      }}
++    >
++      <Dialog.Portal>
++        <Dialog.Backdrop className="fundo-detalhe" />
++        <Dialog.Popup className="detalhe visor-documento">
++          {documento !== null && (
++            <>
++              <header className="titulo-detalhe">
++                <div className="visor-cabecalho-titulo">
++                  <span className="selo-estado selo-neutral selo-sintetico">
++                    <Info
++                      aria-hidden="true"
++                      focusable="false"
++                      size={15}
++                      strokeWidth={1.75}
++                      className="selo-icone"
++                    />
++                    <span>{textos.sintetico}</span>
++                  </span>
++                  <Dialog.Title>{tituloVisor}</Dialog.Title>
++                </div>
++                <Dialog.Close className="botao secundario">
++                  {textos.evidencias.fechar}
++                </Dialog.Close>
++              </header>
++
++              <div className="visor-metadados">
++                <p className="visor-meta-linha">
++                  <span className="visor-meta-rotulo">
++                    {textos.evidencias.emissorPrefixo}
++                  </span>{' '}
++                  <span>{documento.emissor}</span>
++                </p>
++                <p className="visor-meta-linha valor-numerico">
++                  <span className="visor-meta-rotulo">
++                    {textos.evidencias.disponivelDesdeCabecalhoPrefixo}
++                  </span>{' '}
++                  <span>{disponibilidadeFormatada}</span>
++                </p>
++                <p className="visor-meta-linha valor-numerico">
++                  <span className="visor-meta-rotulo">
++                    {textos.evidencias.versaoCenarioPrefixo}
++                  </span>{' '}
++                  <span>{versaoCenario}</span>
++                  {' · '}
++                  <span className="referencia">{hashCurto}</span>
++                </p>
++              </div>
++
++              {cargaAtual === null && (
++                <p role="status" className="visor-estado">
++                  {textos.evidencias.carregando}
++                </p>
++              )}
++
++              {cargaAtual?.status === 'erro' && (
++                <div role="alert" className="visor-estado visor-erro">
++                  <AlertCircle
++                    aria-hidden="true"
++                    focusable="false"
++                    size={18}
++                    strokeWidth={1.75}
++                    className="visor-erro-icone"
++                  />
++                  <span>{textos.evidencias.falha}</span>
++                </div>
++              )}
++
++              {cargaAtual?.status === 'pronto' && (
++                <DocumentoMarkdown
++                  conteudo={cargaAtual.conteudo}
++                  rotuloArtigo={tituloVisor}
++                />
++              )}
++            </>
++          )}
++        </Dialog.Popup>
++      </Dialog.Portal>
++    </Dialog.Root>
++  );
++}

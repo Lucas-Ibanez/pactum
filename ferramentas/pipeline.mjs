@@ -24,7 +24,8 @@ try{
   if(baselineExiste)conferirBaseline();
   for(const nome of sequencias[modo]){
     console.log(`\n[${nome}]`);
-    const r=await comandoFixo(nome,{timeout:nome==='e2e'?180000:120000});
+    // E2E-LIMITE (01/12/2026, Lucas): 600 s no e2e; a suíte da jornada com o visor de evidências passa de 180 s.
+    const r=await comandoFixo(nome,{timeout:nome==='e2e'?600000:120000});
     const s={passo:nome,...r,erro:r.erro?sanitizar(r.erro):r.erro,stdout:sanitizar(r.stdout),stderr:sanitizar(r.stderr)};passos.push(s);
     process.stdout.write(s.stdout);process.stderr.write(s.stderr);
     if(r.codigo!==0||r.erro||r.timeout){codigo=r.codigo||1;break;}

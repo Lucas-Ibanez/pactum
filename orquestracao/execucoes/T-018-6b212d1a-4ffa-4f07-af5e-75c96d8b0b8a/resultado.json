@@ -1,0 +1,208 @@
+{
+  "runId": "T-018-6b212d1a-4ffa-4f07-af5e-75c96d8b0b8a",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-018",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 187400,
+    "output_tokens": 53929,
+    "thinking_tokens": 39387,
+    "cache_read_tokens": 1930375,
+    "total_tokens": 241329
+  },
+  "turnos": 4,
+  "duracaoMs": 574043,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 58,
+  "ferramentasNegadas": [],
+  "invocacoes": 18,
+  "diff": [
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "34425afe8220d54186137bb75ab4657aa2bc914da307a6e437502107358bdd51",
+      "depois": "4422880f1e28f866d88ee1e26bd57e6aac6ffb72253a81619f11f6e1d4faf5ac"
+    },
+    {
+      "path": "src/ui/VisorDocumento.tsx",
+      "tipo": "alterado",
+      "antes": "2dc13525e94c2535e39da7c96a9adf6226cf3a57c8728fd8287654c0ec9a4274",
+      "depois": "7451d6a259e4a212ced18e9c5b600017a3a572b6860eda3b99f86d6124f34a2b"
+    }
+  ],
+  "escritaAntes": {
+    "src/ui/EvidenciasPasso.tsx": {
+      "tipo": "arquivo",
+      "bytes": 2898,
+      "sha256": "8d7bc7c30164a011dbc2fb14651480a68af92182272ee88b7b212044efd7b052"
+    },
+    "src/ui/VisorDocumento.tsx": {
+      "tipo": "arquivo",
+      "bytes": 5285,
+      "sha256": "2dc13525e94c2535e39da7c96a9adf6226cf3a57c8728fd8287654c0ec9a4274"
+    },
+    "src/ui/DocumentoMarkdown.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1381,
+      "sha256": "f396b81df1ba76de01626a822b66a0680f36cc52e23a3681084d45541df9541e"
+    },
+    "src/telas/Jornada.tsx": {
+      "tipo": "arquivo",
+      "bytes": 7733,
+      "sha256": "97a806837d85e463d777828388736e16ac423376dcb066989333942bd22c0d92"
+    },
+    "src/telas/useJornada.ts": {
+      "tipo": "arquivo",
+      "bytes": 18893,
+      "sha256": "6d6a577779121611034bf5cc24530d7176923bdea22cf01bc45fb11671f2be6f"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 12885,
+      "sha256": "8d5086bfbc6c49940f7c0604167a1b126381b645c0cd201545c6e68b6d7a25fd"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 27862,
+      "sha256": "34425afe8220d54186137bb75ab4657aa2bc914da307a6e437502107358bdd51"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-018-6b212d1a-4ffa-4f07-af5e-75c96d8b0b8a/candidato.patch",
+    "sha256": "a759c7e3a31eb19bf1b59100a4fddb9eeb44bc2eea7aceb3bbd8ac65812de82d"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Aplicadas as duas correções do ciclo 1 apontadas em retorno-ciclo0.md: (1) rolagem estritamente contida em src/estilos/app.css, travando a linha do grid de .jornada-colunas com grid-template-rows: minmax(0, 1fr), contendo elementos .somente-leitor com position: relative em .evidencia-botao, .evidencias-passo, .coluna-narrativa e .jornada-principal mais top: 0; left: 0 (eliminando o escape que inflava o scrollHeight do documento para 1630 px no passo E00), adicionando overflow: clip em .pactum-ui, flex-shrink: 0 em .grade-assuntos, min-height: 0 em .evidencias-passo e padding: 6px + scroll-padding-block: 8px para manter o foco visível sem corte e o último botão alcançável rolando apenas as regiões rotuladas; (2) carregamento sob demanda de DocumentoMarkdown em src/ui/VisorDocumento.tsx via React.lazy e Suspense com o estado de carregamento role=\"status\" existente como fallback e Error Boundary (LimiteDocumentoVisor) usando o estado de erro role=\"alert\" existente, retirando react-markdown e remark-gfm do JS inicial sem alterar o diálogo do D01.",
+    "arquivos": [
+      "src/estilos/app.css",
+      "src/ui/VisorDocumento.tsx"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Ambiente sem terminal; npm run portao será executado pelo orquestrador. As causas das 9 falhas de e2e (scrollHeight=1630 px em E00) e do aumento do JS inicial (161.704 bytes gzip) descritas em .pactum/anexos/orquestracao/execucoes/T-018/retorno-ciclo0.md foram endereçadas em src/estilos/app.css e src/ui/VisorDocumento.tsx."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/ui/VisorDocumento.tsx:10-25,94-111,169-185 preserva título, cabeçalho de metadados, selo Documento sintético com ícone e texto, corpo canônico renderizado via DocumentoMarkdown sob demanda com fallback role=\"status\" (Carregando o documento…), tratamento de falha role=\"alert\" (inclusive via LimiteDocumentoVisor) e fechamento/foco via Base UI Dialog e src/telas/Jornada.tsx; src/ui/EvidenciasPasso.tsx, src/ui/DocumentoMarkdown.tsx, src/telas/useJornada.ts e src/textos/pt-BR.ts mantidos íntegros (skills interface-pactum, marca-pactum e shadcn/ADAPTACAO-PACTUM)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/ui/VisorDocumento.tsx:10,48-80,173-185 carrega DocumentoMarkdown via lazy(() => import('./DocumentoMarkdown')) dentro de Suspense apenas quando cargaAtual?.status === 'pronto', mantendo react-markdown e remark-gfm fora do bundle inicial e carregando os textos só no clique por carregarDocumento[documentoId](); filtro de available_documents, fechamento em troca de passo e bloqueio de teclado preservados em src/telas/useJornada.ts (skill vazamento-temporal)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/estilos/app.css:39-64,159-170,337-345,721-733,858-863,1199-1255 contém a rolagem no espaço útil de 100dvh com grid-template-rows: minmax(0, 1fr) em .jornada-colunas, overflow: clip em .pactum-ui, position: relative nos contêineres e em .evidencia-botao com top: 0; left: 0 em .somente-leitor, min-height: 0 e overflow-y: auto em .coluna-narrativa e .evidencias-passo, além de padding: 6px e scroll-padding-block: 8px para preservar o anel de foco sem corte e manter tokens, alvos de 44 px, font-family sem espaço após dois-pontos e prefers-reduced-motion (skills interface-pactum, marca-pactum, apple-design/ADAPTACAO-PACTUM e motion-design/ADAPTACAO-PACTUM)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente src/estilos/app.css e src/ui/VisorDocumento.tsx foram modificados, ambos dentro da lista de escrita permitida e sem novas dependências (skill vercel-composition-patterns/ADAPTACAO-PACTUM)."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste workspace, a verificação prática de npm run portao (typecheck, Oxlint, orçamento de JS inicial gzip após o lazy de DocumentoMarkdown e os 78 testes e2e nos viewports 1280x720, 1440x900 e 1920x1080) depende da execução pelo orquestrador.",
+      "Caso algum teste e2e exija que .evidencias-passo fique parcialmente visível acima da dobra da coluna direita em 1280x720 sem rolar .coluna-narrativa, a altura somada de GuiaAnalista + acontecimento + dois cartões ainda posiciona .evidencias-passo abaixo dos ~429 px iniciais de .coluna-narrativa; porém essa composição já passou em todos os 69 testes funcionais do ciclo 0 e segue a orientação explícita de retorno-ciclo0.md sobre a coluna da direita rolar contida e rotulada quando faltar espaço."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-018",
+  "risco": "R3",
+  "candidatoBase": "44b29c7a02445f874658180edb9109b06aad89faf07ced4f45139e7552268b7c",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

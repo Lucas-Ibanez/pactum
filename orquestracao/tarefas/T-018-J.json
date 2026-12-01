@@ -1,0 +1,91 @@
+{
+  "id": "T-018-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/cena/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/gerado/documentos/index.ts",
+    "src/gerado/pacote.ts",
+    "src/dominio/projecao.ts",
+    "e2e/evidencias.spec.ts",
+    "e2e/jornada.spec.ts",
+    "docs/stack-v2.md",
+    "design/branding/",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/T-018.json",
+    "orquestracao/tarefas/T-018.md",
+    "e2e/bootstrap.spec.ts",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/documentos/",
+    "orquestracao/tarefas/T-017.json"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-018/diff-completo.patch",
+    "orquestracao/execucoes/BOOT-completo-cd169eb1-cc33-4717-85dd-a3063ca16dd9.json",
+    "orquestracao/execucoes/T-018/retorno-ciclo0.md",
+    "orquestracao/execucoes/T-018/retorno-ciclo1.md",
+    "orquestracao/execucoes/T-017-R-935f815e-a011-446c-805b-424dd4e02725/resposta.md",
+    "orquestracao/execucoes/T-017/vermelho.md",
+    "orquestracao/execucoes/T-018-R-e1d8d2c1-7526-48af-8ead-0e61e334656d/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue de forma independente, em conjunto, os e2e T-017 (e2e/evidencias.spec.ts) e a interface T-018 (visor de evidências). Candidato: commit cf4a35d da branch tarefa/T-018, que parte da tarefa/T-017 e da tarefa/T-016 (diff completo contra a main no anexo, sem os 23 módulos gerados, que vêm do T-016 já revisado e julgado; inclui também os ajustes de infraestrutura E2E-LIMITE em ferramentas/pipeline.mjs e E2E-TEMPO em playwright.config.ts, decididos pelo Lucas). Contrato: orquestracao/tarefas/T-018.json e T-018.md; Parte B de orquestracao/tarefas/API-EVIDENCIAS.md, com a API-JORNADA ainda valendo. Portão C1 no anexo BOOT-completo-cd169eb1-cc33-4717-85dd-a3063ca16dd9.json: commit cf4a35d, código 0, Vitest 68/68, e2e 78/78 nos três viewports, guardas 50/50, JS inicial 112.848 bytes gzip; os e2e são os aprovados nas revisões (bootstrap 305f703, jornada 456e870, evidencias 60e2ec6). Ciclos: 0 (lista empurrava a coluna, página rolava em E00; renderizador de Markdown no carregamento inicial), 1 (renderizador sob demanda; coluna inteira rolando, lista fora da janela, por instrução frouxa do orquestrador) e 2 (layout preciso: coluna sem rolagem total, lista com rolagem interna); os retornos estão anexos. Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; não aceite nada pelo portão verde. Anexos adicionais: vermelho documentado do T-017 com o ciclo 1, as revisões do T-017 (PRONTO_FRACO e depois APROVADO) e a revisão do T-018 (APROVADO, dois menores). Todos os papéis usaram Gemini 4 Neon; confira por conta própria. Questões centrais, além das abaixo: o verde vem da interface cumprindo o contrato, e não de e2e fracos ou alterados (blobs iguais aos aprovados); os e2e do T-017 cobrem cada regra da Parte B depois da poda do ciclo 1; independência entre e2e e interface; os achados dos pareceres procedem. Confira: (1) EvidenciasPasso: documentos do evento na ordem do campo documentos, filtrados por available_documents, referência, título do manifesto sem reescrita, Disponível desde, botões Abrir <ID> — <título>, ausente nas etapas 1 e 7, região rotulada com rolagem interna e foco visível sem corte; (2) VisorDocumento: diálogo modal com título, Emissor (o autor usou o nome legível do ator; diga se cumpre o contrato), Disponível desde, Versão do cenário com os 12 primeiros caracteres do sha256, selo Documento sintético com texto e ícone (a revisão do T-017 pediu conferir o ícone aqui), corpo por carregarDocumento só no clique, DocumentoMarkdown sob demanda com React.lazy, estados de carregamento e erro, Fechar documento, Escape e retorno de foco, fechamento em qualquer troca de passo; (3) DocumentoMarkdown com as mesmas regras de segurança do D01 (skipHtml, sem URLs, links como texto, sem imagens) e o diálogo do D01 sem regressão; (4) teclado bloqueado com o visor aberto; nenhum documento fora de available_documents no DOM, em atributos ou na região viva; nenhum import de documento antes do clique; (5) layout: documento sem rolagem nos três tamanhos e nenhuma regressão nas outras etapas da jornada; (6) os ajustes E2E-LIMITE e E2E-TEMPO não afrouxam nenhuma verificação; (7) só os arquivos da escrita alterados pelo papel, sem dependência nova nem HTML bruto. Avalie C1 a C5 do T-018 e, no resumo, C1 a C5 do T-017. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato cf4a35d com os e2e do T-017 presentes e inalterados (conferir anexo)"
+    },
+    {
+      "id": "C2",
+      "esperado": "lista por passo e visor cumprem a Parte B: ordem, filtro, textos, cabeçalho, selo, corpo canônico, estados, fechamento e foco"
+    },
+    {
+      "id": "C3",
+      "esperado": "sem vazamento no DOM nem carregamento antecipado; visor fecha em qualquer troca de passo; teclado bloqueado com o visor aberto"
+    },
+    {
+      "id": "C4",
+      "esperado": "jornada sem regressão e sem rolagem do documento; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados pelo papel; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, pode disparar a interface T-018.' (cadeia T-016, T-017 e T-018)."
+  },
+  "cadeia": {
+    "candidato": "cf4a35d (tarefa/T-018)",
+    "revisoes": "T-017-R-935f815e (APROVADO, ciclo 1) e T-018-R-e1d8d2c1 (APROVADO)",
+    "aprovacaoR3": "Lucas, em conjunto (T-016, R2, integra junto)",
+    "integracao": "Lucas"
+  },
+  "historicoTentativas": [
+    {
+      "tentativa": 1,
+      "runId": "T-018-J-f0dac663-8f3e-4581-a776-f6bf7d1f2cdc",
+      "modelo": "gemini-4-neon-high",
+      "status": "rejeitado",
+      "motivo": "timeout sem saída estruturada nem erro externo, com 5 invocações; raiz intacta"
+    }
+  ]
+}

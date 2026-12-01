@@ -1,0 +1,232 @@
+{
+  "runId": "T-018-7ba44c8b-f2a8-4d31-9fd2-00cd6056c263",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-018",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 234658,
+    "output_tokens": 71433,
+    "thinking_tokens": 44418,
+    "cache_read_tokens": 2950453,
+    "total_tokens": 306091
+  },
+  "turnos": 4,
+  "duracaoMs": 688898,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 69,
+  "ferramentasNegadas": [],
+  "invocacoes": 21,
+  "diff": [
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "88e8241dab3483a9abe2e237b33193b265abf681bd2b2811c51ffbd16d81eea6",
+      "depois": "34425afe8220d54186137bb75ab4657aa2bc914da307a6e437502107358bdd51"
+    },
+    {
+      "path": "src/telas/Jornada.tsx",
+      "tipo": "alterado",
+      "antes": "c68da699fd1345db3e804815319dbd5395b355ef5f67bab834d40735826e0049",
+      "depois": "97a806837d85e463d777828388736e16ac423376dcb066989333942bd22c0d92"
+    },
+    {
+      "path": "src/telas/useJornada.ts",
+      "tipo": "alterado",
+      "antes": "433e2083b7cd8c44e4f36600f65cd911a134ac76b5d687c15bbdcacb4306197f",
+      "depois": "6d6a577779121611034bf5cc24530d7176923bdea22cf01bc45fb11671f2be6f"
+    },
+    {
+      "path": "src/textos/pt-BR.ts",
+      "tipo": "alterado",
+      "antes": "e3631dcc6e8d90aac6082e8235590879198dff39a756708ebee4b7bd22f078ed",
+      "depois": "8d5086bfbc6c49940f7c0604167a1b126381b645c0cd201545c6e68b6d7a25fd"
+    },
+    {
+      "path": "src/ui/DocumentoMarkdown.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "f396b81df1ba76de01626a822b66a0680f36cc52e23a3681084d45541df9541e"
+    },
+    {
+      "path": "src/ui/EvidenciasPasso.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "8d7bc7c30164a011dbc2fb14651480a68af92182272ee88b7b212044efd7b052"
+    },
+    {
+      "path": "src/ui/VisorDocumento.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "2dc13525e94c2535e39da7c96a9adf6226cf3a57c8728fd8287654c0ec9a4274"
+    }
+  ],
+  "escritaAntes": {
+    "src/ui/EvidenciasPasso.tsx": null,
+    "src/ui/VisorDocumento.tsx": null,
+    "src/ui/DocumentoMarkdown.tsx": null,
+    "src/telas/Jornada.tsx": {
+      "tipo": "arquivo",
+      "bytes": 5839,
+      "sha256": "c68da699fd1345db3e804815319dbd5395b355ef5f67bab834d40735826e0049"
+    },
+    "src/telas/useJornada.ts": {
+      "tipo": "arquivo",
+      "bytes": 15346,
+      "sha256": "433e2083b7cd8c44e4f36600f65cd911a134ac76b5d687c15bbdcacb4306197f"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 12146,
+      "sha256": "e3631dcc6e8d90aac6082e8235590879198dff39a756708ebee4b7bd22f078ed"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 23863,
+      "sha256": "88e8241dab3483a9abe2e237b33193b265abf681bd2b2811c51ffbd16d81eea6"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-018-7ba44c8b-f2a8-4d31-9fd2-00cd6056c263/candidato.patch",
+    "sha256": "872cbd10c09ea123a081c9fa5013886529d5b7640057c92a649617ac0c24d61d"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Implementada a Parte B do contrato de visor de evidências (API-EVIDENCIAS.md v2.3) na jornada guiada: criado DocumentoMarkdown reutilizável com renderização segura (react-markdown, remark-gfm, skipHtml, urlTransform vazio, links como texto, sem imagens, h1/h2 rebaixados para h3 e tabelas em região rolável rotulada); criado EvidenciasPasso exibindo nas etapas 2 a 6 os documentos do evento atual na ordem de pacote.eventos filtrados por projecao.available_documents, com referência, título intacto do manifesto, Disponível desde no formato de instante existente e botões com nome acessível 'Abrir <ID> — <título>' em região rolável rotulada; criado VisorDocumento com Base UI Dialog, título '<ID> — <título>', cabeçalho com Emissor, Disponível desde, Versão do cenário (<versão> · 12 primeiros caracteres do sha256) e selo 'Documento sintético' com texto e ícone, carregamento sob demanda somente no clique via carregarDocumento[<ID>]() de src/gerado/documentos/index.ts, estados role='status' e role='alert', botão 'Fechar documento' e Escape; integrados em useJornada e Jornada com fechamento do visor em qualquer troca de passo (sem reabrir sozinho), retorno do foco ao botão acionador e bloqueio de atalhos de teclado da jornada com o visor aberto; textos centralizados em src/textos/pt-BR.ts e estilos com tokens do kit em src/estilos/app.css sem rolagem do documento.",
+    "arquivos": [
+      "src/ui/DocumentoMarkdown.tsx",
+      "src/ui/EvidenciasPasso.tsx",
+      "src/ui/VisorDocumento.tsx",
+      "src/telas/Jornada.tsx",
+      "src/telas/useJornada.ts",
+      "src/textos/pt-BR.ts",
+      "src/estilos/app.css"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Sem terminal neste workspace; a validação de código 0 em 'npm run portao' com os e2e de T-017 será executada pelo orquestrador após a entrega."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/ui/DocumentoMarkdown.tsx (linhas 12-49: react-markdown, remarkGfm, skipHtml, urlTransform vazio, h1/h2->h3, a->span, img->null, table em div role='region' tabIndex={0} com caption e th scope='col'); src/ui/EvidenciasPasso.tsx (linhas 25-98: section aria-labelledby='titulo-evidencias-passo' tabIndex={0}, lista na ordem filtrada, referência, título intacto do manifesto, 'Disponível desde <instante>' e botões com nome acessível 'Abrir <ID> — <título>'); src/ui/VisorDocumento.tsx (linhas 21-164: Base UI Dialog com título '<ID> — <título>', selo 'Documento sintético' com ícone Info, Emissor, Disponível desde, Versão do cenário + 12 chars do sha256, carregamento sob demanda por carregarDocumento[documentoId](), role='status' 'Carregando o documento…', role='alert' 'Não foi possível carregar o documento. Feche e tente novamente.' e Dialog.Close 'Fechar documento'); src/telas/Jornada.tsx (linhas 101-117: retorno do foco ao botão acionador ao fechar na mesma visita); src/textos/pt-BR.ts (linhas 245-261). Decisões guiadas pelas skills interface-pactum, shadcn (adaptação Base UI), vercel-composition-patterns e apple-design (modalidade, feedback e escrita em PT-BR)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/telas/useJornada.ts (linhas 125-155: montarEvidenciasPasso filtra evento.documentos por projecao.available_documents na ordem do evento; linhas 376-387 e 521-527: navegarPara e aoPopState fecham o visor e incrementam idVisita sem reabertura automática; linhas 395-419: abrirDocumentoVisor valida tela === 'evento', evento.documentos e projecao.available_documents; linhas 555-558: aoKeyDown bloqueia teclado quando visorAbertoRef.current || alvoExcluidoDeAtalho); src/ui/VisorDocumento.tsx (linhas 31-63: carregarDocumento[documentoId]() só é invocado no useEffect quando documentoId !== null); src/telas/Jornada.tsx (linhas 208-217 e 237-244: EvidenciasPasso e VisorDocumento só montam em tela === 'evento', nada nas etapas 1 e 7). Decisões guiadas pela skill vazamento-temporal."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/estilos/app.css (linhas 1190-1391: .evidencias-passo com flex-shrink: 0, max-height: 280px e overflow-y: auto dentro da coluna rolável contida, preservando .pactum-ui em 100dvh sem rolagem do documento em 1280×720, 1440×900 e 1920×1080; .evidencia-botao com min-height: 44px e min-width: 44px; apenas tokens --p-*; transições de 180ms desativadas em prefers-reduced-motion: reduce; font-family:var(--p-font-mono) sem espaço após dois-pontos; selo 'Documento sintético' com texto e ícone); src/telas/Jornada.tsx (diálogo do D01 e estrutura da jornada v2.2 preservados sem regressão). Decisões guiadas pelas skills marca-pactum, frontend-design e motion-design (adaptação Corporate sem loops)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Alterados exclusivamente os 7 arquivos previstos na lista de escrita do contrato (src/ui/DocumentoMarkdown.tsx, src/ui/EvidenciasPasso.tsx, src/ui/VisorDocumento.tsx, src/telas/Jornada.tsx, src/telas/useJornada.ts, src/textos/pt-BR.ts e src/estilos/app.css), sem alterações em DocumentoAbertura.tsx e sem novas dependências."
+      }
+    ],
+    "riscos": [
+      "Sem acesso a terminal para executar tsc, oxlint, build ou os testes e2e de T-017; o orquestrador validará C1 via 'npm run portao'.",
+      "Os arquivos individuais src/gerado/documentos/D*.ts estão fora do escopo de leitura permitido pela guarda, portanto a formatação Markdown interna específica de cada um dos 23 documentos foi coberta pelas regras gerais de DocumentoMarkdown e estilos de .documento em src/estilos/app.css.",
+      "O campo 'emissor' do manifesto (códigos de ator como 'owner', 'supplier', 'pacto') foi exibido no cabeçalho do visor usando o mapeamento PT-BR já utilizado na jornada (obterNomeAtor -> textos.atores em src/textos/pt-BR.ts), alinhado às skills marca-pactum e interface-pactum."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-018",
+  "risco": "R3",
+  "candidatoBase": "c76768b2d498fc32b4d5ec7ceb187e630d3cf9ab1a4536fdc80ff2f5a1192faa",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

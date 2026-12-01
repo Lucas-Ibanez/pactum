@@ -6,10 +6,20 @@ import Cabecalho from '../ui/Cabecalho';
 import CartaoAcordo from '../ui/CartaoAcordo';
 import CartoesAssunto from '../ui/CartoesAssunto';
 import ControlesHistoria from '../ui/ControlesHistoria';
+import EvidenciasPasso from '../ui/EvidenciasPasso';
 import { formatarInstante } from '../ui/formatos';
 import GuiaAnalista from '../ui/GuiaAnalista';
 import ProgressoJornada from '../ui/ProgressoJornada';
+import VisorDocumento from '../ui/VisorDocumento';
 import { useJornada } from './useJornada';
+import type { AssuntoId } from './useJornada';
+
+const ID_TITULO_ASSUNTO: Readonly<Record<AssuntoId, string>> = {
+  agua: 'titulo-agua',
+  aporte: 'titulo-aporte',
+  garantia: 'titulo-garantia',
+  transicao: 'titulo-transicao',
+};
 
 export default function Jornada() {
   const {
@@ -30,10 +40,16 @@ export default function Jornada() {
     idVisita,
     avisoUrl,
     anuncioPasso,
+    versaoCenario,
+    evidenciasPasso,
+    documentoVisor,
+    chaveVisor,
     avancar,
     voltar,
     reiniciar,
     irParaEtapa,
+    abrirDocumentoVisor,
+    fecharDocumentoVisor,
   } = useJornada();
 
   const [acordoAbertoNaVisita, setAcordoAbertoNaVisita] = useState<
@@ -41,7 +57,9 @@ export default function Jornada() {
   >(null);
   const acionadorAcordoRef = useRef<HTMLButtonElement | null>(null);
   const acordoEstavaAbertoRef = useRef(false);
-  const colunaNarrativaRef = useRef<HTMLDivElement | null>(null);
+  const acionadorVisorRef = useRef<HTMLButtonElement | null>(null);
+  const visitaVisorAbertoRef = useRef<number | null>(null);
+  const assuntosRegiaoRef = useRef<HTMLDivElement | null>(null);
 
   const abrirAcordo = useCallback(
     (acionador: HTMLButtonElement) => {
@@ -58,8 +76,17 @@ export default function Jornada() {
     [idVisita],
   );
 
+  const abrirEvidencia = useCallback(
+    (documentoId: string, acionador: HTMLButtonElement) => {
+      acionadorVisorRef.current = acionador;
+      abrirDocumentoVisor(documentoId);
+    },
+    [abrirDocumentoVisor],
+  );
+
   const dialogoAcordoAberto =
     tela === 'inicio' && acordoAbertoNaVisita === idVisita;
+  const dialogoVisorAberto = documentoVisor !== null;
 
   // Garante retorno do foco ao botão "Ler o acordo" ao fechar o diálogo D01 na etapa 1.
   useEffect(() => {
@@ -79,12 +106,34 @@ export default function Jornada() {
     }
   }, [dialogoAcordoAberto, tela]);
 
-  // Volta a rolagem contida da coluna direita ao topo a cada mudança de passo.
+  // Garante retorno do foco ao botão que abriu o visor ao fechar no mesmo passo.
   useEffect(() => {
-    if (colunaNarrativaRef.current !== null) {
-      colunaNarrativaRef.current.scrollTop = 0;
+    const visitaAnterior = visitaVisorAbertoRef.current;
+    visitaVisorAbertoRef.current = dialogoVisorAberto ? idVisita : null;
+
+    if (visitaAnterior === idVisita && !dialogoVisorAberto) {
+      const alvo = acionadorVisorRef.current;
+      if (alvo !== null && alvo.isConnected) {
+        alvo.focus();
+        queueMicrotask(() => {
+          if (alvo.isConnected && document.activeElement !== alvo) {
+            alvo.focus();
+          }
+        });
+      }
+    }
+  }, [dialogoVisorAberto, idVisita]);
+
+  // Volta a rolagem interna dos cartões ao topo a cada mudança de passo.
+  useEffect(() => {
+    if (assuntosRegiaoRef.current !== null) {
+      assuntosRegiaoRef.current.scrollTop = 0;
     }
   }, [passoChave]);
+
+  const idsTitulosAssuntos = assuntosVisiveis
+    .map((assunto) => ID_TITULO_ASSUNTO[assunto])
+    .join(' ');
 
   const instanteCabecalho =
     eventoAtual !== null && projecao !== null ? projecao.as_of : null;
@@ -128,13 +177,7 @@ export default function Jornada() {
         <div className="jornada-colunas">
           <Palco etapa={etapa} destaque={destaquePalco} />
 
-          <div
-            ref={colunaNarrativaRef}
-            className="coluna-narrativa"
-            role="region"
-            aria-label={textos.jornada.colunaNarrativaRegiao}
-            tabIndex={0}
-          >
+          <div className="coluna-narrativa">
             <GuiaAnalista passo={passoChave} fala={falaAtual} />
 
             {eventoAtual !== null && instanteEvento !== null && (
@@ -166,7 +209,26 @@ export default function Jornada() {
               </section>
             )}
 
-            <CartoesAssunto assuntos={assuntosVisiveis} projecao={projecao} />
+            <div
+              ref={assuntosRegiaoRef}
+              className="assuntos-regiao"
+              role="group"
+              aria-labelledby={idsTitulosAssuntos}
+              tabIndex={0}
+            >
+              <CartoesAssunto assuntos={assuntosVisiveis} projecao={projecao} />
+            </div>
+
+            {tela === 'evento' &&
+              eventoAtual !== null &&
+              evidenciasPasso.length > 0 && (
+                <EvidenciasPasso
+                  eventoId={eventoAtual.id}
+                  evidencias={evidenciasPasso}
+                  documentoAbertoId={documentoVisor?.id ?? null}
+                  onAbrirDocumento={abrirEvidencia}
+                />
+              )}
           </div>
         </div>
 
@@ -183,6 +245,15 @@ export default function Jornada() {
           <CartaoAcordo
             aberto={dialogoAcordoAberto}
             onAlterarAberto={alterarAcordoAberto}
+          />
+        )}
+
+        {tela === 'evento' && (
+          <VisorDocumento
+            documento={documentoVisor}
+            chaveAbertura={chaveVisor}
+            versaoCenario={versaoCenario}
+            onFechar={fecharDocumentoVisor}
           />
         )}
       </main>

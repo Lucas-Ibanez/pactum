@@ -1,0 +1,66 @@
+{
+  "id": "T-017-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "e2e/evidencias.spec.ts",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/documentos/",
+    "docs/stack-v2.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/ACCESSIBILITY.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/T-017.json",
+    "orquestracao/tarefas/T-018.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-017/diff-ciclo1.patch",
+    "orquestracao/execucoes/T-017/vermelho.md",
+    "orquestracao/execucoes/T-017-R-1392b188-a8fd-48b0-a592-80aacd3ccd3e/resposta.md",
+    "orquestracao/execucoes/T-017-0ea386f5-c14a-4528-a19e-d3c57c853d7e/resposta.md"
+  ],
+  "ciclos": 1,
+  "replanejamentos": 0,
+  "instrucoes": "Revisão do ciclo de correção 1 do T-017: candidato cd7449b da branch tarefa/T-017 (diff só do ciclo em diff-ciclo1.patch; o arquivo inteiro e2e/evidencias.spec.ts está no workspace). A sua revisão anterior (anexo T-017-R-1392b188…/resposta.md) deu PRONTO_FRACO com três achados importantes (repetição, estados de carregamento e erro sem teste, falso positivo de layout em 1280×720) e menores; a resposta do autor está no outro anexo resposta.md. O limite do passo e2e do portão agora é 600 s (decisão E2E-LIMITE), mas a suíte deve continuar enxuta: caiu de 174 s para 95 s. Vermelho no anexo vermelho.md (21 falhas esperadas, todas por ausência da seção). Predefinição de cotas 1: mesmo modelo do autor. Confira, sem reler o que já estava aprovado: (1) cada achado importante e cada menor foi corrigido de fato; (2) a poda manteve a cobertura de cada regra da Parte B de API-EVIDENCIAS (lista e texto canônico dos 23 documentos uma vez por viewport; amostra explícita para fechamento, foco, troca de passo, teclado, vazamento, rede, axe e alvos); (3) o teste de estados do visor intercepta só a requisição disparada pelo clique, sem depender de nome ou hash, e passaria com uma interface correta; (4) a verificação de layout aceita a rolagem contida que o contrato permite e ainda falha com rolagem do documento ou lista inalcançável; (5) nada mais mudou nem foi afrouxado. Avalie C1 a C5 do T-017 sobre o candidato cd7449b. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado no anexo: falha só nos testes novos, todas pela ausência da seção"
+    },
+    {
+      "id": "C2",
+      "esperado": "lista por passo e visor verificados para os documentos de E00 a E14, com o texto canônico"
+    },
+    {
+      "id": "C3",
+      "esperado": "fechamento, foco, troca de passo, teclado bloqueado, vazamento no DOM e na rede, ausência de rolagem, axe e alvos cobertos"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato; valores derivados de dados/canonico"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/evidencias.spec.ts criado; jornada.spec.ts e bootstrap.spec.ts intactos"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, pode fazer o commit numa branch e disparar o T-016.' (cadeia T-016, T-017 e T-018)."
+  },
+  "cadeia": {
+    "candidato": "cd7449b (tarefa/T-017, ciclo 1)",
+    "julgamento": "juiz-gemini junto com a interface T-018"
+  }
+}

@@ -1,0 +1,1402 @@
+diff --git a/e2e/evidencias.spec.ts b/e2e/evidencias.spec.ts
+index fd67d1d..60e2ec6 100644
+--- a/e2e/evidencias.spec.ts
++++ b/e2e/evidencias.spec.ts
+@@ -1,6 +1,6 @@
+ import { readFileSync } from 'node:fs';
+ import { resolve } from 'node:path';
+-import { test as base, expect, type Locator, type Page } from '@playwright/test';
++import { test as base, expect, type Locator, type Page, type Route } from '@playwright/test';
+ import AxeBuilder from '@axe-core/playwright';
+ 
+ // Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
+@@ -82,6 +82,8 @@ interface RegistroRede {
+ const NOME_SECAO_EVIDENCIAS = 'Evidências deste passo';
+ const ROTULO_FECHAR_DOCUMENTO = 'Fechar documento';
+ const SELO_DOCUMENTO_SINTETICO = 'Documento sintético';
++const TEXTO_CARREGANDO_DOCUMENTO = 'Carregando o documento…';
++const TEXTO_ERRO_DOCUMENTO = 'Não foi possível carregar o documento. Feche e tente novamente.';
+ const VERSAO_CENARIO = '2.0';
+ 
+ const manifesto: readonly EntradaManifesto[] = JSON.parse(
+@@ -147,17 +149,22 @@ const ETAPAS: readonly DefinicaoEtapa[] = [
+   },
+ ];
+ 
+-// Correspondência aceita para o valor de "Emissor" no cabeçalho do visor,
+-// compatível tanto com o código `issuer` do manifesto quanto com o nome legível do ator no cenário.
++// Correspondência estrita para o valor de "Emissor" no cabeçalho do visor:
++// aceita o código `issuer` exato do manifesto ou o nome completo/canônico do mesmo ator,
++// sem permitir que um ator case com o nome de outro (ex.: municipality vs supplier).
+ const PADRAO_VALOR_EMISSOR: Readonly<Record<string, RegExp>> = {
+-  owner: /^(?:owner|.*(?:campus horizonte|propriet[aá]ri[oa])).*$/i,
+-  municipality: /^(?:municipality|.*(?:vale horizonte|munic[ií]pio|fiscal)).*$/i,
+-  expert: /^(?:expert|.*(?:verifica [aá]gua|especialista)).*$/i,
+-  supplier: /^(?:supplier|.*(?:savh|abastecimento|prestadora|fornecedor)).*$/i,
+-  bank: /^(?:bank|.*banco).*$/i,
+-  pacto: /^(?:pacto|.*pactum|.*pacto).*$/i,
+-  foundation: /^(?:foundation|.*funda[cç][aã]o).*$/i,
+-  operator: /^(?:operator|.*(?:horizonte opera[cç][oõ]es|operador)).*$/i,
++  owner: /^(?:owner|campus horizonte llc|propriet[aá]rio(?:\s*\(campus horizonte llc\))?)$/i,
++  municipality:
++    /^(?:municipality|munic[ií]pio(?:\s+fict[ií]cio)?\s+de\s+vale\s+horizonte|fiscal(?:\s+municipal)?(?:\s*\(munic[ií]pio(?:\s+fict[ií]cio)?\s+de\s+vale\s+horizonte\))?)$/i,
++  expert:
++    /^(?:expert|n[uú]cleo\s+verifica\s+[aá]gua|especialista(?:\s+(?:externo|t[eé]cnico))?(?:\s*\(n[uú]cleo\s+verifica\s+[aá]gua\))?)$/i,
++  supplier:
++    /^(?:supplier|savh|servi[cç]o\s+de\s+abastecimento\s+de\s+vale\s+horizonte(?:\s*\(savh\))?|prestadora(?:\s*\(savh\))?)$/i,
++  bank: /^(?:bank|banco\s+demonstrativo\s+do\s+vale|banco)$/i,
++  pacto: /^(?:pacto|pactum)$/i,
++  foundation: /^(?:foundation|funda[cç][aã]o\s+horizonte\s+comunit[aá]rio|funda[cç][aã]o)$/i,
++  operator:
++    /^(?:operator|horizonte\s+opera[cç][oõ]es\s+llc|operador(?:\s*\(horizonte\s+opera[cç][oõ]es\s+llc\))?)$/i,
+ };
+ 
+ const formatadorInstanteNy = new Intl.DateTimeFormat('pt-BR', {
+@@ -178,10 +185,14 @@ function escaparRegex(texto: string): string {
+   return texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+ }
+ 
+-function decodificarEscapesUnicode(texto: string): string {
+-  return texto.replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) =>
+-    String.fromCodePoint(Number.parseInt(hex, 16)),
+-  );
++function decodificarEscapesTexto(texto: string): string {
++  return texto
++    .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) =>
++      String.fromCodePoint(Number.parseInt(hex, 16)),
++    )
++    .replace(/\\x([0-9a-fA-F]{2})/g, (_, hex: string) =>
++      String.fromCodePoint(Number.parseInt(hex, 16)),
++    );
+ }
+ 
+ function formatarInstanteNy(iso: string): string {
+@@ -361,8 +372,7 @@ async function conferirSemRolagemDoDocumento(page: Page, contexto: string): Prom
+   expect(medidas.scrollX, `${contexto}: página não pode rolar horizontalmente`).toBe(0);
+ }
+ 
+-async function obterRetanguloViewport(alvo: Locator, descricao: string): Promise<RetanguloViewport> {
+-  await expect(alvo, `${descricao} deve estar visível`).toBeVisible();
++async function obterRetanguloSemEsperarVisibilidade(alvo: Locator): Promise<RetanguloViewport> {
+   return alvo.evaluate((el) => {
+     const rect = el.getBoundingClientRect();
+     return {
+@@ -376,6 +386,25 @@ async function obterRetanguloViewport(alvo: Locator, descricao: string): Promise
+   });
+ }
+ 
++async function obterRetanguloViewport(alvo: Locator, descricao: string): Promise<RetanguloViewport> {
++  await expect(alvo, `${descricao} deve estar visível`).toBeVisible();
++  return obterRetanguloSemEsperarVisibilidade(alvo);
++}
++
++function estaInteiroNoViewport(
++  rect: RetanguloViewport,
++  viewport: { readonly width: number; readonly height: number },
++): boolean {
++  return (
++    rect.width > 0 &&
++    rect.height > 0 &&
++    rect.left >= -1 &&
++    rect.right <= viewport.width + 1 &&
++    rect.top >= -1 &&
++    rect.bottom <= viewport.height + 1
++  );
++}
++
+ async function temFocoVisivel(alvo: Locator): Promise<boolean> {
+   return alvo.evaluate((el) => {
+     const estilo = getComputedStyle(el);
+@@ -439,19 +468,37 @@ async function coletarSuperficiesDeTexto(page: Page): Promise<{
+   readonly corpoVisivel: string;
+   readonly atributos: string;
+   readonly regiaoViva: string;
++  readonly nomesBotoes: readonly string[];
+ }> {
+   const bruto = await page.evaluate(() => {
+     const corpoTexto = document.body.textContent ?? '';
+     const corpoVisivel = document.body.innerText ?? '';
+-    const nomesAtributos = ['aria-label', 'alt', 'title', 'aria-valuetext', 'aria-description'];
+-    const seletorAtributos = nomesAtributos.map((attr) => `[${attr}]`).join(',');
+-    const atributos = [...document.querySelectorAll(seletorAtributos)]
+-      .map((el) => nomesAtributos.map((attr) => el.getAttribute(attr) ?? '').join(' '))
+-      .join(' ');
++    const nomesAtributosFixos = new Set([
++      'aria-label',
++      'alt',
++      'title',
++      'aria-valuetext',
++      'aria-description',
++    ]);
++    const valoresAtributos: string[] = [];
++    for (const el of document.body.querySelectorAll('*')) {
++      for (const attr of el.attributes) {
++        if (nomesAtributosFixos.has(attr.name) || attr.name.startsWith('data-')) {
++          if (attr.value) {
++            valoresAtributos.push(attr.value);
++          }
++        }
++      }
++    }
++    const atributos = valoresAtributos.join(' ');
+     const regiaoViva = [...document.querySelectorAll('[role="status"], output')]
+       .map((el) => el.textContent ?? '')
+       .join(' ');
+-    return { corpoTexto, corpoVisivel, atributos, regiaoViva };
++    const nomesBotoes = [...document.querySelectorAll('button, [role="button"]')].map((el) => {
++      const ariaLabel = el.getAttribute('aria-label');
++      return ariaLabel && ariaLabel.trim().length > 0 ? ariaLabel : (el.textContent ?? '');
++    });
++    return { corpoTexto, corpoVisivel, atributos, regiaoViva, nomesBotoes };
+   });
+ 
+   return {
+@@ -459,6 +506,7 @@ async function coletarSuperficiesDeTexto(page: Page): Promise<{
+     corpoVisivel: normalizarEspacos(bruto.corpoVisivel),
+     atributos: normalizarEspacos(bruto.atributos),
+     regiaoViva: normalizarEspacos(bruto.regiaoViva),
++    nomesBotoes: bruto.nomesBotoes.map((nome) => normalizarEspacos(nome)),
+   };
+ }
+ 
+@@ -469,7 +517,7 @@ function conferirCabecalhoEmissor(textoDialogo: string, doc: EntradaManifesto, c
+   }
+ 
+   const padraoCaptura = new RegExp(
+-    `Emissor:?\\s+(?!fict[ií]cio)(.+?)(?=\\s+Dispon[ií]vel desde\\b|\\s+Vers[aã]o do cen[aá]rio\\b|\\s+${escaparRegex(SELO_DOCUMENTO_SINTETICO)}\\b|\\s+CEN[ÁA]RIO SINT[ÉE]TICO\\b|\\s+${escaparRegex(doc.document_id)}\\s+—|$)`,
++    `Emissor:?\\s+(?!fict[ií]cio)(.+?)(?=\\s+Dispon[ií]vel desde\\b|\\s+Vers[aã]o do cen[aá]rio\\b|\\s+${escaparRegex(SELO_DOCUMENTO_SINTETICO)}\\b|\\s+${escaparRegex(ROTULO_FECHAR_DOCUMENTO)}\\b|\\s+CEN[ÁA]RIO SINT[ÉE]TICO\\b|\\s+${escaparRegex(doc.document_id)}\\s+—|$)`,
+     'i',
+   );
+   const captura = textoDialogo.match(padraoCaptura);
+@@ -485,6 +533,92 @@ function conferirCabecalhoEmissor(textoDialogo: string, doc: EntradaManifesto, c
+   ).toMatch(padraoEsperado);
+ }
+ 
++async function conferirListaEvidenciasPasso(
++  secao: Locator,
++  passo: PassoEvento,
++  contexto: string,
++): Promise<void> {
++  const quantidadeEsperada = passo.evento.event_id === 'E00' ? 8 : 1;
++  expect(passo.documentosPasso).toHaveLength(quantidadeEsperada);
++
++  const lista = secao.getByRole('list');
++  await expect(
++    lista,
++    `${contexto}: seção "${NOME_SECAO_EVIDENCIAS}" deve conter uma lista semântica (role="list")`,
++  ).toHaveCount(1);
++
++  const itensLista = lista.getByRole('listitem');
++  await expect(
++    itensLista,
++    `${contexto}: lista de "${NOME_SECAO_EVIDENCIAS}" deve conter exatamente ${quantidadeEsperada} item(ns) (role="listitem")`,
++  ).toHaveCount(passo.documentosPasso.length);
++
++  const botoes = secao.getByRole('button');
++  await expect(
++    botoes,
++    `${contexto}: seção "${NOME_SECAO_EVIDENCIAS}" deve listar exatamente ${quantidadeEsperada} botão(ões)`,
++  ).toHaveCount(passo.documentosPasso.length);
++
++  for (const [indice, doc] of passo.documentosPasso.entries()) {
++    const item = itensLista.nth(indice);
++    const botaoItem = item.getByRole('button');
++    await expect(
++      botaoItem,
++      `${contexto}: item ${indice} deve conter exatamente 1 botão`,
++    ).toHaveCount(1);
++    await expect(
++      botaoItem,
++      `${contexto}: botão na posição ${indice} deve ter nome acessível "${nomeBotaoAbrir(doc)}"`,
++    ).toHaveAccessibleName(nomeBotaoAbrir(doc));
++
++    const textoItem = await lerTextoVisivelNormalizado(item);
++    const instanteEsperado = formatarInstanteNy(doc.available_at);
++
++    expect(
++      textoItem,
++      `${contexto}: item ${indice} deve mostrar a referência "${doc.document_id}"`,
++    ).toContain(doc.document_id);
++    expect(
++      textoItem,
++      `${contexto}: item ${indice} deve mostrar o título intacto do manifesto "${doc.title}"`,
++    ).toContain(doc.title);
++    expect(
++      textoItem,
++      `${contexto}: item ${indice} deve mostrar "Disponível desde ${instanteEsperado}"`,
++    ).toContain(`Disponível desde ${instanteEsperado}`);
++  }
++}
++
++async function abrirVisorLeve(
++  page: Page,
++  secaoEvidencias: Locator,
++  doc: EntradaManifesto,
++  contexto: string,
++): Promise<{ readonly dialogo: Locator; readonly botaoAbrir: Locator }> {
++  const botaoAbrir = secaoEvidencias.getByRole('button', {
++    name: nomeBotaoAbrir(doc),
++    exact: true,
++  });
++  await botaoAbrir.scrollIntoViewIfNeeded();
++  await expect(botaoAbrir, `${contexto}: botão "${nomeBotaoAbrir(doc)}" deve estar visível`).toBeVisible();
++  await botaoAbrir.click();
++
++  const tituloEsperado = tituloDialogoDocumento(doc);
++  const dialogo = page.getByRole('dialog', { name: tituloEsperado, exact: true });
++  await expect(
++    dialogo,
++    `${contexto}: diálogo modal deve abrir com título acessível "${tituloEsperado}"`,
++  ).toBeVisible();
++
++  await expect
++    .poll(async () => lerTextoVisivelNormalizado(dialogo), {
++      message: `${contexto}: corpo de ${doc.document_id} deve carregar o primeiro parágrafo canônico`,
++    })
++    .toContain(obterTrechos(doc.document_id).primeiroParagrafo);
++
++  return { dialogo, botaoAbrir };
++}
++
+ async function abrirEConferirVisorDocumento(
+   page: Page,
+   secaoEvidencias: Locator,
+@@ -618,10 +752,17 @@ function instalarMonitorDeRede(page: Page): () => Promise<readonly RegistroRede[
+         return {
+           url,
+           tipo,
+-          corpo: normalizarEspacos(decodificarEscapesUnicode(corpoBruto)),
++          corpo: normalizarEspacos(decodificarEscapesTexto(corpoBruto)),
+         };
+-      } catch {
+-        return null;
++      } catch (erro) {
++        if (page.isClosed()) {
++          return null;
++        }
++        const mensagem = erro instanceof Error ? erro.message : String(erro);
++        if (/target closed|protocol error|no resource with given identifier|evicted/i.test(mensagem)) {
++          return null;
++        }
++        throw erro;
+       }
+     })();
+ 
+@@ -650,12 +791,14 @@ function conferirNenhumDocumentoIndisponivelNaRede(
+   }
+ }
+ 
+-test('seção Evidências deste passo lista exatamente os documentos de cada evento (E00 a E14) na ordem canônica e não existe nas etapas 1 e 7 (API-EVIDENCIAS §Evidências do passo; API-JORNADA §Etapas; roteiro §4.2)', async ({
++test('lista Evidências deste passo (ausente nas etapas 1 e 7; ordem canônica de E00 a E14) e abertura de todos os 23 documentos com cabeçalho completo e texto integral do .md canônico, incluindo D07 com SIM-UM01-20351115 (API-EVIDENCIAS §Evidências do passo, §Visor, §Vazamento e integridade; API-JORNADA §Etapas; roteiro §4.2; stack §8.5)', async ({
+   page,
+ }) => {
+   expect(TOTAL_EVENTOS).toBe(16);
+   expect(manifesto).toHaveLength(23);
+ 
++  const documentosVerificados = new Set<string>();
++
+   await page.goto('/');
+   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
+ 
+@@ -674,78 +817,13 @@ test('seção Evidências deste passo lista exatamente os documentos de cada eve
+   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
+ 
+   for (const passo of PASSOS_EVENTOS) {
+-    const contexto = `passo ${passo.evento.event_id} (etapa ${passo.etapa.numero})`;
+-    await esperarTituloEtapa(page, passo.etapa);
+-    await esperarPosicaoEvento(page, passo.numeroEvento);
+-
+-    const secao = await obterSecaoEvidencias(page, contexto);
+-    const botoes = secao.getByRole('button');
+-
+-    const quantidadeEsperada = passo.evento.event_id === 'E00' ? 8 : 1;
+-    expect(passo.documentosPasso).toHaveLength(quantidadeEsperada);
+-    await expect(
+-      botoes,
+-      `${contexto}: seção "${NOME_SECAO_EVIDENCIAS}" deve listar exatamente ${quantidadeEsperada} botão(ões)`,
+-    ).toHaveCount(passo.documentosPasso.length);
+-
+-    const itensLista = secao.getByRole('listitem');
+-    const usarListItems = (await itensLista.count()) === passo.documentosPasso.length;
+-
+-    for (const [indice, doc] of passo.documentosPasso.entries()) {
+-      const botao = botoes.nth(indice);
+-      await expect(
+-        botao,
+-        `${contexto}: botão na posição ${indice} deve ter nome acessível "${nomeBotaoAbrir(doc)}"`,
+-      ).toHaveAccessibleName(nomeBotaoAbrir(doc));
+-
+-      const containerItem = usarListItems ? itensLista.nth(indice) : botao;
+-      const textoItem = await lerTextoVisivelNormalizado(containerItem);
+-      const instanteEsperado = formatarInstanteNy(doc.available_at);
+-
+-      expect(
+-        textoItem,
+-        `${contexto}: item ${indice} deve mostrar a referência "${doc.document_id}"`,
+-      ).toContain(doc.document_id);
+-      expect(
+-        textoItem,
+-        `${contexto}: item ${indice} deve mostrar o título intacto do manifesto "${doc.title}"`,
+-      ).toContain(doc.title);
+-      expect(
+-        textoItem,
+-        `${contexto}: item ${indice} deve mostrar "Disponível desde ${instanteEsperado}"`,
+-      ).toContain(`Disponível desde ${instanteEsperado}`);
+-    }
+-
+-    await botaoAvancar.click();
+-  }
+-
+-  // Etapa 7 (Conclusão): sem seção "Evidências deste passo"
+-  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
+-  await expect(
+-    page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS }),
+-    'etapa 7 não deve exibir a seção "Evidências deste passo"',
+-  ).toHaveCount(0);
+-  await expect(
+-    page.getByRole('button', { name: /^Abrir D\d/ }),
+-    'etapa 7 não deve exibir botões de evidências do passo',
+-  ).toHaveCount(0);
+-});
+-
+-test('abrir cada um dos 23 documentos de E00 a E14 exibe cabeçalho completo (título, Emissor, Disponível desde, Versão do cenário 2.0 · sha12, selo Documento sintético) e texto integral do .md canônico, incluindo D07 com SIM-UM01-20351115 (API-EVIDENCIAS §Visor, §Vazamento e integridade; roteiro §4.2; stack §8.5)', async ({
+-  page,
+-}) => {
+-  const documentosVerificados = new Set<string>();
+-
+-  await page.goto('/?v=2.0&evento=E00');
+-  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
+-
+-  for (const passo of PASSOS_EVENTOS) {
+-    const contextoPasso = `passo ${passo.evento.event_id}`;
++    const contextoPasso = `passo ${passo.evento.event_id} (etapa ${passo.etapa.numero})`;
+     await esperarTituloEtapa(page, passo.etapa);
+     await esperarPosicaoEvento(page, passo.numeroEvento);
+ 
+     const urlAntes = new URL(page.url()).search;
+     const secao = await obterSecaoEvidencias(page, contextoPasso);
++    await conferirListaEvidenciasPasso(secao, passo, contextoPasso);
+ 
+     for (const doc of passo.documentosPasso) {
+       const contextoDoc = `${contextoPasso} / ${doc.document_id}`;
+@@ -760,29 +838,42 @@ test('abrir cada um dos 23 documentos de E00 a E14 exibe cabeçalho completo (t
+         `${contextoDoc}: botão "${ROTULO_FECHAR_DOCUMENTO}" deve estar visível`,
+       ).toBeVisible();
+       await botaoFechar.click();
+-      await expect(dialogo, `${contextoDoc}: diálogo deve fechar após clicar em "${ROTULO_FECHAR_DOCUMENTO}"`).toBeHidden();
++      await expect(
++        dialogo,
++        `${contextoDoc}: diálogo deve fechar após clicar em "${ROTULO_FECHAR_DOCUMENTO}"`,
++      ).toBeHidden();
+ 
+       // Abrir e fechar o visor não pode alterar o estado do caso
+-      expect(new URL(page.url()).search, `${contextoDoc}: URL não deve mudar ao abrir/fechar visor`).toBe(
+-        urlAntes,
+-      );
++      expect(
++        new URL(page.url()).search,
++        `${contextoDoc}: URL não deve mudar ao abrir/fechar visor`,
++      ).toBe(urlAntes);
+       await esperarPosicaoEvento(page, passo.numeroEvento);
+ 
+       documentosVerificados.add(doc.document_id);
+     }
+ 
+-    if (passo.evento.event_id !== 'E14') {
+-      await botaoAvancar.click();
+-    }
++    await botaoAvancar.click();
+   }
+ 
++  // Etapa 7 (Conclusão): sem seção "Evidências deste passo"
++  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
++  await expect(
++    page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS }),
++    'etapa 7 não deve exibir a seção "Evidências deste passo"',
++  ).toHaveCount(0);
++  await expect(
++    page.getByRole('button', { name: /^Abrir D\d/ }),
++    'etapa 7 não deve exibir botões de evidências do passo',
++  ).toHaveCount(0);
++
+   expect(
+     documentosVerificados.size,
+     'todos os 23 documentos do manifesto devem ser abertos e conferidos de E00 a E14',
+   ).toBe(manifesto.length);
+ });
+ 
+-test('Fechar documento e Escape fecham o visor com contenção e retorno de foco ao acionador; troca de passo pelo histórico fecha o visor sem reabrir ao voltar (API-EVIDENCIAS §Visor, §Acessibilidade e visual; API-JORNADA §Navegação, URL e teclado; ACCESSIBILITY §Teclado e foco)', async ({
++test('fechamento por botão e Escape com contenção e retorno de foco, bloqueio de ArrowRight/ArrowLeft/Home com visor aberto e fechamento na troca de passo pelo histórico na amostra E00 (D05, D21), E01 (D07) e E13 (D16) (API-EVIDENCIAS §Visor, §Acessibilidade e visual; API-JORNADA §Navegação, URL e teclado; ACCESSIBILITY §Teclado e foco; stack §8.2)', async ({
+   page,
+ }) => {
+   await page.goto('/?v=2.0&evento=E00');
+@@ -790,31 +881,32 @@ test('Fechar documento e Escape fecham o visor com contenção e retorno de foco
+   await esperarPosicaoEvento(page, 1);
+ 
+   const secaoE00 = await obterSecaoEvidencias(page, 'E00');
+-  const docD01 = obterManifesto('D01');
+   const docD05 = obterManifesto('D05');
++  const docD21 = obterManifesto('D21');
+   const docD07 = obterManifesto('D07');
++  const docD16 = obterManifesto('D16');
+ 
+-  // 1. Fechar pelo botão "Fechar documento" devolve foco ao botão que abriu (D01)
+-  const { dialogo: dialogoD01, botaoAbrir: botaoD01 } = await abrirEConferirVisorDocumento(
++  // 1. Fechar pelo botão "Fechar documento" devolve foco ao acionador (D21 em E00)
++  const { dialogo: dialogoD21, botaoAbrir: botaoD21 } = await abrirVisorLeve(
+     page,
+     secaoE00,
+-    docD01,
+-    'E00 / D01 fechamento por botão',
++    docD21,
++    'E00 / D21 fechamento por botão',
+   );
+   await expect
+-    .poll(async () => dialogoD01.evaluate((el) => el.contains(document.activeElement)), {
+-      message: 'foco inicial deve estar contido dentro do diálogo de D01',
++    .poll(async () => dialogoD21.evaluate((el) => el.contains(document.activeElement)), {
++      message: 'foco inicial deve estar contido dentro do diálogo de D21',
+     })
+     .toBe(true);
+ 
+-  await dialogoD01.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
+-  await expect(dialogoD01).toBeHidden();
++  await dialogoD21.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
++  await expect(dialogoD21).toBeHidden();
+   await expect(
+-    botaoD01,
+-    'foco deve retornar ao botão de D01 após fechar por "Fechar documento"',
++    botaoD21,
++    'foco deve retornar ao botão de D21 após fechar por "Fechar documento"',
+   ).toBeFocused();
+ 
+-  // 2. Abrir por teclado, conferir contenção de foco por Tab e fechar por Escape devolvendo foco (D05)
++  // 2. Abrir por teclado (Tab + Enter), conferir contenção de foco por Tab e fechar por Escape devolvendo foco (D05 em E00)
+   const botaoD05 = secaoE00.getByRole('button', { name: nomeBotaoAbrir(docD05), exact: true });
+   await botaoD05.scrollIntoViewIfNeeded();
+   await focarElementoPorTab(page, botaoD05, 80, `botão ${nomeBotaoAbrir(docD05)}`);
+@@ -845,27 +937,51 @@ test('Fechar documento e Escape fecham o visor com contenção e retorno de foco
+     'foco deve retornar ao botão de D05 após fechar por Escape',
+   ).toBeFocused();
+ 
+-  // 3. Troca de passo pelo histórico do navegador com o visor aberto fecha e não reabre ao voltar
++  // 3. Em E01 (D07): bloqueio de ArrowRight/ArrowLeft/Home com visor aberto e retomada após fechar
+   await page.getByRole('button', { name: 'Avançar história', exact: true }).click();
+   await esperarTituloEtapa(page, obterEtapaPorNumero(3));
+   await esperarPosicaoEvento(page, 2);
+   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E01');
+ 
+   const secaoE01 = await obterSecaoEvidencias(page, 'E01');
+-  const { dialogo: dialogoD07, botaoAbrir: botaoD07 } = await abrirEConferirVisorDocumento(
++  const { dialogo: dialogoD07, botaoAbrir: botaoD07 } = await abrirVisorLeve(
+     page,
+     secaoE01,
+     docD07,
+-    'E01 / D07 fechamento por Escape',
++    'E01 / D07 teclado bloqueado',
+   );
+ 
+-  // Confere Escape em E01 antes do teste de histórico
++  for (const tecla of ['ArrowRight', 'ArrowLeft', 'Home'] as const) {
++    await page.keyboard.press(tecla);
++    await expect(dialogoD07, `tecla ${tecla} não deve fechar o visor`).toBeVisible();
++    expect(
++      new URL(page.url()).search,
++      `tecla ${tecla} com o visor aberto não pode alterar o passo da jornada`,
++    ).toBe('?v=2.0&evento=E01');
++    await esperarPosicaoEvento(page, 2);
++  }
++
+   await page.keyboard.press('Escape');
+   await expect(dialogoD07).toBeHidden();
+   await expect(botaoD07).toBeFocused();
++  expect(new URL(page.url()).search).toBe('?v=2.0&evento=E01');
++
++  // Após fechar o visor, ArrowRight volta a avançar normalmente para E02
++  await page.keyboard.press('ArrowRight');
++  await esperarPosicaoEvento(page, 3);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E02');
++
++  // Volta a E01 pelo histórico para testar troca de passo com visor aberto (E01 <-> E00)
++  await page.goBack();
++  await esperarPosicaoEvento(page, 2);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E01');
+ 
+-  // Reabre D07 e volta no histórico do navegador (E01 → E00)
+-  await botaoD07.click();
++  const secaoE01Historico = await obterSecaoEvidencias(page, 'E01 histórico');
++  const botaoD07Historico = secaoE01Historico.getByRole('button', {
++    name: nomeBotaoAbrir(docD07),
++    exact: true,
++  });
++  await botaoD07Historico.click();
+   await expect(dialogoD07).toBeVisible();
+ 
+   await page.goBack();
+@@ -877,7 +993,6 @@ test('Fechar documento e Escape fecham o visor com contenção e retorno de foco
+     'visor de D07 deve fechar ao voltar de passo pelo histórico do navegador',
+   ).toBeHidden();
+ 
+-  // Avança de volta para E01 pelo histórico e confere que não reabre sozinho
+   await page.goForward();
+   await esperarTituloEtapa(page, obterEtapaPorNumero(3));
+   await esperarPosicaoEvento(page, 2);
+@@ -888,7 +1003,7 @@ test('Fechar documento e Escape fecham o visor com contenção e retorno de foco
+   ).toBeHidden();
+ 
+   // Só reabre com novo clique
+-  await botaoD07.click();
++  await botaoD07Historico.click();
+   await expect(dialogoD07).toBeVisible();
+   await page.keyboard.press('Escape');
+   await expect(dialogoD07).toBeHidden();
+@@ -914,89 +1029,208 @@ test('Fechar documento e Escape fecham o visor com contenção e retorno de foco
+     page.getByRole('dialog'),
+     'visor de D05 não pode reabrir sozinho ao voltar a E00 pelo histórico do navegador',
+   ).toBeHidden();
++
++  // 4. Amostra na etapa 5 (E13 / D16): fechamento por Escape com retorno de foco
++  await page.goto('/?v=2.0&evento=E13');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(5));
++  await esperarPosicaoEvento(page, 14);
++
++  const secaoE13 = await obterSecaoEvidencias(page, 'E13');
++  const { dialogo: dialogoD16, botaoAbrir: botaoD16 } = await abrirVisorLeve(
++    page,
++    secaoE13,
++    docD16,
++    'E13 / D16 fechamento por Escape',
++  );
++  await page.keyboard.press('Escape');
++  await expect(dialogoD16).toBeHidden();
++  await expect(
++    botaoD16,
++    'foco deve retornar ao botão de D16 após fechar por Escape em E13',
++  ).toBeFocused();
+ });
+ 
+-test('com o visor aberto, ArrowRight (e ArrowLeft/Home) não navega na jornada; ao fechar, o teclado volta a navegar (API-EVIDENCIAS §Visor; API-JORNADA §Navegação, URL e teclado; stack §8.2)', async ({
++test('estados do visor em E01 / D07: role="status" durante carregamento lento e role="alert" em falha de rede sem alterar o estado do caso (API-EVIDENCIAS §Visor; COMPONENTS §Estados de interação, §Estados de conteúdo; CONTENT §Ausência e falha)', async ({
+   page,
+ }) => {
++  const docD07 = obterManifesto('D07');
++  const tituloD07 = tituloDialogoDocumento(docD07);
++  const trechosD07 = obterTrechos('D07');
++
++  // 1. Estado de carregamento: atrasa somente a requisição disparada pelo clique em Abrir D07
+   await page.goto('/?v=2.0&evento=E01');
+   await esperarTituloEtapa(page, obterEtapaPorNumero(3));
+   await esperarPosicaoEvento(page, 2);
+ 
+-  const secaoE01 = await obterSecaoEvidencias(page, 'E01');
+-  const docD07 = obterManifesto('D07');
+-  const { dialogo, botaoAbrir } = await abrirEConferirVisorDocumento(
+-    page,
+-    secaoE01,
+-    docD07,
+-    'E01 / D07 teclado bloqueado',
+-  );
++  const secaoCarregando = await obterSecaoEvidencias(page, 'E01 carregamento do visor');
++  const botaoD07Carregando = secaoCarregando.getByRole('button', {
++    name: nomeBotaoAbrir(docD07),
++    exact: true,
++  });
+ 
+-  for (const tecla of ['ArrowRight', 'ArrowLeft', 'Home'] as const) {
+-    await page.keyboard.press(tecla);
+-    await expect(dialogo, `tecla ${tecla} não deve fechar o visor`).toBeVisible();
+-    expect(
+-      new URL(page.url()).search,
+-      `tecla ${tecla} com o visor aberto não pode alterar o passo da jornada`,
+-    ).toBe('?v=2.0&evento=E01');
+-    await esperarPosicaoEvento(page, 2);
+-  }
++  let resolverBloqueio: () => void = () => undefined;
++  const aguardarLiberacao = new Promise<void>((resolvePromessa) => {
++    resolverBloqueio = resolvePromessa;
++  });
++  let requisicoesAtrasadas = 0;
+ 
+-  await page.keyboard.press('Escape');
+-  await expect(dialogo).toBeHidden();
+-  await expect(botaoAbrir).toBeFocused();
+-  expect(new URL(page.url()).search).toBe('?v=2.0&evento=E01');
++  const tratadorAtraso = async (route: Route): Promise<void> => {
++    const tipo = route.request().resourceType();
++    if (tipo === 'image' || tipo === 'font' || tipo === 'stylesheet') {
++      await route.continue();
++      return;
++    }
++    requisicoesAtrasadas += 1;
++    await aguardarLiberacao;
++    await route.continue().catch(() => undefined);
++  };
+ 
+-  // Após fechar o visor, ArrowRight volta a avançar normalmente para E02
+-  await page.keyboard.press('ArrowRight');
+-  await esperarPosicaoEvento(page, 3);
+-  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E02');
+-});
++  await page.route('**/*', tratadorAtraso);
++  try {
++    await botaoD07Carregando.click();
+ 
+-test('vazamento temporal no DOM, atributos, região viva e rede: nenhum documento fora de available_documents aparece ou tem seu módulo requisitado antes do passo (API-EVIDENCIAS §Vazamento e integridade; roteiro §4.2, §20.1 item 2; stack §6.3)', async ({
+-  page,
+-}) => {
+-  const coletarRespostasRede = instalarMonitorDeRede(page);
++    const dialogoCarregando = page.getByRole('dialog', { name: tituloD07, exact: true });
++    await expect(
++      dialogoCarregando,
++      'diálogo de D07 deve abrir imediatamente enquanto o módulo carrega',
++    ).toBeVisible();
+ 
+-  await page.goto('/');
+-  await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++    await expect
++      .poll(() => requisicoesAtrasadas, {
++        message: 'clicar em Abrir D07 em E01 deve disparar requisição sob demanda interceptável',
++      })
++      .toBeGreaterThanOrEqual(1);
+ 
+-  // Na etapa 1 (Início), nenhum documento além de D01 pode vazar no DOM ou na rede
+-  const indisponiveisInicio = manifesto.filter((doc) => doc.document_id !== 'D01');
+-  const superficiesInicio = await coletarSuperficiesDeTexto(page);
+-  for (const doc of indisponiveisInicio) {
+-    const regexId = new RegExp(`\\b${escaparRegex(doc.document_id)}\\b`);
+-    expect(superficiesInicio.corpoTexto, `etapa 1 não pode vazar referência ${doc.document_id} no DOM`).not.toMatch(regexId);
+-    expect(superficiesInicio.corpoTexto, `etapa 1 não pode vazar título de ${doc.document_id} no DOM`).not.toContain(doc.title);
+-    expect(superficiesInicio.atributos, `etapa 1 não pode vazar referência ${doc.document_id} em atributos`).not.toMatch(regexId);
+-    expect(superficiesInicio.atributos, `etapa 1 não pode vazar título de ${doc.document_id} em atributos`).not.toContain(doc.title);
+-    expect(superficiesInicio.regiaoViva, `etapa 1 não pode vazar ${doc.document_id} na região viva`).not.toMatch(regexId);
++    const statusCarregando = dialogoCarregando
++      .getByRole('status')
++      .filter({ hasText: TEXTO_CARREGANDO_DOCUMENTO });
++    await expect(
++      statusCarregando,
++      `enquanto carrega, o visor deve exibir role="status" com "${TEXTO_CARREGANDO_DOCUMENTO}"`,
++    ).toBeVisible();
++
++    resolverBloqueio();
++
++    await expect
++      .poll(async () => lerTextoVisivelNormalizado(dialogoCarregando), {
++        message: 'após liberar a rede, o corpo canônico de D07 deve ser exibido',
++      })
++      .toContain(trechosD07.primeiroParagrafo);
++    await expect(statusCarregando).toHaveCount(0);
++
++    await dialogoCarregando
++      .getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true })
++      .click();
++    await expect(dialogoCarregando).toBeHidden();
++  } finally {
++    resolverBloqueio();
++    await page.unroute('**/*', tratadorAtraso);
+   }
+-  conferirNenhumDocumentoIndisponivelNaRede(
+-    await coletarRespostasRede(),
+-    indisponiveisInicio,
+-    'etapa 1 (Início)',
++
++  // 2. Estado de erro: recarrega página limpa em E01 (evitando cache do módulo ES) e faz falhar a requisição do clique
++  await page.goto('/?v=2.0&evento=E01');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(3));
++  await esperarPosicaoEvento(page, 2);
++
++  const secaoErro = await obterSecaoEvidencias(page, 'E01 falha do visor');
++  const botaoD07Erro = secaoErro.getByRole('button', {
++    name: nomeBotaoAbrir(docD07),
++    exact: true,
++  });
++
++  const urlAntes = new URL(page.url()).search;
++  const textoAguaAntes = await lerTextoVisivelNormalizado(
++    page.getByRole('region', { name: 'Água da rede' }),
++  );
++  const textoAporteAntes = await lerTextoVisivelNormalizado(
++    page.getByRole('region', { name: 'Aporte comunitário' }),
++  );
++  const textoGuiaAntes = await lerTextoVisivelNormalizado(
++    page.getByRole('region', { name: 'Analista da Pactum' }),
+   );
+ 
+-  await page.getByRole('button', { name: 'Começar caso', exact: true }).click();
+-  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++  let requisicoesAbortadas = 0;
++  const tratadorErro = async (route: Route): Promise<void> => {
++    const tipo = route.request().resourceType();
++    if (tipo === 'image' || tipo === 'font' || tipo === 'stylesheet') {
++      await route.continue();
++      return;
++    }
++    requisicoesAbortadas += 1;
++    await route.abort('failed');
++  };
+ 
+-  for (const passo of PASSOS_EVENTOS) {
+-    const contexto = `passo ${passo.evento.event_id}`;
+-    await esperarTituloEtapa(page, passo.etapa);
+-    await esperarPosicaoEvento(page, passo.numeroEvento);
+-    await obterSecaoEvidencias(page, contexto);
++  await page.route('**/*', tratadorErro);
++  try {
++    await botaoD07Erro.click();
++
++    const dialogoErro = page.getByRole('dialog', { name: tituloD07, exact: true });
++    await expect(dialogoErro, 'diálogo de D07 deve permanecer aberto para mostrar o erro').toBeVisible();
++
++    await expect
++      .poll(() => requisicoesAbortadas, {
++        message: 'clicar em Abrir D07 deve disparar a requisição sob demanda que será abortada',
++      })
++      .toBeGreaterThanOrEqual(1);
+ 
+-    const superficies = await coletarSuperficiesDeTexto(page);
++    const alertaErro = dialogoErro.getByRole('alert');
++    await expect(
++      alertaErro,
++      `quando o carregamento falha, o visor deve exibir role="alert" com "${TEXTO_ERRO_DOCUMENTO}"`,
++    ).toBeVisible();
++    expect(await lerTextoVisivelNormalizado(alertaErro)).toContain(TEXTO_ERRO_DOCUMENTO);
++    expect(await lerTextoVisivelNormalizado(dialogoErro)).not.toContain(trechosD07.primeiroParagrafo);
++
++    await dialogoErro.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
++    await expect(dialogoErro).toBeHidden();
++    await expect(
++      botaoD07Erro,
++      'foco deve retornar ao botão de D07 ao fechar o visor após erro de carregamento',
++    ).toBeFocused();
++  } finally {
++    await page.unroute('**/*', tratadorErro);
++  }
++
++  // O estado do caso não pode mudar por causa de falha no visor
++  expect(new URL(page.url()).search, 'URL do caso não pode mudar após falha no visor').toBe(urlAntes);
++  await esperarPosicaoEvento(page, 2);
++  expect(
++    await lerTextoVisivelNormalizado(page.getByRole('region', { name: 'Água da rede' })),
++    'cartão Água da rede não pode mudar após falha no visor',
++  ).toBe(textoAguaAntes);
++  expect(
++    await lerTextoVisivelNormalizado(page.getByRole('region', { name: 'Aporte comunitário' })),
++    'cartão Aporte comunitário não pode mudar após falha no visor',
++  ).toBe(textoAporteAntes);
++  expect(
++    await lerTextoVisivelNormalizado(page.getByRole('region', { name: 'Analista da Pactum' })),
++    'fala da analista não pode mudar após falha no visor',
++  ).toBe(textoGuiaAntes);
++});
+ 
+-    for (const doc of passo.documentosIndisponiveis) {
++test('vazamento temporal no DOM, atributos (ARIA e data-*), botões, região viva e rede: nenhum documento fora de available_documents aparece ou tem seu módulo requisitado antes do passo (API-EVIDENCIAS §Vazamento e integridade; roteiro §4.2, §20.1 item 2; stack §6.3)', async ({
++  page,
++}) => {
++  const coletarRespostasRede = instalarMonitorDeRede(page);
++
++  const conferirSuperficiesSemVazamento = (
++    superficies: Awaited<ReturnType<typeof coletarSuperficiesDeTexto>>,
++    indisponiveis: readonly EntradaManifesto[],
++    contexto: string,
++  ): void => {
++    const botoesJuntos = superficies.nomesBotoes.join(' | ');
++    for (const doc of indisponiveis) {
+       const regexId = new RegExp(`\\b${escaparRegex(doc.document_id)}\\b`);
+       const tituloNormalizado = normalizarEspacos(doc.title);
+ 
+-      await expect(
+-        page.getByRole('button', { name: nomeBotaoAbrir(doc), exact: true }),
++      expect(
++        superficies.nomesBotoes,
+         `${contexto}: botão de documento indisponível ${doc.document_id} não pode existir`,
+-      ).toHaveCount(0);
++      ).not.toContain(nomeBotaoAbrir(doc));
++      expect(
++        botoesJuntos,
++        `${contexto}: nenhum botão pode referenciar ${doc.document_id}`,
++      ).not.toMatch(regexId);
+ 
+       expect(
+         superficies.corpoTexto,
+@@ -1032,8 +1266,38 @@ test('vazamento temporal no DOM, atributos, região viva e rede: nenhum document
+         `${contexto}: título "${tituloNormalizado}" (${doc.document_id}) não pode vazar na região viva`,
+       ).not.toContain(tituloNormalizado);
+     }
++  };
++
++  await page.goto('/');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++
++  // Etapa 1 (Início): nenhum documento além de D01 pode vazar no DOM, atributos, botões, região viva ou rede
++  const indisponiveisInicio = manifesto.filter((doc) => doc.document_id !== 'D01');
++  conferirSuperficiesSemVazamento(
++    await coletarSuperficiesDeTexto(page),
++    indisponiveisInicio,
++    'etapa 1 (Início)',
++  );
++  conferirNenhumDocumentoIndisponivelNaRede(
++    await coletarRespostasRede(),
++    indisponiveisInicio,
++    'etapa 1 (Início)',
++  );
++
++  await page.getByRole('button', { name: 'Começar caso', exact: true }).click();
++  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
+ 
+-    // Conferência de rede: nenhum módulo de documento indisponível foi requisitado até este passo
++  for (const passo of PASSOS_EVENTOS) {
++    const contexto = `passo ${passo.evento.event_id}`;
++    await esperarTituloEtapa(page, passo.etapa);
++    await esperarPosicaoEvento(page, passo.numeroEvento);
++    await obterSecaoEvidencias(page, contexto);
++
++    conferirSuperficiesSemVazamento(
++      await coletarSuperficiesDeTexto(page),
++      passo.documentosIndisponiveis,
++      contexto,
++    );
+     conferirNenhumDocumentoIndisponivelNaRede(
+       await coletarRespostasRede(),
+       passo.documentosIndisponiveis,
+@@ -1046,15 +1310,17 @@ test('vazamento temporal no DOM, atributos, região viva e rede: nenhum document
+   }
+ });
+ 
+-test('carregamento sob demanda na rede: abrir documento em E00 ou E01 requisita apenas o módulo solicitado e nunca documento futuro (API-EVIDENCIAS §Visor, §Vazamento e integridade; stack §6.3, §8.6)', async ({
++test('carregamento sob demanda na rede na amostra E00 (D05), E01 (D07) e E13B (D22): nenhum módulo é requisitado antes do clique e nenhum documento futuro é carregado (API-EVIDENCIAS §Visor, §Vazamento e integridade; stack §6.3, §8.6)', async ({
+   page,
+ }) => {
+   const coletarRespostasRede = instalarMonitorDeRede(page);
+ 
+   const passoE00 = obterPassoEvento('E00');
+   const passoE01 = obterPassoEvento('E01');
++  const passoE13B = obterPassoEvento('E13B');
+   const docD05 = obterManifesto('D05');
+   const docD07 = obterManifesto('D07');
++  const docD22 = obterManifesto('D22');
+ 
+   await page.goto('/?v=2.0&evento=E00');
+   await esperarTituloEtapa(page, passoE00.etapa);
+@@ -1062,15 +1328,20 @@ test('carregamento sob demanda na rede: abrir documento em E00 ou E01 requisita
+ 
+   const secaoE00 = await obterSecaoEvidencias(page, 'E00 rede sob demanda');
+ 
+-  // Antes de abrir qualquer documento em E00, nenhum documento indisponível foi carregado
++  // Antes do clique em E00: nem D05 nem qualquer documento futuro pode ter sido requisitado pela rede
++  const respostasAntesD05 = await coletarRespostasRede();
++  expect(
++    respostasAntesD05.some((reg) => reg.corpo.includes(obterTrechos('D05').primeiroParagrafo)),
++    'D05 não pode ser requisitado pela rede antes do clique em "Abrir D05" em E00',
++  ).toBe(false);
+   conferirNenhumDocumentoIndisponivelNaRede(
+-    await coletarRespostasRede(),
++    respostasAntesD05,
+     passoE00.documentosIndisponiveis,
+     'E00 antes de abrir visor',
+   );
+ 
+-  // Abrir D05 em E00 carrega D05 sem requisitar nenhum documento de E01..E14
+-  const { dialogo: dialogoD05 } = await abrirEConferirVisorDocumento(
++  // Abrir D05 em E00 carrega D05 sob demanda sem requisitar nenhum documento de E01..E14
++  const { dialogo: dialogoD05 } = await abrirVisorLeve(
+     page,
+     secaoE00,
+     docD05,
+@@ -1089,13 +1360,24 @@ test('carregamento sob demanda na rede: abrir documento em E00 ou E01 requisita
+   await dialogoD05.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
+   await expect(dialogoD05).toBeHidden();
+ 
+-  // Avança para E01 e abre D07: carrega D07 sob demanda e ainda não requisita E02..E14
++  // Avança para E01: D07 ainda não foi requisitado antes do clique
+   await page.getByRole('button', { name: 'Avançar história', exact: true }).click();
+   await esperarTituloEtapa(page, passoE01.etapa);
+   await esperarPosicaoEvento(page, passoE01.numeroEvento);
+ 
+   const secaoE01 = await obterSecaoEvidencias(page, 'E01 rede sob demanda');
+-  const { dialogo: dialogoD07 } = await abrirEConferirVisorDocumento(
++  const respostasAntesD07 = await coletarRespostasRede();
++  expect(
++    respostasAntesD07.some((reg) => reg.corpo.includes(obterTrechos('D07').primeiroParagrafo)),
++    'D07 não pode ser requisitado pela rede antes do clique em "Abrir D07" em E01',
++  ).toBe(false);
++  conferirNenhumDocumentoIndisponivelNaRede(
++    respostasAntesD07,
++    passoE01.documentosIndisponiveis,
++    'E01 antes de abrir D07',
++  );
++
++  const { dialogo: dialogoD07 } = await abrirVisorLeve(
+     page,
+     secaoE01,
+     docD07,
+@@ -1113,158 +1395,221 @@ test('carregamento sob demanda na rede: abrir documento em E00 ou E01 requisita
+   );
+   await dialogoD07.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
+   await expect(dialogoD07).toBeHidden();
++
++  // Fronteira E13B -> E14: em E13B, D22 só carrega ao clicar e D17 (de E14) continua ausente da rede
++  await page.goto('/?v=2.0&evento=E13B');
++  await esperarTituloEtapa(page, passoE13B.etapa);
++  await esperarPosicaoEvento(page, passoE13B.numeroEvento);
++
++  const secaoE13B = await obterSecaoEvidencias(page, 'E13B rede sob demanda');
++  const respostasAntesD22 = await coletarRespostasRede();
++  expect(
++    respostasAntesD22.some((reg) => reg.corpo.includes(obterTrechos('D22').primeiroParagrafo)),
++    'D22 não pode ser requisitado pela rede antes do clique em "Abrir D22" em E13B',
++  ).toBe(false);
++  conferirNenhumDocumentoIndisponivelNaRede(
++    respostasAntesD22,
++    passoE13B.documentosIndisponiveis,
++    'E13B antes de abrir D22',
++  );
++
++  const { dialogo: dialogoD22 } = await abrirVisorLeve(
++    page,
++    secaoE13B,
++    docD22,
++    'E13B / D22 sob demanda',
++  );
++  const respostasAposD22 = await coletarRespostasRede();
++  expect(
++    respostasAposD22.some((reg) => reg.corpo.includes(obterTrechos('D22').primeiroParagrafo)),
++    'abrir D22 em E13B deve carregar o módulo de D22 pela rede',
++  ).toBe(true);
++  conferirNenhumDocumentoIndisponivelNaRede(
++    respostasAposD22,
++    passoE13B.documentosIndisponiveis,
++    'E13B após abrir D22 (D17 de E14 não pode ser requisitado)',
++  );
++  await dialogoD22.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
++  await expect(dialogoD22).toBeHidden();
+ });
+ 
+-test('sem rolagem do documento em 1280×720, 1440×900 e 1920×1080 em E00 com os oito documentos visíveis (API-EVIDENCIAS §Evidências do passo; API-JORNADA §Princípios, §Visual e acessibilidade; roteiro §4.2)', async ({
++test('sem rolagem do documento no viewport atual em E00 com os oito documentos alcançáveis na janela ou via rolagem interna da região Evidências deste passo (API-EVIDENCIAS §Evidências do passo; API-JORNADA §Princípios, §Visual e acessibilidade; roteiro §4.2)', async ({
+   page,
+ }) => {
+-  const viewports: readonly { readonly width: number; readonly height: number }[] = [
+-    { width: 1280, height: 720 },
+-    { width: 1440, height: 900 },
+-    { width: 1920, height: 1080 },
+-  ];
++  const viewport = page.viewportSize();
++  if (!viewport) {
++    throw new Error('Viewport atual do projeto Playwright não definido');
++  }
++  const rotuloViewport = `${viewport.width}×${viewport.height}`;
+ 
+   const passoE00 = obterPassoEvento('E00');
++  const primeiroDocE00 = passoE00.documentosPasso[0];
+   const ultimoDocE00 = passoE00.documentosPasso[passoE00.documentosPasso.length - 1];
+-  if (!ultimoDocE00) {
++  if (!primeiroDocE00 || !ultimoDocE00) {
+     throw new Error('Lista de documentos de E00 está vazia');
+   }
+ 
+-  for (const viewport of viewports) {
+-    const rotuloViewport = `${viewport.width}×${viewport.height}`;
+-    await page.setViewportSize(viewport);
+-    await page.goto('/?v=2.0&evento=E00');
+-    await esperarTituloEtapa(page, passoE00.etapa);
+-    await esperarPosicaoEvento(page, passoE00.numeroEvento);
++  await page.goto('/?v=2.0&evento=E00');
++  await esperarTituloEtapa(page, passoE00.etapa);
++  await esperarPosicaoEvento(page, passoE00.numeroEvento);
+ 
+-    const secao = await obterSecaoEvidencias(page, `E00 em ${rotuloViewport}`);
+-    await expect(secao.getByRole('button')).toHaveCount(8);
++  await conferirSemRolagemDoDocumento(page, `E00 inicial em ${rotuloViewport}`);
+ 
+-    const rectSecao = await obterRetanguloViewport(
+-      secao,
+-      `seção "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
+-    );
+-    expect(rectSecao.width, `seção deve ter largura positiva em ${rotuloViewport}`).toBeGreaterThan(0);
+-    expect(rectSecao.height, `seção deve ter altura positiva em ${rotuloViewport}`).toBeGreaterThan(0);
+-    expect(
+-      rectSecao.top,
+-      `seção não pode ficar acima do viewport em ${rotuloViewport}`,
+-    ).toBeGreaterThanOrEqual(-1);
+-    expect(
+-      rectSecao.bottom,
+-      `seção deve caber dentro do viewport em ${rotuloViewport}`,
+-    ).toBeLessThanOrEqual(viewport.height + 1);
++  const secao = await obterSecaoEvidencias(page, `E00 em ${rotuloViewport}`);
++  await expect(secao.getByRole('list')).toHaveCount(1);
++  await expect(secao.getByRole('listitem')).toHaveCount(8);
++  await expect(secao.getByRole('button')).toHaveCount(8);
+ 
+-    await conferirSemRolagemDoDocumento(page, `E00 inicial em ${rotuloViewport}`);
++  const rectSecao = await obterRetanguloViewport(
++    secao,
++    `seção "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
++  );
++  expect(rectSecao.width, `seção deve ter largura positiva em ${rotuloViewport}`).toBeGreaterThan(0);
++  expect(rectSecao.height, `seção deve ter altura positiva em ${rotuloViewport}`).toBeGreaterThan(0);
++  expect(
++    rectSecao.left,
++    `seção não pode vazar à esquerda do viewport em ${rotuloViewport}`,
++  ).toBeGreaterThanOrEqual(-1);
++  expect(
++    rectSecao.right,
++    `seção não pode vazar à direita do viewport em ${rotuloViewport}`,
++  ).toBeLessThanOrEqual(viewport.width + 1);
+ 
+-    // Alcançar o oitavo documento (rolando internamente se necessário) mantém o documento sem rolagem
+-    const botaoUltimo = secao.getByRole('button', {
+-      name: nomeBotaoAbrir(ultimoDocE00),
+-      exact: true,
+-    });
+-    await botaoUltimo.scrollIntoViewIfNeeded();
+-    await expect(botaoUltimo).toBeVisible();
+-    await conferirSemRolagemDoDocumento(
+-      page,
+-      `E00 após alcançar ${ultimoDocE00.document_id} em ${rotuloViewport}`,
+-    );
+-  }
+-});
++  const botaoPrimeiro = secao.getByRole('button', {
++    name: nomeBotaoAbrir(primeiroDocE00),
++    exact: true,
++  });
++  const botaoUltimo = secao.getByRole('button', {
++    name: nomeBotaoAbrir(ultimoDocE00),
++    exact: true,
++  });
+ 
+-test('axe sem violação séria ou crítica com o visor aberto em E00 e E13 e respeito a prefers-reduced-motion (API-EVIDENCIAS §Acessibilidade e visual; ACCESSIBILITY; stack §8.5, §8.6, §13.2)', async ({
+-  page,
+-}) => {
+-  const conferencias: readonly {
+-    readonly eventoId: string;
+-    readonly documentoId: string;
+-    readonly numeroEvento: number;
+-    readonly etapa: DefinicaoEtapa;
+-  }[] = [
+-    {
+-      eventoId: 'E00',
+-      documentoId: 'D05',
+-      numeroEvento: 1,
+-      etapa: obterEtapaPorNumero(2),
+-    },
+-    {
+-      eventoId: 'E13',
+-      documentoId: 'D16',
+-      numeroEvento: 14,
+-      etapa: obterEtapaPorNumero(5),
+-    },
+-  ];
+-
+-  for (const item of conferencias) {
+-    const contexto = `axe ${item.eventoId} / ${item.documentoId}`;
+-    await page.goto(`/?v=2.0&evento=${item.eventoId}`);
+-    await esperarTituloEtapa(page, item.etapa);
+-    await esperarPosicaoEvento(page, item.numeroEvento);
+-
+-    const secao = await obterSecaoEvidencias(page, contexto);
+-    const doc = obterManifesto(item.documentoId);
+-    const { dialogo } = await abrirEConferirVisorDocumento(page, secao, doc, contexto);
+-
+-    const resultado = await new AxeBuilder({ page }).analyze();
+-    expect(
+-      resultado.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
+-      `${contexto}: violações axe sérias ou críticas com o visor aberto`,
+-    ).toEqual([]);
++  const rectPrimeiroInicial = await obterRetanguloSemEsperarVisibilidade(botaoPrimeiro);
++  const rectUltimoInicial = await obterRetanguloSemEsperarVisibilidade(botaoUltimo);
++  const listaInteiraNaJanela =
++    estaInteiroNoViewport(rectPrimeiroInicial, viewport) &&
++    estaInteiroNoViewport(rectUltimoInicial, viewport);
+ 
+-    await dialogo.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
+-    await expect(dialogo).toBeHidden();
++  if (listaInteiraNaJanela) {
++    await expect(botaoPrimeiro).toBeVisible();
++    await expect(botaoUltimo).toBeVisible();
++    await conferirSemRolagemDoDocumento(page, `E00 lista inteira na janela em ${rotuloViewport}`);
++    return;
+   }
+ 
+-  // Com prefers-reduced-motion, botões da lista e do visor não mantêm transições ou animações ativas
+-  await page.emulateMedia({ reducedMotion: 'reduce' });
+-  await page.goto('/?v=2.0&evento=E00');
+-  await esperarTituloEtapa(page, obterEtapaPorNumero(2));
+-  await esperarPosicaoEvento(page, 1);
++  // Quando a lista de 8 itens não cabe inteira na janela, deve rolar dentro de uma região rotulada "Evidências deste passo"
++  const regioesEvidencias = page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS });
++  const totalRegioes = await regioesEvidencias.count();
++  let regiaoRolavel: Locator | null = null;
++
++  for (let i = 0; i < totalRegioes; i += 1) {
++    const candidata = regioesEvidencias.nth(i);
++    const temRolagemInterna = await candidata.evaluate((el) => {
++      const estilo = getComputedStyle(el);
++      const permiteRolar = estilo.overflowY === 'auto' || estilo.overflowY === 'scroll';
++      return permiteRolar && el.scrollHeight > el.clientHeight + 1;
++    });
++    if (temRolagemInterna) {
++      regiaoRolavel = candidata;
++      break;
++    }
++  }
+ 
+-  const secaoReduzida = await obterSecaoEvidencias(page, 'E00 movimento reduzido');
+-  const docD01 = obterManifesto('D01');
+-  const botaoD01 = secaoReduzida.getByRole('button', {
+-    name: nomeBotaoAbrir(docD01),
+-    exact: true,
+-  });
+-  await conferirMovimentoZerado(botaoD01, `botão ${nomeBotaoAbrir(docD01)}`);
++  expect(
++    regiaoRolavel,
++    `E00 em ${rotuloViewport}: lista que não cabe inteira na janela deve estar numa região rotulada "${NOME_SECAO_EVIDENCIAS}" com rolagem interna`,
++  ).not.toBeNull();
++  if (!regiaoRolavel) {
++    throw new Error(`Região rolável "${NOME_SECAO_EVIDENCIAS}" não encontrada em ${rotuloViewport}`);
++  }
+ 
+-  const { dialogo: dialogoReduzido } = await abrirEConferirVisorDocumento(
+-    page,
+-    secaoReduzida,
+-    docD01,
+-    'E00 / D01 movimento reduzido',
++  const rectRegiao = await obterRetanguloViewport(
++    regiaoRolavel,
++    `região rolável "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
+   );
+-  const botaoFecharReduzido = dialogoReduzido.getByRole('button', {
+-    name: ROTULO_FECHAR_DOCUMENTO,
+-    exact: true,
++  expect(
++    rectRegiao.top,
++    `início da região "${NOME_SECAO_EVIDENCIAS}" deve estar visível dentro da janela em ${rotuloViewport}`,
++  ).toBeGreaterThanOrEqual(-1);
++  expect(
++    rectRegiao.top,
++    `início da região "${NOME_SECAO_EVIDENCIAS}" deve aparecer antes do fim da janela em ${rotuloViewport}`,
++  ).toBeLessThan(viewport.height);
++
++  await expect(
++    botaoPrimeiro,
++    `primeiro botão (${primeiroDocE00.document_id}) deve estar visível no início da região em ${rotuloViewport}`,
++  ).toBeVisible();
++  expect(
++    rectPrimeiroInicial.top,
++    `primeiro botão (${primeiroDocE00.document_id}) deve iniciar dentro da área visível da região em ${rotuloViewport}`,
++  ).toBeGreaterThanOrEqual(Math.max(0, rectRegiao.top) - 1);
++  expect(
++    rectPrimeiroInicial.bottom,
++    `primeiro botão (${primeiroDocE00.document_id}) deve caber na área visível inicial da região em ${rotuloViewport}`,
++  ).toBeLessThanOrEqual(Math.min(viewport.height, rectRegiao.bottom) + 1);
++
++  // Rola somente a região "Evidências deste passo" e confere que o último botão fica visível sem rolar o documento
++  const scrollTopApos = await regiaoRolavel.evaluate((el) => {
++    el.scrollTop = el.scrollHeight;
++    return el.scrollTop;
+   });
+-  await conferirMovimentoZerado(botaoFecharReduzido, `botão ${ROTULO_FECHAR_DOCUMENTO}`);
++  expect(
++    scrollTopApos,
++    `rolar a região "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport} deve deslocar scrollTop`,
++  ).toBeGreaterThan(0);
+ 
+-  const animacoesAtivasDialogo = await dialogoReduzido.evaluate(
+-    (el) =>
+-      el
+-        .getAnimations({ subtree: true })
+-        .filter((anim) => anim.playState !== 'finished' && anim.playState !== 'idle').length,
++  await expect(
++    botaoUltimo,
++    `último botão (${ultimoDocE00.document_id}) deve ficar visível após rolar só a região "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
++  ).toBeVisible();
++  const rectUltimoApos = await obterRetanguloViewport(
++    botaoUltimo,
++    `último botão (${ultimoDocE00.document_id}) após rolagem interna em ${rotuloViewport}`,
+   );
+   expect(
+-    animacoesAtivasDialogo,
+-    'diálogo do visor não deve manter animação contínua ativa em prefers-reduced-motion',
+-  ).toBe(0);
++    rectUltimoApos.top,
++    `último botão (${ultimoDocE00.document_id}) deve estar dentro da área visível superior após rolagem interna em ${rotuloViewport}`,
++  ).toBeGreaterThanOrEqual(Math.max(0, rectRegiao.top) - 1);
++  expect(
++    rectUltimoApos.bottom,
++    `último botão (${ultimoDocE00.document_id}) deve estar dentro da janela após rolagem interna em ${rotuloViewport}`,
++  ).toBeLessThanOrEqual(Math.min(viewport.height, rectRegiao.bottom) + 1);
+ 
+-  await botaoFecharReduzido.click();
+-  await expect(dialogoReduzido).toBeHidden();
++  await conferirSemRolagemDoDocumento(
++    page,
++    `E00 após rolar somente a região "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
++  );
+ });
+ 
+-test('alvos mínimos de 44 × 44 px e foco visível nos botões da lista Evidências deste passo e do visor (API-EVIDENCIAS §Acessibilidade e visual; ACCESSIBILITY §Alvos e dispositivos de toque, §Teclado e foco; stack §8.6)', async ({
++test('acessibilidade do visor e da lista na amostra E00 (D05, D21) e E13 (D16): axe sem violação séria ou crítica com o visor aberto, alvos >= 44 × 44 px, foco visível e prefers-reduced-motion (API-EVIDENCIAS §Acessibilidade e visual; ACCESSIBILITY §Alvos e dispositivos de toque, §Teclado e foco, §Movimento; stack §8.5, §8.6, §13.2)', async ({
+   page,
+ }) => {
+-  // 1. E00: todos os oito botões da lista + botões do visor
++  const conferirBotoesVisor44px = async (dialogo: Locator, contexto: string): Promise<void> => {
++    const botoesVisor = dialogo.getByRole('button');
++    const qtdBotoes = await botoesVisor.count();
++    expect(qtdBotoes, `${contexto}: visor deve conter o botão "${ROTULO_FECHAR_DOCUMENTO}"`).toBeGreaterThanOrEqual(1);
++    for (let i = 0; i < qtdBotoes; i += 1) {
++      const botaoVisor = botoesVisor.nth(i);
++      const rect = await obterRetanguloViewport(botaoVisor, `${contexto}: botão #${i} do visor`);
++      expect(
++        rect.width,
++        `${contexto}: botão #${i} do visor deve ter largura >= 44 px (atual: ${rect.width})`,
++      ).toBeGreaterThanOrEqual(44);
++      expect(
++        rect.height,
++        `${contexto}: botão #${i} do visor deve ter altura >= 44 px (atual: ${rect.height})`,
++      ).toBeGreaterThanOrEqual(44);
++    }
++  };
++
++  // 1. E00: alvos >= 44 px nos oito botões da lista + axe, alvos e foco visível com D05 aberto
+   await page.goto('/?v=2.0&evento=E00');
+   await esperarTituloEtapa(page, obterEtapaPorNumero(2));
+   await esperarPosicaoEvento(page, 1);
+ 
+   const passoE00 = obterPassoEvento('E00');
+-  const secaoE00 = await obterSecaoEvidencias(page, 'alvos E00');
++  const secaoE00 = await obterSecaoEvidencias(page, 'acessibilidade E00');
+   await expect(secaoE00.getByRole('button')).toHaveCount(8);
+ 
+   for (const doc of passoE00.documentosPasso) {
+@@ -1281,29 +1626,16 @@ test('alvos mínimos de 44 × 44 px e foco visível nos botões da lista Evidên
+     ).toBeGreaterThanOrEqual(44);
+   }
+ 
+-  const docD01 = obterManifesto('D01');
+-  const { dialogo: dialogoE00 } = await abrirEConferirVisorDocumento(
+-    page,
+-    secaoE00,
+-    docD01,
+-    'alvos visor E00 / D01',
+-  );
++  const docD05 = obterManifesto('D05');
++  const { dialogo: dialogoE00 } = await abrirVisorLeve(page, secaoE00, docD05, 'axe/alvos E00 / D05');
+ 
+-  const botoesVisorE00 = dialogoE00.getByRole('button');
+-  const qtdBotoesVisorE00 = await botoesVisorE00.count();
+-  expect(qtdBotoesVisorE00, 'visor em E00 deve conter o botão "Fechar documento"').toBeGreaterThanOrEqual(1);
+-  for (let i = 0; i < qtdBotoesVisorE00; i += 1) {
+-    const botaoVisor = botoesVisorE00.nth(i);
+-    const rect = await obterRetanguloViewport(botaoVisor, `botão #${i} do visor em E00`);
+-    expect(
+-      rect.width,
+-      `E00: botão #${i} do visor deve ter largura >= 44 px (atual: ${rect.width})`,
+-    ).toBeGreaterThanOrEqual(44);
+-    expect(
+-      rect.height,
+-      `E00: botão #${i} do visor deve ter altura >= 44 px (atual: ${rect.height})`,
+-    ).toBeGreaterThanOrEqual(44);
+-  }
++  const resultadoAxeE00 = await new AxeBuilder({ page }).analyze();
++  expect(
++    resultadoAxeE00.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
++    'E00 / D05: violações axe sérias ou críticas com o visor aberto',
++  ).toEqual([]);
++
++  await conferirBotoesVisor44px(dialogoE00, 'E00 / D05');
+ 
+   const botaoFecharE00 = dialogoE00.getByRole('button', {
+     name: ROTULO_FECHAR_DOCUMENTO,
+@@ -1324,12 +1656,12 @@ test('alvos mínimos de 44 × 44 px e foco visível nos botões da lista Evidên
+   await botaoFecharE00.click();
+   await expect(dialogoE00).toBeHidden();
+ 
+-  // 2. E13: botão da lista (D16) + botões do visor
++  // 2. E13: alvo >= 44 px no botão da lista (D16) + axe e alvos com D16 aberto
+   await page.goto('/?v=2.0&evento=E13');
+   await esperarTituloEtapa(page, obterEtapaPorNumero(5));
+   await esperarPosicaoEvento(page, 14);
+ 
+-  const secaoE13 = await obterSecaoEvidencias(page, 'alvos E13');
++  const secaoE13 = await obterSecaoEvidencias(page, 'acessibilidade E13');
+   const docD16 = obterManifesto('D16');
+   const botaoD16 = secaoE13.getByRole('button', { name: nomeBotaoAbrir(docD16), exact: true });
+   const rectD16 = await obterRetanguloViewport(botaoD16, `E13 botão "${nomeBotaoAbrir(docD16)}"`);
+@@ -1342,28 +1674,56 @@ test('alvos mínimos de 44 × 44 px e foco visível nos botões da lista Evidên
+     `E13: botão "${nomeBotaoAbrir(docD16)}" deve ter altura >= 44 px (atual: ${rectD16.height})`,
+   ).toBeGreaterThanOrEqual(44);
+ 
+-  const { dialogo: dialogoE13 } = await abrirEConferirVisorDocumento(
+-    page,
+-    secaoE13,
+-    docD16,
+-    'alvos visor E13 / D16',
+-  );
+-  const botoesVisorE13 = dialogoE13.getByRole('button');
+-  const qtdBotoesVisorE13 = await botoesVisorE13.count();
+-  expect(qtdBotoesVisorE13, 'visor em E13 deve conter o botão "Fechar documento"').toBeGreaterThanOrEqual(1);
+-  for (let i = 0; i < qtdBotoesVisorE13; i += 1) {
+-    const botaoVisor = botoesVisorE13.nth(i);
+-    const rect = await obterRetanguloViewport(botaoVisor, `botão #${i} do visor em E13`);
+-    expect(
+-      rect.width,
+-      `E13: botão #${i} do visor deve ter largura >= 44 px (atual: ${rect.width})`,
+-    ).toBeGreaterThanOrEqual(44);
+-    expect(
+-      rect.height,
+-      `E13: botão #${i} do visor deve ter altura >= 44 px (atual: ${rect.height})`,
+-    ).toBeGreaterThanOrEqual(44);
+-  }
++  const { dialogo: dialogoE13 } = await abrirVisorLeve(page, secaoE13, docD16, 'axe/alvos E13 / D16');
++
++  const resultadoAxeE13 = await new AxeBuilder({ page }).analyze();
++  expect(
++    resultadoAxeE13.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
++    'E13 / D16: violações axe sérias ou críticas com o visor aberto',
++  ).toEqual([]);
+ 
++  await conferirBotoesVisor44px(dialogoE13, 'E13 / D16');
+   await dialogoE13.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
+   await expect(dialogoE13).toBeHidden();
++
++  // 3. prefers-reduced-motion em E00 com D21: sem transições ou animações contínuas
++  await page.emulateMedia({ reducedMotion: 'reduce' });
++  await page.goto('/?v=2.0&evento=E00');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(2));
++  await esperarPosicaoEvento(page, 1);
++
++  const secaoReduzida = await obterSecaoEvidencias(page, 'E00 movimento reduzido');
++  const docD21 = obterManifesto('D21');
++  const botaoD21 = secaoReduzida.getByRole('button', {
++    name: nomeBotaoAbrir(docD21),
++    exact: true,
++  });
++  await botaoD21.scrollIntoViewIfNeeded();
++  await conferirMovimentoZerado(botaoD21, `botão ${nomeBotaoAbrir(docD21)}`);
++
++  const { dialogo: dialogoReduzido } = await abrirVisorLeve(
++    page,
++    secaoReduzida,
++    docD21,
++    'E00 / D21 movimento reduzido',
++  );
++  const botaoFecharReduzido = dialogoReduzido.getByRole('button', {
++    name: ROTULO_FECHAR_DOCUMENTO,
++    exact: true,
++  });
++  await conferirMovimentoZerado(botaoFecharReduzido, `botão ${ROTULO_FECHAR_DOCUMENTO}`);
++
++  const animacoesAtivasDialogo = await dialogoReduzido.evaluate(
++    (el) =>
++      el
++        .getAnimations({ subtree: true })
++        .filter((anim) => anim.playState !== 'finished' && anim.playState !== 'idle').length,
++  );
++  expect(
++    animacoesAtivasDialogo,
++    'diálogo do visor não deve manter animação contínua ativa em prefers-reduced-motion',
++  ).toBe(0);
++
++  await botaoFecharReduzido.click();
++  await expect(dialogoReduzido).toBeHidden();
+ });
