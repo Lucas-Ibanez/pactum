@@ -1,0 +1,69 @@
+{
+  "id": "T-011-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "e2e/cena.spec.ts",
+    "e2e/replay.spec.ts",
+    "e2e/bootstrap.spec.ts",
+    "dados/canonico/estados_esperados.json",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "design/branding/README.md",
+    "design/branding/DESIGN.md",
+    "design/branding/SCREEN_BLUEPRINTS.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md",
+    "orquestracao/tarefas/API-CENA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-011.json",
+    "orquestracao/tarefas/T-010.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-011/diff-completo.patch",
+    "orquestracao/execucoes/T-011/vermelho.md",
+    "orquestracao/execucoes/T-011-d1983e43-3a47-4653-a53b-f131c582e5f5/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Revise de forma independente os e2e do T-011: e2e/cena.spec.ts (novo) e o acabamento em e2e/replay.spec.ts, no commit ed1fa54 da branch tarefa/T-011 (diff contra a main no anexo). Contrato: orquestracao/tarefas/T-011.json; contrato sob teste: orquestracao/tarefas/API-CENA.md (complemento v1.1), com o contrato v1 API-INTERFACE-REPLAY.md ainda valendo. A interface T-010 ainda não existe: o C1 é o vermelho documentado no anexo vermelho.md (51 falhas esperadas, 24 aprovados). Predefinição de cotas 1 (ARQ-05): você roda com Gemini 4 Neon, o mesmo modelo do autor; não aceite nada por confiança, confira cada asserção contra a API-CENA. Confira: (1) fidelidade: cada teste exige exatamente o que a API-CENA define (região e legenda, SVG decorativo sem text/tspan/textPath, dígitos ou cor literal escrita, nomes exatos dos pinos e dos botões da lista, aria-pressed sincronizado com o cartão, diálogo do D01 pelos dois acionadores com retorno de foco, recolher com aria-expanded e aria-controls mantendo a lista, pinos contidos no desenho e estáveis entre 1280 e 1440, alvos de 44 px, composição desktop e celular, vazamento em E00, ausência de animação contínua, movimento reduzido, axe), sem exigir o que o contrato não define (estrutura DOM, classes, ordem de tabulação, quantidade de formas no SVG, texto extra) e sem afrouxar o que ele define; (2) o pino UM-01 é derivado de water.alert.status das expectativas em E00→E14 pela tabela de rótulos, de forma correta; (3) as verificações geométricas (contenção, estabilidade relativa com tolerância de 1%, composição por coordenadas) passariam com uma interface correta em qualquer um dos três viewports e falhariam com pinos em px fixos ou cena fora do lugar; avalie o risco de falso negativo por arredondamento, rolagem ou fontes; (4) o acabamento em replay.spec.ts só tornou mais estritas as verificações de água (grupos nomeados) e da barra (aria-valuenow e aria-valuetext), sem remover nem afrouxar nenhuma outra; (5) testes que passariam com interface errada ou falhariam com interface correta (tempo fixo, getAnimations em elementos fora da cena, dependência de fonte carregada); (6) TypeScript e Playwright estritos, sem dependências novas, seletores só do contrato. Avalie C1 a C5 do T-011. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado no anexo: falha só no passo e2e, nos testes da cena e no ajudante de cartões"
+    },
+    {
+      "id": "C2",
+      "esperado": "todos os itens de API-CENA verificados"
+    },
+    {
+      "id": "C3",
+      "esperado": "pino UM-01 derivado das expectativas; foco sincronizado; D01 pelos dois acionadores"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/cena.spec.ts e e2e/replay.spec.ts alterados; nenhuma verificação existente removida ou afrouxada"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo, dispare o T-011' (cadeia T-010 + T-011)."
+  },
+  "cadeia": {
+    "candidato": "ed1fa54 (tarefa/T-011)",
+    "julgamento": "juiz-gemini junto com a interface T-010"
+  }
+}
