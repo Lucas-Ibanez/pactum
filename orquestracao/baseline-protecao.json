@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "ARQ-04 (SKILL-01 skills externas e reforco no prompt) autorizado pelo Lucas no chat VS Code em 01/12/2026; revisão em orquestracao/execucoes/SKILL-01/evidencias/revisao-baseline.json",
+  "origem": "ARQ-04 (registro do R3 e da integracao) autorizado pelo Lucas no chat VS Code em 01/12/2026; revisão em orquestracao/execucoes/SKILL-01/evidencias/revisao-baseline-2.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -2109,8 +2109,8 @@
     },
     "orquestracao/estado-setup.json": {
       "tipo": "arquivo",
-      "bytes": 13550,
-      "sha256": "572f3d66e7fbdb33641b4fa3057d9c134d9b9690a4ff2eeddfce556eeb79cf59"
+      "bytes": 13639,
+      "sha256": "d1f0099324e86494fc40ecc48f902046f75d62b4c33db32607443aaf5b90478c"
     },
     "orquestracao/insumos.json": {
       "tipo": "arquivo",

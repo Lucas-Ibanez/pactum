@@ -294,6 +294,7 @@
     "publicacao": ".agents/skills/ por sincronizar_skills.mjs (Markdown e licença, hash conferido, ADAPTACAO-PACTUM.md prevalece)",
     "prompt": "executar.mjs exige ler as skills do papel antes de qualquer ação",
     "claudeCode": "externas não instaladas no orquestrador",
-    "r3": "pendente"
+    "r3": "aprovado_pelo_Lucas_2026-12-01",
+    "integracao": "integrado_em_main_973d8d0 (candidato 4ac0848)"
   }
 }

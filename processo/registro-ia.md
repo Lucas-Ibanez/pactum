@@ -99,3 +99,5 @@ Uso Gemini reportado pela CLI: cerca de 1,12 milhão de tokens no total, sendo 1
 2026-12-01 — R3-ARQ-04 — Origem setup; orquestrador Claude Opus 5.5 no chat do VS Code, sem chamadas a outros modelos. Lucas aprovou o R3; commit da81b58 e merge --no-ff 9dfb25b na main.
 
 2026-12-01 — SKILL-01 (skills externas e reforço no prompt) — Origem setup; orquestrador Claude Opus 5.5 no chat do VS Code, sem chamadas a outros modelos. Lucas aprovou as sete skills externas pendentes e pediu o reforço das skills no prompt dos papéis via agy. O orquestrador leu os SKILL.md, fez a varredura de segurança e conferiu as licenças, escreveu as adaptações Pactum e estendeu o sincronizador e o prompt de executar.mjs, com testes. Trabalho na branch infra/SKILL-01-externas, sem commit até o R3.
+
+2026-12-01 — R3-SKILL-01 — Origem setup; orquestrador Claude Opus 5.5 no chat do VS Code, sem chamadas a outros modelos. Lucas aprovou o R3; commit 4ac0848 e merge --no-ff 973d8d0 na main.
