@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { FileText } from 'lucide-react';
@@ -27,7 +27,58 @@ class LimiteDocumento extends Component<
   }
 }
 
-export default function CartaoAcordo() {
+export interface CartaoAcordoProps {
+  readonly aberto?: boolean;
+  readonly onAlterarAberto?: (aberto: boolean) => void;
+  readonly onAbrir?: (acionador: HTMLButtonElement) => void;
+}
+
+export default function CartaoAcordo({
+  aberto,
+  onAlterarAberto,
+  onAbrir,
+}: CartaoAcordoProps) {
+  const [abertoLocal, setAbertoLocal] = useState(false);
+  const acionadorLocalRef = useRef<HTMLButtonElement | null>(null);
+  const estavaAbertoLocalRef = useRef(false);
+
+  const controlado = aberto !== undefined && onAlterarAberto !== undefined;
+  const estaAberto =
+    aberto !== undefined && onAlterarAberto !== undefined
+      ? aberto
+      : abertoLocal;
+
+  const alterarAbertura = (proximoAberto: boolean): void => {
+    if (aberto !== undefined && onAlterarAberto !== undefined) {
+      onAlterarAberto(proximoAberto);
+    } else {
+      setAbertoLocal(proximoAberto);
+    }
+  };
+
+  useEffect(() => {
+    if (controlado) {
+      return;
+    }
+    const estavaAberto = estavaAbertoLocalRef.current;
+    estavaAbertoLocalRef.current = abertoLocal;
+    if (estavaAberto && !abertoLocal) {
+      const alvo = acionadorLocalRef.current;
+      if (alvo !== null && alvo.isConnected) {
+        alvo.focus();
+      }
+    }
+  }, [abertoLocal, controlado]);
+
+  const abrirPeloCartao = (acionador: HTMLButtonElement): void => {
+    if (onAbrir !== undefined) {
+      onAbrir(acionador);
+      return;
+    }
+    acionadorLocalRef.current = acionador;
+    alterarAbertura(true);
+  };
+
   const disponibilidadeFormatada = formatarInstante(
     abertura.documento.disponivelEm,
   );
@@ -41,11 +92,23 @@ export default function CartaoAcordo() {
         <p className="origem">{textos.origemAcordo(abertura.versao)}</p>
       </div>
 
-      <Dialog.Root>
-        <Dialog.Trigger className="botao secundario">
-          <FileText aria-hidden="true" focusable="false" size={18} strokeWidth={1.75} />
-          <span>{textos.abrir}</span>
-        </Dialog.Trigger>
+      <button
+        type="button"
+        className="botao secundario"
+        aria-haspopup="dialog"
+        aria-expanded={estaAberto}
+        onClick={(evento) => abrirPeloCartao(evento.currentTarget)}
+      >
+        <FileText
+          aria-hidden="true"
+          focusable="false"
+          size={18}
+          strokeWidth={1.75}
+        />
+        <span>{textos.abrir}</span>
+      </button>
+
+      <Dialog.Root open={estaAberto} onOpenChange={alterarAbertura}>
         <Dialog.Portal>
           <Dialog.Backdrop className="fundo-detalhe" />
           <Dialog.Popup className="detalhe">

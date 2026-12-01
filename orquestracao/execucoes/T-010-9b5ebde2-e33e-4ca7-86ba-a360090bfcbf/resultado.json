@@ -1,0 +1,268 @@
+{
+  "runId": "T-010-9b5ebde2-e33e-4ca7-86ba-a360090bfcbf",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-010",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 473018,
+    "output_tokens": 79556,
+    "thinking_tokens": 47767,
+    "cache_read_tokens": 3196091,
+    "total_tokens": 552574
+  },
+  "turnos": 4,
+  "duracaoMs": 877982,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 73,
+  "ferramentasNegadas": [],
+  "invocacoes": 24,
+  "diff": [
+    {
+      "path": "src/cena/CampusIsometrico.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "c8671ba6914c53c8ce56a639841a743ac2978cfefe53f09779474d8fdedab9d3"
+    },
+    {
+      "path": "src/cena/MapaCampus.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "b94cd2370f26a0b5d1f0ada4a83d1cd9f447d7dc8bb266c6aa2c31a9f161011b"
+    },
+    {
+      "path": "src/cena/primitivas.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "54e1170e59c392584b662e510d8b4dfbfd469eabfcff7633cbf0b1a5abd3e428"
+    },
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "8ad16dd123f90f0a6dec9160b5f8a1a82537bfae3fbb0a51757b20e452f0b706",
+      "depois": "563dfee4a1af4a5a97a00977bdbbfdb9b6754b3c5a6c5a65e3fc1b133411d1c5"
+    },
+    {
+      "path": "src/telas/VisaoGeral.tsx",
+      "tipo": "alterado",
+      "antes": "97d320f3dc615234432d13ee27ee9a16dbcc38fa8b9aa0612d14c118832a2e3e",
+      "depois": "c21c7bd4bddb27c18a92e60e3658074b419f1e9595cf73993a9c501f5cbc2d33"
+    },
+    {
+      "path": "src/telas/useReplay.ts",
+      "tipo": "alterado",
+      "antes": "5a00b2aeb6418163adfffaf80e3ee1ea0ac3aaafcdcdad90743d4d5c936aa5f6",
+      "depois": "c1f87d269796ac66891931e2463872cddc563a669e5fcb543ab439e909883166"
+    },
+    {
+      "path": "src/textos/pt-BR.ts",
+      "tipo": "alterado",
+      "antes": "ae7173cc1b455b152dc1ecf030fcc36fb7be8b56d2412dcb241201c1f055863f",
+      "depois": "e0c68bec24fd56fc4270e505c10f337509095a6b18fddc5b70d2ba29990cc306"
+    },
+    {
+      "path": "src/ui/Cabecalho.tsx",
+      "tipo": "alterado",
+      "antes": "50bbb3a6b3644f7474c46ca5f587862ebfea6a554bfaa7489457d1cf26860ccc",
+      "depois": "693cf506b50463df068d89d34e4018838daeb874a4820b789ddf1bd7cdac58f3"
+    },
+    {
+      "path": "src/ui/CartaoAcordo.tsx",
+      "tipo": "alterado",
+      "antes": "57e9c2f853b11c2f4a131e7d692e87e7f19bf26fa3012d85cfc12fceca00349a",
+      "depois": "7340f8483d05c09d01c18ed4778c12cf2486d8a2b992256cf70b885eda7e972a"
+    },
+    {
+      "path": "src/ui/CartoesAssunto.tsx",
+      "tipo": "alterado",
+      "antes": "7c87ca5ce07007607f1ab54cd89a1cd22c77c5a00a982e37e0ddd8f9f1f30792",
+      "depois": "465f0c0173957451c31e95778fc395b000b70ca67dfccac5f7bebd9626aae942"
+    }
+  ],
+  "escritaAntes": {
+    "src/cena/primitivas.ts": null,
+    "src/cena/CampusIsometrico.tsx": null,
+    "src/cena/MapaCampus.tsx": null,
+    "src/telas/VisaoGeral.tsx": {
+      "tipo": "arquivo",
+      "bytes": 3274,
+      "sha256": "97d320f3dc615234432d13ee27ee9a16dbcc38fa8b9aa0612d14c118832a2e3e"
+    },
+    "src/telas/useReplay.ts": {
+      "tipo": "arquivo",
+      "bytes": 8261,
+      "sha256": "5a00b2aeb6418163adfffaf80e3ee1ea0ac3aaafcdcdad90743d4d5c936aa5f6"
+    },
+    "src/ui/CartaoAcordo.tsx": {
+      "tipo": "arquivo",
+      "bytes": 2409,
+      "sha256": "57e9c2f853b11c2f4a131e7d692e87e7f19bf26fa3012d85cfc12fceca00349a"
+    },
+    "src/ui/CartoesAssunto.tsx": {
+      "tipo": "arquivo",
+      "bytes": 12841,
+      "sha256": "7c87ca5ce07007607f1ab54cd89a1cd22c77c5a00a982e37e0ddd8f9f1f30792"
+    },
+    "src/ui/Cabecalho.tsx": {
+      "tipo": "arquivo",
+      "bytes": 2012,
+      "sha256": "50bbb3a6b3644f7474c46ca5f587862ebfea6a554bfaa7489457d1cf26860ccc"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 7714,
+      "sha256": "ae7173cc1b455b152dc1ecf030fcc36fb7be8b56d2412dcb241201c1f055863f"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 19164,
+      "sha256": "8ad16dd123f90f0a6dec9160b5f8a1a82537bfae3fbb0a51757b20e452f0b706"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-010-9b5ebde2-e33e-4ca7-86ba-a360090bfcbf/candidato.patch",
+    "sha256": "4a4795acc8860be5e5878658244ac3b18c7df55f14f3a79eb2e0e26faaa907c3"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Implementada a cena isométrica esquemática do campus (opção A) com a primitiva caixa(), o componente SVG decorativo CampusIsometrico, a região acessível MapaCampus com legenda permanente, recolher, pinos HTML posicionados em porcentagem do viewBox e lista equivalente Pontos do campus; integrada a nova composição responsiva em VisaoGeral com diálogo controlado do D01 em CartaoAcordo (retornando foco ao acionador que abriu) e aplicados os quatro acabamentos em useReplay, Cabecalho, CartoesAssunto e app.css.",
+    "arquivos": [
+      "src/cena/primitivas.ts",
+      "src/cena/CampusIsometrico.tsx",
+      "src/cena/MapaCampus.tsx",
+      "src/telas/VisaoGeral.tsx",
+      "src/telas/useReplay.ts",
+      "src/ui/CartaoAcordo.tsx",
+      "src/ui/CartoesAssunto.tsx",
+      "src/ui/Cabecalho.tsx",
+      "src/textos/pt-BR.ts",
+      "src/estilos/app.css"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Sem terminal neste workspace; a execução de `npm run portao` com os e2e do T-011 cabe ao orquestrador. Revisão estática feita em todos os 10 arquivos para TypeScript estrito sem any, sem cores literais e sem alterações no contrato v1."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/cena/primitivas.ts (L56-L91: caixa() e coordenadaEmPorcentagem()); src/cena/CampusIsometrico.tsx (L340-L493: SVG decorativo com aria-hidden='true' e focusable='false', três volumes, via, gabinete UM-01 ligado à rede pela via, cerca, casas e árvores, sem texto/número/cor literal); src/cena/MapaCampus.tsx (L64-L234: seção 'Mapa esquemático do campus', legenda 'Representação esquemática', botão recolher com aria-expanded e aria-controls, palco com aspect-ratio 800/520, pinos percentuais e lista 'Pontos do campus' sempre visível); src/telas/VisaoGeral.tsx (L132-L158) e src/estilos/app.css (L455-L938, L1258, L1349-L1435: composição desktop 55-60%/coluna direita e mobile na ordem exigida, overscroll-behavior: contain no diálogo); src/telas/useReplay.ts (L203-L205); src/ui/Cabecalho.tsx (L16-L22: width=168 height=40); src/ui/CartoesAssunto.tsx (L134-L137 e L210-L220: role='group' com aria-labelledby). Orientado pelas skills cena-isometrica, interface-pactum, marca-pactum, shadcn/ADAPTACAO-PACTUM, frontend-design/ADAPTACAO-PACTUM, apple-design/ADAPTACAO-PACTUM e vercel-composition-patterns/ADAPTACAO-PACTUM."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/cena/MapaCampus.tsx (L54-L62, L113-L205: rótulo do UM-01 lido diretamente de textos.statusAgua[projecao.water.alert.status] sem cálculo novo, foco via onFocar('agua')/onFocar(null) com aria-pressed sincronizado ao cartão Água da rede); src/telas/VisaoGeral.tsx (L34-L62, L154-L158) e src/ui/CartaoAcordo.tsx (L30-L132: diálogo D01 controlado compartilhado pelos três acionadores com Escape e retorno de foco ao acionador). Orientado pela skill vazamento-temporal: nenhum dado de evento posterior aparece em texto, aria-label ou SVG em E00."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/estilos/app.css (L520-L867: cores exclusivamente via tokens var(--p-*), sem cores literais, font-family sem espaço após dois-pontos na L837, transições apenas de contorno/cor/sombra em 180 ms e zeradas por prefers-reduced-motion); src/cena/CampusIsometrico.tsx (L239-L491: apenas volumes do campus, via, ligação da rede até UM-01, cerca, casas e árvores como contexto; sem rio, lago, captação, telemetria, energia solar, animação contínua ou número). Orientado pelas skills marca-pactum, cena-isometrica, motion-design/ADAPTACAO-PACTUM e vercel-react-view-transitions/ADAPTACAO-PACTUM."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente os 10 arquivos exatos da seção Escrita do contrato foram criados/alterados; nenhuma dependência nova nem HTML bruto introduzido."
+      }
+    ],
+    "riscos": [
+      "Sem terminal ou navegador neste workspace, o portão (`npm run portao`), a inspeção visual da cena SVG da opção A em 390/1024/1280/1440 px, o cálculo de contraste real e os testes Playwright do T-011 não foram executados localmente e devem ser validados pelo orquestrador.",
+      "Na opção A (SVG esquemático puro gerado por caixa()), o nível de detalhe arquitetônico é deliberadamente geométrico e minimalista (volumes prismáticos com platibandas, via, cerca, casas e árvores em blocos isométricos); caso a revisão visual julgue necessário detalhamento pictórico maior, avaliar se permanece na opção A ou se escalona conforme a skill cena-isometrica.",
+      "O retorno de foco ao fechar o diálogo D01 por Escape/botão Fechar depende da interação entre Base UI Dialog e o useEffect/queueMicrotask em VisaoGeral.tsx; validar nos testes e2e que todos os três acionadores (pino Acordo, botão da lista e Ler acordo e evidência) recuperam o foco sem corrida em Chromium."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-010",
+  "risco": "R3",
+  "candidatoBase": "6e361033f7b1c9b0877f2b9daa2f91af60ab0026a5dbc9f7e9ebf0d6b4ac31e6",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

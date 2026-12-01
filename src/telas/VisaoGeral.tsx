@@ -1,4 +1,6 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FileWarning } from 'lucide-react';
+import MapaCampus from '../cena/MapaCampus';
 import { textos } from '../textos/pt-BR';
 import Cabecalho from '../ui/Cabecalho';
 import CartaoAcordo from '../ui/CartaoAcordo';
@@ -28,6 +30,36 @@ export default function VisaoGeral() {
     saltarCapitulo,
     focar,
   } = useReplay();
+
+  const [acordoAberto, setAcordoAberto] = useState(false);
+  const acionadorAcordoRef = useRef<HTMLButtonElement | null>(null);
+  const acordoEstavaAbertoRef = useRef(false);
+
+  const abrirAcordo = useCallback((acionador: HTMLButtonElement) => {
+    acionadorAcordoRef.current = acionador;
+    setAcordoAberto(true);
+  }, []);
+
+  const alterarAcordoAberto = useCallback((proximoAberto: boolean) => {
+    setAcordoAberto(proximoAberto);
+  }, []);
+
+  useEffect(() => {
+    const estavaAberto = acordoEstavaAbertoRef.current;
+    acordoEstavaAbertoRef.current = acordoAberto;
+
+    if (estavaAberto && !acordoAberto) {
+      const alvo = acionadorAcordoRef.current;
+      if (alvo !== null && alvo.isConnected) {
+        alvo.focus();
+        queueMicrotask(() => {
+          if (alvo.isConnected && document.activeElement !== alvo) {
+            alvo.focus();
+          }
+        });
+      }
+    }
+  }, [acordoAberto]);
 
   const instanteAtual = formatarInstante(eventoAtual.conhecidoEm);
 
@@ -97,18 +129,33 @@ export default function VisaoGeral() {
           />
         </section>
 
-        <CartoesAssunto
-          projecao={projecao}
-          focoAtual={estado.foco}
-          onFocar={focar}
-        />
+        <div className="bloco-principal-visao">
+          <MapaCampus
+            projecao={projecao}
+            focoAtual={estado.foco}
+            onFocar={focar}
+            onAbrirAcordo={abrirAcordo}
+          />
+
+          <div className="coluna-cartoes">
+            <CartoesAssunto
+              projecao={projecao}
+              focoAtual={estado.foco}
+              onFocar={focar}
+            />
+          </div>
+        </div>
 
         <FaixaCapitulos
           capituloAtual={capituloAtual}
           onSaltarCapitulo={saltarCapitulo}
         />
 
-        <CartaoAcordo />
+        <CartaoAcordo
+          aberto={acordoAberto}
+          onAlterarAberto={alterarAcordoAberto}
+          onAbrir={abrirAcordo}
+        />
       </main>
     </>
   );

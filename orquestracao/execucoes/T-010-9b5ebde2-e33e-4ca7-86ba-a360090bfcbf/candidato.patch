@@ -1,0 +1,1687 @@
+diff --git b/src/cena/CampusIsometrico.tsx b/src/cena/CampusIsometrico.tsx
+new file mode 100644
+index 0000000..045430a
+--- /dev/null
++++ b/src/cena/CampusIsometrico.tsx
+@@ -0,0 +1,495 @@
++import {
++  VIEWBOX_ALTURA,
++  VIEWBOX_LARGURA,
++  caixa,
++  coordenadaEmPorcentagem,
++  poligonoIso,
++  projetarIso,
++} from './primitivas';
++import type { CaixaIsometrica } from './primitivas';
++
++export interface CampusIsometricoProps {
++  readonly aguaEmFoco: boolean;
++}
++
++type Coordenada3D = readonly [number, number, number];
++
++/** Pontos 3D de ancoragem usados tanto pelas guias do SVG quanto pelos pinos HTML. */
++const ANCORA_ACORDO_BASE_3D: Coordenada3D = [16.8, 5.4, 3.65];
++const ANCORA_ACORDO_PINO_3D: Coordenada3D = [15.8, 4.6, 5.2];
++
++const ANCORA_UM01_BASE_3D: Coordenada3D = [14.3, 23.4, 0.4];
++const ANCORA_UM01_PINO_3D: Coordenada3D = [14.3, 25.8, 0];
++
++export const POSICAO_PINO_ACORDO = coordenadaEmPorcentagem(
++  ANCORA_ACORDO_PINO_3D[0],
++  ANCORA_ACORDO_PINO_3D[1],
++  ANCORA_ACORDO_PINO_3D[2],
++);
++
++export const POSICAO_PINO_UM01 = coordenadaEmPorcentagem(
++  ANCORA_UM01_PINO_3D[0],
++  ANCORA_UM01_PINO_3D[1],
++  ANCORA_UM01_PINO_3D[2],
++);
++
++interface BlocoVolumeProps {
++  readonly geometria: CaixaIsometrica;
++  readonly prefixoClasse: string;
++}
++
++function BlocoVolume({ geometria, prefixoClasse }: BlocoVolumeProps) {
++  return (
++    <g>
++      <polygon
++        points={geometria.esquerda}
++        className={`${prefixoClasse}-esquerda`}
++      />
++      <polygon
++        points={geometria.direita}
++        className={`${prefixoClasse}-direita`}
++      />
++      <polygon points={geometria.topo} className={`${prefixoClasse}-topo`} />
++    </g>
++  );
++}
++
++interface EspecificacaoCasa {
++  readonly id: string;
++  readonly x: number;
++  readonly y: number;
++  readonly largura: number;
++  readonly profundidade: number;
++  readonly altura: number;
++  readonly alturaTelhado: number;
++}
++
++const CASAS_TRAS: readonly EspecificacaoCasa[] = [
++  {
++    id: 'casa-oeste-1',
++    x: 2.8,
++    y: 10.4,
++    largura: 2.8,
++    profundidade: 2.3,
++    altura: 1.35,
++    alturaTelhado: 0.55,
++  },
++  {
++    id: 'casa-oeste-2',
++    x: 2.2,
++    y: 15.8,
++    largura: 2.9,
++    profundidade: 2.3,
++    altura: 1.25,
++    alturaTelhado: 0.5,
++  },
++];
++
++const CASAS_LESTE: readonly EspecificacaoCasa[] = [
++  {
++    id: 'casa-leste-1',
++    x: 26.8,
++    y: 11.2,
++    largura: 2.7,
++    profundidade: 2.3,
++    altura: 1.3,
++    alturaTelhado: 0.5,
++  },
++];
++
++const CASAS_FRENTE: readonly EspecificacaoCasa[] = [
++  {
++    id: 'casa-sul-oeste',
++    x: 5.8,
++    y: 28.4,
++    largura: 2.7,
++    profundidade: 2.1,
++    altura: 1.2,
++    alturaTelhado: 0.45,
++  },
++  {
++    id: 'casa-sul-leste',
++    x: 23.2,
++    y: 28.6,
++    largura: 2.8,
++    profundidade: 2.1,
++    altura: 1.25,
++    alturaTelhado: 0.45,
++  },
++];
++
++interface EspecificacaoArvore {
++  readonly id: string;
++  readonly x: number;
++  readonly y: number;
++}
++
++const ARVORES_TRAS: readonly EspecificacaoArvore[] = [
++  { id: 'arvore-no-1', x: 5.8, y: 4.8 },
++  { id: 'arvore-no-2', x: 4.2, y: 7.6 },
++  { id: 'arvore-o-1', x: 6.4, y: 14.0 },
++  { id: 'arvore-o-2', x: 5.6, y: 19.6 },
++  { id: 'arvore-ne-1', x: 26.5, y: 6.4 },
++];
++
++const ARVORES_LESTE: readonly EspecificacaoArvore[] = [
++  { id: 'arvore-le-1', x: 27.4, y: 16.8 },
++];
++
++const ARVORES_FRENTE: readonly EspecificacaoArvore[] = [
++  { id: 'arvore-so-1', x: 10.2, y: 28.8 },
++  { id: 'arvore-sl-1', x: 20.2, y: 29.0 },
++];
++
++function CasaEsquematica({ casa }: { readonly casa: EspecificacaoCasa }) {
++  const corpo = caixa(
++    casa.x,
++    casa.y,
++    0,
++    casa.largura,
++    casa.profundidade,
++    casa.altura,
++  );
++  const telhado = caixa(
++    casa.x + 0.2,
++    casa.y + 0.2,
++    casa.altura,
++    casa.largura - 0.4,
++    casa.profundidade - 0.4,
++    casa.alturaTelhado,
++  );
++  return (
++    <g>
++      <BlocoVolume geometria={corpo} prefixoClasse="cena-casa" />
++      <BlocoVolume geometria={telhado} prefixoClasse="cena-telhado" />
++    </g>
++  );
++}
++
++function ArvoreEsquematica({ arvore }: { readonly arvore: EspecificacaoArvore }) {
++  const tronco = caixa(arvore.x + 0.35, arvore.y + 0.35, 0, 0.35, 0.35, 0.85);
++  const copa = caixa(arvore.x, arvore.y, 0.85, 1.05, 1.05, 1.2);
++  return (
++    <g>
++      <BlocoVolume geometria={tronco} prefixoClasse="cena-tronco" />
++      <BlocoVolume geometria={copa} prefixoClasse="cena-copa" />
++    </g>
++  );
++}
++
++interface SegmentoCerca {
++  readonly id: string;
++  readonly inicio: readonly [number, number];
++  readonly fim: readonly [number, number];
++  readonly postes: number;
++}
++
++function CercaSegmento({ segmento }: { readonly segmento: SegmentoCerca }) {
++  const [x1, y1] = segmento.inicio;
++  const [x2, y2] = segmento.fim;
++  const linhaBase = poligonoIso([
++    [x1, y1, 0],
++    [x2, y2, 0],
++  ]);
++  const linhaTopo = poligonoIso([
++    [x1, y1, 0.7],
++    [x2, y2, 0.7],
++  ]);
++
++  const postes = Array.from({ length: segmento.postes + 1 }, (_, indice) => {
++    const t = indice / segmento.postes;
++    const px = x1 + (x2 - x1) * t;
++    const py = y1 + (y2 - y1) * t;
++    const base = projetarIso(px, py, 0);
++    const topo = projetarIso(px, py, 0.78);
++    return { chave: `${segmento.id}-${indice}`, base, topo };
++  });
++
++  return (
++    <g>
++      <polyline points={linhaBase} className="cena-cerca-linha" />
++      <polyline points={linhaTopo} className="cena-cerca-linha" />
++      {postes.map((poste) => (
++        <line
++          key={poste.chave}
++          x1={poste.base.x}
++          y1={poste.base.y}
++          x2={poste.topo.x}
++          y2={poste.topo.y}
++          className="cena-cerca-poste"
++        />
++      ))}
++    </g>
++  );
++}
++
++const LINHAS_GRADE_X: readonly number[] = [6, 12, 18, 24, 30];
++const LINHAS_GRADE_Y: readonly number[] = [6, 12, 18, 24, 30];
++
++const CERCA_TRAS: readonly SegmentoCerca[] = [
++  { id: 'cerca-norte', inicio: [8.5, 2.2], fim: [25.0, 2.2], postes: 6 },
++  { id: 'cerca-oeste', inicio: [8.5, 2.2], fim: [8.5, 21.5], postes: 7 },
++];
++
++const CERCA_FRENTE: readonly SegmentoCerca[] = [
++  { id: 'cerca-leste', inicio: [25.0, 2.2], fim: [25.0, 21.5], postes: 7 },
++  { id: 'cerca-sul-esq', inicio: [8.5, 21.5], fim: [16.5, 21.5], postes: 3 },
++  { id: 'cerca-sul-dir', inicio: [19.8, 21.5], fim: [25.0, 21.5], postes: 2 },
++];
++
++// Geometrias pré-calculadas dos três volumes industriais do campus e do gabinete UM-01.
++const VOLUME_1_CORPO = caixa(10.2, 3.8, 0, 6.2, 4.4, 3.5);
++const VOLUME_1_TOPO = caixa(11.0, 4.5, 3.5, 4.6, 3.0, 0.45);
++
++const VOLUME_2_CORPO = caixa(17.8, 4.4, 0, 5.4, 5.0, 3.2);
++const VOLUME_2_TOPO = caixa(18.5, 5.1, 3.2, 4.0, 3.6, 0.45);
++
++const VOLUME_3_CORPO = caixa(14.0, 11.4, 0, 8.0, 5.2, 2.5);
++const VOLUME_3_TOPO = caixa(14.8, 12.1, 2.5, 6.4, 3.8, 0.35);
++const VOLUME_3_PORTICO = caixa(15.2, 16.6, 0, 2.6, 0.9, 1.5);
++
++const UM01_BASE = caixa(13.0, 21.7, 0, 2.6, 2.0, 0.3);
++const UM01_GABINETE = caixa(13.45, 22.0, 0.3, 1.7, 1.4, 1.75);
++const UM01_REGISTRO = caixa(13.9, 23.4, 0, 0.8, 0.6, 0.4);
++
++const TERRENO_EXTERNO = poligonoIso([
++  [0.5, 0.5],
++  [31.5, 0.5],
++  [31.5, 31.5],
++  [0.5, 31.5],
++]);
++
++const LOTE_CAMPUS = poligonoIso([
++  [8.5, 2.2],
++  [25.0, 2.2],
++  [25.0, 21.5],
++  [8.5, 21.5],
++]);
++
++const PATIO_INTERNO = poligonoIso([
++  [10.0, 8.6],
++  [23.2, 8.6],
++  [23.2, 10.6],
++  [10.0, 10.6],
++]);
++
++const CAMINHO_ACESSO_INTERNO = poligonoIso([
++  [16.5, 16.6],
++  [19.8, 16.6],
++  [19.8, 21.5],
++  [16.5, 21.5],
++]);
++
++const CALCADA_VIA = poligonoIso([
++  [2.0, 23.6],
++  [30.0, 23.6],
++  [30.0, 27.9],
++  [2.0, 27.9],
++]);
++
++const VIA_PRINCIPAL = poligonoIso([
++  [2.0, 24.2],
++  [30.0, 24.2],
++  [30.0, 27.4],
++  [2.0, 27.4],
++]);
++
++const RAMAL_ACESSO = poligonoIso([
++  [16.5, 21.5],
++  [19.8, 21.5],
++  [19.8, 24.2],
++  [16.5, 24.2],
++]);
++
++const FAIXA_CENTRAL_VIA = poligonoIso([
++  [2.8, 25.8],
++  [29.2, 25.8],
++]);
++
++const REDE_AGUA_VIA = poligonoIso([
++  [2.4, 24.0, 0.05],
++  [14.3, 24.0, 0.05],
++  [14.3, 22.8, 0.05],
++]);
++
++const REDE_AGUA_CAMPUS = poligonoIso([
++  [14.3, 21.7, 0.05],
++  [14.3, 16.6, 0.05],
++]);
++
++const GUIA_ACORDO_INICIO = projetarIso(
++  ANCORA_ACORDO_BASE_3D[0],
++  ANCORA_ACORDO_BASE_3D[1],
++  ANCORA_ACORDO_BASE_3D[2],
++);
++const GUIA_ACORDO_FIM = projetarIso(
++  ANCORA_ACORDO_PINO_3D[0],
++  ANCORA_ACORDO_PINO_3D[1],
++  ANCORA_ACORDO_PINO_3D[2],
++);
++
++const GUIA_UM01_INICIO = projetarIso(
++  ANCORA_UM01_BASE_3D[0],
++  ANCORA_UM01_BASE_3D[1],
++  ANCORA_UM01_BASE_3D[2],
++);
++const GUIA_UM01_FIM = projetarIso(
++  ANCORA_UM01_PINO_3D[0],
++  ANCORA_UM01_PINO_3D[1],
++  ANCORA_UM01_PINO_3D[2],
++);
++
++export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps) {
++  return (
++    <svg
++      className="cena-svg"
++      viewBox={`0 0 ${VIEWBOX_LARGURA} ${VIEWBOX_ALTURA}`}
++      aria-hidden="true"
++      focusable="false"
++    >
++      <rect
++        x={0}
++        y={0}
++        width={VIEWBOX_LARGURA}
++        height={VIEWBOX_ALTURA}
++        className="cena-fundo"
++      />
++
++      {/* Base do terreno e grade técnica de referência */}
++      <polygon points={TERRENO_EXTERNO} className="cena-terreno" />
++      <g className="cena-grade">
++        {LINHAS_GRADE_X.map((x) => {
++          const inicio = projetarIso(x, 0.5);
++          const fim = projetarIso(x, 31.5);
++          return (
++            <line
++              key={`gx-${x}`}
++              x1={inicio.x}
++              y1={inicio.y}
++              x2={fim.x}
++              y2={fim.y}
++            />
++          );
++        })}
++        {LINHAS_GRADE_Y.map((y) => {
++          const inicio = projetarIso(0.5, y);
++          const fim = projetarIso(31.5, y);
++          return (
++            <line
++              key={`gy-${y}`}
++              x1={inicio.x}
++              y1={inicio.y}
++              x2={fim.x}
++              y2={fim.y}
++            />
++          );
++        })}
++      </g>
++
++      {/* Lote do campus e pátios internos */}
++      <polygon points={LOTE_CAMPUS} className="cena-lote" />
++      <polygon points={PATIO_INTERNO} className="cena-patio" />
++      <polygon points={CAMINHO_ACESSO_INTERNO} className="cena-patio" />
++
++      {/* Via de acesso e ligação à rede pública de água */}
++      <polygon points={CALCADA_VIA} className="cena-calcada" />
++      <polygon points={VIA_PRINCIPAL} className="cena-via" />
++      <polygon points={RAMAL_ACESSO} className="cena-via" />
++      <polyline points={FAIXA_CENTRAL_VIA} className="cena-via-faixa" />
++
++      <polyline points={REDE_AGUA_CAMPUS} className="cena-rede-agua-base" />
++      <polyline points={REDE_AGUA_CAMPUS} className="cena-rede-agua" />
++      <polyline points={REDE_AGUA_VIA} className="cena-rede-agua-base" />
++      <polyline points={REDE_AGUA_VIA} className="cena-rede-agua" />
++
++      {/* Contexto residencial e arbóreo traseiro */}
++      {ARVORES_TRAS.map((arvore) => (
++        <ArvoreEsquematica key={arvore.id} arvore={arvore} />
++      ))}
++      {CASAS_TRAS.map((casa) => (
++        <CasaEsquematica key={casa.id} casa={casa} />
++      ))}
++
++      {/* Cerca traseira do perímetro do campus */}
++      {CERCA_TRAS.map((segmento) => (
++        <CercaSegmento key={segmento.id} segmento={segmento} />
++      ))}
++
++      {/* Três volumes do campus */}
++      <BlocoVolume geometria={VOLUME_1_CORPO} prefixoClasse="cena-volume" />
++      <BlocoVolume geometria={VOLUME_1_TOPO} prefixoClasse="cena-cobertura" />
++
++      <BlocoVolume geometria={VOLUME_2_CORPO} prefixoClasse="cena-volume" />
++      <BlocoVolume geometria={VOLUME_2_TOPO} prefixoClasse="cena-cobertura" />
++
++      <BlocoVolume geometria={VOLUME_3_CORPO} prefixoClasse="cena-volume" />
++      <BlocoVolume geometria={VOLUME_3_TOPO} prefixoClasse="cena-cobertura" />
++      <BlocoVolume geometria={VOLUME_3_PORTICO} prefixoClasse="cena-cobertura" />
++
++      {/* Cerca frontal com abertura no portão de acesso */}
++      {CERCA_FRENTE.map((segmento) => (
++        <CercaSegmento key={segmento.id} segmento={segmento} />
++      ))}
++
++      {/* Contexto leste */}
++      {CASAS_LESTE.map((casa) => (
++        <CasaEsquematica key={casa.id} casa={casa} />
++      ))}
++      {ARVORES_LESTE.map((arvore) => (
++        <ArvoreEsquematica key={arvore.id} arvore={arvore} />
++      ))}
++
++      {/* Gabinete do medidor UM-01 junto ao acesso, ligado à rede pela via */}
++      <g className={aguaEmFoco ? 'cena-um01-grupo ativo' : 'cena-um01-grupo'}>
++        <BlocoVolume geometria={UM01_BASE} prefixoClasse="cena-um01-base" />
++        <BlocoVolume geometria={UM01_GABINETE} prefixoClasse="cena-um01" />
++        <BlocoVolume geometria={UM01_REGISTRO} prefixoClasse="cena-um01-base" />
++      </g>
++
++      {/* Contexto residencial e arbóreo do outro lado da via */}
++      {CASAS_FRENTE.map((casa) => (
++        <CasaEsquematica key={casa.id} casa={casa} />
++      ))}
++      {ARVORES_FRENTE.map((arvore) => (
++        <ArvoreEsquematica key={arvore.id} arvore={arvore} />
++      ))}
++
++      {/* Guias discretas ligando cada ponto do campus ao seu pino HTML */}
++      <g>
++        <line
++          x1={GUIA_ACORDO_INICIO.x}
++          y1={GUIA_ACORDO_INICIO.y}
++          x2={GUIA_ACORDO_FIM.x}
++          y2={GUIA_ACORDO_FIM.y}
++          className="cena-guia-pino"
++        />
++        <circle
++          cx={GUIA_ACORDO_INICIO.x}
++          cy={GUIA_ACORDO_INICIO.y}
++          r={4}
++          className="cena-ponto-ancora"
++        />
++
++        <line
++          x1={GUIA_UM01_INICIO.x}
++          y1={GUIA_UM01_INICIO.y}
++          x2={GUIA_UM01_FIM.x}
++          y2={GUIA_UM01_FIM.y}
++          className={
++            aguaEmFoco ? 'cena-guia-pino cena-guia-pino-ativo' : 'cena-guia-pino'
++          }
++        />
++        <circle
++          cx={GUIA_UM01_INICIO.x}
++          cy={GUIA_UM01_INICIO.y}
++          r={4.5}
++          className={
++            aguaEmFoco
++              ? 'cena-ponto-ancora cena-ponto-ancora-ativo'
++              : 'cena-ponto-ancora'
++          }
++        />
++      </g>
++    </svg>
++  );
++}
+diff --git b/src/cena/MapaCampus.tsx b/src/cena/MapaCampus.tsx
+new file mode 100644
+index 0000000..0d3662b
+--- /dev/null
++++ b/src/cena/MapaCampus.tsx
+@@ -0,0 +1,234 @@
++import { useState } from 'react';
++import type { LucideIcon } from 'lucide-react';
++import {
++  Bookmark,
++  Check,
++  ChevronDown,
++  ChevronUp,
++  FileText,
++  FileWarning,
++  Info,
++  ShieldAlert,
++} from 'lucide-react';
++import type { StatusBlocoAguaProjecao } from '../dominio/projecao';
++import type { ProjecaoCaso } from '../dominio/projetar';
++import type { Foco } from '../replay/navegacao';
++import { textos } from '../textos/pt-BR';
++import CampusIsometrico, {
++  POSICAO_PINO_ACORDO,
++  POSICAO_PINO_UM01,
++} from './CampusIsometrico';
++import { VIEWBOX_ALTURA, VIEWBOX_LARGURA } from './primitivas';
++
++type TomSemantica = 'success' | 'warning' | 'danger' | 'info';
++
++interface VisualStatusAgua {
++  readonly tom: TomSemantica;
++  readonly Icone: LucideIcon;
++}
++
++const visualStatusAgua: Readonly<
++  Record<StatusBlocoAguaProjecao, VisualStatusAgua>
++> = {
++  within_rule: { tom: 'success', Icone: Check },
++  above_rule: { tom: 'danger', Icone: ShieldAlert },
++  insufficient_evidence: { tom: 'warning', Icone: FileWarning },
++  inconclusive: { tom: 'info', Icone: Info },
++};
++
++export interface MapaCampusProps {
++  readonly projecao: ProjecaoCaso;
++  readonly focoAtual: Foco | null;
++  readonly onFocar: (foco: Foco | null) => void;
++  readonly onAbrirAcordo: (acionador: HTMLButtonElement) => void;
++}
++
++export default function MapaCampus({
++  projecao,
++  focoAtual,
++  onFocar,
++  onAbrirAcordo,
++}: MapaCampusProps) {
++  const [mapaVisivel, setMapaVisivel] = useState(true);
++
++  const statusAlerta = projecao.water.alert.status;
++  const rotuloUm01 = textos.statusAgua[statusAlerta];
++  const visualUm01 = visualStatusAgua[statusAlerta];
++  const IconeUm01 = visualUm01.Icone;
++  const aguaEmFoco = focoAtual === 'agua';
++
++  const alternarFocoAgua = (): void => {
++    onFocar(aguaEmFoco ? null : 'agua');
++  };
++
++  return (
++    <section className="mapa-campus" aria-labelledby="titulo-mapa-campus">
++      <div className="mapa-cabecalho">
++        <div className="mapa-cabecalho-texto">
++          <h2 id="titulo-mapa-campus">{textos.campusCena.titulo}</h2>
++          <p className="mapa-legenda">{textos.campusCena.legenda}</p>
++        </div>
++
++        <button
++          type="button"
++          className="botao secundario"
++          aria-expanded={mapaVisivel}
++          aria-controls="conteudo-mapa-campus"
++          onClick={() => setMapaVisivel((visivel) => !visivel)}
++        >
++          {mapaVisivel ? (
++            <ChevronUp
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++          ) : (
++            <ChevronDown
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++          )}
++          <span>
++            {mapaVisivel
++              ? textos.campusCena.ocultarMapa
++              : textos.campusCena.mostrarMapa}
++          </span>
++        </button>
++      </div>
++
++      <div
++        id="conteudo-mapa-campus"
++        className="mapa-area-cena"
++        hidden={!mapaVisivel}
++      >
++        <div
++          className="cena-palco"
++          style={{ aspectRatio: `${VIEWBOX_LARGURA} / ${VIEWBOX_ALTURA}` }}
++        >
++          <CampusIsometrico aguaEmFoco={aguaEmFoco} />
++
++          <button
++            type="button"
++            className={
++              aguaEmFoco ? 'pino-campus pino-um01 ativo' : 'pino-campus pino-um01'
++            }
++            style={{
++              left: POSICAO_PINO_UM01.left,
++              top: POSICAO_PINO_UM01.top,
++            }}
++            aria-label={textos.campusCena.pinoUm01Nome(rotuloUm01)}
++            aria-pressed={aguaEmFoco}
++            onClick={alternarFocoAgua}
++          >
++            <span className="pino-um01-codigo">
++              {textos.campusCena.codigoUm01}
++            </span>
++            <span className={`pino-um01-status selo-${visualUm01.tom}`}>
++              <IconeUm01
++                aria-hidden="true"
++                focusable="false"
++                size={14}
++                strokeWidth={1.75}
++                className="selo-icone"
++              />
++              <span>{rotuloUm01}</span>
++            </span>
++          </button>
++
++          <button
++            type="button"
++            className="pino-campus pino-acordo"
++            style={{
++              left: POSICAO_PINO_ACORDO.left,
++              top: POSICAO_PINO_ACORDO.top,
++            }}
++            aria-haspopup="dialog"
++            onClick={(evento) => onAbrirAcordo(evento.currentTarget)}
++          >
++            <FileText
++              aria-hidden="true"
++              focusable="false"
++              size={16}
++              strokeWidth={1.75}
++              className="selo-icone"
++            />
++            <span>{textos.campusCena.pinoAcordo}</span>
++          </button>
++        </div>
++      </div>
++
++      <div className="pontos-campus">
++        <h3 id="titulo-pontos-campus" className="pontos-campus-titulo">
++          {textos.campusCena.listaTitulo}
++        </h3>
++        <ul
++          className="lista-pontos-campus"
++          aria-labelledby="titulo-pontos-campus"
++        >
++          <li className="item-ponto-campus">
++            <div className="item-ponto-info">
++              <span className="item-ponto-nome">
++                {textos.campusCena.codigoUm01}
++              </span>
++              <span className={`selo-estado selo-${visualUm01.tom}`}>
++                <IconeUm01
++                  aria-hidden="true"
++                  focusable="false"
++                  size={16}
++                  strokeWidth={1.75}
++                  className="selo-icone"
++                />
++                <span>{rotuloUm01}</span>
++              </span>
++            </div>
++
++            <button
++              type="button"
++              className={
++                aguaEmFoco
++                  ? 'botao-destacar ativo botao-ponto-lista'
++                  : 'botao-destacar botao-ponto-lista'
++              }
++              aria-pressed={aguaEmFoco}
++              onClick={alternarFocoAgua}
++            >
++              <Bookmark
++                aria-hidden="true"
++                focusable="false"
++                size={16}
++                strokeWidth={1.75}
++              />
++              <span>{textos.campusCena.destacarUm01Lista}</span>
++            </button>
++          </li>
++
++          <li className="item-ponto-campus">
++            <div className="item-ponto-info">
++              <span className="item-ponto-nome">
++                {textos.campusCena.pinoAcordo}
++              </span>
++            </div>
++
++            <button
++              type="button"
++              className="botao secundario botao-ponto-lista"
++              aria-haspopup="dialog"
++              onClick={(evento) => onAbrirAcordo(evento.currentTarget)}
++            >
++              <FileText
++                aria-hidden="true"
++                focusable="false"
++                size={16}
++                strokeWidth={1.75}
++              />
++              <span>{textos.campusCena.abrirAcordoLista}</span>
++            </button>
++          </li>
++        </ul>
++      </div>
++    </section>
++  );
++}
+diff --git b/src/cena/primitivas.ts b/src/cena/primitivas.ts
+new file mode 100644
+index 0000000..0d537ba
+--- /dev/null
++++ b/src/cena/primitivas.ts
+@@ -0,0 +1,91 @@
++export const VIEWBOX_LARGURA = 800;
++export const VIEWBOX_ALTURA = 520;
++
++const ORIGEM_X = 400;
++const ORIGEM_Y = 38;
++const PASSO_X = 11.4;
++const PASSO_Y = 7.0;
++const PASSO_Z = 10.5;
++
++export interface Ponto2D {
++  readonly x: number;
++  readonly y: number;
++}
++
++export type Ponto3D = readonly [number, number, number?];
++
++export interface CaixaIsometrica {
++  readonly topo: string;
++  readonly esquerda: string;
++  readonly direita: string;
++}
++
++export interface PosicaoPercentual {
++  readonly left: string;
++  readonly top: string;
++}
++
++function arredondar(valor: number): number {
++  return Number(valor.toFixed(1));
++}
++
++/** Projeta uma coordenada isométrica (x, y, z) para o sistema do viewBox. */
++export function projetarIso(x: number, y: number, z = 0): Ponto2D {
++  return {
++    x: arredondar(ORIGEM_X + (x - y) * PASSO_X),
++    y: arredondar(ORIGEM_Y + (x + y) * PASSO_Y - z * PASSO_Z),
++  };
++}
++
++/** Formata uma sequência de pontos 2D como string de atributo points do SVG. */
++export function pontosParaSvg(pontos: readonly Ponto2D[]): string {
++  return pontos.map((ponto) => `${ponto.x},${ponto.y}`).join(' ');
++}
++
++/** Projeta uma lista de vértices 3D em uma string de points para polygon ou polyline. */
++export function poligonoIso(pontos: readonly Ponto3D[]): string {
++  return pontosParaSvg(
++    pontos.map(([x, y, z = 0]) => projetarIso(x, y, z)),
++  );
++}
++
++/**
++ * Primitiva pura isométrica (opção A, API-CENA.md).
++ * Devolve os três polígonos visíveis de um paralelepípedo: topo, face esquerda (+y) e face direita (+x).
++ */
++export function caixa(
++  x: number,
++  y: number,
++  z: number,
++  largura: number,
++  profundidade: number,
++  altura: number,
++): CaixaIsometrica {
++  const b10 = projetarIso(x + largura, y, z);
++  const b11 = projetarIso(x + largura, y + profundidade, z);
++  const b01 = projetarIso(x, y + profundidade, z);
++
++  const t00 = projetarIso(x, y, z + altura);
++  const t10 = projetarIso(x + largura, y, z + altura);
++  const t11 = projetarIso(x + largura, y + profundidade, z + altura);
++  const t01 = projetarIso(x, y + profundidade, z + altura);
++
++  return {
++    topo: pontosParaSvg([t00, t10, t11, t01]),
++    esquerda: pontosParaSvg([t01, t11, b11, b01]),
++    direita: pontosParaSvg([t10, t11, b11, b10]),
++  };
++}
++
++/** Converte um ponto 3D da cena em coordenadas percentuais relativas ao viewBox. */
++export function coordenadaEmPorcentagem(
++  x: number,
++  y: number,
++  z = 0,
++): PosicaoPercentual {
++  const ponto = projetarIso(x, y, z);
++  return {
++    left: `${((ponto.x / VIEWBOX_LARGURA) * 100).toFixed(2)}%`,
++    top: `${((ponto.y / VIEWBOX_ALTURA) * 100).toFixed(2)}%`,
++  };
++}
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index dfece9d..bf2810f 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -451,10 +451,489 @@ p {
+   border-color: var(--p-primary);
+ }
+ 
++/* Composição principal: cena à esquerda (55-60%) e cartões à direita no desktop */
++.bloco-principal-visao {
++  display: grid;
++  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
++  gap: var(--p-space-6);
++  align-items: start;
++}
++
++.coluna-cartoes {
++  min-width: 0;
++}
++
++/* Região do mapa esquemático do campus */
++.mapa-campus {
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-6);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-4);
++  min-width: 0;
++}
++
++.mapa-cabecalho {
++  display: flex;
++  align-items: flex-start;
++  justify-content: space-between;
++  gap: var(--p-space-4);
++  flex-wrap: wrap;
++}
++
++.mapa-cabecalho-texto {
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-1);
++  min-width: 0;
++}
++
++.mapa-legenda {
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  color: var(--p-text-muted);
++}
++
++.mapa-area-cena[hidden] {
++  display: none;
++}
++
++.cena-palco {
++  position: relative;
++  width: 100%;
++  aspect-ratio: 800 / 520;
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  background: var(--p-scene-bg);
++}
++
++.cena-svg {
++  display: block;
++  width: 100%;
++  height: 100%;
++  border-radius: calc(var(--p-radius-md) - 1px);
++}
++
++/* Camadas da cena isométrica (apenas tokens --p-*, sem cor literal) */
++.cena-fundo {
++  fill: var(--p-scene-bg);
++}
++
++.cena-terreno {
++  fill: var(--p-canvas);
++  stroke: var(--p-border);
++  stroke-width: 1.2;
++  stroke-linejoin: round;
++}
++
++.cena-grade line {
++  stroke: var(--p-border);
++  stroke-width: 0.75;
++  opacity: 0.6;
++}
++
++.cena-lote {
++  fill: var(--p-surface);
++  stroke: var(--p-border);
++  stroke-width: 1.25;
++  stroke-linejoin: round;
++}
++
++.cena-patio {
++  fill: var(--p-surface-subtle);
++  stroke: var(--p-border);
++  stroke-width: 0.9;
++  stroke-linejoin: round;
++}
++
++.cena-calcada {
++  fill: var(--p-canvas);
++  stroke: var(--p-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-via {
++  fill: var(--p-disabled-bg);
++  stroke: var(--p-control-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-via-faixa {
++  fill: none;
++  stroke: var(--p-surface);
++  stroke-width: 1.6;
++  stroke-dasharray: 9 7;
++  stroke-linecap: round;
++}
++
++.cena-rede-agua-base {
++  fill: none;
++  stroke: var(--p-info-bg);
++  stroke-width: 6;
++  stroke-linecap: round;
++  stroke-linejoin: round;
++}
++
++.cena-rede-agua {
++  fill: none;
++  stroke: var(--p-info-text);
++  stroke-width: 2.2;
++  stroke-linecap: round;
++  stroke-linejoin: round;
++}
++
++.cena-cerca-linha {
++  fill: none;
++  stroke: var(--p-control-border);
++  stroke-width: 1.1;
++  stroke-linecap: round;
++}
++
++.cena-cerca-poste {
++  stroke: var(--p-control-border);
++  stroke-width: 1.3;
++  stroke-linecap: round;
++}
++
++.cena-volume-topo {
++  fill: var(--p-surface);
++  stroke: var(--p-control-border);
++  stroke-width: 1.25;
++  stroke-linejoin: round;
++}
++
++.cena-volume-esquerda {
++  fill: var(--p-surface-subtle);
++  stroke: var(--p-control-border);
++  stroke-width: 1.25;
++  stroke-linejoin: round;
++}
++
++.cena-volume-direita {
++  fill: var(--p-border);
++  stroke: var(--p-control-border);
++  stroke-width: 1.25;
++  stroke-linejoin: round;
++}
++
++.cena-cobertura-topo {
++  fill: var(--p-canvas);
++  stroke: var(--p-control-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-cobertura-esquerda {
++  fill: var(--p-disabled-bg);
++  stroke: var(--p-control-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-cobertura-direita {
++  fill: var(--p-border);
++  stroke: var(--p-control-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-um01-base-topo {
++  fill: var(--p-surface-subtle);
++  stroke: var(--p-control-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-um01-base-esquerda {
++  fill: var(--p-disabled-bg);
++  stroke: var(--p-control-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-um01-base-direita {
++  fill: var(--p-border);
++  stroke: var(--p-control-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-um01-topo {
++  fill: var(--p-info-bg);
++  stroke: var(--p-info-text);
++  stroke-width: 1.3;
++  stroke-linejoin: round;
++}
++
++.cena-um01-esquerda {
++  fill: var(--p-selection);
++  stroke: var(--p-info-text);
++  stroke-width: 1.3;
++  stroke-linejoin: round;
++}
++
++.cena-um01-direita {
++  fill: var(--p-border);
++  stroke: var(--p-info-text);
++  stroke-width: 1.3;
++  stroke-linejoin: round;
++}
++
++.cena-um01-grupo.ativo .cena-um01-topo,
++.cena-um01-grupo.ativo .cena-um01-esquerda,
++.cena-um01-grupo.ativo .cena-um01-direita {
++  stroke: var(--p-primary);
++  stroke-width: 2;
++}
++
++.cena-um01-grupo.ativo .cena-um01-topo {
++  fill: var(--p-selection);
++}
++
++.cena-casa-topo {
++  fill: var(--p-surface);
++  stroke: var(--p-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-casa-esquerda {
++  fill: var(--p-canvas);
++  stroke: var(--p-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-casa-direita {
++  fill: var(--p-surface-subtle);
++  stroke: var(--p-border);
++  stroke-width: 1;
++  stroke-linejoin: round;
++}
++
++.cena-telhado-topo {
++  fill: var(--p-surface-subtle);
++  stroke: var(--p-control-border);
++  stroke-width: 0.9;
++  stroke-linejoin: round;
++}
++
++.cena-telhado-esquerda {
++  fill: var(--p-disabled-bg);
++  stroke: var(--p-control-border);
++  stroke-width: 0.9;
++  stroke-linejoin: round;
++}
++
++.cena-telhado-direita {
++  fill: var(--p-border);
++  stroke: var(--p-control-border);
++  stroke-width: 0.9;
++  stroke-linejoin: round;
++}
++
++.cena-tronco-topo,
++.cena-tronco-esquerda,
++.cena-tronco-direita {
++  fill: var(--p-disabled-text);
++  stroke: var(--p-control-border);
++  stroke-width: 0.8;
++  stroke-linejoin: round;
++}
++
++.cena-copa-topo {
++  fill: var(--p-success-bg);
++  stroke: var(--p-control-border);
++  stroke-width: 0.9;
++  stroke-linejoin: round;
++}
++
++.cena-copa-esquerda {
++  fill: var(--p-surface-subtle);
++  stroke: var(--p-control-border);
++  stroke-width: 0.9;
++  stroke-linejoin: round;
++}
++
++.cena-copa-direita {
++  fill: var(--p-border);
++  stroke: var(--p-control-border);
++  stroke-width: 0.9;
++  stroke-linejoin: round;
++}
++
++.cena-guia-pino {
++  stroke: var(--p-control-border);
++  stroke-width: 1.5;
++  stroke-dasharray: 3 3;
++  stroke-linecap: round;
++}
++
++.cena-guia-pino-ativo {
++  stroke: var(--p-primary);
++  stroke-width: 2;
++}
++
++.cena-ponto-ancora {
++  fill: var(--p-surface);
++  stroke: var(--p-control-border);
++  stroke-width: 1.75;
++}
++
++.cena-ponto-ancora-ativo {
++  fill: var(--p-selection);
++  stroke: var(--p-primary);
++  stroke-width: 2;
++}
++
++/* Pinos HTML posicionados sobre a cena */
++.pino-campus {
++  position: absolute;
++  transform: translate(-50%, -50%);
++  min-width: 44px;
++  min-height: 44px;
++  padding: var(--p-space-2) var(--p-space-3);
++  border-radius: var(--p-radius-md);
++  border: 1.5px solid var(--p-control-border);
++  background: var(--p-surface);
++  color: var(--p-text);
++  box-shadow: var(--p-shadow-popover);
++  cursor: pointer;
++  text-align: left;
++  transition:
++    border-color var(--p-duration-standard) var(--p-ease-standard),
++    background-color var(--p-duration-standard) var(--p-ease-standard),
++    box-shadow var(--p-duration-standard) var(--p-ease-standard);
++}
++
++.pino-campus:hover {
++  border-color: var(--p-primary);
++  background: var(--p-canvas);
++}
++
++.pino-campus.ativo {
++  border-color: var(--p-primary);
++  background: var(--p-selection);
++  color: var(--p-selection-text);
++  box-shadow:
++    0 0 0 2px var(--p-primary),
++    var(--p-shadow-popover);
++}
++
++.pino-um01 {
++  display: inline-flex;
++  flex-direction: column;
++  align-items: flex-start;
++  justify-content: center;
++  gap: var(--p-space-1);
++  max-width: min(230px, 60%);
++}
++
++.pino-um01-codigo {
++  font-family:var(--p-font-mono);
++  font-size: var(--p-type-code-size);
++  line-height: var(--p-type-code-line);
++  font-weight: 600;
++  color: var(--p-text);
++}
++
++.pino-um01.ativo .pino-um01-codigo {
++  color: var(--p-selection-text);
++}
++
++.pino-um01-status {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--p-space-1);
++  padding: 2px var(--p-space-2);
++  border-radius: var(--p-radius-xs);
++  font-size: var(--p-type-meta-size);
++  line-height: var(--p-type-meta-line);
++  font-weight: 500;
++}
++
++.pino-acordo {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--p-space-2);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 500;
++  white-space: nowrap;
++}
++
++/* Lista equivalente dos pontos do campus */
++.pontos-campus {
++  border-top: 1px solid var(--p-border);
++  padding-top: var(--p-space-4);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-3);
++  min-width: 0;
++}
++
++.pontos-campus-titulo {
++  font-size: var(--p-type-h3-size);
++  line-height: var(--p-type-h3-line);
++  font-weight: var(--p-type-h3-weight);
++  color: var(--p-text);
++}
++
++.lista-pontos-campus {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: flex;
++  flex-direction: column;
++}
++
++.item-ponto-campus {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--p-space-3);
++  flex-wrap: wrap;
++  padding: var(--p-space-3) 0;
++  border-top: 1px solid var(--p-border);
++}
++
++.item-ponto-campus:first-child {
++  border-top: 0;
++  padding-top: 0;
++}
++
++.item-ponto-campus:last-child {
++  padding-bottom: 0;
++}
++
++.item-ponto-info {
++  display: flex;
++  align-items: center;
++  gap: var(--p-space-2);
++  flex-wrap: wrap;
++  min-width: 0;
++}
++
++.item-ponto-nome {
++  font-size: var(--p-type-body-size);
++  line-height: var(--p-type-body-line);
++  font-weight: 500;
++  color: var(--p-text);
++}
++
++.botao-ponto-lista {
++  min-width: 44px;
++  min-height: 44px;
++}
++
+ /* Grade de cartões de assunto */
+ .grade-assuntos {
+   display: grid;
+-  grid-template-columns: repeat(2, minmax(0, 1fr));
++  grid-template-columns: minmax(0, 1fr);
+   gap: var(--p-space-6);
+ }
+ 
+@@ -520,7 +999,7 @@ p {
+ /* Blocos separados de água */
+ .blocos-agua {
+   display: grid;
+-  grid-template-columns: repeat(2, minmax(0, 1fr));
++  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+   gap: var(--p-space-4);
+ }
+ 
+@@ -776,6 +1255,7 @@ p {
+   width: min(860px, calc(100% - 32px));
+   max-height: calc(100dvh - 32px);
+   overflow-y: auto;
++  overscroll-behavior: contain;
+   background: var(--p-surface);
+   color: var(--p-text);
+   border: 1px solid var(--p-control-border);
+@@ -866,6 +1346,20 @@ p {
+     justify-content: flex-start;
+   }
+ 
++  .bloco-principal-visao {
++    display: flex;
++    flex-direction: column;
++    gap: var(--p-space-6);
++  }
++
++  .coluna-cartoes {
++    order: 1;
++  }
++
++  .mapa-campus {
++    order: 2;
++  }
++
+   .grade-assuntos {
+     grid-template-columns: minmax(0, 1fr);
+   }
+@@ -905,12 +1399,40 @@ p {
+   }
+ 
+   .painel-historia,
++  .mapa-campus,
+   .cartao-assunto,
+   .cartao,
+   .detalhe {
+     padding: var(--p-space-4);
+   }
+ 
++  .bloco-principal-visao {
++    gap: var(--p-space-4);
++  }
++
++  .pino-campus {
++    padding: var(--p-space-1) var(--p-space-2);
++  }
++
++  .pino-um01 {
++    max-width: 176px;
++  }
++
++  .pino-acordo {
++    font-size: var(--p-type-meta-size);
++    line-height: var(--p-type-meta-line);
++    gap: var(--p-space-1);
++  }
++
++  .item-ponto-campus {
++    flex-direction: column;
++    align-items: flex-start;
++  }
++
++  .botao-ponto-lista {
++    width: 100%;
++  }
++
+   .blocos-agua {
+     grid-template-columns: minmax(0, 1fr);
+   }
+diff --git a/src/telas/VisaoGeral.tsx b/src/telas/VisaoGeral.tsx
+index b15a2ac..700fb05 100644
+--- a/src/telas/VisaoGeral.tsx
++++ b/src/telas/VisaoGeral.tsx
+@@ -1,4 +1,6 @@
++import { useCallback, useEffect, useRef, useState } from 'react';
+ import { FileWarning } from 'lucide-react';
++import MapaCampus from '../cena/MapaCampus';
+ import { textos } from '../textos/pt-BR';
+ import Cabecalho from '../ui/Cabecalho';
+ import CartaoAcordo from '../ui/CartaoAcordo';
+@@ -29,6 +31,36 @@ export default function VisaoGeral() {
+     focar,
+   } = useReplay();
+ 
++  const [acordoAberto, setAcordoAberto] = useState(false);
++  const acionadorAcordoRef = useRef<HTMLButtonElement | null>(null);
++  const acordoEstavaAbertoRef = useRef(false);
++
++  const abrirAcordo = useCallback((acionador: HTMLButtonElement) => {
++    acionadorAcordoRef.current = acionador;
++    setAcordoAberto(true);
++  }, []);
++
++  const alterarAcordoAberto = useCallback((proximoAberto: boolean) => {
++    setAcordoAberto(proximoAberto);
++  }, []);
++
++  useEffect(() => {
++    const estavaAberto = acordoEstavaAbertoRef.current;
++    acordoEstavaAbertoRef.current = acordoAberto;
++
++    if (estavaAberto && !acordoAberto) {
++      const alvo = acionadorAcordoRef.current;
++      if (alvo !== null && alvo.isConnected) {
++        alvo.focus();
++        queueMicrotask(() => {
++          if (alvo.isConnected && document.activeElement !== alvo) {
++            alvo.focus();
++          }
++        });
++      }
++    }
++  }, [acordoAberto]);
++
+   const instanteAtual = formatarInstante(eventoAtual.conhecidoEm);
+ 
+   return (
+@@ -97,18 +129,33 @@ export default function VisaoGeral() {
+           />
+         </section>
+ 
+-        <CartoesAssunto
+-          projecao={projecao}
+-          focoAtual={estado.foco}
+-          onFocar={focar}
+-        />
++        <div className="bloco-principal-visao">
++          <MapaCampus
++            projecao={projecao}
++            focoAtual={estado.foco}
++            onFocar={focar}
++            onAbrirAcordo={abrirAcordo}
++          />
++
++          <div className="coluna-cartoes">
++            <CartoesAssunto
++              projecao={projecao}
++              focoAtual={estado.foco}
++              onFocar={focar}
++            />
++          </div>
++        </div>
+ 
+         <FaixaCapitulos
+           capituloAtual={capituloAtual}
+           onSaltarCapitulo={saltarCapitulo}
+         />
+ 
+-        <CartaoAcordo />
++        <CartaoAcordo
++          aberto={acordoAberto}
++          onAlterarAberto={alterarAcordoAberto}
++          onAbrir={abrirAcordo}
++        />
+       </main>
+     </>
+   );
+diff --git a/src/telas/useReplay.ts b/src/telas/useReplay.ts
+index 8bda724..5fca9c8 100644
+--- a/src/telas/useReplay.ts
++++ b/src/telas/useReplay.ts
+@@ -201,6 +201,7 @@ export function useReplay(): ResultadoReplay {
+       setAvisoUrl(leitura.aviso);
+ 
+       if (leitura.aviso !== null) {
++        setAnuncioEvento('');
+         const buscaCanonica = escreverUrl(leitura.estado);
+         if (window.location.search !== buscaCanonica) {
+           window.history.replaceState(
+diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
+index 80f66b0..79caf7c 100644
+--- a/src/textos/pt-BR.ts
++++ b/src/textos/pt-BR.ts
+@@ -192,6 +192,20 @@ export const textos = {
+   falha:
+     'Não foi possível carregar o extrato. Feche o detalhe e tente novamente.',
+ 
++  campusCena: {
++    titulo: 'Mapa esquemático do campus',
++    legenda: 'Representação esquemática',
++    ocultarMapa: 'Ocultar mapa do campus',
++    mostrarMapa: 'Mostrar mapa do campus',
++    codigoUm01: 'UM-01',
++    pinoUm01Nome: (rotulo: string): string =>
++      `UM-01 — janela de alerta: ${rotulo}`,
++    pinoAcordo: 'Acordo · 2 obrigações',
++    listaTitulo: 'Pontos do campus',
++    destacarUm01Lista: 'Destacar UM-01 na lista',
++    abrirAcordoLista: 'Abrir o acordo pela lista',
++  },
++
+   rodape: {
+     cenario: 'Cenário',
+   },
+diff --git a/src/ui/Cabecalho.tsx b/src/ui/Cabecalho.tsx
+index 7a397ca..a4bd331 100644
+--- a/src/ui/Cabecalho.tsx
++++ b/src/ui/Cabecalho.tsx
+@@ -16,7 +16,8 @@ export default function Cabecalho({ instante }: CabecalhoProps) {
+             <img
+               src="/branding/assets/logos/svg/pactum-horizontal-reverse.svg"
+               alt={textos.marca}
+-              width={180}
++              width={168}
++              height={40}
+               className="cabecalho-logo"
+             />
+             <div className="cabecalho-contexto">
+diff --git a/src/ui/CartaoAcordo.tsx b/src/ui/CartaoAcordo.tsx
+index 0fe4f55..3676d15 100644
+--- a/src/ui/CartaoAcordo.tsx
++++ b/src/ui/CartaoAcordo.tsx
+@@ -1,4 +1,4 @@
+-import { Component, lazy, Suspense } from 'react';
++import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react';
+ import type { ReactNode } from 'react';
+ import { Dialog } from '@base-ui/react/dialog';
+ import { FileText } from 'lucide-react';
+@@ -27,7 +27,58 @@ class LimiteDocumento extends Component<
+   }
+ }
+ 
+-export default function CartaoAcordo() {
++export interface CartaoAcordoProps {
++  readonly aberto?: boolean;
++  readonly onAlterarAberto?: (aberto: boolean) => void;
++  readonly onAbrir?: (acionador: HTMLButtonElement) => void;
++}
++
++export default function CartaoAcordo({
++  aberto,
++  onAlterarAberto,
++  onAbrir,
++}: CartaoAcordoProps) {
++  const [abertoLocal, setAbertoLocal] = useState(false);
++  const acionadorLocalRef = useRef<HTMLButtonElement | null>(null);
++  const estavaAbertoLocalRef = useRef(false);
++
++  const controlado = aberto !== undefined && onAlterarAberto !== undefined;
++  const estaAberto =
++    aberto !== undefined && onAlterarAberto !== undefined
++      ? aberto
++      : abertoLocal;
++
++  const alterarAbertura = (proximoAberto: boolean): void => {
++    if (aberto !== undefined && onAlterarAberto !== undefined) {
++      onAlterarAberto(proximoAberto);
++    } else {
++      setAbertoLocal(proximoAberto);
++    }
++  };
++
++  useEffect(() => {
++    if (controlado) {
++      return;
++    }
++    const estavaAberto = estavaAbertoLocalRef.current;
++    estavaAbertoLocalRef.current = abertoLocal;
++    if (estavaAberto && !abertoLocal) {
++      const alvo = acionadorLocalRef.current;
++      if (alvo !== null && alvo.isConnected) {
++        alvo.focus();
++      }
++    }
++  }, [abertoLocal, controlado]);
++
++  const abrirPeloCartao = (acionador: HTMLButtonElement): void => {
++    if (onAbrir !== undefined) {
++      onAbrir(acionador);
++      return;
++    }
++    acionadorLocalRef.current = acionador;
++    alterarAbertura(true);
++  };
++
+   const disponibilidadeFormatada = formatarInstante(
+     abertura.documento.disponivelEm,
+   );
+@@ -41,11 +92,23 @@ export default function CartaoAcordo() {
+         <p className="origem">{textos.origemAcordo(abertura.versao)}</p>
+       </div>
+ 
+-      <Dialog.Root>
+-        <Dialog.Trigger className="botao secundario">
+-          <FileText aria-hidden="true" focusable="false" size={18} strokeWidth={1.75} />
+-          <span>{textos.abrir}</span>
+-        </Dialog.Trigger>
++      <button
++        type="button"
++        className="botao secundario"
++        aria-haspopup="dialog"
++        aria-expanded={estaAberto}
++        onClick={(evento) => abrirPeloCartao(evento.currentTarget)}
++      >
++        <FileText
++          aria-hidden="true"
++          focusable="false"
++          size={18}
++          strokeWidth={1.75}
++        />
++        <span>{textos.abrir}</span>
++      </button>
++
++      <Dialog.Root open={estaAberto} onOpenChange={alterarAbertura}>
+         <Dialog.Portal>
+           <Dialog.Backdrop className="fundo-detalhe" />
+           <Dialog.Popup className="detalhe">
+diff --git a/src/ui/CartoesAssunto.tsx b/src/ui/CartoesAssunto.tsx
+index 53216ff..5d3019e 100644
+--- a/src/ui/CartoesAssunto.tsx
++++ b/src/ui/CartoesAssunto.tsx
+@@ -125,15 +125,16 @@ function BotaoDestacar({ titulo, ativo, onAlternar }: BotaoDestacarProps) {
+ }
+ 
+ interface BlocoAguaProps {
++  readonly idTitulo: string;
+   readonly titulo: string;
+   readonly bloco: BlocoAguaProjecao;
+ }
+ 
+-function BlocoAgua({ titulo, bloco }: BlocoAguaProps) {
++function BlocoAgua({ idTitulo, titulo, bloco }: BlocoAguaProps) {
+   return (
+-    <div className="bloco-agua">
++    <div className="bloco-agua" role="group" aria-labelledby={idTitulo}>
+       <div className="bloco-agua-topo">
+-        <h3>{titulo}</h3>
++        <h3 id={idTitulo}>{titulo}</h3>
+         <SeloEstado
+           rotulo={textos.statusAgua[bloco.status]}
+           visual={visualStatusAgua[bloco.status]}
+@@ -208,10 +209,12 @@ export default function CartoesAssunto({
+ 
+         <div className="blocos-agua">
+           <BlocoAgua
++            idTitulo="titulo-agua-normal"
+             titulo={textos.cartoes.agua.periodoNormal}
+             bloco={water.normal}
+           />
+           <BlocoAgua
++            idTitulo="titulo-agua-alerta"
+             titulo={textos.cartoes.agua.janelaAlerta}
+             bloco={water.alert}
+           />
