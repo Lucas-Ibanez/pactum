@@ -1,0 +1,152 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(npm run portao)",
+      "Bash(npm run portao:rapido)",
+      "Bash(npm run setup:verificar)",
+      "Bash(npm run agentes:verificar)",
+      "Bash(npm run insumos:verificar)",
+      "Bash(npm run marca:verificar)",
+      "Bash(npm run skills:verificar)",
+      "Bash(npm run guardas:testar)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(.dev.vars*)",
+      "Read(**/.dev.vars*)",
+      "Bash(git push *)",
+      "Bash(git tag *)",
+      "Bash(wrangler deploy*)",
+      "Bash(wrangler login*)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/entrada.mjs",
+              "inicio"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/entrada.mjs",
+              "pre"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/entrada.mjs",
+              "registrar"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/entrada.mjs",
+              "pre"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PreModelSwitch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/entrada.mjs",
+              "mudanca"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostModelSwitch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/entrada.mjs",
+              "mudanca"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/entrada.mjs",
+              "mudanca"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "node ferramentas/guardas/entrada.mjs status",
+    "refreshInterval": 1
+  },
+  "model": "claude-opus-5-5",
+  "effortLevel": "high"
+}

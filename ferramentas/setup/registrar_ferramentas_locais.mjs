@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import { raiz, seguro, json, sha256, serializar, gravar } from '../lib/arquivos.mjs';
+const esperado=process.argv[2];
+if(!/^[a-f0-9]{64}$/.test(esperado??''))throw new Error('Hash do executável extraído do ZIP oficial é obrigatório');
+const d=json(seguro(raiz,'orquestracao/execucoes/BOOT-desbloqueio-downloads.json'));
+const binario='.cache/ferramentas/node/node-v26.13.1-win-x64/node.exe';
+if(sha256(fs.readFileSync(seguro(raiz,binario)))!==esperado)throw new Error('Node Windows não corresponde ao executável verificado no ZIP');
+const destino=seguro(raiz,'orquestracao/proveniencia/ferramentas-locais.json');
+const anterior=fs.existsSync(destino)?json(destino):{};
+const m={node:{versao:d.node.versao,binario,sha256:esperado,sha256Zip:d.node.sha256},agy:d.agy,instalacao:'cache local do projeto; sem PATH/registro/instalação global',login:'não executado',...(anterior.nodeLinux?{nodeLinux:anterior.nodeLinux}:{})};
+gravar(destino,serializar(m));
+console.log('Manifesto local determinístico conferido.');
