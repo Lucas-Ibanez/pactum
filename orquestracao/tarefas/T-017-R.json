@@ -1,0 +1,64 @@
+{
+  "id": "T-017-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "e2e/evidencias.spec.ts",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/documentos/",
+    "docs/stack-v2.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/ACCESSIBILITY.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/T-017.json",
+    "orquestracao/tarefas/T-018.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-017/vermelho.md",
+    "orquestracao/execucoes/T-017-6e0b35ec-0171-4cd2-a1d4-c8320ebb792d/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Revise de forma independente e2e/evidencias.spec.ts (novo) no commit 9660e76 da branch tarefa/T-017. Contrato: orquestracao/tarefas/T-017.json; contrato sob teste: Parte B de orquestracao/tarefas/API-EVIDENCIAS.md, com a API-JORNADA ainda valendo. A interface T-018 ainda não existe: o C1 é o vermelho documentado em vermelho.md (Playwright à parte: 27 falhas esperadas, 57 aprovados; o portão estourou o limite de 180 s do passo e2e, bloqueio de infraestrutura registrado à parte). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira cada asserção contra o contrato e os dados canônicos. Confira: (1) fidelidade à Parte B: lista por passo (documentos do evento na ordem do campo documents, filtrados por available_documents, referência, título do manifesto, Disponível desde, botões Abrir <ID> — <título>, ausência nas etapas 1 e 7), visor (título, Emissor, Disponível desde, Versão do cenário com os 12 primeiros caracteres do sha256, selo Documento sintético, texto canônico, Fechar documento, Escape e retorno de foco, fechamento em troca de passo, teclado bloqueado), vazamento no DOM e na rede, ausência de rolagem, axe e alvos; sem exigir o que o contrato não define e sem afrouxar o que ele define; (2) derivação correta a partir de dados/canonico (confira por amostra E00, E01 com o D07, E13 com o D16 e E13B com o D22); (3) as interpretações declaradas pelo autor no anexo resposta.md (Emissor aceitando o código issuer ou o nome legível do mesmo ator; estados de carregamento e erro não forçados) são leituras razoáveis ou lacunas; (4) o teste de rede não depende de nomes de arquivo com hash e não daria falso positivo nem falso negativo com o carregamento sob demanda do Vite; (5) custo de tempo: aponte testes que repetem trabalho desnecessário (por exemplo, abrir os 23 documentos em mais de um teste por viewport), porque a suíte já passa do limite de tempo do portão; sugira como manter a cobertura com menos repetição; (6) TypeScript e Playwright estritos, sem dependências novas, seletores só do contrato, jornada.spec.ts e bootstrap.spec.ts intactos. Avalie C1 a C5 do T-017. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado no anexo: falha só nos testes novos (com o bloqueio de tempo do portão registrado à parte)"
+    },
+    {
+      "id": "C2",
+      "esperado": "lista por passo e visor verificados para os documentos de E00 a E14, com o texto canônico"
+    },
+    {
+      "id": "C3",
+      "esperado": "fechamento, foco, troca de passo, teclado bloqueado, vazamento no DOM e na rede, ausência de rolagem, axe e alvos cobertos"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato; valores derivados de dados/canonico"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/evidencias.spec.ts criado; jornada.spec.ts e bootstrap.spec.ts intactos"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, pode fazer o commit numa branch e disparar o T-016.' (cadeia T-016, T-017 e T-018)."
+  },
+  "cadeia": {
+    "candidato": "9660e76 (tarefa/T-017)",
+    "julgamento": "juiz-gemini junto com a interface T-018"
+  }
+}
