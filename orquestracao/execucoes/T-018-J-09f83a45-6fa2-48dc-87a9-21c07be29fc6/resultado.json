@@ -1,0 +1,162 @@
+{
+  "runId": "T-018-J-09f83a45-6fa2-48dc-87a9-21c07be29fc6",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-018-J",
+  "papel": "juiz-gemini",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 233388,
+    "output_tokens": 35162,
+    "thinking_tokens": 14930,
+    "cache_read_tokens": 1821452,
+    "total_tokens": 268550
+  },
+  "turnos": 4,
+  "duracaoMs": 331162,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 47,
+  "ferramentasNegadas": [],
+  "invocacoes": 14,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Julgamento independente conjunto T-018-J (T-017 e2e + T-018 interface) sobre o candidato cf4a35d (cf4a35d9340420e0fcca4359f909fc353d1c8de9, branch tarefa/T-018; papel juiz-gemini; modelo pedido/observado gemini-4-neon-high em predefinição de cotas 1 ARQ-05, mesmo modelo do autor e do revisor; esforço pedido high, não comprovado pela CLI), orientado pela skill veredito. O portão verde (BOOT-completo-cd169eb1-cc33-4717-85dd-a3063ca16dd9.json: código 0, Vitest 68/68, e2e 78/78 nos três viewports em 109,9 s, guardas 50/50, JS inicial 112.848 bytes gzip) decorre de a interface cumprir fielmente a Parte B de API-EVIDENCIAS.md v2.3 e API-JORNADA.md, e não de e2e fracos ou alterados: os blobs aprovados foram preservados (bootstrap 305f703, jornada 456e870, evidencias 60e2ec6) e os ajustes de infra E2E-LIMITE (ferramentas/pipeline.mjs: timeout 180 s → 600 s) e E2E-TEMPO (playwright.config.ts: timeout 90_000 ms, mantendo retries: 0 e fullyParallel: false) não afrouxam nenhuma verificação. Avaliação resumida do T-017 (e2e/evidencias.spec.ts, blob 60e2ec6): C1 atendido (vermelho documentado no ciclo 1 em BOOT-completo-b927edce com 21 falhas novas esperadas, 57 aprovados e tempo reduzido de 174 s para 95 s, agora 78/78 verdes em cf4a35d); C2 atendido (Teste 1 valida ausência nas etapas 1 e 7, lista ordenada/filtrada de E00 a E14 e abertura dos 23 documentos com cabeçalho completo, texto integral canônico e D07/SIM-UM01-20351115); C3 atendido (após a poda do ciclo 1, os 7 testes preservam cobertura integral da Parte B: fechamento por botão/Escape, contenção e retorno de foco, bloqueio de ArrowRight/ArrowLeft/Home, troca de passo pelo histórico sem reabrir, estados role=\"status\" e role=\"alert\" via page.route pós-carregamento sem alterar estado do caso, vazamento em DOM/atributos/botões/região viva/rede, carregamento sob demanda sem futuros, ausência de rolagem no viewport atual com região rolável alcançável, axe, alvos >= 44 px e prefers-reduced-motion); C4 atendido (independência estrita: apenas papéis ARIA, nomes acessíveis, textos e atributos contratuais, valores derivados de dados/canonico/ e rede desacoplada de nomes/hashes de chunk); C5 atendido (apenas e2e/evidencias.spec.ts criado; bootstrap.spec.ts e jornada.spec.ts intactos). Avaliação do T-018: C1 a C5 integralmente atendidos. Em particular: (a) o uso do nome legível do ator em PT-BR no campo Emissor via obterNomeAtor (src/telas/useJornada.ts:115-123,147) cumpre o contrato e o padrão da jornada (evita chaves técnicas em inglês, corresponde a textos.atores/manifesto e satisfaz o mapeamento estrito de e2e/evidencias.spec.ts:155-168); (b) o selo \"Documento sintético\" em src/ui/VisorDocumento.tsx:129-138 traz texto e ícone Info decorativo, fechando a verificação registrada pela revisão T-017-R; (c) DocumentoMarkdown replica todas as regras de segurança do D01 sob React.lazy + Suspense + ErrorBoundary sem regressão em DocumentoAbertura/CartaoAcordo; (d) o layout do ciclo 2 elimina rolagem do documento nos três tamanhos, sem rolagem global da coluna direita e com a região Evidências deste passo visível desde o primeiro botão em E00 e foco sem corte. Os achados menores das revisões T-017-R e T-018-R procedem e permanecem registrados como menores (sem nenhum achado bloqueante nem importante pendente).",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/BOOT-completo-cd169eb1-cc33-4717-85dd-a3063ca16dd9.json:1-168 e .pactum/anexos/orquestracao/execucoes/T-018/diff-completo.patch:1-6,1810-1836 — portão completo executado no candidato exato cf4a35d9340420e0fcca4359f909fc353d1c8de9 com código 0 em todos os passos (integridade, skills, agentes, tokens, dados [16 eventos, 23 documentos], typecheck, lint, Vitest 68/68, varredura, vite, orçamento JS inicial 112.848 bytes gzip, marca, e2e 78/78 nos três viewports em 109,9 s e guardas 50/50). e2e/evidencias.spec.ts mantém o blob exato 60e2ec6 aprovado em T-017-R-935f815e; e2e/bootstrap.spec.ts (305f703) e e2e/jornada.spec.ts (456e870) não constam no diff. E2E-LIMITE (diff-completo.patch:1810-1823, ferramentas/pipeline.mjs) e E2E-TEMPO (diff-completo.patch:1824-1836, playwright.config.ts) ajustam somente timeouts (600 s global do passo e2e e 90 s por teste, mantendo retries: 0 e fullyParallel: false) sem afrouxar qualquer verificação. Skill veredito aplicada."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "src/telas/useJornada.ts:115-155 (montarEvidenciasPasso preserva a ordem de evento.documentos filtrada por projecao.available_documents, mantém meta.titulo intacto de pacote.documentos e resolve Emissor em PT-BR via obterNomeAtor, cumprindo API-EVIDENCIAS.md:27 e e2e/evidencias.spec.ts:155-168); src/ui/EvidenciasPasso.tsx:25-98 (section aria-labelledby=\"titulo-evidencias-passo\" tabIndex={0}, ul/li, referência, título do manifesto sem reescrita, \"Disponível desde <instante>\" em America/New_York via src/ui/formatos.ts:26-59, botão nativo com nome acessível \"Abrir <ID> — <título>\" e reset de scrollTop por eventoId); src/telas/Jornada.tsx:109-125,222-231,244-258 (ausente nas etapas 1 e 7, mantendo \"Ler o acordo\" e CartaoAcordo/DocumentoAbertura sem regressão; retorno de foco ao acionador na mesma visita); src/ui/VisorDocumento.tsx:10-192 (Dialog Base UI com título \"<ID> — <título>\", Emissor, Disponível desde, \"Versão do cenário: 2.0 · <sha256.slice(0,12)>\", selo \"Documento sintético\" com texto e ícone Info [linhas 129-138], carregamento sob demanda por carregarDocumento[documentoId]() só no clique, DocumentoMarkdown via React.lazy + Suspense + LimiteDocumentoVisor com key={chaveAbertura}, role=\"status\" \"Carregando o documento…\", role=\"alert\" \"Não foi possível carregar o documento. Feche e tente novamente.\", botão \"Fechar documento\" e fechamento por Escape); src/ui/DocumentoMarkdown.tsx:12-49 (react-markdown, remarkGfm, skipHtml, urlTransform vazio, h1/h2→h3, a→span, img→null, table em div.tabela-scroll role=\"region\" tabIndex={0} com caption e th scope=\"col\", idêntico a src/ui/DocumentoAbertura.tsx:7-16); src/textos/pt-BR.ts:238,245-261. Skill veredito aplicada."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "src/telas/useJornada.ts:125-155,376-424,521-527,555-558,609-623 — filtragem tripla por evento.documentos e projecao.available_documents em montarEvidenciasPasso, abrirDocumentoVisor e na derivação de documentoVisor garante que nenhum documento futuro apareça no DOM, em atributos ou na região viva (Jornada.tsx:148-167,222-231,251-258); src/ui/VisorDocumento.tsx:10,48-84 e src/gerado/documentos/index.ts:2-26 garantem carga por carregarDocumento[documentoId]() apenas no efeito pós-clique e DocumentoMarkdown sob demanda via React.lazy (comprovado pelos 23 chunks D*.js e DocumentoMarkdown/lib separados no build Vite em BOOT-completo-cd169eb1:115 e pelos Testes 4 e 5 de e2e/evidencias.spec.ts:1211-1434); navegarPara (linhas 376-387) e aoPopState (linhas 521-527) fecham o visor e incrementam idVisita sem reabertura automática ao voltar; aoKeyDown (linha 556) bloqueia ArrowRight/ArrowLeft/Home quando visorAbertoRef.current || alvoExcluidoDeAtalho(evento.target). Skill veredito aplicada."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "src/estilos/app.css:34-64,159-170,337-345,720-731,862-872,1214-1487 e src/telas/Jornada.tsx:17-22,134-136,180-232 — .pactum-ui (height/max-height: 100dvh, overflow: clip) e .somente-leitor (top: 0, left: 0) eliminam rolagem do documento nos três viewports; .coluna-narrativa (overflow: hidden, padding: 6px) não rola como um todo e preserva integralmente o anel :focus-visible (outline 2px + offset 3px = 5px < 6px); .assuntos-regiao (flex: 0 1 auto, min-height: 0, overflow-y: auto) é rotulada pelos títulos dos cartões visíveis (conferidos em src/ui/CartoesAssunto.tsx:145,200,276,325,367,383); .evidencias-passo (flex: 1 0 132px; 118px em max-height: 780px; overflow-y: auto; overscroll-behavior: contain; padding >= 8px/12px; scroll-padding-block: 8px) mantém o início e o primeiro botão visíveis em E00 e o último alcançável rolando só a região sem cortar foco; alvos >= 44×44 px (.evidencia-botao, .botao), tokens --p-* do kit, font-family:var(--p-font-mono) sem espaço após dois-pontos (app.css:1384), tabular-nums (.valor-numerico) e prefers-reduced-motion: reduce zerando animações e transições (app.css:1478-1487); 57/57 testes da jornada/bootstrap e 21/21 de evidências aprovados nos três viewports sem violação axe séria ou crítica (BOOT-completo-cd169eb1:148). Skill veredito aplicada."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-018/diff-completo.patch:1-3174 e orquestracao/tarefas/T-018.json:8-16 — descontados os arquivos herdados de T-016 (ferramentas/compilar_dados.ts), T-017 (e2e/evidencias.spec.ts, blob 60e2ec6) e os dois ajustes de infraestrutura decididos pelo Lucas (ferramentas/pipeline.mjs e playwright.config.ts), somente os 7 arquivos autorizados na escrita de T-018 foram alterados/criados pelo papel: src/estilos/app.css, src/telas/Jornada.tsx, src/telas/useJornada.ts, src/textos/pt-BR.ts, src/ui/DocumentoMarkdown.tsx, src/ui/EvidenciasPasso.tsx e src/ui/VisorDocumento.tsx. package.json e lockfile intactos (nenhuma dependência nova), sem HTML bruto (skipHtml e sem dangerouslySetInnerHTML) e TypeScript estrito sem any. Skill veredito aplicada."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/evidencias.spec.ts",
+        "descricao": "e2e/evidencias.spec.ts:1487-1498 (achado menor da revisão T-017-R confirmado): no desvio rápido listaInteiraNaJanela do Teste 6, verifica-se estaInteiroNoViewport para o 1º e o 8º botão sem checar também rectUltimoInicial.bottom <= rectSecao.bottom + 1. No caso teórico de uma seção com overflow: hidden menor que o viewport, o Teste 6 sairia antes do ramo de rolagem interna (mitigado na prática pelo Teste 1, que clica nos 8 botões em E00). Não bloqueia."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/textos/pt-BR.ts",
+        "descricao": "src/textos/pt-BR.ts:33 e src/textos/pt-BR.ts:248-249 (achado menor da revisão T-018-R confirmado): as chaves textos.jornada.colunaNarrativaRegiao (removida de src/telas/Jornada.tsx:180 no ciclo 2) e textos.evidencias.abrirDocumento (substituída por abrirPrefixo + spans em src/ui/EvidenciasPasso.tsx:78-84) ficaram sem uso. Sem impacto funcional; limpeza opcional futura."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/telas/Jornada.tsx",
+        "descricao": "src/telas/Jornada.tsx:212-220 e src/ui/EvidenciasPasso.tsx:44-49 (achado menor da revisão T-018-R confirmado e estendido): os contêineres .assuntos-regiao e .evidencias-passo mantêm tabIndex={0} fixo mesmo nos passos ou viewports sem overflow interno (por exemplo etapa 1, ou passos E01–E14 em 1920×1080), adicionando paradas de Tab desnecessárias quando não há rolagem. Não gera recorte de foco nem violação de acessibilidade; refino opcional futuro."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-018-J",
+  "risco": "R3",
+  "candidatoBase": "938f4dfc8b2bf0f9b34c392f3263e1ba3e253e897db80a3a6655aae6c359987f",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
