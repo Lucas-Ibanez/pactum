@@ -9,6 +9,10 @@
       "sha256": "ca8282664ef8014a4e1bfee51e67a72e4e11527801237db95b0a1f92f09eac4a"
     },
     {
+      "path": "dados/canonico/dados/obrigacoes_resumo.json",
+      "sha256": "39a93c6c5279a7c40c9f7c159a0ebaeb6f67a3402494e1cbfd36d846091b4345"
+    },
+    {
       "path": "dados/canonico/eventos.json",
       "sha256": "2b6320c0de4a19d164b81db5aeba013f662e10aa8f93b93c5d311464a239d1e4"
     },

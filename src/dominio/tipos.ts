@@ -585,3 +585,54 @@ export interface EstadoContinuidade {
   assuncaoConcluida: boolean;
   pendencias: readonly PendenciaContinuidadeProposta[];
 }
+
+/* ============================================================================
+ * Parâmetros estruturados do cenário derivados das fontes canônicas no build
+ * ============================================================================ */
+
+/** Parâmetros contratuais de W1 derivados de cenario.json e obrigacoes_resumo.json. */
+export interface ParametrosAgua {
+  competencia: CompetenciaMensal;
+  ponto: PontoMedicao;
+  unidade: UnidadeVolume;
+  alertaInicioInclusivo: DiaCivil;
+  alertaFimExclusivo: DiaCivil;
+  alertaInicioInstante: Instante;
+  alertaFimInstante: Instante;
+  alertaDocumentoFonte: string;
+  alertaBase: string;
+  orcamentoDiarioNormalM3: M3;
+  orcamentoDiarioAlertaM3: M3;
+  faixaInferiorPct: number;
+  faixaSuperiorPct: number;
+}
+
+/** Parâmetros financeiros e de prazos de F1/G1 derivados de cenario.json e obrigacoes_resumo.json. */
+export interface ParametrosFinanceiro {
+  devidoCentavos: Centavos;
+  garantiaInicialCentavos: Centavos;
+  vencimentoAporte: Instante;
+  curaDiasUteis: number;
+  curaTermina: Instante;
+  recomposicaoDiasUteis: number;
+  horaLimiteLocal: '17:00:00';
+  offsetPadraoInverno: '-05:00';
+  instrumentoGarantia: string;
+  garantiaValidadeAte: DiaCivil;
+  pactoCustodiaRecursos: false;
+}
+
+/** Parâmetros de continuidade T1 derivados de cenario.json e obrigacoes_resumo.json. */
+export interface ParametrosContinuidade {
+  devedorAtorId: AtorId;
+  devedorNome: string;
+  compradorPretendidoAtorId: AtorId;
+}
+
+/** Conjunto consolidado de parâmetros do cenário compilado em src/gerado/parametros.ts. */
+export interface ParametrosCenario {
+  fuso: FusoOperacional;
+  agua: ParametrosAgua;
+  financeiro: ParametrosFinanceiro;
+  continuidade: ParametrosContinuidade;
+}

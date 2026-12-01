@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import { z } from 'zod';
-import type { Pacote, Evento } from '../src/dominio/tipos.ts';
+import type { Pacote, Evento, ParametrosCenario } from '../src/dominio/tipos.ts';
 import { raiz, seguro, json, sha256, serializar, gravar, entrada } from './lib/arquivos.mjs';
 import { sincronizar } from './insumos.mjs';
 
 const texto = z.string().min(1);
+const atorId = z.enum(['owner','operator','municipality','foundation','supplier','pacto','expert','bank','buyer','viewer']);
+const diaCivil = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const instante = z.iso.datetime({ offset: true }).refine(v => {
   const offset = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'longOffset'}).formatToParts(new Date(v)).find(p=>p.type==='timeZoneName')?.value;
   return offset?.replace('GMT','') === v.slice(-6);
@@ -12,6 +14,14 @@ const instante = z.iso.datetime({ offset: true }).refine(v => {
 const inteiro = z.number().int().safe();
 const positivo = inteiro.nonnegative();
 const monetario = z.number().finite().refine(v=>{try{centavos(v);return true;}catch{return false;}},'USD fora da precisão inteira de centavos');
+const obrigacoesSchema = z.object({
+  synthetic:z.literal(true),base:texto,timezone:z.literal('America/New_York'),moeda:texto,
+  F1:z.object({devedor:atorId,beneficiario:atorId,valor_usd:monetario,vencimento:instante,independe_de_W1:z.boolean(),notificacao:texto,cura_termina:instante}).strict(),
+  G1:z.object({instrumento:texto,titular:atorId,emissor:atorId,cobertura_inicial_usd:monetario,validade_ate:diaCivil,pedido_usd:monetario,honra:texto,confirmacao_credito:texto,recomposicao_usd:monetario,recomposicao_ate:instante,pacto_custodia_recursos:z.literal(false),exposicao_novo_pedido:texto}).strict(),
+  W1:z.object({fronteira:texto,mes:z.string().regex(/^\d{4}-\d{2}$/),alerta_inicio_inclusivo:diaCivil,alerta_fim_exclusivo:diaCivil,normal_m3_por_dia_do_bloco:positivo,alerta_m3_por_dia_do_bloco:positivo,apuracao:texto,envelope_didatico:texto,ausente:texto,plano:texto}).strict(),
+  T1:z.object({venda_anunciada:texto,devedor_atual:atorId,comprador_pretendido:atorId,assuncao_concluida:z.boolean(),recomposicao_atrasada_na_ultima_cena:z.boolean()}).strict(),
+  calendario:texto
+}).strict();
 const cenarioSchema = z.object({
   version:z.literal('2.0'),synthetic:z.literal(true),legal_validation:z.literal(false),production_software:z.literal(false),
   geography:z.object({country:texto,state:texto,county_reference:texto,municipality:texto,coordinates:z.null()}).strict(),
@@ -57,11 +67,30 @@ export function csv(conteudo:string):Record<string,string>[] {
 }
 function exigir(ok:unknown,msg:string):asserts ok {if(!ok)throw new Error(msg);}
 function unicos(ids:string[],nome:string){exigir(new Set(ids).size===ids.length,`${nome}: IDs duplicados`);}
+function contarDiasUteisEntre(inicioDia:string,fimDia:string):number {
+  const pi=inicioDia.split('-').map(Number);
+  const pf=fimDia.split('-').map(Number);
+  const ai=pi[0],mi=pi[1],di=pi[2],af=pf[0],mf=pf[1],df=pf[2];
+  if(ai===undefined || mi===undefined || di===undefined || af===undefined || mf===undefined || df===undefined) {
+    throw new Error(`Data civil inválida: ${inicioDia}..${fimDia}`);
+  }
+  let atual=Date.UTC(ai,mi-1,di);
+  const limite=Date.UTC(af,mf-1,df);
+  exigir(limite>atual,`Intervalo de prazo inválido: ${inicioDia}..${fimDia}`);
+  let dias=0;
+  while(atual<limite){
+    atual+=86_400_000;
+    const dow=new Date(atual).getUTCDay();
+    if(dow>=1 && dow<=5) dias++;
+  }
+  return dias;
+}
 export function compilar(base=raiz, verificar=false) {
   sincronizar(base,true);
   const entradas: {path:string;sha256:string}[]=[];
   const ler=(p:string)=>{const b=fs.readFileSync(seguro(base,`dados/canonico/${p}`));entradas.push({path:`dados/canonico/${p}`,sha256:sha256(b)});return b.toString('utf8');};
   const cenario=cenarioSchema.parse(JSON.parse(ler('cenario.json')));
+  const obrigacoes=obrigacoesSchema.parse(JSON.parse(ler('dados/obrigacoes_resumo.json')));
   const eventos=z.array(eventoSchema).length(16).parse(JSON.parse(ler('eventos.json')));
   const documentos=z.array(documentoSchema).length(23).parse(JSON.parse(ler('documentos_manifesto.json')));
   // O oráculo é validado no build e separado da saída de runtime.
@@ -124,6 +153,36 @@ export function compilar(base=raiz, verificar=false) {
   const hashConteudo=sha256(serializar(pacote));
   const saida=`// Gerado por ferramentas/compilar_dados.ts. Não editar.\nimport type { Pacote } from '../dominio/tipos';\nexport const pacote = ${JSON.stringify(pacote,null,2)} satisfies Pacote;\nexport const hashConteudo = '${hashConteudo}';\n`;
   gravar(seguro(base,'src/gerado/pacote.ts'),saida,{verificar});
+  exigir(obrigacoes.W1.alerta_inicio_inclusivo===cenario.alert.start_inclusive && obrigacoes.W1.alerta_fim_exclusivo===cenario.alert.end_exclusive,'Janela de alerta divergente entre cenario e obrigacoes');
+  const contribution=cenario.monetary.contribution;
+  const initialGuarantee=cenario.monetary.initial_guarantee;
+  if(contribution===undefined || initialGuarantee===undefined) throw new Error('Valores monetários base ausentes em cenario.monetary');
+  exigir(centavos(obrigacoes.F1.valor_usd)===centavos(contribution) && centavos(obrigacoes.G1.cobertura_inicial_usd)===centavos(initialGuarantee),'Valores F1/G1 divergentes entre cenario e obrigacoes');
+  exigir(obrigacoes.T1.devedor_atual===obrigacoes.F1.devedor && Boolean(cenario.actors[obrigacoes.T1.devedor_atual]) && Boolean(cenario.actors[obrigacoes.T1.comprador_pretendido]),'Atores de continuidade inválidos');
+  const faixaMatch=obrigacoes.W1.envelope_didatico.match(/\[(\d+\.\d+)\*V,\s*(\d+\.\d+)\*V\]/);
+  if(!faixaMatch || !faixaMatch[1] || !faixaMatch[2]) throw new Error('Envelope didático de W1 não reconhecido');
+  const faixaInferiorPct=centavos(faixaMatch[1]);
+  const faixaSuperiorPct=centavos(faixaMatch[2]);
+  exigir(faixaInferiorPct===98 && faixaSuperiorPct===102,'Faixa percentual de W1 divergente');
+  const offsetInverno=obrigacoes.F1.vencimento.slice(-6);
+  if(offsetInverno!=='-05:00') throw new Error('Offset padrão de vencimento incompatível');
+  exigir(obrigacoes.F1.vencimento.endsWith('T17:00:00-05:00') && obrigacoes.G1.recomposicao_ate.endsWith('T17:00:00-05:00'),'Hora limite de vencimento incompatível');
+  const alertaInicioInstante=instante.parse(`${cenario.alert.start_inclusive}T00:00:00${offsetInverno}`);
+  const alertaFimInstante=instante.parse(`${cenario.alert.end_exclusive}T00:00:00${offsetInverno}`);
+  const eventoNotificacao=eventos.find(e=>e.action==='issue_financial_notice');
+  const eventoHonra=eventos.find(e=>e.event_id===obrigacoes.G1.honra && e.action==='confirm_settlement');
+  if(!eventoNotificacao || !eventoHonra) throw new Error('Eventos de notificação/honra ausentes');
+  const curaDiasUteis=contarDiasUteisEntre(eventoNotificacao.recorded_at.slice(0,10),obrigacoes.F1.cura_termina.slice(0,10));
+  const recomposicaoDiasUteis=contarDiasUteisEntre(eventoHonra.recorded_at.slice(0,10),obrigacoes.G1.recomposicao_ate.slice(0,10));
+  const devedorNome=((cenario.actors[obrigacoes.T1.devedor_atual] ?? '').split(' — ')[0] ?? '').trim();
+  exigir(devedorNome.length>0,'Nome do devedor vazio');
+  const parametros:ParametrosCenario={
+    fuso:cenario.timezone,
+    agua:{competencia:obrigacoes.W1.mes,ponto:'UM-01',unidade:'m3',alertaInicioInclusivo:cenario.alert.start_inclusive,alertaFimExclusivo:cenario.alert.end_exclusive,alertaInicioInstante,alertaFimInstante,alertaDocumentoFonte:cenario.alert.source_document,alertaBase:cenario.alert.basis,orcamentoDiarioNormalM3:obrigacoes.W1.normal_m3_por_dia_do_bloco,orcamentoDiarioAlertaM3:obrigacoes.W1.alerta_m3_por_dia_do_bloco,faixaInferiorPct,faixaSuperiorPct},
+    financeiro:{devidoCentavos:centavos(obrigacoes.F1.valor_usd),garantiaInicialCentavos:centavos(obrigacoes.G1.cobertura_inicial_usd),vencimentoAporte:obrigacoes.F1.vencimento,curaDiasUteis,curaTermina:obrigacoes.F1.cura_termina,recomposicaoDiasUteis,horaLimiteLocal:'17:00:00',offsetPadraoInverno:offsetInverno,instrumentoGarantia:obrigacoes.G1.instrumento,garantiaValidadeAte:obrigacoes.G1.validade_ate,pactoCustodiaRecursos:obrigacoes.G1.pacto_custodia_recursos},
+    continuidade:{devedorAtorId:obrigacoes.T1.devedor_atual,devedorNome,compradorPretendidoAtorId:obrigacoes.T1.comprador_pretendido}
+  };
+  gravar(seguro(base,'src/gerado/parametros.ts'),`// Gerado por ferramentas/compilar_dados.ts. Não editar.\nimport type { ParametrosCenario } from '../dominio/tipos';\nexport const parametros = ${JSON.stringify(parametros,null,2)} satisfies ParametrosCenario;\n`,{verificar});
   // O shell importa somente identificação, E00 e D01, sem montar o conjunto futuro no DOM.
   const doc=porDoc.get('D01')!;
   const abertura={acordo:pacote.id,versao:pacote.versao,instante:eventos[0].recorded_at,fuso:pacote.fuso,hash:hashConteudo,documento:pacote.documentos.find(d=>d.id==='D01')!};
@@ -132,6 +191,6 @@ export function compilar(base=raiz, verificar=false) {
   gravar(seguro(base,'src/gerado/documento-abertura.ts'),`// Extrato intacto seguido de metadados identificados; origem por hash no manifesto.\nexport default ${JSON.stringify(conteudos.get('D01')!+tabela)};\n`,{verificar});
   const manifesto={schema:1,cenario:cenario.agreement_id,versao:cenario.version,hashConteudo,entradas,versoesFerramentas:json(seguro(base,'package.json')).devDependencies,capitulos:{origem:'cenario.json scenes S1–S5; roteiro §4; design/branding/DESIGN.md §5',ordem:'índice zero do array canônico'},oraculo:{origem:'estados_esperados.json',uso:'verificação de pacote; ausente da saída de runtime'},selecoes:{leituras:'leituras_completas.csv; disponibilidade por registro; parciais/tardia são exportações redundantes e não são somadas'}};
   gravar(seguro(base,'src/gerado/manifesto-build.json'),serializar(manifesto),{verificar});
-  return {pacote,hashConteudo,manifesto};
+  return {pacote,hashConteudo,manifesto,parametros};
 }
 if(entrada(import.meta.url)){const r=compilar(raiz,process.argv.includes('--verificar'));console.log(`Pacote ${r.pacote.id} validado: 16 eventos, 16 referências de estado, 23 documentos; hash ${r.hashConteudo}`);}
