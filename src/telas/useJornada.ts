@@ -16,6 +16,7 @@ import {
 import type { Capitulo, EstadoNavegacao } from '../replay/navegacao';
 import { textos } from '../textos/pt-BR';
 import type { AvisoUrlJornada, EtapaJornada, PassoFala } from '../textos/pt-BR';
+import type { EvidenciaPassoItem } from '../ui/EvidenciasPasso';
 
 export type TelaJornada = 'inicio' | 'evento' | 'conclusao';
 export type DestaquePalco = 'campus' | 'um01' | 'acordo';
@@ -31,8 +32,20 @@ interface LeituraUrlJornada {
   readonly aviso: AvisoUrlJornada | null;
 }
 
+interface EstadoVisorAberto {
+  readonly documentoId: string;
+  readonly visita: number;
+  readonly chave: number;
+}
+
+type DocumentoPacote = (typeof pacote.documentos)[number];
+
 const eventosPorId: ReadonlyMap<string, Evento> = new Map(
   pacote.eventos.map((evento) => [evento.id, evento]),
+);
+
+const documentosPorId: ReadonlyMap<string, DocumentoPacote> = new Map(
+  pacote.documentos.map((documento) => [documento.id, documento]),
 );
 
 const indicesPorEvento: ReadonlyMap<string, number> = new Map(
@@ -107,6 +120,38 @@ function obterNomeAtor(ator: string): string {
   }
   const atoresPacote: Readonly<Record<string, string>> = pacote.atores;
   return atoresPacote[ator] ?? ator;
+}
+
+function montarEvidenciasPasso(
+  evento: Evento | null,
+  projecao: ProjecaoCaso | null,
+): readonly EvidenciaPassoItem[] {
+  if (evento === null || projecao === null) {
+    return [];
+  }
+
+  const disponiveis = new Set<string>(projecao.available_documents);
+  const lista: EvidenciaPassoItem[] = [];
+
+  for (const docId of evento.documentos) {
+    if (!disponiveis.has(docId)) {
+      continue;
+    }
+    const meta = documentosPorId.get(docId);
+    if (meta === undefined) {
+      continue;
+    }
+    lista.push({
+      id: meta.id,
+      titulo: meta.titulo,
+      emissor: obterNomeAtor(meta.emissor),
+      disponivelEm: meta.disponivelEm,
+      sha256: meta.sha256,
+      sintetico: meta.sintetico,
+    });
+  }
+
+  return lista;
 }
 
 function obterFala(posicao: PosicaoJornada): string {
@@ -253,10 +298,16 @@ export interface ResultadoJornada {
   readonly idVisita: number;
   readonly avisoUrl: AvisoUrlJornada | null;
   readonly anuncioPasso: string;
+  readonly versaoCenario: string;
+  readonly evidenciasPasso: readonly EvidenciaPassoItem[];
+  readonly documentoVisor: EvidenciaPassoItem | null;
+  readonly chaveVisor: number;
   readonly avancar: () => void;
   readonly voltar: () => void;
   readonly reiniciar: () => void;
   readonly irParaEtapa: (destino: EtapaJornada) => void;
+  readonly abrirDocumentoVisor: (documentoId: string) => void;
+  readonly fecharDocumentoVisor: () => void;
 }
 
 export function useJornada(): ResultadoJornada {
@@ -271,9 +322,15 @@ export function useJornada(): ResultadoJornada {
   );
   const [anuncioPasso, setAnuncioPasso] = useState<string>('');
   const [idVisita, setIdVisita] = useState<number>(0);
+  const [visorAberto, setVisorAberto] = useState<EstadoVisorAberto | null>(
+    null,
+  );
 
   const posicaoRef = useRef<PosicaoJornada>(posicao);
   const maiorEtapaRef = useRef<EtapaJornada>(maiorEtapaVisitada);
+  const idVisitaRef = useRef<number>(idVisita);
+  const chaveVisorRef = useRef<number>(0);
+  const visorAbertoRef = useRef<boolean>(false);
 
   useEffect(() => {
     posicaoRef.current = posicao;
@@ -282,6 +339,10 @@ export function useJornada(): ResultadoJornada {
   useEffect(() => {
     maiorEtapaRef.current = maiorEtapaVisitada;
   }, [maiorEtapaVisitada]);
+
+  useEffect(() => {
+    idVisitaRef.current = idVisita;
+  }, [idVisita]);
 
   // Quando a URL inicial gerou aviso, reescreve a barra de endereço com a URL canônica.
   useEffect(() => {
@@ -312,20 +373,55 @@ export function useJornada(): ResultadoJornada {
           ? novaEtapa
           : maiorEtapaRef.current;
 
+      const proximaVisita = idVisitaRef.current + 1;
       posicaoRef.current = proxima;
       maiorEtapaRef.current = proximaMaior;
+      idVisitaRef.current = proximaVisita;
+      visorAbertoRef.current = false;
 
       setPosicao(proxima);
       setMaiorEtapaVisitada(proximaMaior);
       setAvisoUrl(null);
       setAnuncioPasso(montarAnuncioPasso(proxima));
-      setIdVisita((atual) => atual + 1);
+      setIdVisita(proximaVisita);
+      setVisorAberto(null);
 
       const buscaCanonica = escreverUrlJornada(proxima);
       window.history.pushState(null, '', buscaCanonica);
     },
     [],
   );
+
+  const abrirDocumentoVisor = useCallback((documentoId: string) => {
+    const atual = posicaoRef.current;
+    if (atual.tela !== 'evento') {
+      return;
+    }
+    const evento = obterEvento(atual.replay.evento);
+    if (!evento.documentos.includes(documentoId)) {
+      return;
+    }
+    const projecaoAtual = projecaoDoCursor(atual.replay);
+    if (!projecaoAtual.available_documents.includes(documentoId)) {
+      return;
+    }
+    if (!documentosPorId.has(documentoId)) {
+      return;
+    }
+
+    chaveVisorRef.current += 1;
+    visorAbertoRef.current = true;
+    setVisorAberto({
+      documentoId,
+      visita: idVisitaRef.current,
+      chave: chaveVisorRef.current,
+    });
+  }, []);
+
+  const fecharDocumentoVisor = useCallback(() => {
+    visorAbertoRef.current = false;
+    setVisorAberto(null);
+  }, []);
 
   const avancar = useCallback(() => {
     const atual = posicaoRef.current;
@@ -423,7 +519,11 @@ export function useJornada(): ResultadoJornada {
       setAvisoUrl(leitura.aviso);
 
       if (mudou) {
-        setIdVisita((atual) => atual + 1);
+        const proximaVisita = idVisitaRef.current + 1;
+        idVisitaRef.current = proximaVisita;
+        visorAbertoRef.current = false;
+        setIdVisita(proximaVisita);
+        setVisorAberto(null);
       }
 
       if (leitura.aviso !== null) {
@@ -453,7 +553,7 @@ export function useJornada(): ResultadoJornada {
   // Atalhos de teclado no documento com as exclusões do contrato.
   useEffect(() => {
     const aoKeyDown = (evento: KeyboardEvent): void => {
-      if (alvoExcluidoDeAtalho(evento.target)) {
+      if (visorAbertoRef.current || alvoExcluidoDeAtalho(evento.target)) {
         return;
       }
       const acao = acaoDaTecla(evento);
@@ -506,6 +606,22 @@ export function useJornada(): ResultadoJornada {
       ? (posicao.replay.evento as EventoId)
       : posicao.tela;
 
+  const evidenciasPasso = montarEvidenciasPasso(eventoAtual, projecao);
+  const documentoVisor =
+    posicao.tela === 'evento' &&
+    visorAberto !== null &&
+    visorAberto.visita === idVisita &&
+    projecao !== null &&
+    projecao.available_documents.includes(visorAberto.documentoId)
+      ? (evidenciasPasso.find((doc) => doc.id === visorAberto.documentoId) ??
+        null)
+      : null;
+  const chaveVisor = visorAberto?.chave ?? 0;
+
+  useEffect(() => {
+    visorAbertoRef.current = documentoVisor !== null;
+  }, [documentoVisor]);
+
   return {
     tela: posicao.tela,
     etapa,
@@ -525,9 +641,15 @@ export function useJornada(): ResultadoJornada {
     idVisita,
     avisoUrl,
     anuncioPasso,
+    versaoCenario,
+    evidenciasPasso,
+    documentoVisor,
+    chaveVisor,
     avancar,
     voltar,
     reiniciar,
     irParaEtapa,
+    abrirDocumentoVisor,
+    fecharDocumentoVisor,
   };
 }

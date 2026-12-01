@@ -159,3 +159,5 @@
 {"origem":"adapter","runId":"T-017-0ea386f5-c14a-4528-a19e-d3c57c853d7e","tarefa":"T-017","papel":"usabilidade","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":290148}
 {"origem":"setup","id":"BOOT-completo-b927edce-fdcc-4136-b85f-e388eae02006","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"adapter","runId":"T-017-R-935f815e-a011-446c-805b-424dd4e02725","tarefa":"T-017-R","papel":"revisor-claude","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":165501}
+{"origem":"adapter","runId":"T-018-7ba44c8b-f2a8-4d31-9fd2-00cd6056c263","tarefa":"T-018","papel":"interface","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":306091}
+{"origem":"setup","id":"BOOT-completo-dbda9faa-1091-43c4-95e1-3b52fbf7047d","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}

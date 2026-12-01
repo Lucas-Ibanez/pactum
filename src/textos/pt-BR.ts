@@ -242,6 +242,24 @@ export const textos = {
   falha:
     'Não foi possível carregar o extrato. Feche o detalhe e tente novamente.',
 
+  evidencias: {
+    tituloSecao: 'Evidências deste passo',
+    abrirPrefixo: 'Abrir',
+    abrirDocumento: (id: string, titulo: string): string =>
+      `Abrir ${id} — ${titulo}`,
+    disponivelDesde: (instante: string): string =>
+      `Disponível desde ${instante}`,
+    tituloVisor: (id: string, titulo: string): string => `${id} — ${titulo}`,
+    emissorPrefixo: 'Emissor:',
+    disponivelDesdeCabecalhoPrefixo: 'Disponível desde:',
+    versaoCenarioPrefixo: 'Versão do cenário:',
+    carregando: 'Carregando o documento…',
+    falha: 'Não foi possível carregar o documento. Feche e tente novamente.',
+    fechar: 'Fechar documento',
+    tabelaRegiao: 'Tabela do documento',
+    tabelaLegenda: 'Tabela do documento',
+  },
+
   campusCena: {
     titulo: 'Mapa esquemático do campus',
     legenda: 'Representação esquemática',

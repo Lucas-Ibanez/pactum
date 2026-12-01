@@ -1,0 +1,164 @@
+import { useEffect, useState } from 'react';
+import { Dialog } from '@base-ui/react/dialog';
+import { AlertCircle, Info } from 'lucide-react';
+import { carregarDocumento } from '../gerado/documentos/index';
+import { textos } from '../textos/pt-BR';
+import DocumentoMarkdown from './DocumentoMarkdown';
+import type { EvidenciaPassoItem } from './EvidenciasPasso';
+import { formatarInstante } from './formatos';
+
+type EstadoCarga =
+  | { readonly status: 'pronto'; readonly chave: number; readonly conteudo: string }
+  | { readonly status: 'erro'; readonly chave: number };
+
+export interface VisorDocumentoProps {
+  readonly documento: EvidenciaPassoItem | null;
+  readonly chaveAbertura: number;
+  readonly versaoCenario: string;
+  readonly onFechar: () => void;
+}
+
+export default function VisorDocumento({
+  documento,
+  chaveAbertura,
+  versaoCenario,
+  onFechar,
+}: VisorDocumentoProps) {
+  const [carga, setCarga] = useState<EstadoCarga | null>(null);
+
+  const documentoId = documento?.id ?? null;
+
+  useEffect(() => {
+    if (documentoId === null) {
+      return;
+    }
+
+    let cancelado = false;
+    const carregador = carregarDocumento[documentoId];
+
+    const promessa =
+      carregador !== undefined
+        ? carregador()
+        : Promise.reject(new Error(`Documento indisponível: ${documentoId}`));
+
+    promessa
+      .then((modulo) => {
+        if (!cancelado) {
+          setCarga({
+            status: 'pronto',
+            chave: chaveAbertura,
+            conteudo: modulo.default,
+          });
+        }
+      })
+      .catch(() => {
+        if (!cancelado) {
+          setCarga({ status: 'erro', chave: chaveAbertura });
+        }
+      });
+
+    return () => {
+      cancelado = true;
+    };
+  }, [documentoId, chaveAbertura]);
+
+  const aberto = documento !== null;
+  const cargaAtual =
+    aberto && carga !== null && carga.chave === chaveAbertura ? carga : null;
+
+  const tituloVisor =
+    documento !== null
+      ? textos.evidencias.tituloVisor(documento.id, documento.titulo)
+      : '';
+  const disponibilidadeFormatada =
+    documento !== null ? formatarInstante(documento.disponivelEm) : '';
+  const hashCurto = documento !== null ? documento.sha256.slice(0, 12) : '';
+
+  return (
+    <Dialog.Root
+      open={aberto}
+      onOpenChange={(proximoAberto) => {
+        if (!proximoAberto) {
+          onFechar();
+        }
+      }}
+    >
+      <Dialog.Portal>
+        <Dialog.Backdrop className="fundo-detalhe" />
+        <Dialog.Popup className="detalhe visor-documento">
+          {documento !== null && (
+            <>
+              <header className="titulo-detalhe">
+                <div className="visor-cabecalho-titulo">
+                  <span className="selo-estado selo-neutral selo-sintetico">
+                    <Info
+                      aria-hidden="true"
+                      focusable="false"
+                      size={15}
+                      strokeWidth={1.75}
+                      className="selo-icone"
+                    />
+                    <span>{textos.sintetico}</span>
+                  </span>
+                  <Dialog.Title>{tituloVisor}</Dialog.Title>
+                </div>
+                <Dialog.Close className="botao secundario">
+                  {textos.evidencias.fechar}
+                </Dialog.Close>
+              </header>
+
+              <div className="visor-metadados">
+                <p className="visor-meta-linha">
+                  <span className="visor-meta-rotulo">
+                    {textos.evidencias.emissorPrefixo}
+                  </span>{' '}
+                  <span>{documento.emissor}</span>
+                </p>
+                <p className="visor-meta-linha valor-numerico">
+                  <span className="visor-meta-rotulo">
+                    {textos.evidencias.disponivelDesdeCabecalhoPrefixo}
+                  </span>{' '}
+                  <span>{disponibilidadeFormatada}</span>
+                </p>
+                <p className="visor-meta-linha valor-numerico">
+                  <span className="visor-meta-rotulo">
+                    {textos.evidencias.versaoCenarioPrefixo}
+                  </span>{' '}
+                  <span>{versaoCenario}</span>
+                  {' · '}
+                  <span className="referencia">{hashCurto}</span>
+                </p>
+              </div>
+
+              {cargaAtual === null && (
+                <p role="status" className="visor-estado">
+                  {textos.evidencias.carregando}
+                </p>
+              )}
+
+              {cargaAtual?.status === 'erro' && (
+                <div role="alert" className="visor-estado visor-erro">
+                  <AlertCircle
+                    aria-hidden="true"
+                    focusable="false"
+                    size={18}
+                    strokeWidth={1.75}
+                    className="visor-erro-icone"
+                  />
+                  <span>{textos.evidencias.falha}</span>
+                </div>
+              )}
+
+              {cargaAtual?.status === 'pronto' && (
+                <DocumentoMarkdown
+                  conteudo={cargaAtual.conteudo}
+                  rotuloArtigo={tituloVisor}
+                />
+              )}
+            </>
+          )}
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

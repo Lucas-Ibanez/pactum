@@ -1187,6 +1187,198 @@ p {
   overflow: auto;
 }
 
+/* Evidências deste passo (etapas 2 a 6) */
+.evidencias-passo {
+  flex-shrink: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  padding: var(--p-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-3);
+  min-width: 0;
+}
+
+.evidencias-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-2);
+}
+
+.evidencia-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-1);
+  min-width: 0;
+}
+
+.evidencia-botao {
+  width: 100%;
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--p-space-2);
+  padding: var(--p-space-2) var(--p-space-3);
+  text-align: left;
+  background: var(--p-surface);
+  color: var(--p-text);
+  border: 1px solid var(--p-control-border);
+  border-radius: var(--p-radius-sm);
+  font-size: var(--p-type-table-size);
+  line-height: var(--p-type-table-line);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--p-duration-standard) var(--p-ease-standard),
+    border-color var(--p-duration-standard) var(--p-ease-standard),
+    color var(--p-duration-standard) var(--p-ease-standard);
+}
+
+.evidencia-botao:hover {
+  background: var(--p-surface-subtle);
+  border-color: var(--p-primary);
+}
+
+.evidencia-botao:active {
+  background: var(--p-selection);
+  border-color: var(--p-primary);
+  color: var(--p-selection-text);
+}
+
+.evidencia-icone {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--p-primary);
+}
+
+.evidencia-botao-texto {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.evidencia-titulo {
+  font-weight: 500;
+}
+
+.evidencia-disponibilidade {
+  font-size: var(--p-type-meta-size);
+  line-height: var(--p-type-meta-line);
+  color: var(--p-text-muted);
+  padding-left: var(--p-space-1);
+}
+
+/* Visor de evidências */
+.visor-cabecalho-titulo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--p-space-2);
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.selo-sintetico {
+  border: 1px solid var(--p-border);
+}
+
+.visor-metadados {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-1);
+  padding: var(--p-space-3) var(--p-space-4);
+  border-radius: var(--p-radius-sm);
+  background: var(--p-canvas);
+  border: 1px solid var(--p-border);
+}
+
+.visor-meta-linha {
+  font-size: var(--p-type-table-size);
+  line-height: var(--p-type-table-line);
+  color: var(--p-text);
+  overflow-wrap: anywhere;
+}
+
+.visor-meta-rotulo {
+  font-weight: 600;
+  color: var(--p-text-muted);
+}
+
+.visor-estado {
+  margin-top: var(--p-space-5);
+  font-size: var(--p-type-table-size);
+  line-height: var(--p-type-table-line);
+  color: var(--p-text-muted);
+}
+
+.visor-erro {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--p-space-2);
+  padding: var(--p-space-3) var(--p-space-4);
+  border-radius: var(--p-radius-sm);
+  background: var(--p-danger-bg);
+  color: var(--p-danger-text);
+  border: 1px solid var(--p-danger-text);
+  font-weight: 500;
+}
+
+.visor-erro-icone {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.documento ul,
+.documento ol {
+  margin: var(--p-space-3) 0;
+  padding-left: var(--p-space-6);
+}
+
+.documento li {
+  margin: var(--p-space-1) 0;
+}
+
+.documento code {
+  font-family:var(--p-font-mono);
+  font-size: var(--p-type-table-size);
+  background: var(--p-surface-subtle);
+  padding: 1px 4px;
+  border-radius: var(--p-radius-xs);
+}
+
+.documento pre {
+  overflow-x: auto;
+  padding: var(--p-space-3);
+  background: var(--p-canvas);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-sm);
+}
+
+.documento pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.documento blockquote {
+  margin: var(--p-space-4) 0;
+  padding: var(--p-space-2) var(--p-space-4);
+  border-left: 3px solid var(--p-primary);
+  background: var(--p-canvas);
+}
+
+.documento hr {
+  border: 0;
+  border-top: 1px solid var(--p-border);
+  margin: var(--p-space-5) 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

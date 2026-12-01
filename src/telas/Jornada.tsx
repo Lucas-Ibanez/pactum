@@ -6,9 +6,11 @@ import Cabecalho from '../ui/Cabecalho';
 import CartaoAcordo from '../ui/CartaoAcordo';
 import CartoesAssunto from '../ui/CartoesAssunto';
 import ControlesHistoria from '../ui/ControlesHistoria';
+import EvidenciasPasso from '../ui/EvidenciasPasso';
 import { formatarInstante } from '../ui/formatos';
 import GuiaAnalista from '../ui/GuiaAnalista';
 import ProgressoJornada from '../ui/ProgressoJornada';
+import VisorDocumento from '../ui/VisorDocumento';
 import { useJornada } from './useJornada';
 
 export default function Jornada() {
@@ -30,10 +32,16 @@ export default function Jornada() {
     idVisita,
     avisoUrl,
     anuncioPasso,
+    versaoCenario,
+    evidenciasPasso,
+    documentoVisor,
+    chaveVisor,
     avancar,
     voltar,
     reiniciar,
     irParaEtapa,
+    abrirDocumentoVisor,
+    fecharDocumentoVisor,
   } = useJornada();
 
   const [acordoAbertoNaVisita, setAcordoAbertoNaVisita] = useState<
@@ -41,6 +49,8 @@ export default function Jornada() {
   >(null);
   const acionadorAcordoRef = useRef<HTMLButtonElement | null>(null);
   const acordoEstavaAbertoRef = useRef(false);
+  const acionadorVisorRef = useRef<HTMLButtonElement | null>(null);
+  const visitaVisorAbertoRef = useRef<number | null>(null);
   const colunaNarrativaRef = useRef<HTMLDivElement | null>(null);
 
   const abrirAcordo = useCallback(
@@ -58,8 +68,17 @@ export default function Jornada() {
     [idVisita],
   );
 
+  const abrirEvidencia = useCallback(
+    (documentoId: string, acionador: HTMLButtonElement) => {
+      acionadorVisorRef.current = acionador;
+      abrirDocumentoVisor(documentoId);
+    },
+    [abrirDocumentoVisor],
+  );
+
   const dialogoAcordoAberto =
     tela === 'inicio' && acordoAbertoNaVisita === idVisita;
+  const dialogoVisorAberto = documentoVisor !== null;
 
   // Garante retorno do foco ao botão "Ler o acordo" ao fechar o diálogo D01 na etapa 1.
   useEffect(() => {
@@ -78,6 +97,24 @@ export default function Jornada() {
       }
     }
   }, [dialogoAcordoAberto, tela]);
+
+  // Garante retorno do foco ao botão que abriu o visor ao fechar no mesmo passo.
+  useEffect(() => {
+    const visitaAnterior = visitaVisorAbertoRef.current;
+    visitaVisorAbertoRef.current = dialogoVisorAberto ? idVisita : null;
+
+    if (visitaAnterior === idVisita && !dialogoVisorAberto) {
+      const alvo = acionadorVisorRef.current;
+      if (alvo !== null && alvo.isConnected) {
+        alvo.focus();
+        queueMicrotask(() => {
+          if (alvo.isConnected && document.activeElement !== alvo) {
+            alvo.focus();
+          }
+        });
+      }
+    }
+  }, [dialogoVisorAberto, idVisita]);
 
   // Volta a rolagem contida da coluna direita ao topo a cada mudança de passo.
   useEffect(() => {
@@ -167,6 +204,17 @@ export default function Jornada() {
             )}
 
             <CartoesAssunto assuntos={assuntosVisiveis} projecao={projecao} />
+
+            {tela === 'evento' &&
+              eventoAtual !== null &&
+              evidenciasPasso.length > 0 && (
+                <EvidenciasPasso
+                  eventoId={eventoAtual.id}
+                  evidencias={evidenciasPasso}
+                  documentoAbertoId={documentoVisor?.id ?? null}
+                  onAbrirDocumento={abrirEvidencia}
+                />
+              )}
           </div>
         </div>
 
@@ -183,6 +231,15 @@ export default function Jornada() {
           <CartaoAcordo
             aberto={dialogoAcordoAberto}
             onAlterarAberto={alterarAcordoAberto}
+          />
+        )}
+
+        {tela === 'evento' && (
+          <VisorDocumento
+            documento={documentoVisor}
+            chaveAbertura={chaveVisor}
+            versaoCenario={versaoCenario}
+            onFechar={fecharDocumentoVisor}
           />
         )}
       </main>
