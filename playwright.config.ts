@@ -3,6 +3,8 @@ export default defineConfig({
   testDir: './e2e',
   fullyParallel: false,
   retries: 0,
+  // E2E-TEMPO (01/12/2026, Lucas): 90 s por teste; os testes longos da jornada passam de 30 s com a máquina carregada.
+  timeout: 90_000,
   reporter: [['list'], ['json', { outputFile: 'test-results/e2e.json' }]],
   use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure' },
   projects: [
