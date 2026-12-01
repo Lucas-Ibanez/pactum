@@ -3,41 +3,82 @@ import fs from 'node:fs';
 import { seguro, raiz, json } from '../lib/arquivos.mjs';
 
 const modelo=(nome,provedor,idCli)=>({nome,provedor,idCli,status:'a_validar'});
-// IDs do Claude Code: só o orquestrador (sessão do painel, assinatura Claude).
+// IDs do Claude Code (assinatura Claude): o orquestrador e, só na predefinição 3, o revisor nativo.
 const opus=modelo('Claude Opus 5.5','anthropic','claude-opus-5-5');
 const sonnet=modelo('Claude Sonnet 5.5','anthropic','claude-sonnet-5-5');
 // IDs do catálogo agy (`agy models`): Claude servido pela assinatura Google (ARQ-04).
 const opusAgy=modelo('Claude Opus 5.5','anthropic','claude-opus-5-5-high');
 const sonnetAgy=modelo('Claude Sonnet 5.5','anthropic','claude-sonnet-5-5-high');
 const neon=modelo('Gemini 4 Neon','google','gemini-4-neon-high');
+const hydrogen=modelo('Gemini 4 Hydrogen','google','gemini-4-hydrogen-low');
 const carbon=modelo('Gemini 4 Carbon','google','gemini-4-carbon-high');
-// Decisão ARQ-01 do Lucas (30/11/2026): somente Claude e Gemini. Frontend, interface e
-// responsividade são Claude; as demais trilhas são Gemini. Nenhum papel usa OpenAI/Codex.
-// Decisão ARQ-04 do Lucas (01/12/2026): só o orquestrador consome a assinatura Claude
-// (executor claude). Todos os outros papéis, inclusive os de modelo Claude, rodam pelo agy
-// e consomem as cotas da assinatura Google.
+const argon=modelo('Gemini 4 Argon','google','gemini-4-argon-high');
+// Decisão ARQ-01 do Lucas (30/11/2026): somente Claude e Gemini; nenhum papel usa OpenAI/Codex.
+// Decisão ARQ-05 do Lucas (01/12/2026): três predefinições de cotas, trocadas por
+// `node ferramentas/agentes/predefinicao.mjs --ativar <1|2|3>`. O orquestrador fica sempre na
+// assinatura Claude. Escopos, skills, esforço e trilhas são iguais nas três; muda só o
+// executor e o modelo de cada papel. Os nomes de papel (revisor-claude, juiz-gemini) são IDs
+// históricos e não indicam o provedor vigente.
 export const provedoresPermitidos=['anthropic','google'];
 export const executoresPermitidos=['claude','agy'];
-export const papeisNativos=['orquestrador'];
-export const trilhasClaude=['interface','usabilidade'];
-export const matriz={
-  orquestrador:{executor:'claude',modeloPrincipal:opus,reservas:[sonnet],esforco:'high',escrita:['orquestracao/','processo/registro-ia.md'],skills:['contrato-de-tarefa','registro-ia']},
-  batedor:{executor:'agy',modeloPrincipal:modelo('Gemini 4 Hydrogen','google','gemini-4-hydrogen-low'),reservas:[neon],esforco:'low',escrita:[],skills:[]},
-  dominio:{executor:'agy',modeloPrincipal:neon,reservas:[carbon,modelo('Gemini 4 Argon','google','gemini-4-argon-high')],esforco:'high',escrita:['src/dominio/','src/replay/','ferramentas/compilar_dados.ts','ferramentas/gerar_propostas.ts'],skills:['regras-do-dominio','vazamento-temporal']},
-  oraculo:{executor:'agy',modeloPrincipal:neon,reservas:[carbon,modelo('Gemini 4 Argon','google','gemini-4-argon-high')],esforco:'high',escrita:['testes/'],skills:['oraculo-independente','regras-do-dominio','vazamento-temporal']},
-  interface:{executor:'agy',modeloPrincipal:sonnetAgy,reservas:[opusAgy],esforco:'high',escrita:['src/telas/','src/ui/','src/cena/','src/textos/','src/estilos/app.css'],skills:['marca-pactum','interface-pactum','cena-isometrica','vazamento-temporal','shadcn','frontend-design','motion-design','vercel-react-view-transitions','vercel-composition-patterns','apple-design']},
-  usabilidade:{executor:'agy',modeloPrincipal:sonnetAgy,reservas:[opusAgy],esforco:'high',escrita:['e2e/'],skills:['marca-pactum','acessibilidade-e2e','vazamento-temporal','web-design-guidelines','apple-design','motion-design']},
-  plataforma:{executor:'agy',modeloPrincipal:neon,reservas:[carbon],esforco:'high',escrita:['.github/workflows/','wrangler.jsonc','vite.config.ts','package.json:scripts','README.md','ferramentas/varredura.ts','ferramentas/gerar_tokens.ts'],skills:['seguranca-e-deploy']},
-  'revisor-claude':{executor:'agy',modeloPrincipal:opusAgy,reservas:[sonnetAgy],esforco:'high',escrita:[],skills:['veredito','regras-do-dominio','marca-pactum','web-design-guidelines']},
-  'juiz-gemini':{executor:'agy',modeloPrincipal:neon,reservas:[carbon],esforco:'high',escrita:[],skills:['veredito']}
+const papeisBase={
+  batedor:{esforco:'low',escrita:[],skills:[]},
+  dominio:{esforco:'high',escrita:['src/dominio/','src/replay/','ferramentas/compilar_dados.ts','ferramentas/gerar_propostas.ts'],skills:['regras-do-dominio','vazamento-temporal']},
+  oraculo:{esforco:'high',escrita:['testes/'],skills:['oraculo-independente','regras-do-dominio','vazamento-temporal']},
+  interface:{esforco:'high',escrita:['src/telas/','src/ui/','src/cena/','src/textos/','src/estilos/app.css'],skills:['marca-pactum','interface-pactum','cena-isometrica','vazamento-temporal','shadcn','frontend-design','motion-design','vercel-react-view-transitions','vercel-composition-patterns','apple-design']},
+  usabilidade:{esforco:'high',escrita:['e2e/'],skills:['marca-pactum','acessibilidade-e2e','vazamento-temporal','web-design-guidelines','apple-design','motion-design']},
+  plataforma:{esforco:'high',escrita:['.github/workflows/','wrangler.jsonc','vite.config.ts','package.json:scripts','README.md','ferramentas/varredura.ts','ferramentas/gerar_tokens.ts'],skills:['seguranca-e-deploy']},
+  'revisor-claude':{esforco:'high',escrita:[],skills:['veredito','regras-do-dominio','marca-pactum','web-design-guidelines']},
+  'juiz-gemini':{esforco:'high',escrita:[],skills:['veredito']}
 };
-// Toda trilha: executor → revisor Claude → juiz Gemini. Assim cada entrega tem ao menos um
-// verificador de provedor diferente do executor.
+const agy=(modeloPrincipal,reservas)=>({executor:'agy',modeloPrincipal,reservas});
+const geminiComum={batedor:agy(hydrogen,[neon]),dominio:agy(neon,[carbon,argon]),oraculo:agy(neon,[carbon,argon]),plataforma:agy(neon,[carbon]),'juiz-gemini':agy(neon,[carbon])};
+export const predefinicoes=Object.freeze({
+  gemini:{numero:1,titulo:'Todos os agentes com Gemini pelas cotas da assinatura Google; orquestrador na assinatura Claude',
+    verificadorDeOutroProvedor:false,
+    papeis:{...geminiComum,interface:agy(neon,[carbon]),usabilidade:agy(neon,[carbon]),'revisor-claude':agy(neon,[carbon])}},
+  google:{numero:2,titulo:'Agentes com Gemini ou Claude pelas cotas da assinatura Google (agy); orquestrador na assinatura Claude',
+    verificadorDeOutroProvedor:true,
+    papeis:{...geminiComum,interface:agy(sonnetAgy,[opusAgy]),usabilidade:agy(sonnetAgy,[opusAgy]),'revisor-claude':agy(opusAgy,[sonnetAgy])}},
+  ambas:{numero:3,titulo:'Agentes com Gemini e Claude nas duas assinaturas: interface e usabilidade com Claude pela Google (agy), revisor Claude nativo pela assinatura Claude',
+    verificadorDeOutroProvedor:true,
+    papeis:{...geminiComum,interface:agy(sonnetAgy,[opusAgy]),usabilidade:agy(sonnetAgy,[opusAgy]),'revisor-claude':{executor:'claude',modeloPrincipal:opus,reservas:[sonnet]}}}
+});
+export const arquivoPredefinicao='orquestracao/predefinicao.json';
+export function resolverPredefinicao(valor){
+  const nome=Object.keys(predefinicoes).find(n=>n===String(valor)||String(predefinicoes[n].numero)===String(valor));
+  if(!nome)throw new Error(`Predefinição desconhecida: ${valor}. Use 1 (gemini), 2 (google) ou 3 (ambas)`);
+  return nome;
+}
+export function lerPredefinicao(base=raiz){
+  const ativa=json(seguro(base,arquivoPredefinicao)).ativa;
+  if(!Object.hasOwn(predefinicoes,ativa))throw new Error(`Predefinição ativa inválida em ${arquivoPredefinicao}: ${ativa}`);
+  return ativa;
+}
+export function montarMatriz(nome){
+  const p=predefinicoes[nome];
+  if(!p)throw new Error(`Predefinição desconhecida: ${nome}`);
+  return {
+    orquestrador:{executor:'claude',modeloPrincipal:opus,reservas:[sonnet],esforco:'high',escrita:['orquestracao/','processo/registro-ia.md'],skills:['contrato-de-tarefa','registro-ia']},
+    ...Object.fromEntries(Object.entries(papeisBase).map(([papel,b])=>[papel,{...p.papeis[papel],...b}]))
+  };
+}
+export const predefinicaoAtiva=lerPredefinicao();
+export const matriz=montarMatriz(predefinicaoAtiva);
+// Papéis que rodam no Claude Code (assinatura Claude). Fora o orquestrador, só subagentes
+// somente leitura, e só quando a predefinição ativa os declara (predefinição 3).
+export const papeisNativosDe=m=>Object.entries(m).filter(([,p])=>p.executor==='claude').map(([n])=>n);
+export const papeisNativos=papeisNativosDe(matriz);
+// Decisão do hook do painel para a ferramenta Agent: só subagente nativo da predefinição ativa.
+export function subagenteNativoPermitido(m,tipo){return tipo!=='orquestrador'&&papeisNativosDe(m).includes(tipo)&&m[tipo].escrita.length===0;}
+// Toda trilha: executor → revisor → juiz. Nas predefinições 2 e 3 há ao menos um verificador
+// de provedor diferente do executor; na 1, todos são Gemini por decisão do Lucas (ARQ-05),
+// e a independência fica só na separação de papéis e contextos.
 export const trilhas={dominio:['dominio','revisor-claude','juiz-gemini'],oraculo:['oraculo','revisor-claude','juiz-gemini'],interface:['interface','revisor-claude','juiz-gemini'],usabilidade:['usabilidade','revisor-claude','juiz-gemini'],plataforma:['plataforma','revisor-claude','juiz-gemini']};
 export const comandosAgente=['npm run portao:rapido'];
 export const comandosOrquestrador=['npm run portao','npm run portao:rapido','npm run setup:verificar','npm run agentes:verificar','npm run insumos:verificar','npm run marca:verificar','npm run skills:verificar','npm run guardas:testar'];
 const prefixes=['pacto_mvp_pacote-completo_v3/','pactum_branding-design_kit_v1.1/','dados/','docs/','design/','public/branding/','src/gerado/','.claude/','.agents/','ferramentas/agentes/','ferramentas/guardas/','ferramentas/lib/','ferramentas/setup/','orquestracao/perfis/','orquestracao/proveniencia/','orquestracao/preparacao-skills/'];
-const exatos=['PACTUM_PROMPT_SETUP_INICIAL_CODEX.md','AGENT.md','AGENTS.md','CLAUDE.md','package.json','package-lock.json','.npmrc','.node-version','.gitattributes','.gitignore','src/estilos/tokens.css','orquestracao/insumos.json','orquestracao/baseline-protecao.json','orquestracao/skills.json','orquestracao/estado-setup.json','orquestracao/roteamento.json'];
+const exatos=['PACTUM_PROMPT_SETUP_INICIAL_CODEX.md','AGENT.md','AGENTS.md','CLAUDE.md','package.json','package-lock.json','.npmrc','.node-version','.gitattributes','.gitignore','src/estilos/tokens.css','orquestracao/insumos.json','orquestracao/baseline-protecao.json','orquestracao/skills.json','orquestracao/estado-setup.json','orquestracao/roteamento.json','orquestracao/predefinicao.json'];
 export function segredo(p){return p.split('/').some(s=>/^\.env(?:\.|$)|^\.dev\.vars(?:\.|$)|^(?:auth|credentials|secrets?)(?:\.|$)|^(?:tokens?|cookies?)\.(?:json|txt)$|\.(?:pem|key|pfx|p12)$/i.test(s)) || /(?:^|\/)(?:\.aws|\.ssh|\.codex|\.git)(?:\/|$)/.test(p);}
 export function protegido(p){return exatos.includes(p)||prefixes.some(prefix=>p.startsWith(prefix))||/(?:^|\/)(?:AGENTS?|CLAUDE|GEMINI)\.md$/i.test(p)||segredo(p);}
 export function dentro(p,escopos){return escopos.some(s=>s.endsWith('/')?p.startsWith(s):p===s);}

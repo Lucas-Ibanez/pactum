@@ -1,0 +1,145 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-05",
+  "etapa": "implementação das predefinições de cotas (predefinição 2 google ativa, equivalente à ARQ-04)",
+  "autorizacao": "Lucas no chat VS Code: três predefinições de cotas (1 gemini, 2 google, 3 ambas), deixar a 1 ativa, aprovar, commitar e integrar",
+  "antes": "568daeea98546258a57faefd63b627696cc4c89776e34f01b993f4992a9df00d",
+  "alteracoes": [
+    {
+      "path": ".claude/agents/orquestrador.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1378,
+        "sha256": "9e778438574ebe2b0638178c60e8e29bbf53ddf53b3b78cd36675850ebe1db26"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1474,
+        "sha256": "2db17e576898c7e7fa9e84603c52d3bc0e9b60a480eb0af8229771609438f849"
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 10137,
+        "sha256": "44a06516d060a46ff81f3c8c1fcffba08bae3706a5d98526590934cab6931a9c"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 11638,
+        "sha256": "fc8ea1c34d2bdb57c3c3f912955c976fb7d7931f1b4ecfab0b2363198a89b99b"
+      }
+    },
+    {
+      "path": "docs/agentes-e-guardas.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 10926,
+        "sha256": "e6016ec1ee11d598a945ce8d70617391b09aec0886ea98029e3d81fb887d125f"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 12920,
+        "sha256": "6dafa3b1e5601ba34195ae189afe53c269bc4a5dd1d450029ebe3ab8841b9493"
+      }
+    },
+    {
+      "path": "docs/operacao.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 5982,
+        "sha256": "e6c9b4ad9161e603befa3b3ffea5163c75f00db57872770be02a0800634d4a34"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 6743,
+        "sha256": "3668bd9a3dfaf4204717cadd581041433c4ab5bb9090cdcb2fbd44164bd5219b"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/configurar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4031,
+        "sha256": "3d379212edb1b14244b70b49349c7028e7dbb947b4059d78066b6f1ce0f671d1"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4868,
+        "sha256": "731f76a360d67715f271f00e1d96f6f7689ea21e537d61e04de53a22b0233c45"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/politica.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 9276,
+        "sha256": "bc6a7881aa780dea4b6dab302aef2127bb63d47a97ad81a5da4b9681d40516a2"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 11832,
+        "sha256": "acb7d3ea4b8dda9836fc762b2319f6234f9b50f685ae232940d783f854e5987e"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/predefinicao.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4886,
+        "sha256": "8d4caf5fe214b0626be1562171f5015e61af0bbb6a339dc9d527d6e90db58982"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/verificar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4855,
+        "sha256": "ed8e32125a4777948722d55eaa5c28849707d89c5f2e28ddc7a9fd3835d79840"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 6094,
+        "sha256": "21525778fa8c28e086b74b56bf144e74c9dce538ff47ff75495fc198df265f44"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/baseline.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1160,
+        "sha256": "adcd7eccb2a74d17dacd83595e146839bf5554c58557e6ced25c274868dcc983"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2738,
+        "sha256": "db6f3051fb129f19481299e18b5b38d22bbd6a6b592bbeb3b23081408bb5e327"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/entrada.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4531,
+        "sha256": "4120bd364ece8bb7f7728ffe2b51a8d72b0dda0688c483f3856adf23a98da6ff"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5539,
+        "sha256": "a073b99cb11b074607666fd8fea5a17ea185220718bebe3ff2679b1f123436fb"
+      }
+    },
+    {
+      "path": "orquestracao/predefinicao.json",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 143,
+        "sha256": "1b8d6f95bf6fb2c5d18e90ba6fd7ba86e44a3896f2cd93eb314ecefcd0e78d97"
+      }
+    }
+  ],
+  "depois": "5ad0e8173c6a490f94ed0d1da8791473171efff680084a31593418407dfc1994"
+}

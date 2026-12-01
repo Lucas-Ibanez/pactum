@@ -1,0 +1,6 @@
+{
+  "ativa": "google",
+  "decisao": "ARQ-05",
+  "comando": "node ferramentas/agentes/predefinicao.mjs --ativar <1|2|3>",
+  "evidencia": null
+}

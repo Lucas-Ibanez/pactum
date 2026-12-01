@@ -7,6 +7,7 @@ import { decidir } from '../ferramentas/guardas/politica-hook.mjs';
 import crypto from 'node:crypto';
 import { iniciarSessao, observarStatus, exigirSessao, revogarSessao } from '../ferramentas/guardas/sessao.mjs';
 import { temporario } from './apoio/temporario.mjs';
+import { papeisNativos, predefinicaoAtiva } from '../ferramentas/agentes/politica.mjs';
 
 // Testes que acionam o hook real da CLI gravam estado de sessão fictícia na raiz. Ao terminar,
 // remove só o que este processo criou; estados preexistentes ficam intactos.
@@ -30,13 +31,15 @@ test('painel usa agente padrão e permissões nativas, sem habilitar bypass ou a
   const settings=json(seguro(raiz,'.claude/settings.json'));
   assert.equal(settings.agent,undefined);assert.equal(settings.permissions.defaultMode,'acceptEdits');
   assert(!settings.permissions.allow.includes('Bash'));assert(!settings.permissions.allow.includes('mcp__*'));
-  assert(settings.permissions.deny.includes('Read(.env)'));assert(settings.permissions.deny.includes('Agent'),'ARQ-04: subagente Claude nativo negado no painel');assert(settings.permissions.deny.some(p=>p.startsWith('Bash(git push')));
+  assert(settings.permissions.deny.includes('Read(.env)'));assert(settings.permissions.deny.some(p=>p.startsWith('Bash(git push')));
+  // ARQ-05: Agent fica negado no painel salvo quando a predefinição ativa declara subagente nativo.
+  const delegacao=papeisNativos.some(n=>n!=='orquestrador');assert.equal(settings.permissions.deny.includes('Agent'),!delegacao,'deny de Agent divergente da predefinição ativa');
   for(const lista of Object.values(settings.hooks))for(const grupo of lista)for(const hook of grupo.hooks)assert.equal(hook.args[0],'${CLAUDE_PROJECT_DIR}/ferramentas/guardas/entrada.mjs');
 });
-test('dispatcher VSCode devolve escrita de todas as áreas, terminal, Skill e MCP ao host sem fabricar allow; nega Agent (ARQ-04)',async()=>{
+test('dispatcher VSCode devolve escrita de todas as áreas, terminal, Skill e MCP ao host sem fabricar allow; nega Agent de papel agy (ARQ-05)',async()=>{
   const env=ambienteVscode(),p={session_id:crypto.randomUUID(),cwd:raiz,source:'startup',permission_mode:'default'};
   const run=(alvo,payload)=>rodar(process.execPath,['ferramentas/guardas/entrada.mjs',alvo],{env,input:JSON.stringify({...p,...payload})});
-  const start=await run('inicio',{hook_event_name:'SessionStart'});assert.equal(start.codigo,0,start.stderr);assert.match(JSON.parse(start.stdout).hookSpecificOutput.additionalContext,/acesso operacional completo/);
+  const start=await run('inicio',{hook_event_name:'SessionStart'});assert.equal(start.codigo,0,start.stderr);const ctx=JSON.parse(start.stdout).hookSpecificOutput.additionalContext;assert.match(ctx,/acesso operacional completo/);assert.match(ctx,new RegExp(`Predefinição de cotas ativa \\(ARQ-05\\): \\d ${predefinicaoAtiva}`));
   const casos=[{hook_event_name:'UserPromptSubmit',prompt:'Trabalhe integralmente no projeto'},...['src/ui/Exemplo.tsx','testes/exemplo.test.ts','ferramentas/guardas/exemplo.mjs','package.json'].map(file_path=>({hook_event_name:'PreToolUse',tool_name:'Write',tool_input:{file_path,content:'não executar: somente teste do hook'}})),...['Read','Bash','Skill','mcp__claude-in-chrome__navigate'].map(tool_name=>({hook_event_name:'PreToolUse',tool_name,tool_input:{command:'npm run portao'}}))];
   for(const caso of casos){const r=await run('pre',caso);assert.equal(r.codigo,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),{},'O hook não substitui permissões nativas por allow');}
   const agente=await run('pre',{hook_event_name:'PreToolUse',tool_name:'Agent',tool_input:{subagent_type:'interface',prompt:'x'}});assert.equal(agente.codigo,0,agente.stderr);
