@@ -12,6 +12,14 @@ import GuiaAnalista from '../ui/GuiaAnalista';
 import ProgressoJornada from '../ui/ProgressoJornada';
 import VisorDocumento from '../ui/VisorDocumento';
 import { useJornada } from './useJornada';
+import type { AssuntoId } from './useJornada';
+
+const ID_TITULO_ASSUNTO: Readonly<Record<AssuntoId, string>> = {
+  agua: 'titulo-agua',
+  aporte: 'titulo-aporte',
+  garantia: 'titulo-garantia',
+  transicao: 'titulo-transicao',
+};
 
 export default function Jornada() {
   const {
@@ -51,7 +59,7 @@ export default function Jornada() {
   const acordoEstavaAbertoRef = useRef(false);
   const acionadorVisorRef = useRef<HTMLButtonElement | null>(null);
   const visitaVisorAbertoRef = useRef<number | null>(null);
-  const colunaNarrativaRef = useRef<HTMLDivElement | null>(null);
+  const assuntosRegiaoRef = useRef<HTMLDivElement | null>(null);
 
   const abrirAcordo = useCallback(
     (acionador: HTMLButtonElement) => {
@@ -116,12 +124,16 @@ export default function Jornada() {
     }
   }, [dialogoVisorAberto, idVisita]);
 
-  // Volta a rolagem contida da coluna direita ao topo a cada mudança de passo.
+  // Volta a rolagem interna dos cartões ao topo a cada mudança de passo.
   useEffect(() => {
-    if (colunaNarrativaRef.current !== null) {
-      colunaNarrativaRef.current.scrollTop = 0;
+    if (assuntosRegiaoRef.current !== null) {
+      assuntosRegiaoRef.current.scrollTop = 0;
     }
   }, [passoChave]);
+
+  const idsTitulosAssuntos = assuntosVisiveis
+    .map((assunto) => ID_TITULO_ASSUNTO[assunto])
+    .join(' ');
 
   const instanteCabecalho =
     eventoAtual !== null && projecao !== null ? projecao.as_of : null;
@@ -165,13 +177,7 @@ export default function Jornada() {
         <div className="jornada-colunas">
           <Palco etapa={etapa} destaque={destaquePalco} />
 
-          <div
-            ref={colunaNarrativaRef}
-            className="coluna-narrativa"
-            role="region"
-            aria-label={textos.jornada.colunaNarrativaRegiao}
-            tabIndex={0}
-          >
+          <div className="coluna-narrativa">
             <GuiaAnalista passo={passoChave} fala={falaAtual} />
 
             {eventoAtual !== null && instanteEvento !== null && (
@@ -203,7 +209,15 @@ export default function Jornada() {
               </section>
             )}
 
-            <CartoesAssunto assuntos={assuntosVisiveis} projecao={projecao} />
+            <div
+              ref={assuntosRegiaoRef}
+              className="assuntos-regiao"
+              role="group"
+              aria-labelledby={idsTitulosAssuntos}
+              tabIndex={0}
+            >
+              <CartoesAssunto assuntos={assuntosVisiveis} projecao={projecao} />
+            </div>
 
             {tela === 'evento' &&
               eventoAtual !== null &&

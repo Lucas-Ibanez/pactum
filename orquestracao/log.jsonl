@@ -163,3 +163,5 @@
 {"origem":"setup","id":"BOOT-completo-dbda9faa-1091-43c4-95e1-3b52fbf7047d","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"adapter","runId":"T-018-6b212d1a-4ffa-4f07-af5e-75c96d8b0b8a","tarefa":"T-018","papel":"interface","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":241329}
 {"origem":"setup","id":"BOOT-completo-11119098-0c56-41b4-9d33-c57ba8c8f29e","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-018-fb6ea072-ef4d-4c17-b9ee-bb73afbd575e","tarefa":"T-018","papel":"interface","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":267096}
+{"origem":"setup","id":"BOOT-completo-8e52185f-c4ac-410e-b61d-612c9f2bddba","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
