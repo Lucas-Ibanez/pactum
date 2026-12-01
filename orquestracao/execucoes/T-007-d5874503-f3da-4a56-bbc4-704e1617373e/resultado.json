@@ -1,0 +1,167 @@
+{
+  "runId": "T-007-d5874503-f3da-4a56-bbc4-704e1617373e",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-007",
+  "papel": "dominio",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 120520,
+    "output_tokens": 28861,
+    "thinking_tokens": 18628,
+    "cache_read_tokens": 1216448,
+    "total_tokens": 149381
+  },
+  "turnos": 4,
+  "duracaoMs": 371812,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 23,
+  "ferramentasNegadas": [],
+  "invocacoes": 17,
+  "diff": [
+    {
+      "path": "src/replay/navegacao.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "9c93a14facb0880ed4e1f0c77d5c1771915d51263ea062f7afe230b984f65bb3"
+    }
+  ],
+  "escritaAntes": {
+    "src/replay/navegacao.ts": null
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-007-d5874503-f3da-4a56-bbc4-704e1617373e/candidato.patch",
+    "sha256": "53baf2c7325ad0286e69f3a6dcecc1a6fb02c3abc9042fe19024c469f69842fd"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Implementado o núcleo puro do replay em src/replay/navegacao.ts cumprindo integralmente a API-REPLAY v1 (tipos Foco, Capitulo, EstadoNavegacao, AcaoNavegacao, AvisoUrl, LeituraUrl e TeclaPressionada; constantes versaoCenario, focos, capitulos e estadoInicial; funções capituloDe, reduzirNavegacao, projecaoDoCursor, lerUrl, escreverUrl e acaoDaTecla). As decisões seguiram as skills regras-do-dominio (nenhuma regra de água/financeiro/prazos duplicada no replay; delegação exclusiva ao motor) e vazamento-temporal (ordem canônica E13 -> E13B -> E14 via ordemEventos e projeção recalculada via projetar(estado.evento) para não vazar fatos futuros ao recuar ou reiniciar para E00).",
+    "arquivos": [
+      "src/replay/navegacao.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Pendente de verificação externa pelo orquestrador via npm run portao (workspace sem terminal; oráculo testes/replay.oraculo.test.ts não foi lido nem alterado)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/replay/navegacao.ts:L6-L42 (tipos), L48-L112 (constantes versaoCenario, focos, capitulos, estadoInicial), L119-L128 (capituloDe lançando Error fora de ordemEventos), L134-L194 (reduzirNavegacao com tabela completa de ações e tratamento de capítulo/id/foco inválidos), L200-L202 (projecaoDoCursor), L208-L247 (lerUrl com regras 1–5 e precedência via URLSearchParams), L252-L260 (escreverUrl), L265-L280 (acaoDaTecla com bloqueio de modificadores)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/replay/navegacao.ts:L1-L3 (imports de ../dominio/projetar e ../gerado/pacote), L48 (versaoCenario = pacote.versao), L70-L98 (capitulos derivados de pacote.eventos ordenados por ordem e agrupados por capitulo 1–5), L55-L58 e L139-L182 (navegação exclusivamente por ordemEventos), L200-L202 (projecaoDoCursor delega exatamente a projetar(estado.evento), orientado pelas skills regras-do-dominio e vazamento-temporal)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/replay/navegacao.ts:L1-L280 — módulo TypeScript estrito sem any, sem React, sem globais de navegador, sem relógio real, aleatoriedade, rede ou leitura de arquivo; usa apenas URLSearchParams; congela focos, capitulos e estadoInicial com Object.freeze e nunca muta o estado recebido em reduzirNavegacao."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente src/replay/navegacao.ts foi criado neste workspace; testes/replay.oraculo.test.ts e dados/canonico/estados_esperados.json não foram acessados."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste workspace, a compilação TypeScript (tsc --noEmit), o lint (oxlint) e a suíte do oráculo (vitest / npm run portao) não foram executados localmente e dependem da verificação do orquestrador (C1).",
+      "tsconfig.json não estava presente/visível neste workspace; o código foi escrito para compatibilidade estrita (incluindo noUncheckedIndexedAccess e verbatimModuleSyntax) com base nos módulos existentes de src/dominio/."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-007",
+  "risco": "R3",
+  "candidatoBase": "88042a0cbffdce9758b7ba1f823461672bf1e98e32a8eff4985396e74c34e9e3",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
