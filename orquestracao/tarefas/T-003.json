@@ -1,0 +1,73 @@
+{
+  "id": "T-003",
+  "papel": "dominio",
+  "estado": "autorizada",
+  "risco": "R2",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "src/dominio/tipos.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/T-003.md",
+    "src/dominio/tipos.ts",
+    "src/dominio/projetar.ts",
+    "src/dominio/projecao.ts",
+    "src/dominio/agua.ts",
+    "src/dominio/financeiro.ts",
+    "src/dominio/prazos.ts",
+    "src/gerado/parametros.ts",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/mapeamento-dados.md",
+    "dados/canonico/guia_de_dados.md",
+    "dados/canonico/dados/obrigacoes_resumo.json"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "src/dominio/tipos.ts"
+  ],
+  "anexos": [
+    "orquestracao/execucoes/T-001/revisao-claude-ciclo2.md",
+    "orquestracao/execucoes/T-001-J2-4e41fec7-449f-4fb6-9778-8d08d611eaca/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Ajuste src/dominio/tipos.ts para fechar os quatro achados menores M1–M4 do anexo revisao-claude-ciclo2.md, sem reescrever o arquivo e sem mexer no que os pareceres conferiram. Regras: (1) só declarações de tipo TypeScript exportadas; nenhuma função, constante, fórmula, import de dados ou de React; (2) não altere a forma de nenhum tipo importado fora de tipos.ts: Instante, DiaCivil, Centavos, M3, Evento, Documento, Leitura, Lancamento, Pacote, CompetenciaMensal, EscopoFinanceiro, EstadoTransicaoCanonico, ProcedimentoHidricoCanonico e ParametrosCenario com todos os tipos que ele referencia (ParametrosAgua, ParametrosFinanceiro, ParametrosContinuidade etc.); confira os imports em src/dominio/*.ts e src/gerado/parametros.ts; (3) preserve os comentários de fonte e o padrão 'código proposto; não consta das fontes; conceito em <arquivo §>'. Itens: M1 — em MarcoHonraGarantiaE13, MarcoCreditoConfirmadoE13B e MarcoVendaAnunciadaE14, conhecidoEm passa de InstanteEvento para InstanteConhecimento, como em DimensoesTempo.conhecidoEm; ajuste o comentário de cada marco para dizer que nas fontes só existe recorded_at (docs/mapeamento-dados.md). M2 — crie tipos próprios com sufixo Proposto para os discriminadores estruturais 'presente', 'ausente' e 'completo' (por exemplo EstadoPresencaProposto = 'presente' | 'ausente' e EstadoTotalMensalCompletoProposto = 'completo'), cada um com o comentário padrão, e use-os em ValorAusente, VolumePresente, MedicaoObservavel e TotalMensalAgua; 'desconhecido' tem fonte em docs/stack-v2.md §13.1 item 2 e não muda. M3 — torne VolumeBlocoAgua distinto de VolumeDiario em compilação por marca de tipo, no mesmo padrão já usado em InstanteEvento/InstanteConhecimento (sem runtime), e amarre o tipo de prazo à variante: DefinicaoPrazoDataFixa.tipo aceita só 'vencimento_aporte'; DefinicaoPrazoDiasUteis.tipo aceita só 'cura_financeira', 'entrega_plano_corretivo' e 'recomposicao_garantia'; TipoPrazoProposto continua sendo a união dos quatro. M4 — para SituacaoVisibilidadeProposta, ResultadoIdempotenciaProposto e ConsequenciaHidricaPermitidaProposta, hoje sem uso: remova o tipo ou mantenha-o acrescentando ao comentário o grupo de teste futuro que o usará (docs/stack-v2.md §13.1 ou §13.2, citando o item). Decida um a um e justifique na resposta. Liste nos riscos cada literal proposto que permanecer e qualquer ponto em que a fonte for ambígua.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com o patch aplicado, com typecheck do motor e os testes do oráculo T-004 inalterados e verdes"
+    },
+    {
+      "id": "C2",
+      "esperado": "M1: os três marcos usam InstanteConhecimento em conhecidoEm, com comentário de fonte coerente"
+    },
+    {
+      "id": "C3",
+      "esperado": "M2 e M3: discriminadores sem fonte isolados em tipos Proposto; VolumeBlocoAgua não é atribuível a VolumeDiario nem o contrário; cada variante de DefinicaoPrazo rejeita em compilação o tipo de prazo da outra"
+    },
+    {
+      "id": "C4",
+      "esperado": "M4: cada um dos três tipos sem uso foi removido ou mantido com o teste futuro citado, com justificativa na resposta"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente src/dominio/tipos.ts alterado; só declarações de tipo; tipos importados pelo motor, pelos gerados e pelo compilador intactos; baseline verificada"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo os dois, pode disparar' (T-003 e T-006)."
+  },
+  "cadeia": {
+    "implementacao": "dominio (Gemini 4 Neon, high) via executar.mjs",
+    "portao": "npm run portao na branch tarefa/T-003 com o patch aplicado",
+    "revisao": "revisor-claude (Claude Opus 5.5, high, via agy), contrato T-003-R",
+    "julgamento": "juiz-gemini (Gemini 4 Neon, high) via executar.mjs, contrato T-003-J",
+    "aprovacaoR3": "não se aplica (R2)",
+    "integracao": "Lucas"
+  }
+}

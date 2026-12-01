@@ -1,0 +1,66 @@
+{
+  "id": "T-006",
+  "papel": "oraculo",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "testes/replay.oraculo.test.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/API-MOTOR.md",
+    "orquestracao/tarefas/T-006.md",
+    "src/dominio/tipos.ts",
+    "dados/canonico/estados_esperados.json",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/decisoes-integracao-setup.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "testes/replay.oraculo.test.ts"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Você é o oráculo independente do replay. Escreva testes Vitest em testes/replay.oraculo.test.ts contra a interface de orquestracao/tarefas/API-REPLAY.md (leia-a inteira) e, para o estado do caso, contra projetar e ordemEventos da API do motor v1.1 (orquestracao/tarefas/API-MOTOR.md), que já existe e está aprovada. O módulo src/replay/navegacao.ts ainda não existe: os testes devem falhar agora (vermelho) só por isso, e passar quando a implementação cumprir a API. Não invente outra API nem detalhes internos. Cite no nome de cada teste a fonte (API-REPLAY §seção, docs/stack-v2.md §13.2 Replay/URL, §8.2 ou docs/roteiro-v2.md §20.1 item 2). Cubra: (1) constantes: estadoInicial é { evento: 'E00', foco: null }, versaoCenario é '2.0', focos é exatamente ['agua','aporte','garantia','transicao']; (2) capítulos: exatamente os cinco da tabela da API, com numero 1 a 5, a concatenação dos eventos é igual a ordemEventos, capituloDe confere os 16 ids e lança erro para 'E15', 'e13' e ''; (3) avancar: partindo de E00, 15 avanços visitam ordemEventos em ordem (E13B entre E13 e E14) e um 16º permanece em E14; recuar é simétrico e para em E00; ambos preservam foco; (4) saltarCapitulo: 1→E00, 2→E01, 3→E05, 4→E08, 5→E14, preservando foco; 0, 6, -1 e 2.5 devolvem estado igual ao recebido; (5) irPara: cada um dos 16 ids, preservando foco; 'E15', 'e13', 'E13b' e '' devolvem estado igual ao recebido, nunca outro evento; (6) reiniciar devolve estadoInicial a partir de qualquer evento e foco; (7) focar troca só o foco, inclusive para null, e projecaoDoCursor antes e depois é igual (stack §5.2); (8) grupo Replay de stack §13.2: para cada um dos 16 eventos, a projeção alcançada por avanços desde E00, por recuos desde E14, por saltarCapitulo seguido de avanços e por irPara é igual (toEqual) a projetar(id); (9) roteiro §20.1 item 2: depois de ir até E14 e recuar até E00, projecaoDoCursor é igual a projetar('E00'), water.full_month_total_m3 é null e nenhum valor da projeção contém 13000 nem 580; (10) imutabilidade: reduzirNavegacao com estado congelado por Object.freeze não lança erro nem muda o objeto recebido, para todas as ações; (11) URL: ida e volta lerUrl(escreverUrl(e)) dá { estado: e, aviso: null } para as 16 × 5 combinações de evento e foco (incluindo null); escreverUrl({ evento: 'E13', foco: 'garantia' }) é exatamente '?v=2.0&evento=E13&foco=garantia' e sem foco não há o parâmetro foco; busca vazia, '?' e só chaves desconhecidas dão estadoInicial sem aviso; a mesma busca sem '?' inicial dá o mesmo resultado; v ausente com evento presente, v='1.0' e v='2.00' dão estadoInicial com aviso 'versao_diferente'; evento 'E15', 'e13', 'E13b' e vazio dão estadoInicial com aviso 'evento_desconhecido'; precedência: versão diferente e evento desconhecido juntos dão 'versao_diferente'; foco desconhecido mantém o evento pedido com foco null e aviso 'foco_desconhecido'; v correto sem evento dá E00; parâmetro repetido usa o primeiro valor; em nenhum caso com aviso de versão ou de evento o estado é diferente de E00; (12) teclado: ArrowRight → avancar, ArrowLeft → recuar, Home → reiniciar; 'End', 'Enter', ' ', 'a' → null; ArrowLeft com altKey, ArrowRight com ctrlKey, metaKey ou shiftKey e Home com shiftKey → null; (13) determinismo: a mesma sequência de ações dá o mesmo estado e a mesma projeção com relógio falso em datas diferentes (vi.useFakeTimers e vi.setSystemTime). Derive os valores esperados da API e dos docs; para comparar projeções use projetar, nunca valores copiados de suposições sobre o motor. Um único arquivo, TypeScript estrito, sem any implícito, sem dependências novas.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: no candidato só com este arquivo, o portão falha apenas em typecheck/test por ausência de src/replay/navegacao.ts; fica verde junto com a implementação T-007"
+    },
+    {
+      "id": "C2",
+      "esperado": "toda ação de AcaoNavegacao tem testes de efeito, limite (E00/E14) e entrada inválida, e nenhum teste aceita salto para evento diferente do pedido"
+    },
+    {
+      "id": "C3",
+      "esperado": "grupos Replay e URL de stack §13.2 e roteiro §20.1 item 2 têm testes nomeados, com projeções comparadas a projetar() para os 16 eventos"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só as interfaces públicas de API-REPLAY e API-MOTOR são usadas; nenhum detalhe de implementação inventado"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente testes/replay.oraculo.test.ts alterado"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo os dois, pode disparar' (T-003 e T-006)."
+  },
+  "cadeia": {
+    "implementacao": "oraculo (Gemini 4 Neon, high) via executar.mjs",
+    "vermelho": "orquestrador registra a falha esperada (src/replay/navegacao.ts ausente) na branch tarefa/T-006",
+    "revisao": "revisor-claude (Claude Opus 5.5, high, via agy), contrato T-006-R",
+    "julgamento": "juiz-gemini (Gemini 4 Neon) junto com a implementação T-007, para conferir que o verde vem da implementação",
+    "aprovacaoR3": "Lucas, em conjunto com o T-007",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-REPLAY v1 (01/12/2026); API-MOTOR v1.1"
+}
