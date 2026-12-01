@@ -837,7 +837,7 @@ p {
   font-family:var(--p-font-mono);
   font-size: var(--p-type-code-size);
   line-height: var(--p-type-code-line);
-  font-weight: 600;
+  font-weight: var(--p-type-code-weight);
   color: var(--p-text);
 }
 
@@ -851,8 +851,8 @@ p {
   gap: var(--p-space-1);
   padding: 2px var(--p-space-2);
   border-radius: var(--p-radius-xs);
-  font-size: var(--p-type-meta-size);
-  line-height: var(--p-type-meta-line);
+  font-size: var(--p-type-label-size);
+  line-height: var(--p-type-label-line);
   font-weight: 500;
 }
 
@@ -1352,14 +1352,6 @@ p {
     gap: var(--p-space-6);
   }
 
-  .coluna-cartoes {
-    order: 1;
-  }
-
-  .mapa-campus {
-    order: 2;
-  }
-
   .grade-assuntos {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1419,8 +1411,6 @@ p {
   }
 
   .pino-acordo {
-    font-size: var(--p-type-meta-size);
-    line-height: var(--p-type-meta-line);
     gap: var(--p-space-1);
   }
 

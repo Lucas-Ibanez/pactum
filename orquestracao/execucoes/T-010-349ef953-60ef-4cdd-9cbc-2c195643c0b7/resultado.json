@@ -1,0 +1,230 @@
+{
+  "runId": "T-010-349ef953-60ef-4cdd-9cbc-2c195643c0b7",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-010",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 156158,
+    "output_tokens": 26707,
+    "thinking_tokens": 15306,
+    "cache_read_tokens": 1431690,
+    "total_tokens": 182865
+  },
+  "turnos": 4,
+  "duracaoMs": 335517,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 45,
+  "ferramentasNegadas": [],
+  "invocacoes": 15,
+  "diff": [
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "563dfee4a1af4a5a97a00977bdbbfdb9b6754b3c5a6c5a65e3fc1b133411d1c5",
+      "depois": "dd3d6998fa60d996a2e4355f51d0c4836624357fe54d907c1af0064087a751b9"
+    },
+    {
+      "path": "src/telas/VisaoGeral.tsx",
+      "tipo": "alterado",
+      "antes": "c21c7bd4bddb27c18a92e60e3658074b419f1e9595cf73993a9c501f5cbc2d33",
+      "depois": "f59b7ccc62c2071188153a0016426d25782faa407c929a1d8e5491ca00b8adc5"
+    },
+    {
+      "path": "src/textos/pt-BR.ts",
+      "tipo": "alterado",
+      "antes": "d555d14e65ca5802aaec365443601678d7bf5f1f500a1bbe6019e67f47705699",
+      "depois": "8b2a4bcdff2b83903ef1249ccfb823e82b71cae8ce629d3c5a82e81804d613eb"
+    }
+  ],
+  "escritaAntes": {
+    "src/cena/primitivas.ts": {
+      "tipo": "arquivo",
+      "bytes": 2591,
+      "sha256": "54e1170e59c392584b662e510d8b4dfbfd469eabfcff7633cbf0b1a5abd3e428"
+    },
+    "src/cena/CampusIsometrico.tsx": {
+      "tipo": "arquivo",
+      "bytes": 13347,
+      "sha256": "c8671ba6914c53c8ce56a639841a743ac2978cfefe53f09779474d8fdedab9d3"
+    },
+    "src/cena/MapaCampus.tsx": {
+      "tipo": "arquivo",
+      "bytes": 7076,
+      "sha256": "5d1907db2862fa7494f6c3322124e8aa18f2b9cff5972565e14afa375e75ef04"
+    },
+    "src/telas/VisaoGeral.tsx": {
+      "tipo": "arquivo",
+      "bytes": 4738,
+      "sha256": "c21c7bd4bddb27c18a92e60e3658074b419f1e9595cf73993a9c501f5cbc2d33"
+    },
+    "src/telas/useReplay.ts": {
+      "tipo": "arquivo",
+      "bytes": 8291,
+      "sha256": "c1f87d269796ac66891931e2463872cddc563a669e5fcb543ab439e909883166"
+    },
+    "src/ui/CartaoAcordo.tsx": {
+      "tipo": "arquivo",
+      "bytes": 4113,
+      "sha256": "7340f8483d05c09d01c18ed4778c12cf2486d8a2b992256cf70b885eda7e972a"
+    },
+    "src/ui/CartoesAssunto.tsx": {
+      "tipo": "arquivo",
+      "bytes": 13018,
+      "sha256": "465f0c0173957451c31e95778fc395b000b70ca67dfccac5f7bebd9626aae942"
+    },
+    "src/ui/Cabecalho.tsx": {
+      "tipo": "arquivo",
+      "bytes": 2038,
+      "sha256": "693cf506b50463df068d89d34e4018838daeb874a4820b789ddf1bd7cdac58f3"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 8260,
+      "sha256": "d555d14e65ca5802aaec365443601678d7bf5f1f500a1bbe6019e67f47705699"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 29197,
+      "sha256": "563dfee4a1af4a5a97a00977bdbbfdb9b6754b3c5a6c5a65e3fc1b133411d1c5"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-010-349ef953-60ef-4cdd-9cbc-2c195643c0b7/candidato.patch",
+    "sha256": "cfcb76b2987aeadc0359022e61bf0c41c0fdd5604528ec5a0e12ca94bea81001"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Aplicadas exatamente as correções do ciclo 2 (retorno-ciclo1.md) sobre o candidato do ciclo 1: sincronizada a ordem do DOM com a ordem visual em toda largura via hook useTelaDesktop (useSyncExternalStore + matchMedia('(min-width: 1024px)') com leitura inicial no primeiro render, listener limpo de change e keys estáveis em VisaoGeral.tsx) com remoção das propriedades order em app.css; corrigido o peso de .pino-um01-codigo para var(--p-type-code-weight); elevados os rótulos de .pino-um01-status e .pino-acordo abaixo de 640 px para 14 px (var(--p-type-label-size) / var(--p-type-label-line)); e removida a entrada sem uso textos.campusCena.pinoUm01Nome em pt-BR.ts. Retorno de foco do D01, contratos v1/v1.1 e demais arquivos preservados intactos.",
+    "arquivos": [
+      "src/telas/VisaoGeral.tsx",
+      "src/estilos/app.css",
+      "src/textos/pt-BR.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Sem terminal neste papel; execução de npm run portao e conferência dos e2e de T-011 em 390/1280/1440 px ficam sob responsabilidade do orquestrador após a entrega (e2e não foram acessados nem alterados)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/telas/VisaoGeral.tsx:19-47,100-121,189-191 implementa useTelaDesktop com window.matchMedia('(min-width: 1024px)'), leitura inicial no primeiro render, assinatura/remoção do listener change e reordenação com keys estáveis ('mapa-campus' e 'coluna-cartoes') sem markup duplicado nem tabindex positivo; src/estilos/app.css:455-464,1349-1353 mantém grid ~58%/42% em >= 1024 px e coluna única sem order em < 1024 px; cena por caixa(), pinos, lista equivalente, recolher e acabamentos da API-CENA.md permanecem intactos em src/cena/primitivas.ts, src/cena/CampusIsometrico.tsx, src/cena/MapaCampus.tsx, src/telas/useReplay.ts, src/ui/CartaoAcordo.tsx, src/ui/CartoesAssunto.tsx e src/ui/Cabecalho.tsx. Orientado pelas skills interface-pactum, cena-isometrica e vercel-composition-patterns."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "Nenhuma alteração na projeção ou no filtro temporal: src/cena/MapaCampus.tsx:54-62,122-140,197-198 segue derivando o UM-01 exclusivamente de projecao.water.alert.status pela tabela textos.statusAgua e sincronizando foco pelo replay; contratos v1 (API-INTERFACE-REPLAY.md) e v1.1 (API-CENA.md) preservados sem dados de evento posterior. Orientado pela skill vazamento-temporal."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Eliminada a divergência entre ordem visual e ordem de foco/leitura abaixo de 1024 px (WCAG 2.4.3 e design/branding/ACCESSIBILITY.md:18,43) com DOM sincronizado em src/telas/VisaoGeral.tsx:189-191 e remoção de order em src/estilos/app.css:1349-1353; ajustado .pino-um01-codigo para font-weight: var(--p-type-code-weight) preservando font-family:var(--p-font-mono) sem espaço (src/estilos/app.css:836-842; TYPOGRAPHY.md:7,24); elevados .pino-um01-status (src/estilos/app.css:848-857) e .pino-acordo abaixo de 640 px (src/estilos/app.css:859-867,1413-1415) para 14 px (var(--p-type-label-size) / var(--p-type-label-line), conforme ACCESSIBILITY.md:11 e TYPOGRAPHY.md:22-24); removida chave obsoleta pinoUm01Nome em src/textos/pt-BR.ts:195-206. Cores apenas por tokens --p-*, sem elementos proibidos nem animação contínua. Orientado pelas skills marca-pactum, apple-design, frontend-design e motion-design."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente 3 arquivos da lista de escrita do contrato foram alterados neste ciclo (src/telas/VisaoGeral.tsx, src/estilos/app.css e src/textos/pt-BR.ts), mantendo o conjunto acumulado dentro dos 10 arquivos permitidos e sem novas dependências."
+      }
+    ],
+    "riscos": [
+      "Ambiente sem terminal: typecheck, lint, Vitest, varredura de marca e e2e em 390/1280/1440 px (incluindo contenção geométrica dos pinos em 390 px após o ajuste de 12 px para 14 px em .pino-um01-status e .pino-acordo) precisam ser validados pelo orquestrador via npm run portao.",
+      "Conforme instruído em retorno-ciclo1.md, permanecem para tarefa posterior a migração do retorno de foco do diálogo D01 para finalFocus do Base UI e o ajuste de aria-expanded no botão 'Ler acordo e evidência' quando aberto a partir do mapa."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-010",
+  "risco": "R3",
+  "candidatoBase": "45936e5ff83c324a91b7361725785f87f2ee88236c32e7b9e7c4b7295a8573d7",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

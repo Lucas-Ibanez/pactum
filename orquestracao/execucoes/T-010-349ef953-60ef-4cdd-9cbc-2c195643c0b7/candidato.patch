@@ -1,0 +1,166 @@
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index bf2810f..7fa0877 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -837,7 +837,7 @@ p {
+   font-family:var(--p-font-mono);
+   font-size: var(--p-type-code-size);
+   line-height: var(--p-type-code-line);
+-  font-weight: 600;
++  font-weight: var(--p-type-code-weight);
+   color: var(--p-text);
+ }
+ 
+@@ -851,8 +851,8 @@ p {
+   gap: var(--p-space-1);
+   padding: 2px var(--p-space-2);
+   border-radius: var(--p-radius-xs);
+-  font-size: var(--p-type-meta-size);
+-  line-height: var(--p-type-meta-line);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
+   font-weight: 500;
+ }
+ 
+@@ -1352,14 +1352,6 @@ p {
+     gap: var(--p-space-6);
+   }
+ 
+-  .coluna-cartoes {
+-    order: 1;
+-  }
+-
+-  .mapa-campus {
+-    order: 2;
+-  }
+-
+   .grade-assuntos {
+     grid-template-columns: minmax(0, 1fr);
+   }
+@@ -1419,8 +1411,6 @@ p {
+   }
+ 
+   .pino-acordo {
+-    font-size: var(--p-type-meta-size);
+-    line-height: var(--p-type-meta-line);
+     gap: var(--p-space-1);
+   }
+ 
+diff --git a/src/telas/VisaoGeral.tsx b/src/telas/VisaoGeral.tsx
+index 700fb05..2d2fe17 100644
+--- a/src/telas/VisaoGeral.tsx
++++ b/src/telas/VisaoGeral.tsx
+@@ -1,4 +1,10 @@
+-import { useCallback, useEffect, useRef, useState } from 'react';
++import {
++  useCallback,
++  useEffect,
++  useRef,
++  useState,
++  useSyncExternalStore,
++} from 'react';
+ import { FileWarning } from 'lucide-react';
+ import MapaCampus from '../cena/MapaCampus';
+ import { textos } from '../textos/pt-BR';
+@@ -10,6 +16,36 @@ import FaixaCapitulos from '../ui/FaixaCapitulos';
+ import { formatarInstante } from '../ui/formatos';
+ import { useReplay } from './useReplay';
+ 
++const MEDIA_DESKTOP = '(min-width: 1024px)';
++
++function lerTelaDesktop(): boolean {
++  if (
++    typeof window === 'undefined' ||
++    typeof window.matchMedia !== 'function'
++  ) {
++    return true;
++  }
++  return window.matchMedia(MEDIA_DESKTOP).matches;
++}
++
++function assinarTelaDesktop(aoAlterar: () => void): () => void {
++  if (
++    typeof window === 'undefined' ||
++    typeof window.matchMedia !== 'function'
++  ) {
++    return () => undefined;
++  }
++  const consulta = window.matchMedia(MEDIA_DESKTOP);
++  consulta.addEventListener('change', aoAlterar);
++  return () => {
++    consulta.removeEventListener('change', aoAlterar);
++  };
++}
++
++function useTelaDesktop(): boolean {
++  return useSyncExternalStore(assinarTelaDesktop, lerTelaDesktop, () => true);
++}
++
+ export default function VisaoGeral() {
+   const {
+     estado,
+@@ -61,8 +97,29 @@ export default function VisaoGeral() {
+     }
+   }, [acordoAberto]);
+ 
++  const ehDesktop = useTelaDesktop();
+   const instanteAtual = formatarInstante(eventoAtual.conhecidoEm);
+ 
++  const blocoMapa = (
++    <MapaCampus
++      key="mapa-campus"
++      projecao={projecao}
++      focoAtual={estado.foco}
++      onFocar={focar}
++      onAbrirAcordo={abrirAcordo}
++    />
++  );
++
++  const blocoCartoes = (
++    <div key="coluna-cartoes" className="coluna-cartoes">
++      <CartoesAssunto
++        projecao={projecao}
++        focoAtual={estado.foco}
++        onFocar={focar}
++      />
++    </div>
++  );
++
+   return (
+     <>
+       <Cabecalho instante={projecao.as_of} />
+@@ -130,20 +187,7 @@ export default function VisaoGeral() {
+         </section>
+ 
+         <div className="bloco-principal-visao">
+-          <MapaCampus
+-            projecao={projecao}
+-            focoAtual={estado.foco}
+-            onFocar={focar}
+-            onAbrirAcordo={abrirAcordo}
+-          />
+-
+-          <div className="coluna-cartoes">
+-            <CartoesAssunto
+-              projecao={projecao}
+-              focoAtual={estado.foco}
+-              onFocar={focar}
+-            />
+-          </div>
++          {ehDesktop ? [blocoMapa, blocoCartoes] : [blocoCartoes, blocoMapa]}
+         </div>
+ 
+         <FaixaCapitulos
+diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
+index 4c1fde3..31a8463 100644
+--- a/src/textos/pt-BR.ts
++++ b/src/textos/pt-BR.ts
+@@ -199,8 +199,6 @@ export const textos = {
+     mostrarMapa: 'Mostrar mapa do campus',
+     codigoUm01: 'UM-01',
+     pinoUm01Separador: ' — janela de alerta: ',
+-    pinoUm01Nome: (rotulo: string): string =>
+-      `UM-01 — janela de alerta: ${rotulo}`,
+     pinoAcordo: 'Acordo · 2 obrigações',
+     listaTitulo: 'Pontos do campus',
+     destacarUm01Lista: 'Destacar UM-01 na lista',

@@ -199,8 +199,6 @@ export const textos = {
     mostrarMapa: 'Mostrar mapa do campus',
     codigoUm01: 'UM-01',
     pinoUm01Separador: ' — janela de alerta: ',
-    pinoUm01Nome: (rotulo: string): string =>
-      `UM-01 — janela de alerta: ${rotulo}`,
     pinoAcordo: 'Acordo · 2 obrigações',
     listaTitulo: 'Pontos do campus',
     destacarUm01Lista: 'Destacar UM-01 na lista',

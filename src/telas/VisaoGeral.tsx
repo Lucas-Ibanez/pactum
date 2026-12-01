@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { FileWarning } from 'lucide-react';
 import MapaCampus from '../cena/MapaCampus';
 import { textos } from '../textos/pt-BR';
@@ -9,6 +15,36 @@ import ControlesHistoria from '../ui/ControlesHistoria';
 import FaixaCapitulos from '../ui/FaixaCapitulos';
 import { formatarInstante } from '../ui/formatos';
 import { useReplay } from './useReplay';
+
+const MEDIA_DESKTOP = '(min-width: 1024px)';
+
+function lerTelaDesktop(): boolean {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.matchMedia !== 'function'
+  ) {
+    return true;
+  }
+  return window.matchMedia(MEDIA_DESKTOP).matches;
+}
+
+function assinarTelaDesktop(aoAlterar: () => void): () => void {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.matchMedia !== 'function'
+  ) {
+    return () => undefined;
+  }
+  const consulta = window.matchMedia(MEDIA_DESKTOP);
+  consulta.addEventListener('change', aoAlterar);
+  return () => {
+    consulta.removeEventListener('change', aoAlterar);
+  };
+}
+
+function useTelaDesktop(): boolean {
+  return useSyncExternalStore(assinarTelaDesktop, lerTelaDesktop, () => true);
+}
 
 export default function VisaoGeral() {
   const {
@@ -61,7 +97,28 @@ export default function VisaoGeral() {
     }
   }, [acordoAberto]);
 
+  const ehDesktop = useTelaDesktop();
   const instanteAtual = formatarInstante(eventoAtual.conhecidoEm);
+
+  const blocoMapa = (
+    <MapaCampus
+      key="mapa-campus"
+      projecao={projecao}
+      focoAtual={estado.foco}
+      onFocar={focar}
+      onAbrirAcordo={abrirAcordo}
+    />
+  );
+
+  const blocoCartoes = (
+    <div key="coluna-cartoes" className="coluna-cartoes">
+      <CartoesAssunto
+        projecao={projecao}
+        focoAtual={estado.foco}
+        onFocar={focar}
+      />
+    </div>
+  );
 
   return (
     <>
@@ -130,20 +187,7 @@ export default function VisaoGeral() {
         </section>
 
         <div className="bloco-principal-visao">
-          <MapaCampus
-            projecao={projecao}
-            focoAtual={estado.foco}
-            onFocar={focar}
-            onAbrirAcordo={abrirAcordo}
-          />
-
-          <div className="coluna-cartoes">
-            <CartoesAssunto
-              projecao={projecao}
-              focoAtual={estado.foco}
-              onFocar={focar}
-            />
-          </div>
+          {ehDesktop ? [blocoMapa, blocoCartoes] : [blocoCartoes, blocoMapa]}
         </div>
 
         <FaixaCapitulos
