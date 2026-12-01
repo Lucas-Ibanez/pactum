@@ -21,3 +21,6 @@
 {"origem":"setup","runId":"BOOT-agy-autenticado-reteste-1-0f5c16a1-ba9f-4fa5-8134-f923bc1cc5da","tarefa":"BOOT-agy-autenticado-reteste-1","status":"isolamento_leitura_autenticado_comprovado","executor":"agy","modeloPedido":"gemini-4-hydrogen-low","esforcoPedido":"low","chamadasCliModelo":1}
 {"origem":"setup","id":"BOOT-setup-fdd30a27-9d5b-469e-ab16-dccdfdd79e5d","evento":"pipeline","modo":"setup","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","runId":"BOOT-agy-reteste-1-final","evento":"fechamento","status":"aprovado_no_escopo_BOOT_fixo_de_leitura","pipeline":"BOOT-setup-fdd30a27-9d5b-469e-ab16-dccdfdd79e5d","chamadasModeloAdicionaisNoFechamento":0}
+{"origem":"setup","id":"BOOT-completo-138adece-70ca-46ba-8727-ca1604748e69","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-completo-16017bc8-9c98-4d6b-b9e7-adac88c4ed09","evento":"pipeline","modo":"completo","codigo":95,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-completo-d5097a79-241b-460d-a9b2-4e383f828a73","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
