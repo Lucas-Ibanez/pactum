@@ -166,3 +166,4 @@
 {"origem":"adapter","runId":"T-018-fb6ea072-ef4d-4c17-b9ee-bb73afbd575e","tarefa":"T-018","papel":"interface","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":267096}
 {"origem":"setup","id":"BOOT-completo-8e52185f-c4ac-410e-b61d-612c9f2bddba","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-completo-cd169eb1-cc33-4717-85dd-a3063ca16dd9","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-018-R-e1d8d2c1-7526-48af-8ead-0e61e334656d","tarefa":"T-018-R","papel":"revisor-claude","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":240704}
