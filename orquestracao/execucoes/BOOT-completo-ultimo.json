@@ -1,13 +1,13 @@
 {
-  "id": "BOOT-completo-a9e1b84e-7967-4b26-954f-3d74b5d01bd4",
+  "id": "BOOT-completo-8fdfe7da-5f88-41c3-8d14-1682c2cbd16c",
   "origem": "setup",
   "modo": "completo",
   "codigo": 0,
   "node": "26.13.1",
   "npm": "11.19.0",
   "runtimeAprovado": true,
-  "commit": "22ef33ec553be0dbb7f200f8a07d90eeb09681e1",
-  "duracaoMs": 49618,
+  "commit": "4c4f5830c79c306e4b804ddf08d762d5ac8297f7",
+  "duracaoMs": 49180,
   "passos": [
     {
       "passo": "integridade",
@@ -18,7 +18,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 1295
+      "duracaoMs": 1433
     },
     {
       "passo": "skills",
@@ -29,7 +29,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 563
+      "duracaoMs": 569
     },
     {
       "passo": "agentes",
@@ -40,7 +40,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 539
+      "duracaoMs": 487
     },
     {
       "passo": "tokens",
@@ -51,7 +51,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 971
+      "duracaoMs": 884
     },
     {
       "passo": "dados",
@@ -62,7 +62,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 1058
+      "duracaoMs": 921
     },
     {
       "passo": "typecheck",
@@ -73,7 +73,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 873
+      "duracaoMs": 790
     },
     {
       "passo": "lint",
@@ -84,18 +84,18 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 534
+      "duracaoMs": 532
     },
     {
       "passo": "test",
       "codigo": 0,
       "sinal": null,
-      "stdout": "\n RUN  v5.1.2 <repo>\n\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  22:51:21\n   Duration  2.24s (tests 95%, import 4%, transform 1%)\n\n",
+      "stdout": "\n RUN  v5.1.2 <repo>\n\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  22:55:17\n   Duration  1.80s (tests 95%, import 4%, transform 1%)\n\n",
       "stderr": "",
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 3065
+      "duracaoMs": 2539
     },
     {
       "passo": "varredura",
@@ -106,18 +106,18 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 580
+      "duracaoMs": 596
     },
     {
       "passo": "vite",
       "codigo": 0,
       "sinal": null,
-      "stdout": "\u001b[36mvite v8.4.0 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 2587 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/.vite/manifest.json                     0.49 kB │ gzip:  0.22 kB\ndist/index.html                              0.51 kB │ gzip:  0.35 kB\ndist/assets/index-C8Tw8zMk.css              32.20 kB │ gzip:  7.54 kB\ndist/assets/DocumentoAbertura-CrZdWCwO.js  167.67 kB │ gzip: 50.97 kB\ndist/assets/index-DShGMJMK.js              289.85 kB │ gzip: 92.75 kB\n\n\u001b[32m✓ built in 714ms\u001b[39m\n",
+      "stdout": "\u001b[36mvite v8.4.0 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 2587 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/.vite/manifest.json                     0.49 kB │ gzip:  0.22 kB\ndist/index.html                              0.51 kB │ gzip:  0.35 kB\ndist/assets/index-C8Tw8zMk.css              32.20 kB │ gzip:  7.54 kB\ndist/assets/DocumentoAbertura-CrZdWCwO.js  167.67 kB │ gzip: 50.97 kB\ndist/assets/index-DShGMJMK.js              289.85 kB │ gzip: 92.75 kB\n\n\u001b[32m✓ built in 675ms\u001b[39m\n",
       "stderr": "",
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 1538
+      "duracaoMs": 1452
     },
     {
       "passo": "orcamento",
@@ -128,7 +128,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 757
+      "duracaoMs": 601
     },
     {
       "passo": "marca",
@@ -139,29 +139,29 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 1057
+      "duracaoMs": 1007
     },
     {
       "passo": "e2e",
       "codigo": 0,
       "sinal": null,
-      "stdout": "\nRunning 6 tests using 3 workers\n\n  ok 2 [chromium-390] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.7s)\n  ok 3 [chromium-1440] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.8s)\n  ok 1 [chromium-1280] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.9s)\n  ok 4 [chromium-390] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (340ms)\n  ok 5 [chromium-1440] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (324ms)\n  ok 6 [chromium-1280] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (336ms)\n\n  6 passed (5.1s)\n",
+      "stdout": "\nRunning 6 tests using 3 workers\n\n  ok 3 [chromium-390] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.4s)\n  ok 2 [chromium-1440] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.5s)\n  ok 1 [chromium-1280] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.6s)\n  ok 5 [chromium-1440] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (347ms)\n  ok 4 [chromium-390] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (356ms)\n  ok 6 [chromium-1280] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (356ms)\n\n  6 passed (5.1s)\n",
       "stderr": "",
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 6043
+      "duracaoMs": 6007
     },
     {
       "passo": "guardas",
       "codigo": 0,
       "sinal": null,
-      "stdout": "✔ processo preserva argumentos vazios, Unicode, aspas, barras e metacaracteres sem shell (1375.6204ms)\n✔ broker conserva SystemDrive público e exclui credencial canário (1.415ms)\n✔ CLI simulada com saída vazia, status ausente, negação suave, erro e timeout é rejeitada (2791.2142ms)\n✔ modelo/esforço divergente, relatório sem vínculo e artefato ausente não passam (1067.5759ms)\n✔ relatório antigo, outro candidato, processo fabricado e artefato preexistente são rejeitados (517.5316ms)\n✔ artefato novo vinculado é conferido por hash; alteração posterior, extra e reutilização não passam (1012.5287ms)\n✔ stream agy cruza init, result e negações; Codex exige conclusão estruturada (0.4132ms)\n✔ argumentos oficiais usam vetores e modelo/esforço explícitos sem bypass (0.9935ms)\n✔ diff extra ou baseline alterada rejeita tudo e preserva trabalho prévio (490.9703ms)\n✔ revisor/juiz não recebe escrita; evidência de runner é separada e vinculada ao candidato (504.6305ms)\n✔ execução real sem homologação falha antes de chamar modelo; dry-run não autoriza produto (935.7852ms)\n✔ sanitiza credenciais de saídas sem ler armazenamento de autenticação (0.3197ms)\n✔ timeout Windows encerra também descendente já iniciado e destacado (3297.1048ms)\n✔ término normal Windows também encerra neto destacado sem atingir processo independente (2686.9522ms)\n✔ guarda BOOT agy nega ferramentas nativas, servidor estranho, argumentos livres e inferência sem lease (9929.5945ms)\n✔ MCP BOOT rejeita comandos e caminhos livres antes de iniciar WSL (525.4167ms)\n✔ política agy permite leitura interna e escrita exata; nega fora do workspace, fora do contrato e ferramentas não revisadas (2.0595ms)\n✔ hook agy real nega sem vínculo, sem lease e acima do limite de invocações (4073.97ms)\n✔ capacidade agy só existe com homologação aprovada e política idêntica à homologada (30.0127ms)\n✔ saída agy aceita só o primeiro objeto JSON com as chaves do esquema, mesmo repetido ou cercado (0.5204ms)\n✔ binário local só é resolvido dentro do cache e com bytes aprovados (9.7689ms)\n✔ hardlink externo é recusado antes de iniciar o runner WSL (4.9161ms)\n✔ streams NTFS ocultos e junction são recusados por metadados (1104.6538ms)\n✔ runner recusa origem real e executável externo antes de iniciar WSL (4.1868ms)\n✔ painel usa agente padrão e permissões nativas, sem habilitar bypass ou aprovação irrestrita (1.9792ms)\n✔ dispatcher VSCode devolve escrita de todas as áreas, terminal, Agent, Skill e MCP ao host sem fabricar allow (10030.4441ms)\n✔ dispatcher mantém CLI bloqueante e rejeita payload/evento/raiz inválidos no painel (2584.0689ms)\n✔ SessionStart sem model mantém quarentena até telemetria nativa exata, nunca usa modelo esperado como observado (22.2838ms)\n✔ telemetria anterior ao início não autoriza nem impede o SessionStart posterior (10.9814ms)\n✔ modelo/papel/esforço ausentes ou divergentes, projeto extra e fast mode revogam, sem recuperação por status posterior (65.65ms)\n✔ sessão, baseline, lock e revogação impedem reaproveitamento de identidade (19.3606ms)\n✔ falha de auditoria durante revogação não conserva uma autorização antiga utilizável (10.8182ms)\n✔ nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura (2.7464ms)\n✔ contrato restringe perfil e não libera comando/arquivo/dependência (6.7678ms)\n✔ edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador (1.3446ms)\n✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (3.7476ms)\n✔ hook real consome stdin e nega com saída 2 sem modificar arquivo (1342.6013ms)\n✔ prompt e ferramenta reais sem identidade validada falham; erro de início emite parada estruturada (2683.4975ms)\n✔ hook inválido/falha/timeout exige onFailure block no contrato do host (1573.5316ms)\n✔ resolve raízes rasas e internas, rejeita ambiguidade e escolhe duplicata idêntica (22.1163ms)\n✔ não segue junction/symlink de pacote nem escape de caminho (3.0293ms)\n✔ detecta hash/tamanho alterado e ausência sem reescrever fonte/manifesto (7.1965ms)\n✔ inventário detecta exclusão, renome, ignorado relevante, symlink e baseline concorrente (15.7757ms)\n✔ contexto do oráculo não copia fórmulas nem segredos (8.1363ms)\n✔ skills portáteis iguais e skill sem aprovação não é ativada (42.2548ms)\n✔ inventário não lê aliases e cópia de contexto recusa hardlinks (6.3841ms)\n✔ cópia materializa só o stream principal sem transportar ADS (5.6507ms)\nℹ tests 47\nℹ suites 0\nℹ pass 47\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 29374.6023\n",
+      "stdout": "✔ processo preserva argumentos vazios, Unicode, aspas, barras e metacaracteres sem shell (1333.4024ms)\n✔ broker conserva SystemDrive público e exclui credencial canário (1.1493ms)\n✔ CLI simulada com saída vazia, status ausente, negação suave, erro e timeout é rejeitada (2680.1107ms)\n✔ modelo/esforço divergente, relatório sem vínculo e artefato ausente não passam (1123.4564ms)\n✔ relatório antigo, outro candidato, processo fabricado e artefato preexistente são rejeitados (536.3883ms)\n✔ artefato novo vinculado é conferido por hash; alteração posterior, extra e reutilização não passam (1114.182ms)\n✔ stream agy cruza init, result e negações; Codex exige conclusão estruturada (0.5961ms)\n✔ argumentos oficiais usam vetores e modelo/esforço explícitos sem bypass (1.7511ms)\n✔ diff extra ou baseline alterada rejeita tudo e preserva trabalho prévio (532.3717ms)\n✔ revisor/juiz não recebe escrita; evidência de runner é separada e vinculada ao candidato (537.4949ms)\n✔ execução real sem homologação falha antes de chamar modelo; dry-run não autoriza produto (1141.8097ms)\n✔ sanitiza credenciais de saídas sem ler armazenamento de autenticação (0.3617ms)\n✔ timeout Windows encerra também descendente já iniciado e destacado (3465.1381ms)\n✔ término normal Windows também encerra neto destacado sem atingir processo independente (2721.6793ms)\n✔ guarda BOOT agy nega ferramentas nativas, servidor estranho, argumentos livres e inferência sem lease (9987.7569ms)\n✔ MCP BOOT rejeita comandos e caminhos livres antes de iniciar WSL (493.6815ms)\n✔ política agy permite leitura interna e escrita exata; nega fora do workspace, fora do contrato e ferramentas não revisadas (1.7275ms)\n✔ hook agy real nega sem vínculo, sem lease e acima do limite de invocações (4128.6916ms)\n✔ capacidade agy só existe com homologação aprovada e política idêntica à homologada (27.8727ms)\n✔ saída agy aceita só o primeiro objeto JSON com as chaves do esquema, mesmo repetido ou cercado (0.5172ms)\n✔ binário local só é resolvido dentro do cache e com bytes aprovados (11.5872ms)\n✔ hardlink externo é recusado antes de iniciar o runner WSL (5.6822ms)\n✔ streams NTFS ocultos e junction são recusados por metadados (1107.688ms)\n✔ runner recusa origem real e executável externo antes de iniciar WSL (4.65ms)\n✔ painel usa agente padrão e permissões nativas, sem habilitar bypass ou aprovação irrestrita (2.3881ms)\n✔ dispatcher VSCode devolve escrita de todas as áreas, terminal, Agent, Skill e MCP ao host sem fabricar allow (10750.9044ms)\n✔ dispatcher mantém CLI bloqueante e rejeita payload/evento/raiz inválidos no painel (2630.4614ms)\n✔ SessionStart sem model mantém quarentena até telemetria nativa exata, nunca usa modelo esperado como observado (27.2091ms)\n✔ telemetria anterior ao início não autoriza nem impede o SessionStart posterior (9.8482ms)\n✔ modelo/papel/esforço ausentes ou divergentes, projeto extra e fast mode revogam, sem recuperação por status posterior (73.1562ms)\n✔ sessão, baseline, lock e revogação impedem reaproveitamento de identidade (21.6307ms)\n✔ falha de auditoria durante revogação não conserva uma autorização antiga utilizável (9.5568ms)\n✔ nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura (3.3138ms)\n✔ contrato restringe perfil e não libera comando/arquivo/dependência (6.0577ms)\n✔ edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador (1.2182ms)\n✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (3.1283ms)\n✔ hook real consome stdin e nega com saída 2 sem modificar arquivo (1633.574ms)\n✔ prompt e ferramenta reais sem identidade validada falham; erro de início emite parada estruturada (3015.4082ms)\n✔ hook inválido/falha/timeout exige onFailure block no contrato do host (1557.9537ms)\n✔ resolve raízes rasas e internas, rejeita ambiguidade e escolhe duplicata idêntica (26.743ms)\n✔ não segue junction/symlink de pacote nem escape de caminho (3.624ms)\n✔ detecta hash/tamanho alterado e ausência sem reescrever fonte/manifesto (7.6297ms)\n✔ inventário detecta exclusão, renome, ignorado relevante, symlink e baseline concorrente (17.3488ms)\n✔ contexto do oráculo não copia fórmulas nem segredos (9.3649ms)\n✔ skills portáteis iguais e skill sem aprovação não é ativada (38.9682ms)\n✔ inventário não lê aliases e cópia de contexto recusa hardlinks (4.663ms)\n✔ cópia materializa só o stream principal sem transportar ADS (6.4319ms)\nℹ tests 47\nℹ suites 0\nℹ pass 47\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 29953.616\n",
       "stderr": "",
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 29963
+      "duracaoMs": 30529
     }
   ],
   "produto": "nao_implementado"
