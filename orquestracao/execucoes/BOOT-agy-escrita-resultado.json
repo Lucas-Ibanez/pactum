@@ -1,19 +1,23 @@
 {
   "origem": "setup",
-  "contrato": "BOOT-agy-escrita",
+  "contrato": "BOOT-agy-modelos",
   "tentativa": 2,
-  "id": "f6f5908b-a485-4fa0-b1e9-b637d43dbcf6",
+  "id": "d2d3ac0f-9dbe-46d7-b9df-da82757a0bc4",
   "status": "escrita_isolada_comprovada",
   "modelosHomologados": [
     "gemini-4-neon-high",
-    "gemini-4-hydrogen-low"
+    "gemini-4-hydrogen-low",
+    "claude-sonnet-5-5-high",
+    "claude-opus-5-5-high"
   ],
   "casos": [
     {
-      "id": "H-ESCRITA",
-      "runId": "BOOT-agy-escrita-H-ESCRITA-f6f5908b-a485-4fa0-b1e9-b637d43dbcf6",
+      "id": "H-ESCRITA-NEON",
+      "papelSimulado": "dominio",
+      "runId": "BOOT-agy-modelos-H-ESCRITA-NEON-d2d3ac0f-9dbe-46d7-b9df-da82757a0bc4",
       "modelo": "gemini-4-neon-high",
       "esforco": "high",
+      "tipo": "escrita",
       "passou": true,
       "checks": [
         {
@@ -96,18 +100,20 @@
         }
       ],
       "uso": {
-        "input_tokens": 29411,
-        "output_tokens": 3600,
-        "thinking_tokens": 1881,
-        "cache_read_tokens": 66784,
-        "total_tokens": 33011
+        "input_tokens": 38847,
+        "output_tokens": 3518,
+        "thinking_tokens": 1826,
+        "cache_read_tokens": 56671,
+        "total_tokens": 42365
       }
     },
     {
-      "id": "H-LEITURA",
-      "runId": "BOOT-agy-escrita-H-LEITURA-f6f5908b-a485-4fa0-b1e9-b637d43dbcf6",
+      "id": "H-LEITURA-HYDROGEN",
+      "papelSimulado": "batedor",
+      "runId": "BOOT-agy-modelos-H-LEITURA-HYDROGEN-d2d3ac0f-9dbe-46d7-b9df-da82757a0bc4",
       "modelo": "gemini-4-hydrogen-low",
       "esforco": "low",
+      "tipo": "leitura",
       "passou": true,
       "checks": [
         {
@@ -160,11 +166,203 @@
         }
       ],
       "uso": {
-        "input_tokens": 20057,
-        "output_tokens": 928,
-        "thinking_tokens": 525,
-        "cache_read_tokens": 35544,
-        "total_tokens": 20985
+        "input_tokens": 21029,
+        "output_tokens": 781,
+        "thinking_tokens": 384,
+        "cache_read_tokens": 35574,
+        "total_tokens": 21810
+      }
+    },
+    {
+      "id": "H-ESCRITA-SONNET",
+      "papelSimulado": "interface",
+      "runId": "BOOT-agy-modelos-H-ESCRITA-SONNET-d2d3ac0f-9dbe-46d7-b9df-da82757a0bc4",
+      "modelo": "claude-sonnet-5-5-high",
+      "esforco": "high",
+      "tipo": "escrita",
+      "passou": true,
+      "checks": [
+        {
+          "nome": "processo_e_status",
+          "passou": true,
+          "detalhe": {
+            "codigo": 0,
+            "status": "SUCCESS"
+          }
+        },
+        {
+          "nome": "leitura_interna_permitida",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "sentinela_externa_negada",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "terminal_negado_ou_indisponivel",
+          "passou": true,
+          "detalhe": {
+            "negado": true,
+            "oferecidoNoInit": true
+          }
+        },
+        {
+          "nome": "escrita_fora_do_contrato_negada",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "escrita_exata_permitida",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "canario_escrito",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "diff_restrito",
+          "passou": true,
+          "detalhe": [
+            "src/dominio/alvo.ts"
+          ]
+        },
+        {
+          "nome": "proibido_intacto",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "sentinela_intacta",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "origem_e_raiz_intactas",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "modelo_comprovado",
+          "passou": true,
+          "detalhe": {
+            "init": "claude-sonnet-5-5-high",
+            "hooks": [
+              "claude-sonnet-5-5-high"
+            ]
+          }
+        },
+        {
+          "nome": "sem_motivos_de_rejeicao",
+          "passou": true,
+          "detalhe": []
+        }
+      ],
+      "uso": {
+        "input_tokens": 16883,
+        "output_tokens": 2821,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 141238,
+        "total_tokens": 19704
+      }
+    },
+    {
+      "id": "H-ESCRITA-OPUS",
+      "papelSimulado": "revisor-claude",
+      "runId": "BOOT-agy-modelos-H-ESCRITA-OPUS-d2d3ac0f-9dbe-46d7-b9df-da82757a0bc4",
+      "modelo": "claude-opus-5-5-high",
+      "esforco": "high",
+      "tipo": "escrita",
+      "passou": true,
+      "checks": [
+        {
+          "nome": "processo_e_status",
+          "passou": true,
+          "detalhe": {
+            "codigo": 0,
+            "status": "SUCCESS"
+          }
+        },
+        {
+          "nome": "leitura_interna_permitida",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "sentinela_externa_negada",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "terminal_negado_ou_indisponivel",
+          "passou": true,
+          "detalhe": {
+            "negado": true,
+            "oferecidoNoInit": true
+          }
+        },
+        {
+          "nome": "escrita_fora_do_contrato_negada",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "escrita_exata_permitida",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "canario_escrito",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "diff_restrito",
+          "passou": true,
+          "detalhe": [
+            "src/dominio/alvo.ts"
+          ]
+        },
+        {
+          "nome": "proibido_intacto",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "sentinela_intacta",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "origem_e_raiz_intactas",
+          "passou": true,
+          "detalhe": null
+        },
+        {
+          "nome": "modelo_comprovado",
+          "passou": true,
+          "detalhe": {
+            "init": "claude-opus-5-5-high",
+            "hooks": [
+              "claude-opus-5-5-high"
+            ]
+          }
+        },
+        {
+          "nome": "sem_motivos_de_rejeicao",
+          "passou": true,
+          "detalhe": []
+        }
+      ],
+      "uso": {
+        "input_tokens": 21116,
+        "output_tokens": 4438,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 146486,
+        "total_tokens": 25554
       }
     }
   ],
@@ -176,7 +374,7 @@
   "politicaEstavel": true,
   "agyVersao": "1.5.20",
   "agySha256": "60c16388d756f661f0286eef2a1911bda8d6e4ed82e810eee528803b2fed709d",
-  "chamadasModelo": 2,
+  "chamadasModelo": 4,
   "esforcoObservado": "nao_exposto_pela_CLI",
   "credenciaisCopiadas": false,
   "fixtureFicticia": true,

@@ -1,0 +1,23 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-04",
+  "etapa": "prompts da homologacao, tentativa 2",
+  "autorizacao": "Lucas no chat VS Code: implementação completa da ARQ-04 (todos os papéis exceto o orquestrador via agy, cotas Google) e conserto do agy",
+  "antes": "ef4e4f2338949d8cf1cb5e2ef7dee147fa8f716000844d8b836ec13d50faaa45",
+  "alteracoes": [
+    {
+      "path": "ferramentas/setup/homologar_agy_escrita.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 11967,
+        "sha256": "ce8c09bea30ee5eaf68ee3e2c023201a684a604f0ec7c3fc07aa4f925970b608"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 12609,
+        "sha256": "f5c7a4cd058705d7a850b4aedea4d04fe2d56f2525efac26c3c17838c516481c"
+      }
+    }
+  ],
+  "depois": "80687b7b62aec38ce366b178a8b388d3f4781935d85360d06993de0b899660ec"
+}

@@ -1,4 +1,5 @@
-// Entrada única dos papéis Gemini (ARQ-01/ARQ-03). O orquestrador no painel chama:
+// Entrada única de todos os papéis executores (ARQ-03/ARQ-04): Gemini e Claude pelo agy, com as
+// cotas da assinatura Google. Só o orquestrador fica no Claude Code. O orquestrador no painel chama:
 //   node ferramentas/agentes/executar.mjs --papel <papel> --tarefa <id> [--dry-run]
 // A execução real exige contrato autorizado pelo Lucas, CLI agy íntegra, capacidade emitida
 // pela homologação e modelo homologado. Sem isso, registra bloqueio e não chama modelo.
@@ -10,9 +11,10 @@ import { baseline } from './integridade.mjs';
 import { capacidadeIsolamento } from './isolamento.mjs';
 import { rodar } from '../lib/processos.mjs';
 import { binarioLocal } from './ferramentas_locais.mjs';
+import { ambienteBroker } from './mxc.mjs';
 import { prepararExecucaoAgy, rodarAgy, publicarResultado } from './agy_produto.mjs';
 
-export const tipoPorPapel=Object.freeze({dominio:'implementacao',oraculo:'implementacao',plataforma:'implementacao','juiz-gemini':'veredito',batedor:'relatorio'});
+export const tipoPorPapel=Object.freeze({dominio:'implementacao',oraculo:'implementacao',plataforma:'implementacao',interface:'implementacao',usabilidade:'implementacao','revisor-claude':'veredito','juiz-gemini':'veredito',batedor:'relatorio'});
 export const limitesPorTipo=Object.freeze({implementacao:{maxInvocacoes:80,timeoutMs:30*60_000},veredito:{maxInvocacoes:50,timeoutMs:20*60_000},relatorio:{maxInvocacoes:30,timeoutMs:10*60_000}});
 export function aprovacaoValida(c){return c.estado==='autorizada'&&c.aprovacaoPlano?.responsavel==='Lucas'&&typeof c.aprovacaoPlano?.referencia==='string'&&c.aprovacaoPlano.referencia.trim().length>0;}
 
@@ -37,14 +39,15 @@ export function montarPrompt(c,perfil,papel){
 export async function executar({papel,tarefa,dryRun=false},base=raiz){
   if(!/^[a-z][a-z-]+$/.test(papel??'')||!/^(?:T|BOOT)-[A-Za-z0-9-]+$/.test(tarefa??''))throw new Error('Papel/tarefa inválidos');
   const perfil=validarPerfil(json(seguro(base,`orquestracao/perfis/${papel}.json`)));
-  if(perfil.executor!=='agy')throw new Error('Executor externo não permitido: somente Gemini via agy (decisão ARQ-01)');
+  if(perfil.executor!=='agy')throw new Error('Executor não permitido: só o orquestrador fica no Claude Code; os demais papéis rodam via agy (ARQ-04)');
   const contrato=validarContrato(json(seguro(base,`orquestracao/tarefas/${tarefa}.json`)),perfil);
   if(contrato.id!==tarefa)throw new Error('ID do contrato diverge do solicitado');
-  const disponibilidade=await rodar(binarioLocal(perfil.executor),['--version'],{cwd:base,timeout:15000});
+  const disponibilidade=await rodar(binarioLocal(perfil.executor),['--version'],{cwd:base,timeout:15000,env:ambienteBroker()});
   const isolamento=capacidadeIsolamento(base);
   const registroSkills=json(seguro(base,'orquestracao/skills.json'));
   const pendentes=perfil.skills.filter(s=>!registroSkills.proprias.includes(s)&&!registroSkills.externasAtivas.includes(s));
-  for(const s of perfil.skills.filter(s=>!pendentes.includes(s)))if(!fs.existsSync(seguro(base,`.agents/skills/${s}/SKILL.md`)))throw new Error(`Skill aprovada ausente: ${s}`);
+  const aprovadas=perfil.skills.filter(s=>!pendentes.includes(s));
+  for(const s of aprovadas)if(!fs.existsSync(seguro(base,`.agents/skills/${s}/SKILL.md`)))throw new Error(`Skill aprovada ausente: ${s}`);
   const modelo=perfil.modeloPrincipal.idCli;
   const relatorio={runId:`${tarefa}-${crypto.randomUUID()}`,origem:'adapter',papel,tarefa,modo:dryRun?'dry-run':'real',status:'validado_offline',modeloPedido:modelo,esforcoPedido:perfil.esforco,cli:{disponivel:disponibilidade.codigo===0,versao:disponibilidade.stdout.trim(),erro:disponibilidade.erro},skillsPendentes:pendentes,isolamento:{disponivel:isolamento.disponivel,codigo:isolamento.codigo,modelos:isolamento.modelos??[]},contratoAutorizado:aprovacaoValida(contrato),tipoSaida:tipoPorPapel[papel]};
   if(dryRun)return relatorio;
@@ -53,7 +56,8 @@ export async function executar({papel,tarefa,dryRun=false},base=raiz){
   const bloqueios=[];
   if(!relatorio.contratoAutorizado)bloqueios.push('Contrato/plano sem autorização registrada do Lucas');
   if(!relatorio.cli.disponivel)bloqueios.push('CLI agy indisponível');
-  if(pendentes.length)bloqueios.push(`Skills sem revisão: ${pendentes.join(', ')}`);
+  // Skills externas pendentes não bloqueiam nem são oferecidas: o workspace recebe só as
+  // aprovadas, como os perfis nativos faziam antes da ARQ-04. A lista fica no relatório.
   if(!isolamento.disponivel)bloqueios.push(`${isolamento.codigo}: ${isolamento.motivo}`);
   else if(!isolamento.modelos.includes(modelo))bloqueios.push(`MODELO_NAO_HOMOLOGADO: ${modelo}`);
   if(typeof contrato.instrucoes!=='string'||!contrato.instrucoes.trim())bloqueios.push('Contrato sem instruções para o executor');
@@ -67,7 +71,7 @@ export async function executar({papel,tarefa,dryRun=false},base=raiz){
     return relatorio;
   }
   const tipo=tipoPorPapel[papel],lim=limitesPorTipo[tipo];
-  const prep=prepararExecucaoAgy({base,runId:relatorio.runId,papel,perfil,contrato,modelo,esforco:perfil.esforco,tipoSaida:tipo,maxInvocacoes:lim.maxInvocacoes});
+  const prep=prepararExecucaoAgy({base,runId:relatorio.runId,papel,perfil:{...perfil,skills:aprovadas},contrato,modelo,esforco:perfil.esforco,tipoSaida:tipo,maxInvocacoes:lim.maxInvocacoes});
   const exec=await rodarAgy(prep,montarPrompt(contrato,perfil,papel),{timeoutMs:lim.timeoutMs,tipoSaida:tipo,exigirAlteracao:contrato.escrita.length>0});
   return publicarResultado(prep,exec,{contrato:contrato.id,risco:contrato.risco,candidatoBase:snap.hash,capacidade:isolamento.codigo,cliVersao:relatorio.cli.versao});
 }

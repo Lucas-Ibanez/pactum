@@ -135,3 +135,27 @@ test('sanitiza perfil pessoal do Windows em qualquer escape',()=>{
   const b=String.fromCharCode(92);
   for(const s of [`C:${b}Users${b}fulano${b}AppData`,`C:${b}${b}Users${b}${b}fulano${b}${b}x`,'C:/Users/fulano/x',`${b}${b}${b}${b}Device${b}${b}${b}${b}HarddiskVolume3${b}${b}${b}${b}Users${b}${b}${b}${b}fulano`])assert.ok(!sanitizar(s).includes('fulano'),s);
 });
+
+// ARQ-04: só o orquestrador consome a assinatura Claude; os demais papéis rodam via agy.
+import { matriz, papeisNativos } from '../ferramentas/agentes/politica.mjs';
+import { tipoPorPapel } from '../ferramentas/agentes/executar.mjs';
+import { verificar } from '../ferramentas/agentes/verificar.mjs';
+test('ARQ-04: todo papel fora o orquestrador usa agy, com tipo de saída e perfil materializado',()=>{
+  assert.deepEqual(papeisNativos,['orquestrador']);
+  for(const [papel,p] of Object.entries(matriz)){
+    if(papel==='orquestrador'){assert.equal(p.executor,'claude');continue;}
+    assert.equal(p.executor,'agy',papel);assert.ok(tipoPorPapel[papel],`${papel} sem tipo de saída`);
+    const perfil=json(seguro(raiz,`orquestracao/perfis/${papel}.json`));assert.equal(perfil.executor,'agy');assert.equal(perfil.modeloPrincipal.idCli,p.modeloPrincipal.idCli);
+  }
+  assert.equal(matriz.interface.modeloPrincipal.idCli,'claude-sonnet-5-5-high');assert.equal(matriz.usabilidade.modeloPrincipal.idCli,'claude-sonnet-5-5-high');assert.equal(matriz['revisor-claude'].modeloPrincipal.idCli,'claude-opus-5-5-high');
+  assert.deepEqual(fs.readdirSync(seguro(raiz,'.claude/agents')).filter(f=>f.endsWith('.md')),['orquestrador.md']);
+  assert.equal(verificar().nativos,1);
+});
+test('ARQ-04: adaptador desliga a autoatualização do agy em toda execução',()=>{
+  assert.equal(ambienteBroker().AGY_CLI_DISABLE_AUTO_UPDATE,'true');
+});
+test('ARQ-04: papel Claude via agy é validado offline sem cair na trava antiga de executor',async()=>{
+  const r=await executar({papel:'revisor-claude',tarefa:'BOOT-diagnostico',dryRun:true}).catch(e=>e);
+  // BOOT-diagnostico é do papel dominio: a recusa precisa vir do contrato, não do executor.
+  assert.ok(r instanceof Error);assert.doesNotMatch(r.message,/Executor/);assert.match(r.message,/Contrato inválido/);
+});

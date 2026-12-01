@@ -1,0 +1,259 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-04",
+  "etapa": "antes da homologacao BOOT-agy-modelos",
+  "autorizacao": "Lucas no chat VS Code: implementação completa da ARQ-04 (todos os papéis exceto o orquestrador via agy, cotas Google) e conserto do agy",
+  "antes": "e118f8ce46df8b5970016e609cfca00474a6a3743ba2019e6122e7c4c857fcb4",
+  "alteracoes": [
+    {
+      "path": ".claude/agents/interface.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 929,
+        "sha256": "4a3e798637b77fe9fa1c5aa6d25d8366da622813f18323bf02da89d1cc20b099"
+      },
+      "depois": null
+    },
+    {
+      "path": ".claude/agents/orquestrador.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1218,
+        "sha256": "267f0327bfcc6ad21414a11f87c9c06cd2c4af19cc45d66f32e165e46d4d31c8"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1344,
+        "sha256": "b5127f5f8c67709fe77fa466f918777537547ccba039f59304939d2db9aa27a6"
+      }
+    },
+    {
+      "path": ".claude/agents/revisor-claude.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 850,
+        "sha256": "7cb42aa2810a72d5db546953c41052c7d44c8793308962d7ae495b947c997710"
+      },
+      "depois": null
+    },
+    {
+      "path": ".claude/agents/usabilidade.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 855,
+        "sha256": "5af8653dd9993db0ce655c93095bd1aa106faacbc11f543b93e050c295941e02"
+      },
+      "depois": null
+    },
+    {
+      "path": ".claude/settings.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3397,
+        "sha256": "e58df5c64a774948f1f086a01626b3d9fbd339f2ddf76c405c92b9dae0e17ad4"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3412,
+        "sha256": "e1dfe91fb0be082b814357b41aa5829c5d32897463e8aa3056ebb7f0a3d9bca0"
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 9086,
+        "sha256": "bc165d4b16e0f4e4bb3de5a590df2f93a2081c8b4110c05a9652d282c34d4004"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 9771,
+        "sha256": "20af0f627c933bac17aa9bad9fb3759879a52873d2dc3ea0b6466b5c30ee7f0d"
+      }
+    },
+    {
+      "path": "docs/agentes-e-guardas.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 8729,
+        "sha256": "cc02b93fde15ef24ed0f0cd571504c74fcdd8eaa2c07d6112fd4f636ebf80db2"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 10198,
+        "sha256": "3e70f0187577cdb94a2ae0b8555f3d75f355b9669660682fc662b0abcd6e9baa"
+      }
+    },
+    {
+      "path": "docs/operacao.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 5323,
+        "sha256": "629e557a390b7ebc212bc34f54800378e6b42c2bfafc6fc6417f0ecabea3e5c6"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5982,
+        "sha256": "e6c9b4ad9161e603befa3b3ffea5163c75f00db57872770be02a0800634d4a34"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/configurar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3233,
+        "sha256": "6aa987da4879cfdfa171c929ef5943a21d30f0b132b0371743fdc02b0494e6af"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3997,
+        "sha256": "aa98e425cb066bc461560c641c0869160f076e5fffe3cf2c619eaf36a972505e"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/executar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 7827,
+        "sha256": "755fc2d58dccd0d5aea20b0dc27241ec712058bb956172cfa8356945bd61b392"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8213,
+        "sha256": "e8d387fcb24171145b15cd38c4fb913915ac51457ef9882e88c9af76c259c00f"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/ferramentas_locais.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 697,
+        "sha256": "332be4e992340370c2210035d7720e4f9cd5177ff7e751874328e96f6a9b5353"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1136,
+        "sha256": "249e356ac6d4f60c3cdf252f89fc710eb742fdeec9a3ec1ebf219010abadd3f8"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/mxc.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 504,
+        "sha256": "0f0ac241438f9e3a20cd32778dae158a2870ae46a31828f470e6921d5fb67379"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 715,
+        "sha256": "c35d98d42c5d03bef803370e49477f67e5191f723d07c87dcd1f032d4d40e4ac"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/politica.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 8667,
+        "sha256": "02cc20654ed233c50a8a208d11a8df6c3d2ad04a3c6e7da7b306af1e8fcd3c61"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 9276,
+        "sha256": "bc6a7881aa780dea4b6dab302aef2127bb63d47a97ad81a5da4b9681d40516a2"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/verificar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4178,
+        "sha256": "41318f78f79e1732b77ff2bb1895175da48e3d958c1db9d03589cd940f09a51f"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4855,
+        "sha256": "ed8e32125a4777948722d55eaa5c28849707d89c5f2e28ddc7a9fd3835d79840"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/entrada.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3965,
+        "sha256": "9f8b817cb2ef0dd08accb009c007938374f56f0fa247b172acc86f24f2db7712"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4531,
+        "sha256": "4120bd364ece8bb7f7728ffe2b51a8d72b0dda0688c483f3856adf23a98da6ff"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/politica-hook.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4095,
+        "sha256": "9ccfb14524d98e48750065ee262772fed144e33da61341418691a5ce27103b4d"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3738,
+        "sha256": "24a621afb2411956d1e9d379e078ef399b2b2d94a7a620043f64214094263c27"
+      }
+    },
+    {
+      "path": "ferramentas/setup/agy.ps1",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1021,
+        "sha256": "d798ba686d799e45bfa809863a6c6c4b796ed7c4b976898890abe53f5b397161"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1427,
+        "sha256": "244ffebb39b45e096ea7a5aaa66aaf8a0c192a8a24825335f00a1dfa83f02e21"
+      }
+    },
+    {
+      "path": "ferramentas/setup/homologar_agy_escrita.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 10785,
+        "sha256": "55b6c065b027993a77684a2a739a95b77221241a6868520df6cc8aeb0ec794ae"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 11893,
+        "sha256": "1e2bf0c948973981d4547e2199b4b1d97b2733eb599dbe2c06611a6f4d2e1488"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/interface.json",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1234,
+        "sha256": "b4c958fe856a1e5aa7e8725f02198e9ac4e5ff7a80adcfc69c98ee2fa3a4b086"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/revisor-claude.json",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 958,
+        "sha256": "81798f9e5cad4ac6b34ec723fcfe393812dc0a326f71c3ca6d4d4cedb9cc8367"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/usabilidade.json",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1051,
+        "sha256": "221bb95a4491ec5ed468612b11b087393c528573f077d2f7529b0d69f9b77688"
+      }
+    }
+  ],
+  "depois": "fc634e196de951f74fc5ed18b3d0af033075793feadce9c14a7149f4a941d715"
+}

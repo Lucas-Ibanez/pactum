@@ -1,0 +1,88 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-04",
+  "etapa": "copia de execucao descartavel do agy",
+  "autorizacao": "Lucas no chat VS Code: implementação completa da ARQ-04 (todos os papéis exceto o orquestrador via agy, cotas Google) e conserto do agy",
+  "antes": "fc634e196de951f74fc5ed18b3d0af033075793feadce9c14a7149f4a941d715",
+  "alteracoes": [
+    {
+      "path": "ferramentas/agentes/executar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 8213,
+        "sha256": "e8d387fcb24171145b15cd38c4fb913915ac51457ef9882e88c9af76c259c00f"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8278,
+        "sha256": "f73842a9ff2c81ebb86574107cb41d6d2c40cb6c110e39432b0ead8ae9a13719"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/ferramentas_locais.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1136,
+        "sha256": "249e356ac6d4f60c3cdf252f89fc710eb742fdeec9a3ec1ebf219010abadd3f8"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2133,
+        "sha256": "8716e7ac4f12a90ea5ac37b47842ab5f7d1fa92231be147b70b29231d84a72dd"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/mxc.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 715,
+        "sha256": "c35d98d42c5d03bef803370e49477f67e5191f723d07c87dcd1f032d4d40e4ac"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 745,
+        "sha256": "07a4fe844ec2e761e59e96744187a3eb0ad80f65bdab9b5e175efb34d7916835"
+      }
+    },
+    {
+      "path": "ferramentas/setup/agy.ps1",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1427,
+        "sha256": "244ffebb39b45e096ea7a5aaa66aaf8a0c192a8a24825335f00a1dfa83f02e21"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2159,
+        "sha256": "13aa9dc626d148c7e467500eb7a7a15fda922af64b48e7912462c0952f421d2d"
+      }
+    },
+    {
+      "path": "ferramentas/setup/homologar_agy_escrita.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 11893,
+        "sha256": "1e2bf0c948973981d4547e2199b4b1d97b2733eb599dbe2c06611a6f4d2e1488"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 11967,
+        "sha256": "ce8c09bea30ee5eaf68ee3e2c023201a684a604f0ec7c3fc07aa4f925970b608"
+      }
+    },
+    {
+      "path": "ferramentas/setup/verificar_sessoes.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1629,
+        "sha256": "6c220ce21a2c5ea7f294dc14a528890fee6c1f7429021d4cc1ab054e5e3922c4"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1710,
+        "sha256": "f2f47a5bb3111bf1fd5c4d3dc9251ffc34d2a746a7bd14e77a44c7047838dd72"
+      }
+    }
+  ],
+  "depois": "ef4e4f2338949d8cf1cb5e2ef7dee147fa8f716000844d8b836ec13d50faaa45"
+}

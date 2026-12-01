@@ -3,24 +3,32 @@ import fs from 'node:fs';
 import { seguro, raiz, json } from '../lib/arquivos.mjs';
 
 const modelo=(nome,provedor,idCli)=>({nome,provedor,idCli,status:'a_validar'});
+// IDs do Claude Code: só o orquestrador (sessão do painel, assinatura Claude).
 const opus=modelo('Claude Opus 5.5','anthropic','claude-opus-5-5');
 const sonnet=modelo('Claude Sonnet 5.5','anthropic','claude-sonnet-5-5');
+// IDs do catálogo agy (`agy models`): Claude servido pela assinatura Google (ARQ-04).
+const opusAgy=modelo('Claude Opus 5.5','anthropic','claude-opus-5-5-high');
+const sonnetAgy=modelo('Claude Sonnet 5.5','anthropic','claude-sonnet-5-5-high');
 const neon=modelo('Gemini 4 Neon','google','gemini-4-neon-high');
 const carbon=modelo('Gemini 4 Carbon','google','gemini-4-carbon-high');
 // Decisão ARQ-01 do Lucas (30/11/2026): somente Claude e Gemini. Frontend, interface e
 // responsividade são Claude; as demais trilhas são Gemini. Nenhum papel usa OpenAI/Codex.
+// Decisão ARQ-04 do Lucas (01/12/2026): só o orquestrador consome a assinatura Claude
+// (executor claude). Todos os outros papéis, inclusive os de modelo Claude, rodam pelo agy
+// e consomem as cotas da assinatura Google.
 export const provedoresPermitidos=['anthropic','google'];
 export const executoresPermitidos=['claude','agy'];
+export const papeisNativos=['orquestrador'];
 export const trilhasClaude=['interface','usabilidade'];
 export const matriz={
   orquestrador:{executor:'claude',modeloPrincipal:opus,reservas:[sonnet],esforco:'high',escrita:['orquestracao/','processo/registro-ia.md'],skills:['contrato-de-tarefa','registro-ia']},
   batedor:{executor:'agy',modeloPrincipal:modelo('Gemini 4 Hydrogen','google','gemini-4-hydrogen-low'),reservas:[neon],esforco:'low',escrita:[],skills:[]},
   dominio:{executor:'agy',modeloPrincipal:neon,reservas:[carbon,modelo('Gemini 4 Argon','google','gemini-4-argon-high')],esforco:'high',escrita:['src/dominio/','src/replay/','ferramentas/compilar_dados.ts','ferramentas/gerar_propostas.ts'],skills:['regras-do-dominio','vazamento-temporal']},
   oraculo:{executor:'agy',modeloPrincipal:neon,reservas:[carbon,modelo('Gemini 4 Argon','google','gemini-4-argon-high')],esforco:'high',escrita:['testes/'],skills:['oraculo-independente','regras-do-dominio','vazamento-temporal']},
-  interface:{executor:'claude',modeloPrincipal:sonnet,reservas:[opus],esforco:'high',escrita:['src/telas/','src/ui/','src/cena/','src/textos/','src/estilos/app.css'],skills:['marca-pactum','interface-pactum','cena-isometrica','vazamento-temporal','shadcn','frontend-design','motion-design','vercel-react-view-transitions','vercel-composition-patterns','apple-design']},
-  usabilidade:{executor:'claude',modeloPrincipal:sonnet,reservas:[opus],esforco:'high',escrita:['e2e/'],skills:['marca-pactum','acessibilidade-e2e','vazamento-temporal','web-design-guidelines','apple-design','motion-design']},
+  interface:{executor:'agy',modeloPrincipal:sonnetAgy,reservas:[opusAgy],esforco:'high',escrita:['src/telas/','src/ui/','src/cena/','src/textos/','src/estilos/app.css'],skills:['marca-pactum','interface-pactum','cena-isometrica','vazamento-temporal','shadcn','frontend-design','motion-design','vercel-react-view-transitions','vercel-composition-patterns','apple-design']},
+  usabilidade:{executor:'agy',modeloPrincipal:sonnetAgy,reservas:[opusAgy],esforco:'high',escrita:['e2e/'],skills:['marca-pactum','acessibilidade-e2e','vazamento-temporal','web-design-guidelines','apple-design','motion-design']},
   plataforma:{executor:'agy',modeloPrincipal:neon,reservas:[carbon],esforco:'high',escrita:['.github/workflows/','wrangler.jsonc','vite.config.ts','package.json:scripts','README.md','ferramentas/varredura.ts','ferramentas/gerar_tokens.ts'],skills:['seguranca-e-deploy']},
-  'revisor-claude':{executor:'claude',modeloPrincipal:opus,reservas:[sonnet],esforco:'high',escrita:[],skills:['veredito','regras-do-dominio','marca-pactum','web-design-guidelines']},
+  'revisor-claude':{executor:'agy',modeloPrincipal:opusAgy,reservas:[sonnetAgy],esforco:'high',escrita:[],skills:['veredito','regras-do-dominio','marca-pactum','web-design-guidelines']},
   'juiz-gemini':{executor:'agy',modeloPrincipal:neon,reservas:[carbon],esforco:'high',escrita:[],skills:['veredito']}
 };
 // Toda trilha: executor → revisor Claude → juiz Gemini. Assim cada entrega tem ao menos um

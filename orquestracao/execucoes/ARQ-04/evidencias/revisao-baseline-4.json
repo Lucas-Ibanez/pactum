@@ -1,0 +1,23 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-04",
+  "etapa": "registro da homologacao e estado do setup",
+  "autorizacao": "Lucas no chat VS Code: implementação completa da ARQ-04 (todos os papéis exceto o orquestrador via agy, cotas Google) e conserto do agy",
+  "antes": "80687b7b62aec38ce366b178a8b388d3f4781935d85360d06993de0b899660ec",
+  "alteracoes": [
+    {
+      "path": "orquestracao/estado-setup.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 10295,
+        "sha256": "be0ce4be7b075fb50617a9d5dd0a890ad23feeafe6aac49b64cd0fd43b874581"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 12792,
+        "sha256": "6003c799a9a25a443ac8d99cb3b3d5dee71272d3dca37d01e1558545bcb71a23"
+      }
+    }
+  ],
+  "depois": "1c2ab4ed8792d80db7eaa62318291eacf376af181ff7128fa7b2d98a0396a551"
+}

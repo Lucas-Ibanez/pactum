@@ -30,15 +30,17 @@ test('painel usa agente padrão e permissões nativas, sem habilitar bypass ou a
   const settings=json(seguro(raiz,'.claude/settings.json'));
   assert.equal(settings.agent,undefined);assert.equal(settings.permissions.defaultMode,'acceptEdits');
   assert(!settings.permissions.allow.includes('Bash'));assert(!settings.permissions.allow.includes('mcp__*'));
-  assert(settings.permissions.deny.includes('Read(.env)'));assert(settings.permissions.deny.some(p=>p.startsWith('Bash(git push')));
+  assert(settings.permissions.deny.includes('Read(.env)'));assert(settings.permissions.deny.includes('Agent'),'ARQ-04: subagente Claude nativo negado no painel');assert(settings.permissions.deny.some(p=>p.startsWith('Bash(git push')));
   for(const lista of Object.values(settings.hooks))for(const grupo of lista)for(const hook of grupo.hooks)assert.equal(hook.args[0],'${CLAUDE_PROJECT_DIR}/ferramentas/guardas/entrada.mjs');
 });
-test('dispatcher VSCode devolve escrita de todas as áreas, terminal, Agent, Skill e MCP ao host sem fabricar allow',async()=>{
+test('dispatcher VSCode devolve escrita de todas as áreas, terminal, Skill e MCP ao host sem fabricar allow; nega Agent (ARQ-04)',async()=>{
   const env=ambienteVscode(),p={session_id:crypto.randomUUID(),cwd:raiz,source:'startup',permission_mode:'default'};
   const run=(alvo,payload)=>rodar(process.execPath,['ferramentas/guardas/entrada.mjs',alvo],{env,input:JSON.stringify({...p,...payload})});
   const start=await run('inicio',{hook_event_name:'SessionStart'});assert.equal(start.codigo,0,start.stderr);assert.match(JSON.parse(start.stdout).hookSpecificOutput.additionalContext,/acesso operacional completo/);
-  const casos=[{hook_event_name:'UserPromptSubmit',prompt:'Trabalhe integralmente no projeto'},...['src/ui/Exemplo.tsx','testes/exemplo.test.ts','ferramentas/guardas/exemplo.mjs','package.json'].map(file_path=>({hook_event_name:'PreToolUse',tool_name:'Write',tool_input:{file_path,content:'não executar: somente teste do hook'}})),...['Read','Bash','Agent','Skill','mcp__claude-in-chrome__navigate'].map(tool_name=>({hook_event_name:'PreToolUse',tool_name,tool_input:{command:'npm run portao'}}))];
+  const casos=[{hook_event_name:'UserPromptSubmit',prompt:'Trabalhe integralmente no projeto'},...['src/ui/Exemplo.tsx','testes/exemplo.test.ts','ferramentas/guardas/exemplo.mjs','package.json'].map(file_path=>({hook_event_name:'PreToolUse',tool_name:'Write',tool_input:{file_path,content:'não executar: somente teste do hook'}})),...['Read','Bash','Skill','mcp__claude-in-chrome__navigate'].map(tool_name=>({hook_event_name:'PreToolUse',tool_name,tool_input:{command:'npm run portao'}}))];
   for(const caso of casos){const r=await run('pre',caso);assert.equal(r.codigo,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),{},'O hook não substitui permissões nativas por allow');}
+  const agente=await run('pre',{hook_event_name:'PreToolUse',tool_name:'Agent',tool_input:{subagent_type:'interface',prompt:'x'}});assert.equal(agente.codigo,0,agente.stderr);
+  const negado=JSON.parse(agente.stdout).hookSpecificOutput;assert.equal(negado.permissionDecision,'deny');assert.match(negado.permissionDecisionReason,/executar.mjs/);
   const subdir=await run('pre',{cwd:path.join(raiz,'src'),hook_event_name:'PreToolUse',tool_name:'Bash',tool_input:{command:'pwd'}});assert.equal(subdir.codigo,0,subdir.stderr);assert.deepEqual(JSON.parse(subdir.stdout),{});
   for(const hook_event_name of ['PreModelSwitch','PostModelSwitch','SessionEnd']){const r=await run('mudanca',{hook_event_name});assert.equal(r.codigo,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),{});}
   const sub=await run('registrar',{hook_event_name:'SubagentStop',agent_type:'general-purpose',agent_id:'fixture'});assert.equal(sub.codigo,0,sub.stderr);
