@@ -1,0 +1,44 @@
+{
+  "id": "T-004",
+  "papel": "oraculo",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": ["testes/projecao.oraculo.test.ts"],
+  "leitura": [
+    "orquestracao/tarefas/API-MOTOR.md",
+    "orquestracao/tarefas/T-004.md",
+    "src/dominio/tipos.ts",
+    "dados/canonico/estados_esperados.json",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "docs/mapeamento-dados.md"
+  ],
+  "comandos": [],
+  "artefatos": ["testes/projecao.oraculo.test.ts"],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Você é o oráculo independente. Escreva testes Vitest em testes/projecao.oraculo.test.ts contra a interface descrita em orquestracao/tarefas/API-MOTOR.md (leia-a inteira: projetar, blocoAgua, ordemEventos e as três convenções de ProjecaoCaso). O motor ainda não existe; os testes devem falhar agora (vermelho) só porque src/dominio/projetar.ts não existe, e passar quando o motor estiver certo. Não invente outra API nem detalhes internos do motor. Cubra, citando no nome de cada teste o critério do roteiro (docs/roteiro-v2.md §20.1 e docs/stack-v2.md §13.1): (1) para cada um dos 16 itens de dados/canonico/estados_esperados.json, projetar(through_event) é igual ao item convertido pelas convenções da API (dinheiro ×100; interval_low_m3/interval_high_m3 viram interval_low_m3_x100 = 98×observed_m3 e interval_high_m3_x100 = 102×observed_m3; null preservado) — escreva a conversão explícita e tipada no próprio teste, conferindo também que 98×observed_m3 coincide com Math.round(interval_low_m3×100) do arquivo; (2) ordemEventos tem exatamente os 16 ids na ordem do arquivo; (3) critério 2: em E00 water.full_month_total_m3 é null (não 0), observed_total_m3 é 12420 e observed_days normal+alerta somam 29, e nenhum campo de E00 contém 13000 ou 580; (4) critério 3: blocoAgua nas bordas 2035-11-10T23:59:59-05:00 (normal), 2035-11-11T00:00:00-05:00 (alert), 2035-11-20T23:59:59-05:00 (alert) e 2035-11-21T00:00:00-05:00 (normal), e mesma borda expressa em UTC (2035-11-11T05:00:00Z é alert); (5) critério 4: em E01 routine_finding_issued é false e só passa a true em E02; (6) critério 5: em E05 os blocos de água são idênticos aos de E04 e water_procedure muda; (7) critério 7: benefit_received não aumenta em autorização nem aceite (E07–E10 conforme o arquivo), honra baixa guarantee_remaining e abre payment_in_reconciliation, e o crédito da Fundação (E13B) zera a conciliação sem somar o recebido duas vezes; (8) critério 8: financial_exposure_for_new_draw é 0 de E09 a E13B; (9) critério 9: water.alert.status é above_rule de E12 a E14; (10) critério 10: em E14 replenishment_deadline, replenishment_overdue false, transition diferente de not_announced e debtor igual ao devedor antigo; (11) determinismo: projetar('E14') igual em duas chamadas e com relógio falso (vi.useFakeTimers e vi.setSystemTime em datas diferentes); (12) id desconhecido lança erro. Derive os valores esperados do arquivo de expectativas e dos docs, nunca de suposições sobre a implementação. Um único arquivo, TypeScript estrito, sem any implícito, sem dependências novas.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "vermelho documentado: no candidato só com este arquivo, o portão falha apenas em typecheck/test por ausência de src/dominio/projetar.ts; fica verde junto com o motor T-005" },
+    { "id": "C2", "esperado": "os 16 estados esperados são verificados campo a campo com as convenções exatas da API-MOTOR" },
+    { "id": "C3", "esperado": "os critérios 2, 3, 4, 5, 7, 8, 9 e 10 do roteiro §20.1 têm testes nomeados e específicos, incluindo bordas e ausência diferente de zero" },
+    { "id": "C4", "esperado": "independência: só a interface pública é usada; nenhum detalhe de implementação inventado; valores vêm das expectativas e dos docs" },
+    { "id": "C5", "esperado": "somente testes/projecao.oraculo.test.ts alterado" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-11-30",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Sim, prepare os contratos e dispare o oráculo'."
+  },
+  "cadeia": {
+    "implementacao": "oraculo (Gemini 4 Neon, high) via executar.mjs",
+    "vermelho": "orquestrador registra a falha esperada (motor ausente) na branch tarefa/T-004",
+    "revisao": "revisor-claude (Claude Opus 5.5)",
+    "julgamento": "juiz-gemini (Gemini 4 Neon) junto com o motor, para conferir que o verde vem da implementação",
+    "aprovacaoR3": "Lucas, em conjunto com o T-005",
+    "integracao": "Lucas"
+  }
+}

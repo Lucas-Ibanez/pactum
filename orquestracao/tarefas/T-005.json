@@ -1,0 +1,61 @@
+{
+  "id": "T-005",
+  "papel": "dominio",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "src/dominio/projetar.ts",
+    "src/dominio/projecao.ts",
+    "src/dominio/agua.ts",
+    "src/dominio/financeiro.ts",
+    "src/dominio/prazos.ts",
+    "src/dominio/tipos.ts",
+    "ferramentas/compilar_dados.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-MOTOR.md",
+    "orquestracao/tarefas/T-005.md",
+    "src/dominio/",
+    "src/gerado/",
+    "dados/canonico/README.md",
+    "dados/canonico/cenario.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/guia_de_dados.md",
+    "dados/canonico/acoes_e_evidencias.md",
+    "dados/canonico/dados/",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/mapeamento-dados.md",
+    "package.json"
+  ],
+  "comandos": [],
+  "artefatos": ["src/dominio/projetar.ts"],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Implemente o motor de projeção do caso conforme orquestracao/tarefas/API-MOTOR.md (leia-a inteira; a interface e as três convenções de ProjecaoCaso são obrigatórias). Regras de negócio: docs/stack-v2.md §6 (tempo e visibilidade) e §7 (7.1 água, 7.2 financeiro, 7.3 prazos, 7.4 eixos separados) e docs/roteiro-v2.md (§5–6, §9, §20.1). Dados: src/gerado/pacote.ts (export pacote, tipado por src/dominio/tipos.ts) e as fontes em dados/canonico/. Se precisar de parâmetros que não estão no Pacote (janela de alerta, orçamento diário por bloco, valores e prazos de F1/G1, devedor, transição), acrescente-os em ferramentas/compilar_dados.ts gerando um novo export tipado em src/gerado/ (por exemplo src/gerado/parametros.ts) a partir das fontes reais, com o mesmo estilo determinístico do arquivo; não edite src/gerado/ à mão (o portão regenera) e não quebre os exports existentes nem os testes de testes/pacote.test.ts. Organize em src/dominio/: projetar.ts (projetar, blocoAgua, ordemEventos), projecao.ts (tipo ProjecaoCaso), agua.ts, financeiro.ts e prazos.ts; tipos.ts só recebe acréscimos. Obrigatório: domínio sem React e sem I/O; nenhum relógio real; dinheiro em centavos inteiros; m³ inteiros; classificação de água pelas desigualdades inteiras de §7.1 (102×V ≤ 100×orçamento; 98×V > 100×orçamento), sem divisão nem arredondamento; ausência é null, nunca 0; disponibilidade antes da versão (só dados com disponibilidade até o instante do evento); blocos normal e alerta nunca compensados entre si; contas financeiras sem dupla contagem (autorização e aceite não aumentam recebido; honra baixa garantia e abre conciliação; crédito confirmado encerra conciliação sem duplicar recebimento); um valor em pedido ou conciliação não gera nova exposição. PROIBIDO: ler, copiar ou embutir dados/canonico/estados_esperados.json ou qualquer tabela de resultados por evento; os resultados devem sair das regras aplicadas aos dados. TypeScript estrito: tsc --noEmit precisa passar (não há terminal aqui; revise tipos com cuidado). Sem dependências novas.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "código 0 com os testes do oráculo T-004 presentes (testes/projecao.oraculo.test.ts verde)" },
+    { "id": "C2", "esperado": "API exata da API-MOTOR v1; convenções de centavos, centésimos de m³ e null respeitadas" },
+    { "id": "C3", "esperado": "regras de §7 aplicadas por cálculo sobre os dados, sem tabela de resultados por evento e sem ler estados_esperados" },
+    { "id": "C4", "esperado": "domínio puro: sem React, I/O ou relógio real; sem divisão/arredondamento na classificação de água" },
+    { "id": "C5", "esperado": "somente arquivos da escrita alterados; src/gerado só muda pelo compilador; exports e testes existentes preservados" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-11-30",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Sim, prepare os contratos e dispare o oráculo' (motor como próximo passo após o oráculo)."
+  },
+  "dependeDe": "T-004 (branch tarefa/T-005 parte de tarefa/T-004, com os testes do oráculo)",
+  "cadeia": {
+    "implementacao": "dominio (Gemini 4 Neon, high) via executar.mjs; não recebe os testes do oráculo",
+    "portao": "npm run portao na branch tarefa/T-005 com os testes do oráculo",
+    "revisao": "revisor-claude (Claude Opus 5.5)",
+    "julgamento": "juiz-gemini (Gemini 4 Neon)",
+    "aprovacaoR3": "Lucas, sobre T-004 + T-005",
+    "integracao": "Lucas"
+  }
+}
