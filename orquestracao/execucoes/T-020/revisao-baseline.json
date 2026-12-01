@@ -1,0 +1,32 @@
+{
+  "origem": "setup",
+  "decisao": "ECONOMIA-01",
+  "etapa": "parâmetros da economia gerados pelo compilador do T-020 (candidato T-020-672b1ca9)",
+  "autorizacao": "Lucas no chat VS Code: 'Eu aprovo a Parte A.'",
+  "antes": "f9c7668890315b53e637bae79ab05e09feffcb8e26af00d58a40403f60b404c9",
+  "alteracoes": [
+    {
+      "path": "src/gerado/economia.ts",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3595,
+        "sha256": "b2c5a87b5841d58eb3bbcb12b3ba4add8d28bf329594b060c0d6d23cc7af462e"
+      }
+    },
+    {
+      "path": "src/gerado/manifesto-build.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 5456,
+        "sha256": "64c409bd535290bb0ef49f63bf362dde0a3da616834d0e4ac0c8b8499909dceb"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5766,
+        "sha256": "dba53b70facddc1bc842d0f084f1ad339dc877e4af09b5a215868927ea1124c1"
+      }
+    }
+  ],
+  "depois": "691aba796e08be5f73e77d9daf7703edcaebb171289fb7deadf3a38fb10213c9"
+}

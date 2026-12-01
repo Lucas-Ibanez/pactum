@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "EVIDENCIAS-01 (documentos gerados pelo compilador do T-016 (candidato T-016-22409dac)) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/T-016/revisao-baseline.json",
+  "origem": "ECONOMIA-01 (parâmetros da economia gerados pelo compilador do T-020 (candidato T-020-672b1ca9)) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/T-020/revisao-baseline.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -4467,10 +4467,15 @@
       "bytes": 852,
       "sha256": "219066811230ea0a6ce02684c7ebf19f9cf28d1e3ea184dcd5477c590974ff73"
     },
+    "src/gerado/economia.ts": {
+      "tipo": "arquivo",
+      "bytes": 3595,
+      "sha256": "b2c5a87b5841d58eb3bbcb12b3ba4add8d28bf329594b060c0d6d23cc7af462e"
+    },
     "src/gerado/manifesto-build.json": {
       "tipo": "arquivo",
-      "bytes": 5456,
-      "sha256": "64c409bd535290bb0ef49f63bf362dde0a3da616834d0e4ac0c8b8499909dceb"
+      "bytes": 5766,
+      "sha256": "dba53b70facddc1bc842d0f084f1ad339dc877e4af09b5a215868927ea1124c1"
     },
     "src/gerado/pacote.ts": {
       "tipo": "arquivo",
