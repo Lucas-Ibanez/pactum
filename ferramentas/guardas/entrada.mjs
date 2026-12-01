@@ -14,11 +14,11 @@ function registrarSubagente(p){
     const modelos=new Set();
     const t=p.agent_transcript_path;
     const permitida=typeof t==='string'&&t.endsWith('.jsonl')&&!path.relative(path.join(os.homedir(),'.claude','projects'),path.resolve(t)).startsWith('..');
-    if(permitida&&fs.existsSync(t)&&fs.statSync(t).size<50_000_000){
-      for(const linha of fs.readFileSync(t,'utf8').split('\n')){
-        if(!linha.includes('"model"'))continue;
-        try{const m=JSON.parse(linha)?.message?.model;if(typeof m==='string'&&/^[a-z0-9.-]{3,80}$/i.test(m)&&m!=='<synthetic>')modelos.add(m);}catch{}
-      }
+    // Só subagente real deixa transcrição: payload de teste ou sem transcrição não entra no log.
+    if(!permitida||!fs.existsSync(t)||!fs.statSync(t).isFile()||fs.statSync(t).size>=50_000_000)return;
+    for(const linha of fs.readFileSync(t,'utf8').split('\n')){
+      if(!linha.includes('"model"'))continue;
+      try{const m=JSON.parse(linha)?.message?.model;if(typeof m==='string'&&/^[a-z0-9.-]{3,80}$/i.test(m)&&m!=='<synthetic>')modelos.add(m);}catch{}
     }
     const papel=typeof p.agent_type==='string'?p.agent_type.slice(0,60):null;
     fs.appendFileSync(path.join(raiz,'orquestracao','log.jsonl'),JSON.stringify({origem:'native',canal:'vscode',evento:'SubagentStop',instante:new Date().toISOString(),papel,agentId:typeof p.agent_id==='string'?p.agent_id.slice(0,80):null,modelosObservados:[...modelos],transcricaoLida:permitida})+'\n');

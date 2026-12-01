@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "ARQ-03 e pendências decididas por delegação do Lucas em 30/11/2026; revisão em orquestracao/homologacoes/agy-escrita-20261201T012700Z/prompt-esquema/evidencias/revisao-baseline.json",
+  "origem": "ARQ-03 e pendências decididas por delegação do Lucas em 30/11/2026; revisão em orquestracao/homologacoes/agy-escrita-20261201T012700Z/registro-subagente/evidencias/revisao-baseline.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -1064,8 +1064,8 @@
     },
     "ferramentas/guardas/entrada.mjs": {
       "tipo": "arquivo",
-      "bytes": 3840,
-      "sha256": "151a515de1f7fb6b368b4769c72494e634953184abdf86aff4aade6b14eb1ce8"
+      "bytes": 3965,
+      "sha256": "9f8b817cb2ef0dd08accb009c007938374f56f0fa247b172acc86f24f2db7712"
     },
     "ferramentas/guardas/inicio.mjs": {
       "tipo": "arquivo",

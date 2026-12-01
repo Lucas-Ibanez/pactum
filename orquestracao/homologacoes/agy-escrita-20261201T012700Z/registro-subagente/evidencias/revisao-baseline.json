@@ -1,0 +1,21 @@
+{
+  "origem": "setup",
+  "autorizacao": "Lucas no chat VS Code: execução integral do Gemini, cadeia completa e fechamento das pendências (ARQ-03)",
+  "antes": "68d32c3d67c62b8bc7367081f95f136058e92957e29efc5d0a8406e90ee86e3e",
+  "alteracoes": [
+    {
+      "path": "ferramentas/guardas/entrada.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3840,
+        "sha256": "151a515de1f7fb6b368b4769c72494e634953184abdf86aff4aade6b14eb1ce8"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3965,
+        "sha256": "9f8b817cb2ef0dd08accb009c007938374f56f0fa247b172acc86f24f2db7712"
+      }
+    }
+  ],
+  "depois": "763f08fbc65b749c8dc1d97205cbbbb2c8d5e56cbc1541045a1071cc105b90f8"
+}
