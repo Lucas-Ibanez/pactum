@@ -1,0 +1,172 @@
+{
+  "runId": "T-016-22409dac-d123-4966-b631-7132373ab5d3",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-016",
+  "papel": "dominio",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 101911,
+    "output_tokens": 27775,
+    "thinking_tokens": 19066,
+    "cache_read_tokens": 667279,
+    "total_tokens": 129686
+  },
+  "turnos": 4,
+  "duracaoMs": 302233,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 23,
+  "ferramentasNegadas": [],
+  "invocacoes": 12,
+  "diff": [
+    {
+      "path": "ferramentas/compilar_dados.ts",
+      "tipo": "alterado",
+      "antes": "4e6cb34d4608150b82710f2a90ca11ad44b286aea6314fdec491adac8e1eaeb2",
+      "depois": "f94927d9078ec715cb02cd4bd8326a62cbf0de3130d380aedfc46c7c4eccada7"
+    }
+  ],
+  "escritaAntes": {
+    "ferramentas/compilar_dados.ts": {
+      "tipo": "arquivo",
+      "bytes": 21122,
+      "sha256": "4e6cb34d4608150b82710f2a90ca11ad44b286aea6314fdec491adac8e1eaeb2"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-016-22409dac-d123-4966-b631-7132373ab5d3/candidato.patch",
+    "sha256": "840a07dfdea5772aff99799b0f03fd8fd694d57f817cd273d69ea2c64a345b21"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Implementada a Parte A de orquestracao/tarefas/API-EVIDENCIAS.md em ferramentas/compilar_dados.ts: conferência de SHA-256 diretamente sobre os bytes lidos de cada .md do manifesto antes de qualquer gravação; geração determinística de src/gerado/documentos/<ID>.ts para os 23 documentos com comentário de arquivo gerado na primeira linha e export default via JSON.stringify do texto intacto (sem trim, normalização ou acréscimos); geração de src/gerado/documentos/index.ts exportando carregarDocumento tipado como Readonly<Record<string, () => Promise<{ default: string }>>> com chaves em ordem crescente de texto (comparação lexicográfica independente de locale) e import('./<ID>') dinâmico; reutilização de gravar e do modo verificar, acrescido de detecção de arquivos ou diretórios sobrando em src/gerado/documentos/ no modo verificar; preservação integral de pacote.ts, parametros.ts, abertura.ts, documento-abertura.ts e manifesto-build.json (que não registra campo de saídas e já lista os 23 .md em entradas).",
+    "arquivos": [
+      "ferramentas/compilar_dados.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "ferramentas/compilar_dados.ts:L70-L74,L96-L97,L124-L135,L202-L228 implementado sem dependência nova, sem any e sem tocar em src/gerado/; a execução do compilador, revisão de baseline e `npm run portao` ficam pendentes do orquestrador (papel sem terminal)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "ferramentas/compilar_dados.ts:L70-L74,L202-L219 gera src/gerado/documentos/<ID>.ts com comentário gerado na linha 1 e `export default ${JSON.stringify(md)};` intacto para os 23 documentos de dados/canonico/documentos_manifesto.json, e src/gerado/documentos/index.ts com `export const carregarDocumento: Readonly<Record<string, () => Promise<{ default: string }>>>` em ordem crescente de texto via `compararTexto` e `() => import('./<ID>')`. Alinhado às skills regras-do-dominio (dados/canonico/ como fonte única e src/gerado/ derivado) e vazamento-temporal (módulos carregados sob demanda via import dinâmico sem alterar abertura.ts/documento-abertura.ts nem antecipar exposição narrativa)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "ferramentas/compilar_dados.ts:L96,L124-L135 lê os bytes brutos via `lerBytes(d.path)` e valida `sha256(bytes) === d.sha256` antes da primeira chamada a `gravar` (L165), falhando com mensagem clara contendo ID, caminho, esperado e obtido; ferramentas/compilar_dados.ts:L203-L228 reutiliza `gravar(..., { verificar })` (acusando ausente e divergente) e no modo `verificar` inspeciona `fs.readdirSync(dirDocumentos, { withFileTypes: true })` para acusar entradas sobrando que não sejam arquivo regular em `{ <ID>.ts..., index.ts }`."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "ferramentas/compilar_dados.ts:L164-L201 e L229-L230 mantêm pacote.ts, parametros.ts, abertura.ts, documento-abertura.ts e manifesto-build.json inalterados (conforme src/gerado/manifesto-build.json:L1-L154, o manifesto não registra saídas e já registra os 23 .md em entradas na mesma ordem via `lerBytes`); saída determinística sem relógio, rede ou localeCompare (orientado pela skill regras-do-dominio)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente ferramentas/compilar_dados.ts foi modificado neste workspace; nenhum arquivo em src/gerado/ ou fora do contrato foi criado ou alterado."
+      }
+    ],
+    "riscos": [
+      "Sem terminal disponível neste papel, não foi possível executar `tsc --noEmit`, `oxlint`, o compilador em modo gerar/`--verificar` nem `npm run portao`; cabe ao orquestrador validar a execução e os tipos com ferramentas/lib/arquivos.mjs (ausente deste workspace) e com o tsconfig.json real do repositório.",
+      "Conferido em src/gerado/manifesto-build.json:L1-L154 que o manifesto de build não possui campo de saídas e já registra os 23 documentos .md em `entradas`; conforme API-EVIDENCIAS.md:L12 ('se o compilador já registrar saídas'), manifesto-build.json foi mantido sem alterações para não invalidar a baseline existente.",
+      "Decisões guiadas pelas skills .agents/skills/regras-do-dominio/SKILL.md (fonte canônica imutável, derivado determinístico sem relógio e sem React) e .agents/skills/vazamento-temporal/SKILL.md (chunks dinâmicos sob demanda sob o limite declarado em docs/stack-v2.md §6.3, preservando o isolamento de abertura.ts e documento-abertura.ts)."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-016",
+  "risco": "R2",
+  "candidatoBase": "565a4f4ce22ab00e15dcb9dc2464752e4f753a0b7984d68b62a1e2012e1278e7",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

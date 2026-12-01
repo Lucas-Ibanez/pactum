@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "ASSET-01 (imagens da analista Laura Narume em design/personagens/analista e ponteiro no AGENTS.md) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ASSET-01/revisao-baseline.json",
+  "origem": "EVIDENCIAS-01 (documentos gerados pelo compilador do T-016 (candidato T-016-22409dac)) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/T-016/revisao-baseline.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -4346,6 +4346,126 @@
       "tipo": "arquivo",
       "bytes": 2974,
       "sha256": "886cd6bf8904acc37e628242baae2d0b05452e8e27e70e03d9ea23d08e7683f7"
+    },
+    "src/gerado/documentos/D01.ts": {
+      "tipo": "arquivo",
+      "bytes": 2711,
+      "sha256": "f2eecd1b6405e8b24b85dc981b9a0c9456772144fe45ad5f8ccc3c1cf2fabdef"
+    },
+    "src/gerado/documentos/D02.ts": {
+      "tipo": "arquivo",
+      "bytes": 1316,
+      "sha256": "47147a3850212c67c36090a96201b4c8dffd4d4da442e30c16947b7da3d4ef85"
+    },
+    "src/gerado/documentos/D03.ts": {
+      "tipo": "arquivo",
+      "bytes": 1725,
+      "sha256": "b7090bb822f3bbff86b2bba3e78c6d9d18c8a644e3ec186fb146b8538e2c619d"
+    },
+    "src/gerado/documentos/D04.ts": {
+      "tipo": "arquivo",
+      "bytes": 967,
+      "sha256": "bbceace8ae76750f75382d813b58c9a003cfab2d3ff94b82f8ece3c8ffa92971"
+    },
+    "src/gerado/documentos/D05.ts": {
+      "tipo": "arquivo",
+      "bytes": 981,
+      "sha256": "be0c448349cdc20bc8ca7855f20a1be7db3a883963a8e86678590643cf34de25"
+    },
+    "src/gerado/documentos/D06.ts": {
+      "tipo": "arquivo",
+      "bytes": 953,
+      "sha256": "d5c754c763a6f9d1ec24d647179e19571369c87a1d4791d21aaf5f942934141e"
+    },
+    "src/gerado/documentos/D07.ts": {
+      "tipo": "arquivo",
+      "bytes": 1073,
+      "sha256": "a2535a6bf915be05168157a87eba7aea8e1c56d6835cf607a011c7e8c6bff561"
+    },
+    "src/gerado/documentos/D08A.ts": {
+      "tipo": "arquivo",
+      "bytes": 958,
+      "sha256": "ee773186f594d814fccae7121f034312b5244643c9db5eacfc6b32f54d6cb5fb"
+    },
+    "src/gerado/documentos/D08F.ts": {
+      "tipo": "arquivo",
+      "bytes": 1049,
+      "sha256": "88fbe5c59b0d7214b42c81ed6898b713554ae3ea805cd71de6f0756ee45f8594"
+    },
+    "src/gerado/documentos/D09.ts": {
+      "tipo": "arquivo",
+      "bytes": 902,
+      "sha256": "4c04c2cb9e2acef66d438a3389ad741169eaaa69ff72b575b3db6a243c37edbf"
+    },
+    "src/gerado/documentos/D10.ts": {
+      "tipo": "arquivo",
+      "bytes": 991,
+      "sha256": "72092f6bab4345f2c9c2c7f4230fc50e33ba99d760ae2173cc0b891d13d12bf7"
+    },
+    "src/gerado/documentos/D11.ts": {
+      "tipo": "arquivo",
+      "bytes": 1035,
+      "sha256": "08e157478e48d5363540b8324cb0d1aa165f8f1a713af1daec36ac5bea787a3f"
+    },
+    "src/gerado/documentos/D12.ts": {
+      "tipo": "arquivo",
+      "bytes": 970,
+      "sha256": "996f021300b8a95983918ddbff75883ee2a21acbf8d394f2d283ff44b48dc640"
+    },
+    "src/gerado/documentos/D13.ts": {
+      "tipo": "arquivo",
+      "bytes": 916,
+      "sha256": "2e3499908a81d38ec52593ab7094e996784a1fd9c20cbba57b6b881b41888e31"
+    },
+    "src/gerado/documentos/D14.ts": {
+      "tipo": "arquivo",
+      "bytes": 1106,
+      "sha256": "717b43e6fb768ec2c51c1b3eaf09b70e5d432659141db2f6fb43715c26454601"
+    },
+    "src/gerado/documentos/D15.ts": {
+      "tipo": "arquivo",
+      "bytes": 957,
+      "sha256": "8e82b150d80e5c13637ba12554d408d6b289f90d7d150c4624f82f777220017f"
+    },
+    "src/gerado/documentos/D16.ts": {
+      "tipo": "arquivo",
+      "bytes": 1174,
+      "sha256": "dd58602be6c41cd2c7d1f73602fecba259c3e4822539222b51a147ebdf5ea5db"
+    },
+    "src/gerado/documentos/D17.ts": {
+      "tipo": "arquivo",
+      "bytes": 1062,
+      "sha256": "2085f64f1e14fcc5bf45c5cc5f3991c3b5df52ec41cb3deb5f68458ec67ed94e"
+    },
+    "src/gerado/documentos/D18.ts": {
+      "tipo": "arquivo",
+      "bytes": 1514,
+      "sha256": "6e64dfb4caf2c446dbe2db3d19bba911af850cbff02b104b056226e9d2601014"
+    },
+    "src/gerado/documentos/D19.ts": {
+      "tipo": "arquivo",
+      "bytes": 1047,
+      "sha256": "09b5a66c92d7c708f256a02d1adfcdd1fc5cbeb2ca279d2226f73bf7c56a38a4"
+    },
+    "src/gerado/documentos/D20.ts": {
+      "tipo": "arquivo",
+      "bytes": 1087,
+      "sha256": "290d54e1d305b43a652c396f7c16c16e7c0b500343a2e3c4400e4695810a3ea5"
+    },
+    "src/gerado/documentos/D21.ts": {
+      "tipo": "arquivo",
+      "bytes": 1329,
+      "sha256": "7d6fa1a38224a4dac67b61ed9bca5d64cea7b09ace5b39bf8a206770d30022bb"
+    },
+    "src/gerado/documentos/D22.ts": {
+      "tipo": "arquivo",
+      "bytes": 1065,
+      "sha256": "bc33ee71e074ae25bd18f16bace07f332d978814a8a5772867aee3e64c62636d"
+    },
+    "src/gerado/documentos/index.ts": {
+      "tipo": "arquivo",
+      "bytes": 852,
+      "sha256": "219066811230ea0a6ce02684c7ebf19f9cf28d1e3ea184dcd5477c590974ff73"
     },
     "src/gerado/manifesto-build.json": {
       "tipo": "arquivo",

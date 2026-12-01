@@ -1,0 +1,74 @@
+diff --git a/ferramentas/compilar_dados.ts b/ferramentas/compilar_dados.ts
+index b164313..8e63da1 100644
+--- a/ferramentas/compilar_dados.ts
++++ b/ferramentas/compilar_dados.ts
+@@ -67,6 +67,11 @@ export function csv(conteudo:string):Record<string,string>[] {
+ }
+ function exigir(ok:unknown,msg:string):asserts ok {if(!ok)throw new Error(msg);}
+ function unicos(ids:string[],nome:string){exigir(new Set(ids).size===ids.length,`${nome}: IDs duplicados`);}
++function compararTexto(a:string,b:string):number {
++  if(a<b) return -1;
++  if(a>b) return 1;
++  return 0;
++}
+ function contarDiasUteisEntre(inicioDia:string,fimDia:string):number {
+   const pi=inicioDia.split('-').map(Number);
+   const pf=fimDia.split('-').map(Number);
+@@ -88,7 +93,8 @@ function contarDiasUteisEntre(inicioDia:string,fimDia:string):number {
+ export function compilar(base=raiz, verificar=false) {
+   sincronizar(base,true);
+   const entradas: {path:string;sha256:string}[]=[];
+-  const ler=(p:string)=>{const b=fs.readFileSync(seguro(base,`dados/canonico/${p}`));entradas.push({path:`dados/canonico/${p}`,sha256:sha256(b)});return b.toString('utf8');};
++  const lerBytes=(p:string):Buffer=>{const b=fs.readFileSync(seguro(base,`dados/canonico/${p}`));entradas.push({path:`dados/canonico/${p}`,sha256:sha256(b)});return b;};
++  const ler=(p:string):string=>lerBytes(p).toString('utf8');
+   const cenario=cenarioSchema.parse(JSON.parse(ler('cenario.json')));
+   const obrigacoes=obrigacoesSchema.parse(JSON.parse(ler('dados/obrigacoes_resumo.json')));
+   const eventos=z.array(eventoSchema).length(16).parse(JSON.parse(ler('eventos.json')));
+@@ -118,8 +124,12 @@ export function compilar(base=raiz, verificar=false) {
+   const conteudos=new Map<string,string>();
+   for(const d of documentos) {
+     exigir(Boolean(cenario.actors[d.issuer]),'Emissor inexistente');
++    exigir(/^[A-Za-z0-9_-]+$/.test(d.document_id),`Identificador de documento inválido: ${d.document_id}`);
+     exigir(d.path===`documentos/${d.document_id}.md`,'Caminho de evidência inesperado');
+-    const md=ler(d.path);exigir(sha256(md)===d.sha256,`Hash narrativo divergente: ${d.document_id}`);
++    const bytes=lerBytes(d.path);
++    const hashBytes=sha256(bytes);
++    exigir(hashBytes===d.sha256,`Hash narrativo divergente (SHA-256) para ${d.document_id} (${d.path}): esperado ${d.sha256}, obtido ${hashBytes}`);
++    const md=bytes.toString('utf8');
+     exigir(md.includes('CENÁRIO SINTÉTICO'),'Documento sem identificação sintética');
+     conteudos.set(d.document_id,md);
+   }
+@@ -189,6 +199,33 @@ export function compilar(base=raiz, verificar=false) {
+   gravar(seguro(base,'src/gerado/abertura.ts'),`// Gerado; abertura conferida sem snapshots esperados.\nexport const abertura = ${JSON.stringify(abertura,null,2)} as const;\n`,{verificar});
+   const tabela=`\n\n## Metadados de navegação\n\nTabela derivada do manifesto; não integra o extrato original.\n\n| Campo | Valor |\n| --- | --- |\n| Referência | ${doc.document_id} |\n| Emissor (chave) | ${doc.issuer} |\n| Disponibilidade | ${doc.available_at} |\n`;
+   gravar(seguro(base,'src/gerado/documento-abertura.ts'),`// Extrato intacto seguido de metadados identificados; origem por hash no manifesto.\nexport default ${JSON.stringify(conteudos.get('D01')!+tabela)};\n`,{verificar});
++  const idsDocumentos=documentos.map(d=>d.document_id).sort(compararTexto);
++  const dirDocumentos=seguro(base,'src/gerado/documentos');
++  if(!verificar) fs.mkdirSync(dirDocumentos,{recursive:true});
++  for(const id of idsDocumentos) {
++    const md=conteudos.get(id);
++    if(md===undefined) throw new Error(`Conteúdo do documento ausente: ${id}`);
++    gravar(
++      seguro(base,`src/gerado/documentos/${id}.ts`),
++      `// Gerado por ferramentas/compilar_dados.ts. Não editar.\nexport default ${JSON.stringify(md)};\n`,
++      {verificar},
++    );
++  }
++  const entradasIndice=idsDocumentos.map(id=>{
++    const chave=/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(id)?id:JSON.stringify(id);
++    return `  ${chave}: () => import('./${id}'),`;
++  }).join('\n');
++  const indiceDocumentos=`// Gerado por ferramentas/compilar_dados.ts. Não editar.\nexport const carregarDocumento: Readonly<Record<string, () => Promise<{ default: string }>>> = {\n${entradasIndice}\n};\n`;
++  gravar(seguro(base,'src/gerado/documentos/index.ts'),indiceDocumentos,{verificar});
++  if(verificar) {
++    const esperados=new Set<string>([...idsDocumentos.map(id=>`${id}.ts`),'index.ts']);
++    const sobrando=fs
++      .readdirSync(dirDocumentos,{withFileTypes:true})
++      .filter(e=>!e.isFile() || !esperados.has(e.name))
++      .map(e=>(e.isDirectory()?`${e.name}/`:e.name))
++      .sort(compararTexto);
++    exigir(sobrando.length===0,`Arquivo(s) sobrando em src/gerado/documentos/: ${sobrando.join(', ')}`);
++  }
+   const manifesto={schema:1,cenario:cenario.agreement_id,versao:cenario.version,hashConteudo,entradas,versoesFerramentas:json(seguro(base,'package.json')).devDependencies,capitulos:{origem:'cenario.json scenes S1–S5; roteiro §4; design/branding/DESIGN.md §5',ordem:'índice zero do array canônico'},oraculo:{origem:'estados_esperados.json',uso:'verificação de pacote; ausente da saída de runtime'},selecoes:{leituras:'leituras_completas.csv; disponibilidade por registro; parciais/tardia são exportações redundantes e não são somadas'}};
+   gravar(seguro(base,'src/gerado/manifesto-build.json'),serializar(manifesto),{verificar});
+   return {pacote,hashConteudo,manifesto,parametros};
