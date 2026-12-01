@@ -1,0 +1,167 @@
+{
+  "runId": "T-006-c7a8b9ea-7bc6-4676-8823-66f05b602acc",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-006",
+  "papel": "oraculo",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 141173,
+    "output_tokens": 35863,
+    "thinking_tokens": 17369,
+    "cache_read_tokens": 1054291,
+    "total_tokens": 177036
+  },
+  "turnos": 4,
+  "duracaoMs": 365941,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 22,
+  "ferramentasNegadas": [],
+  "invocacoes": 13,
+  "diff": [
+    {
+      "path": "testes/replay.oraculo.test.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "30a72ddea56e6b274848ef152fbf62af60eb251739e9b00208b54b4316fae3fb"
+    }
+  ],
+  "escritaAntes": {
+    "testes/replay.oraculo.test.ts": null
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-006-c7a8b9ea-7bc6-4676-8823-66f05b602acc/candidato.patch",
+    "sha256": "674152601e130bf958fbd01923931d83751373f57235559f062fc4f48d21deed"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Escrito o oráculo independente do replay em testes/replay.oraculo.test.ts contra as interfaces públicas de API-REPLAY v1 (src/replay/navegacao.ts, ainda ausente) e API-MOTOR v1.1 (projetar e ordemEventos de src/dominio/projetar.ts), cobrindo todos os 13 requisitos do contrato T-006 em TypeScript estrito, sem any implícito e sem novas dependências. Decisões orientadas pelas skills oraculo-independente, vazamento-temporal e regras-do-dominio.",
+    "arquivos": [
+      "testes/replay.oraculo.test.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "testes/replay.oraculo.test.ts L1-L24 importa exclusivamente vitest, ../src/dominio/projetar (já aprovado) e ../src/replay/navegacao (ainda inexistente), em TypeScript estrito e sem dependências novas; a verificação do vermelho documentado via npm run portao fica sob responsabilidade do orquestrador, pois não há terminal neste workspace (skill oraculo-independente)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "testes/replay.oraculo.test.ts L125-L273 e L374-L418 cobrem todas as ações de AcaoNavegacao: avancar/recuar em toda a sequência E00..E14 (E13B entre E13 e E14) com limites E00/E14 e preservação de foco (L125-L191); saltarCapitulo 1..5 e inválidos 0, 6, -1, 2.5, NaN, Infinity sem mudar evento (L193-L221); irPara para os 16 ids e inválidos 'E15','e13','E13b','' sem salto para outro evento (L223-L244); reiniciar a partir das 16x5 combinações (L246-L255); focar trocando só o foco inclusive null sem alterar projecaoDoCursor (L257-L273); imutabilidade com Object.freeze para todas as ações (L374-L418)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "testes/replay.oraculo.test.ts L275-L340 (grupo Replay de docs/stack-v2.md §13.2: 16 eventos comparados a projetar(id) via avanços desde E00, recuos desde E14, saltarCapitulo+avanços, irPara, URL e reiniciar), L342-L372 (docs/roteiro-v2.md §20.1 item 2 e skill vazamento-temporal: ida a E14 e recuo a E00 devolvem projetar('E00'), water.full_month_total_m3 null e ausência de 13000 e 580 em todos os valores primitivos), L420-L597 (grupo URL de docs/stack-v2.md §8.2 e §13.2 com 16x5 ida-e-volta, formato exato, buscas sem '?', avisos, precedência, repetidos e garantia de evento E00 em avisos de versão/evento), L599-L648 (teclado e modificadores) e L650-L709 (determinismo com vi.useFakeTimers/vi.setSystemTime; skill regras-do-dominio)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "testes/replay.oraculo.test.ts L1-L709 usa apenas as exportações e tipos públicos declarados em orquestracao/tarefas/API-REPLAY.md e orquestracao/tarefas/API-MOTOR.md; projeções são comparadas exclusivamente contra projetar(), sem consultar código interno do motor nem inventar detalhes de implementação (skill oraculo-independente)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente testes/replay.oraculo.test.ts foi criado/alterado no workspace."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste workspace, a compilação estrita (tsc --noEmit), o lint (oxlint) e o vermelho documentado no Vitest não puderam ser executados localmente e dependem da verificação pelo orquestrador com npm run portao (skill oraculo-independente).",
+      "Os testes de caminho (L275-L333) e de retorno a E00 (L342-L372) pressupõem que ProjecaoCaso exportado por src/dominio/projetar.ts expõe water.full_month_total_m3 conforme API-MOTOR.md §ProjecaoCaso; se o tipo diferir desse contrato, o portão acusará na etapa de typecheck."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-006",
+  "risco": "R3",
+  "candidatoBase": "7b3e31b6b53610a99632d4f648e1be4b48222ce66e2d361b38ee8a0e49245fe3",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
