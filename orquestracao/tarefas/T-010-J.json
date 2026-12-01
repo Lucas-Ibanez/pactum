@@ -1,0 +1,79 @@
+{
+  "id": "T-010-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/cena/",
+    "src/telas/",
+    "src/ui/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "src/dominio/projecao.ts",
+    "src/gerado/pacote.ts",
+    "e2e/",
+    "dados/canonico/estados_esperados.json",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "design/branding/",
+    "orquestracao/tarefas/API-CENA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-010.json",
+    "orquestracao/tarefas/T-011.json",
+    "orquestracao/tarefas/T-010.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-010/diff-completo.patch",
+    "orquestracao/execucoes/T-010/diff-ciclo2.patch",
+    "orquestracao/execucoes/BOOT-completo-6b6f141b-eb27-4dbb-9b5b-2bafb8c0961d.json",
+    "orquestracao/execucoes/T-011/vermelho.md",
+    "orquestracao/execucoes/T-011-R-5e520ae6-b6bb-4827-b9be-9084a4324ca9/resposta.md",
+    "orquestracao/execucoes/T-010/retorno-ciclo0.md",
+    "orquestracao/execucoes/T-010/retorno-ciclo1.md",
+    "orquestracao/execucoes/T-010-J-e8c4824f-4f74-4446-a13d-0dcaae225cd9/resposta.md",
+    "orquestracao/execucoes/T-010-R-ab1c0108-3f86-45a8-a3d7-c80673779388/resposta.md"
+  ],
+  "ciclos": 1,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue de forma independente, em conjunto, os e2e T-011 (e2e/cena.spec.ts e o acabamento em e2e/replay.spec.ts) e a interface T-010 (cena isométrica em src/cena/ e a nova composição da Visão geral, com o acabamento). Candidato: commit 0961317 (ciclo de correção 2) da branch tarefa/T-010, que parte da tarefa/T-011 (diff completo contra a main no anexo). Contratos: orquestracao/tarefas/T-010.json e T-011.json; contrato de UI: orquestracao/tarefas/API-CENA.md (v1.1) sobre API-INTERFACE-REPLAY.md (v1). Predefinição de cotas 1 (ARQ-05): todos os papéis desta trilha usaram Gemini 4 Neon, sem verificador de outro provedor, por decisão do Lucas; confira por conta própria. Anexos: portão C1 (BOOT-completo-6b6f141b…json: commit 0961317, código 0, Vitest 68/68, e2e 75/75, guardas 50/50), vermelho documentado do T-011, revisão do T-011 (APROVADO, três achados menores), retorno do orquestrador no ciclo 0 do T-010 (axe label-content-name-mismatch no pino UM-01) e revisão do T-010 (APROVADO, quatro achados menores). Questões centrais: (1) o verde vem da interface cumprindo o contrato, e não de e2e fracos ou alterados (blobs no candidato iguais aos aprovados na revisão do T-011: bootstrap 88ecb17, replay bd1ff6d, cena 7b094a8); (2) a cena cumpre stack §8.3 e DESIGN §8: caixa() pura e correta, três volumes, via, UM-01 junto ao acesso ligado à rede, sem rio, captação, telemetria, animação, texto ou número na arte, cores por tokens; e é legível como campus esquemático; (3) MapaCampus cumpre a API-CENA à letra, e o nome do pino UM-01, agora calculado do conteúdo, é exatamente o do contrato; (4) nada do contrato v1 regrediu e não há vazamento temporal (confira com dados/canonico/estados_esperados.json); (5) acessibilidade: avalie em especial o achado da revisão sobre a ordem de tabulação diferente da ordem visual abaixo de 1024 px (cena antes dos cartões no DOM, depois deles na tela) e diga se é menor ou importante diante de design/branding/ACCESSIBILITY.md e da WCAG 2.4.3, e o retorno de foco do diálogo pelos três acionadores; (6) independência entre e2e e interface; (7) os achados dos pareceres procedem. Avalie C1 a C5 do T-010 e, no resumo, C1 a C5 do T-011. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha. JULGAMENTO DO CICLO 2: o seu julgamento anterior (anexo T-010-J-e8c4824f…/resposta.md) deu PRONTO_FRACO pelo achado importante de ordem de foco abaixo de 1024 px. O orquestrador pediu a correção em retorno-ciclo1.md; o diff só do ciclo está em diff-ciclo2.patch e a revisão do ciclo (T-010-R-ab1c0108, APROVADO) também está anexa. Confira no código se o achado foi sanado de fato (ordem do DOM igual à visual em toda largura, sem order, sem markup duplicado, sem tabindex positivo, estado preservado ao trocar a ordem), se os três menores foram aplicados e se nada regrediu. Diga também se a diferença de menos de 1 px entre @media (max-width: 1023px) e matchMedia(min-width: 1024px) apontada pela revisão é menor ou importante.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato 0961317 com os e2e do T-011 presentes e inalterados (conferir anexo)"
+    },
+    {
+      "id": "C2",
+      "esperado": "API-CENA cumprida pela interface e exigida pelos e2e"
+    },
+    {
+      "id": "C3",
+      "esperado": "estado do caso só pelo replay; sem vazamento temporal; contrato v1 preservado"
+    },
+    {
+      "id": "C4",
+      "esperado": "identidade e acessibilidade do kit, incluindo ordem de foco e retorno de foco"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos das escritas do T-010 e do T-011 alterados; e2e intactos desde a revisão; independência preservada"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo, dispare o T-011' (cadeia T-010 + T-011)."
+  },
+  "cadeia": {
+    "candidato": "0961317 (tarefa/T-010, ciclo 2)",
+    "revisoes": "T-011-R-5e520ae6 (APROVADO), T-010-R-10139490 (APROVADO, ciclo 1) e T-010-R-ab1c0108 (APROVADO, ciclo 2)",
+    "aprovacaoR3": "Lucas, em conjunto, sobre o diff exato",
+    "integracao": "Lucas"
+  }
+}

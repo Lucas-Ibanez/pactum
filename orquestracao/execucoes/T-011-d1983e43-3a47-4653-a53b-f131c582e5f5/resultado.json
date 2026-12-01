@@ -1,0 +1,181 @@
+{
+  "runId": "T-011-d1983e43-3a47-4653-a53b-f131c582e5f5",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-011",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 202824,
+    "output_tokens": 62413,
+    "thinking_tokens": 39000,
+    "cache_read_tokens": 1750598,
+    "total_tokens": 265237
+  },
+  "turnos": 4,
+  "duracaoMs": 650363,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 38,
+  "ferramentasNegadas": [],
+  "invocacoes": 14,
+  "diff": [
+    {
+      "path": "e2e/cena.spec.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "49b32894654623e125b48e992e614045ccd0b34821df444fce16514aa1f99639"
+    },
+    {
+      "path": "e2e/replay.spec.ts",
+      "tipo": "alterado",
+      "antes": "ddc5f40d0423a3f507c70b56a3e3dbcf8c10cb2eee557057db14f8cb720a24eb",
+      "depois": "92131c74f9ed48d522cb1ac5c95ecab74fc1cdacbf387320b3b009df871503e2"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/cena.spec.ts": null,
+    "e2e/replay.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 43522,
+      "sha256": "ddc5f40d0423a3f507c70b56a3e3dbcf8c10cb2eee557057db14f8cb720a24eb"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-011-d1983e43-3a47-4653-a53b-f131c582e5f5/candidato.patch",
+    "sha256": "2761833eb0eac16946141a1803f4865a7d379579ae5ac81d29b3e27a581187b4"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Criado e2e/cena.spec.ts com 11 testes Playwright derivados exclusivamente dos contratos API-CENA.md e API-INTERFACE-REPLAY.md (sem depender de seletores CSS de implementação, com TypeScript estrito, baseURL via PACTUM_E2E_BASE_URL e AxeBuilder), e aplicados em e2e/replay.spec.ts somente os dois acabamentos do contrato: conferência de aria-valuenow e aria-valuetext da barra 'Recebimento confirmado' em cada evento e isolamento dos sub-blocos de água via getByRole('group', { name: 'Período normal' }) e { name: 'Janela de alerta' }. Decisões orientadas pelas skills acessibilidade-e2e (foco por teclado, retorno de foco no Escape, viewports 390/1280/1440, axe, reduced-motion), vazamento-temporal (auditoria de DOM, texto visível e atributos em E00 e pós-reinício), marca-pactum (tokens sem cor literal no SVG) e adaptações Pactum de motion-design (zero animação contínua e transições zeradas em reduced-motion), apple-design (alvos de 44×44 px) e web-design-guidelines.",
+    "arquivos": [
+      "e2e/cena.spec.ts",
+      "e2e/replay.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "Sem terminal neste workspace para rodar npm run portao (verificação delegada ao orquestrador); estruturalmente e2e/cena.spec.ts exige a região 'Mapa esquemático do campus' ainda inexistente (linhas 102-104, 257-940) e e2e/replay.spec.ts exige os novos grupos 'Período normal'/'Janela de alerta' (linhas 464-486) e aria-valuenow/aria-valuetext na barra 'Recebimento confirmado' (linhas 509-517), garantindo vermelho antes da T-010 e verde ao cumprir API-CENA.md."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "e2e/cena.spec.ts cobre região, h2 via aria-labelledby, legenda 'Representação esquemática' fora do SVG, SVG aria-hidden='true' e focusable='false', ausência de text/tspan/textPath, dígitos, SMIL e fill/stroke/style com # ou rgb( (linhas 257-362); recolher/mostrar com aria-expanded e aria-controls mantendo a lista 'Pontos do campus' (linhas 521-594); pinos contidos na região e estáveis <= 1% entre 1280 e 1440 (linhas 596-666); alvos >= 44×44 px e foco visível por Tab (linhas 668-716); composição desktop 1280/1440 e celular 390 sem rolagem horizontal (linhas 718-793); vazamento temporal em E00 e pós-reinício (linhas 795-834); getAnimations() vazio após 1 s e prefers-reduced-motion (linhas 836-905); axe em E00 e E14 sem violações sérias ou críticas (linhas 907-940)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "e2e/cena.spec.ts deriva o pino UM-01 e o item da lista diretamente de water.alert.status em dados/canonico/estados_esperados.json em todo o percurso E00→E14 com 'Avançar história' (linhas 54-65, 364-406); testa sincronia completa de aria-pressed entre pino UM-01, 'Destacar UM-01 na lista', 'Destacar Água da rede' e data-foco do cartão de água incluindo foco via URL (linhas 408-479); testa abertura do diálogo do D01 e retorno de foco no Escape para pino Acordo, 'Abrir o acordo pela lista' e 'Ler acordo e evidência' (linhas 481-519)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "e2e/cena.spec.ts e e2e/replay.spec.ts usam exclusivamente papéis ARIA (region, heading, list, listitem, button, dialog, table, navigation, group, meter, progressbar), nomes acessíveis, textos normalizados e atributos do contrato (aria-labelledby, aria-controls, aria-expanded, aria-pressed, aria-hidden, focusable, aria-valuenow, aria-valuetext, data-foco); o SVG do desenho é localizado dentro do elemento referenciado por aria-controls via tag padrão sem classes CSS de implementação (e2e/cena.spec.ts linhas 126-139)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Apenas e2e/cena.spec.ts (novo) e e2e/replay.spec.ts (linhas 317-323 e 464-517) foram escritos/editados; todas as verificações pré-existentes de e2e/replay.spec.ts foram preservadas integralmente e fortalecidas com o isolamento dos grupos de água e a checagem de aria-valuenow/aria-valuetext."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste workspace, tsc --noEmit, oxlint e playwright test (vermelho antes da T-010 e verde com a T-010) ficam pendentes de execução pelo orquestrador no portão.",
+      "Na composição em 390 px (e2e/cena.spec.ts linhas 761-788), a ordem 'cartões → cena → lista → capítulos' é verificada pelas coordenadas verticais no documento (top/bottom + scrollY) para compatibilidade caso T-010 use grid-template-areas entre desktop e celular; a correspondência com a ordem de tabulação no celular (ACCESSIBILITY.md) deve ser conferida na revisão da T-010.",
+      "A medição de estabilidade relativa entre 1280 e 1440 px (e2e/cena.spec.ts linhas 648-665) aceita ancoragem por centro, borda esquerda/topo ou base do pino para acomodar botões com ou sem translate CSS, mantendo detecção de posicionamento em px fixos ou desvio de aspect-ratio.",
+      "Conforme a skill acessibilidade-e2e e design/branding/ACCESSIBILITY.md, axe automatizado não substitui avaliação humana nem certifica conformidade WCAG 2.2 integral."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-011",
+  "risco": "R3",
+  "candidatoBase": "2add9c361aa144d7b270bfdca41bda431b007ad63ba2bd8f29f856edc6aa441b",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

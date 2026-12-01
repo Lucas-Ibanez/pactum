@@ -201,6 +201,7 @@ export function useReplay(): ResultadoReplay {
       setAvisoUrl(leitura.aviso);
 
       if (leitura.aviso !== null) {
+        setAnuncioEvento('');
         const buscaCanonica = escreverUrl(leitura.estado);
         if (window.location.search !== buscaCanonica) {
           window.history.replaceState(

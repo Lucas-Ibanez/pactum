@@ -451,10 +451,489 @@ p {
   border-color: var(--p-primary);
 }
 
+/* Composição principal: cena à esquerda (55-60%) e cartões à direita no desktop */
+.bloco-principal-visao {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: var(--p-space-6);
+  align-items: start;
+}
+
+.coluna-cartoes {
+  min-width: 0;
+}
+
+/* Região do mapa esquemático do campus */
+.mapa-campus {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  padding: var(--p-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-4);
+  min-width: 0;
+}
+
+.mapa-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--p-space-4);
+  flex-wrap: wrap;
+}
+
+.mapa-cabecalho-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-1);
+  min-width: 0;
+}
+
+.mapa-legenda {
+  font-size: var(--p-type-table-size);
+  line-height: var(--p-type-table-line);
+  color: var(--p-text-muted);
+}
+
+.mapa-area-cena[hidden] {
+  display: none;
+}
+
+.cena-palco {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 520;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  background: var(--p-scene-bg);
+}
+
+.cena-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--p-radius-md) - 1px);
+}
+
+/* Camadas da cena isométrica (apenas tokens --p-*, sem cor literal) */
+.cena-fundo {
+  fill: var(--p-scene-bg);
+}
+
+.cena-terreno {
+  fill: var(--p-canvas);
+  stroke: var(--p-border);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.cena-grade line {
+  stroke: var(--p-border);
+  stroke-width: 0.75;
+  opacity: 0.6;
+}
+
+.cena-lote {
+  fill: var(--p-surface);
+  stroke: var(--p-border);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.cena-patio {
+  fill: var(--p-surface-subtle);
+  stroke: var(--p-border);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.cena-calcada {
+  fill: var(--p-canvas);
+  stroke: var(--p-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-via {
+  fill: var(--p-disabled-bg);
+  stroke: var(--p-control-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-via-faixa {
+  fill: none;
+  stroke: var(--p-surface);
+  stroke-width: 1.6;
+  stroke-dasharray: 9 7;
+  stroke-linecap: round;
+}
+
+.cena-rede-agua-base {
+  fill: none;
+  stroke: var(--p-info-bg);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cena-rede-agua {
+  fill: none;
+  stroke: var(--p-info-text);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cena-cerca-linha {
+  fill: none;
+  stroke: var(--p-control-border);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.cena-cerca-poste {
+  stroke: var(--p-control-border);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.cena-volume-topo {
+  fill: var(--p-surface);
+  stroke: var(--p-control-border);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.cena-volume-esquerda {
+  fill: var(--p-surface-subtle);
+  stroke: var(--p-control-border);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.cena-volume-direita {
+  fill: var(--p-border);
+  stroke: var(--p-control-border);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.cena-cobertura-topo {
+  fill: var(--p-canvas);
+  stroke: var(--p-control-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-cobertura-esquerda {
+  fill: var(--p-disabled-bg);
+  stroke: var(--p-control-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-cobertura-direita {
+  fill: var(--p-border);
+  stroke: var(--p-control-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-um01-base-topo {
+  fill: var(--p-surface-subtle);
+  stroke: var(--p-control-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-um01-base-esquerda {
+  fill: var(--p-disabled-bg);
+  stroke: var(--p-control-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-um01-base-direita {
+  fill: var(--p-border);
+  stroke: var(--p-control-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-um01-topo {
+  fill: var(--p-info-bg);
+  stroke: var(--p-info-text);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.cena-um01-esquerda {
+  fill: var(--p-selection);
+  stroke: var(--p-info-text);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.cena-um01-direita {
+  fill: var(--p-border);
+  stroke: var(--p-info-text);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.cena-um01-grupo.ativo .cena-um01-topo,
+.cena-um01-grupo.ativo .cena-um01-esquerda,
+.cena-um01-grupo.ativo .cena-um01-direita {
+  stroke: var(--p-primary);
+  stroke-width: 2;
+}
+
+.cena-um01-grupo.ativo .cena-um01-topo {
+  fill: var(--p-selection);
+}
+
+.cena-casa-topo {
+  fill: var(--p-surface);
+  stroke: var(--p-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-casa-esquerda {
+  fill: var(--p-canvas);
+  stroke: var(--p-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-casa-direita {
+  fill: var(--p-surface-subtle);
+  stroke: var(--p-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cena-telhado-topo {
+  fill: var(--p-surface-subtle);
+  stroke: var(--p-control-border);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.cena-telhado-esquerda {
+  fill: var(--p-disabled-bg);
+  stroke: var(--p-control-border);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.cena-telhado-direita {
+  fill: var(--p-border);
+  stroke: var(--p-control-border);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.cena-tronco-topo,
+.cena-tronco-esquerda,
+.cena-tronco-direita {
+  fill: var(--p-disabled-text);
+  stroke: var(--p-control-border);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.cena-copa-topo {
+  fill: var(--p-success-bg);
+  stroke: var(--p-control-border);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.cena-copa-esquerda {
+  fill: var(--p-surface-subtle);
+  stroke: var(--p-control-border);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.cena-copa-direita {
+  fill: var(--p-border);
+  stroke: var(--p-control-border);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.cena-guia-pino {
+  stroke: var(--p-control-border);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  stroke-linecap: round;
+}
+
+.cena-guia-pino-ativo {
+  stroke: var(--p-primary);
+  stroke-width: 2;
+}
+
+.cena-ponto-ancora {
+  fill: var(--p-surface);
+  stroke: var(--p-control-border);
+  stroke-width: 1.75;
+}
+
+.cena-ponto-ancora-ativo {
+  fill: var(--p-selection);
+  stroke: var(--p-primary);
+  stroke-width: 2;
+}
+
+/* Pinos HTML posicionados sobre a cena */
+.pino-campus {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--p-space-2) var(--p-space-3);
+  border-radius: var(--p-radius-md);
+  border: 1.5px solid var(--p-control-border);
+  background: var(--p-surface);
+  color: var(--p-text);
+  box-shadow: var(--p-shadow-popover);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color var(--p-duration-standard) var(--p-ease-standard),
+    background-color var(--p-duration-standard) var(--p-ease-standard),
+    box-shadow var(--p-duration-standard) var(--p-ease-standard);
+}
+
+.pino-campus:hover {
+  border-color: var(--p-primary);
+  background: var(--p-canvas);
+}
+
+.pino-campus.ativo {
+  border-color: var(--p-primary);
+  background: var(--p-selection);
+  color: var(--p-selection-text);
+  box-shadow:
+    0 0 0 2px var(--p-primary),
+    var(--p-shadow-popover);
+}
+
+.pino-um01 {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--p-space-1);
+  max-width: min(230px, 60%);
+}
+
+.pino-um01-codigo {
+  font-family:var(--p-font-mono);
+  font-size: var(--p-type-code-size);
+  line-height: var(--p-type-code-line);
+  font-weight: var(--p-type-code-weight);
+  color: var(--p-text);
+}
+
+.pino-um01.ativo .pino-um01-codigo {
+  color: var(--p-selection-text);
+}
+
+.pino-um01-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-space-1);
+  padding: 2px var(--p-space-2);
+  border-radius: var(--p-radius-xs);
+  font-size: var(--p-type-label-size);
+  line-height: var(--p-type-label-line);
+  font-weight: 500;
+}
+
+.pino-acordo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-space-2);
+  font-size: var(--p-type-label-size);
+  line-height: var(--p-type-label-line);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Lista equivalente dos pontos do campus */
+.pontos-campus {
+  border-top: 1px solid var(--p-border);
+  padding-top: var(--p-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-3);
+  min-width: 0;
+}
+
+.pontos-campus-titulo {
+  font-size: var(--p-type-h3-size);
+  line-height: var(--p-type-h3-line);
+  font-weight: var(--p-type-h3-weight);
+  color: var(--p-text);
+}
+
+.lista-pontos-campus {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-ponto-campus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-space-3);
+  flex-wrap: wrap;
+  padding: var(--p-space-3) 0;
+  border-top: 1px solid var(--p-border);
+}
+
+.item-ponto-campus:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.item-ponto-campus:last-child {
+  padding-bottom: 0;
+}
+
+.item-ponto-info {
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-2);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.item-ponto-nome {
+  font-size: var(--p-type-body-size);
+  line-height: var(--p-type-body-line);
+  font-weight: 500;
+  color: var(--p-text);
+}
+
+.botao-ponto-lista {
+  min-width: 44px;
+  min-height: 44px;
+}
+
 /* Grade de cartões de assunto */
 .grade-assuntos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--p-space-6);
 }
 
@@ -520,7 +999,7 @@ p {
 /* Blocos separados de água */
 .blocos-agua {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: var(--p-space-4);
 }
 
@@ -776,6 +1255,7 @@ p {
   width: min(860px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--p-surface);
   color: var(--p-text);
   border: 1px solid var(--p-control-border);
@@ -866,6 +1346,12 @@ p {
     justify-content: flex-start;
   }
 
+  .bloco-principal-visao {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-6);
+  }
+
   .grade-assuntos {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -905,10 +1391,36 @@ p {
   }
 
   .painel-historia,
+  .mapa-campus,
   .cartao-assunto,
   .cartao,
   .detalhe {
     padding: var(--p-space-4);
+  }
+
+  .bloco-principal-visao {
+    gap: var(--p-space-4);
+  }
+
+  .pino-campus {
+    padding: var(--p-space-1) var(--p-space-2);
+  }
+
+  .pino-um01 {
+    max-width: 176px;
+  }
+
+  .pino-acordo {
+    gap: var(--p-space-1);
+  }
+
+  .item-ponto-campus {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .botao-ponto-lista {
+    width: 100%;
   }
 
   .blocos-agua {

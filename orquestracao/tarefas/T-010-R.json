@@ -1,0 +1,73 @@
+{
+  "id": "T-010-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/cena/",
+    "src/telas/",
+    "src/ui/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "src/dominio/projecao.ts",
+    "src/gerado/pacote.ts",
+    "e2e/cena.spec.ts",
+    "e2e/replay.spec.ts",
+    "e2e/bootstrap.spec.ts",
+    "docs/stack-v2.md",
+    "design/branding/",
+    "orquestracao/tarefas/API-CENA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-010.json",
+    "orquestracao/tarefas/T-010.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-010/diff-ciclo2.patch",
+    "orquestracao/execucoes/T-010/diff-completo.patch",
+    "orquestracao/execucoes/BOOT-completo-6b6f141b-eb27-4dbb-9b5b-2bafb8c0961d.json",
+    "orquestracao/execucoes/T-010/retorno-ciclo1.md",
+    "orquestracao/execucoes/T-010-R-10139490-06bf-4a49-9c0d-6e088b3676a5/resposta.md",
+    "orquestracao/execucoes/T-010-J-e8c4824f-4f74-4446-a13d-0dcaae225cd9/resposta.md"
+  ],
+  "ciclos": 1,
+  "replanejamentos": 0,
+  "instrucoes": "Revisão do ciclo de correção 2 da interface T-010: candidato 0961317 da branch tarefa/T-010 (diff só do ciclo no anexo diff-ciclo2.patch; diff completo contra a main em diff-completo.patch). Sua revisão anterior (anexo T-010-R-10139490…/resposta.md) aprovou o candidato 97f7bd4; o julgamento conjunto (anexo T-010-J-e8c4824f…/resposta.md) deu PRONTO_FRACO por um achado importante de ordem de foco abaixo de 1024 px, e o orquestrador pediu a correção em retorno-ciclo1.md. Portão do candidato novo no anexo BOOT-completo-6b6f141b…json (código 0, e2e 75/75, guardas 50/50). Predefinição de cotas 1 (ARQ-05), mesmo modelo do autor: confira no código. Verifique: (1) a ordem do DOM em src/telas/VisaoGeral.tsx acompanha a ordem visual em toda largura ([mapa, cartões] a partir de 1024 px e [cartões, mapa] abaixo), com useSyncExternalStore e matchMedia corretos (assinatura e remoção do listener, valor inicial, valor de servidor), keys estáveis que preservam o estado do mapa e do foco, sem markup duplicado nem tabindex positivo; (2) o order foi removido de src/estilos/app.css e o grid do desktop continua pondo o mapa à esquerda e os cartões à direita, e no celular a ordem visual é cartões → mapa → lista → capítulos; (3) os três menores: peso do código do pino por --p-type-code-weight, rótulos dos pinos com o token de 14 px abaixo de 640 px, remoção de pinoUm01Nome sem quebrar nada; (4) o ciclo não alterou nada além disso nem regrediu os contratos v1 e v1.1. Avalie C1 a C5 do T-010 sobre o candidato 0961317. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato 0961317 com os e2e do T-011 presentes e inalterados (conferir anexo)"
+    },
+    {
+      "id": "C2",
+      "esperado": "API-CENA cumprida: desenho por caixa(), pinos, lista, recolher, composição e acabamento"
+    },
+    {
+      "id": "C3",
+      "esperado": "pino UM-01 só pelo estado projetado; foco pelo replay; nenhum dado de evento posterior; contrato v1 preservado"
+    },
+    {
+      "id": "C4",
+      "esperado": "identidade e acessibilidade do kit, sem rio, captação, animação ou número na arte"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo, dispare o T-011' (cadeia T-010 + T-011)."
+  },
+  "cadeia": {
+    "candidato": "0961317 (tarefa/T-010, ciclo 2)",
+    "julgamento": "juiz-gemini, contrato T-010-J, em conjunto com o T-011"
+  }
+}

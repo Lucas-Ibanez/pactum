@@ -1,0 +1,75 @@
+{
+  "id": "T-011",
+  "papel": "usabilidade",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "e2e/cena.spec.ts",
+    "e2e/replay.spec.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-CENA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/T-010.md",
+    "e2e/replay.spec.ts",
+    "e2e/bootstrap.spec.ts",
+    "dados/canonico/estados_esperados.json",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "design/branding/README.md",
+    "design/branding/DESIGN.md",
+    "design/branding/SCREEN_BLUEPRINTS.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "e2e/cena.spec.ts",
+    "e2e/replay.spec.ts"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Você escreve os e2e (Playwright) da cena isométrica a partir do complemento de contrato orquestracao/tarefas/API-CENA.md (leia-o inteiro, junto com o contrato v1 API-INTERFACE-REPLAY.md, que continua valendo), sem ver a implementação, que ainda não existe. Os testes novos devem falhar agora (vermelho) porque a cena não existe, e passar quando a interface T-010 cumprir o contrato; os e2e já existentes não podem ficar mais fracos. Siga o padrão de e2e/replay.spec.ts (fixture de baseURL por PACTUM_E2E_BASE_URL, AxeBuilder, três viewports já configurados, texto com espaços normalizados, nenhuma dependência nova). (1) Crie e2e/cena.spec.ts cobrindo, com nomes que citam a fonte (API-CENA §seção, stack §8.3, DESIGN §8, roteiro §20.1): região 'Mapa esquemático do campus' com a legenda 'Representação esquemática'; SVG com aria-hidden='true' e sem nenhum elemento text, tspan ou textPath e sem dígitos no textContent; nenhum fill ou stroke literal com # ou rgb( no SVG (atributos e estilo computado podem resolver tokens, então confira só os atributos escritos); pino UM-01 com o nome e o texto do contrato derivados de water.alert.status em dados/canonico/estados_esperados.json pela tabela de rótulos (E00 'Evidência insuficiente'; percorra E00→E14 com 'Avançar história' e confira o rótulo em cada evento); aria-pressed do pino e do botão 'Destacar UM-01 na lista' sincronizados entre si e com 'Destacar Água da rede' e data-foco do cartão de água; pino Acordo e 'Abrir o acordo pela lista' abrem o diálogo do D01 e Escape devolve o foco ao acionador; botão 'Ocultar mapa do campus'/'Mostrar mapa do campus' com aria-expanded e aria-controls, que esconde desenho e pinos mas mantém a lista 'Pontos do campus' visível; pinos dentro da caixa do desenho (bounding box do pino contida na da região da cena) em 390, 1280 e 1440, e posição relativa estável (a razão entre a posição do pino e a largura do desenho igual, com tolerância de 1%, entre 1280 e 1440); alvos de pinos e botões da lista com pelo menos 44 × 44 px; composição: em 1280 e 1440, cena à esquerda e cartões à direita (o retângulo da cena termina antes do início do cartão 'Água da rede' e os dois se sobrepõem verticalmente); em 390, cartões antes da cena e a cena antes da faixa de capítulos na ordem do documento; vazamento: em E00, nada em pino, lista, title ou aria-label contém 'Acima da regra', '13.000' ou '580'; sem animação contínua (getAnimations() vazio na região da cena depois de 1 s parado) e prefers-reduced-motion zerando transições dos pinos; axe sem violação séria ou crítica com a cena em E00 e E14; sem rolagem horizontal. (2) Em e2e/replay.spec.ts, só o acabamento do contrato: conferir aria-valuenow e aria-valuetext da barra 'Recebimento confirmado' contra o percentual esperado em cada evento do percurso, e isolar as verificações de água com getByRole('group', { name: 'Período normal' }) e { name: 'Janela de alerta' }. Não remova nem afrouxe nenhuma outra verificação desse arquivo. Só papéis, nomes acessíveis, textos e atributos do contrato; nenhum seletor de CSS de implementação. TypeScript estrito, sem any implícito.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: no candidato só com estes arquivos, o portão falha apenas no passo e2e, nos testes da cena e nos dois acabamentos; fica verde junto com a interface T-010"
+    },
+    {
+      "id": "C2",
+      "esperado": "todos os itens de API-CENA verificados: desenho sem texto nem cor literal, pinos, lista equivalente, recolher, composição, alvos e vazamento"
+    },
+    {
+      "id": "C3",
+      "esperado": "pino UM-01 derivado das expectativas em E00→E14; foco sincronizado entre pino, lista e cartão; diálogo do D01 pelos dois acionadores"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/cena.spec.ts e e2e/replay.spec.ts alterados; nenhuma verificação existente removida ou afrouxada"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo, dispare o T-011' (T-010 e T-011, R3 conjunto, cena isométrica opção A)."
+  },
+  "cadeia": {
+    "implementacao": "usabilidade (modelo da predefinição ativa) via executar.mjs",
+    "vermelho": "orquestrador registra a falha esperada na branch tarefa/T-011",
+    "revisao": "revisor-claude, contrato T-011-R",
+    "julgamento": "juiz-gemini junto com a interface T-010",
+    "aprovacaoR3": "Lucas, em conjunto com o T-010",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-CENA (contrato de UI v1.1); API-INTERFACE-REPLAY v1; API-REPLAY v1"
+}

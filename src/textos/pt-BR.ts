@@ -192,6 +192,19 @@ export const textos = {
   falha:
     'Não foi possível carregar o extrato. Feche o detalhe e tente novamente.',
 
+  campusCena: {
+    titulo: 'Mapa esquemático do campus',
+    legenda: 'Representação esquemática',
+    ocultarMapa: 'Ocultar mapa do campus',
+    mostrarMapa: 'Mostrar mapa do campus',
+    codigoUm01: 'UM-01',
+    pinoUm01Separador: ' — janela de alerta: ',
+    pinoAcordo: 'Acordo · 2 obrigações',
+    listaTitulo: 'Pontos do campus',
+    destacarUm01Lista: 'Destacar UM-01 na lista',
+    abrirAcordoLista: 'Abrir o acordo pela lista',
+  },
+
   rodape: {
     cenario: 'Cenário',
   },

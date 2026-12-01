@@ -1,0 +1,223 @@
+{
+  "runId": "T-010-e041b888-3faa-4bb3-9d84-d3f5c6e62edd",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-010",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 116108,
+    "output_tokens": 20913,
+    "thinking_tokens": 12791,
+    "cache_read_tokens": 949685,
+    "total_tokens": 137021
+  },
+  "turnos": 4,
+  "duracaoMs": 296132,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 37,
+  "ferramentasNegadas": [],
+  "invocacoes": 13,
+  "diff": [
+    {
+      "path": "src/cena/MapaCampus.tsx",
+      "tipo": "alterado",
+      "antes": "b94cd2370f26a0b5d1f0ada4a83d1cd9f447d7dc8bb266c6aa2c31a9f161011b",
+      "depois": "5d1907db2862fa7494f6c3322124e8aa18f2b9cff5972565e14afa375e75ef04"
+    },
+    {
+      "path": "src/textos/pt-BR.ts",
+      "tipo": "alterado",
+      "antes": "e0c68bec24fd56fc4270e505c10f337509095a6b18fddc5b70d2ba29990cc306",
+      "depois": "d555d14e65ca5802aaec365443601678d7bf5f1f500a1bbe6019e67f47705699"
+    }
+  ],
+  "escritaAntes": {
+    "src/cena/primitivas.ts": {
+      "tipo": "arquivo",
+      "bytes": 2591,
+      "sha256": "54e1170e59c392584b662e510d8b4dfbfd469eabfcff7633cbf0b1a5abd3e428"
+    },
+    "src/cena/CampusIsometrico.tsx": {
+      "tipo": "arquivo",
+      "bytes": 13347,
+      "sha256": "c8671ba6914c53c8ce56a639841a743ac2978cfefe53f09779474d8fdedab9d3"
+    },
+    "src/cena/MapaCampus.tsx": {
+      "tipo": "arquivo",
+      "bytes": 7026,
+      "sha256": "b94cd2370f26a0b5d1f0ada4a83d1cd9f447d7dc8bb266c6aa2c31a9f161011b"
+    },
+    "src/telas/VisaoGeral.tsx": {
+      "tipo": "arquivo",
+      "bytes": 4738,
+      "sha256": "c21c7bd4bddb27c18a92e60e3658074b419f1e9595cf73993a9c501f5cbc2d33"
+    },
+    "src/telas/useReplay.ts": {
+      "tipo": "arquivo",
+      "bytes": 8291,
+      "sha256": "c1f87d269796ac66891931e2463872cddc563a669e5fcb543ab439e909883166"
+    },
+    "src/ui/CartaoAcordo.tsx": {
+      "tipo": "arquivo",
+      "bytes": 4113,
+      "sha256": "7340f8483d05c09d01c18ed4778c12cf2486d8a2b992256cf70b885eda7e972a"
+    },
+    "src/ui/CartoesAssunto.tsx": {
+      "tipo": "arquivo",
+      "bytes": 13018,
+      "sha256": "465f0c0173957451c31e95778fc395b000b70ca67dfccac5f7bebd9626aae942"
+    },
+    "src/ui/Cabecalho.tsx": {
+      "tipo": "arquivo",
+      "bytes": 2038,
+      "sha256": "693cf506b50463df068d89d34e4018838daeb874a4820b789ddf1bd7cdac58f3"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 8210,
+      "sha256": "e0c68bec24fd56fc4270e505c10f337509095a6b18fddc5b70d2ba29990cc306"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 29197,
+      "sha256": "563dfee4a1af4a5a97a00977bdbbfdb9b6754b3c5a6c5a65e3fc1b133411d1c5"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-010-e041b888-3faa-4bb3-9d84-d3f5c6e62edd/candidato.patch",
+    "sha256": "23c36dd693f8dba55db5a6f78206802c10caf53e406171fe11747c4df7b0fe80"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Ciclo de correção 1 aplicado para eliminar as 9 falhas da regra axe label-content-name-mismatch no pino UM-01 apontadas em .pactum/anexos/orquestracao/execucoes/T-010/retorno-ciclo0.md. Em src/textos/pt-BR.ts foi acrescentado o trecho oculto campusCena.pinoUm01Separador (' — janela de alerta: ') com espaços explícitos nas extremidades. Em src/cena/MapaCampus.tsx foi removido o atributo aria-label do botão do pino UM-01 e inserido um span com a classe somente-leitor entre o código UM-01 e o selo de status (com o ícone mantendo aria-hidden='true' e focusable='false'), de modo que o nome acessível calculado a partir do conteúdo do botão seja exatamente 'UM-01 — janela de alerta: <rótulo>', preservando o texto visível, o layout e aria-pressed sem alterar nenhuma outra linha ou arquivo.",
+    "arquivos": [
+      "src/cena/MapaCampus.tsx",
+      "src/textos/pt-BR.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "Correção cirúrgica da causa única das 9 falhas do ciclo 0 (axe label-content-name-mismatch no pino UM-01 conforme .pactum/anexos/orquestracao/execucoes/T-010/retorno-ciclo0.md linhas 5-9): remoção de aria-label e composição do nome acessível por conteúdo em src/cena/MapaCampus.tsx linhas 113-141 com src/textos/pt-BR.ts linha 201; verificação final com npm run portao cabe ao orquestrador (sem terminal neste workspace)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "API-CENA preservada integralmente: primitiva caixa() em src/cena/primitivas.ts linhas 56-78, SVG esquemático sem texto nem cor literal em src/cena/CampusIsometrico.tsx, pinos HTML sobre o viewBox, lista equivalente e recolher em src/cena/MapaCampus.tsx (linhas 65-235), com nome acessível 'UM-01 — janela de alerta: <rótulo>' obtido do conteúdo nas linhas 125-140 e acabamento mantido em VisaoGeral, CartaoAcordo, CartoesAssunto, Cabecalho, useReplay e app.css (orientado pelas skills cena-isometrica, interface-pactum e vercel-composition-patterns)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "Em src/cena/MapaCampus.tsx linhas 54-62 e 113-141, o pino UM-01 continua derivado apenas de projecao.water.alert.status pela tabela textos.statusAgua, sem cálculo local nem vazamento temporal de eventos posteriores (skill vazamento-temporal), mantendo aria-pressed={aguaEmFoco} e alternância de foco via onFocar(aguaEmFoco ? null : 'agua')."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Identidade Pactum e acessibilidade do kit (design/branding/ACCESSIBILITY.md, COMPONENTS.md e skills marca-pactum, interface-pactum, apple-design, shadcn, frontend-design e motion-design) mantidas: sem aria-label divergente do conteúdo visível, classe existente .somente-leitor (src/estilos/app.css linhas 43-53) fora do fluxo flex para preservar o layout visual e o alvo de 44 × 44 px, ícone com aria-hidden='true' e focusable='false', sem animação contínua ou elementos proibidos na arte."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente os arquivos permitidos src/cena/MapaCampus.tsx (+3/-1 linhas) e src/textos/pt-BR.ts (+1/-0 linha) foram alterados neste ciclo de correção; nenhuma dependência nova e nenhuma outra linha ou arquivo modificado."
+      }
+    ],
+    "riscos": [
+      "Sem terminal disponível neste workspace, o portão completo (npm run portao, incluindo typecheck, lint, Vitest, build e os 75 testes e2e com axe) não pôde ser executado localmente e depende da validação pelo orquestrador.",
+      "A propriedade textos.campusCena.pinoUm01Nome em src/textos/pt-BR.ts (linhas 202-203) foi mantida intacta para cumprir estritamente a instrução de apenas acrescentar o trecho oculto e não alterar outras linhas."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-010",
+  "risco": "R3",
+  "candidatoBase": "7054f964b8199b8d5d6457e632860d0aaf4cf056c6e9671139aa3bb350fe790c",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

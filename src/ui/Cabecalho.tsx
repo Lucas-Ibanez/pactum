@@ -16,7 +16,8 @@ export default function Cabecalho({ instante }: CabecalhoProps) {
             <img
               src="/branding/assets/logos/svg/pactum-horizontal-reverse.svg"
               alt={textos.marca}
-              width={180}
+              width={168}
+              height={40}
               className="cabecalho-logo"
             />
             <div className="cabecalho-contexto">

@@ -1,4 +1,12 @@
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { FileWarning } from 'lucide-react';
+import MapaCampus from '../cena/MapaCampus';
 import { textos } from '../textos/pt-BR';
 import Cabecalho from '../ui/Cabecalho';
 import CartaoAcordo from '../ui/CartaoAcordo';
@@ -7,6 +15,36 @@ import ControlesHistoria from '../ui/ControlesHistoria';
 import FaixaCapitulos from '../ui/FaixaCapitulos';
 import { formatarInstante } from '../ui/formatos';
 import { useReplay } from './useReplay';
+
+const MEDIA_DESKTOP = '(min-width: 1024px)';
+
+function lerTelaDesktop(): boolean {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.matchMedia !== 'function'
+  ) {
+    return true;
+  }
+  return window.matchMedia(MEDIA_DESKTOP).matches;
+}
+
+function assinarTelaDesktop(aoAlterar: () => void): () => void {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.matchMedia !== 'function'
+  ) {
+    return () => undefined;
+  }
+  const consulta = window.matchMedia(MEDIA_DESKTOP);
+  consulta.addEventListener('change', aoAlterar);
+  return () => {
+    consulta.removeEventListener('change', aoAlterar);
+  };
+}
+
+function useTelaDesktop(): boolean {
+  return useSyncExternalStore(assinarTelaDesktop, lerTelaDesktop, () => true);
+}
 
 export default function VisaoGeral() {
   const {
@@ -29,7 +67,58 @@ export default function VisaoGeral() {
     focar,
   } = useReplay();
 
+  const [acordoAberto, setAcordoAberto] = useState(false);
+  const acionadorAcordoRef = useRef<HTMLButtonElement | null>(null);
+  const acordoEstavaAbertoRef = useRef(false);
+
+  const abrirAcordo = useCallback((acionador: HTMLButtonElement) => {
+    acionadorAcordoRef.current = acionador;
+    setAcordoAberto(true);
+  }, []);
+
+  const alterarAcordoAberto = useCallback((proximoAberto: boolean) => {
+    setAcordoAberto(proximoAberto);
+  }, []);
+
+  useEffect(() => {
+    const estavaAberto = acordoEstavaAbertoRef.current;
+    acordoEstavaAbertoRef.current = acordoAberto;
+
+    if (estavaAberto && !acordoAberto) {
+      const alvo = acionadorAcordoRef.current;
+      if (alvo !== null && alvo.isConnected) {
+        alvo.focus();
+        queueMicrotask(() => {
+          if (alvo.isConnected && document.activeElement !== alvo) {
+            alvo.focus();
+          }
+        });
+      }
+    }
+  }, [acordoAberto]);
+
+  const ehDesktop = useTelaDesktop();
   const instanteAtual = formatarInstante(eventoAtual.conhecidoEm);
+
+  const blocoMapa = (
+    <MapaCampus
+      key="mapa-campus"
+      projecao={projecao}
+      focoAtual={estado.foco}
+      onFocar={focar}
+      onAbrirAcordo={abrirAcordo}
+    />
+  );
+
+  const blocoCartoes = (
+    <div key="coluna-cartoes" className="coluna-cartoes">
+      <CartoesAssunto
+        projecao={projecao}
+        focoAtual={estado.foco}
+        onFocar={focar}
+      />
+    </div>
+  );
 
   return (
     <>
@@ -97,18 +186,20 @@ export default function VisaoGeral() {
           />
         </section>
 
-        <CartoesAssunto
-          projecao={projecao}
-          focoAtual={estado.foco}
-          onFocar={focar}
-        />
+        <div className="bloco-principal-visao">
+          {ehDesktop ? [blocoMapa, blocoCartoes] : [blocoCartoes, blocoMapa]}
+        </div>
 
         <FaixaCapitulos
           capituloAtual={capituloAtual}
           onSaltarCapitulo={saltarCapitulo}
         />
 
-        <CartaoAcordo />
+        <CartaoAcordo
+          aberto={acordoAberto}
+          onAlterarAberto={alterarAcordoAberto}
+          onAbrir={abrirAcordo}
+        />
       </main>
     </>
   );

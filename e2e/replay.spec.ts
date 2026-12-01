@@ -314,8 +314,12 @@ function formatarDinheiro(dolares: number): string {
   return normalizarEspacos(formatadorMoeda.format(dolares));
 }
 
+function calcularPercentualRecebido(estado: EstadoEsperado): number {
+  return Math.round((estado.benefit_received * 100) / estado.benefit_due);
+}
+
 function formatarPercentualRecebido(estado: EstadoEsperado): string {
-  return `${Math.round((estado.benefit_received * 100) / estado.benefit_due)}%`;
+  return `${calcularPercentualRecebido(estado)}%`;
 }
 
 function capituloDoEvento(idEvento: string): DefinicaoCapitulo {
@@ -457,6 +461,29 @@ async function conferirCartoesDoEstado(page: Page, estado: EstadoEsperado): Prom
   const cartaoGarantia = page.getByRole('region', { name: 'Garantia' });
   const cartaoContinuidade = page.getByRole('region', { name: 'Continuidade' });
 
+  const grupoNormal = cartaoAgua.getByRole('group', { name: 'Período normal' });
+  const grupoAlerta = cartaoAgua.getByRole('group', { name: 'Janela de alerta' });
+  await expect(grupoNormal).toBeVisible();
+  await expect(grupoAlerta).toBeVisible();
+
+  const textoNormal = await lerTextoVisivelNormalizado(grupoNormal);
+  expect(textoNormal).toContain('Período normal');
+  expect(textoNormal).toContain(ROTULO_STATUS_AGUA[estado.water.normal.status]);
+  expect(textoNormal).toContain(
+    `${estado.water.normal.observed_days} de ${estado.water.normal.expected_days} dias`,
+  );
+  expect(textoNormal).toContain(`${formatarVolume(estado.water.normal.observed_m3)} observados`);
+  expect(textoNormal).not.toContain('Janela de alerta');
+
+  const textoAlerta = await lerTextoVisivelNormalizado(grupoAlerta);
+  expect(textoAlerta).toContain('Janela de alerta');
+  expect(textoAlerta).toContain(ROTULO_STATUS_AGUA[estado.water.alert.status]);
+  expect(textoAlerta).toContain(
+    `${estado.water.alert.observed_days} de ${estado.water.alert.expected_days} dias`,
+  );
+  expect(textoAlerta).toContain(`${formatarVolume(estado.water.alert.observed_m3)} observados`);
+  expect(textoAlerta).not.toContain('Período normal');
+
   const textoAgua = await lerTextoVisivelNormalizado(cartaoAgua);
   const diasObservadosTotal = estado.water.normal.observed_days + estado.water.alert.observed_days;
   const diasEsperadosTotal = estado.water.normal.expected_days + estado.water.alert.expected_days;
@@ -465,23 +492,12 @@ async function conferirCartoesDoEstado(page: Page, estado: EstadoEsperado): Prom
       ? 'Total completo do mês: desconhecido'
       : `Total completo do mês: ${formatarVolume(estado.water.full_month_total_m3)}`;
 
-  expect(textoAgua).toContain('Período normal');
-  expect(textoAgua).toContain(ROTULO_STATUS_AGUA[estado.water.normal.status]);
-  expect(textoAgua).toContain(
-    `${estado.water.normal.observed_days} de ${estado.water.normal.expected_days} dias`,
-  );
-  expect(textoAgua).toContain(`${formatarVolume(estado.water.normal.observed_m3)} observados`);
-  expect(textoAgua).toContain('Janela de alerta');
-  expect(textoAgua).toContain(ROTULO_STATUS_AGUA[estado.water.alert.status]);
-  expect(textoAgua).toContain(
-    `${estado.water.alert.observed_days} de ${estado.water.alert.expected_days} dias`,
-  );
-  expect(textoAgua).toContain(`${formatarVolume(estado.water.alert.observed_m3)} observados`);
   expect(textoAgua).toContain(`Cobertura: ${diasObservadosTotal} de ${diasEsperadosTotal} dias`);
   expect(textoAgua).toContain(`Volume observado: ${formatarVolume(estado.water.observed_total_m3)}`);
   expect(textoAgua).toContain(totalCompletoEsperado);
   expect(textoAgua).toContain(`Procedimento: ${ROTULO_PROCEDIMENTO_AGUA[estado.water_procedure]}`);
 
+  const percentualRecebido = calcularPercentualRecebido(estado);
   const textoAporte = await lerTextoVisivelNormalizado(cartaoAporte);
   expect(textoAporte).toContain(ROTULO_STATUS_FINANCEIRO[estado.financial_status]);
   expect(textoAporte).toContain(
@@ -494,6 +510,11 @@ async function conferirCartoesDoEstado(page: Page, estado: EstadoEsperado): Prom
     .getByRole('meter', { name: 'Recebimento confirmado' })
     .or(cartaoAporte.getByRole('progressbar', { name: 'Recebimento confirmado' }));
   await expect(barraRecebimento).toBeVisible();
+  await expect(barraRecebimento).toHaveAttribute('aria-valuenow', String(percentualRecebido));
+  await expect(barraRecebimento).toHaveAttribute(
+    'aria-valuetext',
+    new RegExp(`(?:^|\\D)${percentualRecebido}%`),
+  );
 
   if (estado.draw_pending > 0) {
     expect(textoAporte).toContain(

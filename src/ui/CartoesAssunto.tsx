@@ -125,15 +125,16 @@ function BotaoDestacar({ titulo, ativo, onAlternar }: BotaoDestacarProps) {
 }
 
 interface BlocoAguaProps {
+  readonly idTitulo: string;
   readonly titulo: string;
   readonly bloco: BlocoAguaProjecao;
 }
 
-function BlocoAgua({ titulo, bloco }: BlocoAguaProps) {
+function BlocoAgua({ idTitulo, titulo, bloco }: BlocoAguaProps) {
   return (
-    <div className="bloco-agua">
+    <div className="bloco-agua" role="group" aria-labelledby={idTitulo}>
       <div className="bloco-agua-topo">
-        <h3>{titulo}</h3>
+        <h3 id={idTitulo}>{titulo}</h3>
         <SeloEstado
           rotulo={textos.statusAgua[bloco.status]}
           visual={visualStatusAgua[bloco.status]}
@@ -208,10 +209,12 @@ export default function CartoesAssunto({
 
         <div className="blocos-agua">
           <BlocoAgua
+            idTitulo="titulo-agua-normal"
             titulo={textos.cartoes.agua.periodoNormal}
             bloco={water.normal}
           />
           <BlocoAgua
+            idTitulo="titulo-agua-alerta"
             titulo={textos.cartoes.agua.janelaAlerta}
             bloco={water.alert}
           />
