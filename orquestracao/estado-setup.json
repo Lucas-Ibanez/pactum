@@ -193,7 +193,9 @@
         }
       },
       "terminalDosPapeis": false,
-      "skillsExternasPendentes": "não bloqueiam nem entram no workspace"
+      "skillsExternasPendentes": "não bloqueiam nem entram no workspace",
+      "r3": "aprovado_pelo_Lucas_2026-12-01",
+      "integracao": "integrado_em_main_9dfb25b (candidato da81b58)"
     }
   },
   "planoDiario": {

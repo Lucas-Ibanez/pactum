@@ -80,3 +80,4 @@
 {"origem":"adapter","runId":"BOOT-agy-modelos-H-ESCRITA-OPUS-d2d3ac0f-9dbe-46d7-b9df-da82757a0bc4","tarefa":"BOOT-agy-modelos","papel":"revisor-claude","executor":"agy","status":"concluido","modeloPedido":"claude-opus-5-5-high","esforcoPedido":"high","uso":25554}
 {"origem":"setup","runId":"BOOT-agy-modelos-d2d3ac0f-9dbe-46d7-b9df-da82757a0bc4","tarefa":"BOOT-agy-modelos","tentativa":2,"status":"escrita_isolada_comprovada","executor":"agy","modelos":["gemini-4-neon-high","gemini-4-hydrogen-low","claude-sonnet-5-5-high","claude-opus-5-5-high"],"chamadasModelo":4}
 {"origem":"setup","id":"BOOT-completo-203377c1-66b5-4a24-9531-cb726cfcca40","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-completo-92c09d3a-fc48-4f08-9ea1-00b2a1945d13","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
