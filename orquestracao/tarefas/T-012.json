@@ -1,0 +1,78 @@
+{
+  "id": "T-012",
+  "papel": "usabilidade",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "e2e/jornada.spec.ts",
+    "e2e/bootstrap.spec.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-CENA.md",
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/T-013.md",
+    "e2e/bootstrap.spec.ts",
+    "e2e/replay.spec.ts",
+    "e2e/cena.spec.ts",
+    "dados/canonico/estados_esperados.json",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "design/branding/README.md",
+    "design/branding/DESIGN.md",
+    "design/branding/CONTENT.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "e2e/jornada.spec.ts",
+    "e2e/bootstrap.spec.ts"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Você escreve os e2e (Playwright) da jornada guiada a partir de orquestracao/tarefas/API-JORNADA.md (leia-o inteiro; ele substitui a composição dos contratos v1 e v1.1, cujos formatos, rótulos e regras de vazamento continuam valendo), sem ver a implementação, que ainda não existe. Os testes devem falhar agora (vermelho) porque a tela atual ainda é o painel, e passar quando a interface T-013 cumprir o contrato. e2e/replay.spec.ts e e2e/cena.spec.ts testam o painel que sai e serão removidos pelo orquestrador; leia-os só para reaproveitar padrões e ajudantes (fixture de baseURL por PACTUM_E2E_BASE_URL, AxeBuilder, normalização de espaços, derivação das expectativas, URL e popstate, vazamento). Os projetos do Playwright passam a ser só computador: 1280×720, 1440×900 e 1920×1080 (o orquestrador ajusta playwright.config.ts). (1) Reescreva e2e/bootstrap.spec.ts para o shell da jornada, preservando o que continua válido: logo Pactum carregada, IBM Plex Sans e Mono carregadas, Cenário fictício · 2035, link Pular para o conteúdo como primeiro Tab, Ler o acordo na etapa 1 abre o diálogo do D01 com a tabela e o texto do manifesto, Escape fecha e devolve o foco, foco visível, nenhuma requisição a outra origem, axe sem violação séria ou crítica e movimento reduzido zerando transições. (2) Crie e2e/jornada.spec.ts cobrindo, com nomes que citam a fonte (API-JORNADA §seção, roteiro §4.1, §14 e §20.1, stack §6.3): a jornada inteira só com o botão primário (Começar caso, Avançar história até E14 e então a etapa 7), conferindo em cada passo a h1 da etapa, o item de progresso com aria-current=step, a fala exata da tabela do contrato (texto normalizado), o acontecimento e Evento n de 16 nas etapas 2 a 6, e os cartões em destaque da etapa com os textos derivados de dados/canonico/estados_esperados.json pelas tabelas de rótulos dos contratos anteriores (inclusive os grupos de água e a barra Recebimento confirmado com aria-valuenow); sem rolagem do documento (scrollHeight do documento igual a innerHeight, com tolerância de 1 px, e scrollWidth não maior que innerWidth) em cada passo nos três viewports; vazamento: em cada passo, nem o corpo, nem os atributos aria-label, alt e title, nem a região viva contêm texto de status, valor ou fala que só aparece em passos posteriores (derive das expectativas e da tabela de falas); o retrato com role img e o nome acessível do contrato, o nome e o cargo visíveis; a região viva silenciosa no carregamento e com <título>. <fala> depois de cada passo; Voltar, Reiniciar caso e os itens de progresso já visitados (as etapas futuras não são clicáveis); teclado ArrowRight, ArrowLeft e Home, e Alt+ArrowRight sem efeito; URL: ?v=2.0&tela=inicio, ?v=2.0&tela=conclusao, ?v=2.0&evento=E09 abrindo a etapa 5 em E09, recarregar mantendo o passo, voltar do navegador voltando um passo no mesmo documento (sentinela em window), avisos de versão, de evento e de tela desconhecida abrindo a etapa 1; o palco com a legenda Representação esquemática, o SVG decorativo sem texto, dígitos nem cor literal escrita, e o rótulo do destaque da etapa (UM-01 nas etapas 2 a 4, Acordo na etapa 5); a ordem do DOM igual à ordem visual do contrato (compare a ordem de documento com as coordenadas); axe sem violação séria ou crítica nas sete etapas. Só papéis, nomes acessíveis, textos e atributos do contrato; nenhum seletor de CSS de implementação. TypeScript estrito, sem any implícito, sem dependências novas.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: com os e2e antigos removidos e os viewports de computador, o portão falha só no passo e2e porque a tela ainda é o painel; fica verde junto com a interface T-013"
+    },
+    {
+      "id": "C2",
+      "esperado": "jornada inteira, falas exatas, cartões derivados das expectativas, ausência de rolagem do documento e ordem do DOM verificados"
+    },
+    {
+      "id": "C3",
+      "esperado": "vazamento, URL, teclado, região viva, retrato e axe nas sete etapas cobertos com nomes que citam a fonte"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/jornada.spec.ts e e2e/bootstrap.spec.ts alterados pelo papel; verificações válidas do bootstrap preservadas"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o contrato, as falas e os dois contratos, com o preparo acima. Pode disparar o T-012.' (T-012 e T-013, R3 conjunto; analista Laura Narume)."
+  },
+  "cadeia": {
+    "preparo": "orquestrador ajusta playwright.config.ts para 1280×720, 1440×900 e 1920×1080 e remove e2e/replay.spec.ts e e2e/cena.spec.ts na branch tarefa/T-012, pela decisão JORNADA-01",
+    "implementacao": "usabilidade via executar.mjs",
+    "vermelho": "orquestrador registra a falha esperada",
+    "revisao": "revisor-claude, contrato T-012-R",
+    "julgamento": "juiz-gemini junto com a interface T-013",
+    "aprovacaoR3": "Lucas, em conjunto com o T-013",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-JORNADA (contrato de UI v2)"
+}

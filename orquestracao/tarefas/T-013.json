@@ -1,0 +1,102 @@
+{
+  "id": "T-013",
+  "papel": "interface",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "src/App.tsx",
+    "src/telas/Jornada.tsx",
+    "src/telas/useJornada.ts",
+    "src/ui/GuiaAnalista.tsx",
+    "src/ui/ProgressoJornada.tsx",
+    "src/ui/Cabecalho.tsx",
+    "src/ui/ControlesHistoria.tsx",
+    "src/ui/CartoesAssunto.tsx",
+    "src/ui/CartaoAcordo.tsx",
+    "src/ui/formatos.ts",
+    "src/cena/Palco.tsx",
+    "src/cena/CampusIsometrico.tsx",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-CENA.md",
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/T-013.md",
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/cena/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "src/dominio/projecao.ts",
+    "src/gerado/pacote.ts",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "design/branding/"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "src/App.tsx",
+    "src/telas/Jornada.tsx",
+    "src/telas/useJornada.ts",
+    "src/ui/GuiaAnalista.tsx",
+    "src/ui/ProgressoJornada.tsx",
+    "src/ui/Cabecalho.tsx",
+    "src/ui/ControlesHistoria.tsx",
+    "src/ui/CartoesAssunto.tsx",
+    "src/ui/CartaoAcordo.tsx",
+    "src/ui/formatos.ts",
+    "src/cena/Palco.tsx",
+    "src/cena/CampusIsometrico.tsx",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Transforme a Visão geral em painel na jornada guiada de orquestracao/tarefas/API-JORNADA.md, cumprindo-o à letra (leia-o inteiro; ele substitui a composição dos contratos v1 e v1.1, cujos formatos, rótulos, regras de dados, vazamento, URL do replay e desenho da cena continuam valendo). Antes, leia design/branding/README.md e os guias de tela, e docs/roteiro-v2.md §4.1, §4.2 e §14. Regras: (1) src/telas/useJornada.ts liga a API pura do replay ao React com a etapa (1 a 7) derivada de capituloDe mais as telas inicio e conclusao, URL com tela=inicio|conclusao ou escreverUrl, pushState, popstate, teclado com as exclusões, avisos e região viva conforme o contrato; reaproveite a lógica de src/telas/useReplay.ts; (2) src/telas/Jornada.tsx monta cada tela na ordem do contrato, sem rolagem do documento em 1280×720, 1440×900 e 1920×1080 (rolagem contida e rotulada numa coluna, se preciso); (3) src/cena/Palco.tsx reaproveita CampusIsometrico.tsx e mostra o destaque da etapa (contorno e rótulo HTML UM-01 ou Acordo), sem pinos interativos; (4) src/ui/GuiaAnalista.tsx mostra o retrato (provisório: SVG inline simples, com as iniciais LN desenhadas em formas e não como texto, role img e o nome acessível do contrato; o retrato definitivo virá depois), o nome Laura Narume, o cargo Analista da Pactum e a fala do passo; (5) src/ui/ProgressoJornada.tsx com as sete etapas e aria-current=step; etapas visitadas como botões, futuras não clicáveis; (6) as falas exatas da tabela do contrato em src/textos/pt-BR.ts, renderizando só a do passo atual; (7) os cartões de assunto reaproveitam CartoesAssunto com os mesmos nomes, textos e atributos, mostrando só os da etapa; (8) Ler o acordo abre o diálogo do D01 de CartaoAcordo.tsx na etapa 1 e o foco volta ao botão; (9) src/App.tsx passa a renderizar a jornada; nada mais importa VisaoGeral.tsx, useReplay.ts, FaixaCapitulos.tsx nem MapaCampus.tsx (o orquestrador os remove depois de aplicar o candidato, porque o agy não apaga arquivos); (10) só computador: remova as regras de celular que não servem mais; tokens, Plex local, cabeçalho grafite, íris para ação, foco visível, alvos de 44 px, prefers-reduced-motion e font-family sem espaço depois dos dois-pontos (falso positivo da varredura); nenhuma dependência nova, nenhum HTML bruto. Você não tem acesso aos e2e e não deve tentar acessá-los. TypeScript estrito, sem any.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com os e2e do T-012 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "API-JORNADA cumprida: etapas, títulos, falas exatas, guia, palco, cartões, controles, URL, teclado e região viva"
+    },
+    {
+      "id": "C3",
+      "esperado": "estado do caso só pelo replay; nenhuma fala, valor ou texto de passo posterior exposto"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem rolagem do documento nos três tamanhos; ordem do DOM igual à visual; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados pelo papel; arquivos do painel sem referência; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o contrato, as falas e os dois contratos, com o preparo acima. Pode disparar o T-012.' (T-012 e T-013, R3 conjunto; analista Laura Narume)."
+  },
+  "cadeia": {
+    "ordem": "T-012 (e2e em vermelho) antes do T-013, na branch tarefa/T-013 que parte de tarefa/T-012",
+    "limpeza": "depois de aplicar o candidato, o orquestrador remove src/telas/VisaoGeral.tsx, src/telas/useReplay.ts, src/ui/FaixaCapitulos.tsx e src/cena/MapaCampus.tsx se ficarem sem referência",
+    "implementacao": "interface via executar.mjs",
+    "revisao": "revisor-claude, contrato T-013-R",
+    "julgamento": "juiz-gemini, contrato T-013-J, em conjunto com o T-012",
+    "aprovacaoR3": "Lucas, em conjunto com o T-012",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-JORNADA (contrato de UI v2)"
+}
