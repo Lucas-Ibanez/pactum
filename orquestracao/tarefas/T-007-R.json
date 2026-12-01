@@ -1,0 +1,53 @@
+{
+  "id": "T-007-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/replay/navegacao.ts",
+    "testes/replay.oraculo.test.ts",
+    "src/dominio/projetar.ts",
+    "src/dominio/projecao.ts",
+    "src/gerado/pacote.ts",
+    "dados/canonico/cenario.json",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/decisoes-integracao-setup.md",
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/API-MOTOR.md",
+    "orquestracao/tarefas/T-006.json",
+    "orquestracao/tarefas/T-007.json",
+    "orquestracao/tarefas/T-007.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-007/diff-completo.patch",
+    "orquestracao/execucoes/BOOT-completo-b9b507cb-c15a-474c-979c-6e6deaa8aecb.json",
+    "orquestracao/execucoes/T-007-d5874503-f3da-4a56-bbc4-704e1617373e/resposta.md",
+    "orquestracao/execucoes/T-006/vermelho.md",
+    "orquestracao/execucoes/T-006-R-9c7d4904-eda3-489f-8fb6-7e8a3f0a8014/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Revise de forma independente a implementação do replay T-007: src/replay/navegacao.ts no commit 214a417 da branch tarefa/T-007, que parte da tarefa/T-006 (diff completo contra a main no anexo diff-completo.patch, com o oráculo T-006 e a implementação). Predefinição de cotas 1 (ARQ-05): você roda com Gemini 4 Neon, o mesmo modelo do implementador e do oráculo; não aceite nada por confiança no autor nem pelo portão verde, confira cada regra contra a API-REPLAY v1 (orquestracao/tarefas/API-REPLAY.md). Contrato: orquestracao/tarefas/T-007.json e T-007.md. Anexos: portão C1 (BOOT-completo-b9b507cb…json: commit 214a417, código 0, Vitest 68/68 com o oráculo, e2e 6/6, guardas 50/50), resposta do implementador, vermelho documentado do oráculo e a revisão do oráculo (APROVADO, um achado menor). Confira por conta própria: (1) API exata: nomes, tipos e assinaturas exportados, tabela de ações de reduzirNavegacao, regras 1 a 5 e precedência de lerUrl, formato de escreverUrl (inclusive se URLSearchParams pode codificar algum caractere de versão ou id de forma diferente do formato literal '?v=<versaoCenario>&evento=<id>&foco=<foco>'), teclado e modificadores; (2) versão e capítulos derivados de src/gerado/pacote.ts e não escritos à mão, com a concatenação igual a ordemEventos e o mapeamento igual às cenas S1–S5 de dados/canonico/cenario.json; (3) navegação só por ordemEventos (E13B entre E13 e E14); (4) projecaoDoCursor só delega a projetar, sem regra de negócio no replay; (5) pureza e determinismo: nenhum React, DOM global, relógio, aleatoriedade, rede ou arquivo; o estado recebido nunca é mutado; avalie também o comportamento de avancar e recuar quando o estado recebido tem evento fora de ordemEventos (a API não define esse caso; diga se o comportamento escolhido é seguro); (6) o oráculo testes/replay.oraculo.test.ts está idêntico ao do vermelho documentado e o verde vem da implementação, não de enfraquecimento dos testes; (7) o achado menor da revisão do oráculo procede ou não diante desta implementação. Avalie C1 a C5 do T-007. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e trecho.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "código 0 no candidato 214a417 com o oráculo T-006 presente e inalterado (conferir anexo)" },
+    { "id": "C2", "esperado": "API exata da API-REPLAY v1" },
+    { "id": "C3", "esperado": "versão e capítulos derivados do pacote; navegação por ordemEventos; projeção só por projetar()" },
+    { "id": "C4", "esperado": "núcleo puro e determinístico; não muta o estado recebido" },
+    { "id": "C5", "esperado": "somente src/replay/navegacao.ts alterado pela implementação; oráculo intacto" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Siga com a cadeia completa até o julgamento' (cadeia T-007, predefinição de cotas 1)."
+  },
+  "cadeia": {
+    "candidato": "214a417 (tarefa/T-007)",
+    "julgamento": "juiz-gemini, contrato T-007-J, em conjunto com o oráculo T-006"
+  }
+}
