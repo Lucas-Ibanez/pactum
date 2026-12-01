@@ -16,8 +16,15 @@ test('binário local só é resolvido dentro do cache e com bytes aprovados',()=
   const manifest={agy:{binario,sha256:sha256('binario-canario')}};
   const p=path.join(dir,'orquestracao/proveniencia/ferramentas-locais.json');
   fs.writeFileSync(p,serializar(manifest));
-  assert.equal(binarioLocal('agy',dir),path.join(dir,binario));
+  // ARQ-04: o fixado nunca é executado; a chamada recebe uma cópia descartável conferida.
+  const copia=path.join(dir,'.cache/ferramentas/agy-execucao/agy.exe');
+  assert.equal(binarioLocal('agy',dir),copia);assert.equal(fs.readFileSync(copia,'utf8'),'binario-canario');
+  // Updater trocou a cópia (renomeou para .old e gravou outra versão): a próxima chamada restaura.
+  fs.renameSync(copia,copia+'.999.old');fs.writeFileSync(copia,'versao-nova');
+  assert.equal(binarioLocal('agy',dir),copia);assert.equal(fs.readFileSync(copia,'utf8'),'binario-canario');assert.equal(fs.existsSync(copia+'.999.old'),false);
+  assert.equal(fs.readFileSync(path.join(dir,binario),'utf8'),'binario-canario');
   fs.writeFileSync(path.join(dir,binario),'modificado');assert.throws(()=>binarioLocal('agy',dir),/hash/);
+  fs.writeFileSync(path.join(dir,'.cache/ferramentas/agy/agy.exe.123.old'),'binario-canario');assert.throws(()=>binarioLocal('agy',dir),/autoatualização detectada/);
   manifest.agy.binario='../../fora.exe';fs.writeFileSync(p,serializar(manifest));assert.throws(()=>binarioLocal('agy',dir),/cache/);
 });
 

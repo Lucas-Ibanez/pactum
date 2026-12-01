@@ -41,8 +41,11 @@ try{
     console.log('Pactum: acesso ao projeto | permissões nativas do Claude Code');
   }else{
     if(!eventos[alvo].includes(p.hook_event_name))throw new Error('Evento de hook inválido');
-    if(alvo==='inicio')console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:'Lucas autorizou acesso operacional completo ao projeto pelo painel VSCode: ler, editar, executar comandos e usar ferramentas pelo fluxo nativo de permissões do Claude Code. Este chat é o orquestrador do MVP (ARQ-02): delegue trilhas Claude aos subagentes nativos interface, usabilidade e revisor-claude, e trilhas Gemini por node ferramentas/agentes/executar.mjs (ARQ-01/ARQ-03). Leia AGENTS.md e docs/agentes-e-guardas.md e siga a tarefa atual do Lucas. Acesso a ferramentas não inicia tarefa de MVP por si só. Preserve evidências, segredos e decisões de stack/marca/dados; ações externas ou destrutivas seguem a autorização aplicável.'}}));
-    else{
+    if(alvo==='inicio')console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:'Lucas autorizou acesso operacional completo ao projeto pelo painel VSCode: ler, editar, executar comandos e usar ferramentas pelo fluxo nativo de permissões do Claude Code. Este chat é o orquestrador do MVP (ARQ-02): só este chat consome a assinatura Claude (ARQ-04). Todos os outros papéis, inclusive interface, usabilidade e revisor-claude (Claude pelas cotas Google), rodam por node ferramentas/agentes/executar.mjs; subagentes Claude nativos (ferramenta Agent) ficam negados. Leia AGENTS.md e docs/agentes-e-guardas.md e siga a tarefa atual do Lucas. Acesso a ferramentas não inicia tarefa de MVP por si só. Preserve evidências, segredos e decisões de stack/marca/dados; ações externas ou destrutivas seguem a autorização aplicável.'}}));
+    else if(p.hook_event_name==='PreToolUse'&&p.tool_name==='Agent'){
+      // ARQ-04: subagente Claude nativo consumiria a assinatura Claude. Toda delegação vai ao agy.
+      console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'PreToolUse',permissionDecision:'deny',permissionDecisionReason:'Pactum ARQ-04: só o orquestrador usa a assinatura Claude. Delegue pelo adaptador: node ferramentas/agentes/executar.mjs --papel <papel> --tarefa <id>.'}}));
+    }else{
       if(alvo==='registrar')registrarSubagente(p); // melhor esforço: registro nunca bloqueia o host
       console.log('{}'); // Sem allow/deny/ask: o host decide pelas permissões nativas.
     }

@@ -25,3 +25,5 @@ Lucas aprovou o setup (revisão independente e R3; SETUP-R3) e decidiu ARQ-01 (s
 ## Atualização ARQ-03 — Gemini integral e cadeia completa
 
 Execução Gemini homologada (BOOT-agy-escrita). Primeiras cadeias: T-001 (dominio Gemini → portão → revisor-claude → juiz-gemini → R3 do Lucas) e T-002 (usabilidade Claude Sonnet → portão → revisor-claude → juiz-gemini). Cada uma roda em branch `tarefa/<id>`; a integração em main é do Lucas. Próximo passo de produto depois do R3 do T-001: oráculo independente em vermelho documentado.
+
+**ARQ-04 (01/12/2026):** todas as trilhas, Claude e Gemini, rodam por `node ferramentas/agentes/executar.mjs`. Interface e usabilidade usam Claude Sonnet e o revisor usa Claude Opus, pelo agy e com cotas Google. A revisão passa a ter contrato próprio `<id>-R`. Só o orquestrador consome a assinatura Claude; subagentes Claude nativos estão negados.

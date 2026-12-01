@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "papel": "interface",
+  "executor": "agy",
+  "provedor": "anthropic",
+  "modeloPrincipal": {
+    "nome": "Claude Sonnet 5.5",
+    "provedor": "anthropic",
+    "idCli": "claude-sonnet-5-5-high",
+    "status": "a_validar"
+  },
+  "reservas": [
+    {
+      "nome": "Claude Opus 5.5",
+      "provedor": "anthropic",
+      "idCli": "claude-opus-5-5-high",
+      "status": "a_validar"
+    }
+  ],
+  "esforco": "high",
+  "skills": [
+    "marca-pactum",
+    "interface-pactum",
+    "cena-isometrica",
+    "vazamento-temporal",
+    "shadcn",
+    "frontend-design",
+    "motion-design",
+    "vercel-react-view-transitions",
+    "vercel-composition-patterns",
+    "apple-design"
+  ],
+  "leitura": [
+    "src/",
+    "testes/",
+    "e2e/",
+    "dados/",
+    "docs/",
+    "design/branding/",
+    ".agents/skills/",
+    "orquestracao/tarefas/",
+    "package.json",
+    "package-lock.json"
+  ],
+  "podeEditarFontes": true,
+  "escopoEscrita": [
+    "src/telas/",
+    "src/ui/",
+    "src/cena/",
+    "src/textos/",
+    "src/estilos/app.css"
+  ],
+  "comandosAutorizados": [
+    "npm run portao:rapido"
+  ],
+  "portaoIndependente": false,
+  "relatorioGravadoPor": "adaptador",
+  "reservasAutomaticas": false,
+  "status": "configurado"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "papel": "revisor-claude",
+  "executor": "agy",
+  "provedor": "anthropic",
+  "modeloPrincipal": {
+    "nome": "Claude Opus 5.5",
+    "provedor": "anthropic",
+    "idCli": "claude-opus-5-5-high",
+    "status": "a_validar"
+  },
+  "reservas": [
+    {
+      "nome": "Claude Sonnet 5.5",
+      "provedor": "anthropic",
+      "idCli": "claude-sonnet-5-5-high",
+      "status": "a_validar"
+    }
+  ],
+  "esforco": "high",
+  "skills": [
+    "veredito",
+    "regras-do-dominio",
+    "marca-pactum",
+    "web-design-guidelines"
+  ],
+  "leitura": [
+    "src/",
+    "testes/",
+    "e2e/",
+    "dados/",
+    "docs/",
+    "design/branding/",
+    ".agents/skills/",
+    "orquestracao/tarefas/",
+    "package.json",
+    "package-lock.json"
+  ],
+  "podeEditarFontes": false,
+  "escopoEscrita": [],
+  "comandosAutorizados": [],
+  "portaoIndependente": false,
+  "relatorioGravadoPor": "adaptador",
+  "reservasAutomaticas": false,
+  "status": "configurado"
+}

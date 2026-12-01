@@ -50,14 +50,8 @@ export function decidir(payload,base){
     if(papel==='orquestrador'&&m&&matriz[m[1]]&&matriz[m[1]].executor!=='claude'&&m[3])return 'allow';
     throw new Error('Terminal fora da allowlist isolada');
   }
-  if(tool==='Agent'){
-    if(papel!=='orquestrador'||!(input.subagent_type!=='orquestrador'&&matriz[input.subagent_type]?.executor==='claude'))throw new Error('Delegação nativa não autorizada');
-    const p=matriz[input.subagent_type];
-    if(input.model && input.model!==p.modeloPrincipal.idCli)throw new Error('Modelo divergente');
-    if(input.effort && input.effort!==p.esforco)throw new Error('Esforço divergente');
-    contratoAtivo(base,input.subagent_type);
-    throw new Error('Delegação nativa aguardando smoke de identidade/modelo/esforço e guardas na CLI real');
-  }
+  // ARQ-04: nenhum papel além do orquestrador roda no Claude Code; delegação nativa é sempre negada.
+  if(tool==='Agent')throw new Error('Delegação nativa desativada (ARQ-04): os papéis rodam via agy pelo executar.mjs');
   if(tool==='Skill'){
     const skills=json(seguro(base,'orquestracao/skills.json'));
     if(!skills.proprias.includes(input.skill))throw new Error('Skill não aprovada');

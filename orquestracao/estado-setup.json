@@ -5,7 +5,7 @@
   "integracoesOnline": {
     "claude": "smoke_interativo_pendente",
     "codex": "descontinuado_ARQ-01_sem_uso_de_GPT",
-    "agy": "escrita_isolada_homologada_BOOT-agy-escrita_tentativa_2_neon_e_hydrogen"
+    "agy": "escrita_isolada_homologada_BOOT-agy-modelos_tentativa_2_neon_hydrogen_sonnet_opus"
   },
   "isolamento": {
     "processosLinux": "18_provas_WSL_mais_recusa_preventiva_de_aliases",
@@ -86,7 +86,7 @@
     "leitura": true,
     "escrita": true,
     "terminal": "fluxo_nativo_de_permissoes",
-    "delegacao": "fluxo_nativo_de_permissoes",
+    "delegacao": "Agent_negado_ARQ-04_permissions_deny_e_hook",
     "mcp": "fluxo_nativo_de_permissoes",
     "skills": "fluxo_nativo_sem_ativacao_de_externas",
     "statusLineObrigatoria": false,
@@ -99,10 +99,10 @@
     "smokePainel": "concluido_2026-11-30_Read_Write_Edit_Bash_Glob_Grep_sem_bloqueio",
     "evidencias": "orquestracao/homologacoes/vscode-integral-20261201T003120Z/relatorio.md",
     "papelDaSessao": "orquestrador (sessão principal do Lucas no painel)",
-    "delegacaoClaude": "subagentes nativos interface, usabilidade e revisor-claude",
-    "delegacaoGemini": "executar.mjs com capacidade homologada (ARQ-03); patch candidato aplicado em branch de tarefa",
+    "delegacaoClaude": "desativada_ARQ-04: interface, usabilidade e revisor-claude rodam por executar.mjs (agy, cotas Google)",
+    "delegacaoGemini": "executar.mjs com capacidade homologada (ARQ-03/ARQ-04); patch candidato aplicado em branch de tarefa",
     "portaoNoPainel": "pipeline remove CLAUDE_CODE_ENTRYPOINT antes das etapas",
-    "registroSubagentes": "SubagentStop grava papel e modelos observados em orquestracao/log.jsonl"
+    "registroSubagentes": "sem subagentes Claude desde a ARQ-04; execuções agy registram modelo do init e dos hooks em orquestracao/log.jsonl"
   },
   "aprovacaoSetup": {
     "responsavel": "Lucas",
@@ -143,14 +143,57 @@
     "execucaoGemini": {
       "decisao": "ARQ-03",
       "entrada": "node ferramentas/agentes/executar.mjs --papel <papel> --tarefa <id>",
-      "capacidade": "orquestracao/execucoes/BOOT-agy-escrita-resultado.json",
+      "capacidade": "orquestracao/execucoes/BOOT-agy-escrita-resultado.json (emitida por BOOT-agy-modelos, tentativa 2)",
       "modelosHomologados": [
         "gemini-4-neon-high",
-        "gemini-4-hydrogen-low"
+        "gemini-4-hydrogen-low",
+        "claude-sonnet-5-5-high",
+        "claude-opus-5-5-high"
       ],
       "vinculo": "hashes de agy_politica.mjs, agy_produto_hook.mjs, agy_produto.mjs e binário agy 1.5.20",
       "aplicacao": "node ferramentas/agentes/aplicar_candidato.mjs --run <runId>",
       "terminalDoModelo": false
+    },
+    "cotas": {
+      "decisao": "ARQ-04",
+      "data": "2026-12-01",
+      "responsavel": "Lucas",
+      "assinaturaClaude": [
+        "orquestrador"
+      ],
+      "assinaturaGoogle": {
+        "executor": "agy",
+        "claude": {
+          "interface": "claude-sonnet-5-5-high",
+          "usabilidade": "claude-sonnet-5-5-high",
+          "revisor-claude": "claude-opus-5-5-high"
+        },
+        "gemini": {
+          "dominio": "gemini-4-neon-high",
+          "oraculo": "gemini-4-neon-high",
+          "plataforma": "gemini-4-neon-high",
+          "juiz-gemini": "gemini-4-neon-high",
+          "batedor": "gemini-4-hydrogen-low"
+        }
+      },
+      "garantias": [
+        "agentes:verificar recusa papel além do orquestrador com executor claude",
+        ".claude/agents contém só orquestrador.md",
+        "Agent em permissions.deny do painel",
+        "hook PreToolUse do painel nega Agent",
+        "executar.mjs só aceita executor agy"
+      ],
+      "homologacao": {
+        "contrato": "orquestracao/tarefas/BOOT-agy-modelos.json",
+        "tentativa1": "Neon, Hydrogen e Sonnet aprovados; Opus recusou tentar a escrita no caso de leitura, sem escrita",
+        "tentativa2": "47/47 checagens; quatro modelos homologados",
+        "tokens": {
+          "tentativa1": 93895,
+          "tentativa2": 109433
+        }
+      },
+      "terminalDosPapeis": false,
+      "skillsExternasPendentes": "não bloqueiam nem entram no workspace"
     }
   },
   "planoDiario": {
@@ -224,5 +267,12 @@
       "sobras locais em .cache e branches já integradas"
     ],
     "preservados": "insumos recebidos, espelhos, evidências, docs, guardas da CLI, runner WSL e binários locais"
+  },
+  "agyBinario": {
+    "versaoFixada": "1.5.20",
+    "sha256": "60c16388d756f661f0286eef2a1911bda8d6e4ed82e810eee528803b2fed709d",
+    "incidente": "01/12/2026: o updater embutido trocou o binário fixado pela 1.5.21 às 06:04 (interface aberta pelo Lucas) e de novo às 06:19 (chamada com AGY_CLI_DISABLE_AUTO_UPDATE=1); o hash deixou de bater e o adaptador recusou execuções",
+    "correcao": "1.5.20 restaurada do .old; 1.5.21 em quarentena em .cache/ferramentas/agy-1.5.21-autoatualizado-quarentena/; binário fixado nunca é executado: adaptador e launcher usam a cópia descartável .cache/ferramentas/agy-execucao/agy.exe, conferida e restaurada pelo hash a cada chamada",
+    "atualizarVersao": "só por decisão do Lucas, com nova aquisição oficial, manifesto e nova homologação"
   }
 }

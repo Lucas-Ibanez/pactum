@@ -1,5 +1,7 @@
 # Operação local e passagem
 
+**agy e cotas (ARQ-04, 01/12/2026):** abra o agy sempre por `./ferramentas/setup/agy.ps1` (por exemplo, `./ferramentas/setup/agy.ps1 models` ou a interface para ver as cotas). O launcher confere o hash, desliga a autoatualização com `AGY_CLI_DISABLE_AUTO_UPDATE=1` e avisa se o binário mudou. Abrir o agy de outro jeito pode atualizá-lo e invalidar a homologação. Se `executar.mjs` acusar "autoatualização detectada", restaure o binário fixado (o updater o deixa como `agy.exe.<n>.old`). Só o orquestrador usa a assinatura Claude; os outros papéis, inclusive os Claude, consomem o grupo "Claude and GPT models" ou "Gemini models" da conta Google.
+
 **Atualização do setup:** Node 26.13.1 e agy 1.5.20 agora têm binários locais fixados, sem alterar o sistema. Use `./ferramentas/setup/npm.ps1` para os comandos npm e consulte [desbloqueio-setup.md](desbloqueio-setup.md). Os parágrafos de ambiente 24.21.0/agy ausente abaixo registram a instalação inicial; o relatório inicial foi preservado. A operação autenticada dos modelos segue bloqueada até homologação própria.
 
 Ambiente observado: Windows, PowerShell, Node 24.21.0, npm 11.19.0, Python 3.13.9. Versões diretas e metadados npm estão em package.json, package-lock.json e orquestracao/execucoes/BOOT-ambiente.json. O npm foi usado sem --force/--legacy-peer-deps, sem atualizações globais, sem CDN.
