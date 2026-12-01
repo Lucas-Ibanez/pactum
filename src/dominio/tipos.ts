@@ -75,7 +75,7 @@ export type UnidadeVolume = 'm3';
 /** Moeda nominal das contas do cenário; Fonte: dados/canonico/cenario.json (money_basis) e docs/roteiro-v2.md §2. */
 export type MoedaCenario = 'USD';
 
-/** Base monetária constante do cenário; Fonte: dados/canonico/dados/economia_tres_anos.csv (money_basis) e dados/canonico/cenario.json (money_basis). */
+/** Base monetária constante do cenário; Fonte: dados/canonico/dados/economia_tres_anos.csv (coluna money_basis; em dados/canonico/cenario.json o campo money_basis é texto livre). */
 export type BaseMonetaria = 'constant_2026';
 
 /** Identificadores canônicos dos atores na ordem do pacote; Fonte: dados/canonico/cenario.json (actors) e dados/canonico/dados/atores.csv. */
@@ -185,14 +185,14 @@ export type ChaveMonetaria =
 /** Competência mensal no formato AAAA-MM (ex.: 2035-11); Fonte: dados/canonico/dados/obrigacoes_resumo.json (W1.mes) e docs/mapeamento-dados.md. */
 export type CompetenciaMensal = string;
 
-/** Instante narrativo do evento no cenário (agora do caso, sem relógio real); Fonte: dados/canonico/eventos.json (recorded_at) e docs/stack-v2.md §6.2. */
-export type InstanteEvento = Instante;
+/** Instante narrativo do evento no cenário (agora do caso, sem relógio real), distinto em compilação por marca de tipo; Fonte: dados/canonico/eventos.json (recorded_at) e docs/stack-v2.md §6.2. Nota: nas fontes de eventos só existe o campo recorded_at, compartilhado com o instante de conhecimento (docs/mapeamento-dados.md). */
+export type InstanteEvento = Instante & { readonly __tempo: 'evento' };
 
-/** Instante em que o fato passa a ser conhecido no replay; Fonte: src/dominio/tipos.ts (Evento.conhecidoEm), docs/stack-v2.md §6.2 e docs/roteiro-v2.md §7. */
-export type InstanteConhecimento = Instante;
+/** Instante em que o fato passa a ser conhecido no replay, distinto em compilação por marca de tipo; Fonte: src/dominio/tipos.ts (Evento.conhecidoEm), docs/stack-v2.md §6.2 e docs/roteiro-v2.md §7. Nota: nos eventos canônicos só existe recorded_at, mapeado para Evento.conhecidoEm (docs/mapeamento-dados.md). */
+export type InstanteConhecimento = Instante & { readonly __tempo: 'conhecimento' };
 
-/** Instante de disponibilidade de documento ou leitura para filtro temporal; Fonte: dados/canonico/documentos_manifesto.json (available_at), dados/canonico/dados/leituras_completas.csv (available_at) e docs/stack-v2.md §6.2–6.3. */
-export type InstanteDisponibilidade = Instante;
+/** Instante de disponibilidade de documento ou leitura para filtro temporal, distinto em compilação por marca de tipo; Fonte: dados/canonico/documentos_manifesto.json (available_at), dados/canonico/dados/leituras_completas.csv (available_at) e docs/stack-v2.md §6.2–6.3. */
+export type InstanteDisponibilidade = Instante & { readonly __tempo: 'disponibilidade' };
 
 /** Intervalo semiaberto de dias civis [inicioInclusivo; fimExclusivo) em America/New_York; Fonte: dados/canonico/cenario.json (alert) e docs/stack-v2.md §7.1. */
 export interface IntervaloDiasCivis {
@@ -200,7 +200,7 @@ export interface IntervaloDiasCivis {
   fimExclusivo: DiaCivil;
 }
 
-/** Separação explícita das dimensões de tempo do domínio, sem relógio real; Fonte: docs/stack-v2.md §6.2, docs/roteiro-v2.md §7 e dados/canonico/guia_de_dados.md (Tempos). */
+/** Separação explícita das dimensões de tempo do domínio, sem relógio real; Fonte: docs/stack-v2.md §6.2, docs/roteiro-v2.md §7 e dados/canonico/guia_de_dados.md (Tempos). Nota: emissão e registro no sistema não são campos estruturados nas fontes de eventos/leituras, e eventos.json só possui recorded_at. */
 export interface DimensoesTempo {
   instanteEvento: InstanteEvento;
   conhecidoEm: InstanteConhecimento;
@@ -217,8 +217,8 @@ export interface CursorReplay {
   agora: InstanteEvento;
 }
 
-/** Resultado da verificação de disponibilidade antes da seleção de evidência; Fonte: docs/stack-v2.md §6.3 e docs/roteiro-v2.md §6.2, §20.1 item 2. */
-export type SituacaoVisibilidade = 'disponivel' | 'indisponivel_no_instante';
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §6.3 e docs/roteiro-v2.md §6.2, §20.1 item 2. */
+export type SituacaoVisibilidadeProposta = 'disponivel' | 'indisponivel_no_instante';
 
 /** Quantia monetária em centavos inteiros com moeda e base declaradas; Fonte: docs/stack-v2.md §2.3, §6.1 e dados/canonico/dados/economia_tres_anos.csv (money_basis). */
 export interface ValorMonetario {
@@ -233,16 +233,16 @@ export interface MedidaVolume {
   unidade: UnidadeVolume;
 }
 
-/** Motivo de ausência de dado, distinguindo indisponibilidade temporal de não fornecimento; Fonte: docs/stack-v2.md §6.3, §7.1 e dados/canonico/guia_de_dados.md (Leituras). */
-export type MotivoAusencia = 'nao_disponivel_no_instante' | 'nao_fornecido';
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §6.3, §7.1 e dados/canonico/guia_de_dados.md (Leituras). */
+export type MotivoAusenciaProposto = 'nao_disponivel_no_instante' | 'nao_fornecido';
 
-/** Representação explícita de valor ausente, jamais equivalente a zero; Fonte: docs/stack-v2.md §6.1, §7.1 e docs/roteiro-v2.md §6.2, §6.4. */
+/** Representação explícita de valor ausente, jamais equivalente a zero (discriminador estrutural 'ausente' proposto); Fonte: docs/stack-v2.md §6.1, §7.1 e docs/roteiro-v2.md §6.2, §6.4. */
 export interface ValorAusente {
   estado: 'ausente';
-  motivo: MotivoAusencia;
+  motivo: MotivoAusenciaProposto;
 }
 
-/** Volume diário presente com unidade em m³ inteiros (distinto de ausência); Fonte: dados/canonico/dados/leituras_completas.csv e docs/stack-v2.md §2.3, §6.1. */
+/** Volume de água presente em m³ inteiros com unidade explícita (distinto de ausência; discriminador estrutural 'presente' proposto); Fonte: dados/canonico/dados/leituras_completas.csv e docs/stack-v2.md §2.3, §6.1. */
 export interface VolumePresente {
   estado: 'presente';
   valor: M3;
@@ -252,10 +252,13 @@ export interface VolumePresente {
 /** Volume diário discriminado entre medição presente e ausência explícita (nunca imputar zero); Fonte: docs/stack-v2.md §6.1, §7.1, docs/roteiro-v2.md §6.2, §20.1 item 2 e dados/canonico/guia_de_dados.md (Leituras). */
 export type VolumeDiario = VolumePresente | ValorAusente;
 
-/** Grandeza observável que separa presença de ausência explícita sem usar zero como sentinela; Fonte: docs/stack-v2.md §6.1, §7.1 e dados/canonico/guia_de_dados.md (Leituras). */
+/** Volume total de um bloco hídrico (normal ou alerta) discriminado entre volume completo presente e ausência explícita (nunca imputar zero); Fonte: docs/stack-v2.md §6.1, §7.1 e docs/roteiro-v2.md §5.3, §6.1, §6.4. */
+export type VolumeBlocoAgua = VolumePresente | ValorAusente;
+
+/** Grandeza observável que separa presença de ausência explícita sem usar zero como sentinela (discriminador estrutural 'presente' proposto); Fonte: docs/stack-v2.md §6.1, §7.1 e dados/canonico/guia_de_dados.md (Leituras). */
 export type MedicaoObservavel<T> = { estado: 'presente'; valor: T } | ValorAusente;
 
-/** Total mensal de água distinguindo total desconhecido (apenas soma observada) de mês completo; Fonte: docs/stack-v2.md §7.1, §13.1 item 2 e docs/roteiro-v2.md §6.2, §20.1 item 2. */
+/** Total mensal de água distinguindo total desconhecido (apenas soma observada) de mês completo (discriminadores 'desconhecido' de docs/stack-v2.md §13.1 item 2 e 'completo' proposto); Fonte: docs/stack-v2.md §7.1, §13.1 item 2 e docs/roteiro-v2.md §6.2, §20.1 item 2. */
 export type TotalMensalAgua =
   | {
       estado: 'desconhecido';
@@ -272,17 +275,28 @@ export type TotalMensalAgua =
       diasEsperados: number;
     };
 
-/** Blocos de apuração hídrica mantidos separados e sem compensação; Fonte: docs/stack-v2.md §7.1 e docs/roteiro-v2.md §5.3, §6.1. */
-export type BlocoAgua = 'normal' | 'alerta';
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.1, docs/roteiro-v2.md §5.3, §6.1 e dados/canonico/dados/obrigacoes_resumo.json (W1). */
+export type BlocoAguaProposto = 'normal' | 'alerta';
 
-/** Boletim operacional que define o intervalo de alerta de W1; Fonte: dados/canonico/cenario.json (alert), docs/stack-v2.md §7.1 e docs/roteiro-v2.md §5.3, §13. */
-export interface BoletimAlerta {
-  inicioInclusivo: DiaCivil;
-  fimExclusivo: DiaCivil;
-  documentoFonte: DocumentoId;
-  base: 'express_synthetic_contract';
-  comprovado: boolean;
-}
+/** Base contratual canônica do boletim de alerta no cenário adotado; Fonte: dados/canonico/cenario.json (alert.basis). */
+export type BaseBoletimAlertaCanonica = 'express_synthetic_contract';
+
+/** Boletim operacional que define o intervalo de alerta de W1, não restringindo base a um único literal quando comprovado for false; Fonte: dados/canonico/cenario.json (alert), docs/stack-v2.md §7.1 e docs/roteiro-v2.md §5.3, §13. */
+export type BoletimAlerta =
+  | {
+      inicioInclusivo: DiaCivil;
+      fimExclusivo: DiaCivil;
+      documentoFonte: DocumentoId;
+      base: BaseBoletimAlertaCanonica;
+      comprovado: true;
+    }
+  | {
+      inicioInclusivo: DiaCivil;
+      fimExclusivo: DiaCivil;
+      documentoFonte: DocumentoId | null;
+      base: string | null;
+      comprovado: false;
+    };
 
 /** Parâmetros contratuais declarativos da obrigação de água W1 (sem fórmulas); Fonte: dados/canonico/dados/obrigacoes_resumo.json (W1) e docs/roteiro-v2.md §5.3, §6.4. */
 export interface RegraAgua {
@@ -296,12 +310,12 @@ export interface RegraAgua {
   envelopePercentualPontos: number;
 }
 
-/** Eixo independente de cobertura da evidência hídrica; Fonte: docs/stack-v2.md §7.1, §7.4 e docs/roteiro-v2.md §6.4. */
-export type EstadoCoberturaEvidencia = 'completa' | 'parcial' | 'ausente';
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.1, §7.4 e docs/roteiro-v2.md §6.4. */
+export type EstadoCoberturaEvidenciaProposto = 'completa' | 'parcial' | 'ausente';
 
 /** Contagem de dias esperados, conhecidos e ausentes em um período ou bloco; Fonte: docs/stack-v2.md §7.1, §7.4 e docs/roteiro-v2.md §6.2, §6.4. */
 export interface CoberturaEvidencia {
-  estado: EstadoCoberturaEvidencia;
+  estado: EstadoCoberturaEvidenciaProposto;
   diasEsperados: number;
   diasConhecidos: number;
   diasAusentes: readonly DiaCivil[];
@@ -311,7 +325,7 @@ export interface CoberturaEvidencia {
 export interface LeituraDiariaFiltrada {
   dia: DiaCivil;
   ponto: PontoMedicao;
-  bloco: BlocoAgua;
+  bloco: BlocoAguaProposto;
   volume: VolumeDiario;
   leituraId: string | null;
   documento: DocumentoId | null;
@@ -321,33 +335,24 @@ export interface LeituraDiariaFiltrada {
 /** Códigos canônicos de classificação hídrica presentes nos dados do cenário; Fonte: dados/canonico/guia_de_dados.md (Estados que não significam encerramento) e dados/canonico/dados/eventos_consolidados.csv (water_alert_status). */
 export type StatusAguaCanonico = 'within_rule' | 'above_rule' | 'insufficient_evidence';
 
-/** Classificação completa do bloco de água incluindo achado limitado, inconclusivo e aplicabilidade pendente; Fonte: docs/stack-v2.md §7.1, §13.2 e docs/roteiro-v2.md §6.4, §13. */
-export type ClassificacaoBlocoAgua =
-  | StatusAguaCanonico
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.1, §13.2 e docs/roteiro-v2.md §6.4, §13 (acima — achado limitado, inconclusivo e aplicabilidade pendente). */
+export type ClassificacaoBlocoAguaProposta =
   | 'above_rule_limited'
   | 'inconclusive'
   | 'applicability_pending';
 
-/** Termos inteiros da comparação de faixa ±2% por multiplicação cruzada sem divisão prematura; Fonte: docs/stack-v2.md §2.3, §7.1 e docs/roteiro-v2.md §6.4. */
-export interface ComparacaoFaixaInteira {
-  escalaBase: 100;
-  fatorInferior: number;
-  fatorSuperior: number;
-  volumeEscaladoInferior: number;
-  volumeEscaladoSuperior: number;
-  orcamentoEscalado: number;
-}
+/** Composição da classificação de bloco hídrico separando a parte canônica (StatusAguaCanonico) da parte proposta (ClassificacaoBlocoAguaProposta); Fonte: dados/canonico/guia_de_dados.md, docs/stack-v2.md §7.1, §13.2 e docs/roteiro-v2.md §6.4, §13. */
+export type ClassificacaoBlocoAgua = StatusAguaCanonico | ClassificacaoBlocoAguaProposta;
 
-/** Resultado delimitado de um bloco hídrico (normal ou alerta), com cobertura e classificação separadas; Fonte: docs/stack-v2.md §7.1, §7.4 e docs/roteiro-v2.md §5.3, §6.1, §6.4. */
+/** Resultado delimitado de um bloco hídrico (normal ou alerta), com cobertura e classificação separadas e sem fórmulas; Fonte: docs/stack-v2.md §7.1, §7.4 e docs/roteiro-v2.md §5.3, §6.1, §6.4. */
 export interface ApuracaoBlocoAgua {
-  bloco: BlocoAgua;
+  bloco: BlocoAguaProposto;
   unidade: UnidadeVolume;
   cobertura: CoberturaEvidencia;
   volumeObservado: M3;
-  volumeCompleto: VolumeDiario;
+  volumeCompleto: VolumeBlocoAgua;
   orcamento: M3;
   excessoNominal: MedicaoObservavel<M3>;
-  comparacaoFaixa: ComparacaoFaixaInteira;
   classificacao: ClassificacaoBlocoAgua;
 }
 
@@ -379,13 +384,13 @@ export type TipoLancamentoFinanceiro =
 export type ChaveIdempotenciaFinanceira =
   `${EscopoFinanceiro}:${string}:${TipoLancamentoFinanceiro}`;
 
-/** Resultado de verificação de idempotência ao processar marco financeiro; Fonte: docs/stack-v2.md §7.2, §13.2. */
-export type ResultadoIdempotencia =
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.2, §13.2. */
+export type ResultadoIdempotenciaProposto =
   | 'aplicado'
   | 'duplicado_mesmo_conteudo'
   | 'divergencia_abre_pendencia';
 
-/** Marco financeiro normalizado em centavos inteiros com referência e chave composta; Fonte: docs/stack-v2.md §6.1, §7.2 e dados/canonico/dados/lancamentos_consolidados.csv. */
+/** Marco financeiro normalizado em centavos inteiros com referência e chave composta; Fonte: docs/stack-v2.md §6.1, §7.2 e dados/canonico/dados/lancamentos_consolidados.csv. Nota: lancamentos_consolidados.csv só possui recorded_at; disponivelEm corresponde à disponibilidade do documento associado no manifesto. */
 export interface MarcoFinanceiro {
   id: string;
   eventoId: EventoId | EventoAntecedenteId;
@@ -401,7 +406,7 @@ export interface MarcoFinanceiro {
   chaveIdempotencia: ChaveIdempotenciaFinanceira;
 }
 
-/** Marco E13 — honra da garantia informada pelo banco (baixa garantia e abre conciliação, sem crédito confirmado); Fonte: dados/canonico/eventos.json (E13), dados/canonico/dados/lancamentos_consolidados.csv (FIN-04), dados/canonico/acoes_e_evidencias.md (E13) e docs/stack-v2.md §7.2. */
+/** Marco E13 — honra da garantia informada pelo banco (baixa garantia e abre conciliação, sem crédito confirmado); Fonte: dados/canonico/eventos.json (E13, recorded_at), dados/canonico/dados/lancamentos_consolidados.csv (FIN-04, recorded_at), dados/canonico/acoes_e_evidencias.md (E13) e docs/stack-v2.md §7.2. */
 export interface MarcoHonraGarantiaE13 {
   eventoId: 'E13';
   ator: 'bank';
@@ -414,7 +419,7 @@ export interface MarcoHonraGarantiaE13 {
   conhecidoEm: InstanteEvento;
 }
 
-/** Marco E13B — confirmação de crédito pela beneficiária Fundação (encerra conciliação sem baixar garantia novamente); Fonte: dados/canonico/eventos.json (E13B), dados/canonico/dados/lancamentos_consolidados.csv (FIN-05), dados/canonico/acoes_e_evidencias.md (E13B) e docs/stack-v2.md §7.2. */
+/** Marco E13B — confirmação de crédito pela beneficiária Fundação (encerra conciliação sem baixar garantia novamente); Fonte: dados/canonico/eventos.json (E13B, recorded_at), dados/canonico/dados/lancamentos_consolidados.csv (FIN-05, recorded_at), dados/canonico/acoes_e_evidencias.md (E13B) e docs/stack-v2.md §7.2. */
 export interface MarcoCreditoConfirmadoE13B {
   eventoId: 'E13B';
   ator: 'foundation';
@@ -437,8 +442,8 @@ export interface PreCondicoesPedidoGarantia {
   documentosBaseDisponiveis: boolean;
 }
 
-/** Estado documental do expediente de acionamento da garantia, incluindo recusa bancária; Fonte: docs/stack-v2.md §7.2, §13.2 e docs/roteiro-v2.md §9, §13. */
-export type SituacaoDocumentalPedido =
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.2, §13.2 e docs/roteiro-v2.md §9, §13. */
+export type SituacaoDocumentalPedidoProposta =
   | 'sem_pedido'
   | 'autorizado_aguardando_exame'
   | 'aceito_sem_pagamento'
@@ -457,33 +462,46 @@ export interface EstadoFinanceiro {
   controleInternoInstrumentoCentavos: Centavos;
   exposicaoNovoPedidoCentavos: Centavos;
   recomposicaoNecessariaCentavos: Centavos;
-  situacaoPedido: SituacaoDocumentalPedido;
+  situacaoPedido: SituacaoDocumentalPedidoProposta;
   pendenciasConciliacao: readonly string[];
 }
 
-/** Regra de calendário fictício do acordo (segunda a sexta, sem feriados nos intervalos usados); Fonte: docs/stack-v2.md §7.3 e dados/canonico/dados/obrigacoes_resumo.json (calendario). */
-export type RegraCalendarioFicticio = 'segunda_a_sexta_sem_feriados';
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.3 e dados/canonico/dados/obrigacoes_resumo.json (calendario). */
+export type RegraCalendarioFicticioProposta = 'segunda_a_sexta_sem_feriados';
 
-/** Prazos contratuais com vencimento às 17h em America/New_York; Fonte: docs/stack-v2.md §7.3, docs/roteiro-v2.md §5.1–5.2, §7 e dados/canonico/dados/obrigacoes_resumo.json (F1, G1). */
-export type TipoPrazo =
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.3, docs/roteiro-v2.md §5.1–5.2, §7 e dados/canonico/dados/obrigacoes_resumo.json (F1, G1). */
+export type TipoPrazoProposto =
   | 'vencimento_aporte'
   | 'cura_financeira'
   | 'entrega_plano_corretivo'
   | 'recomposicao_garantia';
 
-/** Situação de um prazo avaliado contra o instante do evento (início do dia não é atraso); Fonte: docs/stack-v2.md §7.3, §13.1 item 10 e docs/roteiro-v2.md §5.2, §9, §20.1 item 10. */
-export type SituacaoPrazo =
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.3, §13.1 item 10 e docs/roteiro-v2.md §5.2, §9, §20.1 item 10. */
+export type SituacaoPrazoProposta =
   | 'nao_iniciado'
   | 'no_prazo'
   | 'vencido'
   | 'cumprido_no_prazo'
   | 'encerrado_sem_cumprimento';
 
-/** Definição declarativa de prazo em dias úteis civis vencendo às 17h locais; Fonte: docs/stack-v2.md §7.3 e dados/canonico/dados/obrigacoes_resumo.json (F1, G1, calendario). */
-export interface DefinicaoPrazo {
-  tipo: TipoPrazo;
+/** Definição declarativa de prazo por data civil fixa vencendo às 17h locais (ex.: vencimento do aporte F1); Fonte: dados/canonico/dados/obrigacoes_resumo.json (F1.vencimento) e docs/roteiro-v2.md §5.1. */
+export interface DefinicaoPrazoDataFixa {
+  tipo: TipoPrazoProposto;
   obrigacao: ObrigacaoId;
-  calendario: RegraCalendarioFicticio;
+  fuso: FusoOperacional;
+  venceEmDiaCivil: DiaCivil;
+  horaLimiteLocal: '17:00:00';
+  venceEm: Instante;
+  calendario?: never;
+  inicioContagemDiaCivil?: never;
+  diasUteis?: never;
+}
+
+/** Definição declarativa de prazo por contagem em dias úteis civis vencendo às 17h locais (cura, plano corretivo e recomposição); Fonte: docs/stack-v2.md §7.3 e dados/canonico/dados/obrigacoes_resumo.json (F1, G1, calendario). */
+export interface DefinicaoPrazoDiasUteis {
+  tipo: TipoPrazoProposto;
+  obrigacao: ObrigacaoId;
+  calendario: RegraCalendarioFicticioProposta;
   fuso: FusoOperacional;
   inicioContagemDiaCivil: DiaCivil;
   diasUteis: number;
@@ -492,11 +510,14 @@ export interface DefinicaoPrazo {
   venceEm: Instante;
 }
 
+/** Definição declarativa de prazo contratual, aceitando prazo por data fixa (vencimento do aporte F1) além de contagem em dias úteis; Fonte: docs/stack-v2.md §7.3, docs/roteiro-v2.md §5.1–5.2 e dados/canonico/dados/obrigacoes_resumo.json (F1, G1, calendario). */
+export type DefinicaoPrazo = DefinicaoPrazoDataFixa | DefinicaoPrazoDiasUteis;
+
 /** Avaliação de prazo ancorada no instante do evento do cenário, sem relógio real; Fonte: docs/stack-v2.md §6.2, §7.3. */
 export interface AvaliacaoPrazo {
   definicao: DefinicaoPrazo;
   avaliadoEm: InstanteEvento;
-  situacao: SituacaoPrazo;
+  situacao: SituacaoPrazoProposta;
 }
 
 /** Eixo de procedimento hídrico preservando os literais canônicos na ordem do cenário; Fonte: dados/canonico/dados/eventos_consolidados.csv (water_procedure) e docs/stack-v2.md §7.4. */
@@ -509,26 +530,26 @@ export type ProcedimentoHidricoCanonico =
   | 'plan_submitted'
   | 'implementation_pending';
 
-/** Eixo documental do plano corretivo, separado do achado técnico; Fonte: docs/stack-v2.md §7.4 e docs/roteiro-v2.md §7, §10, §20.1 item 9. */
-export type SituacaoPlanoCorretivo =
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.4 e docs/roteiro-v2.md §7, §10, §20.1 item 9. */
+export type SituacaoPlanoCorretivoProposta =
   | 'nao_solicitado'
   | 'solicitado'
   | 'apresentado'
   | 'recebido_em_acompanhamento';
 
-/** Eixo de eficácia do plano corretivo (entrega não comprova remediação); Fonte: docs/roteiro-v2.md §10, §20.1 item 9 e dados/canonico/dados/obrigacoes_resumo.json (W1.plano). */
-export type EficaciaPlanoCorretivo = 'nao_examinada' | 'pendente_proxima_evidencia';
+/** código proposto; não consta das fontes; conceito em docs/roteiro-v2.md §10, §20.1 item 9 e dados/canonico/dados/obrigacoes_resumo.json (W1.plano). */
+export type EficaciaPlanoCorretivoProposta = 'nao_examinada' | 'pendente_proxima_evidencia';
 
 /** Estado consolidado do eixo de plano corretivo; Fonte: docs/stack-v2.md §7.4 e dados/canonico/dados/obrigacoes_resumo.json (W1.plano). */
 export interface EstadoPlanoCorretivo {
-  situacao: SituacaoPlanoCorretivo;
-  eficacia: EficaciaPlanoCorretivo;
+  situacao: SituacaoPlanoCorretivoProposta;
+  eficacia: EficaciaPlanoCorretivoProposta;
   prazoEntrega: AvaliacaoPrazo | null;
   proximaEvidenciaPrevista: DiaCivil | null;
 }
 
-/** Consequências hídricas permitidas no cenário, excluindo multa, dano causal ou fechamento; Fonte: docs/stack-v2.md §7.4, §13.1 item 6 e docs/roteiro-v2.md §5.3, §20.1 item 6. */
-export type ConsequenciaHidricaPermitida =
+/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.4, §13.1 item 6 e docs/roteiro-v2.md §5.3, §20.1 item 6. */
+export type ConsequenciaHidricaPermitidaProposta =
   | 'nenhuma_antes_da_comunicacao'
   | 'comunicacao_e_direito_de_contestacao'
   | 'revisao_tecnica_em_curso'
@@ -538,14 +559,14 @@ export type ConsequenciaHidricaPermitida =
 /** Códigos canônicos do eixo de transição/continuidade; Fonte: dados/canonico/dados/eventos_consolidados.csv (transition) e docs/stack-v2.md §7.4. */
 export type EstadoTransicaoCanonico = 'not_announced' | 'conditions_not_attested';
 
-/** Pendências contratuais abertas na venda anunciada; Fonte: dados/canonico/acoes_e_evidencias.md (E14) e docs/roteiro-v2.md §4.1 (S5), §10. */
-export type PendenciaContinuidade =
+/** código proposto; não consta das fontes; conceito em dados/canonico/acoes_e_evidencias.md (E14) e docs/roteiro-v2.md §4.1 (S5), §10. */
+export type PendenciaContinuidadeProposta =
   | 'assuncao_contratual'
   | 'consentimentos'
   | 'acessos_operacionais'
   | 'recomposicao_garantia';
 
-/** Marco E14 — anúncio de intenção de venda sem transferência automática da dívida; Fonte: dados/canonico/eventos.json (E14), dados/canonico/acoes_e_evidencias.md (E14) e dados/canonico/dados/obrigacoes_resumo.json (T1). */
+/** Marco E14 — anúncio de intenção de venda sem transferência automática da dívida; Fonte: dados/canonico/eventos.json (E14, recorded_at), dados/canonico/acoes_e_evidencias.md (E14) e dados/canonico/dados/obrigacoes_resumo.json (T1). */
 export interface MarcoVendaAnunciadaE14 {
   eventoId: 'E14';
   ator: 'owner';
@@ -562,18 +583,5 @@ export interface EstadoContinuidade {
   devedorVigente: AtorId;
   compradorPretendido: AtorId | null;
   assuncaoConcluida: boolean;
-  pendencias: readonly PendenciaContinuidade[];
-}
-
-/** Projeção composta do caso com eixos separados (sem status global único); Fonte: docs/stack-v2.md §5.2, §6.2–6.3, §7.1–7.4 e docs/roteiro-v2.md §10, §20.1. */
-export interface EstadoCasoProjetado {
-  cursor: CursorReplay;
-  documentosDisponiveis: readonly DocumentoId[];
-  agua: EstadoAgua;
-  procedimentoHidrico: ProcedimentoHidricoCanonico;
-  planoCorretivo: EstadoPlanoCorretivo;
-  consequenciaHidrica: ConsequenciaHidricaPermitida;
-  financeiro: EstadoFinanceiro;
-  prazos: readonly AvaliacaoPrazo[];
-  continuidade: EstadoContinuidade;
+  pendencias: readonly PendenciaContinuidadeProposta[];
 }

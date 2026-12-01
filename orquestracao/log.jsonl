@@ -44,3 +44,4 @@
 {"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T01:55:40.151Z","papel":"general-purpose","agentId":"fixture","modelosObservados":[],"transcricaoLida":false}
 {"origem":"setup","id":"BOOT-completo-8fdfe7da-5f88-41c3-8d14-1682c2cbd16c","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"adapter","runId":"T-001-J-4b9c951f-da73-4ef0-9712-7984999023e0","tarefa":"T-001-J","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":177122}
+{"origem":"adapter","runId":"T-001-92274547-a611-4e93-ac28-ccd4547638f6","tarefa":"T-001","papel":"dominio","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":264631}
