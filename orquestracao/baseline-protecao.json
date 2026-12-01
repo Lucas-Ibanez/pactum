@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "ARQ-05 (implementação das predefinições de cotas (predefinição 2 google ativa, equivalente à ARQ-04)) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ARQ-05/evidencias/revisao-baseline-1.json",
+  "origem": "ARQ-05 (troca de predefinição google → gemini) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ARQ-05/predefinicoes/20261201T113846Z-google-para-gemini.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -2134,8 +2134,8 @@
     },
     "orquestracao/perfis/interface.json": {
       "tipo": "arquivo",
-      "bytes": 1234,
-      "sha256": "b4c958fe856a1e5aa7e8725f02198e9ac4e5ff7a80adcfc69c98ee2fa3a4b086"
+      "bytes": 1217,
+      "sha256": "3554d38023c7d1df6b54abe0df5117ff47f34bd1f8e2ee5bf4f8c853b5f94c7d"
     },
     "orquestracao/perfis/juiz-gemini.json": {
       "tipo": "arquivo",
@@ -2154,18 +2154,18 @@
     },
     "orquestracao/perfis/revisor-claude.json": {
       "tipo": "arquivo",
-      "bytes": 958,
-      "sha256": "81798f9e5cad4ac6b34ec723fcfe393812dc0a326f71c3ca6d4d4cedb9cc8367"
+      "bytes": 941,
+      "sha256": "1a8c6c3ec916480f470a1eea6db568f6e645f843bce975bb69cd9451aedc8833"
     },
     "orquestracao/perfis/usabilidade.json": {
       "tipo": "arquivo",
-      "bytes": 1051,
-      "sha256": "221bb95a4491ec5ed468612b11b087393c528573f077d2f7529b0d69f9b77688"
+      "bytes": 1034,
+      "sha256": "d2c259793da7f47725bdaf498755d4b28d527281fb7d748d18568287009254bd"
     },
     "orquestracao/predefinicao.json": {
       "tipo": "arquivo",
-      "bytes": 143,
-      "sha256": "1b8d6f95bf6fb2c5d18e90ba6fd7ba86e44a3896f2cd93eb314ecefcd0e78d97"
+      "bytes": 225,
+      "sha256": "447008dbca7e3313bceb6261704749dfc89c20971f3ca09913f91623b9813f0c"
     },
     "orquestracao/preparacao-skills/README.md": {
       "tipo": "arquivo",
