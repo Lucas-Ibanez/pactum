@@ -1,0 +1,70 @@
+{
+  "id": "T-020-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "src/dominio/economia.ts",
+    "src/gerado/economia.ts",
+    "src/gerado/manifesto-build.json",
+    "testes/economia.oraculo.test.ts",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "dados/canonico/dados/sensibilidades.csv",
+    "dados/canonico/dados/economia_tres_anos.csv",
+    "dados/canonico/documentos/D18.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "orquestracao/tarefas/T-019.json",
+    "orquestracao/tarefas/T-020.json",
+    "orquestracao/tarefas/T-020.md"
+  ],
+  "anexos": [
+    "orquestracao/execucoes/T-020/diff-completo.patch",
+    "orquestracao/execucoes/T-020/portao.md",
+    "orquestracao/execucoes/T-019/vermelho.md",
+    "orquestracao/execucoes/T-019-R-9d927c27-7d3c-4c50-980b-aa8e759fc9ff/resposta.md",
+    "orquestracao/execucoes/T-020-R-e042bce3-a53c-4341-b7e5-7e71fe5100bc/resposta.md"
+  ],
+  "instrucoes": "Julgue de forma independente, em conjunto, o oráculo da economia T-019 (testes/economia.oraculo.test.ts, commit 0002740) e o motor T-020 (src/dominio/economia.ts e a mudança em ferramentas/compilar_dados.ts, commit 1f19ff9 da branch tarefa/T-020, que parte da tarefa/T-019). Você não lê ferramentas/: o compilador está no anexo diff-completo.patch (diff do T-020 contra a tarefa/T-019, com os dois arquivos gerados pelo orquestrador). Contratos: orquestracao/tarefas/T-019.json e T-020.json; interface: Parte A de orquestracao/tarefas/API-ECONOMIA.md. Predefinição de cotas 1 (ARQ-05): oráculo, motor, revisões e este julgamento usam Gemini 4 Neon, sem verificador de outro provedor, por decisão do Lucas; confira por conta própria e não aceite os pareceres sem verificação. Anexos: portão C1 (portao.md: BOOT-completo-2b9568f9, commit 1f19ff9, código 0, 14 passos, Vitest 79/79, e2e 78/78; rodadas anteriores falharam por um teste de foco instável do T-017, escalada E2E-FOCO, e por tempo, sem relação com este candidato), vermelho documentado do oráculo, revisão do oráculo (APROVADO, um achado menor) e revisão do motor (APROVADO, um achado menor sobre precisão acima de 2^52 centavos). Questões centrais: (1) o verde vem do motor cumprindo a API, e não de testes fracos ou alterados: o oráculo não aparece no diff do T-020, e nenhuma asserção passaria com um motor errado; (2) a Parte A é cumprida à letra: tipos, por ano, totais sem desconto, equivalente anual sem e com desconto (implantação no instante zero, recorrência no fim de cada ano), arredondamento meio centavo para cima só nos valores de divisão, economia recorrente, percentual e economiaDoCaso com os dez cenários na ordem; recalcule à mão base, desconto10 e conjunto_desfavoravel a partir das colunas de entrada; (3) os números do oráculo coincidem com o roteiro §11 e §18.2 e com as colunas de resultado de sensibilidades.csv e economia_tres_anos.csv e com o D18 (que o motor não lê); a tolerância de ±5 centavos existe só no desconto10; (4) o compilador leva ao gerado só colunas de entrada, não usa as colunas de resultado, confere a consistência de economia_tres_anos.csv com o cenário base, falha em parâmetro ausente e cobre o --verificar; nenhuma outra saída gerada muda além do registro das duas entradas no manifesto de build; (5) domínio puro e determinístico, centavos inteiros, sem any nem dependência nova; (6) independência: o motor não teve acesso ao roteiro nem aos testes (leitura do contrato T-020) e o oráculo usa só a interface pública; (7) os achados dos pareceres procedem e não são bloqueantes. Avalie C1 a C5 do T-020 e, no resumo, a validade do T-019 (C1 a C5 dele). Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e trecho.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato 1f19ff9 com o oráculo T-019 presente e inalterado (anexo portao.md)"
+    },
+    {
+      "id": "C2",
+      "esperado": "API-ECONOMIA Parte A exata, cumprida pelo motor e exigida pelo oráculo"
+    },
+    {
+      "id": "C3",
+      "esperado": "src/gerado/economia.ts só com parâmetros de entrada; nenhuma coluna de resultado lida; consistência de entrada conferida"
+    },
+    {
+      "id": "C4",
+      "esperado": "domínio puro e determinístico, em centavos inteiros"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente src/dominio/economia.ts e ferramentas/compilar_dados.ts alterados pelo papel; oráculo intacto desde o vermelho; independência preservada"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo a Parte A.' (cadeia T-019 + T-020)."
+  },
+  "cadeia": {
+    "candidato": "1f19ff9 (tarefa/T-020)",
+    "revisoes": "T-019-R-9d927c27 (APROVADO) e T-020-R-e042bce3 (APROVADO)",
+    "aprovacaoR3": "Lucas, em conjunto, sobre o diff exato",
+    "integracao": "Lucas"
+  }
+}
