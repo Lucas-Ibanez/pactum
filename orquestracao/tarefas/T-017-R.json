@@ -23,17 +23,19 @@
   "comandos": [],
   "artefatos": [],
   "anexos": [
+    "orquestracao/execucoes/T-017/diff-ciclo1.patch",
     "orquestracao/execucoes/T-017/vermelho.md",
-    "orquestracao/execucoes/T-017-6e0b35ec-0171-4cd2-a1d4-c8320ebb792d/resposta.md"
+    "orquestracao/execucoes/T-017-R-1392b188-a8fd-48b0-a592-80aacd3ccd3e/resposta.md",
+    "orquestracao/execucoes/T-017-0ea386f5-c14a-4528-a19e-d3c57c853d7e/resposta.md"
   ],
-  "ciclos": 0,
+  "ciclos": 1,
   "replanejamentos": 0,
-  "instrucoes": "Revise de forma independente e2e/evidencias.spec.ts (novo) no commit 9660e76 da branch tarefa/T-017. Contrato: orquestracao/tarefas/T-017.json; contrato sob teste: Parte B de orquestracao/tarefas/API-EVIDENCIAS.md, com a API-JORNADA ainda valendo. A interface T-018 ainda não existe: o C1 é o vermelho documentado em vermelho.md (Playwright à parte: 27 falhas esperadas, 57 aprovados; o portão estourou o limite de 180 s do passo e2e, bloqueio de infraestrutura registrado à parte). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira cada asserção contra o contrato e os dados canônicos. Confira: (1) fidelidade à Parte B: lista por passo (documentos do evento na ordem do campo documents, filtrados por available_documents, referência, título do manifesto, Disponível desde, botões Abrir <ID> — <título>, ausência nas etapas 1 e 7), visor (título, Emissor, Disponível desde, Versão do cenário com os 12 primeiros caracteres do sha256, selo Documento sintético, texto canônico, Fechar documento, Escape e retorno de foco, fechamento em troca de passo, teclado bloqueado), vazamento no DOM e na rede, ausência de rolagem, axe e alvos; sem exigir o que o contrato não define e sem afrouxar o que ele define; (2) derivação correta a partir de dados/canonico (confira por amostra E00, E01 com o D07, E13 com o D16 e E13B com o D22); (3) as interpretações declaradas pelo autor no anexo resposta.md (Emissor aceitando o código issuer ou o nome legível do mesmo ator; estados de carregamento e erro não forçados) são leituras razoáveis ou lacunas; (4) o teste de rede não depende de nomes de arquivo com hash e não daria falso positivo nem falso negativo com o carregamento sob demanda do Vite; (5) custo de tempo: aponte testes que repetem trabalho desnecessário (por exemplo, abrir os 23 documentos em mais de um teste por viewport), porque a suíte já passa do limite de tempo do portão; sugira como manter a cobertura com menos repetição; (6) TypeScript e Playwright estritos, sem dependências novas, seletores só do contrato, jornada.spec.ts e bootstrap.spec.ts intactos. Avalie C1 a C5 do T-017. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "instrucoes": "Revisão do ciclo de correção 1 do T-017: candidato cd7449b da branch tarefa/T-017 (diff só do ciclo em diff-ciclo1.patch; o arquivo inteiro e2e/evidencias.spec.ts está no workspace). A sua revisão anterior (anexo T-017-R-1392b188…/resposta.md) deu PRONTO_FRACO com três achados importantes (repetição, estados de carregamento e erro sem teste, falso positivo de layout em 1280×720) e menores; a resposta do autor está no outro anexo resposta.md. O limite do passo e2e do portão agora é 600 s (decisão E2E-LIMITE), mas a suíte deve continuar enxuta: caiu de 174 s para 95 s. Vermelho no anexo vermelho.md (21 falhas esperadas, todas por ausência da seção). Predefinição de cotas 1: mesmo modelo do autor. Confira, sem reler o que já estava aprovado: (1) cada achado importante e cada menor foi corrigido de fato; (2) a poda manteve a cobertura de cada regra da Parte B de API-EVIDENCIAS (lista e texto canônico dos 23 documentos uma vez por viewport; amostra explícita para fechamento, foco, troca de passo, teclado, vazamento, rede, axe e alvos); (3) o teste de estados do visor intercepta só a requisição disparada pelo clique, sem depender de nome ou hash, e passaria com uma interface correta; (4) a verificação de layout aceita a rolagem contida que o contrato permite e ainda falha com rolagem do documento ou lista inalcançável; (5) nada mais mudou nem foi afrouxado. Avalie C1 a C5 do T-017 sobre o candidato cd7449b. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
   "criterios": [
     {
       "id": "C1",
       "comando": "npm run portao",
-      "esperado": "vermelho documentado no anexo: falha só nos testes novos (com o bloqueio de tempo do portão registrado à parte)"
+      "esperado": "vermelho documentado no anexo: falha só nos testes novos, todas pela ausência da seção"
     },
     {
       "id": "C2",
@@ -58,7 +60,7 @@
     "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, pode fazer o commit numa branch e disparar o T-016.' (cadeia T-016, T-017 e T-018)."
   },
   "cadeia": {
-    "candidato": "9660e76 (tarefa/T-017)",
+    "candidato": "cd7449b (tarefa/T-017, ciclo 1)",
     "julgamento": "juiz-gemini junto com a interface T-018"
   }
 }
