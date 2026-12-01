@@ -1870,7 +1870,7 @@ index 0000000..0d537ba
 +  };
 +}
 diff --git a/src/estilos/app.css b/src/estilos/app.css
-index dfece9d..bf2810f 100644
+index dfece9d..7fa0877 100644
 --- a/src/estilos/app.css
 +++ b/src/estilos/app.css
 @@ -451,10 +451,489 @@ p {
@@ -2263,7 +2263,7 @@ index dfece9d..bf2810f 100644
 +  font-family:var(--p-font-mono);
 +  font-size: var(--p-type-code-size);
 +  line-height: var(--p-type-code-line);
-+  font-weight: 600;
++  font-weight: var(--p-type-code-weight);
 +  color: var(--p-text);
 +}
 +
@@ -2277,8 +2277,8 @@ index dfece9d..bf2810f 100644
 +  gap: var(--p-space-1);
 +  padding: 2px var(--p-space-2);
 +  border-radius: var(--p-radius-xs);
-+  font-size: var(--p-type-meta-size);
-+  line-height: var(--p-type-meta-line);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
 +  font-weight: 500;
 +}
 +
@@ -2381,7 +2381,7 @@ index dfece9d..bf2810f 100644
    background: var(--p-surface);
    color: var(--p-text);
    border: 1px solid var(--p-control-border);
-@@ -866,6 +1346,20 @@ p {
+@@ -866,6 +1346,12 @@ p {
      justify-content: flex-start;
    }
  
@@ -2391,18 +2391,10 @@ index dfece9d..bf2810f 100644
 +    gap: var(--p-space-6);
 +  }
 +
-+  .coluna-cartoes {
-+    order: 1;
-+  }
-+
-+  .mapa-campus {
-+    order: 2;
-+  }
-+
    .grade-assuntos {
      grid-template-columns: minmax(0, 1fr);
    }
-@@ -905,12 +1399,40 @@ p {
+@@ -905,12 +1391,38 @@ p {
    }
  
    .painel-historia,
@@ -2426,8 +2418,6 @@ index dfece9d..bf2810f 100644
 +  }
 +
 +  .pino-acordo {
-+    font-size: var(--p-type-meta-size);
-+    line-height: var(--p-type-meta-line);
 +    gap: var(--p-space-1);
 +  }
 +
@@ -2444,17 +2434,60 @@ index dfece9d..bf2810f 100644
      grid-template-columns: minmax(0, 1fr);
    }
 diff --git a/src/telas/VisaoGeral.tsx b/src/telas/VisaoGeral.tsx
-index b15a2ac..700fb05 100644
+index b15a2ac..2d2fe17 100644
 --- a/src/telas/VisaoGeral.tsx
 +++ b/src/telas/VisaoGeral.tsx
-@@ -1,4 +1,6 @@
-+import { useCallback, useEffect, useRef, useState } from 'react';
+@@ -1,4 +1,12 @@
++import {
++  useCallback,
++  useEffect,
++  useRef,
++  useState,
++  useSyncExternalStore,
++} from 'react';
  import { FileWarning } from 'lucide-react';
 +import MapaCampus from '../cena/MapaCampus';
  import { textos } from '../textos/pt-BR';
  import Cabecalho from '../ui/Cabecalho';
  import CartaoAcordo from '../ui/CartaoAcordo';
-@@ -29,6 +31,36 @@ export default function VisaoGeral() {
+@@ -8,6 +16,36 @@ import FaixaCapitulos from '../ui/FaixaCapitulos';
+ import { formatarInstante } from '../ui/formatos';
+ import { useReplay } from './useReplay';
+ 
++const MEDIA_DESKTOP = '(min-width: 1024px)';
++
++function lerTelaDesktop(): boolean {
++  if (
++    typeof window === 'undefined' ||
++    typeof window.matchMedia !== 'function'
++  ) {
++    return true;
++  }
++  return window.matchMedia(MEDIA_DESKTOP).matches;
++}
++
++function assinarTelaDesktop(aoAlterar: () => void): () => void {
++  if (
++    typeof window === 'undefined' ||
++    typeof window.matchMedia !== 'function'
++  ) {
++    return () => undefined;
++  }
++  const consulta = window.matchMedia(MEDIA_DESKTOP);
++  consulta.addEventListener('change', aoAlterar);
++  return () => {
++    consulta.removeEventListener('change', aoAlterar);
++  };
++}
++
++function useTelaDesktop(): boolean {
++  return useSyncExternalStore(assinarTelaDesktop, lerTelaDesktop, () => true);
++}
++
+ export default function VisaoGeral() {
+   const {
+     estado,
+@@ -29,8 +67,59 @@ export default function VisaoGeral() {
      focar,
    } = useReplay();
  
@@ -2488,10 +2521,33 @@ index b15a2ac..700fb05 100644
 +    }
 +  }, [acordoAberto]);
 +
++  const ehDesktop = useTelaDesktop();
    const instanteAtual = formatarInstante(eventoAtual.conhecidoEm);
  
++  const blocoMapa = (
++    <MapaCampus
++      key="mapa-campus"
++      projecao={projecao}
++      focoAtual={estado.foco}
++      onFocar={focar}
++      onAbrirAcordo={abrirAcordo}
++    />
++  );
++
++  const blocoCartoes = (
++    <div key="coluna-cartoes" className="coluna-cartoes">
++      <CartoesAssunto
++        projecao={projecao}
++        focoAtual={estado.foco}
++        onFocar={focar}
++      />
++    </div>
++  );
++
    return (
-@@ -97,18 +129,33 @@ export default function VisaoGeral() {
+     <>
+       <Cabecalho instante={projecao.as_of} />
+@@ -97,18 +186,20 @@ export default function VisaoGeral() {
            />
          </section>
  
@@ -2501,20 +2557,7 @@ index b15a2ac..700fb05 100644
 -          onFocar={focar}
 -        />
 +        <div className="bloco-principal-visao">
-+          <MapaCampus
-+            projecao={projecao}
-+            focoAtual={estado.foco}
-+            onFocar={focar}
-+            onAbrirAcordo={abrirAcordo}
-+          />
-+
-+          <div className="coluna-cartoes">
-+            <CartoesAssunto
-+              projecao={projecao}
-+              focoAtual={estado.foco}
-+              onFocar={focar}
-+            />
-+          </div>
++          {ehDesktop ? [blocoMapa, blocoCartoes] : [blocoCartoes, blocoMapa]}
 +        </div>
  
          <FaixaCapitulos
@@ -2544,10 +2587,10 @@ index 8bda724..5fca9c8 100644
          if (window.location.search !== buscaCanonica) {
            window.history.replaceState(
 diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
-index 80f66b0..4c1fde3 100644
+index 80f66b0..31a8463 100644
 --- a/src/textos/pt-BR.ts
 +++ b/src/textos/pt-BR.ts
-@@ -192,6 +192,21 @@ export const textos = {
+@@ -192,6 +192,19 @@ export const textos = {
    falha:
      'Não foi possível carregar o extrato. Feche o detalhe e tente novamente.',
  
@@ -2558,8 +2601,6 @@ index 80f66b0..4c1fde3 100644
 +    mostrarMapa: 'Mostrar mapa do campus',
 +    codigoUm01: 'UM-01',
 +    pinoUm01Separador: ' — janela de alerta: ',
-+    pinoUm01Nome: (rotulo: string): string =>
-+      `UM-01 — janela de alerta: ${rotulo}`,
 +    pinoAcordo: 'Acordo · 2 obrigações',
 +    listaTitulo: 'Pontos do campus',
 +    destacarUm01Lista: 'Destacar UM-01 na lista',
