@@ -1,0 +1,46 @@
+{
+  "id": "T-005-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/dominio/",
+    "src/gerado/",
+    "testes/projecao.oraculo.test.ts",
+    "dados/canonico/",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "orquestracao/tarefas/API-MOTOR.md",
+    "orquestracao/tarefas/T-004.json",
+    "orquestracao/tarefas/T-005.json"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-005/diff-completo.patch",
+    "orquestracao/execucoes/BOOT-completo-5a813b37-b930-4e8a-abc3-781e407abec0.json",
+    "orquestracao/execucoes/T-004/vermelho.md",
+    "orquestracao/execucoes/T-004/revisao-claude.md",
+    "orquestracao/execucoes/T-005/revisao-claude.md",
+    "orquestracao/execucoes/T-005/retorno-ciclo0.md",
+    "orquestracao/execucoes/T-005/retorno-ciclo1.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue de forma independente, em conjunto, o oráculo T-004 (testes/projecao.oraculo.test.ts) e o motor T-005 (src/dominio/projetar.ts, projecao.ts, agua.ts, financeiro.ts, prazos.ts, acréscimos em tipos.ts, e ferramentas/compilar_dados.ts que gera src/gerado/parametros.ts — o compilador não está no workspace, mas todo o seu diff está no anexo diff-completo.patch). Candidato: commit 588b062 da branch tarefa/T-005. Contratos: orquestracao/tarefas/T-004.json e T-005.json; interface: orquestracao/tarefas/API-MOTOR.md (v1 e Esclarecimentos v1.1). Anexos: o diff completo contra a main, a evidência do portão C1 (BOOT-completo-5a813b37…json: commit 588b062, código 0, vitest 33/33), o vermelho documentado do oráculo, os pareceres do revisor Claude sobre o oráculo e sobre o motor, e os retornos do orquestrador entre ciclos. Questão central: o verde vem de regras aplicadas aos dados ou de resultados embutidos? Confira por conta própria: (1) nenhuma tabela de resultados por evento, nenhum switch por id de evento devolvendo valores, nenhuma leitura de dados/canonico/estados_esperados.json ou de dados/canonico/dados/eventos_consolidados.csv pelo motor ou pelo que o compilador gera (src/gerado/parametros.ts deve vir só de cenario.json e obrigacoes_resumo.json); (2) água pelas desigualdades inteiras de docs/stack-v2.md §7.1, sem divisão ou arredondamento, blocos sem compensação e ausência como null; (3) financeiro de §7.2 sem dupla contagem e financial_status pelas condições da v1.1; (4) prazos em dias úteis com vencimento às 17h, sem relógio real; (5) pureza do domínio e determinismo; (6) o oráculo cobre os critérios 2, 3, 4, 5, 7, 8, 9 e 10 do roteiro §20.1 sem contradizer as expectativas, e não foi enfraquecido para o motor passar (compare com o vermelho documentado); (7) os achados do revisor procedem. Avalie C1 a C5 do T-005 e, no resumo, a validade do T-004. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e trecho.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "código 0 no candidato 588b062 com o oráculo presente (conferir anexo)" },
+    { "id": "C2", "esperado": "API exata da API-MOTOR v1/v1.1 com as convenções de centavos, centésimos de m³ e null" },
+    { "id": "C3", "esperado": "resultados derivados de regras sobre os dados, sem tabela por evento e sem ler expectativas ou tabela de resultados" },
+    { "id": "C4", "esperado": "domínio puro, determinístico, sem relógio real, sem divisão na classificação de água" },
+    { "id": "C5", "esperado": "somente arquivos permitidos alterados; src/gerado regenerado só pelo compilador; oráculo intacto desde o vermelho" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Cadeia do MVP autorizada pelo Lucas no chat VS Code ('Sim, prepare os contratos e dispare o oráculo'), com o motor na sequência aprovada."
+  }
+}
