@@ -1,0 +1,28 @@
+{
+  "package_version": "3.0",
+  "roteiro_revision": "2.1",
+  "scenario_version": "2.0",
+  "synthetic_operational_data": true,
+  "checks": {
+    "nucleo_38_de_38": true,
+    "gerador_claude_codigo_zero": true,
+    "tres_csv_claude_identicos": true,
+    "originais_preservados": true,
+    "16_eventos_16_estados": true,
+    "23_documentos_identidade": true,
+    "matriz_acao_autorizada": true,
+    "documentos_previos_existentes_e_disponiveis": true,
+    "eventos_exportados_correspondem": true,
+    "lancamentos_reconstroem_estados": true,
+    "financeiro_final_500_350_sem_pendencia_transito": true,
+    "mesma_transferencia_honra_e_credito": true,
+    "20_eventos_claude_mapeados": true,
+    "limite_anterior_atualizado_no_roteiro": true
+  },
+  "passed": 14,
+  "total": 14,
+  "nucleo_checks_passed": 38,
+  "nucleo_checks_total": 38,
+  "claude_reproducao_csv_identicos": 3,
+  "limits": "Verifica conteúdo, integridade local, aritmética e referências deste pacote. Não prova autenticidade externa, validade jurídica, execução real, demanda ou impacto."
+}

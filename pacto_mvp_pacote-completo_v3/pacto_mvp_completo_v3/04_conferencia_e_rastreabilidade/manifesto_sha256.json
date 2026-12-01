@@ -1,0 +1,345 @@
+{
+  "version": "3.0",
+  "algorithm": "sha256",
+  "excludes": [
+    "04_conferencia_e_rastreabilidade/manifesto_sha256.json"
+  ],
+  "scope": "Todos os outros arquivos incluídos no ZIP; integridade local, não autenticidade externa.",
+  "files": [
+    {
+      "path": "00_COMECE_AQUI.md",
+      "bytes": 5706,
+      "sha256": "cc48770e9b29fd62a44459b50a2afaaac60376d951ca9aebacd867625f40da7d"
+    },
+    {
+      "path": "01_referencia/norte-compass_etapa-2-case.md",
+      "bytes": 35716,
+      "sha256": "45a2ca10bd384829ffe06b25b25d086ecd0a8c16fd34b282547aa15c46e121a7"
+    },
+    {
+      "path": "01_referencia/pacto_tese_2035_v4.md",
+      "bytes": 49081,
+      "sha256": "85d393e9a01698f5966008bdeda7bd82617f597819f91cfb28499e0e8674373c"
+    },
+    {
+      "path": "02_cenario_adotado/README.md",
+      "bytes": 1852,
+      "sha256": "77c5a88515bc68a195a03b334952ca1c3ed913d6eec91e3a9a2923d268d899a8"
+    },
+    {
+      "path": "02_cenario_adotado/acoes_e_evidencias.md",
+      "bytes": 5458,
+      "sha256": "5014ae56244d9f4ba85c85684284f1514a71143bba3a13c96065c0169e4aa4f1"
+    },
+    {
+      "path": "02_cenario_adotado/cenario.json",
+      "bytes": 3930,
+      "sha256": "ca8282664ef8014a4e1bfee51e67a72e4e11527801237db95b0a1f92f09eac4a"
+    },
+    {
+      "path": "02_cenario_adotado/dados/atores.csv",
+      "bytes": 992,
+      "sha256": "6ba496ea2d26f4c2f4ee2dd95fca42b55c95c277dbac5e9f974d6c522d10baa9"
+    },
+    {
+      "path": "02_cenario_adotado/dados/documentos_indice.csv",
+      "bytes": 3940,
+      "sha256": "cc8b4f37bd246c2502c726139457e769444ebffcbe564a5183ff4b4ac52b881a"
+    },
+    {
+      "path": "02_cenario_adotado/dados/economia_tres_anos.csv",
+      "bytes": 298,
+      "sha256": "25cde750fccbbbee996f93d3a9a62a56690471ac0f96edbda1f95fa31f577b00"
+    },
+    {
+      "path": "02_cenario_adotado/dados/eventos_consolidados.csv",
+      "bytes": 6155,
+      "sha256": "930178def02b2da3c799d6ca7e9300e2f21e2d96206b5cc2d5d2090448eedefe"
+    },
+    {
+      "path": "02_cenario_adotado/dados/inferencia_opcional.json",
+      "bytes": 708,
+      "sha256": "404854775a8bb71fac09bd75fe863c2b6f89faf5a7171de41b6f7263f3e384e4"
+    },
+    {
+      "path": "02_cenario_adotado/dados/lancamentos_consolidados.csv",
+      "bytes": 844,
+      "sha256": "b898d53957a9efe3a0d34a101e807c356450e1ede3fb73b2b23a3d0cfadcc816"
+    },
+    {
+      "path": "02_cenario_adotado/dados/leitura_tardia.csv",
+      "bytes": 179,
+      "sha256": "9ea9b7c98ecd6c99d9948954a3433e14e0affc7eabcd5ceca96051d381e04ea2"
+    },
+    {
+      "path": "02_cenario_adotado/dados/leituras_completas.csv",
+      "bytes": 2731,
+      "sha256": "403cddbed636a4dc65a0e2c3be297c9d026cab0f930e1110a62f607454243858"
+    },
+    {
+      "path": "02_cenario_adotado/dados/leituras_parciais.csv",
+      "bytes": 2643,
+      "sha256": "4d2969e7d5bc678c653493717a04bf083b11dc9ad168ae58ebd04ece2402bd1d"
+    },
+    {
+      "path": "02_cenario_adotado/dados/obrigacoes_resumo.json",
+      "bytes": 1950,
+      "sha256": "39a93c6c5279a7c40c9f7c159a0ebaeb6f67a3402494e1cbfd36d846091b4345"
+    },
+    {
+      "path": "02_cenario_adotado/dados/permissoes.csv",
+      "bytes": 2435,
+      "sha256": "72b7f8e6917a5e4957eaa1fb179b76b2cf0afff75380e83dbe5a170e05a06a47"
+    },
+    {
+      "path": "02_cenario_adotado/dados/sensibilidades.csv",
+      "bytes": 861,
+      "sha256": "cbc129675c5e7cb290378bca357591f509ce6e95970f0ea6886d461f62157d8e"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D01.md",
+      "bytes": 2615,
+      "sha256": "5da6f17f4914ce1345432c745d573fbeebf91325f99eb5c849510fc07c154017"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D02.md",
+      "bytes": 1227,
+      "sha256": "80bec028d66fa9aba62e3253b110e66ec7994ec09af672d2cad5dbe57b15a76b"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D03.md",
+      "bytes": 1635,
+      "sha256": "4e151b3163e27938039effd3f324b139d101e7d2a0e119d3718d667ff95dbbb7"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D04.md",
+      "bytes": 879,
+      "sha256": "04969947ec2020a181d5fde90906379655f99dc5f78fce210373353c214afb2f"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D05.md",
+      "bytes": 893,
+      "sha256": "9d67c13bdbaff2beb6c7d613c716019b5eb4874d6d665a2b92d8496be508f128"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D06.md",
+      "bytes": 865,
+      "sha256": "db1d543f606364a917b100bed1b394a42d6be6126c569ff067fb51431f0d1165"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D07.md",
+      "bytes": 985,
+      "sha256": "d4ed4fc14b1aeb100aacee28bdd1ae80abc08c795d199644241e7a6285fe59da"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D08A.md",
+      "bytes": 870,
+      "sha256": "5e7d623b4b145caaea1188ea49415e2bea6b31e92a36a905f4c55df698eae573"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D08F.md",
+      "bytes": 961,
+      "sha256": "c2cd751d67f5a224841de21ed7eec5c97cab60fbf0f5a984b0444f5b4f18e9f4"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D09.md",
+      "bytes": 814,
+      "sha256": "55f1b28ed76844e9125b418f9fe9096cd701d256dd25e05cf0c0ede960983a0b"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D10.md",
+      "bytes": 903,
+      "sha256": "ed3030f0ed775af7f16112b33128842dff6469ee510647ab60ee27a4f8c4d926"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D11.md",
+      "bytes": 947,
+      "sha256": "4d45787190c15b00b598f93738519b40d3e1220a465f2478ed983c960dd0e43e"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D12.md",
+      "bytes": 882,
+      "sha256": "5d4fdf26be14c9e230b644c146d596e9eff6fdd13e5d37e27bae8abb19d61948"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D13.md",
+      "bytes": 828,
+      "sha256": "ff291b57bbdf90d2d3b756627ea6985021570c193d11c7ac23a68f34136f1ab0"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D14.md",
+      "bytes": 1018,
+      "sha256": "52eadae5323fed45cf84f0fe2e937e1f2972f1906de88d5777e39674618c963c"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D15.md",
+      "bytes": 869,
+      "sha256": "22b00785e75d3f8307e353d2ad4f4d3d519995674e6dd0cacf96d633a2a65c1f"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D16.md",
+      "bytes": 1086,
+      "sha256": "15441e5b78c7d421784a10e32bdce475b583357eb4bcfe1b9805cb45729b7a82"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D17.md",
+      "bytes": 974,
+      "sha256": "9aa4b2773374e80f25c961b5b81a1c67115df023bc8c73ef2ef830ec4a89e31d"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D18.md",
+      "bytes": 1424,
+      "sha256": "c771d82ed227d40285bfc5b8e2aa4cc45686a4a573e1ab7d109c9af70ac0a147"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D19.md",
+      "bytes": 959,
+      "sha256": "965f344481c74d313d1f1e8ee243f73ab60ffb476843dd883a41f24483ef88b0"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D20.md",
+      "bytes": 999,
+      "sha256": "957d3208766bc4d799ffa2ff2e175b32fb2b789c9e6b1783e43ff4e61c2ff466"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D21.md",
+      "bytes": 1240,
+      "sha256": "96f79bd8453155696d3951085c984f7f28742befad97ba577f02b535365bd3a7"
+    },
+    {
+      "path": "02_cenario_adotado/documentos/D22.md",
+      "bytes": 977,
+      "sha256": "f83a45370c22bbe24a3459043310be8310b02c3a12a758ad0c28643e549229e4"
+    },
+    {
+      "path": "02_cenario_adotado/documentos_manifesto.json",
+      "bytes": 6859,
+      "sha256": "f9d987c983415ac1dd0ac4acda0514da3e1903f352e64294967d7e423cd69926"
+    },
+    {
+      "path": "02_cenario_adotado/estados_esperados.json",
+      "bytes": 26268,
+      "sha256": "facf44391d5052ca9ca1ba5c36d9aef2ab5a2061f0baef5783d16eef0ce12f11"
+    },
+    {
+      "path": "02_cenario_adotado/eventos.json",
+      "bytes": 3338,
+      "sha256": "2b6320c0de4a19d164b81db5aeba013f662e10aa8f93b93c5d311464a239d1e4"
+    },
+    {
+      "path": "02_cenario_adotado/gerar_e_validar.py",
+      "bytes": 38186,
+      "sha256": "cb8bd111cb84251a4d264a176f6f863ddcac0e235a586f230874c4fd19e4237a"
+    },
+    {
+      "path": "02_cenario_adotado/guia_de_dados.md",
+      "bytes": 7487,
+      "sha256": "eca8edd2b74962d6bba0c2c27ed60536636876618e86d92305a4328048c93ff5"
+    },
+    {
+      "path": "02_cenario_adotado/pacto_roteiro-mvp_consolidado_v2.md",
+      "bytes": 57640,
+      "sha256": "afd2a5077dbf477a5bb7579580d9ed16e2998cd0ee6fa7d3f5e0433bf0c53180"
+    },
+    {
+      "path": "02_cenario_adotado/validacao.json",
+      "bytes": 1686,
+      "sha256": "fa0123a60f37937f380c043c6d39156778b338acb77784c8946a3a2b5d460c01"
+    },
+    {
+      "path": "03_originais/LEIA_ANTES_DE_USAR.md",
+      "bytes": 884,
+      "sha256": "6af03c4921629ee43c43a69416e0d39c958263e3219ca55b7cbd20f52769c057"
+    },
+    {
+      "path": "03_originais/chatgpt/gerar_e_validar_v1.py",
+      "bytes": 33933,
+      "sha256": "3cb89fa10418c385af2f7a5d4cc602e6812bdcb4e8792466b784ddac4fe4aab8"
+    },
+    {
+      "path": "03_originais/chatgpt/prompt_enviado_ao_claude.md",
+      "bytes": 8153,
+      "sha256": "d6dba2eabfdce5c55e602c76e9a468913fd104bd21bc1340b26d1ee05a97562f"
+    },
+    {
+      "path": "03_originais/chatgpt/roteiro_consolidado_v2_antes_dos_anexos.md",
+      "bytes": 56097,
+      "sha256": "dfb15debabff4d7dab6d5168939365baceafe225f967d271d17746ffa5224b17"
+    },
+    {
+      "path": "03_originais/chatgpt/roteiro_mvp_pacto_v1.md",
+      "bytes": 30217,
+      "sha256": "06d1e8de4303c6de0d4e992bea99ab0609f9b8722e7b8d801c42899212d0bde8"
+    },
+    {
+      "path": "03_originais/claude/eventos.csv",
+      "bytes": 3801,
+      "sha256": "32661b25ca666f40969cd54a61022b78bd8ce15cc48b6695877324946ec7dbcc"
+    },
+    {
+      "path": "03_originais/claude/gerar_cenario.py",
+      "bytes": 13514,
+      "sha256": "c4089c731ae41eef45d071bacce6f27eb88e7e03675535cbe3907bc1be6571d1"
+    },
+    {
+      "path": "03_originais/claude/lancamentos.csv",
+      "bytes": 345,
+      "sha256": "b478509bbb6984f448f6f61388494ef7bd53d61e76d16329f02ea2028a1f9833"
+    },
+    {
+      "path": "03_originais/claude/leituras_um01_nov2035.csv",
+      "bytes": 3051,
+      "sha256": "60cadebd4ed6af0e8dcef6ed05bb3feee60bb57e7d9a253075c9eb569c6187fc"
+    },
+    {
+      "path": "03_originais/claude/pacto_roteiro-mvp_v1.md",
+      "bytes": 57522,
+      "sha256": "740dc14354b1802a613c7d027744b59312d63933bdc304fd7b0018fe5112f350"
+    },
+    {
+      "path": "04_conferencia_e_rastreabilidade/comparacao_csv_gerados_claude.json",
+      "bytes": 1892,
+      "sha256": "b2d5b11f8360833ece36295e2a1223899a6344cd2f65507522f1c7c5d39c4510"
+    },
+    {
+      "path": "04_conferencia_e_rastreabilidade/conferencia_pacote.json",
+      "bytes": 1061,
+      "sha256": "8500523ee2670330e297416462de872150eb0c53c829a17a664025b6d1341342"
+    },
+    {
+      "path": "04_conferencia_e_rastreabilidade/correspondencia_das_cronologias.csv",
+      "bytes": 3445,
+      "sha256": "ec670d3643006b71c3fecba858d4ef59b546b885cd05397de750824aaffeb37e"
+    },
+    {
+      "path": "04_conferencia_e_rastreabilidade/execucao_claude_stdout.txt",
+      "bytes": 2187,
+      "sha256": "35a65dbf677a7ca32552e04b5ef55f90af7789a0cfc1a83d2fc189b0b754f48e"
+    },
+    {
+      "path": "04_conferencia_e_rastreabilidade/execucao_consolidado_stdout.txt",
+      "bytes": 170,
+      "sha256": "d83e7b7470364a961043c435f6f322a25bece6eb3c3565d6cbc88bd579431e8e"
+    },
+    {
+      "path": "04_conferencia_e_rastreabilidade/integracao_dos_arquivos_claude.md",
+      "bytes": 7653,
+      "sha256": "481536b119fd738603cde8bbca977477fc514508f365e0ca1d30903a36583c69"
+    },
+    {
+      "path": "04_conferencia_e_rastreabilidade/origens_dos_arquivos_preservados.json",
+      "bytes": 4846,
+      "sha256": "392c1352d36fe8200778fc4c1d01da8efb370e1f378a63df08ce7733e8097535"
+    },
+    {
+      "path": "05_pesquisas_de_apoio/pacto_vantagem-economica_e-escala.md",
+      "bytes": 37715,
+      "sha256": "e979e7940fb4c05b9c15418d17725120c3043f497b6e9d90d20ee7a20a314b95"
+    },
+    {
+      "path": "05_pesquisas_de_apoio/pacto_vinculo-com-2035.md",
+      "bytes": 25681,
+      "sha256": "b8eb905949e13b96226e09cabd4d9bcf269079fdf00c93031c830761545c4e2b"
+    }
+  ]
+}

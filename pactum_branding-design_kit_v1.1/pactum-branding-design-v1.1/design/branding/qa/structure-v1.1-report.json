@@ -1,0 +1,30 @@
+{
+  "packageVersion": "1.1.0",
+  "date": "2026-11-30",
+  "change": "Root AGENT.md routes to design/branding/README.md; specialized folder moved intact.",
+  "preservedResourceFiles": 62,
+  "preservedResourceDirectories": [
+    "assets",
+    "tokens",
+    "styles",
+    "examples",
+    "references"
+  ],
+  "changedExistingFiles": [
+    "AGENT_RULES.md",
+    "CHANGELOG.md",
+    "PROMPT_PARA_AGENTE.md",
+    "README.md",
+    "qa/VERIFICATION.md",
+    "scripts/refresh_manifest.py",
+    "scripts/verify_package.py"
+  ],
+  "checks": {
+    "resourceBytesUnchanged": true,
+    "specializedAgentEntryRenamed": true,
+    "pythonSyntax": true,
+    "relocatedPreviewLoads": true,
+    "relocatedResourceErrors": []
+  },
+  "scope": "Structural changes only. Earlier visual and interaction results retained; routing smoke test is recorded separately."
+}

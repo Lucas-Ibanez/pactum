@@ -1,0 +1,35 @@
+== ÁGUA ==
+Antes do registro (29 dias): {'normal': [9000, 20], 'alerta': [3420, 9]} total observado 12420
+  normal: ('dentro da regra', 8820.0, 9180.0)
+  alerta: ('inconclusivo — evidência insuficiente', 3351.6, 3488.4)
+Inferência via fatura: 15/11 = 580; bloco alerta conservador [3560; 4440] vs 3500
+Depois do registro: {'normal': [9000, 20], 'alerta': [4000, 10]}
+  normal: ('dentro da regra', 8820.0, 9180.0)
+  alerta: ('acima da regra', 3920.0, 4080.0) excesso nominal 500
+  mês só com regra normal (erro de escopo): 13000 vs 15000
+
+== PRAZOS ==
+  fim da cura (10 DU após 03/12): 2035-12-17 (Mon)
+  fim da contestação (10 DU após 10/12): 2035-12-24 (Mon)
+  prazo do parecer (15 DU após 14/12): 2036-01-08 (Tue)
+  limite de pagamento do banco (3 DU após 18/12): 2035-12-21 (Fri)
+  limite da recomposição (30 dias corridos após 20/12, prorrogado a dia útil): 2036-01-22 (Tue)
+  limite do plano corretivo (30 dias corridos após 10/01, prorrogado a dia útil): 2036-02-11 (Mon)
+  limite para comunicar achado (3 DU após 07/12): 2035-12-12 (Wed)
+
+== FINANCEIRO ==
+recebido confirmado: 500000 | saldo devido: 0 | cobertura: 350000 | a recompor: 150000
+
+== ECONOMIA (US$ mil, constantes de 2026) ==
+base: 190.0 anual equivalente; ano 1 caixa = 230; anos 2–3 = 170; 3 anos = 570
+  Base                           Pacto  190.0 | alternativa 250 | diferença  +60.0
+  Alternativa custa 190          Pacto  190.0 | alternativa 190 | diferença   +0.0
+  Alternativa custa 130          Pacto  190.0 | alternativa 130 | diferença  -60.0
+  Custos retidos 80              Pacto  220.0 | alternativa 250 | diferença  +30.0
+  Implantação 120                Pacto  210.0 | alternativa 250 | diferença  +40.0
+  Horizonte 2 anos               Pacto  200.0 | alternativa 250 | diferença  +50.0
+  Desconto 10% a.a.              Pacto  194.1 | alternativa 250 | diferença  +55.9
+  Assinatura 150 + retidos 70    Pacto  240.0 | alternativa 250 | diferença  +10.0
+  Extraordinário 30/ano          Pacto  220.0 | alternativa 250 | diferença  +30.0
+teto de assinatura com alternativa 250: 180.0
+  Conjunto desfavorável          Pacto  240.0 | alternativa 220 | diferença  -20.0

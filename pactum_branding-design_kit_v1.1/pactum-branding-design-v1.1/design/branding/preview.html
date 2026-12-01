@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pactum — kit de marca e design</title>
+  <link rel="stylesheet" href="styles/pactum.css">
+  <style>
+    body { margin:0; }
+    .preview-header { padding:24px max(20px,calc((100vw - 1200px)/2)); background:var(--p-canvas); }
+    .preview-header img { width:180px; height:auto; }
+    .preview-wrap { max-width:1240px; padding:40px 24px 64px; margin-inline:auto; display:grid; gap:48px; }
+    .preview-title { max-width:760px; }
+    .preview-nav { display:flex; flex-wrap:wrap; gap:12px 24px; }
+    .preview-section { display:grid; gap:24px; min-width:0; }
+    .preview-section-title { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+    .preview-select { min-width:200px; }
+    .preview-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .preview-logo-cell { margin:0; display:grid; gap:12px; min-width:0; }
+    .preview-stage { display:flex; align-items:center; justify-content:center; min-height:230px; padding:32px; background:#F6F5FA; border:1px solid var(--p-border); border-radius:8px; }
+    .preview-stage img { display:block; width:90%; max-height:240px; object-fit:contain; height:210px; }
+    .preview-stage img[data-layout="horizontal-full"] { width:100%; }
+    .preview-stage img[data-layout="symbol"] { max-width:112px; }
+    .preview-stage img[data-layout="wordmark"] { max-width:280px; }
+    .preview-palette { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+    .preview-swatch { height:88px; border:1px solid #D6D1E2; border-radius:6px; margin-bottom:8px; }
+    .preview-table-wrap { overflow-x:auto; }
+    .preview-table-wrap table { min-width:520px; }
+    .preview-type-sample { padding-block:20px; border-bottom:1px solid var(--p-border); display:grid; gap:8px; }
+    .preview-card-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:start; }
+    .preview-symbol-preview { width:40px; height:40px; }
+    .preview-footer { border-top:1px solid var(--p-border); padding-top:24px; }
+    .preview-dialog-close { margin-top:24px; }
+    .preview-skip { position:absolute; top:-100px; left:16px; background:#FFF; padding:12px; z-index:100; }
+    .preview-skip:focus { top:8px; }
+    @media(max-width:639px) {
+      .preview-wrap { padding:28px 16px 48px; gap:36px; }
+      .preview-grid { grid-template-columns:minmax(0,1fr); }
+      .preview-palette { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+      .preview-stage { min-height:200px; padding:24px 16px; }
+      .preview-stage img { height:180px; }
+      .p-surface { padding:16px; }
+    }
+  </style>
+</head>
+<body class="pactum-ui">
+  <a href="#conteudo" class="preview-skip">Pular para o conteúdo</a>
+  <header class="preview-header" data-pactum-theme="dark">
+    <img src="assets/logos/svg/pactum-horizontal-reverse.svg" alt="Pactum" width="180">
+  </header>
+  <main class="preview-wrap" id="conteudo">
+    <section class="p-stack preview-title">
+      <p class="p-type-mono p-type-muted">KIT DE MARCA E DESIGN · 1.0.0</p>
+      <h1>Compromissos em operação.</h1>
+      <p>Clareza para acompanhar. Evidência para agir.</p>
+      <p class="p-type-muted">Galeria local de ativos e padrões. Os exemplos de conteúdo são sintéticos e não constituem o aplicativo do MVP.</p>
+      <nav class="preview-nav" aria-label="Seções do kit">
+        <a href="#logos">Logos</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#componentes">Componentes</a><a href="#movimento">Movimento</a>
+      </nav>
+    </section>
+    <section class="preview-section" id="logos">
+      <div class="preview-section-title">
+        <h2>Logos e assinaturas</h2>
+        <label class="p-field preview-select">Aplicação
+          <select class="p-input" id="scheme">
+            <option value="color">Íris em fundo claro</option><option value="reverse">Lilás em grafite</option><option value="black">Preto em branco</option><option value="white">Branco em preto</option>
+          </select>
+        </label>
+      </div>
+      <p class="p-type-muted">SVGs com fundo transparente e letras em curvas. As composições completas devem ser ampliadas para leitura de suas assinaturas.</p>
+      <div class="preview-grid" id="logo-grid"></div>
+      <p class="p-type-meta" id="logo-status" aria-live="polite">Aplicação: íris em fundo claro.</p>
+    </section>
+    <section class="preview-section" id="cores">
+      <h2>Grafite + Íris</h2>
+      <div class="preview-palette" id="palette"></div>
+      <div class="p-row" aria-label="Exemplos de estados">
+        <span class="p-state" data-state="warning">! Evidência insuficiente</span>
+        <span class="p-state" data-state="info">Em revisão</span>
+        <span class="p-state" data-state="success">Recebimento confirmado</span>
+        <span class="p-state" data-state="danger">Limite excedido</span>
+      </div>
+    </section>
+    <section class="preview-section" id="tipografia">
+      <h2>IBM Plex Sans e Mono</h2>
+      <div class="preview-type-sample"><p class="p-type-meta p-type-muted">Chamada · 56/64 px no desktop · 500</p><p class="p-type-display">Evidência para agir.</p></div>
+      <div class="preview-type-sample"><p class="p-type-meta p-type-muted">H1 · 32/40 px · 600</p><p style="font-size:var(--p-type-h1-size);line-height:var(--p-type-h1-line);font-weight:600">Acompanhar compromissos</p></div>
+      <div class="preview-type-sample"><p class="p-type-meta p-type-muted">H2 · 24/32 px · 500</p><p style="font-size:1.5rem;line-height:2rem;font-weight:500">Regra, evidência e responsável</p></div>
+      <div class="preview-type-sample"><p class="p-type-meta p-type-muted">Corpo · 16/24 px · 400</p><p>Água, evidência, obrigação, revisão e ação. 12.420 m³ observados; 29 de 30 dias disponíveis.</p><p class="p-type-mono">UM-01 / D07 / 0 O / 1 l I</p></div>
+    </section>
+    <section class="preview-section" id="componentes">
+      <h2>Exemplos de componentes</h2>
+      <p class="p-type-muted">Recorte visual do estado inicial E00, cenário fictício. Não inclui os documentos e o motor completo do caso.</p>
+      <div class="preview-grid">
+        <article class="p-surface p-stack">
+          <div class="preview-card-head"><h3>Água da rede</h3><span class="p-type-mono">UM-01</span></div>
+          <span class="p-state" data-state="warning">! Evidência insuficiente</span>
+          <p class="p-type-metric">29 de 30 dias</p><p>12.420 m³ observados.</p>
+          <p class="p-type-muted">Falta uma leitura. O total completo do mês ainda é desconhecido.</p>
+          <div class="p-row"><button type="button" class="p-button" id="open-evidence">Ver exemplo de evidência</button></div>
+        </article>
+        <article class="p-surface p-stack">
+          <div class="preview-card-head"><h3>Aporte comunitário</h3><span class="p-type-mono">E00</span></div>
+          <span class="p-state" data-state="warning">! Recebimento parcial</span>
+          <p class="p-type-metric">70%</p><p>US$ 350 mil de US$ 500 mil recebidos.</p>
+          <p class="p-type-muted">US$ 150 mil ainda devidos. Base monetária: USD constantes de 2026.</p>
+          <div class="p-row"><button class="p-button p-secondary" type="button" disabled>Exemplo sem ação financeira</button></div>
+        </article>
+      </div>
+      <div class="preview-grid">
+        <label class="p-field">Exemplo de filtro de evidências<input class="p-input" value="Água da rede" readonly aria-describedby="filter-help"><span class="p-type-meta p-type-muted" id="filter-help">Campo apenas demonstrativo nesta galeria.</span></label>
+        <label class="p-field">Exemplo de campo com erro<input class="p-input" aria-invalid="true" aria-describedby="field-error" value="" readonly><span id="field-error" style="color:var(--p-danger-text)">Informe a referência do documento.</span></label>
+      </div>
+      <div class="preview-table-wrap" role="region" aria-label="Exemplo de tabela de obrigações" tabindex="0">
+        <table class="p-table"><caption>Recorte inicial sintético</caption><thead><tr><th scope="col">Obrigação</th><th scope="col">Condição</th><th scope="col" class="p-numeric">Dado disponível</th></tr></thead><tbody><tr><th scope="row">Água da rede</th><td>Evidência insuficiente</td><td class="p-numeric">29 / 30 dias</td></tr><tr><th scope="row">Aporte comunitário</th><td>Recebimento parcial</td><td class="p-numeric">70%</td></tr></tbody></table>
+      </div>
+    </section>
+    <section class="preview-section" id="movimento">
+      <h2>Movimento discreto</h2>
+      <div class="p-row"><button class="p-button" id="motion-demo" type="button">Testar transição</button><span class="p-type-meta p-type-muted" id="motion-preference"></span></div>
+      <div class="p-surface p-stack" id="motion-target"><h3>Detalhe de obrigação</h3><p>Uma entrada curta orienta a mudança de foco. Valores do cenário permanecem estáticos.</p></div>
+      <p class="p-type-meta" id="motion-status" aria-live="polite">Pronto para testar.</p>
+    </section>
+    <footer class="p-stack preview-footer"><p class="p-type-muted">Pactum · Norte Compass · Identidade aprovada e especificações operacionais de implementação.</p><p>Leia <a href="DESIGN.md">DESIGN.md</a>, <a href="LOGOS.md">LOGOS.md</a> e <a href="IMPLEMENTATION.md">IMPLEMENTATION.md</a>.</p></footer>
+  </main>
+  <dialog class="p-dialog" id="evidence-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="p-stack"><h2 id="dialog-title">Exemplo de apresentação de evidência</h2><p id="dialog-description">A interface real deve mostrar origem, versão, período e trecho do documento canônico. Esta galeria não contém o documento de medição do caso.</p><p class="p-type-muted">Cenário fictício · informação ilustrativa.</p></div>
+    <button class="p-button p-secondary preview-dialog-close" id="close-evidence" type="button" autofocus>Fechar</button>
+  </dialog>
+  <script type="module">
+    import { enterPactum } from './examples/motion.mjs';
+    const layouts=[['symbol','Símbolo'],['wordmark','Nome'],['horizontal','Horizontal principal'],['vertical','Vertical'],['horizontal-tagline','Horizontal com slogan'],['vertical-tagline','Vertical com slogan'],['horizontal-full','Horizontal completa'],['vertical-full','Vertical completa']];
+    const schemes={color:'#F6F5FA',reverse:'#171522',black:'#FFFFFF',white:'#000000'};
+    const grid=document.getElementById('logo-grid');
+    for(const [layout,label] of layouts){
+      const figure=document.createElement('figure');figure.className='preview-logo-cell';
+      const stage=document.createElement('div');stage.className='preview-stage';
+      const img=document.createElement('img');img.dataset.layout=layout;img.src=`assets/logos/svg/pactum-${layout}-color.svg`;img.alt=`Pactum — ${label}`;
+      stage.append(img);const caption=document.createElement('figcaption');caption.className='p-type-meta p-type-muted';
+      const link=document.createElement('a');link.href=img.getAttribute('src');link.target='_blank';link.rel='noopener';link.textContent='Abrir SVG';link.setAttribute('aria-label',`Abrir SVG — ${label}`);link.style.marginInlineStart='12px';
+      caption.append(document.createTextNode(label),link);figure.append(stage,caption);grid.append(figure);
+    }
+    document.getElementById('scheme').addEventListener('change',event=>{
+      const value=event.target.value;
+      for(const img of grid.querySelectorAll('img')){img.src=`assets/logos/svg/pactum-${img.dataset.layout}-${value}.svg`;img.parentElement.style.background=schemes[value];img.closest('figure').querySelector('a').href=img.src;}
+      document.getElementById('logo-status').textContent=`Aplicação: ${event.target.selectedOptions[0].textContent}.`;
+    });
+    const palette=[['Fundo','#F6F5FA'],['Superfície','#FFFFFF'],['Texto','#221F33'],['Texto secundário','#635E73'],['Íris','#5B46B2'],['Lilás','#B8A6FF'],['Grafite','#171522'],['Divisórias','#D6D1E2']];
+    for(const [name,color] of palette){const cell=document.createElement('div');const swatch=document.createElement('div');swatch.className='preview-swatch';swatch.style.background=color;swatch.setAttribute('aria-hidden','true');const label=document.createElement('p');label.textContent=name;const code=document.createElement('p');code.className='p-type-mono';code.textContent=color;cell.append(swatch,label,code);document.getElementById('palette').append(cell);}
+    const dialog=document.getElementById('evidence-dialog');
+    const open=document.getElementById('open-evidence');
+    open.addEventListener('click',()=>dialog.showModal());
+    document.getElementById('close-evidence').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('close',()=>open.focus());
+    const preference=matchMedia('(prefers-reduced-motion: reduce)');
+    const showPreference=()=>{document.getElementById('motion-preference').textContent=preference.matches?'Movimento reduzido ativo':'Transição de 220 ms';};
+    showPreference();preference.addEventListener('change',showPreference);
+    let cleanup=()=>{};let count=0;
+    document.getElementById('motion-demo').addEventListener('click',()=>{cleanup();cleanup=enterPactum(document.getElementById('motion-target'),{panel:true});count++;document.getElementById('motion-status').textContent=`Teste ${count}: ${preference.matches?'conteúdo mantido sem animação.':'transição aplicada.'}`;});
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+data,medidor,bloco,versao,valor_m3,estado,origem,disponivel_em,motivo,doc
+2035-11-01,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-02T09:00:00-04:00,,DOC-05
+2035-11-02,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-03T09:00:00-04:00,,DOC-05
+2035-11-03,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-04T09:00:00-05:00,,DOC-05
+2035-11-04,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-05T09:00:00-05:00,,DOC-05
+2035-11-05,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-06T09:00:00-05:00,,DOC-05
+2035-11-06,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-07T09:00:00-05:00,,DOC-05
+2035-11-07,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-08T09:00:00-05:00,,DOC-05
+2035-11-08,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-09T09:00:00-05:00,,DOC-05
+2035-11-09,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-10T09:00:00-05:00,,DOC-05
+2035-11-10,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-11T09:00:00-05:00,,DOC-05
+2035-11-11,UM-01,alerta,1,380,válido,feed diário AAVH,2035-11-12T09:00:00-05:00,,DOC-05
+2035-11-12,UM-01,alerta,1,380,válido,feed diário AAVH,2035-11-13T09:00:00-05:00,,DOC-05
+2035-11-13,UM-01,alerta,1,380,válido,feed diário AAVH,2035-11-14T09:00:00-05:00,,DOC-05
+2035-11-14,UM-01,alerta,1,380,válido,feed diário AAVH,2035-11-15T09:00:00-05:00,,DOC-05
+2035-11-15,UM-01,alerta,1,,ausente,feed diário AAVH,2035-11-16T09:00:00-05:00,registrador sem dados do dia (falha de comunicação),DOC-05
+2035-11-15,UM-01,alerta,2,580,recuperado-validado,"registro recuperado do datalogger, validado pela AAVH",2035-12-07T11:00:00-05:00,recuperação do registrador; substitui ausência da v1,DOC-07
+2035-11-16,UM-01,alerta,1,380,válido,feed diário AAVH,2035-11-17T09:00:00-05:00,,DOC-05
+2035-11-17,UM-01,alerta,1,380,válido,feed diário AAVH,2035-11-18T09:00:00-05:00,,DOC-05
+2035-11-18,UM-01,alerta,1,380,válido,feed diário AAVH,2035-11-19T09:00:00-05:00,,DOC-05
+2035-11-19,UM-01,alerta,1,380,válido,feed diário AAVH,2035-11-20T09:00:00-05:00,,DOC-05
+2035-11-20,UM-01,alerta,1,380,válido,feed diário AAVH,2035-11-21T09:00:00-05:00,,DOC-05
+2035-11-21,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-22T09:00:00-05:00,,DOC-05
+2035-11-22,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-23T09:00:00-05:00,,DOC-05
+2035-11-23,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-24T09:00:00-05:00,,DOC-05
+2035-11-24,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-25T09:00:00-05:00,,DOC-05
+2035-11-25,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-26T09:00:00-05:00,,DOC-05
+2035-11-26,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-27T09:00:00-05:00,,DOC-05
+2035-11-27,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-28T09:00:00-05:00,,DOC-05
+2035-11-28,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-29T09:00:00-05:00,,DOC-05
+2035-11-29,UM-01,normal,1,450,válido,feed diário AAVH,2035-11-30T09:00:00-05:00,,DOC-05
+2035-11-30,UM-01,normal,1,450,válido,feed diário AAVH,2035-12-01T09:00:00-05:00,,DOC-05

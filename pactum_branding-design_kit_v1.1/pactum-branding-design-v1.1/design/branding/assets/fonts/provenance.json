@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/fonts/IBMPlexMono-Regular.woff2",
+    "sha256": "65268859570fa028811d4450aa38116074767b31b5dcd8fdf8fa403c9c8530a4",
+    "version": [
+      "Version 2.3"
+    ],
+    "source": "https://github.com/google/fonts/tree/main/ofl/ibmplexmono",
+    "license": "OFL-Mono.txt"
+  },
+  {
+    "file": "assets/fonts/IBMPlexSans-Variable.woff2",
+    "sha256": "d1f20faa21b96ea65ca9555100587bbeb534ed55e96ccb684d92550610038e59",
+    "version": [
+      "Version 3.201"
+    ],
+    "source": "https://github.com/google/fonts/tree/main/ofl/ibmplexsans",
+    "license": "OFL-Sans.txt"
+  }
+]

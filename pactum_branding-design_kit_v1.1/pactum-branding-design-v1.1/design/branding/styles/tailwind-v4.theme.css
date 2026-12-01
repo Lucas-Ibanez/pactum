@@ -1,0 +1,22 @@
+/* Optional bridge. Import after Tailwind in the application's source CSS. */
+@theme inline {
+  --color-background: var(--p-canvas);
+  --color-foreground: var(--p-text);
+  --color-card: var(--p-surface);
+  --color-card-foreground: var(--p-text);
+  --color-primary: var(--p-primary);
+  --color-primary-foreground: var(--p-on-primary);
+  --color-muted: var(--p-surface-subtle);
+  --color-muted-foreground: var(--p-text-muted);
+  --color-accent: var(--p-selection);
+  --color-accent-foreground: var(--p-selection-text);
+  --color-border: var(--p-border);
+  --color-input: var(--p-control-border);
+  --color-ring: var(--p-focus);
+  --color-destructive: var(--p-danger-text);
+  --font-sans: var(--p-font-sans);
+  --font-mono: var(--p-font-mono);
+  --radius-sm: var(--p-radius-sm);
+  --radius-md: var(--p-radius-md);
+  --radius-lg: var(--p-radius-lg);
+}

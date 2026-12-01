@@ -1,0 +1,209 @@
+[
+  {
+    "document_id": "D01",
+    "title": "Extratos do acordo HZ-2031-01",
+    "issuer": "owner",
+    "available_at": "2031-01-01T12:00:00-05:00",
+    "path": "documentos/D01.md",
+    "sha256": "5da6f17f4914ce1345432c745d573fbeebf91325f99eb5c849510fc07c154017",
+    "synthetic": true
+  },
+  {
+    "document_id": "D02",
+    "title": "Designacao e competencias",
+    "issuer": "municipality",
+    "available_at": "2035-01-02T10:00:00-05:00",
+    "path": "documentos/D02.md",
+    "sha256": "80bec028d66fa9aba62e3253b110e66ec7994ec09af672d2cad5dbe57b15a76b",
+    "synthetic": true
+  },
+  {
+    "document_id": "D03",
+    "title": "Protocolo sintetico de medicao e qualidade",
+    "issuer": "expert",
+    "available_at": "2035-10-20T10:00:00-04:00",
+    "path": "documentos/D03.md",
+    "sha256": "4e151b3163e27938039effd3f324b139d101e7d2a0e119d3718d667ff95dbbb7",
+    "synthetic": true
+  },
+  {
+    "document_id": "D04",
+    "title": "Boletim operacional SAVH HZ-2035-11",
+    "issuer": "supplier",
+    "available_at": "2035-11-10T09:00:00-05:00",
+    "path": "documentos/D04.md",
+    "sha256": "04969947ec2020a181d5fde90906379655f99dc5f78fce210373353c214afb2f",
+    "synthetic": true
+  },
+  {
+    "document_id": "D05",
+    "title": "Manifesto da exportacao parcial de novembro",
+    "issuer": "supplier",
+    "available_at": "2035-12-03T08:30:00-05:00",
+    "path": "documentos/D05.md",
+    "sha256": "9d67c13bdbaff2beb6c7d613c716019b5eb4874d6d665a2b92d8496be508f128",
+    "synthetic": true
+  },
+  {
+    "document_id": "D06",
+    "title": "Confirmacao de recebimento parcial",
+    "issuer": "bank",
+    "available_at": "2035-11-30T15:10:00-05:00",
+    "path": "documentos/D06.md",
+    "sha256": "db1d543f606364a917b100bed1b394a42d6be6126c569ff067fb51431f0d1165",
+    "synthetic": true
+  },
+  {
+    "document_id": "D07",
+    "title": "Registro tardio UM-01 de 15/11",
+    "issuer": "supplier",
+    "available_at": "2035-12-03T11:00:00-05:00",
+    "path": "documentos/D07.md",
+    "sha256": "d4ed4fc14b1aeb100aacee28bdd1ae80abc08c795d199644241e7a6285fe59da",
+    "synthetic": true
+  },
+  {
+    "document_id": "D08A",
+    "title": "Comunicacao do achado hidrico",
+    "issuer": "pacto",
+    "available_at": "2035-12-03T14:00:00-05:00",
+    "path": "documentos/D08A.md",
+    "sha256": "5e7d623b4b145caaea1188ea49415e2bea6b31e92a36a905f4c55df698eae573",
+    "synthetic": true
+  },
+  {
+    "document_id": "D08F",
+    "title": "Notificacao financeira e recebimento",
+    "issuer": "foundation",
+    "available_at": "2035-12-03T14:05:00-05:00",
+    "path": "documentos/D08F.md",
+    "sha256": "c2cd751d67f5a224841de21ed7eec5c97cab60fbf0f5a984b0444f5b4f18e9f4",
+    "synthetic": true
+  },
+  {
+    "document_id": "D09",
+    "title": "Contestacao da janela de leitura",
+    "issuer": "operator",
+    "available_at": "2035-12-04T10:00:00-05:00",
+    "path": "documentos/D09.md",
+    "sha256": "55f1b28ed76844e9125b418f9fe9096cd701d256dd25e05cf0c0ede960983a0b",
+    "synthetic": true
+  },
+  {
+    "document_id": "D10",
+    "title": "Parecer tecnico sobre a contestacao",
+    "issuer": "expert",
+    "available_at": "2035-12-06T15:00:00-05:00",
+    "path": "documentos/D10.md",
+    "sha256": "ed3030f0ed775af7f16112b33128842dff6469ee510647ab60ee27a4f8c4d926",
+    "synthetic": true
+  },
+  {
+    "document_id": "D11",
+    "title": "Encaminhamento contratual apos revisao",
+    "issuer": "municipality",
+    "available_at": "2035-12-07T10:00:00-05:00",
+    "path": "documentos/D11.md",
+    "sha256": "4d45787190c15b00b598f93738519b40d3e1220a465f2478ed983c960dd0e43e",
+    "synthetic": true
+  },
+  {
+    "document_id": "D12",
+    "title": "Plano corretivo apresentado",
+    "issuer": "owner",
+    "available_at": "2035-12-12T16:00:00-05:00",
+    "path": "documentos/D12.md",
+    "sha256": "5d4fdf26be14c9e230b644c146d596e9eff6fdd13e5d37e27bae8abb19d61948",
+    "synthetic": true
+  },
+  {
+    "document_id": "D13",
+    "title": "Recebimento do plano e acompanhamento",
+    "issuer": "municipality",
+    "available_at": "2035-12-13T10:00:00-05:00",
+    "path": "documentos/D13.md",
+    "sha256": "ff291b57bbdf90d2d3b756627ea6985021570c193d11c7ac23a68f34136f1ab0",
+    "synthetic": true
+  },
+  {
+    "document_id": "D14",
+    "title": "Autorizacao e expediente de acionamento",
+    "issuer": "foundation",
+    "available_at": "2035-12-11T10:00:00-05:00",
+    "path": "documentos/D14.md",
+    "sha256": "52eadae5323fed45cf84f0fe2e937e1f2972f1906de88d5777e39674618c963c",
+    "synthetic": true
+  },
+  {
+    "document_id": "D15",
+    "title": "Aceite documental pelo banco",
+    "issuer": "bank",
+    "available_at": "2035-12-12T11:00:00-05:00",
+    "path": "documentos/D15.md",
+    "sha256": "22b00785e75d3f8307e353d2ad4f4d3d519995674e6dd0cacf96d633a2a65c1f",
+    "synthetic": true
+  },
+  {
+    "document_id": "D16",
+    "title": "Honra da garantia e credito a confirmar",
+    "issuer": "bank",
+    "available_at": "2035-12-14T11:00:00-05:00",
+    "path": "documentos/D16.md",
+    "sha256": "15441e5b78c7d421784a10e32bdce475b583357eb4bcfe1b9805cb45729b7a82",
+    "synthetic": true
+  },
+  {
+    "document_id": "D22",
+    "title": "Confirmacao de credito pela beneficiaria",
+    "issuer": "foundation",
+    "available_at": "2035-12-14T16:00:00-05:00",
+    "path": "documentos/D22.md",
+    "sha256": "f83a45370c22bbe24a3459043310be8310b02c3a12a758ad0c28643e549229e4",
+    "synthetic": true
+  },
+  {
+    "document_id": "D17",
+    "title": "Dossie de continuidade para venda anunciada",
+    "issuer": "owner",
+    "available_at": "2035-12-17T09:00:00-05:00",
+    "path": "documentos/D17.md",
+    "sha256": "9aa4b2773374e80f25c961b5b81a1c67115df023bc8c73ef2ef830ec4a89e31d",
+    "synthetic": true
+  },
+  {
+    "document_id": "D18",
+    "title": "Memoria economica ilustrativa",
+    "issuer": "owner",
+    "available_at": "2035-01-02T11:00:00-05:00",
+    "path": "documentos/D18.md",
+    "sha256": "c771d82ed227d40285bfc5b8e2aa4cc45686a4a573e1ab7d109c9af70ac0a147",
+    "synthetic": true
+  },
+  {
+    "document_id": "D19",
+    "title": "Ficha tecnica e achado preliminar",
+    "issuer": "pacto",
+    "available_at": "2035-12-03T11:30:00-05:00",
+    "path": "documentos/D19.md",
+    "sha256": "965f344481c74d313d1f1e8ee243f73ab60ffb476843dd883a41f24483ef88b0",
+    "synthetic": true
+  },
+  {
+    "document_id": "D20",
+    "title": "Situacao atualizada antes do pedido",
+    "issuer": "bank",
+    "available_at": "2035-12-11T08:45:00-05:00",
+    "path": "documentos/D20.md",
+    "sha256": "957d3208766bc4d799ffa2ff2e175b32fb2b789c9e6b1783e43ff4e61c2ff466",
+    "synthetic": true
+  },
+  {
+    "document_id": "D21",
+    "title": "Extrato do instrumento de garantia SIM-GAR-500",
+    "issuer": "bank",
+    "available_at": "2035-01-02T10:00:00-05:00",
+    "path": "documentos/D21.md",
+    "sha256": "96f79bd8453155696d3951085c984f7f28742befad97ba577f02b535365bd3a7",
+    "synthetic": true
+  }
+]

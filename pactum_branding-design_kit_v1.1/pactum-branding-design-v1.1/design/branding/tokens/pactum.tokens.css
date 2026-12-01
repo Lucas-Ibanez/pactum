@@ -1,0 +1,158 @@
+/* Generated from pactum.tokens.json. All dimensions use a 16px reference root. */
+:root, [data-pactum-theme="light"] {
+  --p-canvas: #F6F5FA;
+  --p-surface: #FFFFFF;
+  --p-surface-raised: #FFFFFF;
+  --p-surface-subtle: #EFEDF4;
+  --p-text: #221F33;
+  --p-text-muted: #635E73;
+  --p-primary: #5B46B2;
+  --p-on-primary: #FFFFFF;
+  --p-primary-hover: #4D3A9B;
+  --p-primary-active: #403080;
+  --p-accent: #B8A6FF;
+  --p-accent-text: #221F33;
+  --p-selection: #EEE9FA;
+  --p-selection-text: #49368F;
+  --p-border: #D6D1E2;
+  --p-control-border: #80768F;
+  --p-focus: #5B46B2;
+  --p-disabled-bg: #E7E3ED;
+  --p-disabled-text: #746E82;
+  --p-success-bg: #E8F5EE;
+  --p-success-text: #16624B;
+  --p-warning-bg: #FFF4DD;
+  --p-warning-text: #8A4B08;
+  --p-danger-bg: #FDECEE;
+  --p-danger-text: #A12B32;
+  --p-info-bg: #EDF4FF;
+  --p-info-text: #2457A6;
+  --p-neutral-bg: #EFEDF4;
+  --p-neutral-text: #635E73;
+  --p-scene-bg: #EEEAF5;
+}
+:root {
+  --p-font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --p-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --p-brand-canvas: #F6F5FA;
+  --p-brand-surface: #FFFFFF;
+  --p-brand-ink: #221F33;
+  --p-brand-muted: #635E73;
+  --p-brand-iris: #5B46B2;
+  --p-brand-lilac: #B8A6FF;
+  --p-brand-graphite: #171522;
+  --p-brand-divider: #D6D1E2;
+  --p-brand-black: #000000;
+  --p-brand-white: #FFFFFF;
+  --p-space-0: 0rem;
+  --p-space-1: 0.25rem;
+  --p-space-2: 0.5rem;
+  --p-space-3: 0.75rem;
+  --p-space-4: 1rem;
+  --p-space-5: 1.25rem;
+  --p-space-6: 1.5rem;
+  --p-space-8: 2rem;
+  --p-space-10: 2.5rem;
+  --p-space-12: 3rem;
+  --p-space-16: 4rem;
+  --p-space-20: 5rem;
+  --p-space-24: 6rem;
+  --p-radius-xs: 4px;
+  --p-radius-sm: 6px;
+  --p-radius-md: 8px;
+  --p-radius-lg: 12px;
+  --p-radius-xl: 16px;
+  --p-radius-pill: 999px;
+  --p-type-display-size: 3.5rem;
+  --p-type-display-line: 4rem;
+  --p-type-display-weight: 500;
+  --p-type-h1-size: 2rem;
+  --p-type-h1-line: 2.5rem;
+  --p-type-h1-weight: 600;
+  --p-type-h2-size: 1.5rem;
+  --p-type-h2-line: 2rem;
+  --p-type-h2-weight: 500;
+  --p-type-h3-size: 1.125rem;
+  --p-type-h3-line: 1.625rem;
+  --p-type-h3-weight: 500;
+  --p-type-metric-size: 2rem;
+  --p-type-metric-line: 2.5rem;
+  --p-type-metric-weight: 500;
+  --p-type-body-size: 1rem;
+  --p-type-body-line: 1.5rem;
+  --p-type-body-weight: 400;
+  --p-type-table-size: 0.875rem;
+  --p-type-table-line: 1.25rem;
+  --p-type-table-weight: 400;
+  --p-type-label-size: 0.875rem;
+  --p-type-label-line: 1.25rem;
+  --p-type-label-weight: 500;
+  --p-type-meta-size: 0.75rem;
+  --p-type-meta-line: 1.125rem;
+  --p-type-meta-weight: 400;
+  --p-type-code-size: 0.75rem;
+  --p-type-code-line: 1.125rem;
+  --p-type-code-weight: 400;
+  --p-duration-instant: 0ms;
+  --p-duration-fast: 120ms;
+  --p-duration-standard: 180ms;
+  --p-duration-panel: 220ms;
+  --p-duration-page: 280ms;
+  --p-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --p-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --p-shadow-popover: 0 8px 28px rgb(23 21 34 / 0.12);
+  --p-shadow-dialog: 0 20px 64px rgb(23 21 34 / 0.20);
+  --p-z-header: 10;
+  --p-z-popover: 20;
+  --p-z-dialog: 40;
+  --p-z-toast: 50;
+}
+[data-pactum-theme="dark"] {
+  color-scheme: dark;
+  --p-canvas: #171522;
+  --p-surface: #211D30;
+  --p-surface-raised: #292339;
+  --p-surface-subtle: #2C263C;
+  --p-text: #FFFFFF;
+  --p-text-muted: #C4BED2;
+  --p-primary: #B8A6FF;
+  --p-on-primary: #171522;
+  --p-primary-hover: #C7B9FF;
+  --p-primary-active: #A38BEF;
+  --p-accent: #B8A6FF;
+  --p-accent-text: #171522;
+  --p-selection: #352B50;
+  --p-selection-text: #DED5FF;
+  --p-border: #494056;
+  --p-control-border: #8B819D;
+  --p-focus: #B8A6FF;
+  --p-disabled-bg: #322C42;
+  --p-disabled-text: #A198B0;
+  --p-success-bg: #17382D;
+  --p-success-text: #A4E3C7;
+  --p-warning-bg: #392B17;
+  --p-warning-text: #F2CB8A;
+  --p-danger-bg: #41232B;
+  --p-danger-text: #F5B6C0;
+  --p-info-bg: #202F48;
+  --p-info-text: #B7D1FA;
+  --p-neutral-bg: #302A3F;
+  --p-neutral-text: #D1CADD;
+  --p-scene-bg: #262033;
+}
+@media (max-width: 639px) {
+  :root {
+    --p-type-display-size: 2.25rem;
+    --p-type-display-line: 2.75rem;
+    --p-type-h1-size: 1.75rem;
+    --p-type-h1-line: 2.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --p-duration-fast: 0ms;
+    --p-duration-standard: 0ms;
+    --p-duration-panel: 0ms;
+    --p-duration-page: 0ms;
+  }
+}

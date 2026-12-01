@@ -1,0 +1,21 @@
+id_origem_claude,referencia_consolidada,tratamento,observacao
+E01,D04,"Aviso de alerta: mesmo intervalo de vigência, publicação em datas diferentes",Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E02,D04,"Início do alerta é condição contratual, não evento de tela separado",Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E03,E00/D05,"Ausência permanece, mas checkpoint consolidado começa em 03/12, após o mês",Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E04,D05/D07,Pedido de recuperação fica implícito; registro tardio publica-se em E01,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E05,E00/D05,Fecho do alerta está refletido na revisão mensal,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E06,D06,Consolidado usa confirmação de recebimento; relato do devedor não vira recebimento,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E07,D06/E00,Recebimento350 é antecedente conhecido ao abrir a revisão,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E08,E04/D08F,Notificação financeira; cura contratual adotada de cinco dias úteis,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E09,SEM EVENTO NO NÚCLEO,"Fatura/inferência fica como contrafactual opcional, fora da história principal",Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E10,E01/D07,Registro direto chega em 03/12 no consolidado,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E11,E03/D08A,Comunicação hídrica ocorre no próprio dia do achado suficiente,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E12,E05/D09,Contestação com prazo e data diferentes,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E13,DERIVADO DE D08F,"Cura adotada termina em10/12, não17/12",Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E14,E09/D14,Pedido autorizado após cura e confirmação atualizada,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E15,E13/D16,Honra separada da confirmação na conta beneficiária,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E16,E13B/D22,"Confirmação da mesma transferência, sem segunda receita",Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E17,E06/D10,Parecer técnico antecipado na cronologia curta,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E18,E07/D11,Encaminhamento do fiscal após parecer,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E19,E14/D17,Venda anunciada; não transferida; nomes de compradores diferentes,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente
+E20,E14/D17,Continuidade fica como dossiê e pendências da última cena,Correspondência conceitual; não unir registros por ID nem substituir datas automaticamente

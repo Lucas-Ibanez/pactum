@@ -1,0 +1,6 @@
+evento,conta,tipo,valor_usd,confirmado
+E06,beneficio,pagamento informado pelo devedor,350000,não
+E07,beneficio,recebimento confirmado pelo Fundo,350000,sim
+E14,garantia,pedido de saque apresentado,150000,não
+E15,garantia,saque honrado pelo emissor,150000,sim
+E16,beneficio,recebimento confirmado pelo Fundo (origem: garantia),150000,sim

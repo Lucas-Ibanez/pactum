@@ -1,0 +1,80 @@
+{
+  "exit_code": 0,
+  "arquivos": {
+    "eventos.csv": {
+      "linhas": 20,
+      "conteudo_csv_igual": true,
+      "bytes_iguais": true,
+      "colunas": [
+        "id",
+        "quando",
+        "ator",
+        "acao",
+        "doc",
+        "obrigacao",
+        "estado_antes",
+        "estado_depois",
+        "observacao"
+      ],
+      "primeira_linha": {
+        "id": "E01",
+        "quando": "2035-11-09T16:00:00-05:00",
+        "ator": "AAVH (fornecedora de água)",
+        "acao": "publica Aviso de Período de Conservação AC-2035-03 (11/11 00:00–20/11 23:59)",
+        "doc": "DOC-04",
+        "obrigacao": "B",
+        "estado_antes": "regra normal",
+        "estado_depois": "regra de alerta agendada para dias 11–20",
+        "observacao": ""
+      }
+    },
+    "lancamentos.csv": {
+      "linhas": 5,
+      "conteudo_csv_igual": true,
+      "bytes_iguais": true,
+      "colunas": [
+        "evento",
+        "conta",
+        "tipo",
+        "valor_usd",
+        "confirmado"
+      ],
+      "primeira_linha": {
+        "evento": "E06",
+        "conta": "beneficio",
+        "tipo": "pagamento informado pelo devedor",
+        "valor_usd": "350000",
+        "confirmado": "não"
+      }
+    },
+    "leituras_um01_nov2035.csv": {
+      "linhas": 31,
+      "conteudo_csv_igual": true,
+      "bytes_iguais": true,
+      "colunas": [
+        "data",
+        "medidor",
+        "bloco",
+        "versao",
+        "valor_m3",
+        "estado",
+        "origem",
+        "disponivel_em",
+        "motivo",
+        "doc"
+      ],
+      "primeira_linha": {
+        "data": "2035-11-01",
+        "medidor": "UM-01",
+        "bloco": "normal",
+        "versao": "1",
+        "valor_m3": "450",
+        "estado": "válido",
+        "origem": "feed diário AAVH",
+        "disponivel_em": "2035-11-02T09:00:00-04:00",
+        "motivo": "",
+        "doc": "DOC-05"
+      }
+    }
+  }
+}

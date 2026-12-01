@@ -1,0 +1,11 @@
+actor,descricao,synthetic
+owner,"Campus Horizonte LLC — devedor, pagador da Pacto e responsavel pela correcao",True
+operator,Horizonte Operacoes LLC — acesso operacional e apresentacao de contestacao,True
+municipality,Municipio ficticio de Vale Horizonte — fiscal do acordo e encaminhamento hidrico,True
+foundation,Fundacao Horizonte Comunitario — administra Fundo Horizonte e e beneficiaria da garantia,True
+supplier,Servico de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01,True
+pacto,"Pacto — prepara, calcula, verifica rotina e coordena; nao decide direitos controversos",True
+expert,Nucleo Verifica Agua — especialista externo designado para questao tecnica,True
+bank,Banco Demonstrativo do Vale — emissor ficticio da garantia e confirmacao de liquidacao,True
+buyer,"Nova Horizonte LLC — compradora pretendida do ativo, ainda nao devedora",True
+viewer,Avaliador — percorre o replay; nao executa atos reais nem representa os atores,True

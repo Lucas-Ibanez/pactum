@@ -1,0 +1,164 @@
+{
+  "version": "2.0",
+  "synthetic": true,
+  "legal_validation": false,
+  "production_software": false,
+  "geography": {
+    "country": "USA",
+    "state": "Pennsylvania",
+    "county_reference": "Lancaster",
+    "municipality": "Vale Horizonte — ficticio",
+    "coordinates": null
+  },
+  "timezone": "America/New_York",
+  "money_basis": "USD constantes de 2026; narrativa ficticia em 2035",
+  "agreement_id": "HZ-2031-01",
+  "actors": {
+    "owner": "Campus Horizonte LLC — devedor, pagador da Pacto e responsavel pela correcao",
+    "operator": "Horizonte Operacoes LLC — acesso operacional e apresentacao de contestacao",
+    "municipality": "Municipio ficticio de Vale Horizonte — fiscal do acordo e encaminhamento hidrico",
+    "foundation": "Fundacao Horizonte Comunitario — administra Fundo Horizonte e e beneficiaria da garantia",
+    "supplier": "Servico de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01",
+    "pacto": "Pacto — prepara, calcula, verifica rotina e coordena; nao decide direitos controversos",
+    "expert": "Nucleo Verifica Agua — especialista externo designado para questao tecnica",
+    "bank": "Banco Demonstrativo do Vale — emissor ficticio da garantia e confirmacao de liquidacao",
+    "buyer": "Nova Horizonte LLC — compradora pretendida do ativo, ainda nao devedora",
+    "viewer": "Avaliador — percorre o replay; nao executa atos reais nem representa os atores"
+  },
+  "permissions": {
+    "open_review": [
+      "pacto"
+    ],
+    "communicate_finding": [
+      "pacto"
+    ],
+    "refresh_guarantee_status": [
+      "bank"
+    ],
+    "issue_alert": [
+      "supplier"
+    ],
+    "publish_meter_record": [
+      "supplier"
+    ],
+    "prepare_routine_finding": [
+      "pacto"
+    ],
+    "submit_contestation": [
+      "owner",
+      "operator"
+    ],
+    "issue_technical_opinion": [
+      "expert"
+    ],
+    "request_corrective_plan": [
+      "municipality"
+    ],
+    "submit_corrective_plan": [
+      "owner"
+    ],
+    "acknowledge_plan_receipt": [
+      "municipality"
+    ],
+    "issue_financial_notice": [
+      "foundation"
+    ],
+    "prepare_draw_package": [
+      "pacto"
+    ],
+    "authorize_draw": [
+      "foundation"
+    ],
+    "accept_draw_documents": [
+      "bank"
+    ],
+    "confirm_settlement": [
+      "bank"
+    ],
+    "confirm_beneficiary_credit": [
+      "foundation"
+    ],
+    "prepare_transition_review": [
+      "pacto"
+    ],
+    "announce_asset_sale": [
+      "owner",
+      "buyer"
+    ]
+  },
+  "alert": {
+    "start_inclusive": "2035-11-11",
+    "end_exclusive": "2035-11-21",
+    "source_document": "D04",
+    "basis": "express_synthetic_contract"
+  },
+  "monetary": {
+    "contribution": 500000,
+    "initial_receipt": 350000,
+    "draw_request": 150000,
+    "initial_guarantee": 500000,
+    "implementation_fee": 60000,
+    "annual_fee": 120000,
+    "client_retained_annual": 50000,
+    "comparison_annual": 250000,
+    "pacto_direct_annual_hypothesis": 90000
+  },
+  "scenes": [
+    {
+      "scene": "S0",
+      "events": [],
+      "topic": "empresa e comprador"
+    },
+    {
+      "scene": "S1",
+      "events": [
+        "E00"
+      ],
+      "topic": "fecho com evidencia incompleta"
+    },
+    {
+      "scene": "S2",
+      "events": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "topic": "regra e achado"
+    },
+    {
+      "scene": "S3",
+      "events": [
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "topic": "contestacao e encaminhamento"
+    },
+    {
+      "scene": "S4",
+      "events": [
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E13B"
+      ],
+      "topic": "beneficio e garantia"
+    },
+    {
+      "scene": "S5",
+      "events": [
+        "E14"
+      ],
+      "topic": "continuidade pendente"
+    },
+    {
+      "scene": "S6",
+      "events": [],
+      "topic": "economia e dependencias"
+    }
+  ]
+}

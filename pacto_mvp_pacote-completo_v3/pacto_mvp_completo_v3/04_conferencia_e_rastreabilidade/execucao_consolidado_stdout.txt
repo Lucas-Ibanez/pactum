@@ -1,0 +1,1 @@
+{"checks_passed": 38, "checks_total": 38, "documents": 23, "events": 16, "root": "/workspace/scratch/324b79916108/deliverables/pacto_mvp_completo_v3/02_cenario_adotado"}

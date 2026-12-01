@@ -1,0 +1,4 @@
+year,alternative_usd,pacto_recurring_usd,retained_usd,setup_usd,total_with_pacto_usd,difference_usd,money_basis,synthetic
+1,250000,120000,50000,60000,230000,20000,constant_2026,True
+2,250000,120000,50000,0,170000,80000,constant_2026,True
+3,250000,120000,50000,0,170000,80000,constant_2026,True

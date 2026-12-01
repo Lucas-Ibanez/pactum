@@ -1,0 +1,49 @@
+{
+  "synthetic": true,
+  "base": "Extratos D01; protocolo D03; garantia D21. Regras fictícias do acordo, sem alegação de lei.",
+  "timezone": "America/New_York",
+  "moeda": "USD constantes de 2026; narrativa ficticia em 2035",
+  "F1": {
+    "devedor": "owner",
+    "beneficiario": "foundation",
+    "valor_usd": 500000,
+    "vencimento": "2035-11-30T17:00:00-05:00",
+    "independe_de_W1": true,
+    "notificacao": "D08F",
+    "cura_termina": "2035-12-10T17:00:00-05:00"
+  },
+  "G1": {
+    "instrumento": "SIM-GAR-500",
+    "titular": "foundation",
+    "emissor": "bank",
+    "cobertura_inicial_usd": 500000,
+    "validade_ate": "2036-03-31",
+    "pedido_usd": 150000,
+    "honra": "E13",
+    "confirmacao_credito": "E13B",
+    "recomposicao_usd": 150000,
+    "recomposicao_ate": "2035-12-21T17:00:00-05:00",
+    "pacto_custodia_recursos": false,
+    "exposicao_novo_pedido": "max(0, devido - recebido_confirmado - pedido_em_curso - em_conciliacao)"
+  },
+  "W1": {
+    "fronteira": "Única ligação de água da rede UM-01; não mede impacto causal nem outros pontos",
+    "mes": "2035-11",
+    "alerta_inicio_inclusivo": "2035-11-11",
+    "alerta_fim_exclusivo": "2035-11-21",
+    "normal_m3_por_dia_do_bloco": 500,
+    "alerta_m3_por_dia_do_bloco": 350,
+    "apuracao": "Total de cada bloco do mês; não compensar blocos; não é máximo diário",
+    "envelope_didatico": "[0.98*V, 1.02*V]; não é incerteza metrológica validada",
+    "ausente": "Não é zero nem conformidade; respeitar disponibilidade da evidência",
+    "plano": "Solicitado e recebido; execução/eficácia seguem pendentes para 15/01/2036"
+  },
+  "T1": {
+    "venda_anunciada": "E14",
+    "devedor_atual": "owner",
+    "comprador_pretendido": "buyer",
+    "assuncao_concluida": false,
+    "recomposicao_atrasada_na_ultima_cena": false
+  },
+  "calendario": "Fictício: segunda a sexta, sem feriados nos intervalos usados; prazos do acordo, não prazos legais gerais."
+}

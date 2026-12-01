@@ -1,0 +1,107 @@
+[
+  {
+    "arquivo": "03_originais/claude/pacto_roteiro-mvp_v1.md",
+    "origem": "Claude; arquivo recebido nesta conversa",
+    "arquivo_fonte": "pacto_roteiro-mvp_v1.md",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "740dc14354b1802a613c7d027744b59312d63933bdc304fd7b0018fe5112f350"
+  },
+  {
+    "arquivo": "03_originais/claude/gerar_cenario.py",
+    "origem": "Claude; arquivo recebido nesta conversa",
+    "arquivo_fonte": "gerar_cenario.py",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "c4089c731ae41eef45d071bacce6f27eb88e7e03675535cbe3907bc1be6571d1"
+  },
+  {
+    "arquivo": "03_originais/claude/eventos.csv",
+    "origem": "Claude; arquivo recebido nesta conversa",
+    "arquivo_fonte": "eventos.csv",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "32661b25ca666f40969cd54a61022b78bd8ce15cc48b6695877324946ec7dbcc"
+  },
+  {
+    "arquivo": "03_originais/claude/lancamentos.csv",
+    "origem": "Claude; arquivo recebido nesta conversa",
+    "arquivo_fonte": "lancamentos.csv",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "b478509bbb6984f448f6f61388494ef7bd53d61e76d16329f02ea2028a1f9833"
+  },
+  {
+    "arquivo": "03_originais/claude/leituras_um01_nov2035.csv",
+    "origem": "Claude; arquivo recebido nesta conversa",
+    "arquivo_fonte": "leituras_um01_nov2035.csv",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "60cadebd4ed6af0e8dcef6ed05bb3feee60bb57e7d9a253075c9eb569c6187fc"
+  },
+  {
+    "arquivo": "03_originais/chatgpt/roteiro_mvp_pacto_v1.md",
+    "origem": "ChatGPT; versão anterior preservada para rastreabilidade",
+    "arquivo_fonte": "roteiro_mvp_pacto_v1.md",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "06d1e8de4303c6de0d4e992bea99ab0609f9b8722e7b8d801c42899212d0bde8"
+  },
+  {
+    "arquivo": "03_originais/chatgpt/gerar_e_validar_v1.py",
+    "origem": "ChatGPT; versão anterior preservada para rastreabilidade",
+    "arquivo_fonte": "gerar_e_validar.py",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "3cb89fa10418c385af2f7a5d4cc602e6812bdcb4e8792466b784ddac4fe4aab8"
+  },
+  {
+    "arquivo": "03_originais/chatgpt/roteiro_consolidado_v2_antes_dos_anexos.md",
+    "origem": "ChatGPT; versão anterior preservada para rastreabilidade",
+    "arquivo_fonte": "pacto_roteiro-mvp_consolidado_v2.md",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "dfb15debabff4d7dab6d5168939365baceafe225f967d271d17746ffa5224b17"
+  },
+  {
+    "arquivo": "03_originais/chatgpt/prompt_enviado_ao_claude.md",
+    "origem": "ChatGPT; versão anterior preservada para rastreabilidade",
+    "arquivo_fonte": "prompt_claude_roteiro_pacto.md",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "d6dba2eabfdce5c55e602c76e9a468913fd104bd21bc1340b26d1ee05a97562f"
+  },
+  {
+    "arquivo": "01_referencia/pacto_tese_2035_v4.md",
+    "origem": "Documento já disponível no projeto; preservado integralmente",
+    "arquivo_fonte": "06-pacto_documento-oficial-da-tese_2035_v4.md",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "85d393e9a01698f5966008bdeda7bd82617f597819f91cfb28499e0e8674373c"
+  },
+  {
+    "arquivo": "01_referencia/norte-compass_etapa-2-case.md",
+    "origem": "Documento já disponível no projeto; preservado integralmente",
+    "arquivo_fonte": "05-norte-compass_etapa-2-case.md",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "45a2ca10bd384829ffe06b25b25d086ecd0a8c16fd34b282547aa15c46e121a7"
+  },
+  {
+    "arquivo": "05_pesquisas_de_apoio/pacto_vinculo-com-2035.md",
+    "origem": "Documento já disponível no projeto; preservado integralmente",
+    "arquivo_fonte": "pacto_vinculo-com-2035_investigacao_2026-11-29.md",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "b8eb905949e13b96226e09cabd4d9bcf269079fdf00c93031c830761545c4e2b"
+  },
+  {
+    "arquivo": "05_pesquisas_de_apoio/pacto_vantagem-economica_e-escala.md",
+    "origem": "Documento já disponível no projeto; preservado integralmente",
+    "arquivo_fonte": "pacto_vantagem-economica_e-escala_investigacao_2026-11-29.md",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "e979e7940fb4c05b9c15418d17725120c3043f497b6e9d90d20ee7a20a314b95"
+  },
+  {
+    "arquivo": "04_conferencia_e_rastreabilidade/execucao_claude_stdout.txt",
+    "origem": "Execução local do gerador original recebido",
+    "arquivo_fonte": "execucao_stdout.txt",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "35a65dbf677a7ca32552e04b5ef55f90af7789a0cfc1a83d2fc189b0b754f48e"
+  },
+  {
+    "arquivo": "04_conferencia_e_rastreabilidade/comparacao_csv_gerados_claude.json",
+    "origem": "Comparação dos anexos com a reprodução local",
+    "arquivo_fonte": "comparacao_csv_gerados.json",
+    "preservado_byte_a_byte": true,
+    "sha256_original": "b2d5b11f8360833ece36295e2a1223899a6344cd2f65507522f1c7c5d39c4510"
+  }
+]
