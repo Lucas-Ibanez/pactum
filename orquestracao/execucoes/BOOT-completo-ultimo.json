@@ -1,13 +1,13 @@
 {
-  "id": "BOOT-completo-19871217-4e6e-48f3-a7bb-1ae7a62901d2",
+  "id": "BOOT-completo-32e37a78-72d6-41be-b217-6f0579893a60",
   "origem": "setup",
   "modo": "completo",
   "codigo": 1,
   "node": "26.13.1",
   "npm": "11.19.0",
   "runtimeAprovado": true,
-  "commit": "749645717cdb1b92c81c98c96c8053f4544e4678",
-  "duracaoMs": 6317,
+  "commit": "97bc739c8a5a4e38823d822ac15645aa489fc48c",
+  "duracaoMs": 10038,
   "passos": [
     {
       "passo": "integridade",
@@ -18,7 +18,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 1444
+      "duracaoMs": 1381
     },
     {
       "passo": "skills",
@@ -29,7 +29,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 716
+      "duracaoMs": 721
     },
     {
       "passo": "agentes",
@@ -40,7 +40,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 503
+      "duracaoMs": 650
     },
     {
       "passo": "tokens",
@@ -51,7 +51,7 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 931
+      "duracaoMs": 918
     },
     {
       "passo": "dados",
@@ -62,18 +62,51 @@
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 1000
+      "duracaoMs": 909
     },
     {
       "passo": "typecheck",
-      "codigo": 1,
+      "codigo": 0,
       "sinal": null,
-      "stdout": "src/telas/useReplay.ts(72,10): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ owner: string; operator: string; municipality: string; foundation: string; supplier: string; pacto: string; expert: string; bank: string; buyer: string; viewer: string; }'.\n  No index signature with a parameter of type 'string' was found on type '{ owner: string; operator: string; municipality: string; foundation: string; supplier: string; pacto: string; expert: string; bank: string; buyer: string; viewer: string; }'.\n",
+      "stdout": "",
       "stderr": "",
       "erro": null,
       "timeout": false,
       "controleArvore": "Windows Job Object",
-      "duracaoMs": 931
+      "duracaoMs": 768
+    },
+    {
+      "passo": "lint",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "testes/executores.node.test.mjs:222:20: warning eslint(no-unused-vars): Variable 'p' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.\ne2e/bootstrap.spec.ts:7:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/replay.spec.ts:9:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 620
+    },
+    {
+      "passo": "test",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "\n RUN  v5.1.2 <repo>\n\n\n Test Files  3 passed (3)\n      Tests  68 passed (68)\n   Start at  10:15:47\n   Duration  1.89s (tests 90%, import 6%, transform 3%, worker 1%)\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 2678
+    },
+    {
+      "passo": "varredura",
+      "codigo": 1,
+      "sinal": null,
+      "stdout": "",
+      "stderr": "Fonte fora da camada gerada: estilos/app.css\n",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 544
     }
   ],
   "produto": "nao_implementado"

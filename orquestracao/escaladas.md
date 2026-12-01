@@ -11,3 +11,4 @@
 | BOOT-PUBLICACAO / alçada | CI remota, conta Cloudflare, secrets, branch protection e cabeçalhos públicos não verificados; publicação desligada | Lucas revisa workflow, habilita variável/secrets somente na entrega autorizada; valida URL pública após publicação |
 
 Recomendação: manter modelos, identidade, dependências e proteção definidos; resolver as capacidades pontuais. Não há bloqueio de insumo: os pacotes passaram. As partes locais independentes foram executadas. Não há pergunta de marca/stack reaberta por preferência nem aprovação humana presumida.
+| VARREDURA-FONTE / ferramenta | `ferramentas/varredura.ts` acusa `font-family: var(--p-font-…)` com espaço depois dos dois-pontos como "Fonte fora da camada gerada": o `\s*` antes do lookahead recua. Achado no T-008 ciclo 1 (retorno-ciclo1.md); contornado escrevendo sem espaço | Tarefa de plataforma: trocar por `/font-family\s*:(?!\s*var\(--p-font-)/` com teste de regressão; decisão e autorização do Lucas |
