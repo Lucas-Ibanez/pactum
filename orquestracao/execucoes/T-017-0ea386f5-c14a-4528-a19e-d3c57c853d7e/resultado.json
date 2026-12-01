@@ -1,0 +1,172 @@
+{
+  "runId": "T-017-0ea386f5-c14a-4528-a19e-d3c57c853d7e",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-017",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 222794,
+    "output_tokens": 67354,
+    "thinking_tokens": 28387,
+    "cache_read_tokens": 2229049,
+    "total_tokens": 290148
+  },
+  "turnos": 4,
+  "duracaoMs": 589630,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 46,
+  "ferramentasNegadas": [],
+  "invocacoes": 17,
+  "diff": [
+    {
+      "path": "e2e/evidencias.spec.ts",
+      "tipo": "alterado",
+      "antes": "c8c5627195bae02523c8bd893e96d7a0c31889ba8383b681bf309e66e6016901",
+      "depois": "0f19352b4af8efb23d6a1adc07ceb23415b59fe1c3ff36c57f4e826fd7ec5451"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/evidencias.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 50423,
+      "sha256": "c8c5627195bae02523c8bd893e96d7a0c31889ba8383b681bf309e66e6016901"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-017-0ea386f5-c14a-4528-a19e-d3c57c853d7e/candidato.patch",
+    "sha256": "49d301718da7c3012d4267249ec55fd0d63b05ade0e9e57e76a029744df4334c"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Corrigido e2e/evidencias.spec.ts no ciclo 1 sem reescrever o candidato do zero, fechando todos os achados importantes e menores da revisão T-017-R-1392b188: (a) enxugamento da suíte para 7 testes — fusão da conferência de lista (etapas 1, E00–E14 e 7) com a abertura canônica única dos 23 documentos por viewport, remoção do loop interno de viewports no teste de rolagem, coleta única de superfícies/botões/data-* no teste de vazamento e uso de amostra explícita (E00 com D05 e D21, E01 com D07, E13 com D16, E13B com D22) com helper leve nos demais testes; (b) cobertura dos estados de carregamento (role=\"status\" com \"Carregando o documento…\") e erro (role=\"alert\" com \"Não foi possível carregar o documento. Feche e tente novamente.\") em E01/D07 via page.route registrado após o carregamento e sem depender de nome ou hash de arquivo, comprovando que o estado do caso não muda; (c) verificação de layout em E00 no viewport atual exigindo ausência de rolagem do documento e alcançabilidade da lista inteira na janela ou por rolagem interna exclusiva da região rotulada \"Evidências deste passo\"; (d) padrão estrito de Emissor separando municipality de supplier e parando antes de \"Fechar documento\", verificação de ausência prévia de D05 na rede antes do clique em E00 (além de D07 em E01 e D22 em E13B) com decodificação \\uXXXX/\\xXX, e exigência estrita de role=\"list\" e role=\"listitem\" sem fallback para button. Decisões orientadas pelas skills acessibilidade-e2e, vazamento-temporal, marca-pactum, web-design-guidelines (ADAPTACAO-PACTUM.md), apple-design (ADAPTACAO-PACTUM.md) e motion-design (ADAPTACAO-PACTUM.md).",
+    "arquivos": [
+      "e2e/evidencias.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "e2e/evidencias.spec.ts:337-352, 794-1729 — todos os 7 testes exigem a seção \"Evidências deste passo\" e o visor modal da Parte B de API-EVIDENCIAS.md (ainda ausentes antes de T-018), mantendo o vermelho esperado nos testes novos sem alterar e2e/jornada.spec.ts nem e2e/bootstrap.spec.ts; a execução do portão (`npm run portao`) cabe ao orquestrador (workspace sem terminal)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "e2e/evidencias.spec.ts:89-105, 245-311, 513-590, 622-718, 794-874 — teste único percorre etapa 1 (sem seção, mantendo \"Ler o acordo\"), E00 a E14 (exigindo role=\"list\" e role=\"listitem\" na ordem de eventos.json filtrado por available_documents, referência, título intacto, \"Disponível desde <instante>\" em America/New_York e botões \"Abrir <ID> — <título>\") e etapa 7 (sem seção), abrindo cada um dos 23 documentos uma única vez por viewport com cabeçalho completo (título, Emissor estrito sem confusão entre municipality e supplier, Disponível desde, \"Versão do cenário 2.0 · <sha12>\", selo \"Documento sintético\") e corpo integral do .md canônico, incluindo D07 com SIM-UM01-20351115 e 580 m3. Skills vazamento-temporal e marca-pactum aplicadas."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "e2e/evidencias.spec.ts:466-511, 720-792, 876-1729 — cobre fechamento por \"Fechar documento\" e Escape com contenção e retorno de foco, bloqueio de ArrowRight/ArrowLeft/Home com visor aberto e retomada após fechar, e fechamento na troca de passo pelo histórico sem reabrir ao voltar (876-1051, amostra E00/D05/D21, E01/D07, E13/D16); estados de carregamento (role=\"status\") e falha (role=\"alert\") via page.route em E01/D07 após carregamento sem alterar o estado do caso (1053-1209); vazamento temporal no DOM, atributos ARIA e data-*, botões, região viva e rede em cada passo (1211-1311); carregamento sob demanda na rede comprovando ausência prévia de D05 em E00, D07 em E01 e D22 em E13B antes do clique e ausência de documentos futuros (1313-1434); ausência de rolagem do documento no viewport atual em E00 com lista alcançável na janela ou via rolagem exclusiva da região \"Evidências deste passo\" (1436-1583); axe sem violação séria/crítica em E00 e E13, alvos >= 44×44 px, foco visível e prefers-reduced-motion (1585-1729). Skills acessibilidade-e2e, vazamento-temporal, web-design-guidelines, apple-design e motion-design (todas sob ADAPTACAO-PACTUM.md) aplicadas."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "e2e/evidencias.spec.ts:1-4, 89-311, 513-718 — importa apenas node:fs, node:path, @playwright/test e @axe-core/playwright em TypeScript estrito sem any; localiza elementos exclusivamente por papéis ARIA (region, list, listitem, button, dialog, heading, status, alert, link, main), nomes acessíveis, textos e atributos contratuais, sem seletores CSS de implementação; todos os dados são derivados dinamicamente de dados/canonico/documentos_manifesto.json, eventos.json, estados_esperados.json e documentos/*.md."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "e2e/evidencias.spec.ts — único arquivo editado no workspace; e2e/jornada.spec.ts e e2e/bootstrap.spec.ts não foram alterados nem importados."
+      }
+    ],
+    "riscos": [
+      "Ambiente sem terminal: a confirmação final de compilação TypeScript, ESLint, vermelho atual e tempo total no portão (`npm run portao`) depende da execução pelo orquestrador.",
+      "O selo \"Documento sintético\" é verificado pelo texto visível no diálogo (e2e/evidencias.spec.ts:682-685) sem exigir seletor de ícone interno para preservar independência de marcação; a presença do ícone associado (API-EVIDENCIAS.md §Acessibilidade e visual; skill marca-pactum) segue para conferência na revisão de T-018.",
+      "O mapeamento PADRAO_VALOR_EMISSOR (e2e/evidencias.spec.ts:155-168) aceita tanto o código issuer exato do manifesto quanto o nome canônico completo/curto do mesmo ator em PT-BR; se T-018 exibir outro rótulo de ator fora dessa lista estrita, o teste acusará divergência para alinhamento contratual."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-017",
+  "risco": "R3",
+  "candidatoBase": "c4e1ce0aa6bb2bf63a25689bc0445d5af0c4300b92ecd89781b355dc9d326c73",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
