@@ -1,0 +1,162 @@
+{
+  "runId": "T-014-R-6ed1256f-470d-4db6-ae63-7c9290aeb8b0",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-014-R",
+  "papel": "revisor-claude",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 134045,
+    "output_tokens": 33652,
+    "thinking_tokens": 20558,
+    "cache_read_tokens": 551032,
+    "total_tokens": 167697
+  },
+  "turnos": 4,
+  "duracaoMs": 358946,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 22,
+  "ferramentasNegadas": [],
+  "invocacoes": 9,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "REPROVADO",
+    "resumo": "Revisão independente do T-014 (branch tarefa/T-014, commit 78eb207, run T-014-9c9d55c7-cbdf-4164-af20-ca13d7f0c854; modelo pedido/observado gemini-4-neon-high pela predefinição de cotas 1, esforço pedido high e não exposto pela CLI; orientado pelas skills veredito, web-design-guidelines/ADAPTACAO-PACTUM, marca-pactum e regras-do-dominio). Os testes de retrato nos 18 passos, mesma origem, foco ignorado, rótulo de destaque no palco, composição/alvos de 44 px, movimento reduzido e o ajuste de propósito do teste existente de retrato são fiéis ao Complemento v2.2 de orquestracao/tarefas/API-JORNADA.md, em TypeScript/Playwright estritos e só com seletores do contrato. Contudo, há um achado bloqueante no teste do diálogo do D01 (e2e/jornada.spec.ts:2178 e 2195): ele tenta clicar em \"Começar caso\" com o diálogo modal aberto, o que falha por interceptação de ponteiro/contenção modal contra uma interface correta com backdrop bloqueante (src/ui/CartaoAcordo.tsx:43-46 e design/branding/ACCESSIBILITY.md:19), impedindo o verde com o T-015.",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "parcial",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-014/vermelho.md:3-11 documenta o portão BOOT-completo-5b640d30 falhando só no passo e2e (18 falhas e 39 aprovados em 19 testes × 3 viewports, 0 instáveis), com TypeScript/lint/build verdes e 6 testes falhando (ajuste de propósito em e2e/jornada.spec.ts:1344-1389 e novos testes 1, 2, 3, 4 e 7). Porém, conforme a skill veredito, o critério em orquestracao/tarefas/T-014.json:31-34 exige que os testes fiquem verdes com a interface T-015; o teste 3 (e2e/jornada.spec.ts:2164-2212) falha hoje pelo bloqueio modal em Começar caso e continuará falhando contra uma interface T-015 correta."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "e2e/jornada.spec.ts:46-53, 346-366 e 496-524 conferem integralmente as 18 poses da tabela de orquestracao/tarefas/API-JORNADA.md:110-129; e2e/jornada.spec.ts:1064-1097 e 2012-2089 verificam nos 18 passos com o botão primário o elemento img em \"Analista da Pactum\", alt exato (L339-340, L2052), data-pose (L2053), sem title nem role redundante (L2054-2055), carga complete e naturalWidth/naturalHeight > 0 (L1079, L2057-2061), srcset com 512w e 1024w (L474-485, L2063-2073), proporção renderizada 1:1 com tolerância de 1 px (L2075-2081) e unicidade de img/retrato/[data-pose] sem pose futura no DOM (L2033-2044); e2e/jornada.spec.ts:2091-2162 valida mesma origem em currentSrc, srcset e ausência de requisições externas nos 18 passos."
+      },
+      {
+        "id": "C3",
+        "resultado": "parcial",
+        "evidencia": "Atendidos: foco ignorado sem aviso em ?v=2.0&foco=agua, ?v=2.0&foco=invalido e ?v=2.0&evento=E05&foco=invalido (e2e/jornada.spec.ts:1099-1116, 2214-2244); rótulo de destaque UM-01/Acordo ausente nas etapas 1, 6 e 7 e presente nas etapas 2 a 5 (L2246-2308); cabeçalho terminando antes do progresso com tolerância de 1 px e alvos mínimos de 44 × 44 px em todos os controles por etapa (L2310-2397, coerente com design/branding/ACCESSIBILITY.md:25); movimento reduzido sem animação ativa no retrato/seção Analista da Pactum e durações zeradas na troca de pose (L1118-1166, L2399-2466, coerente com e2e/bootstrap.spec.ts:26-44, design/branding/MOTION.md:38-42 e web-design-guidelines/references/command.md:53). Não atendido: o teste do diálogo do D01 (e2e/jornada.spec.ts:2164-2212) tenta clicar em \"Começar caso\" com o diálogo modal aberto (L2178 e L2195), fluxo impossível para interface correta (src/ui/CartaoAcordo.tsx:43-46 e design/branding/ACCESSIBILITY.md:19)."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "No diff (.pactum/anexos/orquestracao/execucoes/T-014/diff-completo.patch:1-711) e em e2e/jornada.spec.ts:1064-1166, 1344-1389 e 2012-2466, todos os seletores usam somente papéis ARIA (banner, navigation, region, img, button, dialog, status, heading, main), nomes acessíveis, textos e atributos do contrato (alt, data-pose, srcset, title, role) e a tag img exigida em API-JORNADA.md:103, sem classes CSS de implementação, data-testid, nomes de arquivos WebP nem novas dependências (L1-4 intactos), em TypeScript estrito (tipos explícitos, readonly e guards instanceof HTMLImageElement em L1076 e L1088)."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-014/diff-completo.patch:1-4 comprova que somente e2e/jornada.spec.ts foi modificado. Todos os testes existentes (inclusive identidade Pactum pela skill marca-pactum e expectativas/vazamento temporal pela skill regras-do-dominio) permaneceram intactos sem remoção nem afrouxamento; o único ajuste existente foi em e2e/jornada.spec.ts:1344-1389, alterando o retrato de SVG role=\"img\" para elemento img com alt exato, sem role redundante e sem title (aviso foco_desconhecido não era asserido na suíte anterior em L1631-1744)."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "bloqueante",
+        "arquivo": "e2e/jornada.spec.ts:2178,2195",
+        "descricao": "O teste do diálogo do D01 (e2e/jornada.spec.ts:2164-2212) abre o diálogo com \"Ler o acordo\" e tenta sair da etapa 1 clicando em \"Começar caso\" enquanto o diálogo está aberto (L2178 e L2195). Na interface real (src/ui/CartaoAcordo.tsx:43-46), o diálogo usa @base-ui/react/dialog modal com <Dialog.Backdrop className=\"fundo-detalhe\" /> bloqueante e contenção de foco (exigido por design/branding/ACCESSIBILITY.md:19 e web-design-guidelines/ADAPTACAO-PACTUM.md). Um diálogo modal correto impede o clique em botões abaixo do backdrop, fazendo este teste falhar por interceptação de ponteiro/timeout contra o T-015 correto. Além disso, fechar o diálogo antes de clicar em \"Começar caso\" daria falso positivo contra o bug atual em src/telas/Jornada.tsx:38,52,172-177 (onde acordoAberto só permanece true se o usuário sair da etapa 1 sem fechar o diálogo). Fluxo correto que cumpre API-JORNADA.md:133 sem exigir clique impossível e que captura o bug real: (1) navegar da etapa 1 para E00 com \"Começar caso\" e voltar à etapa 1 com page.goBack() (criando entrada futura no histórico; ou iniciar em /?v=2.0&evento=E00 e clicar em \"Voltar\" para criar histórico anterior); (2) abrir o diálogo com \"Ler o acordo\" e conferir toBeVisible(); (3) sair da etapa 1 pelo histórico do navegador com o diálogo aberto (page.goForward() no primeiro caso, ou page.goBack() no segundo) e conferir que chegou a E00 e que o diálogo fechou (toBeHidden()); (4) retornar à etapa 1 pelo histórico (page.goBack() / page.goForward()) e conferir que o diálogo não reabre sozinho (toBeHidden()), reabrindo apenas com novo clique em \"Ler o acordo\"; (5) repetir a saída pelo histórico com o diálogo aberto e retornar à etapa 1 com a tecla Home (page.keyboard.press('Home')), conferindo novamente que permanece fechado e só reabre com novo clique em \"Ler o acordo\"."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/jornada.spec.ts:2132-2149",
+        "descricao": "O teste de origem do retrato (L2091-2162) falharia caso o Vite embutisse as imagens como data: URI, pois new URL('data:...').origin retorna 'null' (diferente de origemPagina em L2132-2135 e L2144-2149) e o regex de extrairEntradasSrcset (e2e/jornada.spec.ts:476) quebra na vírgula interna de data URIs. Para WebP de 20 a 70 KB no Vite (cujo build.assetsInlineLimit padrão é 4 KB), a premissa de servir arquivos HTTP da mesma origem é razoável e segura em produção; o registro fica apenas como restrição conhecida caso o limite de inline seja alterado no futuro."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/jornada.spec.ts:2063-2081",
+        "descricao": "O teste 1 cobre exatamente o exigido em orquestracao/tarefas/T-014.json:28 (alt, data-pose, carga, srcset 512w/1024w, proporção renderizada 1:1 ±1 px, sem title e sem pose futura), mas não verifica os atributos HTML width/height explícitos nem sizes mencionados em API-JORNADA.md:105-106 e em web-design-guidelines/references/command.md:80 (prevenção de CLS). Não bloqueia porque não foi pedido no contrato T-014.json, mas pode ser avaliado como reforço opcional ao corrigir o teste 3."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-014-R",
+  "risco": "R3",
+  "candidatoBase": "403dc1bf68769e161ca0ea0513ee699ca280e9cf9e0b447a785eb74ed33e58a4",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
