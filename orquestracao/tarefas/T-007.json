@@ -1,0 +1,66 @@
+{
+  "id": "T-007",
+  "papel": "dominio",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "src/replay/navegacao.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/API-MOTOR.md",
+    "orquestracao/tarefas/T-007.md",
+    "src/dominio/",
+    "src/gerado/pacote.ts",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/decisoes-integracao-setup.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "src/replay/navegacao.ts"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Implemente src/replay/navegacao.ts cumprindo exatamente a API do replay v1 (orquestracao/tarefas/API-REPLAY.md; leia-a inteira): os tipos Foco, Capitulo, EstadoNavegacao, AcaoNavegacao, AvisoUrl, LeituraUrl e TeclaPressionada, as constantes versaoCenario, focos, capitulos e estadoInicial, e as funções capituloDe, reduzirNavegacao, projecaoDoCursor, lerUrl, escreverUrl e acaoDaTecla, todos exportados com esses nomes e assinaturas. Regras: (1) núcleo puro em TypeScript estrito, sem any: sem React, sem window, document, location, history ou localStorage, sem Date, Date.now, performance ou Math.random, sem rede e sem leitura de arquivo; URLSearchParams é permitido; (2) importe projetar, ordemEventos e o tipo ProjecaoCaso de '../dominio/projetar' e pacote de '../gerado/pacote'; o replay não calcula nenhuma regra de negócio: projecaoDoCursor(estado) é exatamente projetar(estado.evento); (3) não escreva à mão o que o pacote já fornece: versaoCenario vem de pacote.versao; capitulos vem de pacote.eventos ordenados pelo campo ordem e agrupados pelo campo capitulo (1 a 5), e a concatenação deve coincidir com ordemEventos (confira contra a tabela da API, mas derive do pacote); a navegação usa ordemEventos para próximo e anterior, nunca ordenação de texto dos ids (E13B fica entre E13 e E14); (4) reduzirNavegacao é pura e nunca muta o estado recebido, que pode estar congelado por Object.freeze; siga a tabela de ações da API: avancar e recuar param em E14 e E00 e preservam foco; reiniciar devolve estadoInicial; saltarCapitulo vai ao primeiro evento do capítulo e preserva foco, e capítulo que não seja inteiro de 1 a 5 (inclusive NaN, Infinity e 2.5) é ação inválida; irPara aceita só id de ordemEventos por comparação exata e sensível a caixa, preservando foco; focar troca só o foco (null limpa); ação inválida devolve um estado igual ao recebido; nenhuma ação produz evento fora de ordemEventos; (5) capituloDe lança Error para id fora de ordemEventos; (6) lerUrl segue as regras 1 a 5 e a precedência da seção URL da API à letra: aceita busca com ou sem '?', usa o primeiro valor de cada chave, ignora chaves desconhecidas, um parâmetro conta como presente quando a chave existe mesmo com valor vazio; com aviso de versão ou de evento o estado é sempre estadoInicial; foco desconhecido mantém o evento pedido com foco null; (7) escreverUrl devolve '?v=<versaoCenario>&evento=<id>' e acrescenta '&foco=<foco>' só quando foco não é null, nessa ordem; a ida e volta lerUrl(escreverUrl(e)) devolve { estado: e, aviso: null } para todo estado válido; (8) acaoDaTecla: ArrowRight → { tipo: 'avancar' }, ArrowLeft → { tipo: 'recuar' }, Home → { tipo: 'reiniciar' }; qualquer outra tecla, ou qualquer tecla com altKey, ctrlKey, metaKey ou shiftKey verdadeiro, devolve null. Você não tem acesso aos testes do oráculo nem às expectativas e não deve tentar acessá-los: implemente pela API e pelos docs. Um único arquivo, sem dependências novas, com comentários curtos citando a seção da API ou da stack onde a regra vem de lá.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com o oráculo T-006 (testes/replay.oraculo.test.ts) presente e inalterado"
+    },
+    {
+      "id": "C2",
+      "esperado": "API exata da API-REPLAY v1: nomes, tipos, assinaturas, tabela de ações, regras e precedência de lerUrl, formato de escreverUrl e teclado"
+    },
+    {
+      "id": "C3",
+      "esperado": "versão e capítulos derivados de src/gerado/pacote.ts; navegação por ordemEventos; projeção só por projetar(), sem regra de negócio no replay"
+    },
+    {
+      "id": "C4",
+      "esperado": "núcleo puro e determinístico: sem React, DOM global, relógio real, aleatoriedade, rede ou arquivo; não muta o estado recebido"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente src/replay/navegacao.ts alterado; oráculo e expectativas não lidos"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Escreva o contrato do T-007 e dispare' (predefinição de cotas 1 ativa, ARQ-05)."
+  },
+  "cadeia": {
+    "implementacao": "dominio (Gemini 4 Neon, high) via executar.mjs",
+    "portao": "npm run portao na branch tarefa/T-007 (parte de tarefa/T-006) com o patch aplicado",
+    "revisao": "revisor-claude (Gemini 4 Neon na predefinição 1), contrato T-007-R",
+    "julgamento": "juiz-gemini (Gemini 4 Neon), contrato T-007-J, em conjunto com o oráculo T-006",
+    "aprovacaoR3": "Lucas, em conjunto com o T-006",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-REPLAY v1 (01/12/2026); API-MOTOR v1.1"
+}
