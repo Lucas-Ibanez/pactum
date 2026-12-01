@@ -177,5 +177,28 @@
       "roteiroCli21h": "substituído (ARQ-02)"
     },
     "historicoGit": "commit 845b8fb ainda contém a versão anterior do diagnóstico com o nome do perfil Windows; não reescrito porque AGENTS.md veda destruição de Git; decisão de reescrever antes do push fica com o Lucas"
+  },
+  "cadeias": {
+    "T001": {
+      "branch": "tarefa/T-001",
+      "candidato": "cea1735",
+      "revisao": "APROVADO (revisor-claude, claude-opus-5-5)",
+      "julgamento": "APROVADO (juiz-gemini, gemini-4-neon-high, T-001-J2-4e41fec7)",
+      "ciclos": "2/3",
+      "prontoFraco": "1/1",
+      "r3": "pendente_Lucas",
+      "integracao": "pendente_Lucas",
+      "resumo": "orquestracao/execucoes/T-001/cadeia.md"
+    },
+    "T002": {
+      "branch": "tarefa/T-002",
+      "candidato": "891e779",
+      "implementador": "usabilidade (claude-sonnet-5-5)",
+      "revisao": "APROVADO (revisor-claude, claude-opus-5-5)",
+      "julgamento": "APROVADO (juiz-gemini, gemini-4-neon-high, T-002-J-96ffd988)",
+      "risco": "R2",
+      "integracao": "pendente_Lucas"
+    },
+    "proxima": "T-003 (proposta, M1–M4) e oráculo independente após R3 do T-001"
   }
 }
