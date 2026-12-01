@@ -8,6 +8,12 @@ import crypto from 'node:crypto';
 import { iniciarSessao, observarStatus, exigirSessao, revogarSessao } from '../ferramentas/guardas/sessao.mjs';
 import { temporario } from './apoio/temporario.mjs';
 
+// Testes que acionam o hook real da CLI gravam estado de sessão fictícia na raiz. Ao terminar,
+// remove só o que este processo criou; estados preexistentes ficam intactos.
+const estadoCli=path.join(raiz,'.cache','guardas-claude');
+const estadosPreexistentes=new Set(fs.existsSync(estadoCli)?fs.readdirSync(estadoCli):[]);
+process.once('exit',()=>{try{for(const n of fs.readdirSync(estadoCli))if(!estadosPreexistentes.has(n))fs.rmSync(path.join(estadoCli,n),{recursive:true,force:true});}catch{}});
+
 function identidade(base=raiz){
   const p={session_id:crypto.randomUUID(),cwd:base,agent_type:'orquestrador',source:'startup',hook_event_name:'SessionStart',permission_mode:'default'};
   const t={session_id:p.session_id,cwd:base,version:'2.1.326',agent:{name:'orquestrador'},model:{id:'claude-opus-5-5'},effort:{level:'high'}};

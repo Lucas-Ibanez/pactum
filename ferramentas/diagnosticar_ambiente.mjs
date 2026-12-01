@@ -33,7 +33,7 @@ if (entrada(import.meta.url)) {
     tipos[nome] = r;
   }
   const clis = {};
-  for (const cmd of ['claude','codex','agy']) clis[cmd] = await executar(cmd, ['--version'], { timeout: 10000 });
+  for (const cmd of ['claude','agy']) clis[cmd] = await executar(cmd, ['--version'], { timeout: 10000 });
   const relatorio = { node: process.versions.node, npm: '11.19.0', plataforma: process.platform, arquitetura: process.arch, shell: 'PowerShell', nodeAprovado: process.versions.node.startsWith('26.'), pacotes: resultados, tipos, clis };
   gravar(path.join(raiz,'orquestracao/execucoes/BOOT-ambiente.json'),serializar(relatorio));
   console.log('Diagnóstico registrado; sem chamada de modelos.');

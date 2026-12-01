@@ -22,6 +22,7 @@ describe('importação do pacote entregue, sem motor fictício',()=>{
   // só nesta verificação de I/O, com as mesmas asserções de integridade.
   it('gera os mesmos bytes e hash em outro caminho da máquina',()=>{
     const copia=temporario('.cache/pacote-');
+    try{
     for(const p of ['package.json','PACTUM_PROMPT_SETUP_INICIAL_CODEX.md','pacto_mvp_pacote-completo_v3','pactum_branding-design_kit_v1.1','dados','design','docs','AGENT.md','orquestracao/insumos.json','orquestracao/proveniencia/arquivos.json']){const dest=path.join(copia,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.cpSync(path.join(raiz,p),dest,{recursive:true});}
     const a=compilar(raiz,true),b=compilar(copia);
     expect(a.hashConteudo).toBe(b.hashConteudo);
@@ -29,6 +30,7 @@ describe('importação do pacote entregue, sem motor fictício',()=>{
     const local=path.join(copia,'dados/canonico/eventos.json');fs.appendFileSync(local,' ');
     expect(()=>compilar(copia)).toThrow(/Espelho divergente/);
     expect(fs.readFileSync(local,'utf8').endsWith(' ')).toBe(true);
+    }finally{fs.rmSync(copia,{recursive:true,force:true});}
   },15000);
   it('converte USD com precisão exata e recusa frações inválidas/overflow',()=>{
     expect(centavos('10.01')).toBe(1001);expect(centavos('-150000')).toBe(-15000000);

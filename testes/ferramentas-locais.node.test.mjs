@@ -43,8 +43,7 @@ test('streams NTFS ocultos e junction são recusados por metadados',{skip:proces
 });
 test('runner recusa origem real e executável externo antes de iniciar WSL',async()=>{
   await assert.rejects(()=>executarNoWsl({contexto:raiz,argv:['/runtime/bin/node']}),/área exclusiva/);
-  const area=path.join(raiz,'.cache/isolamento-wsl');fs.mkdirSync(area,{recursive:true});
-  const dir=fs.mkdtempSync(path.join(area,'contrato-negativo-'));
+  const dir=temporario('.cache/isolamento-wsl/contrato-negativo-');
   await assert.rejects(()=>executarNoWsl({contexto:dir,argv:['/init','powershell.exe']}),/não autorizado/);
   await assert.rejects(()=>executarNoWsl({contexto:dir,argv:['/bin/sh'],timeoutMs:0}),/Timeout/);
   await assert.rejects(()=>executarNoWsl({contexto:dir,argv:['/bin/sh'],escrita:['../fora']}),/recusado/);

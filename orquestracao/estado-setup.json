@@ -186,8 +186,8 @@
       "julgamento": "APROVADO (juiz-gemini, gemini-4-neon-high, T-001-J2-4e41fec7)",
       "ciclos": "2/3",
       "prontoFraco": "1/1",
-      "r3": "pendente_Lucas",
-      "integracao": "pendente_Lucas",
+      "r3": "aprovado_pelo_Lucas_2026-11-30",
+      "integracao": "integrado_em_main_c162761",
       "resumo": "orquestracao/execucoes/T-001/cadeia.md"
     },
     "T002": {
@@ -197,8 +197,20 @@
       "revisao": "APROVADO (revisor-claude, claude-opus-5-5)",
       "julgamento": "APROVADO (juiz-gemini, gemini-4-neon-high, T-002-J-96ffd988)",
       "risco": "R2",
-      "integracao": "pendente_Lucas"
+      "integracao": "integrado_em_main_ca3eaa2"
     },
-    "proxima": "T-003 (proposta, M1–M4) e oráculo independente após R3 do T-001"
+    "proxima": "oráculo independente em vermelho documentado; T-003 (M1–M4) como proposta"
+  },
+  "limpeza": {
+    "data": "2026-11-30",
+    "decisao": "LIMPEZA-01",
+    "removidos": [
+      "adaptador e homologação Codex/MXC (ARQ-01)",
+      "prova BOOT de leitura agy via ponte MCP, substituída pela ARQ-03",
+      "adaptador agy legado e protocolo de vínculo antigo sem uso",
+      "fixtures e roteiro da homologação da CLI 21h (ARQ-02)",
+      "sobras locais em .cache e branches já integradas"
+    ],
+    "preservados": "insumos recebidos, espelhos, evidências, docs, guardas da CLI, runner WSL e binários locais"
   }
 }

@@ -57,3 +57,6 @@
 {"origem":"setup","id":"BOOT-completo-b326d4ab-5267-42ac-9e1f-3fc06f2312c6","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T02:05:27.235Z","papel":"revisor-claude","agentId":"a8d8706971f9e9c32","modelosObservados":["claude-opus-5-5"],"transcricaoLida":true}
 {"origem":"adapter","runId":"T-002-J-96ffd988-e5a4-4fab-b90c-a8f69ef174e2","tarefa":"T-002-J","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":41531}
+{"origem":"setup","id":"BOOT-completo-d14f39c0-5f66-45c5-bb0d-f9014aebe30a","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-completo-3a6def91-fa56-4aa7-a36f-a9df22431fd3","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-completo-3f5a3b8d-b2d6-41df-bb5e-a40cc1f09c35","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}

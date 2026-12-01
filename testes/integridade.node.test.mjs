@@ -6,7 +6,8 @@ import { raiz, sha256, serializar, seguro } from '../ferramentas/lib/arquivos.mj
 import { resolver, conferirManifesto } from '../ferramentas/insumos.mjs';
 import { capturar, validarDiff, prepararCopia, baselineIgual } from '../ferramentas/agentes/integridade.mjs';
 import { sincronizarSkills } from '../ferramentas/agentes/sincronizar_skills.mjs';
-function temp(){fs.mkdirSync(path.join(raiz,'.cache'),{recursive:true});return fs.mkdtempSync(path.join(raiz,'.cache/integridade-'));}
+import { temporario } from './apoio/temporario.mjs';
+function temp(){return temporario('.cache/integridade-');}
 function arquivo(base,p,txt='teste'){const f=seguro(base,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,txt);}
 test('resolve raízes rasas e internas, rejeita ambiguidade e escolhe duplicata idêntica',()=>{
   for(const prefixo of ['','interna/']){const dir=temp();arquivo(dir,`mvp/${prefixo}a`);arquivo(dir,`mvp/${prefixo}b`);assert.equal(resolver(dir,'mvp',['a','b']).root,path.resolve(dir,'mvp',prefixo));}

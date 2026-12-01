@@ -1,4 +1,4 @@
-# T-001 — cadeia completa (aguarda R3 do Lucas)
+# T-001 — cadeia completa (R3 aprovado e integrado)
 
 | Etapa | Quem (modelo comprovado) | Resultado | Evidência |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | Portão C1 | orquestrador | Código 0, 47/47, commit `cea1735` | `BOOT-completo-50bd782b…` |
 | Revisão | revisor-claude (`claude-opus-5-5`) | **APROVADO**, 4 achados menores | `T-001/revisao-claude-ciclo2.md` |
 | Julgamento | juiz-gemini (`gemini-4-neon-high`) | **APROVADO**, C1–C5 atendidos, achados menores | run `T-001-J2-4e41fec7…` |
-| **Aprovação R3 e integração** | **Lucas** | **Pendente** | diff exato: `git diff 22ef33e cea1735 -- src/dominio/tipos.ts` |
+| **Aprovação R3 e integração** | **Lucas** | **Aprovado e integrado em main (merge c162761)** | diff exato: `git diff 22ef33e cea1735 -- src/dominio/tipos.ts` |
 
 - **Ciclos de correção usados:** 2 de 3. **PRONTO FRACO usados:** 1 de 1. **Replanejamentos:** 0.
 - **Esforço:** é o pedido (high); a CLI agy não o expõe.

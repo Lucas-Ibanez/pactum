@@ -89,3 +89,5 @@ Cadeia T-001 (branch tarefa/T-001):
 Cadeia T-002 (branch tarefa/T-002): usabilidade (claude-sonnet-5-5) → portão no commit 891e779 → revisor-claude (claude-opus-5-5) APROVADO → juiz-gemini (gemini-4-neon-high) APROVADO; risco R2, só integração pelo Lucas.
 
 Uso Gemini reportado pela CLI: cerca de 1,12 milhão de tokens no total, sendo 108 mil na homologação, 628 mil nas três execuções do T-001, 341 mil nos dois julgamentos do T-001 e 42 mil no julgamento do T-002. Esforço agy não exposto pela CLI. Nenhum GPT/OpenAI, reserva automática ou crédito adicional. Sem push, tag ou deploy; integração pelo Lucas.
+
+2026-11-30 — R3-T001-integracao-e-LIMPEZA-01 — Origem setup; orquestrador Claude Opus 5.5 no chat do VS Code, sem chamadas a outros modelos. Lucas aprovou o R3 do T-001 e pediu para integrar T-001 e T-002, resolver conflitos e limpar o repositório. Merges --no-ff com conflitos só nos registros (log por união, 59 linhas sem perda); tipos.ts integrado idêntico ao candidato aprovado cea1735; portão pós-merge com código 0. Limpeza conforme decisoes.md (LIMPEZA-01), com testes ajustados e autolimpeza de temporários.

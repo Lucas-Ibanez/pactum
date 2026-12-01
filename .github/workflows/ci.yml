@@ -2,7 +2,7 @@ name: Bootstrap e verificações
 on:
   pull_request:
   push:
-    branches: [main, 'codex/**', 'dia/**']
+    branches: [main, 'tarefa/**', 'dia/**']
 permissions:
   contents: read
 jobs:
