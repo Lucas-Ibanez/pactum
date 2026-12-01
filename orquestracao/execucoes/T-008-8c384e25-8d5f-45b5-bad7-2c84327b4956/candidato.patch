@@ -1,0 +1,22 @@
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index 4875ce6..dfece9d 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -2,7 +2,7 @@
+ @import "./tokens.css";
+ 
+ :root {
+-  font-family: var(--p-font-sans);
++  font-family:var(--p-font-sans);
+   color: var(--p-text);
+   background: var(--p-canvas);
+   font-synthesis: none;
+@@ -325,7 +325,7 @@ p {
+ }
+ 
+ .referencia {
+-  font-family: var(--p-font-mono);
++  font-family:var(--p-font-mono);
+   font-size: var(--p-type-code-size);
+   line-height: var(--p-type-code-line);
+   font-weight: var(--p-type-code-weight);
