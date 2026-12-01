@@ -1,0 +1,177 @@
+{
+  "runId": "T-010-J-e8c4824f-4f74-4446-a13d-0dcaae225cd9",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-010-J",
+  "papel": "juiz-gemini",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 267396,
+    "output_tokens": 40241,
+    "thinking_tokens": 18667,
+    "cache_read_tokens": 1543266,
+    "total_tokens": 307637
+  },
+  "turnos": 4,
+  "duracaoMs": 368574,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 42,
+  "ferramentasNegadas": [],
+  "invocacoes": 12,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "PRONTO_FRACO",
+    "resumo": "Julgamento conjunto independente T-010-J (papel juiz-gemini; modelo pedido/observado Gemini 4 Neon / gemini-4-neon-high na predefinição de cotas 1 ARQ-05, sem verificador de outro provedor por decisão do Lucas; esforço pedido high, não comprovado pela telemetria da CLI conforme .pactum/anexos/orquestracao/execucoes/T-011/vermelho.md:4; orientado pela skill veredito). Candidato: commit 97f7bd49d54db1b60b0a7a4b3d6e818dd5495534 (97f7bd4) na branch tarefa/T-010 a partir de tarefa/T-011; portão independente BOOT-completo-ff49fcc0-6abc-4c09-940a-ecf879944933.json com código 0 (Vitest 68/68, e2e 75/75, guardas 50/50, orçamento 108.427 bytes gzip). Avaliação de T-011 (e2e): C1 atendido (vermelho documentado BOOT-completo-7768e38a com 51 falhas esperadas — 12×3 em cena.spec.ts e 5×3 nos dois acabamentos de replay.spec.ts — e verde 75/75 junto ao T-010); C2 atendido (12 testes em e2e/cena.spec.ts cobrindo desenho sem texto/cor literal, legenda, pinos, lista, recolher, contenção e razão 1280↔1440, alvos 44 px, composição, vazamento, animação/reduced-motion e axe); C3 atendido (UM-01 derivado de dados/canonico/estados_esperados.json em E00→E14, foco sincronizado entre pino/lista/cartão e diálogo D01 pelos três acionadores com Escape); C4 atendido (independência preservada: só papéis ARIA, nomes acessíveis, textos e atributos do contrato, sem seletores CSS de implementação); C5 atendido (apenas e2e/cena.spec.ts blob 7b094a8 e e2e/replay.spec.ts blob bd1ff6d alterados, intactos desde T-011-R, com e2e/bootstrap.spec.ts intocado em 88ecb17 e sem afrouxamento de asserções). Avaliação de T-010 (interface): C1, C2, C3 e C5 atendidos (primitiva caixa() pura e correta, cena isométrica esquemática legível sem elementos proibidos nem cor literal, MapaCampus cumprindo API-CENA.md v1.1 à letra inclusive nome acessível do pino UM-01 calculado do conteúdo sem label-content-name-mismatch, contrato v1 preservado sem vazamento temporal, 4 acabamentos corretos e escrita restrita aos 10 arquivos do contrato). C4 é parcial por 1 achado importante de acessibilidade pendente: abaixo de 1024 px, a inversão visual por CSS order (.coluna-cartoes order: 1; .mapa-campus order: 2) cria divergência severa em zigue-zague entre ordem visual e ordem de tabulação/leitura (DOM mantém MapaCampus antes de CartoesAssunto), violando design/branding/ACCESSIBILITY.md:18,43 e WCAG 2.4.3 (Focus Order, Nível A), afetando teclado em telas estreitas, leitores de tela e desktop sob zoom ≥ 200%. Sem achados bloqueantes; os 3 achados menores de T-011-R e os demais 3 achados menores de T-010-R procedem (nenhum risco de T-011-R se materializou na interface), somados a 1 achado menor adicional sobre tipografia de 12 px nos rótulos dos pinos. Pela regra do contrato, resta apenas lacuna importante: veredito PRONTO_FRACO.",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/BOOT-completo-ff49fcc0-6abc-4c09-940a-ecf879944933.json:1-166 comprova npm run portao completo no commit 97f7bd49d54db1b60b0a7a4b3d6e818dd5495534 com código 0 (Node 26.13.1, npm 11.19.0, runtimeAprovado: true): integridade, skills, agentes, tokens, dados, typecheck, lint, Vitest 68/68, varredura, vite, orçamento (108.427 bytes gzip), marca, e2e 75/75 (chromium-390/1280/1440) e guardas 50/50. Em .pactum/anexos/orquestracao/execucoes/T-010/diff-completo.patch:1-1031, e2e/cena.spec.ts (blob 7b094a8, 940 linhas) e e2e/replay.spec.ts (blob bd1ff6d) são idênticos aos aprovados em T-011-R, e e2e/bootstrap.spec.ts (88ecb17) não foi tocado. O verde decorre do cumprimento do contrato pela interface, inclusive após correção real do erro axe do ciclo 0 (.pactum/anexos/orquestracao/execucoes/T-010/retorno-ciclo0.md:5-9). Orientado pela skill veredito."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "src/cena/primitivas.ts:33-91 implementa projetarIso, poligonoIso, caixa(x,y,z,largura,profundidade,altura) pura retornando topo [t00,t10,t11,t01], esquerda [t01,t11,b11,b01] e direita [t10,t11,b11,b10], e coordenadaEmPorcentagem no viewBox 800×520. src/cena/CampusIsometrico.tsx:18-34,241-495 desenha três volumes com coberturas, pátio, cerca com portão, via, ligação à rede pública chegando ao gabinete UM-01 junto ao acesso (x 13.0..15.6 ao lado do ramal x 16.5..19.8) e contexto residencial/arbóreo, com aria-hidden='true' e focusable='false', sem text/tspan/número nem cor literal. src/cena/MapaCampus.tsx:52-234 entrega section 'Mapa esquemático do campus' via aria-labelledby em h2, legenda permanente 'Representação esquemática' fora do contêiner recolhível #conteudo-mapa-campus, recolher com aria-expanded/aria-controls começando expandido, .cena-palco com aspect-ratio 800/520, pinos em porcentagem (UM-01 33.61%/61.29%, Acordo 65.96%/24.27%), nome acessível do pino UM-01 calculado do conteúdo ('UM-01' + span.somente-leitor ' — janela de alerta: ' + rótulo, produzindo exatamente 'UM-01 — janela de alerta: <rótulo>' sem aria-label), lista 'Pontos do campus' sempre visível e alvos >= 44×44 px (src/estilos/app.css:797-798,929-930). Composição desktop 1.38fr/1fr (~58%/42%, app.css:455-460) e celular em coluna única (app.css:1349-1361). Os 4 acabamentos constam em useReplay.ts:203-204, app.css:1258, Cabecalho.tsx:19-20 e CartoesAssunto.tsx:135-137,211-220. Todos os itens são exigidos em e2e/cena.spec.ts:257-940 e e2e/replay.spec.ts:464-517."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "src/cena/MapaCampus.tsx:54-62,122-140,197-198 deriva o rótulo e o selo do UM-01 exclusivamente de projecao.water.alert.status pela tabela textos.statusAgua (via useReplay.ts:272 → projecaoDoCursor(estado) em src/replay/navegacao.ts:200-202), sem cálculo próprio nem leitura de eventos futuros; despacha onFocar(aguaEmFoco ? null : 'agua') sincronizando aria-pressed com 'Destacar Água da rede' e data-foco='true' (CartoesAssunto.tsx:199-207). Conferido contra dados/canonico/estados_esperados.json:1-1002 (E00 alert.status='insufficient_evidence' → 'Evidência insuficiente'; E01–E14 'above_rule' → 'Acima da regra') e verificado ponta a ponta sem vazamento temporal em e2e/cena.spec.ts:364-479,795-834 e e2e/replay.spec.ts:660-1146. Contrato v1 API-INTERFACE-REPLAY.md integralmente preservado."
+      },
+      {
+        "id": "C4",
+        "resultado": "parcial",
+        "evidencia": "Identidade visual e partes centrais da acessibilidade atendidas: todas as cores da cena e dos pinos usam exclusivamente tokens var(--p-*) em src/estilos/app.css:520-867 (varredura OK); CampusIsometrico.tsx:344-493 não contém rio, lago, captação, telemetria, energia solar, tráfego, partículas, SMIL, animação contínua nem número na arte; prefers-reduced-motion zera transições (app.css:1462-1471); foco visível :focus-visible outline 2px/offset 3px sem recorte por overflow (app.css:28-31,503-510); axe sem violação séria/crítica em E00, E06 e E14 nos três viewports; retorno de foco do diálogo D01 pelos três acionadores comprovado em Chromium (VisaoGeral.tsx:38-62, CartaoAcordo.tsx:73-134, e2e/cena.spec.ts:481-519,578-583). Contudo, abaixo de 1024 px, src/estilos/app.css:1349-1361 usa .coluna-cartoes { order: 1 } e .mapa-campus { order: 2 } sobre o DOM de src/telas/VisaoGeral.tsx:132-147 (MapaCampus antes de CartoesAssunto), fazendo o foco de teclado e o leitor de tela saltarem sobre os 4 cartões para o mapa abaixo, voltarem para cima aos cartões e saltarem novamente sobre o mapa até os capítulos — violação importante de design/branding/ACCESSIBILITY.md:18,43 e WCAG 2.4.3 (Focus Order, Nível A)."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-010/diff-completo.patch:1-2721 confirma alteração exclusiva dos 2 arquivos de escrita de T-011.json:8-11 (e2e/cena.spec.ts blob 7b094a8, e2e/replay.spec.ts blob bd1ff6d, intactos desde a revisão T-011-R) e dos 10 arquivos de escrita de T-010.json:8-19 (src/cena/primitivas.ts, src/cena/CampusIsometrico.tsx, src/cena/MapaCampus.tsx, src/telas/VisaoGeral.tsx, src/telas/useReplay.ts, src/ui/CartaoAcordo.tsx, src/ui/CartoesAssunto.tsx, src/ui/Cabecalho.tsx, src/textos/pt-BR.ts e src/estilos/app.css). Nenhuma dependência nova, nenhuma alteração em tokens.css ou domínio, e independência preservada entre e2e (só papéis, nomes, textos e atributos do contrato) e interface."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "importante",
+        "arquivo": "src/estilos/app.css:1349-1361",
+        "descricao": "Abaixo de 1024 px, .coluna-cartoes (order: 1) e .mapa-campus (order: 2) invertem a ordem visual em relação ao DOM de src/telas/VisaoGeral.tsx:132-147 (onde MapaCampus precede CartoesAssunto). Ao navegar por Tab após 'Reiniciar história', o foco salta visualmente por cima dos 4 cartões até o bloco do mapa (5 controles interativos), depois sobe de volta centenas de pixels para os 4 cartões e torna a saltar por cima do mapa até a faixa de capítulos; além disso, leitores de tela em tela estreita recebem a cena antes dos cartões, frustrando o objetivo de DESIGN.md §5 e API-CENA.md:32. Diante de design/branding/ACCESSIBILITY.md:18 ('Ordem de tabulação acompanha a leitura'), ACCESSIBILITY.md:43 ('Testar percurso inteiro com teclado, retorno de foco e leitura em tela estreita') e WCAG 2.4.3 (Focus Order, Nível A) — inclusive para usuários de teclado no desktop sob zoom ≥ 200% (WCAG 1.4.10 Reflow, que cai abaixo de 1024 CSS px) — esta lacuna é importante, não menor. Como a aplicação é SPA React client-side, pode ser corrigida sincronizando a ordem dos dois filhos no DOM conforme matchMedia('(max-width: 1023px)') com keys estáveis (ou elevando mapaVisivel), sem duplicação de markup nem tabindex positivo."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/telas/VisaoGeral.tsx:47-62",
+        "descricao": "O retorno de foco do diálogo D01 pelos três acionadores funciona nos e2e em Chromium (e2e/cena.spec.ts:481-519,578-583 e e2e/bootstrap.spec.ts:93-114), mas depende de alvo.focus() + queueMicrotask em useEffect paralelo ao gerenciamento de foco do @base-ui/react/dialog (sem cancelamento no cleanup se reabrir, e sem queueMicrotask no ramo não-controlado em src/ui/CartaoAcordo.tsx:59-71), em vez de passar a ref do acionador via prop finalFocus de Dialog.Popup; além disso, src/ui/CartaoAcordo.tsx:99 mantém aria-expanded={estaAberto} em 'Ler acordo e evidência' mesmo quando o diálogo foi aberto pelos botões de MapaCampus.tsx:150,220 (que usam apenas aria-haspopup='dialog'). Achado da revisão T-010-R procedente."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/estilos/app.css:836-842",
+        "descricao": ".pino-um01-codigo declara font-weight: 600 com font-family:var(--p-font-mono), mas IBM Plex Mono no kit tem apenas peso 400 (src/estilos/tokens.css:95,179-185; design/branding/TYPOGRAPHY.md:7,24) e :root aplica font-synthesis: none (app.css:8), tornando 600 ineficaz e divergente de --p-type-code-weight. Achado da revisão T-010-R procedente."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/estilos/app.css:848-857,1421-1425",
+        "descricao": ".pino-um01-status (linha 854) e .pino-acordo abaixo de 640 px (linha 1422) usam var(--p-type-meta-size) (12 px) em rótulo de estado/ação principal do pino, quando design/branding/ACCESSIBILITY.md:11 e TYPOGRAPHY.md:22-24 restringem 12 px a IDs e metadados secundários (os equivalentes na lista mantêm 14 px em .selo-estado e .botao)."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/textos/pt-BR.ts:202-203",
+        "descricao": "textos.campusCena.pinoUm01Nome ficou sem uso após o ciclo 1 remover o aria-label do pino UM-01 e compor o nome acessível pelo conteúdo com pinoUm01Separador em src/cena/MapaCampus.tsx:125-140. Achado da revisão T-010-R procedente."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/cena.spec.ts:163-171,556-568,606-665",
+        "descricao": "Os três achados menores de endurecimento da revisão T-011-R procedem no código dos e2e — temFocoVisivel aceita boxShadow !== 'none' sem comparar repouso nem checar overflow: hidden do contêiner (linhas 163-171), recolher o mapa não reconfere explicitamente a legenda permanente após ocultar (linhas 556-568), e a estabilidade relativa 1280↔1440 não afirma que boxSvg.width efetivamente variou (linhas 606-665) — mas inspeção direta da interface T-010 comprova que nenhum desses três riscos se materializou no candidato 97f7bd4."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-010-J",
+  "risco": "R3",
+  "candidatoBase": "e6999efa2946438aed0b41e0c1a8526642028df14ed2affdd1970ceec855e1d4",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
