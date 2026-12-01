@@ -1,0 +1,62 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-05",
+  "etapa": "troca de predefinição google → gemini",
+  "autorizacao": "Lucas no chat VS Code: deixar ativa a predefinição 1 (todos os agentes com Gemini, orquestrador na assinatura Claude)",
+  "antes": "5ad0e8173c6a490f94ed0d1da8791473171efff680084a31593418407dfc1994",
+  "alteracoes": [
+    {
+      "path": "orquestracao/perfis/interface.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1234,
+        "sha256": "b4c958fe856a1e5aa7e8725f02198e9ac4e5ff7a80adcfc69c98ee2fa3a4b086"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1217,
+        "sha256": "3554d38023c7d1df6b54abe0df5117ff47f34bd1f8e2ee5bf4f8c853b5f94c7d"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/revisor-claude.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 958,
+        "sha256": "81798f9e5cad4ac6b34ec723fcfe393812dc0a326f71c3ca6d4d4cedb9cc8367"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 941,
+        "sha256": "1a8c6c3ec916480f470a1eea6db568f6e645f843bce975bb69cd9451aedc8833"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/usabilidade.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1051,
+        "sha256": "221bb95a4491ec5ed468612b11b087393c528573f077d2f7529b0d69f9b77688"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1034,
+        "sha256": "d2c259793da7f47725bdaf498755d4b28d527281fb7d748d18568287009254bd"
+      }
+    },
+    {
+      "path": "orquestracao/predefinicao.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 143,
+        "sha256": "1b8d6f95bf6fb2c5d18e90ba6fd7ba86e44a3896f2cd93eb314ecefcd0e78d97"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 225,
+        "sha256": "447008dbca7e3313bceb6261704749dfc89c20971f3ca09913f91623b9813f0c"
+      }
+    }
+  ],
+  "depois": "a7bd985dbc5bc7a7127122f2809b0b4723cc235246fa369ccd7d0770b602d28f"
+}

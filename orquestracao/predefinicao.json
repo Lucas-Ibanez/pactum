@@ -1,0 +1,6 @@
+{
+  "ativa": "gemini",
+  "decisao": "ARQ-05",
+  "comando": "node ferramentas/agentes/predefinicao.mjs --ativar <1|2|3>",
+  "evidencia": "orquestracao/execucoes/ARQ-05/predefinicoes/20261201T113846Z-google-para-gemini.json"
+}
