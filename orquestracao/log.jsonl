@@ -68,3 +68,4 @@
 {"origem":"setup","id":"BOOT-completo-5a813b37-b930-4e8a-abc3-781e407abec0","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T03:27:35.778Z","papel":"revisor-claude","agentId":"a1d5768f613b6e949","modelosObservados":["claude-opus-5-5"],"transcricaoLida":true}
 {"origem":"adapter","runId":"T-005-J-ac4768c9-672a-4ca8-ab10-62cb50a1dc2c","tarefa":"T-005-J","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":403605}
+{"origem":"setup","id":"BOOT-completo-3a80b28e-8be1-40f9-90e9-77dd6575982c","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}

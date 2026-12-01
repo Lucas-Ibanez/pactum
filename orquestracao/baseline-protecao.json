@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "dados gerados pelo compilador do motor T-005 (parametros.ts e manifesto), revisados pelo orquestrador; revisão em orquestracao/execucoes/T-005/evidencias/revisao-baseline.json",
+  "origem": "registro do R3 do T-004+T-005 aprovado pelo Lucas; revisão em orquestracao/execucoes/T-005/integracao/evidencias/revisao-baseline.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -1139,8 +1139,8 @@
     },
     "orquestracao/estado-setup.json": {
       "tipo": "arquivo",
-      "bytes": 9730,
-      "sha256": "a625965bce508653bd001d4c70692112fd639d7886ab4fd7eed33ede65be89c7"
+      "bytes": 10295,
+      "sha256": "be0ce4be7b075fb50617a9d5dd0a890ad23feeafe6aac49b64cd0fd43b874581"
     },
     "orquestracao/insumos.json": {
       "tipo": "arquivo",

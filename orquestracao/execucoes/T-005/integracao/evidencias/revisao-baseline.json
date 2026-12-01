@@ -1,0 +1,21 @@
+{
+  "origem": "setup",
+  "autorizacao": "Lucas no chat VS Code: estado-setup com a integração T-004+T-005",
+  "antes": "a4be36e3553187816993c1e459972f62dca423a8d3af55ef8d7af3acd97e753f",
+  "alteracoes": [
+    {
+      "path": "orquestracao/estado-setup.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 9730,
+        "sha256": "a625965bce508653bd001d4c70692112fd639d7886ab4fd7eed33ede65be89c7"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 10295,
+        "sha256": "be0ce4be7b075fb50617a9d5dd0a890ad23feeafe6aac49b64cd0fd43b874581"
+      }
+    }
+  ],
+  "depois": "e118f8ce46df8b5970016e609cfca00474a6a3743ba2019e6122e7c4c857fcb4"
+}

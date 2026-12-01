@@ -1,4 +1,4 @@
-# T-004 + T-005 — oráculo e motor (aguarda R3 do Lucas)
+# T-004 + T-005 — oráculo e motor (R3 aprovado e integrado)
 
 | Etapa | Quem (modelo comprovado) | Resultado | Evidência |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | Portão C1 | orquestrador | código 0; Vitest 33/33; guardas 40/40 | `BOOT-completo-5a813b37…` (commit 588b062) |
 | Revisão | revisor-claude (`claude-opus-5-5`) | **APROVADO** | `T-005/revisao-claude.md` |
 | Julgamento conjunto | juiz-gemini (`gemini-4-neon-high`) | **APROVADO**, C1–C5 atendidos, só achados menores | run `T-005-J-ac4768c9…` |
-| **R3 e integração** | **Lucas** | **Pendente** | diff: `git diff main 588b062 -- src ferramentas testes` |
+| **R3 e integração** | **Lucas** | **Aprovado e integrado em main (merge 489acf6)** | diff: `git diff main 588b062 -- src ferramentas testes` |
 
 - **Independência:** o motor não leu expectativas, a tabela de resultados nem os testes. Os retornos entre ciclos citaram só nomes de campos, e os dois verificadores confirmaram que não há tabela por evento. O oráculo continua idêntico desde o vermelho (blob 65efbb7).
 - **Ciclos:** 2 de 3 no motor e nenhum no oráculo; nenhum PRONTO FRACO.

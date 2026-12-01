@@ -199,7 +199,19 @@
       "risco": "R2",
       "integracao": "integrado_em_main_ca3eaa2"
     },
-    "proxima": "oráculo independente em vermelho documentado; T-003 (M1–M4) como proposta"
+    "proxima": "trilha replay + interface: não iniciar sem autorização do Lucas",
+    "T004_T005": {
+      "branch": "tarefa/T-005 (inclui tarefa/T-004)",
+      "candidato": "588b062",
+      "api": "orquestracao/tarefas/API-MOTOR.md v1.1",
+      "oraculo": "28 testes, vermelho documentado",
+      "motor": "3 ciclos (2 correções), oráculo 28/28",
+      "revisao": "APROVADO (revisor-claude, claude-opus-5-5)",
+      "julgamento": "APROVADO (juiz-gemini, gemini-4-neon-high, T-005-J-ac4768c9)",
+      "r3": "aprovado_pelo_Lucas_2026-12-01",
+      "integracao": "integrado_em_main_489acf6",
+      "resumo": "orquestracao/execucoes/T-005/cadeia.md"
+    }
   },
   "limpeza": {
     "data": "2026-11-30",
