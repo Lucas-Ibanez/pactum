@@ -1,11 +1,671 @@
 {
   "algoritmo": "sha256",
-  "origem": "ARQ-04 (registro do R3 e da integracao) autorizado pelo Lucas no chat VS Code em 01/12/2026; revisão em orquestracao/execucoes/ARQ-04/evidencias/revisao-baseline-5.json",
+  "origem": "ARQ-04 (SKILL-01 skills externas e reforco no prompt) autorizado pelo Lucas no chat VS Code em 01/12/2026; revisão em orquestracao/execucoes/SKILL-01/evidencias/revisao-baseline.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
       "bytes": 857,
       "sha256": "92cbdb96a8d41a717e8f9835bb237824a0ba6fb9c187d4726b9c47ff2ce3215c"
+    },
+    ".agents/skills/apple-design/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 1255,
+      "sha256": "e4d2766eda6e28e8dcd3ea128da571e0cb1a4a64e3186bd76709b09e44da497c"
+    },
+    ".agents/skills/apple-design/FONTES.md": {
+      "tipo": "arquivo",
+      "bytes": 555,
+      "sha256": "def2cced54f9c8a005bb1eb74284b4d48791055b56f4e695456e5064b714ac37"
+    },
+    ".agents/skills/apple-design/LICENSE": {
+      "tipo": "arquivo",
+      "bytes": 1066,
+      "sha256": "6c57f1c4a59df247a04182c9d95a45d8e040cf6995b44f1eb51d92a02ca47365"
+    },
+    ".agents/skills/apple-design/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 28932,
+      "sha256": "56effc258a51b7c8dfefd2813822e886cdc1a80b0509a87f11c3483ef14f14e8"
+    },
+    ".agents/skills/apple-design/references/code-audit.md": {
+      "tipo": "arquivo",
+      "bytes": 12339,
+      "sha256": "9880d2a9af5444f44b310f4d4a8f202ddacbbcd6e150ae8c83ef33f3db9deb71"
+    },
+    ".agents/skills/apple-design/references/cross-platform.md": {
+      "tipo": "arquivo",
+      "bytes": 3079,
+      "sha256": "65b47876fd3320726efc80c75b3e07dc1ee2c7291573f0b047cdd3b1eebc17ed"
+    },
+    ".agents/skills/apple-design/references/heritage.md": {
+      "tipo": "arquivo",
+      "bytes": 16581,
+      "sha256": "29c86ad782670557977a49ed3847df7231115dcc72b61c648a1c8da36bd713f7"
+    },
+    ".agents/skills/apple-design/references/hig/accessibility.md": {
+      "tipo": "arquivo",
+      "bytes": 17044,
+      "sha256": "358960a892acd1164416af85c09aa8b95d1a995f0eea98d1e9d10a9da9df47e8"
+    },
+    ".agents/skills/apple-design/references/hig/action-sheets.md": {
+      "tipo": "arquivo",
+      "bytes": 3496,
+      "sha256": "6392f22a8a1b60811d8d123a5ce6f1e0f22a353a94c33a75a1de024b2e138f34"
+    },
+    ".agents/skills/apple-design/references/hig/activity-views.md": {
+      "tipo": "arquivo",
+      "bytes": 6596,
+      "sha256": "68bcb7eb0cfe225e27ad1e9aa2d288c7c28bd9c3c5f769cb32930dd770069cc8"
+    },
+    ".agents/skills/apple-design/references/hig/airplay.md": {
+      "tipo": "arquivo",
+      "bytes": 7052,
+      "sha256": "4be53d968269709fc77ce6989479cfe22176b50ea5d2924611694797c3ec4fbb"
+    },
+    ".agents/skills/apple-design/references/hig/alerts.md": {
+      "tipo": "arquivo",
+      "bytes": 9693,
+      "sha256": "596b06862a5519b605d58aee575495ae3f19112ae425ff6a898a991bec402326"
+    },
+    ".agents/skills/apple-design/references/hig/app-clips.md": {
+      "tipo": "arquivo",
+      "bytes": 30749,
+      "sha256": "ec76038c8d7074a25f081cd18a27f158b6fdea936f2c5fa163516436fe419660"
+    },
+    ".agents/skills/apple-design/references/hig/app-icons.md": {
+      "tipo": "arquivo",
+      "bytes": 13519,
+      "sha256": "ed874f36ab4e7078d5bfd6bd84e5f1bf57d03e44c44926b25715acf0023f0607"
+    },
+    ".agents/skills/apple-design/references/hig/app-shortcuts.md": {
+      "tipo": "arquivo",
+      "bytes": 9012,
+      "sha256": "7108cb538fa9035dcd4e264c5509e01b762cc61a03f10be5744e520d54291f7f"
+    },
+    ".agents/skills/apple-design/references/hig/apple-in-app-purchase.md": {
+      "tipo": "arquivo",
+      "bytes": 19494,
+      "sha256": "aac191290cbbf82d90dbe0a6116c3349db2627345a7bf6afdd1325e5a5a348aa"
+    },
+    ".agents/skills/apple-design/references/hig/apple-pay.md": {
+      "tipo": "arquivo",
+      "bytes": 31633,
+      "sha256": "5892171e543ca791e49c6472a6cd082db5f700961fd7bbbf60dc093bb60c3ea8"
+    },
+    ".agents/skills/apple-design/references/hig/apple-pencil-and-scribble.md": {
+      "tipo": "arquivo",
+      "bytes": 13856,
+      "sha256": "4190258208dd4c7c636d99f173641c13075bef0199eeb1157b2a5df1064d48b7"
+    },
+    ".agents/skills/apple-design/references/hig/augmented-reality.md": {
+      "tipo": "arquivo",
+      "bytes": 22653,
+      "sha256": "f657105682e0cb67da8148cee84f058c419dcf433738fc8c8ac0afe61abc1bba"
+    },
+    ".agents/skills/apple-design/references/hig/boxes.md": {
+      "tipo": "arquivo",
+      "bytes": 1812,
+      "sha256": "86aba58cc48a810665c8c652d3388878b6fc517d9ccea97a07f3feb41fe36ec2"
+    },
+    ".agents/skills/apple-design/references/hig/branding.md": {
+      "tipo": "arquivo",
+      "bytes": 4499,
+      "sha256": "755f3e0ab2d1d5dbc9c5c6ad9347658d70ccadf5d37cd97be085c6e8f3c29d12"
+    },
+    ".agents/skills/apple-design/references/hig/buttons.md": {
+      "tipo": "arquivo",
+      "bytes": 13196,
+      "sha256": "c1123cba00d693052d692fd6db3d9aeb0530b3cb90205010391877d4dd4a16a2"
+    },
+    ".agents/skills/apple-design/references/hig/charting-data.md": {
+      "tipo": "arquivo",
+      "bytes": 7208,
+      "sha256": "516d11509c901b8f27d628a06f14872547531e59d42736468877742e93054976"
+    },
+    ".agents/skills/apple-design/references/hig/charts.md": {
+      "tipo": "arquivo",
+      "bytes": 19534,
+      "sha256": "aa35ab7c113ad84325d02b8819ff1d56f523c0a79118faf89c0a0477013d6393"
+    },
+    ".agents/skills/apple-design/references/hig/collaboration-and-sharing.md": {
+      "tipo": "arquivo",
+      "bytes": 6279,
+      "sha256": "0fbf452d017b7644aa7bfd383c598d17f54d120ec8f00750d500db3bf88f2eaf"
+    },
+    ".agents/skills/apple-design/references/hig/collections.md": {
+      "tipo": "arquivo",
+      "bytes": 2186,
+      "sha256": "48d48e45c4887ac9b3708ebc121622c3b77582187498048fd5e2b7783674cee9"
+    },
+    ".agents/skills/apple-design/references/hig/color-wells.md": {
+      "tipo": "arquivo",
+      "bytes": 1425,
+      "sha256": "a755f786b4ef3aa64e6b8d959d4cb30c47c5240228918d31a6ef6917963d5a9b"
+    },
+    ".agents/skills/apple-design/references/hig/color.md": {
+      "tipo": "arquivo",
+      "bytes": 27304,
+      "sha256": "6ad99f66a2836487580a7d1857e82a70f8c532095c750766e3909fe969da6417"
+    },
+    ".agents/skills/apple-design/references/hig/column-views.md": {
+      "tipo": "arquivo",
+      "bytes": 2077,
+      "sha256": "5dfc26f02713fc653c96aecbb0a391985b7f06abb97a6326a4e7824762c623c6"
+    },
+    ".agents/skills/apple-design/references/hig/combo-boxes.md": {
+      "tipo": "arquivo",
+      "bytes": 1524,
+      "sha256": "dcc8fdd1fced9787abd1fedec6d7f7a897e980d6bc2aaa20ac1c1d853d158d86"
+    },
+    ".agents/skills/apple-design/references/hig/context-menus.md": {
+      "tipo": "arquivo",
+      "bytes": 7802,
+      "sha256": "8b664df2431cfc8e22c4a76af69858b04dacf819544c258d829d6c7f65278123"
+    },
+    ".agents/skills/apple-design/references/hig/controls.md": {
+      "tipo": "arquivo",
+      "bytes": 6861,
+      "sha256": "b5f6680744cde0f316356a00b57c67c58e86a11fa199c6421ebc694a9c2f84ca"
+    },
+    ".agents/skills/apple-design/references/hig/dark-mode.md": {
+      "tipo": "arquivo",
+      "bytes": 7891,
+      "sha256": "4bced5888c10557a4f7645c57ce9ac1125db7872859a7565ede696c48d783675"
+    },
+    ".agents/skills/apple-design/references/hig/design-principles.md": {
+      "tipo": "arquivo",
+      "bytes": 9420,
+      "sha256": "92106fd83fc15ac2b56b568ced1b36ae72060230d925cd76160f7d143e9aa004"
+    },
+    ".agents/skills/apple-design/references/hig/designing-for-games.md": {
+      "tipo": "arquivo",
+      "bytes": 12529,
+      "sha256": "7634cf490c32c4242935ce1167fc67119506ce7634a31b0d56416f5e1b5dbee0"
+    },
+    ".agents/skills/apple-design/references/hig/designing-for-ios.md": {
+      "tipo": "arquivo",
+      "bytes": 3320,
+      "sha256": "3fa9e7d98de8ed00058e65cff0d49b646b1825093d137d20853799403be937e8"
+    },
+    ".agents/skills/apple-design/references/hig/designing-for-ipados.md": {
+      "tipo": "arquivo",
+      "bytes": 2924,
+      "sha256": "22081179f6c6049ef459c5dc536329555209e954b2e9644874540598fb17e909"
+    },
+    ".agents/skills/apple-design/references/hig/designing-for-iphone-duo.md": {
+      "tipo": "arquivo",
+      "bytes": 17834,
+      "sha256": "62062c2b947dca76bacacd165caba877f5db330ee8d8422c44079df6328ae69e"
+    },
+    ".agents/skills/apple-design/references/hig/designing-for-macos.md": {
+      "tipo": "arquivo",
+      "bytes": 2989,
+      "sha256": "7349eaae524ce6326267a9910f515066cf35720ef7f6d61f82a4ff5a573e2e95"
+    },
+    ".agents/skills/apple-design/references/hig/disclosure-controls.md": {
+      "tipo": "arquivo",
+      "bytes": 3308,
+      "sha256": "dda30f8e20e548ef7a67ef580fe8d4a18f477a570fbc1ae450aee75b6c820622"
+    },
+    ".agents/skills/apple-design/references/hig/dock-menus.md": {
+      "tipo": "arquivo",
+      "bytes": 1871,
+      "sha256": "55af2a8a044d45abbdc75441b4f01496bbbce6dcecc82aff267c6d1e92900d2a"
+    },
+    ".agents/skills/apple-design/references/hig/drag-and-drop.md": {
+      "tipo": "arquivo",
+      "bytes": 13998,
+      "sha256": "b77b6e8c57f8ecb8d20798b619e0ca46be14e4b117b175fa6c09e2ab382273c7"
+    },
+    ".agents/skills/apple-design/references/hig/edit-menus.md": {
+      "tipo": "arquivo",
+      "bytes": 6115,
+      "sha256": "0ce8e29729946c252e5732c8fbaa0876969cbbc0189df0534618e6cc0108d70d"
+    },
+    ".agents/skills/apple-design/references/hig/entering-data.md": {
+      "tipo": "arquivo",
+      "bytes": 4698,
+      "sha256": "3a5cd88e73f56b1211ff0e7ba8dd44f7e8e12a9e55fb1f766c4959929f722954"
+    },
+    ".agents/skills/apple-design/references/hig/feedback.md": {
+      "tipo": "arquivo",
+      "bytes": 3600,
+      "sha256": "95ea1a5ac5e7d6e8a411071cfa4d633e23fb7b4b47b52a55d26e8e00abe92933"
+    },
+    ".agents/skills/apple-design/references/hig/file-management.md": {
+      "tipo": "arquivo",
+      "bytes": 11340,
+      "sha256": "b0b40ef7d2bb977cf10b4eb99740d9701f671c8d4e7fefb3c57f7aafa5b7b31b"
+    },
+    ".agents/skills/apple-design/references/hig/focus-and-selection.md": {
+      "tipo": "arquivo",
+      "bytes": 8303,
+      "sha256": "502f21df3ba42fae7ee8dd785a801d570773693a7efc3c6babb30fb56dac6d5c"
+    },
+    ".agents/skills/apple-design/references/hig/game-controls.md": {
+      "tipo": "arquivo",
+      "bytes": 11249,
+      "sha256": "ee5561840196b699df13f92a8c38526b8d0dfe2a8ff209ed22d46c1df3728d10"
+    },
+    ".agents/skills/apple-design/references/hig/gauges.md": {
+      "tipo": "arquivo",
+      "bytes": 3821,
+      "sha256": "6de299e5299a0f629d4442457de59a13bc893ada4cf7fa1fc9449f6f3b1d17c4"
+    },
+    ".agents/skills/apple-design/references/hig/generative-ai.md": {
+      "tipo": "arquivo",
+      "bytes": 17391,
+      "sha256": "22b3dae86797627067fdfd5a0d17c957fda9eeccdada454a6cfd460a7899adb7"
+    },
+    ".agents/skills/apple-design/references/hig/gestures.md": {
+      "tipo": "arquivo",
+      "bytes": 7760,
+      "sha256": "691ede486e3d2bc683482d78538ba6f37a11bffb3aa114e8423d3a4b2686849f"
+    },
+    ".agents/skills/apple-design/references/hig/going-full-screen.md": {
+      "tipo": "arquivo",
+      "bytes": 6735,
+      "sha256": "17cf3a009bbc713d7c16ab7befe25d51d8b83abe13ba972d65de6e07c412e020"
+    },
+    ".agents/skills/apple-design/references/hig/gyro-and-accelerometer.md": {
+      "tipo": "arquivo",
+      "bytes": 1690,
+      "sha256": "a83754b24b370388cf29e4451ee4e34b65981f215b44ce805aae397b3cf9b208"
+    },
+    ".agents/skills/apple-design/references/hig/home-screen-quick-actions.md": {
+      "tipo": "arquivo",
+      "bytes": 3281,
+      "sha256": "452bbb7ddd6902a73b7d16c784eea0b5d5874e9110919b88e7f7d5761181989d"
+    },
+    ".agents/skills/apple-design/references/hig/icloud.md": {
+      "tipo": "arquivo",
+      "bytes": 4822,
+      "sha256": "9ce1c33decc60aba4e15e5bac9dbdb69f88a384d34062ce66c0b49957f2c095c"
+    },
+    ".agents/skills/apple-design/references/hig/icons.md": {
+      "tipo": "arquivo",
+      "bytes": 14685,
+      "sha256": "624fc00f292a9a65c109e619f6e01d57169d809c55b7ef6fa6a4e4832d3546f6"
+    },
+    ".agents/skills/apple-design/references/hig/image-views.md": {
+      "tipo": "arquivo",
+      "bytes": 2887,
+      "sha256": "e96c59b5a5d9327d94201aac13dd8e60c9d3baddca62262d3003fe1ae706bb46"
+    },
+    ".agents/skills/apple-design/references/hig/image-wells.md": {
+      "tipo": "arquivo",
+      "bytes": 1084,
+      "sha256": "58a292e48ef5331ff41f2511d28e3eadc40695a5262288acd2adbf8b80730538"
+    },
+    ".agents/skills/apple-design/references/hig/images.md": {
+      "tipo": "arquivo",
+      "bytes": 3829,
+      "sha256": "edfa528e14fa70365eef2149fc0cf4a0b1e89f7eee54c63fae68ca555545adad"
+    },
+    ".agents/skills/apple-design/references/hig/inclusion.md": {
+      "tipo": "arquivo",
+      "bytes": 15133,
+      "sha256": "3d0480c02efc29cf432670a32e5264cd0091794ff6bfdf512b4f2173f68ad58e"
+    },
+    ".agents/skills/apple-design/references/hig/keyboards.md": {
+      "tipo": "arquivo",
+      "bytes": 16989,
+      "sha256": "e68d62122ced1c5532c9e2d89e0519023926b23e49f68b1f24367da9da8c2047"
+    },
+    ".agents/skills/apple-design/references/hig/labels.md": {
+      "tipo": "arquivo",
+      "bytes": 4088,
+      "sha256": "41d56214c14e2ec97b44434332e77e68444edcf91a8d5564604be4a42a808255"
+    },
+    ".agents/skills/apple-design/references/hig/launching.md": {
+      "tipo": "arquivo",
+      "bytes": 4141,
+      "sha256": "0dd56cdb1d16b16c432c069b765742c461cc6887420b30b3d5ada19bbccc305c"
+    },
+    ".agents/skills/apple-design/references/hig/layout.md": {
+      "tipo": "arquivo",
+      "bytes": 13510,
+      "sha256": "45b028d988d3e48495851ea41e26af2d5daf1e6f9efcf4467a62e928ee806a45"
+    },
+    ".agents/skills/apple-design/references/hig/liquid-glass.md": {
+      "tipo": "arquivo",
+      "bytes": 14283,
+      "sha256": "61d05ea762439960f06dda157e1ca101b4ee59aa8ef0dcc3d2dbaeb89d4d59b7"
+    },
+    ".agents/skills/apple-design/references/hig/lists-and-tables.md": {
+      "tipo": "arquivo",
+      "bytes": 6911,
+      "sha256": "d5ef34413e99ddfdd336d297a9d50457e87895c68c370a575db0b96eba585380"
+    },
+    ".agents/skills/apple-design/references/hig/live-activities.md": {
+      "tipo": "arquivo",
+      "bytes": 27010,
+      "sha256": "eb43e093a69b2df26a3d90eb453e56cc6855da05a816b2618040296a03d8e783"
+    },
+    ".agents/skills/apple-design/references/hig/live-viewing-apps.md": {
+      "tipo": "arquivo",
+      "bytes": 6614,
+      "sha256": "4c6615f181905ed4f997f4603ee65d9d8ac2ba415efa3018d3d1b1adacdd0360"
+    },
+    ".agents/skills/apple-design/references/hig/loading.md": {
+      "tipo": "arquivo",
+      "bytes": 3514,
+      "sha256": "0f74660a15fbd462c40eb8e2c7c89ba5efbcb20a91003c15b98ad3df7f0d93bf"
+    },
+    ".agents/skills/apple-design/references/hig/machine-learning.md": {
+      "tipo": "arquivo",
+      "bytes": 38242,
+      "sha256": "84a33434c0563cdf82ae004379013c73a1c008f2983e3b358f03717aab3d0668"
+    },
+    ".agents/skills/apple-design/references/hig/managing-accounts.md": {
+      "tipo": "arquivo",
+      "bytes": 7350,
+      "sha256": "6c3f18f757ace9baa72eb519af339a66af83462f856a6937a48adc7fb5b087ff"
+    },
+    ".agents/skills/apple-design/references/hig/managing-notifications.md": {
+      "tipo": "arquivo",
+      "bytes": 6853,
+      "sha256": "e603cf8b4acb64236fc81a8037f3d8194b7ae0f7b510633d94e17eecc5b9bcb5"
+    },
+    ".agents/skills/apple-design/references/hig/maps.md": {
+      "tipo": "arquivo",
+      "bytes": 15729,
+      "sha256": "1979762fa52f01bff89c6051675d08de6bd1e527936233bc2494740e66639b8a"
+    },
+    ".agents/skills/apple-design/references/hig/materials.md": {
+      "tipo": "arquivo",
+      "bytes": 10288,
+      "sha256": "713eab7141019cb8342a8c87246e909848f5cd203d0917053fbe172e932717a1"
+    },
+    ".agents/skills/apple-design/references/hig/menus.md": {
+      "tipo": "arquivo",
+      "bytes": 13174,
+      "sha256": "0019420ce6a39949e2019faa5cafbd8ada54aefae9566736247241e32e9d6309"
+    },
+    ".agents/skills/apple-design/references/hig/modality.md": {
+      "tipo": "arquivo",
+      "bytes": 5613,
+      "sha256": "12a935f47543755f7173692c7a10db246a69b478dffd5c24c7c8740d06b8247d"
+    },
+    ".agents/skills/apple-design/references/hig/motion.md": {
+      "tipo": "arquivo",
+      "bytes": 4652,
+      "sha256": "8eec582bb4e8dcad7cd7af290c8907bb4aa68eb41678c9723dd0a0da36c6bb62"
+    },
+    ".agents/skills/apple-design/references/hig/multitasking.md": {
+      "tipo": "arquivo",
+      "bytes": 5963,
+      "sha256": "e157230e132c5d6af2d55c8479a9e3953943a1cf7f66c44b627de2eaeeb51f99"
+    },
+    ".agents/skills/apple-design/references/hig/nfc.md": {
+      "tipo": "arquivo",
+      "bytes": 2984,
+      "sha256": "7ffdc3cf5bbb870e1d3089eb5aeffe5625b080f35683633809ff0562ced1f1f9"
+    },
+    ".agents/skills/apple-design/references/hig/notifications.md": {
+      "tipo": "arquivo",
+      "bytes": 10470,
+      "sha256": "d9f3ab076f89e42d11803e242d99422bdacfafa6c9179ba54f96a8284389628c"
+    },
+    ".agents/skills/apple-design/references/hig/offering-help.md": {
+      "tipo": "arquivo",
+      "bytes": 6941,
+      "sha256": "f780688788a77e0aa7f9310691e6e7064d076e5c3e9e6577a7bae3abd33e1c37"
+    },
+    ".agents/skills/apple-design/references/hig/onboarding.md": {
+      "tipo": "arquivo",
+      "bytes": 5225,
+      "sha256": "0fe52d5db320ee0b6460be3be8cb9429a55575b02095051dd7bf11f7f3edc3ad"
+    },
+    ".agents/skills/apple-design/references/hig/outline-views.md": {
+      "tipo": "arquivo",
+      "bytes": 4362,
+      "sha256": "268e9ba17040314653db846675f3b40e9826297faa6f1554a5140a8289366440"
+    },
+    ".agents/skills/apple-design/references/hig/page-controls.md": {
+      "tipo": "arquivo",
+      "bytes": 6627,
+      "sha256": "eed816cd71f21f5cd73534396af89404b8297b8d7e26606f988fa514c04bf028"
+    },
+    ".agents/skills/apple-design/references/hig/panels.md": {
+      "tipo": "arquivo",
+      "bytes": 5692,
+      "sha256": "21568d2a5f03d7273ce70eb053d4b7520c751e0a75cb6cb31ec3aae6367c99bb"
+    },
+    ".agents/skills/apple-design/references/hig/path-controls.md": {
+      "tipo": "arquivo",
+      "bytes": 1737,
+      "sha256": "43a2bed4220e6dc9ce61795e60bb4a8108d33e7b5efae1221caba993354df91c"
+    },
+    ".agents/skills/apple-design/references/hig/pickers.md": {
+      "tipo": "arquivo",
+      "bytes": 4878,
+      "sha256": "2cb1690168b1e4e26ed6579cdd060b698d246957c5726032ac94dbccf1dfc4a4"
+    },
+    ".agents/skills/apple-design/references/hig/playing-audio.md": {
+      "tipo": "arquivo",
+      "bytes": 8962,
+      "sha256": "0c671faa6fe77221d1dffc5437e93eba28c8621a56ff230f99228da299d8db13"
+    },
+    ".agents/skills/apple-design/references/hig/playing-haptics.md": {
+      "tipo": "arquivo",
+      "bytes": 8892,
+      "sha256": "1ea9b09381254623535237e0bcb4abe1bf16f6d325b1c5a3bcb36dfee85180ab"
+    },
+    ".agents/skills/apple-design/references/hig/playing-video.md": {
+      "tipo": "arquivo",
+      "bytes": 9802,
+      "sha256": "f0580f5ac0a48373a6cc6a6104a273e2a25c3094197f999fd9200ceab933c399"
+    },
+    ".agents/skills/apple-design/references/hig/pointing-devices.md": {
+      "tipo": "arquivo",
+      "bytes": 20651,
+      "sha256": "f6ef7fad9fc1c4b5154803bd181ea88d31ef191f143161f7cf1d106bcf7cccae"
+    },
+    ".agents/skills/apple-design/references/hig/pop-up-buttons.md": {
+      "tipo": "arquivo",
+      "bytes": 2771,
+      "sha256": "770f424d98609aa63816541f8b8d810b9cf1054db3b6832e0e2a96d85f9593a6"
+    },
+    ".agents/skills/apple-design/references/hig/popovers.md": {
+      "tipo": "arquivo",
+      "bytes": 4579,
+      "sha256": "55566647f3555fa0604074d93c448006e52cef5822c9002f3a7432329f27f825"
+    },
+    ".agents/skills/apple-design/references/hig/printing.md": {
+      "tipo": "arquivo",
+      "bytes": 3389,
+      "sha256": "7c8c2e7f27d3ba03a8cc09608d25c60812b358b5e7f679ccd46363324c319d61"
+    },
+    ".agents/skills/apple-design/references/hig/privacy.md": {
+      "tipo": "arquivo",
+      "bytes": 15302,
+      "sha256": "94381926f74ff9d4b12c80acc2e56ad0e5cedab32943ba52ae45a3d29b205ee5"
+    },
+    ".agents/skills/apple-design/references/hig/progress-indicators.md": {
+      "tipo": "arquivo",
+      "bytes": 6677,
+      "sha256": "e225236309a41bda746d3fd048395d41b70b390a46bc83069fb3a2c3e2ac6ca5"
+    },
+    ".agents/skills/apple-design/references/hig/pull-down-buttons.md": {
+      "tipo": "arquivo",
+      "bytes": 4284,
+      "sha256": "6b7afb90a15577cc3c2711ed9cf05b32802a575f21a234591be898ea602088cd"
+    },
+    ".agents/skills/apple-design/references/hig/rating-indicators.md": {
+      "tipo": "arquivo",
+      "bytes": 1239,
+      "sha256": "9b18bc783316479b42934b717cfd558701734665679e8fde39d1fd957df8e2f4"
+    },
+    ".agents/skills/apple-design/references/hig/ratings-and-reviews.md": {
+      "tipo": "arquivo",
+      "bytes": 3451,
+      "sha256": "0ea68b26f5b2b09493cad37781bda3d4a8bc61dba0c99999b5334c1f9c716423"
+    },
+    ".agents/skills/apple-design/references/hig/right-to-left.md": {
+      "tipo": "arquivo",
+      "bytes": 9856,
+      "sha256": "bde37d1a79cfb17aa75390b5f3407b4bb265985eb48b292ba5283d07cd4ae9c0"
+    },
+    ".agents/skills/apple-design/references/hig/scroll-views.md": {
+      "tipo": "arquivo",
+      "bytes": 7426,
+      "sha256": "2e5f0ba871c2afdc4bc11e781ad913aa848e45e21209f89c400191b4fdc1389e"
+    },
+    ".agents/skills/apple-design/references/hig/search-fields.md": {
+      "tipo": "arquivo",
+      "bytes": 11576,
+      "sha256": "a64a7d956e53fd8ad7a0880e8eb0dfd9ec0094c2b6b0742d03645d74a282ee3d"
+    },
+    ".agents/skills/apple-design/references/hig/searching.md": {
+      "tipo": "arquivo",
+      "bytes": 5050,
+      "sha256": "7602faf8ca8f8c851c03ff9e8cfaaa4067a30b921dde21de625f1b7f65b9404d"
+    },
+    ".agents/skills/apple-design/references/hig/segmented-controls.md": {
+      "tipo": "arquivo",
+      "bytes": 5437,
+      "sha256": "8a165f456e6803da4ce6c2575a466d903361f0f38d8ebb79b20426ce676e07c2"
+    },
+    ".agents/skills/apple-design/references/hig/settings.md": {
+      "tipo": "arquivo",
+      "bytes": 6808,
+      "sha256": "b9dd7137c9feb3105cf010195b132786034d44a6b6027ac1068db6ed520439c3"
+    },
+    ".agents/skills/apple-design/references/hig/sf-symbols.md": {
+      "tipo": "arquivo",
+      "bytes": 20736,
+      "sha256": "e18ce5da6790aeee5a14d542f768735e7dcc0ef008f50305537d63c2ce58bc8b"
+    },
+    ".agents/skills/apple-design/references/hig/sheets.md": {
+      "tipo": "arquivo",
+      "bytes": 9046,
+      "sha256": "478b5aa57829ed148ba9876b6b92def08dbef88dc4c05e52e493297df37fee20"
+    },
+    ".agents/skills/apple-design/references/hig/sidebars.md": {
+      "tipo": "arquivo",
+      "bytes": 7220,
+      "sha256": "67f10910cf4430ae9ff216c60e4d19cf03ab93affae9f5f6dcd9b861434a1582"
+    },
+    ".agents/skills/apple-design/references/hig/sign-in-with-apple.md": {
+      "tipo": "arquivo",
+      "bytes": 18361,
+      "sha256": "0a70e80d407017d631033f48193b4189d12d6f545658c626a297102cdd59c475"
+    },
+    ".agents/skills/apple-design/references/hig/siri.md": {
+      "tipo": "arquivo",
+      "bytes": 13708,
+      "sha256": "b3322a585bbf2336f93a3fdb390ce0bd20ee8616dfe336cea52b8dace82031a0"
+    },
+    ".agents/skills/apple-design/references/hig/sliders.md": {
+      "tipo": "arquivo",
+      "bytes": 4953,
+      "sha256": "846cb74afdd569ffa7fb06716bd8b8dd47cfd38ca4227e74331f77e99b5f92ae"
+    },
+    ".agents/skills/apple-design/references/hig/snippets.md": {
+      "tipo": "arquivo",
+      "bytes": 4161,
+      "sha256": "1de903847513657a2bc2c5d4f55e6059be39a5f1778b6dce788fbbf1d50c885c"
+    },
+    ".agents/skills/apple-design/references/hig/split-views.md": {
+      "tipo": "arquivo",
+      "bytes": 5175,
+      "sha256": "0bcb8614521aedfb4acce8301e51bb855748dcdeb145eb7890f9da4ac6b6d3d7"
+    },
+    ".agents/skills/apple-design/references/hig/status-bars.md": {
+      "tipo": "arquivo",
+      "bytes": 1936,
+      "sha256": "d5bf751ee7b27e134f8970e9530924692a15e66cd05aa1ec21904afc29615b06"
+    },
+    ".agents/skills/apple-design/references/hig/steppers.md": {
+      "tipo": "arquivo",
+      "bytes": 1604,
+      "sha256": "0fca3965ccd57c862a9144bb9016ecba658b7adc866b157a530a258a52afbe33"
+    },
+    ".agents/skills/apple-design/references/hig/tab-bars.md": {
+      "tipo": "arquivo",
+      "bytes": 7172,
+      "sha256": "a7bbe3cb627006a5747df961e3f840b7cac5ead81f584fc99771a1f03a7a74d5"
+    },
+    ".agents/skills/apple-design/references/hig/tab-views.md": {
+      "tipo": "arquivo",
+      "bytes": 3153,
+      "sha256": "ddc05a426c409b53ea87462e9e30521427fd948f65c265ba78358efee2d3cb41"
+    },
+    ".agents/skills/apple-design/references/hig/text-fields.md": {
+      "tipo": "arquivo",
+      "bytes": 5280,
+      "sha256": "0fcbc4a56192f1d4df5fd850f6b48cbc3e726589010562df255b7edd940b9c5c"
+    },
+    ".agents/skills/apple-design/references/hig/text-views.md": {
+      "tipo": "arquivo",
+      "bytes": 2471,
+      "sha256": "9a283683b25ea5fc0703a311c6d650cb8253337ab7fbacb1ef3cd9d152c95e47"
+    },
+    ".agents/skills/apple-design/references/hig/the-menu-bar.md": {
+      "tipo": "arquivo",
+      "bytes": 27291,
+      "sha256": "262c3424fab946b0ae6e7fb2d3101b9af1e79b16144b99375e48d923af8e1bc0"
+    },
+    ".agents/skills/apple-design/references/hig/toggles.md": {
+      "tipo": "arquivo",
+      "bytes": 8629,
+      "sha256": "f44ea298fffb3a68c0fa234be70d66bcfaee6aa1dc1b6c8d61c179818099c33b"
+    },
+    ".agents/skills/apple-design/references/hig/token-fields.md": {
+      "tipo": "arquivo",
+      "bytes": 2230,
+      "sha256": "a62b10980a16326f9fc2ef2e265ed3802bfb09fc2ad3ca73425a5f46c9f2f06b"
+    },
+    ".agents/skills/apple-design/references/hig/toolbars.md": {
+      "tipo": "arquivo",
+      "bytes": 12411,
+      "sha256": "836ada706164be2c4b063218210789040513d30f456ad062b70fc164a407cd1e"
+    },
+    ".agents/skills/apple-design/references/hig/typography.md": {
+      "tipo": "arquivo",
+      "bytes": 30481,
+      "sha256": "9e91d330a5597802bdad751e8da006bf2aba2aee9537df0879f5fe6e82ac9bef"
+    },
+    ".agents/skills/apple-design/references/hig/undo-and-redo.md": {
+      "tipo": "arquivo",
+      "bytes": 4072,
+      "sha256": "e253a5764811dd9b76be3ab2dc14a66d4bc28f8f03839fc54da42ed6b72e43ed"
+    },
+    ".agents/skills/apple-design/references/hig/virtual-keyboards.md": {
+      "tipo": "arquivo",
+      "bytes": 8571,
+      "sha256": "6f5bb81c995264f685386aecfb7e1e8164071036d120058c272e4944ee5ac41f"
+    },
+    ".agents/skills/apple-design/references/hig/voiceover.md": {
+      "tipo": "arquivo",
+      "bytes": 5745,
+      "sha256": "3cd17ca5b15f16b41f335ee2830b231004bb3b4a971e1dc9d1371e2523e576d1"
+    },
+    ".agents/skills/apple-design/references/hig/web-views.md": {
+      "tipo": "arquivo",
+      "bytes": 1171,
+      "sha256": "4b61d903c52d764ec864cb563e07b77ce5b295af5a5245210d61932a8765ce9b"
+    },
+    ".agents/skills/apple-design/references/hig/widgets.md": {
+      "tipo": "arquivo",
+      "bytes": 31701,
+      "sha256": "ec85face8f96eb8f42716dfb0002e458959db2c66a6b88e5c5437a75a93890ce"
+    },
+    ".agents/skills/apple-design/references/hig/windows.md": {
+      "tipo": "arquivo",
+      "bytes": 9098,
+      "sha256": "e259a7459e7c301e18a7f88d16ef617ba615678c3a3f9c422e0bb9f5776f6272"
+    },
+    ".agents/skills/apple-design/references/hig/writing.md": {
+      "tipo": "arquivo",
+      "bytes": 9907,
+      "sha256": "b865a5773cfa3619ee9903e6d3867b604e144b529dfedb8cc62f54f3747b195a"
+    },
+    ".agents/skills/apple-design/references/hig-lookup.md": {
+      "tipo": "arquivo",
+      "bytes": 30559,
+      "sha256": "1d6e5eb942bd9f25863e5d2dafe8299f603d0b769e95c3ed4084be66a6be0a58"
     },
     ".agents/skills/cena-isometrica/SKILL.md": {
       "tipo": "arquivo",
@@ -17,6 +677,26 @@
       "bytes": 934,
       "sha256": "910636e6c1f15da7165e2d52b3e708dd74d2dd5d693dd6614d81ac82ec10cfeb"
     },
+    ".agents/skills/frontend-design/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 952,
+      "sha256": "2f4e3ac8cd2bd482783bc2f1b546cd73ec3668e1bf028373952a1a6c3c6ca834"
+    },
+    ".agents/skills/frontend-design/FONTES.md": {
+      "tipo": "arquivo",
+      "bytes": 567,
+      "sha256": "e1c6b0cb86c3f0c7ea7d62041edbf42ca5a8c784f163e5d8dbda55c48350d961"
+    },
+    ".agents/skills/frontend-design/LICENSE.txt": {
+      "tipo": "arquivo",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    ".agents/skills/frontend-design/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 9390,
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+    },
     ".agents/skills/interface-pactum/SKILL.md": {
       "tipo": "arquivo",
       "bytes": 901,
@@ -26,6 +706,111 @@
       "tipo": "arquivo",
       "bytes": 919,
       "sha256": "ba61fb8651d2571a8ce73c03ce2aec71e32d480b76f94e2225b012edd42a88ec"
+    },
+    ".agents/skills/motion-design/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 888,
+      "sha256": "b41c1e48034cfba4cad2a3012126e83551457e7d042f822531b9a51926c7e4b0"
+    },
+    ".agents/skills/motion-design/FONTES.md": {
+      "tipo": "arquivo",
+      "bytes": 562,
+      "sha256": "92ee61a0f529ba8c1348d7584103f83a88e4c55bce6e580f6f9d99513c477391"
+    },
+    ".agents/skills/motion-design/LICENSE": {
+      "tipo": "arquivo",
+      "bytes": 1068,
+      "sha256": "9fc2e8685daa09e28d54b6afa8a38f168417c5735a3cd676c80c159785e93a80"
+    },
+    ".agents/skills/motion-design/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 13478,
+      "sha256": "c639050706d07e62501db06c90c644d24d4815d5c05908b64771e1bf775778d7"
+    },
+    ".agents/skills/motion-design/director/choreography.md": {
+      "tipo": "arquivo",
+      "bytes": 3035,
+      "sha256": "c81257b56160b9b2f3d99f78d4b8172b425c22d9ca73be06d3ffaa7305a34deb"
+    },
+    ".agents/skills/motion-design/director/context-adaptation.md": {
+      "tipo": "arquivo",
+      "bytes": 3066,
+      "sha256": "550e96a1c8c369513304ee74c0e89b63168bc7287b83e9ed5685bb65609986b3"
+    },
+    ".agents/skills/motion-design/director/core-philosophy.md": {
+      "tipo": "arquivo",
+      "bytes": 1864,
+      "sha256": "7aaa8a065d9940dad0198cf9cfe74979008495e6daf87f46f9022fff1b6a85e9"
+    },
+    ".agents/skills/motion-design/director/decision-framework.md": {
+      "tipo": "arquivo",
+      "bytes": 2866,
+      "sha256": "4b6758da6742475c928b4f8be8c662f4b5ed0964468ba7760df8f7635c779358"
+    },
+    ".agents/skills/motion-design/director/disney-principles.md": {
+      "tipo": "arquivo",
+      "bytes": 3197,
+      "sha256": "39024711890c2684a3434659a4d95a52ca8231facea74e87e79503054aaca671"
+    },
+    ".agents/skills/motion-design/director/emotion-mapping.md": {
+      "tipo": "arquivo",
+      "bytes": 2877,
+      "sha256": "a279e55a3f52a9f5830d38dc54679c652d9a5c26f0dd360700c16e23766d468b"
+    },
+    ".agents/skills/motion-design/director/motion-personality.md": {
+      "tipo": "arquivo",
+      "bytes": 2998,
+      "sha256": "66a3623b6654869482c02157ca791034a614ca6dcb02a8112049e28d292ee18a"
+    },
+    ".agents/skills/motion-design/director/narrative-structure.md": {
+      "tipo": "arquivo",
+      "bytes": 2407,
+      "sha256": "d49db19db40425dec027c3012d553b50fd74ed79e27ace9dec1226796469061b"
+    },
+    ".agents/skills/motion-design/patterns/ambient-continuous.md": {
+      "tipo": "arquivo",
+      "bytes": 2823,
+      "sha256": "f9cfa00d3325dceadcb9ffd77dcb5dcbc51d34121f3b1f162979939006056773"
+    },
+    ".agents/skills/motion-design/patterns/entrance-exit.md": {
+      "tipo": "arquivo",
+      "bytes": 2822,
+      "sha256": "70b3fc3a8d58ebe58e293e643b78fd13750d9c8ef1c8fc5fe85e52f7378cbd91"
+    },
+    ".agents/skills/motion-design/patterns/multi-element.md": {
+      "tipo": "arquivo",
+      "bytes": 2362,
+      "sha256": "46c8da91843c593deb763a4a7fa32849bdaeb7a7ecd4d559e3b21bcc976f2c46"
+    },
+    ".agents/skills/motion-design/patterns/state-feedback.md": {
+      "tipo": "arquivo",
+      "bytes": 3062,
+      "sha256": "dac86388c2d8fcdfc2f194b4f8877caedcdc010df9ce29d27dfc99d08cf8c60e"
+    },
+    ".agents/skills/motion-design/reference/export-and-render.md": {
+      "tipo": "arquivo",
+      "bytes": 4911,
+      "sha256": "355468ea4aef4679b18d98c379db5806c07036165e0f63eae978607e89c4ab1b"
+    },
+    ".agents/skills/motion-design/reference/property-selection.md": {
+      "tipo": "arquivo",
+      "bytes": 2922,
+      "sha256": "053d830795fc824fed27618fbd18084207af6aeed55b73c0a6e1d5665de894ae"
+    },
+    ".agents/skills/motion-design/reference/quality-checklist.md": {
+      "tipo": "arquivo",
+      "bytes": 2080,
+      "sha256": "c11bf193b700d9c9ebc5d871f1d5f193bccc441c4eccc0509b53a40d6e8dc558"
+    },
+    ".agents/skills/motion-design/reference/timing-easing-tables.md": {
+      "tipo": "arquivo",
+      "bytes": 2900,
+      "sha256": "e478f3b99c4cac3f96eca008e20f8808d4cfae165f5799f260092baf9b6ebcff"
+    },
+    ".agents/skills/motion-design/reference/troubleshooting.md": {
+      "tipo": "arquivo",
+      "bytes": 2709,
+      "sha256": "69e5aaeee108231d51187143ae3fce4db7a42936f10682908ca9462a008a047a"
     },
     ".agents/skills/oraculo-independente/SKILL.md": {
       "tipo": "arquivo",
@@ -47,20 +832,220 @@
       "bytes": 859,
       "sha256": "7c2e03abbf5e1db1198ef86d432a7a99ac9de0fc5264182fca2cd13f8016e1ad"
     },
+    ".agents/skills/shadcn/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 1185,
+      "sha256": "ab396f4c41b5d4fdc44dd6ef87d421c0fb35ea9bb20735e4d62662b20410a02c"
+    },
+    ".agents/skills/shadcn/FONTES.md": {
+      "tipo": "arquivo",
+      "bytes": 536,
+      "sha256": "f21e924c0f2fe849967c4bda6599f698661b27bb1a1402664ac2b6aedb5c20fd"
+    },
+    ".agents/skills/shadcn/LICENSE.md": {
+      "tipo": "arquivo",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    },
+    ".agents/skills/shadcn/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 21606,
+      "sha256": "93951e5e83f616a3e046491c00d770bd54c0a64164706cd1191822a233d27592"
+    },
+    ".agents/skills/shadcn/cli.md": {
+      "tipo": "arquivo",
+      "bytes": 17304,
+      "sha256": "a381e35bf36fe7bb851952c13707e01e82434fd7a4a4e53f6df26c6370838904"
+    },
+    ".agents/skills/shadcn/customization.md": {
+      "tipo": "arquivo",
+      "bytes": 6279,
+      "sha256": "a19e81c78843df255e85755e52659268d793845add845b34ad8091f62bff3af9"
+    },
+    ".agents/skills/shadcn/design-system-page.md": {
+      "tipo": "arquivo",
+      "bytes": 15790,
+      "sha256": "c541d661af159548744be3e27f79e7da710ab83f9afd448a4346f7ff1531d328"
+    },
+    ".agents/skills/shadcn/design-system.md": {
+      "tipo": "arquivo",
+      "bytes": 21621,
+      "sha256": "9ed11e93e7e80e34c8795d5ba82e5420ca905e8e9949fef79cbe9239184fd06b"
+    },
+    ".agents/skills/shadcn/registry.md": {
+      "tipo": "arquivo",
+      "bytes": 8817,
+      "sha256": "4f239be36bd2b58e17047db1ca80ab7da00e15a8b73242e5e4d50d113c4caa05"
+    },
+    ".agents/skills/shadcn/rules/base-vs-radix.md": {
+      "tipo": "arquivo",
+      "bytes": 6954,
+      "sha256": "2b2deb47d004285220c1fc6b38bb2edc2d0ccbcdafd031b0b189d5d8ed0d1ba8"
+    },
+    ".agents/skills/shadcn/rules/chat.md": {
+      "tipo": "arquivo",
+      "bytes": 17626,
+      "sha256": "4b4610d487ddc9751f3cfe0c554a06560ac723fcc2460abad77a1d3c7c9a4b95"
+    },
+    ".agents/skills/shadcn/rules/composition.md": {
+      "tipo": "arquivo",
+      "bytes": 4892,
+      "sha256": "f282df828d83a91132a846ddb62eea149a7c7c94822e9ca88cfddf85af01aa41"
+    },
+    ".agents/skills/shadcn/rules/forms.md": {
+      "tipo": "arquivo",
+      "bytes": 4857,
+      "sha256": "29593e14381e34626f8e0e9c15c59f3394b92a0623af6a6ec94585400123853c"
+    },
+    ".agents/skills/shadcn/rules/icons.md": {
+      "tipo": "arquivo",
+      "bytes": 1958,
+      "sha256": "d4a58266648872d9ee07d0c2368843a1cb88b8253b7f528dd7bda9d68b6c2535"
+    },
+    ".agents/skills/shadcn/rules/styling.md": {
+      "tipo": "arquivo",
+      "bytes": 4675,
+      "sha256": "f88fbd72dff862805b786dc7d7e4c74c83030fc278c5b97c993e4e665001798c"
+    },
     ".agents/skills/vazamento-temporal/SKILL.md": {
       "tipo": "arquivo",
       "bytes": 834,
       "sha256": "4d11aa0715656e4dcbfc2baa7b39b554927ae3ec19aaa9cd5efb574c44fd7c84"
+    },
+    ".agents/skills/vercel-composition-patterns/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 762,
+      "sha256": "53033a48aff5ca09b555db644e92f71f2a2f20abd312b643612648bfbc3d2264"
+    },
+    ".agents/skills/vercel-composition-patterns/FONTES.md": {
+      "tipo": "arquivo",
+      "bytes": 604,
+      "sha256": "0d766fed22d6f2e790a74df4c692f601710097ed56532a564f788db48bc77309"
+    },
+    ".agents/skills/vercel-composition-patterns/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 2886,
+      "sha256": "e38e0eaa609316b10423a9a138ed95e35099accd3f735585295c8a8f165c28a3"
+    },
+    ".agents/skills/vercel-composition-patterns/rules/_sections.md": {
+      "tipo": "arquivo",
+      "bytes": 829,
+      "sha256": "a174213b87e6911e2b766995a2cbaf8d1534057076e82fb79fe3f0ecb38047df"
+    },
+    ".agents/skills/vercel-composition-patterns/rules/_template.md": {
+      "tipo": "arquivo",
+      "bytes": 329,
+      "sha256": "587f7d16b0660eb61fee4a4d3d7df2b3077d6835de170602c7d6e60bee559131"
+    },
+    ".agents/skills/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md": {
+      "tipo": "arquivo",
+      "bytes": 2267,
+      "sha256": "007555ebb020f4d552582a2c4db194db71a1fd33094012e5187bcfa4f8c392d5"
+    },
+    ".agents/skills/vercel-composition-patterns/rules/architecture-compound-components.md": {
+      "tipo": "arquivo",
+      "bytes": 2600,
+      "sha256": "f246af13dc269b521cf20eb8ad99a0cb645beac381c8c9b117262c34612c8457"
+    },
+    ".agents/skills/vercel-composition-patterns/rules/patterns-children-over-render-props.md": {
+      "tipo": "arquivo",
+      "bytes": 1886,
+      "sha256": "7c45a0d21b3c4126a32cba916ee31adeae195386ad1dbbe6634aedb7457aa0ad"
+    },
+    ".agents/skills/vercel-composition-patterns/rules/patterns-explicit-variants.md": {
+      "tipo": "arquivo",
+      "bytes": 2395,
+      "sha256": "8c19e596e61807549d01ce8c6954c6358199f97a8511c0c02c625ec0efda8c0e"
+    },
+    ".agents/skills/vercel-composition-patterns/rules/react19-no-forwardref.md": {
+      "tipo": "arquivo",
+      "bytes": 953,
+      "sha256": "881830adb7534c4b2d70db426556646ad9837f5478f744f35641f635ada22227"
+    },
+    ".agents/skills/vercel-composition-patterns/rules/state-context-interface.md": {
+      "tipo": "arquivo",
+      "bytes": 4974,
+      "sha256": "09e73afbf9285fa416679cc864a287b9e8b821d0969272ab784295386d8c9bc3"
+    },
+    ".agents/skills/vercel-composition-patterns/rules/state-decouple-implementation.md": {
+      "tipo": "arquivo",
+      "bytes": 2699,
+      "sha256": "76a8c1eb29a70d8996ab3f71260345af2f7bc89deab815a421d6c87c6591a9c3"
+    },
+    ".agents/skills/vercel-composition-patterns/rules/state-lift-state.md": {
+      "tipo": "arquivo",
+      "bytes": 3224,
+      "sha256": "74c54038a6c554c748fe31cec673b80861b5d920b7553cf78cdf10d18b4b759b"
+    },
+    ".agents/skills/vercel-react-view-transitions/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 881,
+      "sha256": "b5d48a6b13f2d307d29284c39917afa72f9efc2c7482210a2af3dcd5c8aa9b20"
+    },
+    ".agents/skills/vercel-react-view-transitions/FONTES.md": {
+      "tipo": "arquivo",
+      "bytes": 609,
+      "sha256": "a74431ddc4d9f9ca3b89f9861c8364f8d701db922da5d6e87ccf0061bf65bbe1"
+    },
+    ".agents/skills/vercel-react-view-transitions/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 14502,
+      "sha256": "693acbddd1d2dcf774286867efbc9a5c09dce2da6f21f8e12618187a92f2106a"
+    },
+    ".agents/skills/vercel-react-view-transitions/references/css-recipes.md": {
+      "tipo": "arquivo",
+      "bytes": 8337,
+      "sha256": "f4a5b92a7aad6befd2779e498ab04311277f179b240d2170f0a68a1444024d51"
+    },
+    ".agents/skills/vercel-react-view-transitions/references/implementation.md": {
+      "tipo": "arquivo",
+      "bytes": 9280,
+      "sha256": "87687de5fa2f775a6b5134ee02863ebede9ee6bc42ea8ed99bd53aa5325e78f4"
+    },
+    ".agents/skills/vercel-react-view-transitions/references/nextjs.md": {
+      "tipo": "arquivo",
+      "bytes": 10700,
+      "sha256": "f926a645d5e4c62fcc2d5832be0f3ad048f2ee1d17f8476324e2bc407e4b3a07"
+    },
+    ".agents/skills/vercel-react-view-transitions/references/patterns.md": {
+      "tipo": "arquivo",
+      "bytes": 11941,
+      "sha256": "da24d7f37c7e6b8ecbcf05525ef613d8f5be94655c233d6fa62833c8a746604f"
+    },
+    ".agents/skills/vercel-react-view-transitions/references/troubleshooting.md": {
+      "tipo": "arquivo",
+      "bytes": 4940,
+      "sha256": "aa6811d276dcf06dcc9aba90d1e11e1d0a29146604bf7c89a9e93a6fa8883c7a"
     },
     ".agents/skills/veredito/SKILL.md": {
       "tipo": "arquivo",
       "bytes": 854,
       "sha256": "523a81808c5a990c3802ccc8a96599b8648d47a441a8f6f31e24b4cda679f0d5"
     },
+    ".agents/skills/web-design-guidelines/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 813,
+      "sha256": "cf6e9bc5a01c6ff09178dbde14b16197c72291524a5d127668bca348cc2b6caf"
+    },
+    ".agents/skills/web-design-guidelines/FONTES.md": {
+      "tipo": "arquivo",
+      "bytes": 592,
+      "sha256": "4663d00016b68317aaf8055bb789d83556c522cecd3117e2bca5a906623b024f"
+    },
+    ".agents/skills/web-design-guidelines/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 2077,
+      "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070"
+    },
+    ".agents/skills/web-design-guidelines/references/command.md": {
+      "tipo": "arquivo",
+      "bytes": 8055,
+      "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234"
+    },
     ".claude/agents/orquestrador.md": {
       "tipo": "arquivo",
-      "bytes": 1344,
-      "sha256": "b5127f5f8c67709fe77fa466f918777537547ccba039f59304939d2db9aa27a6"
+      "bytes": 1378,
+      "sha256": "9e778438574ebe2b0638178c60e8e29bbf53ddf53b3b78cd36675850ebe1db26"
     },
     ".claude/settings.json": {
       "tipo": "arquivo",
@@ -149,8 +1134,8 @@
     },
     "AGENTS.md": {
       "tipo": "arquivo",
-      "bytes": 9771,
-      "sha256": "20af0f627c933bac17aa9bad9fb3759879a52873d2dc3ea0b6466b5c30ee7f0d"
+      "bytes": 10137,
+      "sha256": "44a06516d060a46ff81f3c8c1fcffba08bae3706a5d98526590934cab6931a9c"
     },
     "CLAUDE.md": {
       "tipo": "arquivo",
@@ -849,8 +1834,8 @@
     },
     "docs/agentes-e-guardas.md": {
       "tipo": "arquivo",
-      "bytes": 10198,
-      "sha256": "3e70f0187577cdb94a2ae0b8555f3d75f355b9669660682fc662b0abcd6e9baa"
+      "bytes": 10926,
+      "sha256": "e6016ec1ee11d598a945ce8d70617391b09aec0886ea98029e3d81fb887d125f"
     },
     "docs/arquitetura-agentica-v3.md": {
       "tipo": "arquivo",
@@ -934,8 +1919,8 @@
     },
     "ferramentas/agentes/configurar.mjs": {
       "tipo": "arquivo",
-      "bytes": 3997,
-      "sha256": "aa98e425cb066bc461560c641c0869160f076e5fffe3cf2c619eaf36a972505e"
+      "bytes": 4031,
+      "sha256": "3d379212edb1b14244b70b49349c7028e7dbb947b4059d78066b6f1ce0f671d1"
     },
     "ferramentas/agentes/contexto_isolado.mjs": {
       "tipo": "arquivo",
@@ -944,8 +1929,8 @@
     },
     "ferramentas/agentes/executar.mjs": {
       "tipo": "arquivo",
-      "bytes": 8278,
-      "sha256": "f73842a9ff2c81ebb86574107cb41d6d2c40cb6c110e39432b0ead8ae9a13719"
+      "bytes": 9292,
+      "sha256": "d6bc767cb3841e1583b9a76c2c467958e6c127eca4899cf10d203b02b25565f5"
     },
     "ferramentas/agentes/ferramentas_locais.mjs": {
       "tipo": "arquivo",
@@ -984,8 +1969,8 @@
     },
     "ferramentas/agentes/sincronizar_skills.mjs": {
       "tipo": "arquivo",
-      "bytes": 2331,
-      "sha256": "caa9c0201c987387d36f493275ceefc909b20d815a9cb9ddb719e6f029b618bf"
+      "bytes": 6219,
+      "sha256": "e0ea3388b4ba46ea2daae3d157b3d544de094da015bce61f676ee6a619a04249"
     },
     "ferramentas/agentes/verificar.mjs": {
       "tipo": "arquivo",
@@ -1124,8 +2109,8 @@
     },
     "orquestracao/estado-setup.json": {
       "tipo": "arquivo",
-      "bytes": 12907,
-      "sha256": "35bbb8e282ee762bbebf0c13780b15cc3f52675666eb81454287f92b8f93b420"
+      "bytes": 13550,
+      "sha256": "572f3d66e7fbdb33641b4fa3057d9c134d9b9690a4ff2eeddfce556eeb79cf59"
     },
     "orquestracao/insumos.json": {
       "tipo": "arquivo",
@@ -1174,8 +2159,13 @@
     },
     "orquestracao/preparacao-skills/README.md": {
       "tipo": "arquivo",
-      "bytes": 2549,
-      "sha256": "41563ba30154fa8d185e41fbe9bc2cfa1b8107b127dc9b5b45e8104df8d785ba"
+      "bytes": 2870,
+      "sha256": "e3edc8c4a3fa166beeddf475f4900560b581c04dd21b6ac4254e15f220ac1ec2"
+    },
+    "orquestracao/preparacao-skills/apple-design/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 1255,
+      "sha256": "e4d2766eda6e28e8dcd3ea128da571e0cb1a4a64e3186bd76709b09e44da497c"
     },
     "orquestracao/preparacao-skills/apple-design/REVISAO.json": {
       "tipo": "arquivo",
@@ -1867,6 +2857,11 @@
       "bytes": 34149,
       "sha256": "45dc5000c63d8b427d96f3df7bf21a34e3d1f29f2fcd25d20ea1e30658fbb1e8"
     },
+    "orquestracao/preparacao-skills/frontend-design/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 952,
+      "sha256": "2f4e3ac8cd2bd482783bc2f1b546cd73ec3668e1bf028373952a1a6c3c6ca834"
+    },
     "orquestracao/preparacao-skills/frontend-design/REVISAO.json": {
       "tipo": "arquivo",
       "bytes": 1227,
@@ -1884,8 +2879,13 @@
     },
     "orquestracao/preparacao-skills/manifesto.json": {
       "tipo": "arquivo",
-      "bytes": 335439,
-      "sha256": "09a9444a9d6a3b99277a1c5c1506ebf2c00741b0d210d5d5fb4d931c63e02bcf"
+      "bytes": 335719,
+      "sha256": "f030985cb9d6376118504820806655fdb5eb877b9ce819e73cbc224a67ef81ab"
+    },
+    "orquestracao/preparacao-skills/motion-design/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 888,
+      "sha256": "b41c1e48034cfba4cad2a3012126e83551457e7d042f822531b9a51926c7e4b0"
     },
     "orquestracao/preparacao-skills/motion-design/REVISAO.json": {
       "tipo": "arquivo",
@@ -1996,6 +2996,11 @@
       "tipo": "arquivo",
       "bytes": 2709,
       "sha256": "69e5aaeee108231d51187143ae3fce4db7a42936f10682908ca9462a008a047a"
+    },
+    "orquestracao/preparacao-skills/shadcn/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 1185,
+      "sha256": "ab396f4c41b5d4fdc44dd6ef87d421c0fb35ea9bb20735e4d62662b20410a02c"
     },
     "orquestracao/preparacao-skills/shadcn/REVISAO.json": {
       "tipo": "arquivo",
@@ -2112,6 +3117,11 @@
       "bytes": 1453,
       "sha256": "fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa"
     },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 762,
+      "sha256": "53033a48aff5ca09b555db644e92f71f2a2f20abd312b643612648bfbc3d2264"
+    },
     "orquestracao/preparacao-skills/vercel-composition-patterns/REVISAO.json": {
       "tipo": "arquivo",
       "bytes": 6094,
@@ -2187,6 +3197,11 @@
       "bytes": 3224,
       "sha256": "74c54038a6c554c748fe31cec673b80861b5d920b7553cf78cdf10d18b4b759b"
     },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 881,
+      "sha256": "b5d48a6b13f2d307d29284c39917afa72f9efc2c7482210a2af3dcd5c8aa9b20"
+    },
     "orquestracao/preparacao-skills/vercel-react-view-transitions/REVISAO.json": {
       "tipo": "arquivo",
       "bytes": 10261,
@@ -2237,6 +3252,11 @@
       "bytes": 4940,
       "sha256": "aa6811d276dcf06dcc9aba90d1e11e1d0a29146604bf7c89a9e93a6fa8883c7a"
     },
+    "orquestracao/preparacao-skills/web-design-guidelines/ADAPTACAO-PACTUM.md": {
+      "tipo": "arquivo",
+      "bytes": 813,
+      "sha256": "cf6e9bc5a01c6ff09178dbde14b16197c72291524a5d127668bca348cc2b6caf"
+    },
     "orquestracao/preparacao-skills/web-design-guidelines/REVISAO.json": {
       "tipo": "arquivo",
       "bytes": 1775,
@@ -2279,8 +3299,8 @@
     },
     "orquestracao/proveniencia/skills.json": {
       "tipo": "arquivo",
-      "bytes": 2591,
-      "sha256": "a354f2b3a6c125ff6576ec0f79ca5558909fdc14e32775b9b12df43c21494901"
+      "bytes": 60817,
+      "sha256": "cb52415448ec7161984f5ee4f09a1b7f95d902b47b89c3f36243b3f4caea6142"
     },
     "orquestracao/roteamento.json": {
       "tipo": "arquivo",
@@ -2289,8 +3309,8 @@
     },
     "orquestracao/skills.json": {
       "tipo": "arquivo",
-      "bytes": 433,
-      "sha256": "c91dc97560d34dc1230f8f02857873b6e2ee6d85cbb02f577e56e1db05d8b99a"
+      "bytes": 1929,
+      "sha256": "f6bbf1a33fe7582a9aa80ac54fc97fe5b3251b707b635306e7863e1960c42fab"
     },
     "package-lock.json": {
       "tipo": "arquivo",

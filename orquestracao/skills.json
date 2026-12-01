@@ -1,6 +1,43 @@
 {
-  "proprias": ["regras-do-dominio", "vazamento-temporal", "oraculo-independente", "interface-pactum", "cena-isometrica", "acessibilidade-e2e", "seguranca-e-deploy", "contrato-de-tarefa", "veredito", "registro-ia", "marca-pactum"],
-  "externasAtivas": [],
+  "proprias": [
+    "regras-do-dominio",
+    "vazamento-temporal",
+    "oraculo-independente",
+    "interface-pactum",
+    "cena-isometrica",
+    "acessibilidade-e2e",
+    "seguranca-e-deploy",
+    "contrato-de-tarefa",
+    "veredito",
+    "registro-ia",
+    "marca-pactum"
+  ],
+  "externasAtivas": [
+    "apple-design",
+    "frontend-design",
+    "motion-design",
+    "shadcn",
+    "vercel-composition-patterns",
+    "vercel-react-view-transitions",
+    "web-design-guidelines"
+  ],
   "preparacao": "orquestracao/preparacao-skills/manifesto.json",
-  "aprovacaoExterna": "pendente de revisão do Lucas para cada commit exato; não ativa por tempo decorrido"
+  "aprovacaoExterna": {
+    "decisao": "SKILL-01",
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code em 01/12/2026: aprovar todas as skills pendentes de aprovação.",
+    "commits": {
+      "apple-design": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+      "frontend-design": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "motion-design": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "shadcn": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      "vercel-composition-patterns": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "vercel-react-view-transitions": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "web-design-guidelines": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+    },
+    "revisao": "O orquestrador leu os sete SKILL.md e varreu todo o conteúdo em busca de injeção de instruções, credenciais e comandos destrutivos: nada hostil. Licenças MIT (apple-design, motion-design, shadcn, recortes Vercel pelo README do commit fixado) e Apache 2.0 (frontend-design). Páginas HIG da Apple só como referência interna.",
+    "publicacao": "ferramentas/agentes/sincronizar_skills.mjs publica em .agents/skills/ só Markdown e licença, com hash conferido; ADAPTACAO-PACTUM.md prevalece sobre cada skill",
+    "usoPeloOrquestrador": "não instaladas no Claude Code; usadas pelos papéis via agy"
+  }
 }

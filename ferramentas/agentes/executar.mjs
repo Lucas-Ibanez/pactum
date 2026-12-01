@@ -24,16 +24,24 @@ export const modelosSaida=Object.freeze({
   veredito:'{"veredito":"APROVADO","resumo":"síntese do julgamento","criterios":[{"id":"C1","resultado":"atendido","evidencia":"arquivo, trecho ou anexo"}],"achados":[{"severidade":"importante","arquivo":"caminho","descricao":"o problema e por que importa"}]}  (veredito: "APROVADO", "PRONTO_FRACO" ou "REPROVADO"; resultado: "atendido", "parcial" ou "nao_atendido"; severidade: "bloqueante", "importante" ou "menor")',
   relatorio:'{"resumo":"síntese","achados":["achado com arquivo e trecho"]}'
 });
-export function montarPrompt(c,perfil,papel){
+// Reforço das skills (SKILL-01): o agy roda com --disable-slash-commands e não carrega skills
+// sozinho. O prompt lista os arquivos do papel e exige a leitura antes de qualquer outra ação.
+export function blocoSkills(skills,externas=[]){
+  if(!skills?.length)return '';
+  const linhas=skills.map(s=>externas.includes(s)?`- .agents/skills/${s}/ADAPTACAO-PACTUM.md e depois .agents/skills/${s}/SKILL.md (externa; a adaptação prevalece)`:`- .agents/skills/${s}/SKILL.md`);
+  return `## Skills do papel (leia antes de começar)\nAntes de qualquer outra ação, leia por inteiro os arquivos abaixo. Abra os arquivos de referência das skills (rules/, references/ etc.) só quando forem relevantes para este contrato. Precedência: contrato > AGENTS.md > kit e branding Pactum > ADAPTACAO-PACTUM.md > skill. Cite em evidencia, riscos ou achados as skills que orientaram decisões.\n${linhas.join('\n')}`;
+}
+export function montarPrompt(c,perfil,papel,externas=[]){
   const tipo=tipoPorPapel[papel];
   const criterios=c.criterios.map(k=>`- ${k.id}: ${k.esperado??k.descricao??''}${k.comando?` (o orquestrador verifica com \`${k.comando}\`)`:''}`).join('\n');
   return [`Contrato ${c.id} — papel ${papel} (${perfil.modeloPrincipal.nome}, esforço ${perfil.esforco}), risco ${c.risco}.`,
     `## Instruções\n${c.instrucoes}`,
     `## Leitura disponível neste workspace\n${c.leitura.map(l=>'- '+l).join('\n')}`,
     c.anexos?.length?`## Anexos de evidência (somente leitura)\n${c.anexos.map(a=>'- .pactum/anexos/'+a).join('\n')}`:'',
+    blocoSkills(perfil.skills,externas),
     `## Escrita\n${c.escrita.length?c.escrita.map(e=>'- '+e).join('\n'):'Nenhuma. Papel somente leitura.'}`,
     `## Critérios\n${criterios}`,
-    `## Regras\n- Não há terminal: o orquestrador roda o portão depois. Não tente comandos, rede, MCP ou subagentes.\n- Use as skills em .agents/skills/ do seu papel quando forem úteis.\n- Negativas da guarda são finais; não contorne.\n- Termine respondendo somente com um objeto JSON com EXATAMENTE estas chaves (sem renomear nem trocar por outras; detalhes extras vão dentro de resumo, evidencia ou riscos/achados):\n${modelosSaida[tipo]}`].filter(Boolean).join('\n\n');
+    `## Regras\n- Não há terminal: o orquestrador roda o portão depois. Não tente comandos, rede, MCP ou subagentes.\n- Siga as skills listadas acima, na precedência indicada.\n- Negativas da guarda são finais; não contorne.\n- Termine respondendo somente com um objeto JSON com EXATAMENTE estas chaves (sem renomear nem trocar por outras; detalhes extras vão dentro de resumo, evidencia ou riscos/achados):\n${modelosSaida[tipo]}`].filter(Boolean).join('\n\n');
 }
 
 export async function executar({papel,tarefa,dryRun=false},base=raiz){
@@ -45,7 +53,7 @@ export async function executar({papel,tarefa,dryRun=false},base=raiz){
   const disponibilidade=await rodar(binarioLocal(perfil.executor),['--version'],{cwd:base,timeout:15000,env:ambienteBroker()});
   const isolamento=capacidadeIsolamento(base);
   const registroSkills=json(seguro(base,'orquestracao/skills.json'));
-  const pendentes=perfil.skills.filter(s=>!registroSkills.proprias.includes(s)&&!registroSkills.externasAtivas.includes(s));
+  const pendentes=perfil.skills.filter(s=>!registroSkills.proprias.includes(s)&&!(registroSkills.externasAtivas??[]).includes(s));
   const aprovadas=perfil.skills.filter(s=>!pendentes.includes(s));
   for(const s of aprovadas)if(!fs.existsSync(seguro(base,`.agents/skills/${s}/SKILL.md`)))throw new Error(`Skill aprovada ausente: ${s}`);
   const modelo=perfil.modeloPrincipal.idCli;
@@ -72,7 +80,7 @@ export async function executar({papel,tarefa,dryRun=false},base=raiz){
   }
   const tipo=tipoPorPapel[papel],lim=limitesPorTipo[tipo];
   const prep=prepararExecucaoAgy({base,runId:relatorio.runId,papel,perfil:{...perfil,skills:aprovadas},contrato,modelo,esforco:perfil.esforco,tipoSaida:tipo,maxInvocacoes:lim.maxInvocacoes});
-  const exec=await rodarAgy(prep,montarPrompt(contrato,perfil,papel),{timeoutMs:lim.timeoutMs,tipoSaida:tipo,exigirAlteracao:contrato.escrita.length>0});
+  const exec=await rodarAgy(prep,montarPrompt(contrato,{...perfil,skills:aprovadas},papel,registroSkills.externasAtivas??[]),{timeoutMs:lim.timeoutMs,tipoSaida:tipo,exigirAlteracao:contrato.escrita.length>0});
   return publicarResultado(prep,exec,{contrato:contrato.id,risco:contrato.risco,candidatoBase:snap.hash,capacidade:isolamento.codigo,cliVersao:relatorio.cli.versao});
 }
 if(entrada(import.meta.url)){

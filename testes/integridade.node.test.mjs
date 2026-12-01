@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { raiz, sha256, serializar, seguro } from '../ferramentas/lib/arquivos.mjs';
+import { raiz, sha256, serializar, seguro, json } from '../ferramentas/lib/arquivos.mjs';
 import { resolver, conferirManifesto } from '../ferramentas/insumos.mjs';
 import { capturar, validarDiff, prepararCopia, baselineIgual } from '../ferramentas/agentes/integridade.mjs';
 import { sincronizarSkills } from '../ferramentas/agentes/sincronizar_skills.mjs';
@@ -69,4 +69,27 @@ test('cópia materializa só o stream principal sem transportar ADS',{skip:proce
   assert.equal(fs.readFileSync(path.join(destino,'fonte/arquivo.txt'),'utf8'),'principal');
   assert.equal(fs.existsSync(path.join(destino,'fonte/arquivo.txt:oculto')),false);
   assert.equal(fs.readFileSync(path.join(dir,'fonte/arquivo.txt:oculto'),'utf8'),'não deve acompanhar');
+});
+
+// SKILL-01: externas aprovadas publicadas só como Markdown e licença, com hash da revisão.
+import { arquivosExternos } from '../ferramentas/agentes/sincronizar_skills.mjs';
+test('skill externa publica Markdown e licença, sem scripts nem instruções de repositório',()=>{
+  const revisao=json(seguro(raiz,'orquestracao/preparacao-skills/apple-design/REVISAO.json'));
+  const pub=arquivosExternos(revisao).map(a=>a.publicado);
+  assert.ok(pub.includes('SKILL.md'));assert.ok(pub.includes('LICENSE'));
+  for(const proibido of ['scripts/pull-hig.mjs','AGENTS.md','GEMINI.md','README.md'])assert.ok(!pub.includes(proibido),proibido);
+  const shadcn=arquivosExternos(json(seguro(raiz,'orquestracao/preparacao-skills/shadcn/REVISAO.json'))).map(a=>a.publicado);
+  assert.ok(shadcn.every(p=>p.endsWith('.md')||/^licen/i.test(p)));assert.ok(!shadcn.some(p=>/^(?:scripts|evals|agents|assets)\//.test(p)||p==='mcp.md'));
+  const falsa={nome:'x',arquivos:[{path:'skills/x/SKILL.md'},{path:'skills/x/run.sh'},{path:'skills/x/AGENTS.md'},{path:'outro/SKILL2.md'}]};
+  assert.deepEqual(arquivosExternos(falsa).map(a=>a.publicado),['SKILL.md']);
+  assert.throws(()=>arquivosExternos({nome:'y',arquivos:[{path:'leia.md'}]}),/SKILL\.md ausente/);
+});
+test('toda skill da matriz é própria ou externa aprovada e publicada com adaptação',async()=>{
+  const { matriz }=await import('../ferramentas/agentes/politica.mjs');
+  const s=json(seguro(raiz,'orquestracao/skills.json'));
+  for(const [papel,p] of Object.entries(matriz))for(const k of p.skills){
+    assert.ok(s.proprias.includes(k)||s.externasAtivas.includes(k),`${papel}: ${k} pendente`);
+    assert.ok(fs.existsSync(seguro(raiz,`.agents/skills/${k}/SKILL.md`)),k);
+    if(s.externasAtivas.includes(k))assert.ok(fs.existsSync(seguro(raiz,`.agents/skills/${k}/ADAPTACAO-PACTUM.md`)),k);
+  }
 });

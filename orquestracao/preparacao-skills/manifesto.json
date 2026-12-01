@@ -1,5 +1,13 @@
 {
-  "ativadas": [],
+  "ativadas": [
+    "apple-design",
+    "frontend-design",
+    "motion-design",
+    "shadcn",
+    "vercel-composition-patterns",
+    "vercel-react-view-transitions",
+    "web-design-guidelines"
+  ],
   "fontes": [
     {
       "nome": "motion-design",
@@ -5998,5 +6006,6 @@
         ]
       }
     }
-  ]
+  ],
+  "aprovacao": "SKILL-01 (Lucas, 01/12/2026); publicação em .agents/skills/ pelo sincronizador"
 }
