@@ -1,0 +1,66 @@
+{
+  "origem": "setup",
+  "tarefa": "BOOT-homologacao",
+  "codigoLocal": 0,
+  "homologacaoCompleta": false,
+  "pipeline": {
+    "id": "BOOT-setup-9db9fce3-686c-475a-908d-df6c27fa2198",
+    "node": "26.13.1",
+    "npm": "11.19.0",
+    "codigo": 0,
+    "testes": {
+      "vitest": 5,
+      "e2e": 6,
+      "guardas": 23,
+      "total": 34
+    }
+  },
+  "provas": {
+    "mxc": {
+      "arquivo": "BOOT-homologacao-mxc-4db7fe6d-3299-43be-a334-554209328d6d.json",
+      "total": 15,
+      "passou": true
+    },
+    "wsl": {
+      "arquivo": "BOOT-desbloqueio-isolamento-real.json",
+      "total": 18,
+      "passou": true
+    }
+  },
+  "tentativasModelo": {
+    "codex": 1,
+    "agy": 0,
+    "claude": 0
+  },
+  "codex": {
+    "status": "nao_homologado",
+    "canarioConferido": false,
+    "originalIntacto": true,
+    "contextoIntacto": true
+  },
+  "sessaoAgy": "confirmada_catalogo_quatro_modelos_e_handshake_ACP_sem_inferencia",
+  "alteracoesProtegidas": [
+    "docs/README.md",
+    "docs/desbloqueio-setup.md",
+    "ferramentas/agentes/isolamento.mjs",
+    "ferramentas/agentes/mxc.mjs",
+    "ferramentas/lib/processos.mjs",
+    "ferramentas/setup/homologar_codex_mxc.mjs",
+    "ferramentas/setup/testar_isolamento_mxc.mjs",
+    "ferramentas/setup/verificar_sessoes.mjs",
+    "orquestracao/estado-setup.json",
+    "orquestracao/proveniencia/shell-mxc.json"
+  ],
+  "baselineSha256": "c5a000cf451ca2fc48fe684d0ff1ee60f8ab2276255e3466fea51b086db1abf2",
+  "insumosPreservados": true,
+  "dependenciasPreservadas": true,
+  "produto": "nao_implementado",
+  "executoresProdutoHabilitados": false,
+  "limitacaoAmbiente": "Encerramento de filho destacado falhou no token restrito da ferramenta; passou no host normal autorizado; evidência separada preservada",
+  "pendencias": [
+    "autorizar tentativa adicional Codex além do teto §17, se desejado",
+    "provar transporte integral de ferramentas agy sem escape host",
+    "smoke de hooks Claude na sessão principal interativa de Lucas"
+  ],
+  "publicacao": "inativa"
+}

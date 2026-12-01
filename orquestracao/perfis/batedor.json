@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "papel": "batedor",
+  "executor": "agy",
+  "provedor": "google",
+  "modeloPrincipal": {
+    "nome": "Gemini 4 Hydrogen",
+    "provedor": "google",
+    "idCli": "gemini-4-hydrogen-low",
+    "status": "a_validar"
+  },
+  "reservas": [
+    {
+      "nome": "Claude Haiku 5.5",
+      "provedor": "anthropic",
+      "idCli": "claude-haiku-5-5",
+      "status": "a_validar"
+    }
+  ],
+  "esforco": "low",
+  "skills": [],
+  "leitura": [
+    "src/",
+    "testes/",
+    "e2e/",
+    "dados/",
+    "docs/",
+    "design/branding/",
+    ".agents/skills/",
+    "orquestracao/tarefas/",
+    "package.json",
+    "package-lock.json"
+  ],
+  "podeEditarFontes": false,
+  "escopoEscrita": [],
+  "comandosAutorizados": [],
+  "portaoIndependente": false,
+  "relatorioGravadoPor": "adaptador",
+  "reservasAutomaticas": false,
+  "status": "configurado"
+}

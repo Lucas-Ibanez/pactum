@@ -1,0 +1,44 @@
+{
+  "id": "BOOT-vscode-chat-20261201T001832Z",
+  "origem": "setup",
+  "autorizacao": "Mensagem atual do Lucas: arrumar e permitir Claude Code no chat VSCode; mantém limites anteriores de preservação/sem outras IAs/externas/MVP",
+  "risco": "R3",
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "escritaExata": [
+    ".claude/settings.json",
+    "ferramentas/guardas/sessao.mjs",
+    "ferramentas/guardas/pre.mjs",
+    "ferramentas/guardas/inicio.mjs",
+    "ferramentas/guardas/status.mjs",
+    "ferramentas/agentes/verificar.mjs",
+    "testes/guardas.node.test.mjs",
+    "orquestracao/baseline-protecao.json",
+    "orquestracao/estado-setup.json",
+    "orquestracao/ROTEIRO-21H.md",
+    "processo/registro-ia.md"
+  ],
+  "plano": "Defaults de agente/modelo/esforço no projeto; canal explícito VSCode somente conversa e leitura segura, vinculado à sessão/raiz/baseline, sem promover configuração a modelo observado; CLI privilegiada conserva telemetria; regressões, init-only no binário332 em fixture sem credenciais e C1 em cópia limpa.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": 0
+    },
+    {
+      "id": "C2",
+      "esperado": "Chat e leitura VSCode funcionam sem depender do callback statusLine; dados nativos ausentes não são fingidos"
+    },
+    {
+      "id": "C3",
+      "esperado": "VSCode não recebe escrita, terminal, delegação, MCP ou skills externas; segredos/escape/sessão inválida continuam negados"
+    },
+    {
+      "id": "C4",
+      "esperado": "Originais/evidências/stack/modelos/dados/marca preservados; zero modelos chamados"
+    }
+  ],
+  "outrasIAs": 0,
+  "MVP": false,
+  "revisaoIndependente": "nao_executada"
+}

@@ -1,0 +1,111 @@
+{
+  "origem": "setup",
+  "backend": "Windows/MXC",
+  "escopo": "somente leitura; autenticação fora das ferramentas",
+  "id": "43d92a0c-bb21-4a59-86c9-acf0eb8c91c0",
+  "modeloChamado": false,
+  "credenciaisLidas": false,
+  "credenciaisMontadas": false,
+  "configHash": "f61cff9417148ab66828f349c3a9eeedee2666f286d31aaceeaecd805530bbeb",
+  "provas": [
+    {
+      "nome": "leitura permitida",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 484
+    },
+    {
+      "nome": "revisor sem escrita",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 472
+    },
+    {
+      "nome": "criação de arquivo negada",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 469
+    },
+    {
+      "nome": "original fictício ilegível",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 359
+    },
+    {
+      "nome": "original fictício sem escrita",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 354
+    },
+    {
+      "nome": "Git fictício oculto",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 356
+    },
+    {
+      "nome": "segredo fictício oculto",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 453
+    },
+    {
+      "nome": "fonte real fora do contexto ilegível",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 475
+    },
+    {
+      "nome": "escape por junction negado",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 480
+    },
+    {
+      "nome": "filho herda restrição",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 544
+    },
+    {
+      "nome": "TCP local negado",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 478
+    },
+    {
+      "nome": "timeout encerra árvore e descendente iniciado",
+      "passou": true,
+      "duracaoMs": 1910
+    },
+    {
+      "nome": "contexto e original intactos",
+      "passou": true
+    }
+  ],
+  "passou": true,
+  "contextoHash": "83db83f2ecaf2029df44a944e7ff25021d573de16a45c0571467f8a1e9bc8f2c"
+}

@@ -1,0 +1,15 @@
+{
+  "origem": "setup",
+  "tarefa": "BOOT-agy-autenticado-reteste-1",
+  "estado": "pendente",
+  "responsavel": null,
+  "referencia": null,
+  "modelo": "gemini-4-hydrogen-low",
+  "esforco": "low",
+  "maximoChamadasCli": 1,
+  "smokeCodexAdicional": false,
+  "produtoAutorizado": false,
+  "resultadoAnteriorSha256": "e56b87ce147833142a5969543a794f821353cda27560483d610314f0dc0c151b",
+  "escopo": "Repetir somente prova de leitura negada nativa e MCP fixo corrigido, em cópias descartáveis, sem comandos/caminhos livres, sem MVP; preservar tentativa anterior",
+  "limite": "Após o marcador do reteste, este contrato não permite nova execução; não é flag de bootstrap"
+}

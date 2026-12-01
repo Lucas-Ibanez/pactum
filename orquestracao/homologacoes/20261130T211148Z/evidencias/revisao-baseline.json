@@ -1,0 +1,49 @@
+{
+  "origem": "setup",
+  "contrato": "orquestracao/homologacoes/20261130T211148Z/contrato.json",
+  "baselineAnteriorSHA256": "e13e8e7aa0daa31c1ccb63b10e7c754e5ffd21415fc10ebd5da0cf586e7da33d",
+  "anterior": "baseline-anterior.json",
+  "mudancas": [
+    {
+      "path": "ferramentas/agentes/mxc.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3590,
+        "sha256": "3194e38ec1e2fce4c12d9b67eef40e854ae08898dbb6b152efa46cfdede76111"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3602,
+        "sha256": "67d3adc7f386287c5bd32f03675e16d79d5dac87867b367a1487dbca98b3e9e9"
+      }
+    },
+    {
+      "path": "ferramentas/lib/processo_windows.cs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 8149,
+        "sha256": "77beac6646b7474cec0ec7021c832f3662c6f26a5a592209ab255a34b7a97e5d"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8421,
+        "sha256": "10266e4f33f7f452860fa356ac23a15bb8357e1bc462e4bd0ad32033db236a5c"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2526,
+        "sha256": "3cb677ade15fcc40859900cf9d1cf001df5ff6b450cc0fabe33501d7972ffbc6"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3165,
+        "sha256": "308cecaaec19c0b94cb2af5b2600f153369bcf81cde8f0174824b7aa2b51ab1c"
+      }
+    }
+  ],
+  "revisaoIndependente": "nao_executada",
+  "aprovacaoR3Lucas": "pendente"
+}

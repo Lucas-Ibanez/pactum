@@ -1,0 +1,839 @@
+{
+  "algoritmo": "sha256",
+  "arquivos": [
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/README.md",
+      "destino": "dados/canonico/README.md",
+      "bytes": 1852,
+      "sha256": "77c5a88515bc68a195a03b334952ca1c3ed913d6eec91e3a9a2923d268d899a8"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/acoes_e_evidencias.md",
+      "destino": "dados/canonico/acoes_e_evidencias.md",
+      "bytes": 5458,
+      "sha256": "5014ae56244d9f4ba85c85684284f1514a71143bba3a13c96065c0169e4aa4f1"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/cenario.json",
+      "destino": "dados/canonico/cenario.json",
+      "bytes": 3930,
+      "sha256": "ca8282664ef8014a4e1bfee51e67a72e4e11527801237db95b0a1f92f09eac4a"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/atores.csv",
+      "destino": "dados/canonico/dados/atores.csv",
+      "bytes": 992,
+      "sha256": "6ba496ea2d26f4c2f4ee2dd95fca42b55c95c277dbac5e9f974d6c522d10baa9"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/documentos_indice.csv",
+      "destino": "dados/canonico/dados/documentos_indice.csv",
+      "bytes": 3940,
+      "sha256": "cc8b4f37bd246c2502c726139457e769444ebffcbe564a5183ff4b4ac52b881a"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/economia_tres_anos.csv",
+      "destino": "dados/canonico/dados/economia_tres_anos.csv",
+      "bytes": 298,
+      "sha256": "25cde750fccbbbee996f93d3a9a62a56690471ac0f96edbda1f95fa31f577b00"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/eventos_consolidados.csv",
+      "destino": "dados/canonico/dados/eventos_consolidados.csv",
+      "bytes": 6155,
+      "sha256": "930178def02b2da3c799d6ca7e9300e2f21e2d96206b5cc2d5d2090448eedefe"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/inferencia_opcional.json",
+      "destino": "dados/canonico/dados/inferencia_opcional.json",
+      "bytes": 708,
+      "sha256": "404854775a8bb71fac09bd75fe863c2b6f89faf5a7171de41b6f7263f3e384e4"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/lancamentos_consolidados.csv",
+      "destino": "dados/canonico/dados/lancamentos_consolidados.csv",
+      "bytes": 844,
+      "sha256": "b898d53957a9efe3a0d34a101e807c356450e1ede3fb73b2b23a3d0cfadcc816"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/leitura_tardia.csv",
+      "destino": "dados/canonico/dados/leitura_tardia.csv",
+      "bytes": 179,
+      "sha256": "9ea9b7c98ecd6c99d9948954a3433e14e0affc7eabcd5ceca96051d381e04ea2"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/leituras_completas.csv",
+      "destino": "dados/canonico/dados/leituras_completas.csv",
+      "bytes": 2731,
+      "sha256": "403cddbed636a4dc65a0e2c3be297c9d026cab0f930e1110a62f607454243858"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/leituras_parciais.csv",
+      "destino": "dados/canonico/dados/leituras_parciais.csv",
+      "bytes": 2643,
+      "sha256": "4d2969e7d5bc678c653493717a04bf083b11dc9ad168ae58ebd04ece2402bd1d"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/obrigacoes_resumo.json",
+      "destino": "dados/canonico/dados/obrigacoes_resumo.json",
+      "bytes": 1950,
+      "sha256": "39a93c6c5279a7c40c9f7c159a0ebaeb6f67a3402494e1cbfd36d846091b4345"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/permissoes.csv",
+      "destino": "dados/canonico/dados/permissoes.csv",
+      "bytes": 2435,
+      "sha256": "72b7f8e6917a5e4957eaa1fb179b76b2cf0afff75380e83dbe5a170e05a06a47"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/sensibilidades.csv",
+      "destino": "dados/canonico/dados/sensibilidades.csv",
+      "bytes": 861,
+      "sha256": "cbc129675c5e7cb290378bca357591f509ce6e95970f0ea6886d461f62157d8e"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D01.md",
+      "destino": "dados/canonico/documentos/D01.md",
+      "bytes": 2615,
+      "sha256": "5da6f17f4914ce1345432c745d573fbeebf91325f99eb5c849510fc07c154017"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D02.md",
+      "destino": "dados/canonico/documentos/D02.md",
+      "bytes": 1227,
+      "sha256": "80bec028d66fa9aba62e3253b110e66ec7994ec09af672d2cad5dbe57b15a76b"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D03.md",
+      "destino": "dados/canonico/documentos/D03.md",
+      "bytes": 1635,
+      "sha256": "4e151b3163e27938039effd3f324b139d101e7d2a0e119d3718d667ff95dbbb7"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D04.md",
+      "destino": "dados/canonico/documentos/D04.md",
+      "bytes": 879,
+      "sha256": "04969947ec2020a181d5fde90906379655f99dc5f78fce210373353c214afb2f"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D05.md",
+      "destino": "dados/canonico/documentos/D05.md",
+      "bytes": 893,
+      "sha256": "9d67c13bdbaff2beb6c7d613c716019b5eb4874d6d665a2b92d8496be508f128"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D06.md",
+      "destino": "dados/canonico/documentos/D06.md",
+      "bytes": 865,
+      "sha256": "db1d543f606364a917b100bed1b394a42d6be6126c569ff067fb51431f0d1165"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D07.md",
+      "destino": "dados/canonico/documentos/D07.md",
+      "bytes": 985,
+      "sha256": "d4ed4fc14b1aeb100aacee28bdd1ae80abc08c795d199644241e7a6285fe59da"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D08A.md",
+      "destino": "dados/canonico/documentos/D08A.md",
+      "bytes": 870,
+      "sha256": "5e7d623b4b145caaea1188ea49415e2bea6b31e92a36a905f4c55df698eae573"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D08F.md",
+      "destino": "dados/canonico/documentos/D08F.md",
+      "bytes": 961,
+      "sha256": "c2cd751d67f5a224841de21ed7eec5c97cab60fbf0f5a984b0444f5b4f18e9f4"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D09.md",
+      "destino": "dados/canonico/documentos/D09.md",
+      "bytes": 814,
+      "sha256": "55f1b28ed76844e9125b418f9fe9096cd701d256dd25e05cf0c0ede960983a0b"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D10.md",
+      "destino": "dados/canonico/documentos/D10.md",
+      "bytes": 903,
+      "sha256": "ed3030f0ed775af7f16112b33128842dff6469ee510647ab60ee27a4f8c4d926"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D11.md",
+      "destino": "dados/canonico/documentos/D11.md",
+      "bytes": 947,
+      "sha256": "4d45787190c15b00b598f93738519b40d3e1220a465f2478ed983c960dd0e43e"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D12.md",
+      "destino": "dados/canonico/documentos/D12.md",
+      "bytes": 882,
+      "sha256": "5d4fdf26be14c9e230b644c146d596e9eff6fdd13e5d37e27bae8abb19d61948"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D13.md",
+      "destino": "dados/canonico/documentos/D13.md",
+      "bytes": 828,
+      "sha256": "ff291b57bbdf90d2d3b756627ea6985021570c193d11c7ac23a68f34136f1ab0"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D14.md",
+      "destino": "dados/canonico/documentos/D14.md",
+      "bytes": 1018,
+      "sha256": "52eadae5323fed45cf84f0fe2e937e1f2972f1906de88d5777e39674618c963c"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D15.md",
+      "destino": "dados/canonico/documentos/D15.md",
+      "bytes": 869,
+      "sha256": "22b00785e75d3f8307e353d2ad4f4d3d519995674e6dd0cacf96d633a2a65c1f"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D16.md",
+      "destino": "dados/canonico/documentos/D16.md",
+      "bytes": 1086,
+      "sha256": "15441e5b78c7d421784a10e32bdce475b583357eb4bcfe1b9805cb45729b7a82"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D17.md",
+      "destino": "dados/canonico/documentos/D17.md",
+      "bytes": 974,
+      "sha256": "9aa4b2773374e80f25c961b5b81a1c67115df023bc8c73ef2ef830ec4a89e31d"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D18.md",
+      "destino": "dados/canonico/documentos/D18.md",
+      "bytes": 1424,
+      "sha256": "c771d82ed227d40285bfc5b8e2aa4cc45686a4a573e1ab7d109c9af70ac0a147"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D19.md",
+      "destino": "dados/canonico/documentos/D19.md",
+      "bytes": 959,
+      "sha256": "965f344481c74d313d1f1e8ee243f73ab60ffb476843dd883a41f24483ef88b0"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D20.md",
+      "destino": "dados/canonico/documentos/D20.md",
+      "bytes": 999,
+      "sha256": "957d3208766bc4d799ffa2ff2e175b32fb2b789c9e6b1783e43ff4e61c2ff466"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D21.md",
+      "destino": "dados/canonico/documentos/D21.md",
+      "bytes": 1240,
+      "sha256": "96f79bd8453155696d3951085c984f7f28742befad97ba577f02b535365bd3a7"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D22.md",
+      "destino": "dados/canonico/documentos/D22.md",
+      "bytes": 977,
+      "sha256": "f83a45370c22bbe24a3459043310be8310b02c3a12a758ad0c28643e549229e4"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos_manifesto.json",
+      "destino": "dados/canonico/documentos_manifesto.json",
+      "bytes": 6859,
+      "sha256": "f9d987c983415ac1dd0ac4acda0514da3e1903f352e64294967d7e423cd69926"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/estados_esperados.json",
+      "destino": "dados/canonico/estados_esperados.json",
+      "bytes": 26268,
+      "sha256": "facf44391d5052ca9ca1ba5c36d9aef2ab5a2061f0baef5783d16eef0ce12f11"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/eventos.json",
+      "destino": "dados/canonico/eventos.json",
+      "bytes": 3338,
+      "sha256": "2b6320c0de4a19d164b81db5aeba013f662e10aa8f93b93c5d311464a239d1e4"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/gerar_e_validar.py",
+      "destino": "dados/canonico/gerar_e_validar.py",
+      "bytes": 38186,
+      "sha256": "cb8bd111cb84251a4d264a176f6f863ddcac0e235a586f230874c4fd19e4237a"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/guia_de_dados.md",
+      "destino": "dados/canonico/guia_de_dados.md",
+      "bytes": 7487,
+      "sha256": "eca8edd2b74962d6bba0c2c27ed60536636876618e86d92305a4328048c93ff5"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/pacto_roteiro-mvp_consolidado_v2.md",
+      "destino": "dados/canonico/pacto_roteiro-mvp_consolidado_v2.md",
+      "bytes": 57640,
+      "sha256": "afd2a5077dbf477a5bb7579580d9ed16e2998cd0ee6fa7d3f5e0433bf0c53180"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/validacao.json",
+      "destino": "dados/canonico/validacao.json",
+      "bytes": 1686,
+      "sha256": "fa0123a60f37937f380c043c6d39156778b338acb77784c8946a3a2b5d460c01"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/ACCESSIBILITY.md",
+      "destino": "design/branding/ACCESSIBILITY.md",
+      "bytes": 2947,
+      "sha256": "1729e35dbb24fcf2da90550be1c41f77572a1a3abbebef8700bb70bf131b368f"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/AGENT_RULES.md",
+      "destino": "design/branding/AGENT_RULES.md",
+      "bytes": 3161,
+      "sha256": "4caf1c547f0bdfa8de4bf483814f3e6ce1b94630042e3b3f3c604edada4f9b69"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/BRAND.md",
+      "destino": "design/branding/BRAND.md",
+      "bytes": 2061,
+      "sha256": "15e3011e03f4e2f3b6cb99586d68dcf46498c79f1809b8a1d2e45e19a06eb536"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/CHANGELOG.md",
+      "destino": "design/branding/CHANGELOG.md",
+      "bytes": 1195,
+      "sha256": "65645ab46ef18b5ea06e83db6f0c87f3d5059f33e990911c3c50e75791cc79f7"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/COLORS.md",
+      "destino": "design/branding/COLORS.md",
+      "bytes": 3379,
+      "sha256": "b205ce293f198b7a12a045d71e4d3619eaed9812a140f35149bd8fa2818e94b0"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/COMPONENTS.md",
+      "destino": "design/branding/COMPONENTS.md",
+      "bytes": 4439,
+      "sha256": "d1fd8731fffc4c1507cbfa6fc5fb8de90b9439ddc18241583efcba1756416e90"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/CONTENT.md",
+      "destino": "design/branding/CONTENT.md",
+      "bytes": 2877,
+      "sha256": "f672a6fead63815c04549871af1d2ea1cd56757dfeac9e1775412379b9447f4f"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/DESIGN.md",
+      "destino": "design/branding/DESIGN.md",
+      "bytes": 7617,
+      "sha256": "69852b4ab6dd51e152e5f2759c19e6b11dd57da8871bec5ab04a340ca4164c50"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/IMPLEMENTATION.md",
+      "destino": "design/branding/IMPLEMENTATION.md",
+      "bytes": 3805,
+      "sha256": "3a0e8b70200c2bf363b7daf4a6f794f7160bdc3ac77965c80658bbda11ea6c64"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/LOGOS.md",
+      "destino": "design/branding/LOGOS.md",
+      "bytes": 4679,
+      "sha256": "0f13d736f7284e1a55083e86daf7ca09bf4405743c9ad9132017d8ac38783b18"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/MOTION.md",
+      "destino": "design/branding/MOTION.md",
+      "bytes": 3497,
+      "sha256": "fb5361cf4cdc450b19a0181967bca26e0999819439d4e1bc6771727140e78079"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/PROMPT_PARA_AGENTE.md",
+      "destino": "design/branding/PROMPT_PARA_AGENTE.md",
+      "bytes": 2735,
+      "sha256": "2531d8ca71a899db4eb10d0c2618c1e861b4cddce2bb934d56cd90fbd3b44aa0"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/README.md",
+      "destino": "design/branding/README.md",
+      "bytes": 6965,
+      "sha256": "ca930a65ca2c77034fe57826dd5e14d82a760abdc15333e6946367df2f2c082d"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/SCREEN_BLUEPRINTS.md",
+      "destino": "design/branding/SCREEN_BLUEPRINTS.md",
+      "bytes": 4084,
+      "sha256": "9b45aef0c59953930152be20ab2c62dc053cbe7dba120fb33900071d7515f93d"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/SOURCES.md",
+      "destino": "design/branding/SOURCES.md",
+      "bytes": 2649,
+      "sha256": "b6dc5fb12e0b9156f2cf4c7544e72a2d7f2102a45065f2d03bacf3c77fd00c15"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/TYPOGRAPHY.md",
+      "destino": "design/branding/TYPOGRAPHY.md",
+      "bytes": 3131,
+      "sha256": "09f00262881961988379eb6a8d4cefad4cbceb1b4d06de077fda6c63865c02a2"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/IBMPlexMono-Regular.woff2",
+      "destino": "design/branding/assets/fonts/IBMPlexMono-Regular.woff2",
+      "bytes": 39144,
+      "sha256": "65268859570fa028811d4450aa38116074767b31b5dcd8fdf8fa403c9c8530a4"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/IBMPlexSans-Variable.woff2",
+      "destino": "design/branding/assets/fonts/IBMPlexSans-Variable.woff2",
+      "bytes": 230208,
+      "sha256": "d1f20faa21b96ea65ca9555100587bbeb534ed55e96ccb684d92550610038e59"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/OFL-Mono.txt",
+      "destino": "design/branding/assets/fonts/OFL-Mono.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/OFL-Sans.txt",
+      "destino": "design/branding/assets/fonts/OFL-Sans.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/fonts.css",
+      "destino": "design/branding/assets/fonts/fonts.css",
+      "bytes": 440,
+      "sha256": "367efabaa99c8e2ec121b207181c3a17c235c751cea9f6f297d9244d00ffc200"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/provenance.json",
+      "destino": "design/branding/assets/fonts/provenance.json",
+      "bytes": 594,
+      "sha256": "73d451b345bc23c02c6008b2ac52ed684e10abeed6020864174b2bfce842ca34"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/source/IBMPlexMono-Regular.ttf",
+      "destino": "design/branding/assets/fonts/source/IBMPlexMono-Regular.ttf",
+      "bytes": 135580,
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/source/IBMPlexSans-Variable.ttf",
+      "destino": "design/branding/assets/fonts/source/IBMPlexSans-Variable.ttf",
+      "bytes": 537244,
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/manifest.json",
+      "destino": "design/branding/assets/logos/manifest.json",
+      "bytes": 14576,
+      "sha256": "283fb95e473b62aba380596d1aaaf118ae9d3e754ae1f00bcf5749afe42df9d1"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/master/symbol.json",
+      "destino": "design/branding/assets/logos/master/symbol.json",
+      "bytes": 4480,
+      "sha256": "0d687ebf940a49a19be7b4fd0b00f67f626d94861f163710b3694a58a46f3ac0"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-black.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-black.svg",
+      "bytes": 7461,
+      "sha256": "36868bbfa61d33e8ee197790d2bb902c081cac74ec60f288780c1ab1a167c3ae"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-color.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-color.svg",
+      "bytes": 7461,
+      "sha256": "90a5c0d3b95a623d497c22e9577aa912956abe72ec8ddc9d953a2e1fb527d793"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-currentcolor.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-currentcolor.svg",
+      "bytes": 7471,
+      "sha256": "54e622efe16b2127d6b1d0332efc55ec0f7b71d0317ce1967fc2dbcabffe033d"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-full-black.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-full-black.svg",
+      "bytes": 44625,
+      "sha256": "8dff6980cc267bf8c9faa97e2e52b040a84cd97654501f2d9628c5eab6b43ca1"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-full-color.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-full-color.svg",
+      "bytes": 44625,
+      "sha256": "618ee95fac769994b1fe807f734d72288cbbd3503e7aaab9de8500162567f084"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-full-currentcolor.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-full-currentcolor.svg",
+      "bytes": 44645,
+      "sha256": "f1becba18610b7521d9edb3db897d83e66ff4c9a9e12d11df892f89d083d47fb"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-full-reverse.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-full-reverse.svg",
+      "bytes": 44625,
+      "sha256": "8b4fb5246d90052704f39ed69e5ad1703d9b105c30167f527bfc2ec90c0d07b6"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-full-white.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-full-white.svg",
+      "bytes": 44625,
+      "sha256": "d7310c324ca2336f3c75ff7ca3ceab9da8e37640dcb47ed0704bdc624dd1a0c5"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-reverse.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-reverse.svg",
+      "bytes": 7461,
+      "sha256": "7067ae5ac087c101d1226b3a93d455034edc60b55b5c44314ca55d082d5069de"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-tagline-black.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-tagline-black.svg",
+      "bytes": 22693,
+      "sha256": "82943eca80af0678669086963d8431b4f5451c810d8f67570d7d0bc5259548db"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-tagline-color.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-tagline-color.svg",
+      "bytes": 22693,
+      "sha256": "35e6792cbac5d20f91832a9f62034cfe2fca62da234e36f3e3dc0b4f3dd9170b"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-tagline-currentcolor.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-tagline-currentcolor.svg",
+      "bytes": 22708,
+      "sha256": "0cfd995a771586e4c18bb482c34af0e6523e57b394ace30d0d3460058dc7b9c5"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-tagline-reverse.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-tagline-reverse.svg",
+      "bytes": 22693,
+      "sha256": "077d14551704ab948b06c49116aa7fa05ad45f90c3d8542f08ceb37b312776ce"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-tagline-white.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-tagline-white.svg",
+      "bytes": 22693,
+      "sha256": "0f77fc522f0cd211ae5870ffb018c2f2da1ca86f0a7e57c9588fa94b9fbed24c"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-white.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-horizontal-white.svg",
+      "bytes": 7461,
+      "sha256": "4926a708f9cd5188f420211ad1fbe21ef5b158ecd3d412ac77c196f824cc13b1"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-symbol-black.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-symbol-black.svg",
+      "bytes": 4354,
+      "sha256": "d9037b8aec832d3b6b6bd1b4d2884539111e8cb6019787764d3d3914991b8e5c"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-symbol-color.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-symbol-color.svg",
+      "bytes": 4354,
+      "sha256": "1a8165b80ef82b95df20db39286e3cc874508e4f76ab7e5d28e90f2107f20204"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-symbol-currentcolor.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-symbol-currentcolor.svg",
+      "bytes": 4359,
+      "sha256": "7b5cc1f64183c402f80bbf04e42d56245d71d76a370e276149225c9129e841b5"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-symbol-reverse.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-symbol-reverse.svg",
+      "bytes": 4354,
+      "sha256": "e9ae358ed1850020a27c8482c5f93f1eb2db5dfff331cbe32d8834f242df8dc2"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-symbol-white.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-symbol-white.svg",
+      "bytes": 4354,
+      "sha256": "5c6647512d01083dbeacb31594f77333e3823afa920982db00acde98f331fcf7"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-black.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-black.svg",
+      "bytes": 7456,
+      "sha256": "2a697e66b301af404cf5c2138d6a082f14c8010dbbef4f77c344218df67a0f28"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-color.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-color.svg",
+      "bytes": 7456,
+      "sha256": "471fd27e773fd42b7c3f9bf1fcf986b3bebd188de41b0f08ad379ceaaaf64d1a"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-currentcolor.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-currentcolor.svg",
+      "bytes": 7466,
+      "sha256": "7ed80164d986e583b5e3db71a644e48b02b125a738a0844071f7da0388244fa3"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-full-black.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-full-black.svg",
+      "bytes": 44382,
+      "sha256": "2dcbfab88c6ca0c373744eac814195405f0b6f101d60b5761200007eca8d78cc"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-full-color.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-full-color.svg",
+      "bytes": 44382,
+      "sha256": "4ecc0ee829c559e557765398e28378ec8cb0c7242f0c84a1c1cfc48ceb4844ca"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-full-currentcolor.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-full-currentcolor.svg",
+      "bytes": 44407,
+      "sha256": "fdfb9ac6314452d4af3f128836c0ef46e086f184b537fc54716d11abc7beaca4"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-full-reverse.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-full-reverse.svg",
+      "bytes": 44382,
+      "sha256": "050e8352166e110bd826d34751cdeedb8b545896b6aaa88329ba40f343efa295"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-full-white.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-full-white.svg",
+      "bytes": 44382,
+      "sha256": "8edfed82be13b65db0d6b2db63b0d248b095d18ecb3bc9ce8a003bcd7952e4a8"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-reverse.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-reverse.svg",
+      "bytes": 7456,
+      "sha256": "6fc9b1425b117e53a20a1b05399b50a7ec243ba0ebacec6d9fb11229e15a77c6"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-tagline-black.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-tagline-black.svg",
+      "bytes": 22687,
+      "sha256": "f9d36c48c320cc6840c4bda30c073001b54c1659adedbfb1df7a93a9116a60aa"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-tagline-color.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-tagline-color.svg",
+      "bytes": 22687,
+      "sha256": "c3df1436c45130c615b7db47f6852eca106fe9df4fb73aece480edfee501c563"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-tagline-currentcolor.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-tagline-currentcolor.svg",
+      "bytes": 22702,
+      "sha256": "ddd527ebea2ab04bd5e4c01af0e952775c699a8947856579cf2a9fbce0911340"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-tagline-reverse.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-tagline-reverse.svg",
+      "bytes": 22687,
+      "sha256": "9af98e91efd6f53315b026fe632245ac17b6bc0e985e635a250b20dc3b4c976b"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-tagline-white.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-tagline-white.svg",
+      "bytes": 22687,
+      "sha256": "69ecff4c37cbb032fdabd23e8456a2232be83d929ab97267c44de3cd667587af"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-white.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-vertical-white.svg",
+      "bytes": 7456,
+      "sha256": "65d7328addafbd56260fe6b4d66def36b5a1042b23babda1161c683935f37a55"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-wordmark-black.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-wordmark-black.svg",
+      "bytes": 3221,
+      "sha256": "0962b9632983802cbb65d10eab0911319a058dd653e3e2976fbf89bfe0b13d24"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-wordmark-color.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-wordmark-color.svg",
+      "bytes": 3221,
+      "sha256": "e5d8c65f5805ea8f89fb39e39349345f9a3e57fdfaf2f8961a31c06089f7ca65"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-wordmark-currentcolor.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-wordmark-currentcolor.svg",
+      "bytes": 3226,
+      "sha256": "eec59ce931f31f6f6d717f2d5949a52a03e912504a87551a79b8cd6d49120278"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-wordmark-reverse.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-wordmark-reverse.svg",
+      "bytes": 3221,
+      "sha256": "972d0e8557cf6d0f281c09a8ceb90cbd3f878c806124440212f66b49fc2b0e3a"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-wordmark-white.svg",
+      "destino": "design/branding/assets/logos/svg/pactum-wordmark-white.svg",
+      "bytes": 3221,
+      "sha256": "972d0e8557cf6d0f281c09a8ceb90cbd3f878c806124440212f66b49fc2b0e3a"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/examples/PactumLogo.tsx",
+      "destino": "design/branding/examples/PactumLogo.tsx",
+      "bytes": 1176,
+      "sha256": "1892c7961f5aa437e55c8233b526a8c1f8531f8b808820c35be779ba98910115"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/examples/PactumMark.tsx",
+      "destino": "design/branding/examples/PactumMark.tsx",
+      "bytes": 4611,
+      "sha256": "67217f18c6b2f35b301232d77ee9cee7ab028d18dc57da95268f5bc909da7f05"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/examples/motion.mjs",
+      "destino": "design/branding/examples/motion.mjs",
+      "bytes": 1421,
+      "sha256": "6bd58ac2a1ab2a0bff031eaafdd02e5c0898dde76769d3d04e21155c3d2c3935"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/examples/ui-fixture.json",
+      "destino": "design/branding/examples/ui-fixture.json",
+      "bytes": 678,
+      "sha256": "9ad2db508f65c48687cd8e3e39aaef38d54bb21b65100b3367084025a7e8f2d2"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/preview.html",
+      "destino": "design/branding/preview.html",
+      "bytes": 13706,
+      "sha256": "245696eda862c6fb521524a974ba920f58d3d3ba1a268ba09d061798e13e7374"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/VERIFICATION.md",
+      "destino": "design/branding/qa/VERIFICATION.md",
+      "bytes": 2337,
+      "sha256": "f32092ec21487f0464cc80611fae7ba6bb61bc9c762e39801ed71af5daea33bb"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/browser-report.json",
+      "destino": "design/branding/qa/browser-report.json",
+      "bytes": 12068,
+      "sha256": "7631c67979d8df52ef6e8b4d07219b9158557d182f4e09834511c49282dd49fe"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/contrast-report.json",
+      "destino": "design/branding/qa/contrast-report.json",
+      "bytes": 9743,
+      "sha256": "410d4aa6ad3e264f371c91590ca87cf6841f139b9f6745aca9c581d815bbcffb"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/preview-1440.png",
+      "destino": "design/branding/qa/preview-1440.png",
+      "bytes": 288877,
+      "sha256": "cac78b594b910a1fc2c80cfcb65673290e98b94cfcc78c907e4d9f0939cb7f65"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/preview-360.png",
+      "destino": "design/branding/qa/preview-360.png",
+      "bytes": 259113,
+      "sha256": "019115579c5f67993241cb3682b612775edab0ff46dc45e6109b5df8abf4e730"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/structure-v1.1-report.json",
+      "destino": "design/branding/qa/structure-v1.1-report.json",
+      "bytes": 840,
+      "sha256": "05a5086c7799fce5af274899dd15a76a1af2f2eff240e13bc79929e7c28dcfb6"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/references/identidade-aprovada-v1.md",
+      "destino": "design/branding/references/identidade-aprovada-v1.md",
+      "bytes": 4398,
+      "sha256": "4dc6b723c0e6c7aff9b61610692b008ad859f690d2f70b16018afefa9d25940c"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/references/logo-aprovado.png",
+      "destino": "design/branding/references/logo-aprovado.png",
+      "bytes": 1027602,
+      "sha256": "a999275bec9a039ec570c0a44a2da0c68b061a4cff3d1f3bb81f5f387ceed633"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/references/variacoes-cor-aprovadas.png",
+      "destino": "design/branding/references/variacoes-cor-aprovadas.png",
+      "bytes": 1259508,
+      "sha256": "c19724084229303f956a81764814d2e9374fb0e926d6eac8cb4c7132bb5dae26"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/references/variacoes-neutras-aprovadas.png",
+      "destino": "design/branding/references/variacoes-neutras-aprovadas.png",
+      "bytes": 959447,
+      "sha256": "75c30e81c074be103621320f214e2aa3d92ccb9d4b667560137e6a62d7802848"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/scripts/build_tokens.py",
+      "destino": "design/branding/scripts/build_tokens.py",
+      "bytes": 2979,
+      "sha256": "5332070353af3e88cb573419457e93786221f23458f53e12e236355009a4a1bc"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/scripts/rebuild_logos.py",
+      "destino": "design/branding/scripts/rebuild_logos.py",
+      "bytes": 5890,
+      "sha256": "80a26b0f129361f8b388de2f3a6dbbf7489369b2d052a3be9ee146526ebd2a8c"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/scripts/refresh_manifest.py",
+      "destino": "design/branding/scripts/refresh_manifest.py",
+      "bytes": 825,
+      "sha256": "57d8db6ba19493e9c14d10f94e8a5bf02f077cfa3e1c7963a4268f31de8c992c"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/scripts/requirements-build.txt",
+      "destino": "design/branding/scripts/requirements-build.txt",
+      "bytes": 36,
+      "sha256": "c28de7031bbe8ec05d349c315cc818069f80ddfa4f696bf21d942dbca2614cbc"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/scripts/verify_package.py",
+      "destino": "design/branding/scripts/verify_package.py",
+      "bytes": 3435,
+      "sha256": "17fdda4fefbf2934f2d4f21bd417bc21632db045f79106292301eb3d6b2268cd"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/styles/pactum.css",
+      "destino": "design/branding/styles/pactum.css",
+      "bytes": 5260,
+      "sha256": "87f98c88646abfd4083a7a3255c9d8bae7ff22c1f2013ade707475ec5d660eb1"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/styles/tailwind-v4.theme.css",
+      "destino": "design/branding/styles/tailwind-v4.theme.css",
+      "bytes": 848,
+      "sha256": "a1e6f75bbeec4c10fb4f0eb23089ddc499f3774377588941ad847cc2c9b34bb0"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/tokens/pactum.tokens.css",
+      "destino": "design/branding/tokens/pactum.tokens.css",
+      "bytes": 4319,
+      "sha256": "3a3b93fc469672bae130f755217bfbed27be88410a94d3613f2920d0c339d8aa"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/tokens/pactum.tokens.json",
+      "destino": "design/branding/tokens/pactum.tokens.json",
+      "bytes": 4917,
+      "sha256": "43e13c3f1503b2af76f278a088ce569a5775fb2be636a62974811f6ea6344ff5"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/pacto_roteiro-mvp_consolidado_v2.md",
+      "destino": "docs/roteiro-v2.md",
+      "bytes": 57640,
+      "sha256": "afd2a5077dbf477a5bb7579580d9ed16e2998cd0ee6fa7d3f5e0433bf0c53180"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/01_referencia/pacto_tese_2035_v4.md",
+      "destino": "docs/tese-v4.md",
+      "bytes": 49081,
+      "sha256": "85d393e9a01698f5966008bdeda7bd82617f597819f91cfb28499e0e8674373c"
+    },
+    {
+      "origem": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/01_referencia/norte-compass_etapa-2-case.md",
+      "destino": "docs/case-norte-compass.md",
+      "bytes": 35716,
+      "sha256": "45a2ca10bd384829ffe06b25b25d086ecd0a8c16fd34b282547aa15c46e121a7"
+    },
+    {
+      "origem": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/AGENT.md",
+      "destino": "AGENT.md",
+      "bytes": 780,
+      "sha256": "44832fcfcea3d9d2920089d91b5f53a45e4d57cc1a6a1f66d3b315db8fc40cfd"
+    }
+  ]
+}

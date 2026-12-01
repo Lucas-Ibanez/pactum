@@ -1,0 +1,16 @@
+{
+  "id": "BOOT-diagnostico",
+  "papel": "dominio",
+  "estado": "rascunho",
+  "risco": "R3",
+  "modelo": "gpt-6.1-sol",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": ["src/dominio/tipos.ts"],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "criterios": [{ "id": "C1", "comando": "npm run portao", "esperado": "código 0; diagnóstico não executa o portão nem modelo" }],
+  "aprovacaoPlano": null
+}

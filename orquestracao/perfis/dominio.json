@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "papel": "dominio",
+  "executor": "codex",
+  "provedor": "openai",
+  "modeloPrincipal": {
+    "nome": "GPT-6.1 Sol",
+    "provedor": "openai",
+    "idCli": "gpt-6.1-sol",
+    "status": "a_validar"
+  },
+  "reservas": [
+    {
+      "nome": "GPT-6 Astra",
+      "provedor": "openai",
+      "idCli": "gpt-6-astra",
+      "status": "a_validar"
+    },
+    {
+      "nome": "GPT-5.3-Codex",
+      "provedor": "openai",
+      "idCli": "gpt-5.3-codex",
+      "status": "a_validar"
+    }
+  ],
+  "esforco": "high",
+  "skills": [
+    "regras-do-dominio",
+    "vazamento-temporal"
+  ],
+  "leitura": [
+    "src/",
+    "testes/",
+    "e2e/",
+    "dados/",
+    "docs/",
+    "design/branding/",
+    ".agents/skills/",
+    "orquestracao/tarefas/",
+    "package.json",
+    "package-lock.json"
+  ],
+  "podeEditarFontes": true,
+  "escopoEscrita": [
+    "src/dominio/",
+    "src/replay/",
+    "ferramentas/compilar_dados.ts",
+    "ferramentas/gerar_propostas.ts"
+  ],
+  "comandosAutorizados": [
+    "npm run portao:rapido"
+  ],
+  "portaoIndependente": false,
+  "relatorioGravadoPor": "adaptador",
+  "reservasAutomaticas": false,
+  "status": "configurado"
+}

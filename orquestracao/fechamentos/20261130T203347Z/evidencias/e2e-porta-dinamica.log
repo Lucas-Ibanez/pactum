@@ -1,0 +1,17 @@
+
+Running 6 tests using 3 workers
+
+  ok 1 [chromium-390] › e2e\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (4.1s)
+  ok 3 [chromium-1280] › e2e\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (4.1s)
+  ok 2 [chromium-1440] › e2e\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (4.2s)
+  ok 6 [chromium-1440] › e2e\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (813ms)
+  ok 4 [chromium-390] › e2e\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (868ms)
+  ok 5 [chromium-1280] › e2e\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (887ms)
+
+  6 passed (9.1s)
+(node:33816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

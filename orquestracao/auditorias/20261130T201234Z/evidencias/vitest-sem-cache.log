@@ -1,0 +1,22 @@
+
+ RUN  v5.1.2 <copia>
+
+ ❯ testes/pacote.test.ts (5 tests | 1 failed) 368ms
+   ❯ importação do pacote entregue, sem motor fictício (5)
+     × gera os mesmos bytes e hash em outro caminho da máquina 2ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  17:18:10
+   Duration  631ms (tests 76%, import 12%, transform 11%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  testes/pacote.test.ts > importação do pacote entregue, sem motor fictício > gera os mesmos bytes e hash em outro caminho da máquina
+Error: ENOENT: no such file or directory, mkdtemp '<copia-sem-cache>\.cache\pacote-XXXXXX'
+ ❯ testes/pacote.test.ts:23:20
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

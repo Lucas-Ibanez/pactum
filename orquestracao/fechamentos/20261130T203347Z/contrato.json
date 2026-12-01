@@ -1,0 +1,42 @@
+{
+  "id": "BOOT-fechamento-20261130T203347Z",
+  "head": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "candidatoInicial": "555fbe96e690c7cda9b279d945c7b0e65d45e89b3108ed3ce086a28df54a5484",
+  "arquivosIniciais": 813,
+  "dataUTC": "2026-11-30T20:33:47.806314+00:00",
+  "escritaExata": [
+    "testes/apoio/temporario.mjs",
+    "testes/pacote.test.ts",
+    "testes/ferramentas-locais.node.test.mjs",
+    "testes/executores.node.test.mjs",
+    "ferramentas/lib/processos.mjs",
+    "ferramentas/lib/processo_windows.ps1",
+    "ferramentas/lib/processo_windows.cs",
+    "ferramentas/agentes/resultado.mjs",
+    "ferramentas/agentes/execucao_vinculada.mjs",
+    "ferramentas/agentes/executar.mjs",
+    "ferramentas/playwright_servidor.ts",
+    "playwright.config.ts",
+    "ferramentas/setup/npm.ps1",
+    "orquestracao/estado-setup.json",
+    "orquestracao/baseline-protecao.json",
+    "processo/registro-ia.md",
+    "ferramentas/setup/homologar_codex_mxc.mjs",
+    "e2e/bootstrap.spec.ts"
+  ],
+  "autorizacao": "Mensagem do Lucas: Execute as correções locais do plano de fechamento, sem iniciar o MVP, alterar dados, marca, stack ou modelos, nem chamar outras IAs. Preserve as evidências e repita os testes em cópia limpa.",
+  "modelosExternosChamados": 0,
+  "produtoAutorizado": false,
+  "revisaoIndependente": "nao_executada",
+  "aprovacaoDiffR3": "pendente",
+  "ajusteDeEscopo": "Atualizar o único consumidor histórico de validarResultado para o novo vínculo; preservar marcador de tentativa consumida e não executar o script.",
+  "ajusteDeEscopoPorta": "Teste E2E recebe baseURL local dinâmica; mesma lista de requisições e asserções, sem depender de porta global já ocupada.",
+  "ciclosCorrecao": 3,
+  "replanejamentos": 0,
+  "prontoFraco": 0,
+  "falhasPreservadas": [
+    "C1 tentativa1: typecheck HttpServer",
+    "C1 tentativa2 intermediária: porta ocupada",
+    "C1 tentativa3: saída do CLR no controlador Windows"
+  ]
+}

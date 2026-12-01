@@ -1,0 +1,168 @@
+{
+  "id": "BOOT-setup-0f4449d1-5d5b-4a1d-93a8-0ba3d99bc3a5",
+  "origem": "setup",
+  "modo": "setup",
+  "codigo": 0,
+  "node": "26.13.1",
+  "npm": "11.19.0",
+  "runtimeAprovado": true,
+  "commit": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "duracaoMs": 42003,
+  "passos": [
+    {
+      "passo": "integridade",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "{\n  \"schema\": 1,\n  \"fontes\": {\n    \"mvp\": {\n      \"raiz\": \"pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"3690d2633311b95310f7e06c8b428fb9d935298e2d52647c8cc6c192b721837a\",\n      \"versao\": \"3.0\",\n      \"arquivos\": 68,\n      \"entradas\": 67,\n      \"manifesto\": \"04_conferencia_e_rastreabilidade/manifesto_sha256.json\",\n      \"sha256\": \"dd203959a0f0fc2a9ea52244b4e10ecc2edc7226515997e9fbb468c7185ed957\",\n      \"extras\": []\n    },\n    \"branding\": {\n      \"raiz\": \"pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"456e44b23648ca85bd8647011075b06cbd2a8faab772fcd89752dedc6f0e91c6\",\n      \"versao\": \"1.1.0\",\n      \"arquivos\": 93,\n      \"entradas\": 92,\n      \"manifesto\": \"MANIFEST.json\",\n      \"sha256\": \"a7e90cd93bd9205d0267afc7eb3df7ca1b2bcc943919b83d49ba691eba5afa9a\",\n      \"extras\": []\n    }\n  },\n  \"versoes\": {\n    \"pacote\": \"3.0\",\n    \"cenario\": \"2.0\",\n    \"roteiro\": \"2.1\",\n    \"branding\": \"1.1.0\"\n  },\n  \"anexos\": [\n    {\n      \"id\": \"arquitetura-agentica-v3\",\n      \"destino\": \"docs/arquitetura-agentica-v3.md\",\n      \"sha256\": \"ff9dee0ba6836dab5d0758b65dd9ac58bc61e5080b114a692444ef2c3ae266c5\"\n    },\n    {\n      \"id\": \"stack-v2\",\n      \"destino\": \"docs/stack-v2.md\",\n      \"sha256\": \"a185e67895bb808c99c4e535d965b03dd2425d0a1999a86f32e0691ddcdca155\"\n    },\n    {\n      \"id\": \"guia-pacote-mvp-v3\",\n      \"destino\": \"docs/guias/guia-pacote-mvp-v3.md\",\n      \"sha256\": \"9cc9fd4c5703a112fc159d62a8bed0717514d443fbc51e13dfe8dd5b72a354a5\"\n    },\n    {\n      \"id\": \"guia-branding-v1.1\",\n      \"destino\": \"docs/guias/guia-branding-v1.1.md\",\n      \"sha256\": \"1d594c461fce3f94212fe1b7cd02f8b3c37421526205cc4e5b737328f38d1e53\"\n    }\n  ]\n}\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 2038
+    },
+    {
+      "passo": "skills",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "11 skills próprias conferidas; externas não ativadas.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 574
+    },
+    {
+      "passo": "agentes",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "{\n  \"papeis\": 11,\n  \"nativos\": 4,\n  \"externos\": 7,\n  \"status\": \"validado_offline\",\n  \"online\": \"nao_executado\",\n  \"observacao\": \"Sintaxe/campos conforme docs e CLI local. Carregamento de contexto, login, modelos, esforço e hooks no host real pendentes; não consome assinatura.\"\n}\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 488
+    },
+    {
+      "passo": "tokens",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 866
+    },
+    {
+      "passo": "dados",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Pacote HZ-2031-01 validado: 16 eventos, 16 referências de estado, 23 documentos; hash 7dd2cc84f2c192c57211e4340f9735308b27a2ce0609a8b5d0c44751405660c1\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 988
+    },
+    {
+      "passo": "typecheck",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 714
+    },
+    {
+      "passo": "lint",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "e2e/bootstrap.spec.ts:3:39: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 560
+    },
+    {
+      "passo": "test",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "\n RUN  v5.1.2 <repo>\n\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  18:25:22\n   Duration  1.77s (tests 94%, import 4%, transform 1%)\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 2580
+    },
+    {
+      "passo": "varredura",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Varredura de consumo, imports, dependências, nomes públicos e testes: OK. Limite: análise estática, não detector infalível de segredos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 545
+    },
+    {
+      "passo": "vite",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "vite v8.4.0 building client environment for production...\ntransforming...\n✓ 2587 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/.vite/manifest.json                     0.49 kB │ gzip:  0.22 kB\ndist/index.html                              0.51 kB │ gzip:  0.35 kB\ndist/assets/index-C8Tw8zMk.css              32.20 kB │ gzip:  7.54 kB\ndist/assets/DocumentoAbertura-CrZdWCwO.js  167.67 kB │ gzip: 50.97 kB\ndist/assets/index-DShGMJMK.js              289.85 kB │ gzip: 92.75 kB\n\n✓ built in 507ms\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1326
+    },
+    {
+      "passo": "orcamento",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "JS inicial: 91563 bytes gzip\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 551
+    },
+    {
+      "passo": "marca",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 943
+    },
+    {
+      "passo": "e2e",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "\nRunning 6 tests using 3 workers\n\n  ok 3 [chromium-390] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.4s)\n  ok 1 [chromium-1440] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.5s)\n  ok 2 [chromium-1280] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.5s)\n  ok 5 [chromium-1440] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (319ms)\n  ok 4 [chromium-390] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (334ms)\n  ok 6 [chromium-1280] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (302ms)\n\n  6 passed (4.5s)\n",
+      "stderr": "(node:26712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:36772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:24052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 5319
+    },
+    {
+      "passo": "guardas",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "✔ processo preserva argumentos vazios, Unicode, aspas, barras e metacaracteres sem shell (1781.9773ms)\n✔ broker conserva SystemDrive público e exclui credencial canário (0.8996ms)\n✔ CLI simulada com saída vazia, status ausente, negação suave, erro e timeout é rejeitada (2440.501ms)\n✔ modelo/esforço divergente, relatório sem vínculo e artefato ausente não passam (932.1891ms)\n✔ relatório antigo, outro candidato, processo fabricado e artefato preexistente são rejeitados (487.0354ms)\n✔ artefato novo vinculado é conferido por hash; alteração posterior, extra e reutilização não passam (1005.243ms)\n✔ stream agy cruza init, result e negações; Codex exige conclusão estruturada (0.3575ms)\n✔ argumentos oficiais usam vetores e modelo/esforço explícitos sem bypass (0.8591ms)\n✔ diff extra ou baseline alterada rejeita tudo e preserva trabalho prévio (445.7981ms)\n✔ revisor/juiz não recebe escrita; evidência de runner é separada e vinculada ao candidato (459.7999ms)\n✔ execução real sem isolamento falha antes de chamar modelo; dry-run não autoriza produto (369.6929ms)\n✔ sanitiza credenciais de saídas sem ler armazenamento de autenticação (0.1868ms)\n✔ timeout Windows encerra também descendente já iniciado e destacado (3262.6798ms)\n✔ término normal Windows também encerra neto destacado sem atingir processo independente (2638.7211ms)\n✔ guarda BOOT agy nega ferramentas nativas, servidor estranho, argumentos livres e inferência sem lease (8944.3503ms)\n✔ MCP BOOT rejeita comandos e caminhos livres antes de iniciar WSL (467.2953ms)\n✔ binário local só é resolvido dentro do cache e com bytes aprovados (11.5389ms)\n✔ hardlink externo é recusado antes de iniciar o runner WSL (51.6228ms)\n✔ streams NTFS ocultos e junction são recusados por metadados (980.3887ms)\n✔ runner recusa origem real e executável externo antes de iniciar WSL (2.7796ms)\n✔ nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura (5.0283ms)\n✔ contrato restringe perfil e não libera comando/arquivo/dependência (11.6394ms)\n✔ edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador (2.0447ms)\n✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (4.4674ms)\n✔ hook real consome stdin e nega com saída 2 sem modificar arquivo (2623.5472ms)\n✔ hook inválido/falha/timeout exige onFailure block no contrato do host (1462.3723ms)\n✔ resolve raízes rasas e internas, rejeita ambiguidade e escolhe duplicata idêntica (40.1556ms)\n✔ não segue junction/symlink de pacote nem escape de caminho (4.1951ms)\n✔ detecta hash/tamanho alterado e ausência sem reescrever fonte/manifesto (6.7953ms)\n✔ inventário detecta exclusão, renome, ignorado relevante, symlink e baseline concorrente (18.1275ms)\n✔ contexto do oráculo não copia fórmulas nem segredos (8.8087ms)\n✔ skills portáteis iguais e skill sem aprovação não é ativada (36.0197ms)\n✔ inventário não lê aliases e cópia de contexto recusa hardlinks (3.6679ms)\n✔ cópia materializa só o stream principal sem transportar ADS (5.9108ms)\nℹ tests 34\nℹ suites 0\nℹ pass 34\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 23346.5354\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 23862
+    }
+  ],
+  "produto": "nao_implementado"
+}

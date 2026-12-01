@@ -1,0 +1,23 @@
+✔ VSCode sem agent_type observado habilita só consulta, sem fingir identidade/modelo comprovados (28.2348ms)
+✔ texto IDE no prompt não seleciona cliente nem emite recibo de consulta (6.367ms)
+✔ hook VSCode permite prompt/leitura e bloqueia escrita mesmo de coordenação, terminal, Agent, Skill e MCP (12037.8836ms)
+✔ SessionStart sem model mantém quarentena até telemetria nativa exata, nunca usa modelo esperado como observado (52.8906ms)
+✔ telemetria anterior ao início não autoriza nem impede o SessionStart posterior (15.3938ms)
+✔ modelo/papel/esforço ausentes ou divergentes, projeto extra e fast mode revogam, sem recuperação por status posterior (80.3552ms)
+✔ sessão, baseline, lock e revogação impedem reaproveitamento de identidade (19.8463ms)
+✔ falha de auditoria durante revogação não conserva uma autorização antiga utilizável (10.3482ms)
+✔ nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura (2.6197ms)
+✔ contrato restringe perfil e não libera comando/arquivo/dependência (7.5956ms)
+✔ edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador (1.0392ms)
+✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (3.0917ms)
+✔ hook real consome stdin e nega com saída 2 sem modificar arquivo (1362.01ms)
+✔ prompt e ferramenta reais sem identidade validada falham; erro de início emite parada estruturada (2845.9668ms)
+✔ hook inválido/falha/timeout exige onFailure block no contrato do host (1873.5333ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18452.1962

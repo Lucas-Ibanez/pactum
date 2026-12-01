@@ -1,0 +1,50 @@
+{
+  "origem": "setup",
+  "produtoLiberado": false,
+  "chamadasOutrasIAsNestaEtapa": 0,
+  "aprovacaoR3Lucas": "pendente",
+  "pendencias": [
+    {
+      "etapa": "Compatibilidade Claude nativo",
+      "responsavel": "Trabalho técnico em sessão autorizada; validação interativa pelo Lucas/Claude",
+      "acao": "Obter identidade/modelo verificáveis sem relaxar a guarda; testar permissões reais, negação, erro e timeout de PreToolUse no host. Init-only não oferece conversa para essa prova.",
+      "dependencia": "Claude interativo iniciado pelo Lucas; cota disponível e autorização específica se envolver modelo",
+      "fechamento": "Payload/identidade/decisões reais e erros registrados no candidato exato, sem ferramentas fora do contrato"
+    },
+    {
+      "etapa": "Transportes de produto",
+      "responsavel": "Trabalho técnico posterior contratado",
+      "acao": "Homologar cada papel/escopo de leitura e escrita com capacidade preventiva real e runner de evidências independente; não converter provas offline em liberação geral.",
+      "dependencia": "Contrato aprovado, isolamento demonstrado, chamadas/modelos autorizados quando necessários",
+      "fechamento": "Provas preventivas e resultado autenticado do mesmo candidato, com modelo/esforço observáveis"
+    },
+    {
+      "etapa": "Revisão e julgamento",
+      "responsavel": "Revisor/juiz da trilha, após nova autorização para outras IAs",
+      "acao": "Revisar este diff e julgar os critérios a partir das evidências deste candidato; não atribuir a esta sessão independência que não ocorreu.",
+      "dependencia": "Fim da proibição de outras IAs para essa etapa e plano/cotas aprovados",
+      "fechamento": "Relatórios independentes vinculados a 93a7ff7ff1b9d5bc4db53e5a917b1d9aa3b7f888715664fbb216590e010822b5 ou candidato sucessor revalidado"
+    },
+    {
+      "etapa": "Aprovação e integração",
+      "responsavel": "Lucas",
+      "acao": "Aprovar o diff R3 após revisão/julgamento e fazer a integração; não aprovar baseline divergente.",
+      "dependencia": "Revisão/julgamento concluídos e baseline atual conferida",
+      "fechamento": "Aprovação expressa do diff exato e integração pelo Lucas"
+    },
+    {
+      "etapa": "Skills externas",
+      "responsavel": "Lucas e trabalho de licenciamento/revisão",
+      "acao": "Revisar sete preparações no commit/hash exato; resolver a licença dos três recortes Vercel.",
+      "dependencia": "Proveniência/licença demonstradas, sem inventar licença ou ativar para testar",
+      "fechamento": "Revisão e licença registradas por skill; nenhuma ativação presumida"
+    },
+    {
+      "etapa": "Plano de produto",
+      "responsavel": "Lucas",
+      "acao": "Definir orçamento/janelas por provedor e aprovar plano/contrato antes de T-001; manter a sequência tipos → oráculo vermelho → implementação.",
+      "dependencia": "Homologações e aprovações exigidas pelo processo",
+      "fechamento": "Plano diário e contrato explícitos; esta entrega não inicia o MVP"
+    }
+  ]
+}

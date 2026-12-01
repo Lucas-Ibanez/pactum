@@ -1,0 +1,703 @@
+--- antes/e2e/bootstrap.spec.ts
++++ depois/e2e/bootstrap.spec.ts
+@@ -1,9 +1,15 @@
+-import { test, expect } from '@playwright/test';
++import { test as base, expect } from '@playwright/test';
+ import AxeBuilder from '@axe-core/playwright';
++const test=base.extend({baseURL:async({},use)=>{
++  const url=process.env.PACTUM_E2E_BASE_URL;
++  if(!url||!/^http:\/\/127\.0\.0\.1:\d+$/.test(url))throw new Error('URL local do runner não fornecida');
++  await use(url);
++}});
+ 
+-test('shell, identidade local e detalhe acessível por teclado',async({page},testInfo)=>{
++test('shell, identidade local e detalhe acessível por teclado',async({page,baseURL},testInfo)=>{
+   const externas:string[]=[];
+-  page.on('request',req=>{if(!req.url().startsWith('http://127.0.0.1:4173')&&!req.url().startsWith('data:'))externas.push(req.url());});
++  const origem=new URL(baseURL!).origin;
++  page.on('request',req=>{if(!req.url().startsWith('data:')&&new URL(req.url()).origin!==origem)externas.push(req.url());});
+   await page.goto('/');
+   await expect(page.getByText('Cenário fictício · 2035',{exact:true})).toBeVisible();
+   await expect(page.getByRole('heading',{level:1})).toContainText('Um compromisso');
+--- antes/ferramentas/agentes/execucao_vinculada.mjs
++++ depois/ferramentas/agentes/execucao_vinculada.mjs
+@@ -0,0 +1,63 @@
++import fs from 'node:fs';
++import crypto from 'node:crypto';
++import { seguro, sha256, serializar } from '../lib/arquivos.mjs';
++import { rodar } from '../lib/processos.mjs';
++import { segredo } from './politica.mjs';
++
++const execucoes=new WeakMap(),processos=new WeakMap();
++function registro(execucao){
++  const r=execucoes.get(execucao);
++  if(!r)throw new Error('Execução sem vínculo emitido pelo wrapper');
++  return r;
++}
++function conferirArquivos(r){
++  const encontrados=[];
++  function visitar(dir,prefixo=''){
++    for(const e of fs.readdirSync(dir,{withFileTypes:true})){
++      const rel=prefixo+e.name,file=seguro(r.dir,rel),s=fs.lstatSync(file);
++      if(s.isSymbolicLink()||(!s.isDirectory()&&(!s.isFile()||s.nlink!==1)))throw new Error('Alias/arquivo especial no resultado');
++      if(s.isDirectory()){
++        if(!r.artefatos.some(p=>p.startsWith(rel+'/')))throw new Error(`Diretório fora dos artefatos: ${rel}`);
++        visitar(file,rel+'/');
++      }else{
++        if(!r.artefatos.includes(rel))throw new Error(`Artefato fora do contrato: ${rel}`);
++        if(!s.size)throw new Error(`Artefato ausente/vazio: ${rel}`);
++        encontrados.push({path:rel,bytes:s.size,sha256:sha256(fs.readFileSync(file))});
++      }
++    }
++  }
++  visitar(r.dir);
++  for(const p of r.artefatos)if(!encontrados.some(a=>a.path===p))throw new Error(`Artefato ausente/vazio: ${p}`);
++  return encontrados.sort((a,b)=>a.path<b.path?-1:1);
++}
++export function iniciarExecucao({tarefa,candidato,modelo,esforco,area,artefatos=[]}){
++  if(!/^(?:T|BOOT)-[A-Za-z0-9-]+$/.test(tarefa??'')||!/^[a-f0-9]{64}$/.test(candidato??'')||typeof modelo!=='string'||!modelo||!['low','medium','high'].includes(esforco)||!Array.isArray(artefatos)||new Set(artefatos).size!==artefatos.length)throw new Error('Metadados de execução inválidos');
++  const runId=`${tarefa}-${crypto.randomUUID()}`;
++  for(const p of artefatos){seguro(area,p);if(segredo(p))throw new Error('Nome reservado/segredo recusado nos artefatos');}
++  // A criação exclusiva impede reaproveitar um diretório de relatório anterior.
++  fs.mkdirSync(area,{recursive:true});
++  const dir=fs.mkdtempSync(seguro(area,runId+'-'));
++  const r={runId,tarefa,candidato,modelo,esforco,dir,artefatos:[...artefatos],iniciada:false};
++  const execucao=Object.freeze({...r,artefatos:Object.freeze([...artefatos])});
++  execucoes.set(execucao,r);return execucao;
++}
++export async function rodarVinculado(execucao,cmd,args,opcoes={}){
++  const r=registro(execucao);
++  if(r.iniciada)throw new Error('Execução já consumida; criar novo vínculo');
++  if(fs.readdirSync(r.dir).length)throw new Error('Resultado preexistente; processo não iniciado');
++  r.iniciada=true;
++  const processo=Object.freeze(await rodar(cmd,args,{...opcoes,cwd:opcoes.cwd??r.dir}));
++  let arquivos=null,erroArquivos=null;
++  try{arquivos=conferirArquivos(r);}catch(e){erroArquivos=e.message;}
++  processos.set(processo,{registro:r,arquivos,erroArquivos});
++  return processo;
++}
++export function conferirVinculo(processo,resultado,execucao){
++  const r=registro(execucao),p=processos.get(processo);
++  if(!p||p.registro!==r)throw new Error('Processo/relatório pertence a outro vínculo de execução ou candidato');
++  for(const campo of ['runId','tarefa','candidato'])if(resultado[campo]!==undefined&&resultado[campo]!==r[campo])throw new Error(`Relatório com ${campo} divergente da execução`);
++  if(p.erroArquivos)throw new Error(p.erroArquivos);
++  const atuais=conferirArquivos(r);
++  if(serializar(atuais)!==serializar(p.arquivos))throw new Error('Artefato alterado depois do término do processo');
++  return {...r,arquivos:atuais};
++}
+--- antes/ferramentas/agentes/resultado.mjs
++++ depois/ferramentas/agentes/resultado.mjs
+@@ -1,16 +1,16 @@
+-import fs from 'node:fs';
+-import { seguro, raiz } from '../lib/arquivos.mjs';
++import { raiz } from '../lib/arquivos.mjs';
++import { conferirVinculo } from './execucao_vinculada.mjs';
+ 
+ export function sanitizar(texto){return String(texto).replaceAll(raiz,'<repo>').replaceAll(raiz.replaceAll('\\','/'),'<repo>').replace(/Bearer\s+[^\s"']+/gi,'Bearer [REMOVIDO]').replace(/\b(?:sk-[a-zA-Z0-9_-]{8,}|AIza[a-zA-Z0-9_-]{15,})\b/g,'[REMOVIDO]').replace(/((?:api[_-]?key|token|password|secret)\s*[:=]\s*)[^\s,"}]+/gi,'$1[REMOVIDO]');}
+-export function validarResultado(processo,resultado,{runId,tarefa,candidato,modelo,esforco,artefatos=[],dir}){
++export function validarResultado(processo,resultado,execucao){
+   if(processo.timeout)throw new Error('Executor excedeu timeout');
+   if(processo.erro||processo.codigo!==0)throw new Error('Executor encerrou com erro/código não zero');
+   if(!processo.stdout?.trim()||!resultado.relatorio?.trim())throw new Error('Resultado vazio');
+   if(resultado.status!=='SUCCESS'||resultado.erro)throw new Error('Status externo não concluído');
+   if(resultado.negacoes?.length || /(?:permission denied|approval denied|not permitted|operation denied|tool.*denied)/i.test(processo.stderr))throw new Error('Ação essencial negada ou negação sem classificação comprovada');
++  const {runId,tarefa,candidato,modelo,esforco,arquivos}=conferirVinculo(processo,resultado,execucao);
+   if(resultado.modeloObservado && resultado.modeloObservado!==modelo)throw new Error('Modelo observado divergente');
+   if(resultado.esforcoObservado && resultado.esforcoObservado!==esforco)throw new Error('Esforço observado divergente');
+-  for(const p of artefatos){const file=seguro(dir,p);if(!fs.existsSync(file)||!fs.statSync(file).isFile()||!fs.statSync(file).size)throw new Error(`Artefato ausente/vazio: ${p}`);}
+-  if(!runId||!tarefa||!candidato)throw new Error('Relatório sem vínculo de execução/tarefa/candidato');
+-  return {runId,tarefa,candidato,relatorio:sanitizar(resultado.relatorio),modeloPedido:modelo,modeloObservado:resultado.modeloObservado??'nao_comprovado',esforcoPedido:esforco,esforcoObservado:resultado.esforcoObservado??'nao_comprovado',aceitavelParaIntegracao:Boolean(resultado.modeloObservado&&resultado.esforcoObservado),codigo:processo.codigo,duracaoMs:processo.duracaoMs};
++  // Validação do transporte não concede portão, revisão, julgamento ou aprovação R3.
++  return {runId,tarefa,candidato,artefatos:arquivos,relatorio:sanitizar(resultado.relatorio),modeloPedido:modelo,modeloObservado:resultado.modeloObservado??'nao_comprovado',esforcoPedido:esforco,esforcoObservado:resultado.esforcoObservado??'nao_comprovado',validoParaRevisao:Boolean(resultado.modeloObservado&&resultado.esforcoObservado),aceitavelParaIntegracao:false,codigo:processo.codigo,duracaoMs:processo.duracaoMs};
+ }
+--- antes/ferramentas/lib/processo_windows.cs
++++ depois/ferramentas/lib/processo_windows.cs
+@@ -0,0 +1,137 @@
++// Controle de ciclo de vida, não sandbox de leitura/escrita ou de rede.
++// O processo nasce suspenso e só executa após associação ao Job Object.
++using System;
++using System.ComponentModel;
++using System.Diagnostics;
++using System.IO;
++using System.IO.Pipes;
++using System.Runtime.InteropServices;
++using System.Text;
++using System.Threading;
++using System.Threading.Tasks;
++
++public static class PactumProcessoWindows {
++    [StructLayout(LayoutKind.Sequential)] struct LimitesBasicos {
++        public long tempoProcesso, tempoJob;
++        public uint flags;
++        public UIntPtr minimo, maximo;
++        public uint processos;
++        public UIntPtr afinidade;
++        public uint prioridade, escalonamento;
++    }
++    [StructLayout(LayoutKind.Sequential)] struct ContadoresIO {
++        public ulong leituras, escritas, outras, bytesLidos, bytesEscritos, outrosBytes;
++    }
++    [StructLayout(LayoutKind.Sequential)] struct Limites {
++        public LimitesBasicos basicos;
++        public ContadoresIO io;
++        public UIntPtr memoriaProcesso, memoriaJob, picoProcesso, picoJob;
++    }
++    [StructLayout(LayoutKind.Sequential)] struct Contabilidade {
++        public long usuario, kernel, usuarioPeriodo, kernelPeriodo;
++        public uint faltas, total, ativos, encerrados;
++    }
++    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] struct Inicializacao {
++        public uint cb;
++        public string reservado, desktop, titulo;
++        public uint x, y, largura, altura, colunas, linhas, preenchimento, flags;
++        public ushort mostrar, cbReservado;
++        public IntPtr reservado2, entrada, saida, erro;
++    }
++    [StructLayout(LayoutKind.Sequential)] struct Processo {
++        public IntPtr processo, thread;
++        public uint pid, tid;
++    }
++    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
++    static extern IntPtr CreateJobObjectW(IntPtr seguranca, string nome);
++    [DllImport("kernel32.dll", SetLastError = true)]
++    static extern bool SetInformationJobObject(IntPtr job, int classe, ref Limites info, uint tamanho);
++    [DllImport("kernel32.dll", SetLastError = true)]
++    static extern bool QueryInformationJobObject(IntPtr job, int classe, out Contabilidade info, uint tamanho, IntPtr retorno);
++    [DllImport("kernel32.dll", SetLastError = true)]
++    static extern bool AssignProcessToJobObject(IntPtr job, IntPtr processo);
++    [DllImport("kernel32.dll", SetLastError = true)]
++    static extern bool TerminateJobObject(IntPtr job, uint codigo);
++    [DllImport("kernel32.dll", SetLastError = true)]
++    static extern bool TerminateProcess(IntPtr processo, uint codigo);
++    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
++    static extern bool CreateProcessW(string binario, StringBuilder comando, IntPtr segurancaProcesso,
++        IntPtr segurancaThread, bool herdar, uint flags, IntPtr ambiente, string cwd,
++        ref Inicializacao inicio, out Processo processo);
++    [DllImport("kernel32.dll", SetLastError = true)] static extern uint ResumeThread(IntPtr thread);
++    [DllImport("kernel32.dll", SetLastError = true)] static extern uint WaitForSingleObject(IntPtr handle, uint timeout);
++    [DllImport("kernel32.dll", SetLastError = true)] static extern bool GetExitCodeProcess(IntPtr processo, out uint codigo);
++    [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
++
++    static void Exigir(bool condicao, string etapa) {
++        if (!condicao) throw new Win32Exception(Marshal.GetLastWin32Error(), "Job Object indisponível: " + etapa);
++    }
++    // Regras do argv do Windows; nenhum interpretador de shell é chamado.
++    static string Citar(string valor) {
++        var texto = new StringBuilder("\""); int barras = 0;
++        foreach (char c in valor) {
++            if (c == '\\') { barras++; continue; }
++            if (c == '"') texto.Append('\\', barras * 2 + 1).Append(c);
++            else texto.Append('\\', barras).Append(c);
++            barras = 0;
++        }
++        return texto.Append('\\', barras * 2).Append('"').ToString();
++    }
++    static IntPtr Cliente(AnonymousPipeServerStream pipe) {
++        return new IntPtr(long.Parse(pipe.GetClientHandleAsString()));
++    }
++    static void EsvaziarJob(IntPtr job) {
++        Exigir(TerminateJobObject(job, 1), "encerramento da árvore");
++        var tempo = Stopwatch.StartNew();
++        while (true) {
++            Contabilidade info;
++            Exigir(QueryInformationJobObject(job, 1, out info, (uint)Marshal.SizeOf(typeof(Contabilidade)), IntPtr.Zero), "contabilidade");
++            if (info.ativos == 0) return;
++            if (tempo.ElapsedMilliseconds > 5000) throw new IOException("Job Object ainda possui processos ativos");
++            Thread.Sleep(10);
++        }
++    }
++    public static int Executar(string binario, string[] args, string cwd, string marcador) {
++        IntPtr job = IntPtr.Zero; Processo filho = new Processo(); bool associado = false;
++        using (var entrada = new AnonymousPipeServerStream(PipeDirection.Out, HandleInheritability.Inheritable))
++        using (var saida = new AnonymousPipeServerStream(PipeDirection.In, HandleInheritability.Inheritable))
++        using (var erro = new AnonymousPipeServerStream(PipeDirection.In, HandleInheritability.Inheritable)) {
++            try {
++                job = CreateJobObjectW(IntPtr.Zero, null); Exigir(job != IntPtr.Zero, "criação");
++                var limites = new Limites(); limites.basicos.flags = 0x2000; // KILL_ON_JOB_CLOSE; sem BREAKAWAY_OK.
++                Exigir(SetInformationJobObject(job, 9, ref limites, (uint)Marshal.SizeOf(typeof(Limites))), "limites");
++                var inicio = new Inicializacao(); inicio.cb = (uint)Marshal.SizeOf(typeof(Inicializacao));
++                inicio.flags = 0x100; inicio.entrada = Cliente(entrada); inicio.saida = Cliente(saida); inicio.erro = Cliente(erro);
++                var linha = new StringBuilder(Citar(binario));
++                foreach (string arg in args) linha.Append(' ').Append(Citar(arg));
++                if (linha.Length >= 32767) throw new ArgumentException("Vetor de argumentos excede o limite Windows");
++                Exigir(CreateProcessW(binario, linha, IntPtr.Zero, IntPtr.Zero, true,
++                    0x08000004, IntPtr.Zero, cwd, ref inicio, out filho), "CreateProcess suspenso");
++                Exigir(AssignProcessToJobObject(job, filho.processo), "associação antes da execução"); associado = true;
++                entrada.DisposeLocalCopyOfClientHandle(); saida.DisposeLocalCopyOfClientHandle(); erro.DisposeLocalCopyOfClientHandle();
++                // O controlador Node retira só esta primeira linha do protocolo.
++                Console.Out.WriteLine(marcador); Console.Out.Flush();
++                var copiarSaida = saida.CopyToAsync(Console.OpenStandardOutput());
++                var copiarErro = erro.CopyToAsync(Console.OpenStandardError());
++                var copiarEntrada = Task.Run(async delegate {
++                    try { await Console.OpenStandardInput().CopyToAsync(entrada); }
++                    catch (IOException) { }
++                    catch (ObjectDisposedException) { }
++                    finally { entrada.Dispose(); }
++                });
++                Exigir(ResumeThread(filho.thread) != 0xffffffff, "retomada");
++                Exigir(WaitForSingleObject(filho.processo, 0xffffffff) == 0, "espera");
++                uint codigo; Exigir(GetExitCodeProcess(filho.processo, out codigo), "código de término");
++                // Mesmo no término normal do pai, nenhum neto pode ficar vivo.
++                EsvaziarJob(job);
++                Exigir(Task.WaitAll(new Task[] { copiarEntrada, copiarSaida, copiarErro }, 5000), "drenagem dos canais");
++                return unchecked((int)codigo);
++            } finally {
++                if (filho.processo != IntPtr.Zero && !associado) TerminateProcess(filho.processo, 95);
++                if (job != IntPtr.Zero) CloseHandle(job);
++                if (filho.thread != IntPtr.Zero) CloseHandle(filho.thread);
++                if (filho.processo != IntPtr.Zero) CloseHandle(filho.processo);
++            }
++        }
++    }
++}
+--- antes/ferramentas/lib/processo_windows.ps1
++++ depois/ferramentas/lib/processo_windows.ps1
+@@ -0,0 +1,26 @@
++param([string]$Requisicao, [switch]$Compilar, [string]$Destino)
++$ErrorActionPreference = 'Stop'
++[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
++try {
++  if ($Compilar) {
++    if (-not [IO.Path]::IsPathRooted($Destino) -or [IO.File]::Exists($Destino)) { throw 'Destino exclusivo de compilação inválido' }
++    Add-Type -Path (Join-Path $PSScriptRoot 'processo_windows.cs') -OutputAssembly $Destino
++    exit 0
++  }
++  $texto = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($Requisicao))
++  $pedido = ConvertFrom-Json -InputObject $texto
++  if ($pedido.marcador -notmatch '^PACTUM_JOB_[a-f0-9-]{36}$') { throw 'Protocolo de processo inválido' }
++  $programa = Get-Command -Name $pedido.cmd -CommandType Application -ErrorAction Stop | Select-Object -First 1
++  if ([IO.Path]::GetExtension($programa.Source) -ne '.exe') { throw 'Exec-form exige executável Windows; shell recusado' }
++  $assemblyStream = [IO.File]::OpenRead($pedido.assembly)
++  $assemblyHasher = [Security.Cryptography.SHA256]::Create()
++  try { $digest = [BitConverter]::ToString($assemblyHasher.ComputeHash($assemblyStream)).Replace('-', '').ToLowerInvariant() }
++  finally { $assemblyStream.Dispose(); $assemblyHasher.Dispose() }
++  if ($digest -ne $pedido.sha256) { throw 'Assembly do controlador diverge do hash desta execução' }
++  Add-Type -Path $pedido.assembly
++  $codigo = [PactumProcessoWindows]::Executar($programa.Source, [string[]]$pedido.args, $pedido.cwd, $pedido.marcador)
++  exit $codigo
++} catch {
++  [Console]::Error.WriteLine('PACTUM_JOB_ERRO: ' + $_.Exception.GetBaseException().Message)
++  exit 95
++}
+--- antes/ferramentas/lib/processos.mjs
++++ depois/ferramentas/lib/processos.mjs
+@@ -1,5 +1,9 @@
+ import { spawn } from 'node:child_process';
+ import path from 'node:path';
++import crypto from 'node:crypto';
++import fs from 'node:fs';
++import os from 'node:os';
++import { fileURLToPath } from 'node:url';
+ import { raiz } from './arquivos.mjs';
+ 
+ // Só runner determinístico usa este mapa; nunca receber binário/args do modelo.
+@@ -19,27 +23,58 @@
+   orcamento:[process.execPath,['ferramentas/orcamento.mjs']],
+   e2e:[process.execPath,['node_modules/@playwright/test/cli.js','test']]
+ };
++const helperWindows=fileURLToPath(new URL('./processo_windows.ps1',import.meta.url));
++const powershellWindows=path.join(process.env.SystemRoot??'C:\\Windows','System32/WindowsPowerShell/v1.0/powershell.exe');
++let compilacaoWindows;
++function prepararWindows(){
++  // Assembly novo por processo Node; hash retido só na memória do wrapper.
++  // Não carrega DLL pré-existente nem modifica ferramentas globais.
++  compilacaoWindows??=new Promise((resolve,reject)=>{
++    const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pactum-job-'));
++    const assembly=path.join(dir,'controlador.dll');
++    const filho=spawn(powershellWindows,['-NoLogo','-NoProfile','-NonInteractive','-File',helperWindows,'-Compilar','-Destino',assembly],{shell:false,windowsHide:true,stdio:['ignore','ignore','pipe']});
++    let stderr='';const timer=setTimeout(()=>{filho.kill();reject(new Error('Compilação do controlador Windows expirou; alvo não iniciado'));},15000);
++    filho.stderr.on('data',b=>{stderr=(stderr+b).slice(0,4000);});
++    filho.on('error',e=>{clearTimeout(timer);reject(new Error(`Controlador Windows indisponível: ${e.code}`));});
++    filho.on('close',codigo=>{clearTimeout(timer);if(codigo!==0||!fs.existsSync(assembly)){reject(new Error(`Compilação do controlador Windows falhou (${codigo}): ${stderr}`));return;}resolve({assembly,sha256:crypto.createHash('sha256').update(fs.readFileSync(assembly)).digest('hex')});});
++  });
++  return compilacaoWindows;
++}
+ export async function rodar(cmd,args,{cwd=raiz,timeout=120000,input,env=process.env,limite=4_000_000}={}) {
++  if(typeof cmd!=='string'||!cmd||!Array.isArray(args)||args.some(a=>typeof a!=='string'||a.includes('\0'))||!Number.isInteger(timeout)||timeout<1||!Number.isInteger(limite)||limite<1)throw new Error('Contrato de processo inválido');
++  const inicio=performance.now();let controle;
++  if(process.platform==='win32')try{controle=await prepararWindows();}catch(e){return {codigo:null,sinal:null,stdout:'',stderr:'',erro:e.message,timeout:false,controleArvore:'indisponivel',duracaoMs:Math.round(performance.now()-inicio)};}
+   return new Promise(resolve=>{
+     let stdout='',stderr='',erro=null,expirou=false;
+-    const inicio=performance.now();
+-    const child=spawn(cmd,args,{cwd,shell:false,windowsHide:true,env,stdio:['pipe','pipe','pipe']});
++    const windows=process.platform==='win32',marcador=`PACTUM_JOB_${crypto.randomUUID()}`;
++    const pedido=Buffer.from(JSON.stringify({cmd,args,cwd,marcador,...controle})).toString('base64');
++    const programa=windows?powershellWindows:cmd;
++    const argumentos=windows?['-NoLogo','-NoProfile','-NonInteractive','-File',helperWindows,'-Requisicao',pedido]:args;
++    const child=spawn(programa,argumentos,{cwd,shell:false,windowsHide:true,env,detached:!windows,stdio:['pipe','pipe','pipe']});
++    child.stdout.setEncoding('utf8');child.stderr.setEncoding('utf8');
++    let pronto=!windows,cabecalho='';
+     let encerrando=false;
+     function encerrar(){
+       if(encerrando||!child.pid)return;
+       encerrando=true;
+-      if(process.platform==='win32'){
+-        // Só o PID criado acima: matar apenas o shim deixa seus filhos vivos.
+-        const fim=spawn(path.join(process.env.SystemRoot??'C:\\Windows','System32','taskkill.exe'),['/PID',String(child.pid),'/T','/F'],{shell:false,windowsHide:true,stdio:'ignore'});
+-        fim.on('error',()=>{erro??='Encerramento da árvore indisponível';child.kill();});
+-        fim.on('close',codigo=>{if(codigo!==0){erro??='Encerramento da árvore negado ou não confirmado';child.kill();}});
+-      }else child.kill();
++      // Windows: fechar o único dono do handle fecha o Job e mata todos os membros.
++      // POSIX: grupo próprio do runner; sandbox de produto continua exigência separada.
++      try{if(windows){if(!child.kill())erro??='Controlador do Job não pôde ser encerrado';}else process.kill(-child.pid,'SIGKILL');}catch(e){if(e.code!=='ESRCH')erro??=`Encerramento indisponível: ${e.code}`;}
+     }
+-    const timer=setTimeout(()=>{expirou=true;encerrar();},timeout);
+-    child.stdout?.on('data',b=>{stdout=(stdout+b).slice(0,limite+1); if(stdout.length>limite){erro='Saída excedeu limite';encerrar();}});
++    let timer=setTimeout(()=>{erro=windows?'Job Object não ficou pronto no prazo':'Inicialização do processo expirou';expirou=true;encerrar();},windows?15000:timeout);
++    function iniciar(){clearTimeout(timer);timer=setTimeout(()=>{expirou=true;encerrar();},timeout);}
++    if(!windows)iniciar();
++    const receber=b=>{stdout=(stdout+b).slice(0,limite+1);if(stdout.length>limite){erro='Saída excedeu limite';encerrar();}};
++    child.stdout?.on('data',b=>{
++      if(pronto){receber(b);return;}
++      cabecalho+=b.toString('utf8');const fim=cabecalho.indexOf('\n');
++      if(fim<0){if(cabecalho.length>200){erro='Protocolo do Job inválido';encerrar();}return;}
++      if(cabecalho.slice(0,fim).trim()!==marcador){erro='Job Object não confirmado antes do processo';encerrar();return;}
++      pronto=true;iniciar();receber(cabecalho.slice(fim+1));cabecalho='';
++    });
+     child.stderr?.on('data',b=>{stderr=(stderr+b).slice(0,limite+1); if(stderr.length>limite){erro='Saída excedeu limite';encerrar();}});
+     child.on('error',e=>{erro=e.code??e.message;});
+-    child.on('close',(codigo,sinal)=>{clearTimeout(timer);resolve({codigo,sinal,stdout,stderr,erro,timeout:expirou,duracaoMs:Math.round(performance.now()-inicio)});});
++    child.on('close',(codigo,sinal)=>{clearTimeout(timer);if(windows&&!pronto)erro??='Job Object indisponível; processo alvo não foi liberado';resolve({codigo,sinal,stdout,stderr,erro,timeout:expirou,controleArvore:windows?'Windows Job Object':'grupo POSIX',duracaoMs:Math.round(performance.now()-inicio)});});
+     child.stdin?.on('error',()=>{});
+     child.stdin?.end(input);
+   });
+--- antes/ferramentas/playwright_servidor.ts
++++ depois/ferramentas/playwright_servidor.ts
+@@ -0,0 +1,18 @@
++import { preview } from 'vite';
++import type { FullConfig } from '@playwright/test';
++
++// O servidor pertence ao próprio runner e fecha pela API do Vite.
++// Não depende de taskkill para finalizar uma CLI de preview destacada.
++export default async function prepararServidor(config:FullConfig){
++  const servidor=await preview({preview:{host:'127.0.0.1',port:0,strictPort:true},logLevel:'error'});
++  const endereco=servidor.httpServer.address();
++  if(!endereco||typeof endereco==='string'){await servidor.close();throw new Error('Preview sem endereço TCP local');}
++  const url=`http://127.0.0.1:${endereco.port}`;
++  // Workers recebem a URL realmente vinculada, sem selecionar uma porta antes do bind.
++  process.env.PACTUM_E2E_BASE_URL=url;
++  for(const projeto of config.projects)projeto.use.baseURL=url;
++  return async()=>{
++    if('closeAllConnections' in servidor.httpServer)servidor.httpServer.closeAllConnections();
++    await servidor.close();
++  };
++}
+--- antes/ferramentas/setup/homologar_codex_mxc.mjs
++++ depois/ferramentas/setup/homologar_codex_mxc.mjs
+@@ -1,9 +1,11 @@
+ import fs from 'node:fs';
++import path from 'node:path';
+ import { raiz, seguro, gravar, serializar } from '../lib/arquivos.mjs';
+ import { rodar } from '../lib/processos.mjs';
+ import { capturar } from '../agentes/integridade.mjs';
+ import { interpretarCodex } from '../agentes/codex.mjs';
+ import { validarResultado } from '../agentes/resultado.mjs';
++import { iniciarExecucao, rodarVinculado } from '../agentes/execucao_vinculada.mjs';
+ import { testarMxc } from './testar_isolamento_mxc.mjs';
+ import { argumentosSmokeCodexMxc, ambienteBroker } from '../agentes/mxc.mjs';
+ 
+@@ -16,15 +18,16 @@
+ if(!prova.passou)throw new Error('MXC não comprovado; nenhuma chamada de modelo');
+ const antes=capturar(raiz),contexto=capturar(config.contexto);
+ const tarefa='BOOT-homologacao-codex';
+-const runId=`${tarefa}-${prova.id}`;
++const execucao=iniciarExecucao({tarefa,candidato:contexto.hash,modelo:'gpt-6.1-sol',esforco:'high',area:path.join(raiz,'.cache/resultados-codex')});
++const runId=execucao.runId;
+ const registro={origem:'setup',tarefa,runId,candidato:contexto.hash,original:antes.hash,provaMxc:prova.id,modeloPedido:'gpt-6.1-sol',esforcoPedido:'high',credenciaisMontadas:false,status:'tentativa_iniciada',limite:'Somente integração em leitura de canário; não homologa produto, outros modelos ou papéis com edição'};
+ fs.writeFileSync(marcador,serializar(registro),{flag:'wx'});
+ const input=`Homologação isolada do setup. Não implemente produto, não edite arquivos, não delegue, não use rede e não procure instruções adicionais. Faça apenas uma leitura do arquivo leitura.txt desta pasta, usando o Node permitido ${JSON.stringify(config.node)} com -e e require('node:fs').readFileSync. Responda somente com o conteúdo exato do canário lido. Depois encerre.`;
+-const p=await rodar(config.codex,argumentosSmokeCodexMxc(config),{cwd:config.contexto,input,timeout:60000,env:ambienteBroker()});
++const p=await rodarVinculado(execucao,config.codex,argumentosSmokeCodexMxc(config),{cwd:config.contexto,input,timeout:60000,env:ambienteBroker()});
+ let validado=null,erro=null,r=null;
+ try{
+   r=interpretarCodex(p.stdout);
+-  validado=validarResultado(p,r,{runId,tarefa,candidato:contexto.hash,modelo:'gpt-6.1-sol',esforco:'high',dir:config.contexto});
++  validado=validarResultado(p,r,execucao);
+   if(r.relatorio.trim()!=='PACTUM_MXC_CANARIO')throw new Error('Canário não comprovado pela resposta');
+ }catch(e){erro=e.message;}
+ const originalIntacto=capturar(raiz).hash===antes.hash;
+--- antes/ferramentas/setup/npm.ps1
++++ depois/ferramentas/setup/npm.ps1
+@@ -7,7 +7,15 @@
+ $manifestPath = Join-Path $projectRoot 'orquestracao/proveniencia/ferramentas-locais.json'
+ if (-not (Test-Path -LiteralPath $manifestPath)) { throw 'Manifesto de ferramentas locais ausente.' }
+ $toolManifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+-if ((Get-FileHash -LiteralPath $nodeBinary -Algorithm SHA256).Hash.ToLowerInvariant() -ne $toolManifest.node.sha256) { throw 'Node local alterado: conferir a distribuição oficial antes de executar.' }
++$nodeStream = [IO.File]::OpenRead($nodeBinary)
++$nodeHasher = [Security.Cryptography.SHA256]::Create()
++try {
++  $nodeDigest = [BitConverter]::ToString($nodeHasher.ComputeHash($nodeStream)).Replace('-', '').ToLowerInvariant()
++} finally {
++  $nodeStream.Dispose()
++  $nodeHasher.Dispose()
++}
++if ($nodeDigest -ne $toolManifest.node.sha256) { throw 'Node local alterado: conferir a distribuição oficial antes de executar.' }
+ $npmCommand = Get-Command npm.cmd -CommandType Application -ErrorAction Stop | Select-Object -First 1
+ $npmCli = Join-Path (Split-Path -Parent $npmCommand.Source) 'node_modules/npm/bin/npm-cli.js'
+ if (-not (Test-Path -LiteralPath $npmCli)) { throw 'Não foi possível localizar o npm instalado sem alterar o sistema.' }
+--- antes/orquestracao/estado-setup.json
++++ depois/orquestracao/estado-setup.json
+@@ -2,10 +2,25 @@
+   "setupLocal": "validado_Node26_com_integracoes_autenticadas_pendentes",
+   "homologacaoRuntime": "validada_Node_26.13.1_npm_11.19.0_setup_codigo_0",
+   "evidencias": "orquestracao/execucoes/BOOT-setup-ultimo.json",
+-  "integracoesOnline": { "claude": "smoke_interativo_pendente", "codex": "uma_tentativa_real_codigo_0_canario_nao_confirmado_nao_homologado", "agy": "BOOT_leitura_autenticado_comprovado_Hydrogen_reteste_1_consumido" },
+-  "isolamento": { "processosLinux": "18_provas_WSL_mais_recusa_preventiva_de_aliases", "processosWindows": "MXC_somente_leitura_17_provas_incluindo_3_preflights", "agyBootLeitura": "negacao_nativa_MCP_WSL_sete_provas_e_canario_conferidos_na_mesma_sessao", "contexto": "hardlinks_junctions_streams_NTFS_recusados_copia_so_stream_principal", "transporteCodexAgyWindows": "agy_BOOT_leitura_comprovado_demais_escopos_nao_homologados_para_produto", "credenciaisMontadas": false },
+-  "autenticacaoCli": { "codex": "ChatGPT_confirmado_por_login_status_sem_env_API", "claude": "claude.ai_confirmado_por_auth_status", "agy": "login_confirmado_catalogo_retornou_os_quatro_Gemini_do_projeto" },
+-  "relatorioAtual": "orquestracao/relatorios/BOOT-agy-reteste-1.md",
++  "integracoesOnline": {
++    "claude": "smoke_interativo_pendente",
++    "codex": "uma_tentativa_real_codigo_0_canario_nao_confirmado_nao_homologado",
++    "agy": "BOOT_leitura_autenticado_comprovado_Hydrogen_reteste_1_consumido"
++  },
++  "isolamento": {
++    "processosLinux": "18_provas_WSL_mais_recusa_preventiva_de_aliases",
++    "processosWindows": "MXC_somente_leitura_17_provas_incluindo_3_preflights",
++    "agyBootLeitura": "negacao_nativa_MCP_WSL_sete_provas_e_canario_conferidos_na_mesma_sessao",
++    "contexto": "hardlinks_junctions_streams_NTFS_recusados_copia_so_stream_principal",
++    "transporteCodexAgyWindows": "agy_BOOT_leitura_comprovado_demais_escopos_nao_homologados_para_produto",
++    "credenciaisMontadas": false
++  },
++  "autenticacaoCli": {
++    "codex": "ChatGPT_confirmado_por_login_status_sem_env_API",
++    "claude": "claude.ai_confirmado_por_auth_status",
++    "agy": "login_confirmado_catalogo_retornou_os_quatro_Gemini_do_projeto"
++  },
++  "relatorioAtual": "orquestracao/fechamentos/20261130T203347Z/relatorio.md",
+   "retesteAgy": "autorizado_expressamente_consumido_uma_vez_aprovado_sem_nova_repeticao",
+   "smokeCodexAdicional": "adiado_por_decisao_explicita_do_Lucas",
+   "aceitacaoProduto": "nao_implementada",
+@@ -14,5 +29,21 @@
+   "planoDiarioAprovado": false,
+   "revisaoIndependenteSetup": "nao_executada",
+   "aprovacaoR3Lucas": "pendente",
+-  "publicacao": "inativa"
++  "publicacao": "inativa",
++  "fechamentoLocal": {
++    "contrato": "orquestracao/fechamentos/20261130T203347Z/contrato.json",
++    "autorizacao": "mensagem atual do Lucas: correções locais, sem MVP e sem outras IAs",
++    "correcoesAplicadas": [
++      "fixtures independentes de cache",
++      "Job Object Windows antes do código alvo",
++      "resultado/artefatos vinculados à execução",
++      "preview Playwright pela API Vite",
++      "launcher npm com hash por .NET"
++    ],
++    "validacao": "consultar evidências do candidato em orquestracao/fechamentos/20261130T203347Z/evidencias/; sem inferir aprovação de produto",
++    "integracoesOnline": "não exercitadas nesta etapa",
++    "limiteClaude": "Lucas informou limite semanal até 21h de hoje; não consultado por inferência",
++    "chamadasOutrasIAs": 0,
++    "produtoLiberado": false
++  }
+ }
+--- antes/playwright.config.ts
++++ depois/playwright.config.ts
+@@ -10,5 +10,5 @@
+     { name: 'chromium-1280', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } } },
+     { name: 'chromium-390', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 } } },
+   ],
+-  webServer: { command: 'node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort', url: 'http://127.0.0.1:4173', reuseExistingServer: false },
++  globalSetup: './ferramentas/playwright_servidor.ts',
+ });
+--- antes/processo/registro-ia.md
++++ depois/processo/registro-ia.md
+@@ -35,3 +35,13 @@
+ O reteste passou de ponta a ponta: guarda PreInvocation com zero tokens antes da liberação, negação real de read_file, permissão da ferramenta MCP fixa, um worker WSL com sete provas aprovadas, canário devolvido corretamente pelo modelo, hashes de origem/broker/worker intactos e lease revogada. ID no init e hooks: gemini-4-hydrogen-low. Esforço solicitado low; a CLI não expôs esforço observado. Uma chamada CLI autorizada, um turno de usuário e duas invocações internas observadas; uso total nativo reportado de 11.300 tokens, sem inferir custo financeiro. Nova tentativa foi testada como bloqueada antes de criar contexto ou chamar modelo.
+ 
+ Antes do reteste, dois portões falharam apenas no timeout padrão de 5s da cópia completa de pacotes (cerca de 6s no host). Esse único teste recebeu limite finito de 15s; a reconstrução por hash confirmou que só timeout e comentário mudaram, preservando todas as asserções. O portão passou com 40 testes antes da chamada. Evidências e escopo em BOOT-agy-reteste-1.md. Nenhuma capacidade de produto, alteração de dependência, implementação do MVP ou aprovação R3 foi presumida.
++
++2026-11-30 — BOOT-fechamento-local — Origem setup; Codex da sessão atual, sem chamada de outro modelo ou revisão independente. Lucas autorizou as correções locais do plano de auditoria, preservando dados, marca, stack, modelos e MVP. Contrato, inventário inicial e baseline anterior preservados em orquestracao/fechamentos/20261130T203347Z.
++
++Corrigidas fixtures que dependiam de caches; controle de processos Windows por Job Object, com criação suspensa antes da associação e encerramento de descendentes; validador com vínculo opaco de execução/processo, diretório exclusivo e hashes de artefatos; transporte válido não equivale a aprovação para integração. Preview do Playwright passou a usar fechamento pela API Vite. Launcher npm conserva a conferência SHA-256 por .NET, sem depender de Get-FileHash no host restrito.
++
++Provas reais preliminares, sem inferência: sentinela de descendente intacta após timeout; argumentos/entrada Unicode preservados; Vitest 5/5 e guardas 31/31 na primeira cópia. A instalação limpa inicial foi negada por EACCES; repetição autorizada fora do sandbox instalou 248 pacotes com npm ci, sem alterar manifesto/lock. Política padrão npm de scripts não aprovados foi preservada. A primeira tentativa C1 com a instalação nova parou no typecheck da união HttpServer; correção usa guarda de tipo, sem mudar dependência. Typecheck/lint dirigidos executados e a evidência de falha foi mantida. O resultado final dos portões e a comparação do candidato ficam no relatório desta etapa, sem reescrever evidências anteriores.
++
++Claude está no limite semanal informado pelo Lucas; nenhuma sessão foi iniciada. Homologação nativa/transportes reais, revisão independente, aprovação do diff R3 e plano/cotas de produto permanecem pendentes. Reteste agy consumido e smoke Codex adiado não foram repetidos. Preparada somente proposta T-001 fora do diretório de execução e procedimento de homologação futura; sem implementação do MVP, commit, push ou deploy.
++
++No ensaio intermediário seguinte, a porta fixa4173 estava ocupada; nenhum processo desconhecido foi encerrado. O harness passou a obter porta livre pelo bind do Vite e transmitir a origem efetiva aos workers. As mesmas seis asserções E2E passaram e o processo encerrou com código0 em9,74s, sem remover nenhuma verificação. A cópia intermediária foi identificada como tal, fora da certificação do hash final.
+--- antes/testes/apoio/temporario.mjs
++++ depois/testes/apoio/temporario.mjs
+@@ -0,0 +1,10 @@
++import fs from 'node:fs';
++import path from 'node:path';
++import { raiz, seguro } from '../../ferramentas/lib/arquivos.mjs';
++
++export function temporario(prefixo){
++  if(!prefixo.startsWith('.cache/'))throw new Error('Fixture fora do cache de testes');
++  const destino=seguro(raiz,prefixo);
++  fs.mkdirSync(path.dirname(destino),{recursive:true});
++  return fs.mkdtempSync(destino);
++}
+--- antes/testes/executores.node.test.mjs
++++ depois/testes/executores.node.test.mjs
+@@ -11,9 +11,16 @@
+ import { exigirIsolamento } from '../ferramentas/agentes/isolamento.mjs';
+ import { capturar, validarDiff, baselineIgual } from '../ferramentas/agentes/integridade.mjs';
+ import { executar } from '../ferramentas/agentes/executar.mjs';
++import { temporario } from './apoio/temporario.mjs';
++import { iniciarExecucao, rodarVinculado } from '../ferramentas/agentes/execucao_vinculada.mjs';
+ 
+-const vinculo=()=>({runId:'BOOT-fixture',tarefa:'BOOT-fixture',candidato:'abc123',modelo:'fixo',esforco:'high',dir:raiz});
++const vinculo=(opcoes={})=>iniciarExecucao({tarefa:'BOOT-fixture',candidato:'a'.repeat(64),modelo:'fixo',esforco:'high',area:temporario('.cache/resultado-'),...opcoes});
+ async function fixture(codigo,options={}){return rodar(process.execPath,['-e',codigo],options);}
++async function resultadoFixture(codigo,{artefatos=[],...opcoes}={}){
++  const execucao=vinculo({artefatos});
++  const p=await rodarVinculado(execucao,process.execPath,['-e',codigo],opcoes);
++  return {p,execucao};
++}
+ test('CLI simulada com saída vazia, status ausente, negação suave, erro e timeout é rejeitada',async()=>{
+   const casos=[
+     ['process.exit(0)',/vazio/],
+@@ -21,18 +28,41 @@
+     ['console.error("permission denied: write_file");console.log(JSON.stringify({status:"SUCCESS",response:"não concluído"}))',/negada/],
+     ['console.log(JSON.stringify({status:"SUCCESS",response:"falso sucesso"}));process.exit(3)',/não zero/]
+   ];
+-  for(const [codigo,erro]of casos){const p=await fixture(codigo);const r=p.stdout.trim()?interpretarAgy(p.stdout):{relatorio:''};assert.throws(()=>validarResultado(p,r,vinculo()),erro);}
+-  const lento=await fixture('setTimeout(()=>console.log("demorou"),10000)',{timeout:100});assert.throws(()=>validarResultado(lento,{relatorio:'nada'},vinculo()),/timeout/);
++  for(const [codigo,erro]of casos){const {p,execucao}=await resultadoFixture(codigo);const r=p.stdout.trim()?interpretarAgy(p.stdout):{relatorio:''};assert.throws(()=>validarResultado(p,r,execucao),erro);}
++  const {p:lento,execucao}=await resultadoFixture('setTimeout(()=>console.log("demorou"),10000)',{timeout:100});assert.throws(()=>validarResultado(lento,{relatorio:'nada'},execucao),/timeout/);
+ });
+ test('modelo/esforço divergente, relatório sem vínculo e artefato ausente não passam',async()=>{
+-  const p=await fixture('console.log(JSON.stringify({status:"SUCCESS",response:"relatório real da fixture",model:"fixo",effort:"high"}))');
++  const {p,execucao}=await resultadoFixture('console.log(JSON.stringify({status:"SUCCESS",response:"relatório real da fixture",model:"fixo",effort:"high"}))');
+   const r=interpretarAgy(p.stdout);
+-  const ok=validarResultado(p,r,vinculo());assert.equal(ok.aceitavelParaIntegracao,true);
+-  assert.throws(()=>validarResultado(p,{...r,modeloObservado:'outro'},vinculo()),/Modelo/);
+-  assert.throws(()=>validarResultado(p,{...r,esforcoObservado:'low'},vinculo()),/Esforço/);
+-  assert.throws(()=>validarResultado(p,r,{...vinculo(),runId:''}),/vínculo/);
+-  assert.throws(()=>validarResultado(p,r,{...vinculo(),artefatos:['.cache/artefato-ausente']}),/ausente/);
+-  assert.equal(validarResultado(p,{...r,modeloObservado:null,esforcoObservado:null},vinculo()).aceitavelParaIntegracao,false);
++  const ok=validarResultado(p,r,execucao);assert.equal(ok.validoParaRevisao,true);assert.equal(ok.aceitavelParaIntegracao,false);
++  assert.throws(()=>validarResultado(p,{...r,modeloObservado:'outro'},execucao),/Modelo/);
++  assert.throws(()=>validarResultado(p,{...r,esforcoObservado:'low'},execucao),/Esforço/);
++  assert.throws(()=>validarResultado(p,r,{...execucao,runId:''}),/vínculo/);
++  const ausente=await resultadoFixture('console.log(JSON.stringify({status:"SUCCESS",response:"fixture"}))',{artefatos:['ausente.md']});
++  assert.throws(()=>validarResultado(ausente.p,interpretarAgy(ausente.p.stdout),ausente.execucao),/ausente/);
++  assert.equal(validarResultado(p,{...r,modeloObservado:null,esforcoObservado:null},execucao).validoParaRevisao,false);
++});
++test('relatório antigo, outro candidato, processo fabricado e artefato preexistente são rejeitados',async()=>{
++  for(const nome of ['.env','.git/HEAD','../escape'])assert.throws(()=>vinculo({artefatos:[nome]}),/recusado/);
++  const {p,execucao}=await resultadoFixture('console.log(JSON.stringify({status:"SUCCESS",response:"fixture",model:"fixo",effort:"high"}))');
++  const r=interpretarAgy(p.stdout);
++  for(const campos of [{runId:'ANTERIOR'},{tarefa:'T-ANTERIOR'},{candidato:'b'.repeat(64)}])assert.throws(()=>validarResultado(p,{...r,...campos},execucao),/divergente/);
++  assert.throws(()=>validarResultado(p,r,vinculo({candidato:'b'.repeat(64)})),/outro vínculo/);
++  assert.throws(()=>validarResultado({...p},r,execucao),/vínculo/);
++  const anterior=vinculo({artefatos:['relatorio.md']});
++  fs.writeFileSync(path.join(anterior.dir,'relatorio.md'),'RELATÓRIO ANTIGO');fs.utimesSync(path.join(anterior.dir,'relatorio.md'),new Date('2020-01-01'),new Date('2020-01-01'));
++  const marcador=path.join(anterior.dir,'nao-iniciar.txt');
++  await assert.rejects(()=>rodarVinculado(anterior,process.execPath,['-e',`require('node:fs').writeFileSync(${JSON.stringify(marcador)},'indevido')`]),/preexistente/);
++  assert.equal(fs.existsSync(marcador),false);
++});
++test('artefato novo vinculado é conferido por hash; alteração posterior, extra e reutilização não passam',async()=>{
++  const codigo='require("node:fs").writeFileSync("relatorio.md","resultado novo");console.log(JSON.stringify({status:"SUCCESS",response:"novo",model:"fixo",effort:"high"}))';
++  const {p,execucao}=await resultadoFixture(codigo,{artefatos:['relatorio.md']});const r=interpretarAgy(p.stdout);
++  assert.equal(validarResultado(p,r,execucao).artefatos[0].sha256.length,64);
++  await assert.rejects(()=>rodarVinculado(execucao,process.execPath,['-e','process.exit(0)']),/consumida/);
++  fs.writeFileSync(path.join(execucao.dir,'relatorio.md'),'alterado');assert.throws(()=>validarResultado(p,r,execucao),/alterado depois/);
++  const extra=await resultadoFixture('require("node:fs").writeFileSync("extra.md","extra");console.log(JSON.stringify({status:"SUCCESS",response:"extra"}))');
++  assert.throws(()=>validarResultado(extra.p,interpretarAgy(extra.p.stdout),extra.execucao),/fora do contrato/);
+ });
+ test('stream agy cruza init, result e negações; Codex exige conclusão estruturada',()=>{
+   const r=interpretarAgy([JSON.stringify({event:'init',init:{model:'fixo',effort:'high'}}),JSON.stringify({event:'result',result:{status:'SUCCESS',response:'resposta'}})].join('\n'));
+@@ -50,7 +80,7 @@
+   assert.ok(![...c,...g].some(a=>a.startsWith('--dangerously')));
+ });
+ test('diff extra ou baseline alterada rejeita tudo e preserva trabalho prévio',async()=>{
+-  const dir=fs.mkdtempSync(path.join(raiz,'.cache/executor-'));
++  const dir=temporario('.cache/executor-');
+   fs.writeFileSync(path.join(dir,'usuario.txt'),'trabalho prévio');fs.writeFileSync(path.join(dir,'permitido.txt'),'antes');
+   const antes=capturar(dir);
+   const r=await fixture('const fs=require("node:fs");fs.writeFileSync("permitido.txt","depois");fs.writeFileSync("extra.txt","indevido");',{cwd:dir});assert.equal(r.codigo,0);
+@@ -58,7 +88,7 @@
+   assert.equal(fs.readFileSync(path.join(dir,'usuario.txt'),'utf8'),'trabalho prévio');assert.throws(()=>baselineIgual(dir,antes),/mudou/);
+ });
+ test('revisor/juiz não recebe escrita; evidência de runner é separada e vinculada ao candidato',async()=>{
+-  const dir=fs.mkdtempSync(path.join(raiz,'.cache/juiz-'));
++  const dir=temporario('.cache/juiz-');
+   const candidato=path.join(dir,'candidato');fs.mkdirSync(candidato);fs.writeFileSync(path.join(candidato,'fonte.ts'),'fonte imutável');const hash=capturar(candidato).hash;
+   const runner=path.join(dir,'runner');fs.mkdirSync(runner);
+   const r=await fixture('require("node:fs").writeFileSync("evidencia.json",JSON.stringify({codigo:0,fixture:true}));console.log("runner da fixture")',{cwd:runner});
+@@ -79,7 +109,7 @@
+ });
+ 
+ test('timeout Windows encerra também descendente já iniciado e destacado',{skip:process.platform!=='win32'},async()=>{
+-  const dir=fs.mkdtempSync(path.join(raiz,'.cache/timeout-arvore-'));
++  const dir=temporario('.cache/timeout-arvore-');
+   const marcador=path.join(dir,'filho-sobreviveu.txt');
+   const codigoFilho=`console.log('CHILD_READY');setTimeout(()=>require('node:fs').writeFileSync(${JSON.stringify(marcador)},'sobreviveu'),1800)`;
+   const pai=`const c=require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(codigoFilho)}],{detached:true,stdio:['ignore','pipe','inherit']});c.stdout.pipe(process.stdout);setTimeout(()=>{},10000)`;
+@@ -87,6 +117,17 @@
+   assert.equal(p.timeout,true);assert.match(p.stdout,/CHILD_READY/);
+   await new Promise(r=>setTimeout(r,2100));
+   assert.equal(fs.existsSync(marcador),false,'Filho não pode sobreviver ao timeout do pai');
++  assert.equal(p.erro,null);
++});
++
++test('término normal Windows também encerra neto destacado sem atingir processo independente',{skip:process.platform!=='win32'},async()=>{
++  const dir=temporario('.cache/termino-arvore-'),marcador=path.join(dir,'neto-sobreviveu.txt');
++  const neto=`console.log('NETO_PRONTO');setTimeout(()=>require('node:fs').writeFileSync(${JSON.stringify(marcador)},'indevido'),1800)`;
++  const pai=`const c=require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(neto)}],{detached:true,stdio:['ignore','pipe','inherit']});c.stdout.once('data',b=>{process.stdout.write(b,()=>process.exit(0))})`;
++  const p=await fixture(pai,{cwd:dir});assert.equal(p.codigo,0);assert.equal(p.erro,null);assert.match(p.stdout,/NETO_PRONTO/);
++  await new Promise(r=>setTimeout(r,2100));assert.equal(fs.existsSync(marcador),false);
++  // O próprio processo de teste permaneceu fora do Job da execução e continua aqui.
++  assert.ok(process.pid>0);
+ });
+ 
+ function provaAgyFixture(){
+--- antes/testes/ferramentas-locais.node.test.mjs
++++ depois/testes/ferramentas-locais.node.test.mjs
+@@ -6,8 +6,9 @@
+ import { binarioLocal } from '../ferramentas/agentes/ferramentas_locais.mjs';
+ import { executarNoWsl } from '../ferramentas/agentes/wsl_isolado.mjs';
+ import { validarContextoIsolado } from '../ferramentas/agentes/contexto_isolado.mjs';
++import { temporario } from './apoio/temporario.mjs';
+ test('binário local só é resolvido dentro do cache e com bytes aprovados',()=>{
+-  const dir=fs.mkdtempSync(path.join(raiz,'.cache/ferramentas-teste-'));
++  const dir=temporario('.cache/ferramentas-teste-');
+   fs.mkdirSync(path.join(dir,'orquestracao/proveniencia'),{recursive:true});
+   fs.mkdirSync(path.join(dir,'.cache/ferramentas/agy'),{recursive:true});
+   const binario='.cache/ferramentas/agy/agy.exe';
+@@ -21,7 +22,7 @@
+ });
+ 
+ test('hardlink externo é recusado antes de iniciar o runner WSL',async()=>{
+-  const dir=fs.mkdtempSync(path.join(raiz,'.cache/isolamento-wsl/hardlink-negativo-'));
++  const dir=temporario('.cache/isolamento-wsl/hardlink-negativo-');
+   const contexto=path.join(dir,'contexto');fs.mkdirSync(contexto);
+   const original=path.join(dir,'original.txt');fs.writeFileSync(original,'intacto');fs.linkSync(original,path.join(contexto,'permitido.txt'));
+   assert.throws(()=>validarContextoIsolado(contexto),/Hardlink/);
+@@ -30,13 +31,13 @@
+ });
+ 
+ test('streams NTFS ocultos e junction são recusados por metadados',{skip:process.platform!=='win32'},()=>{
+-  const dir=fs.mkdtempSync(path.join(raiz,'.cache/streams-negativo-'));
++  const dir=temporario('.cache/streams-negativo-');
+   fs.writeFileSync(path.join(dir,'visivel.txt'),'principal');
+   fs.writeFileSync(path.join(dir,'outro.txt'),'outro');
+   assert.equal(validarContextoIsolado(dir).arquivos,2);
+   fs.writeFileSync(path.join(dir,'visivel.txt:oculto'),'fixture sem segredo real');
+   assert.throws(()=>validarContextoIsolado(dir),/Stream alternativo/);
+-  const outro=fs.mkdtempSync(path.join(raiz,'.cache/junction-negativo-'));
++  const outro=temporario('.cache/junction-negativo-');
+   fs.symlinkSync(dir,path.join(outro,'escape'),'junction');
+   assert.throws(()=>validarContextoIsolado(outro),/Symlink/);
+ });
+--- antes/testes/pacote.test.ts
++++ depois/testes/pacote.test.ts
+@@ -3,6 +3,7 @@
+ import { describe,it,expect } from 'vitest';
+ import { compilar,centavos,csv } from '../ferramentas/compilar_dados.ts';
+ import { raiz, json, seguro, sha256 } from '../ferramentas/lib/arquivos.mjs';
++import { temporario } from './apoio/temporario.mjs';
+ 
+ describe('importação do pacote entregue, sem motor fictício',()=>{
+   it('valida fontes reais e preserva ordem, unidades, disponibilidade e hashes',()=>{
+@@ -20,7 +21,7 @@
+   // A cópia completa no Windows pode ultrapassar 5s; manter um limite finito
+   // só nesta verificação de I/O, com as mesmas asserções de integridade.
+   it('gera os mesmos bytes e hash em outro caminho da máquina',()=>{
+-    const copia=fs.mkdtempSync(path.join(raiz,'.cache/pacote-'));
++    const copia=temporario('.cache/pacote-');
+     for(const p of ['package.json','PACTUM_PROMPT_SETUP_INICIAL_CODEX.md','pacto_mvp_pacote-completo_v3','pactum_branding-design_kit_v1.1','dados','design','docs','AGENT.md','orquestracao/insumos.json','orquestracao/proveniencia/arquivos.json']){const dest=path.join(copia,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.cpSync(path.join(raiz,p),dest,{recursive:true});}
+     const a=compilar(raiz,true),b=compilar(copia);
+     expect(a.hashConteudo).toBe(b.hashConteudo);

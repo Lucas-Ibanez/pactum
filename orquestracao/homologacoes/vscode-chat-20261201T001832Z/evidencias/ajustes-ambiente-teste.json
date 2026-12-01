@@ -1,0 +1,17 @@
+{
+  "origem": "setup",
+  "mudancasFonteDuranteReteste": 0,
+  "tentativasPreservadas": [
+    {
+      "artefato": "npm-ci-tentativa-path.log",
+      "causa": "Harness antecipou Node local no PATH e selecionou npm11.20.0 incluído na distribuição; launcher recusou antes de instalar",
+      "correcao": "Resolver npm global11.19.0 pelo launcher original; Node26 segue local e hash conferido"
+    },
+    {
+      "artefato": "c1-completo-tentativa-git.log",
+      "causa": "Cópia sob .cache herdou ignore Git do pai; lint encerrou sem arquivos",
+      "correcao": "Git independente vazio na cópia, sem alterar regra, comando de lint ou código; nenhum commit criado"
+    }
+  ],
+  "limite": "A configuração global e as ferramentas instaladas foram preservadas. C1 final tem14 passos verdes e54 testes."
+}

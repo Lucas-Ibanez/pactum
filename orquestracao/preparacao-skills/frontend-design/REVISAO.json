@@ -1,0 +1,35 @@
+{
+  "nome": "frontend-design",
+  "repo": "anthropics/skills",
+  "prefixo": "skills/frontend-design",
+  "adaptacao": "Briefing e kit prevalecem sobre preferências de fonte, paleta e direção visual.",
+  "status": "preparacao",
+  "aprovacao": "pendente Lucas",
+  "arquivos": [
+    {
+      "path": "skills/frontend-design/LICENSE.txt",
+      "destino": "orquestracao/preparacao-skills/frontend-design/conteudo/skills/frontend-design/LICENSE.txt",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174
+    },
+    {
+      "path": "skills/frontend-design/SKILL.md",
+      "destino": "orquestracao/preparacao-skills/frontend-design/conteudo/skills/frontend-design/SKILL.md",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "bytes": 9390
+    }
+  ],
+  "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+  "analise": {
+    "scripts": [],
+    "licencas": [
+      "skills/frontend-design/LICENSE.txt"
+    ],
+    "instrucoes": [
+      "skills/frontend-design/SKILL.md"
+    ],
+    "execucao": "nenhum conteúdo baixado foi executado",
+    "revisao": "análise estática de padrões; revisão humana integral pendente",
+    "alertas": []
+  }
+}

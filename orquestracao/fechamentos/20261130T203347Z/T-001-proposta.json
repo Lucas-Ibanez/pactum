@@ -1,0 +1,55 @@
+{
+  "id": "T-001",
+  "papel": "dominio",
+  "estado": "rascunho",
+  "risco": "R3",
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "prontoFraco": 0,
+  "modelo": "gpt-6.1-sol",
+  "esforco": "high",
+  "objetivo": "Conferir/ampliar somente contratos de domínio, sem fórmulas ou implementação do MVP.",
+  "leitura": [
+    "src/dominio/tipos.ts",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/mapeamento-dados.md",
+    "dados/canonico/cenario.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/documentos_manifesto.json"
+  ],
+  "escrita": [
+    "src/dominio/tipos.ts"
+  ],
+  "comandos": [
+    "npm run portao:rapido"
+  ],
+  "artefatos": [
+    "src/dominio/tipos.ts"
+  ],
+  "aprovacaoPlano": null,
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "codigo 0 no candidato exato"
+    },
+    {
+      "id": "C2",
+      "evidencia": "Diff de src/dominio/tipos.ts conferido com campos/unidades/fontes, sem fórmulas"
+    },
+    {
+      "id": "C3",
+      "comando": "npm run typecheck",
+      "esperado": "codigo 0; domínio sem React pela varredura de C1"
+    },
+    {
+      "id": "C4",
+      "evidencia": "Distinções temporais e financeiras referenciadas em stack §§6–7 e roteiro §§5–6/9/20.1"
+    },
+    {
+      "id": "C5",
+      "evidencia": "Nenhuma alteração fora do arquivo; baseline original intacta; revisão Claude e julgamento Gemini, R3 Lucas"
+    }
+  ]
+}

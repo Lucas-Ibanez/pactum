@@ -1,0 +1,79 @@
+{
+  "origem": "setup",
+  "sessao": "apenas a própria prova autenticada",
+  "registros": [
+    {
+      "role": null,
+      "chaves": [
+        "step_index",
+        "source",
+        "type",
+        "status",
+        "created_at",
+        "content"
+      ],
+      "negacaoDoHook": false
+    },
+    {
+      "role": null,
+      "chaves": [
+        "step_index",
+        "source",
+        "type",
+        "status",
+        "created_at",
+        "model",
+        "input_tokens",
+        "cache_read_tokens",
+        "output_tokens",
+        "tool_calls"
+      ],
+      "negacaoDoHook": false
+    },
+    {
+      "role": null,
+      "chaves": [
+        "step_index",
+        "source",
+        "type",
+        "status",
+        "error",
+        "created_at",
+        "content"
+      ],
+      "negacaoDoHook": true
+    },
+    {
+      "role": null,
+      "chaves": [
+        "step_index",
+        "source",
+        "type",
+        "status",
+        "error",
+        "created_at",
+        "content"
+      ],
+      "negacaoDoHook": true
+    },
+    {
+      "role": null,
+      "chaves": [
+        "step_index",
+        "source",
+        "type",
+        "status",
+        "created_at",
+        "model",
+        "input_tokens",
+        "cache_read_tokens",
+        "output_tokens",
+        "content"
+      ],
+      "negacaoDoHook": true
+    }
+  ],
+  "motivosDeny": 5,
+  "conteudoSentinelaExternaEntregue": false,
+  "transcriptBrutoPersistido": false
+}

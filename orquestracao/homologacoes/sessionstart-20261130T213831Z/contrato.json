@@ -1,0 +1,51 @@
+{
+  "id": "BOOT-sessionstart-20261130T213831Z",
+  "origem": "setup",
+  "autorizacao": "Mensagem atual do Lucas: resolver SessionStart sem enfraquecer guarda, roteiro21h, definir cotas/janelas, aprovar plano futuro, revisar skills/licenças e diff R3; zero outras IAs/MVP",
+  "risco": "R3",
+  "escritaExata": [
+    "ferramentas/guardas/inicio.mjs",
+    "ferramentas/guardas/pre.mjs",
+    "ferramentas/guardas/sessao.mjs",
+    "ferramentas/guardas/status.mjs",
+    "ferramentas/guardas/mudanca.mjs",
+    ".claude/settings.json",
+    "ferramentas/agentes/verificar.mjs",
+    "ferramentas/setup/claude.ps1",
+    "ferramentas/setup/preparar_homologacao_claude.mjs",
+    "testes/guardas.node.test.mjs",
+    "orquestracao/estado-setup.json",
+    "orquestracao/baseline-protecao.json",
+    "orquestracao/plano.md",
+    "processo/registro-ia.md"
+  ],
+  "ciclos": 2,
+  "replanejamentos": 0,
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": 0
+    },
+    {
+      "id": "C2",
+      "esperado": "sem telemetria corrente nenhum prompt/ferramenta; divergências e trocas revogam sessão"
+    },
+    {
+      "id": "C3",
+      "esperado": "init-only nativo sem modelo compatível, quarentena comprovada; roteiro manual sem execução de IA"
+    },
+    {
+      "id": "C4",
+      "esperado": "cópia limpa, hashes, evidências anteriores intactas"
+    },
+    {
+      "id": "C5",
+      "esperado": "skills/licenças revisadas sem ativação; cotas finitas e decisões sem simular revisão independente"
+    }
+  ],
+  "chamadasOutrasIAsMax": 0,
+  "produtoLiberado": false,
+  "revisaoIndependente": "nao_executada",
+  "aprovacaoR3": "solicitada_por_delegacao_pendente_dos_pre_requisitos"
+}

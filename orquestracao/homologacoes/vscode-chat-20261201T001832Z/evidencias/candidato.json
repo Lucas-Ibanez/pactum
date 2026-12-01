@@ -1,0 +1,129 @@
+{
+  "sha256Entrada": "3a8bf8998d29e1f182c0a2921c4f00f47ba295c967b2e205a7a3f66824e2aa9a",
+  "arquivos": 1128,
+  "diff": [
+    {
+      "path": ".claude/settings.json",
+      "antes": {
+        "bytes": 3424,
+        "sha256": "59f01befca4a84ff6a038cbbe89ea421392d7a70106958971a672ba1fc56023a"
+      },
+      "depois": {
+        "bytes": 3540,
+        "sha256": "3a3cfe693f830b25cd2e7296f9005049bec2322aa368ae23d03e7c8e5d53e41c"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/verificar.mjs",
+      "antes": {
+        "bytes": 2460,
+        "sha256": "68c6f6c354330cf178d2213f5856e709fcfaf523ff51efd4b1cf428c841a04f2"
+      },
+      "depois": {
+        "bytes": 2668,
+        "sha256": "615024b00d190462545a08e7208a5433d831843193e3ddfd8eca9fc9eadc3a85"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/inicio.mjs",
+      "antes": {
+        "bytes": 1140,
+        "sha256": "5328486fba3917e2bee16989da1185f12a2d3a3cc224eba3df03fdd1a02a146a"
+      },
+      "depois": {
+        "bytes": 1683,
+        "sha256": "57136b6fea8b285ce38eab3d96c2f8ec8567fbc353491bde1231b44e00920b8f"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/pre.mjs",
+      "antes": {
+        "bytes": 1180,
+        "sha256": "c77685198ed3210676eff7426534dff647e9f47c3ed746e21e82043675486fd0"
+      },
+      "depois": {
+        "bytes": 1916,
+        "sha256": "e495bf877bcbfbca4a1db366490ba861299cc14e5eb706b98973b9490749e139"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/sessao.mjs",
+      "antes": {
+        "bytes": 5980,
+        "sha256": "a8a94885a4c496e35ad3470196b24ef027fdcd65d9404f8e7e08f065364ddfa5"
+      },
+      "depois": {
+        "bytes": 8235,
+        "sha256": "be89619256b938a7b3d8a7958b4da16a92404191e66c32bc8765f817f5047d8b"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/status.mjs",
+      "antes": {
+        "bytes": 535,
+        "sha256": "5e499bafb97c884339c64e77c0a2c347e189587e28c10f895aaf7c213c7222f5"
+      },
+      "depois": {
+        "bytes": 676,
+        "sha256": "7d51b2e57dc56e70fa48106e86ff2e2b58c3041201a91024911ed750ad6e947b"
+      }
+    },
+    {
+      "path": "orquestracao/ROTEIRO-21H.md",
+      "antes": {
+        "bytes": 13478,
+        "sha256": "ca84cda1a97b5a521c9211788d1cbb0d9443e740cd622a40d8e41e2348ae5180"
+      },
+      "depois": {
+        "bytes": 14843,
+        "sha256": "975419c17e9d75a7acdebccba91bd413e5a989bc88b385e8ac2d7e9c75da112c"
+      }
+    },
+    {
+      "path": "orquestracao/baseline-protecao.json",
+      "antes": {
+        "bytes": 140504,
+        "sha256": "5e05086670c1c4b457f5328ec136a8c46c6491db0c6d005c5e6da03f3581bac9"
+      },
+      "depois": {
+        "bytes": 140504,
+        "sha256": "d5decb8e16438c1015f05caeef51ba49345ba073b07635ae775423fce1b9ff4b"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "antes": {
+        "bytes": 3827,
+        "sha256": "998019fd445048acd35b16c5dfd1ce0a6be2bb841c0b51f9b4edb375f5a5cc4e"
+      },
+      "depois": {
+        "bytes": 4263,
+        "sha256": "8b1538bdf1841f6f94994bd50f5d931b8cef9c1b45d89ae2779cb4dedec86ef6"
+      }
+    },
+    {
+      "path": "processo/registro-ia.md",
+      "antes": {
+        "bytes": 19462,
+        "sha256": "ac4fbb7a30a9985297f1d6168ff6a484950615232349b46a311145cfce65b386"
+      },
+      "depois": {
+        "bytes": 20502,
+        "sha256": "1e1e886c2d0c126d28eeb642a21f64bc99e6f24c73773c992bf3b45252fa823f"
+      }
+    },
+    {
+      "path": "testes/guardas.node.test.mjs",
+      "antes": {
+        "bytes": 9739,
+        "sha256": "fdf8005ddb91688c1e9be967462057f375effb3083e829536ee846cfb60ad4e1"
+      },
+      "depois": {
+        "bytes": 13669,
+        "sha256": "5c7b66d43ffbd622020caa825e2516de7c2f7fba1acd0658fe45a053fc08465b"
+      }
+    }
+  ],
+  "exclusoes": "pasta atual de evidências; Git/cache/dependências/saídas/segredos",
+  "modeloChamado": false
+}

@@ -1,0 +1,61 @@
+{
+  "origem": "autoria local no bootstrap conforme arquitetura v3; autorização do prompt inicial",
+  "licenca": "conteúdo próprio do projeto; não relicencia fontes e assets de terceiros",
+  "arquivos": [
+    {
+      "origem": ".claude/skills/acessibilidade-e2e/SKILL.md",
+      "destino": ".agents/skills/acessibilidade-e2e/SKILL.md",
+      "sha256": "92cbdb96a8d41a717e8f9835bb237824a0ba6fb9c187d4726b9c47ff2ce3215c"
+    },
+    {
+      "origem": ".claude/skills/cena-isometrica/SKILL.md",
+      "destino": ".agents/skills/cena-isometrica/SKILL.md",
+      "sha256": "7e5e4dd40152dcecb82606cc32d7c99f374fac1e9d724c71309846c187d8f7da"
+    },
+    {
+      "origem": ".claude/skills/contrato-de-tarefa/SKILL.md",
+      "destino": ".agents/skills/contrato-de-tarefa/SKILL.md",
+      "sha256": "910636e6c1f15da7165e2d52b3e708dd74d2dd5d693dd6614d81ac82ec10cfeb"
+    },
+    {
+      "origem": ".claude/skills/interface-pactum/SKILL.md",
+      "destino": ".agents/skills/interface-pactum/SKILL.md",
+      "sha256": "ca3595b39b05e2e7923656ebd1e5ef3ff9fcb0177690af601734c754175333db"
+    },
+    {
+      "origem": ".claude/skills/marca-pactum/SKILL.md",
+      "destino": ".agents/skills/marca-pactum/SKILL.md",
+      "sha256": "ba61fb8651d2571a8ce73c03ce2aec71e32d480b76f94e2225b012edd42a88ec"
+    },
+    {
+      "origem": ".claude/skills/oraculo-independente/SKILL.md",
+      "destino": ".agents/skills/oraculo-independente/SKILL.md",
+      "sha256": "9c5f162ddd1738fb50a4bdc559b8723ce10fbbc17ac70cf6d057e95b486a0809"
+    },
+    {
+      "origem": ".claude/skills/registro-ia/SKILL.md",
+      "destino": ".agents/skills/registro-ia/SKILL.md",
+      "sha256": "b1a32a26858d8b3be4162e182427331d4f97520028f2283a662a182f33f9954d"
+    },
+    {
+      "origem": ".claude/skills/regras-do-dominio/SKILL.md",
+      "destino": ".agents/skills/regras-do-dominio/SKILL.md",
+      "sha256": "9dfb4b197320c0f16195b4b306593b26ab39b96d0b668ac8386484ea69092e9f"
+    },
+    {
+      "origem": ".claude/skills/seguranca-e-deploy/SKILL.md",
+      "destino": ".agents/skills/seguranca-e-deploy/SKILL.md",
+      "sha256": "7c2e03abbf5e1db1198ef86d432a7a99ac9de0fc5264182fca2cd13f8016e1ad"
+    },
+    {
+      "origem": ".claude/skills/vazamento-temporal/SKILL.md",
+      "destino": ".agents/skills/vazamento-temporal/SKILL.md",
+      "sha256": "4d11aa0715656e4dcbfc2baa7b39b554927ae3ec19aaa9cd5efb574c44fd7c84"
+    },
+    {
+      "origem": ".claude/skills/veredito/SKILL.md",
+      "destino": ".agents/skills/veredito/SKILL.md",
+      "sha256": "523a81808c5a990c3802ccc8a96599b8648d47a441a8f6f31e24b4cda679f0d5"
+    }
+  ]
+}

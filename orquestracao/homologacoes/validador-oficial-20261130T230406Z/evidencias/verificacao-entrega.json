@@ -1,0 +1,12 @@
+{
+  "origem": "setup",
+  "candidato": "76514210f7b2adcc7e933339763da0e1949ab2e89239442135886980c4a994c8",
+  "linksLocaisValidos": true,
+  "fontesRaizPreservadas": true,
+  "baselineCodigo": 0,
+  "baselineSaida": "Baseline de proteção íntegra.\n",
+  "validadorOficialCodigo": 0,
+  "externasAtivas": [],
+  "outrasIAs": 0,
+  "MVP": false
+}

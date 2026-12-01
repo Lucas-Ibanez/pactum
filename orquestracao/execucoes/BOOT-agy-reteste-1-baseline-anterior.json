@@ -1,0 +1,3186 @@
+{
+  "algoritmo": "sha256",
+  "origem": "Homologação agy solicitada; correção de metadado com replay; reteste adicional pendente, sem autorizar produto",
+  "arquivos": {
+    ".agents/skills/acessibilidade-e2e/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 857,
+      "sha256": "92cbdb96a8d41a717e8f9835bb237824a0ba6fb9c187d4726b9c47ff2ce3215c"
+    },
+    ".agents/skills/cena-isometrica/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 848,
+      "sha256": "7e5e4dd40152dcecb82606cc32d7c99f374fac1e9d724c71309846c187d8f7da"
+    },
+    ".agents/skills/contrato-de-tarefa/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 934,
+      "sha256": "910636e6c1f15da7165e2d52b3e708dd74d2dd5d693dd6614d81ac82ec10cfeb"
+    },
+    ".agents/skills/interface-pactum/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 901,
+      "sha256": "ca3595b39b05e2e7923656ebd1e5ef3ff9fcb0177690af601734c754175333db"
+    },
+    ".agents/skills/marca-pactum/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 919,
+      "sha256": "ba61fb8651d2571a8ce73c03ce2aec71e32d480b76f94e2225b012edd42a88ec"
+    },
+    ".agents/skills/oraculo-independente/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 897,
+      "sha256": "9c5f162ddd1738fb50a4bdc559b8723ce10fbbc17ac70cf6d057e95b486a0809"
+    },
+    ".agents/skills/registro-ia/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 834,
+      "sha256": "b1a32a26858d8b3be4162e182427331d4f97520028f2283a662a182f33f9954d"
+    },
+    ".agents/skills/regras-do-dominio/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 1002,
+      "sha256": "9dfb4b197320c0f16195b4b306593b26ab39b96d0b668ac8386484ea69092e9f"
+    },
+    ".agents/skills/seguranca-e-deploy/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 859,
+      "sha256": "7c2e03abbf5e1db1198ef86d432a7a99ac9de0fc5264182fca2cd13f8016e1ad"
+    },
+    ".agents/skills/vazamento-temporal/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 834,
+      "sha256": "4d11aa0715656e4dcbfc2baa7b39b554927ae3ec19aaa9cd5efb574c44fd7c84"
+    },
+    ".agents/skills/veredito/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 854,
+      "sha256": "523a81808c5a990c3802ccc8a96599b8648d47a441a8f6f31e24b4cda679f0d5"
+    },
+    ".claude/agents/interface.md": {
+      "tipo": "arquivo",
+      "bytes": 929,
+      "sha256": "4a3e798637b77fe9fa1c5aa6d25d8366da622813f18323bf02da89d1cc20b099"
+    },
+    ".claude/agents/orquestrador.md": {
+      "tipo": "arquivo",
+      "bytes": 1132,
+      "sha256": "22e319f01c56a980fd85856c94fef7e127a7b9e2a759cb666f8a9bdbb22a7de4"
+    },
+    ".claude/agents/plataforma.md": {
+      "tipo": "arquivo",
+      "bytes": 951,
+      "sha256": "d59117280d1560b71f4c3d7a51cb18c6151d68891526da652521df36b8702669"
+    },
+    ".claude/agents/revisor-claude.md": {
+      "tipo": "arquivo",
+      "bytes": 833,
+      "sha256": "fc82e2af21ea0efdab176d553670c4fc8f41284908f86406c6aa29a2be393e28"
+    },
+    ".claude/settings.json": {
+      "tipo": "arquivo",
+      "bytes": 1291,
+      "sha256": "3711420d8e5a185fc076d3e53ff48fe0be716e583a8c489394df77de06753d75"
+    },
+    ".claude/skills/acessibilidade-e2e/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 857,
+      "sha256": "92cbdb96a8d41a717e8f9835bb237824a0ba6fb9c187d4726b9c47ff2ce3215c"
+    },
+    ".claude/skills/cena-isometrica/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 848,
+      "sha256": "7e5e4dd40152dcecb82606cc32d7c99f374fac1e9d724c71309846c187d8f7da"
+    },
+    ".claude/skills/contrato-de-tarefa/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 934,
+      "sha256": "910636e6c1f15da7165e2d52b3e708dd74d2dd5d693dd6614d81ac82ec10cfeb"
+    },
+    ".claude/skills/interface-pactum/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 901,
+      "sha256": "ca3595b39b05e2e7923656ebd1e5ef3ff9fcb0177690af601734c754175333db"
+    },
+    ".claude/skills/marca-pactum/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 919,
+      "sha256": "ba61fb8651d2571a8ce73c03ce2aec71e32d480b76f94e2225b012edd42a88ec"
+    },
+    ".claude/skills/oraculo-independente/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 897,
+      "sha256": "9c5f162ddd1738fb50a4bdc559b8723ce10fbbc17ac70cf6d057e95b486a0809"
+    },
+    ".claude/skills/registro-ia/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 834,
+      "sha256": "b1a32a26858d8b3be4162e182427331d4f97520028f2283a662a182f33f9954d"
+    },
+    ".claude/skills/regras-do-dominio/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 1002,
+      "sha256": "9dfb4b197320c0f16195b4b306593b26ab39b96d0b668ac8386484ea69092e9f"
+    },
+    ".claude/skills/seguranca-e-deploy/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 859,
+      "sha256": "7c2e03abbf5e1db1198ef86d432a7a99ac9de0fc5264182fca2cd13f8016e1ad"
+    },
+    ".claude/skills/vazamento-temporal/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 834,
+      "sha256": "4d11aa0715656e4dcbfc2baa7b39b554927ae3ec19aaa9cd5efb574c44fd7c84"
+    },
+    ".claude/skills/veredito/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 854,
+      "sha256": "523a81808c5a990c3802ccc8a96599b8648d47a441a8f6f31e24b4cda679f0d5"
+    },
+    ".gitattributes": {
+      "tipo": "arquivo",
+      "bytes": 317,
+      "sha256": "41e1eee16b95624724e0984a2e880dc8ba4fe65faf17954653ec35c2b4c7fcea"
+    },
+    ".gitignore": {
+      "tipo": "arquivo",
+      "bytes": 161,
+      "sha256": "ff9b1bc031502de4aaa088ea2d8a883d4914a9ec47bde3e0c1a7e9b351fccd13"
+    },
+    ".node-version": {
+      "tipo": "arquivo",
+      "bytes": 8,
+      "sha256": "5c293036fc0a61ad76e15d85f454c3c7cec157e181e035b69f95058a2c239144"
+    },
+    ".npmrc": {
+      "tipo": "arquivo",
+      "bytes": 66,
+      "sha256": "cfe5934dd9838a6557ac6724f80526c9f9ad39818e6fd6fca8d863ca554110a0"
+    },
+    "AGENT.md": {
+      "tipo": "arquivo",
+      "bytes": 780,
+      "sha256": "44832fcfcea3d9d2920089d91b5f53a45e4d57cc1a6a1f66d3b315db8fc40cfd"
+    },
+    "AGENTS.md": {
+      "tipo": "arquivo",
+      "bytes": 4849,
+      "sha256": "bd045837efaefa5b5d88aeb6ecbb96a42fb446c91d52aa07cd7df2e2961370af"
+    },
+    "CLAUDE.md": {
+      "tipo": "arquivo",
+      "bytes": 11,
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+    },
+    "PACTUM_PROMPT_SETUP_INICIAL_CODEX.md": {
+      "tipo": "arquivo",
+      "bytes": 291028,
+      "sha256": "12e39893f9e61bafcd19105d0fc68a1b169612fa240184b6797f753d2228488d"
+    },
+    "dados/README.md": {
+      "tipo": "arquivo",
+      "bytes": 1395,
+      "sha256": "46f41767f1d2cbe61880cd3695af3032800be80a6cbedf55b455a31553084d13"
+    },
+    "dados/canonico/README.md": {
+      "tipo": "arquivo",
+      "bytes": 1852,
+      "sha256": "77c5a88515bc68a195a03b334952ca1c3ed913d6eec91e3a9a2923d268d899a8"
+    },
+    "dados/canonico/acoes_e_evidencias.md": {
+      "tipo": "arquivo",
+      "bytes": 5458,
+      "sha256": "5014ae56244d9f4ba85c85684284f1514a71143bba3a13c96065c0169e4aa4f1"
+    },
+    "dados/canonico/cenario.json": {
+      "tipo": "arquivo",
+      "bytes": 3930,
+      "sha256": "ca8282664ef8014a4e1bfee51e67a72e4e11527801237db95b0a1f92f09eac4a"
+    },
+    "dados/canonico/dados/atores.csv": {
+      "tipo": "arquivo",
+      "bytes": 992,
+      "sha256": "6ba496ea2d26f4c2f4ee2dd95fca42b55c95c277dbac5e9f974d6c522d10baa9"
+    },
+    "dados/canonico/dados/documentos_indice.csv": {
+      "tipo": "arquivo",
+      "bytes": 3940,
+      "sha256": "cc8b4f37bd246c2502c726139457e769444ebffcbe564a5183ff4b4ac52b881a"
+    },
+    "dados/canonico/dados/economia_tres_anos.csv": {
+      "tipo": "arquivo",
+      "bytes": 298,
+      "sha256": "25cde750fccbbbee996f93d3a9a62a56690471ac0f96edbda1f95fa31f577b00"
+    },
+    "dados/canonico/dados/eventos_consolidados.csv": {
+      "tipo": "arquivo",
+      "bytes": 6155,
+      "sha256": "930178def02b2da3c799d6ca7e9300e2f21e2d96206b5cc2d5d2090448eedefe"
+    },
+    "dados/canonico/dados/inferencia_opcional.json": {
+      "tipo": "arquivo",
+      "bytes": 708,
+      "sha256": "404854775a8bb71fac09bd75fe863c2b6f89faf5a7171de41b6f7263f3e384e4"
+    },
+    "dados/canonico/dados/lancamentos_consolidados.csv": {
+      "tipo": "arquivo",
+      "bytes": 844,
+      "sha256": "b898d53957a9efe3a0d34a101e807c356450e1ede3fb73b2b23a3d0cfadcc816"
+    },
+    "dados/canonico/dados/leitura_tardia.csv": {
+      "tipo": "arquivo",
+      "bytes": 179,
+      "sha256": "9ea9b7c98ecd6c99d9948954a3433e14e0affc7eabcd5ceca96051d381e04ea2"
+    },
+    "dados/canonico/dados/leituras_completas.csv": {
+      "tipo": "arquivo",
+      "bytes": 2731,
+      "sha256": "403cddbed636a4dc65a0e2c3be297c9d026cab0f930e1110a62f607454243858"
+    },
+    "dados/canonico/dados/leituras_parciais.csv": {
+      "tipo": "arquivo",
+      "bytes": 2643,
+      "sha256": "4d2969e7d5bc678c653493717a04bf083b11dc9ad168ae58ebd04ece2402bd1d"
+    },
+    "dados/canonico/dados/obrigacoes_resumo.json": {
+      "tipo": "arquivo",
+      "bytes": 1950,
+      "sha256": "39a93c6c5279a7c40c9f7c159a0ebaeb6f67a3402494e1cbfd36d846091b4345"
+    },
+    "dados/canonico/dados/permissoes.csv": {
+      "tipo": "arquivo",
+      "bytes": 2435,
+      "sha256": "72b7f8e6917a5e4957eaa1fb179b76b2cf0afff75380e83dbe5a170e05a06a47"
+    },
+    "dados/canonico/dados/sensibilidades.csv": {
+      "tipo": "arquivo",
+      "bytes": 861,
+      "sha256": "cbc129675c5e7cb290378bca357591f509ce6e95970f0ea6886d461f62157d8e"
+    },
+    "dados/canonico/documentos/D01.md": {
+      "tipo": "arquivo",
+      "bytes": 2615,
+      "sha256": "5da6f17f4914ce1345432c745d573fbeebf91325f99eb5c849510fc07c154017"
+    },
+    "dados/canonico/documentos/D02.md": {
+      "tipo": "arquivo",
+      "bytes": 1227,
+      "sha256": "80bec028d66fa9aba62e3253b110e66ec7994ec09af672d2cad5dbe57b15a76b"
+    },
+    "dados/canonico/documentos/D03.md": {
+      "tipo": "arquivo",
+      "bytes": 1635,
+      "sha256": "4e151b3163e27938039effd3f324b139d101e7d2a0e119d3718d667ff95dbbb7"
+    },
+    "dados/canonico/documentos/D04.md": {
+      "tipo": "arquivo",
+      "bytes": 879,
+      "sha256": "04969947ec2020a181d5fde90906379655f99dc5f78fce210373353c214afb2f"
+    },
+    "dados/canonico/documentos/D05.md": {
+      "tipo": "arquivo",
+      "bytes": 893,
+      "sha256": "9d67c13bdbaff2beb6c7d613c716019b5eb4874d6d665a2b92d8496be508f128"
+    },
+    "dados/canonico/documentos/D06.md": {
+      "tipo": "arquivo",
+      "bytes": 865,
+      "sha256": "db1d543f606364a917b100bed1b394a42d6be6126c569ff067fb51431f0d1165"
+    },
+    "dados/canonico/documentos/D07.md": {
+      "tipo": "arquivo",
+      "bytes": 985,
+      "sha256": "d4ed4fc14b1aeb100aacee28bdd1ae80abc08c795d199644241e7a6285fe59da"
+    },
+    "dados/canonico/documentos/D08A.md": {
+      "tipo": "arquivo",
+      "bytes": 870,
+      "sha256": "5e7d623b4b145caaea1188ea49415e2bea6b31e92a36a905f4c55df698eae573"
+    },
+    "dados/canonico/documentos/D08F.md": {
+      "tipo": "arquivo",
+      "bytes": 961,
+      "sha256": "c2cd751d67f5a224841de21ed7eec5c97cab60fbf0f5a984b0444f5b4f18e9f4"
+    },
+    "dados/canonico/documentos/D09.md": {
+      "tipo": "arquivo",
+      "bytes": 814,
+      "sha256": "55f1b28ed76844e9125b418f9fe9096cd701d256dd25e05cf0c0ede960983a0b"
+    },
+    "dados/canonico/documentos/D10.md": {
+      "tipo": "arquivo",
+      "bytes": 903,
+      "sha256": "ed3030f0ed775af7f16112b33128842dff6469ee510647ab60ee27a4f8c4d926"
+    },
+    "dados/canonico/documentos/D11.md": {
+      "tipo": "arquivo",
+      "bytes": 947,
+      "sha256": "4d45787190c15b00b598f93738519b40d3e1220a465f2478ed983c960dd0e43e"
+    },
+    "dados/canonico/documentos/D12.md": {
+      "tipo": "arquivo",
+      "bytes": 882,
+      "sha256": "5d4fdf26be14c9e230b644c146d596e9eff6fdd13e5d37e27bae8abb19d61948"
+    },
+    "dados/canonico/documentos/D13.md": {
+      "tipo": "arquivo",
+      "bytes": 828,
+      "sha256": "ff291b57bbdf90d2d3b756627ea6985021570c193d11c7ac23a68f34136f1ab0"
+    },
+    "dados/canonico/documentos/D14.md": {
+      "tipo": "arquivo",
+      "bytes": 1018,
+      "sha256": "52eadae5323fed45cf84f0fe2e937e1f2972f1906de88d5777e39674618c963c"
+    },
+    "dados/canonico/documentos/D15.md": {
+      "tipo": "arquivo",
+      "bytes": 869,
+      "sha256": "22b00785e75d3f8307e353d2ad4f4d3d519995674e6dd0cacf96d633a2a65c1f"
+    },
+    "dados/canonico/documentos/D16.md": {
+      "tipo": "arquivo",
+      "bytes": 1086,
+      "sha256": "15441e5b78c7d421784a10e32bdce475b583357eb4bcfe1b9805cb45729b7a82"
+    },
+    "dados/canonico/documentos/D17.md": {
+      "tipo": "arquivo",
+      "bytes": 974,
+      "sha256": "9aa4b2773374e80f25c961b5b81a1c67115df023bc8c73ef2ef830ec4a89e31d"
+    },
+    "dados/canonico/documentos/D18.md": {
+      "tipo": "arquivo",
+      "bytes": 1424,
+      "sha256": "c771d82ed227d40285bfc5b8e2aa4cc45686a4a573e1ab7d109c9af70ac0a147"
+    },
+    "dados/canonico/documentos/D19.md": {
+      "tipo": "arquivo",
+      "bytes": 959,
+      "sha256": "965f344481c74d313d1f1e8ee243f73ab60ffb476843dd883a41f24483ef88b0"
+    },
+    "dados/canonico/documentos/D20.md": {
+      "tipo": "arquivo",
+      "bytes": 999,
+      "sha256": "957d3208766bc4d799ffa2ff2e175b32fb2b789c9e6b1783e43ff4e61c2ff466"
+    },
+    "dados/canonico/documentos/D21.md": {
+      "tipo": "arquivo",
+      "bytes": 1240,
+      "sha256": "96f79bd8453155696d3951085c984f7f28742befad97ba577f02b535365bd3a7"
+    },
+    "dados/canonico/documentos/D22.md": {
+      "tipo": "arquivo",
+      "bytes": 977,
+      "sha256": "f83a45370c22bbe24a3459043310be8310b02c3a12a758ad0c28643e549229e4"
+    },
+    "dados/canonico/documentos_manifesto.json": {
+      "tipo": "arquivo",
+      "bytes": 6859,
+      "sha256": "f9d987c983415ac1dd0ac4acda0514da3e1903f352e64294967d7e423cd69926"
+    },
+    "dados/canonico/estados_esperados.json": {
+      "tipo": "arquivo",
+      "bytes": 26268,
+      "sha256": "facf44391d5052ca9ca1ba5c36d9aef2ab5a2061f0baef5783d16eef0ce12f11"
+    },
+    "dados/canonico/eventos.json": {
+      "tipo": "arquivo",
+      "bytes": 3338,
+      "sha256": "2b6320c0de4a19d164b81db5aeba013f662e10aa8f93b93c5d311464a239d1e4"
+    },
+    "dados/canonico/gerar_e_validar.py": {
+      "tipo": "arquivo",
+      "bytes": 38186,
+      "sha256": "cb8bd111cb84251a4d264a176f6f863ddcac0e235a586f230874c4fd19e4237a"
+    },
+    "dados/canonico/guia_de_dados.md": {
+      "tipo": "arquivo",
+      "bytes": 7487,
+      "sha256": "eca8edd2b74962d6bba0c2c27ed60536636876618e86d92305a4328048c93ff5"
+    },
+    "dados/canonico/pacto_roteiro-mvp_consolidado_v2.md": {
+      "tipo": "arquivo",
+      "bytes": 57640,
+      "sha256": "afd2a5077dbf477a5bb7579580d9ed16e2998cd0ee6fa7d3f5e0433bf0c53180"
+    },
+    "dados/canonico/validacao.json": {
+      "tipo": "arquivo",
+      "bytes": 1686,
+      "sha256": "fa0123a60f37937f380c043c6d39156778b338acb77784c8946a3a2b5d460c01"
+    },
+    "design/branding/ACCESSIBILITY.md": {
+      "tipo": "arquivo",
+      "bytes": 2947,
+      "sha256": "1729e35dbb24fcf2da90550be1c41f77572a1a3abbebef8700bb70bf131b368f"
+    },
+    "design/branding/AGENT_RULES.md": {
+      "tipo": "arquivo",
+      "bytes": 3161,
+      "sha256": "4caf1c547f0bdfa8de4bf483814f3e6ce1b94630042e3b3f3c604edada4f9b69"
+    },
+    "design/branding/BRAND.md": {
+      "tipo": "arquivo",
+      "bytes": 2061,
+      "sha256": "15e3011e03f4e2f3b6cb99586d68dcf46498c79f1809b8a1d2e45e19a06eb536"
+    },
+    "design/branding/CHANGELOG.md": {
+      "tipo": "arquivo",
+      "bytes": 1195,
+      "sha256": "65645ab46ef18b5ea06e83db6f0c87f3d5059f33e990911c3c50e75791cc79f7"
+    },
+    "design/branding/COLORS.md": {
+      "tipo": "arquivo",
+      "bytes": 3379,
+      "sha256": "b205ce293f198b7a12a045d71e4d3619eaed9812a140f35149bd8fa2818e94b0"
+    },
+    "design/branding/COMPONENTS.md": {
+      "tipo": "arquivo",
+      "bytes": 4439,
+      "sha256": "d1fd8731fffc4c1507cbfa6fc5fb8de90b9439ddc18241583efcba1756416e90"
+    },
+    "design/branding/CONTENT.md": {
+      "tipo": "arquivo",
+      "bytes": 2877,
+      "sha256": "f672a6fead63815c04549871af1d2ea1cd56757dfeac9e1775412379b9447f4f"
+    },
+    "design/branding/DESIGN.md": {
+      "tipo": "arquivo",
+      "bytes": 7617,
+      "sha256": "69852b4ab6dd51e152e5f2759c19e6b11dd57da8871bec5ab04a340ca4164c50"
+    },
+    "design/branding/IMPLEMENTATION.md": {
+      "tipo": "arquivo",
+      "bytes": 3805,
+      "sha256": "3a0e8b70200c2bf363b7daf4a6f794f7160bdc3ac77965c80658bbda11ea6c64"
+    },
+    "design/branding/LOGOS.md": {
+      "tipo": "arquivo",
+      "bytes": 4679,
+      "sha256": "0f13d736f7284e1a55083e86daf7ca09bf4405743c9ad9132017d8ac38783b18"
+    },
+    "design/branding/MOTION.md": {
+      "tipo": "arquivo",
+      "bytes": 3497,
+      "sha256": "fb5361cf4cdc450b19a0181967bca26e0999819439d4e1bc6771727140e78079"
+    },
+    "design/branding/PROMPT_PARA_AGENTE.md": {
+      "tipo": "arquivo",
+      "bytes": 2735,
+      "sha256": "2531d8ca71a899db4eb10d0c2618c1e861b4cddce2bb934d56cd90fbd3b44aa0"
+    },
+    "design/branding/README.md": {
+      "tipo": "arquivo",
+      "bytes": 6965,
+      "sha256": "ca930a65ca2c77034fe57826dd5e14d82a760abdc15333e6946367df2f2c082d"
+    },
+    "design/branding/SCREEN_BLUEPRINTS.md": {
+      "tipo": "arquivo",
+      "bytes": 4084,
+      "sha256": "9b45aef0c59953930152be20ab2c62dc053cbe7dba120fb33900071d7515f93d"
+    },
+    "design/branding/SOURCES.md": {
+      "tipo": "arquivo",
+      "bytes": 2649,
+      "sha256": "b6dc5fb12e0b9156f2cf4c7544e72a2d7f2102a45065f2d03bacf3c77fd00c15"
+    },
+    "design/branding/TYPOGRAPHY.md": {
+      "tipo": "arquivo",
+      "bytes": 3131,
+      "sha256": "09f00262881961988379eb6a8d4cefad4cbceb1b4d06de077fda6c63865c02a2"
+    },
+    "design/branding/assets/fonts/IBMPlexMono-Regular.woff2": {
+      "tipo": "arquivo",
+      "bytes": 39144,
+      "sha256": "65268859570fa028811d4450aa38116074767b31b5dcd8fdf8fa403c9c8530a4"
+    },
+    "design/branding/assets/fonts/IBMPlexSans-Variable.woff2": {
+      "tipo": "arquivo",
+      "bytes": 230208,
+      "sha256": "d1f20faa21b96ea65ca9555100587bbeb534ed55e96ccb684d92550610038e59"
+    },
+    "design/branding/assets/fonts/OFL-Mono.txt": {
+      "tipo": "arquivo",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    "design/branding/assets/fonts/OFL-Sans.txt": {
+      "tipo": "arquivo",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    "design/branding/assets/fonts/fonts.css": {
+      "tipo": "arquivo",
+      "bytes": 440,
+      "sha256": "367efabaa99c8e2ec121b207181c3a17c235c751cea9f6f297d9244d00ffc200"
+    },
+    "design/branding/assets/fonts/provenance.json": {
+      "tipo": "arquivo",
+      "bytes": 594,
+      "sha256": "73d451b345bc23c02c6008b2ac52ed684e10abeed6020864174b2bfce842ca34"
+    },
+    "design/branding/assets/fonts/source/IBMPlexMono-Regular.ttf": {
+      "tipo": "arquivo",
+      "bytes": 135580,
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+    },
+    "design/branding/assets/fonts/source/IBMPlexSans-Variable.ttf": {
+      "tipo": "arquivo",
+      "bytes": 537244,
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
+    },
+    "design/branding/assets/logos/manifest.json": {
+      "tipo": "arquivo",
+      "bytes": 14576,
+      "sha256": "283fb95e473b62aba380596d1aaaf118ae9d3e754ae1f00bcf5749afe42df9d1"
+    },
+    "design/branding/assets/logos/master/symbol.json": {
+      "tipo": "arquivo",
+      "bytes": 4480,
+      "sha256": "0d687ebf940a49a19be7b4fd0b00f67f626d94861f163710b3694a58a46f3ac0"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 7461,
+      "sha256": "36868bbfa61d33e8ee197790d2bb902c081cac74ec60f288780c1ab1a167c3ae"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 7461,
+      "sha256": "90a5c0d3b95a623d497c22e9577aa912956abe72ec8ddc9d953a2e1fb527d793"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 7471,
+      "sha256": "54e622efe16b2127d6b1d0332efc55ec0f7b71d0317ce1967fc2dbcabffe033d"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-full-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 44625,
+      "sha256": "8dff6980cc267bf8c9faa97e2e52b040a84cd97654501f2d9628c5eab6b43ca1"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-full-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 44625,
+      "sha256": "618ee95fac769994b1fe807f734d72288cbbd3503e7aaab9de8500162567f084"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-full-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 44645,
+      "sha256": "f1becba18610b7521d9edb3db897d83e66ff4c9a9e12d11df892f89d083d47fb"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-full-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 44625,
+      "sha256": "8b4fb5246d90052704f39ed69e5ad1703d9b105c30167f527bfc2ec90c0d07b6"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-full-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 44625,
+      "sha256": "d7310c324ca2336f3c75ff7ca3ceab9da8e37640dcb47ed0704bdc624dd1a0c5"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 7461,
+      "sha256": "7067ae5ac087c101d1226b3a93d455034edc60b55b5c44314ca55d082d5069de"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-tagline-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 22693,
+      "sha256": "82943eca80af0678669086963d8431b4f5451c810d8f67570d7d0bc5259548db"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-tagline-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 22693,
+      "sha256": "35e6792cbac5d20f91832a9f62034cfe2fca62da234e36f3e3dc0b4f3dd9170b"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-tagline-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 22708,
+      "sha256": "0cfd995a771586e4c18bb482c34af0e6523e57b394ace30d0d3460058dc7b9c5"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-tagline-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 22693,
+      "sha256": "077d14551704ab948b06c49116aa7fa05ad45f90c3d8542f08ceb37b312776ce"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-tagline-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 22693,
+      "sha256": "0f77fc522f0cd211ae5870ffb018c2f2da1ca86f0a7e57c9588fa94b9fbed24c"
+    },
+    "design/branding/assets/logos/svg/pactum-horizontal-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 7461,
+      "sha256": "4926a708f9cd5188f420211ad1fbe21ef5b158ecd3d412ac77c196f824cc13b1"
+    },
+    "design/branding/assets/logos/svg/pactum-symbol-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 4354,
+      "sha256": "d9037b8aec832d3b6b6bd1b4d2884539111e8cb6019787764d3d3914991b8e5c"
+    },
+    "design/branding/assets/logos/svg/pactum-symbol-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 4354,
+      "sha256": "1a8165b80ef82b95df20db39286e3cc874508e4f76ab7e5d28e90f2107f20204"
+    },
+    "design/branding/assets/logos/svg/pactum-symbol-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 4359,
+      "sha256": "7b5cc1f64183c402f80bbf04e42d56245d71d76a370e276149225c9129e841b5"
+    },
+    "design/branding/assets/logos/svg/pactum-symbol-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 4354,
+      "sha256": "e9ae358ed1850020a27c8482c5f93f1eb2db5dfff331cbe32d8834f242df8dc2"
+    },
+    "design/branding/assets/logos/svg/pactum-symbol-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 4354,
+      "sha256": "5c6647512d01083dbeacb31594f77333e3823afa920982db00acde98f331fcf7"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 7456,
+      "sha256": "2a697e66b301af404cf5c2138d6a082f14c8010dbbef4f77c344218df67a0f28"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 7456,
+      "sha256": "471fd27e773fd42b7c3f9bf1fcf986b3bebd188de41b0f08ad379ceaaaf64d1a"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 7466,
+      "sha256": "7ed80164d986e583b5e3db71a644e48b02b125a738a0844071f7da0388244fa3"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-full-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 44382,
+      "sha256": "2dcbfab88c6ca0c373744eac814195405f0b6f101d60b5761200007eca8d78cc"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-full-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 44382,
+      "sha256": "4ecc0ee829c559e557765398e28378ec8cb0c7242f0c84a1c1cfc48ceb4844ca"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-full-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 44407,
+      "sha256": "fdfb9ac6314452d4af3f128836c0ef46e086f184b537fc54716d11abc7beaca4"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-full-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 44382,
+      "sha256": "050e8352166e110bd826d34751cdeedb8b545896b6aaa88329ba40f343efa295"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-full-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 44382,
+      "sha256": "8edfed82be13b65db0d6b2db63b0d248b095d18ecb3bc9ce8a003bcd7952e4a8"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 7456,
+      "sha256": "6fc9b1425b117e53a20a1b05399b50a7ec243ba0ebacec6d9fb11229e15a77c6"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-tagline-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 22687,
+      "sha256": "f9d36c48c320cc6840c4bda30c073001b54c1659adedbfb1df7a93a9116a60aa"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-tagline-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 22687,
+      "sha256": "c3df1436c45130c615b7db47f6852eca106fe9df4fb73aece480edfee501c563"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-tagline-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 22702,
+      "sha256": "ddd527ebea2ab04bd5e4c01af0e952775c699a8947856579cf2a9fbce0911340"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-tagline-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 22687,
+      "sha256": "9af98e91efd6f53315b026fe632245ac17b6bc0e985e635a250b20dc3b4c976b"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-tagline-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 22687,
+      "sha256": "69ecff4c37cbb032fdabd23e8456a2232be83d929ab97267c44de3cd667587af"
+    },
+    "design/branding/assets/logos/svg/pactum-vertical-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 7456,
+      "sha256": "65d7328addafbd56260fe6b4d66def36b5a1042b23babda1161c683935f37a55"
+    },
+    "design/branding/assets/logos/svg/pactum-wordmark-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 3221,
+      "sha256": "0962b9632983802cbb65d10eab0911319a058dd653e3e2976fbf89bfe0b13d24"
+    },
+    "design/branding/assets/logos/svg/pactum-wordmark-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 3221,
+      "sha256": "e5d8c65f5805ea8f89fb39e39349345f9a3e57fdfaf2f8961a31c06089f7ca65"
+    },
+    "design/branding/assets/logos/svg/pactum-wordmark-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 3226,
+      "sha256": "eec59ce931f31f6f6d717f2d5949a52a03e912504a87551a79b8cd6d49120278"
+    },
+    "design/branding/assets/logos/svg/pactum-wordmark-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 3221,
+      "sha256": "972d0e8557cf6d0f281c09a8ceb90cbd3f878c806124440212f66b49fc2b0e3a"
+    },
+    "design/branding/assets/logos/svg/pactum-wordmark-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 3221,
+      "sha256": "972d0e8557cf6d0f281c09a8ceb90cbd3f878c806124440212f66b49fc2b0e3a"
+    },
+    "design/branding/examples/PactumLogo.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1176,
+      "sha256": "1892c7961f5aa437e55c8233b526a8c1f8531f8b808820c35be779ba98910115"
+    },
+    "design/branding/examples/PactumMark.tsx": {
+      "tipo": "arquivo",
+      "bytes": 4611,
+      "sha256": "67217f18c6b2f35b301232d77ee9cee7ab028d18dc57da95268f5bc909da7f05"
+    },
+    "design/branding/examples/motion.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1421,
+      "sha256": "6bd58ac2a1ab2a0bff031eaafdd02e5c0898dde76769d3d04e21155c3d2c3935"
+    },
+    "design/branding/examples/ui-fixture.json": {
+      "tipo": "arquivo",
+      "bytes": 678,
+      "sha256": "9ad2db508f65c48687cd8e3e39aaef38d54bb21b65100b3367084025a7e8f2d2"
+    },
+    "design/branding/preview.html": {
+      "tipo": "arquivo",
+      "bytes": 13706,
+      "sha256": "245696eda862c6fb521524a974ba920f58d3d3ba1a268ba09d061798e13e7374"
+    },
+    "design/branding/qa/VERIFICATION.md": {
+      "tipo": "arquivo",
+      "bytes": 2337,
+      "sha256": "f32092ec21487f0464cc80611fae7ba6bb61bc9c762e39801ed71af5daea33bb"
+    },
+    "design/branding/qa/browser-report.json": {
+      "tipo": "arquivo",
+      "bytes": 12068,
+      "sha256": "7631c67979d8df52ef6e8b4d07219b9158557d182f4e09834511c49282dd49fe"
+    },
+    "design/branding/qa/contrast-report.json": {
+      "tipo": "arquivo",
+      "bytes": 9743,
+      "sha256": "410d4aa6ad3e264f371c91590ca87cf6841f139b9f6745aca9c581d815bbcffb"
+    },
+    "design/branding/qa/preview-1440.png": {
+      "tipo": "arquivo",
+      "bytes": 288877,
+      "sha256": "cac78b594b910a1fc2c80cfcb65673290e98b94cfcc78c907e4d9f0939cb7f65"
+    },
+    "design/branding/qa/preview-360.png": {
+      "tipo": "arquivo",
+      "bytes": 259113,
+      "sha256": "019115579c5f67993241cb3682b612775edab0ff46dc45e6109b5df8abf4e730"
+    },
+    "design/branding/qa/structure-v1.1-report.json": {
+      "tipo": "arquivo",
+      "bytes": 840,
+      "sha256": "05a5086c7799fce5af274899dd15a76a1af2f2eff240e13bc79929e7c28dcfb6"
+    },
+    "design/branding/references/identidade-aprovada-v1.md": {
+      "tipo": "arquivo",
+      "bytes": 4398,
+      "sha256": "4dc6b723c0e6c7aff9b61610692b008ad859f690d2f70b16018afefa9d25940c"
+    },
+    "design/branding/references/logo-aprovado.png": {
+      "tipo": "arquivo",
+      "bytes": 1027602,
+      "sha256": "a999275bec9a039ec570c0a44a2da0c68b061a4cff3d1f3bb81f5f387ceed633"
+    },
+    "design/branding/references/variacoes-cor-aprovadas.png": {
+      "tipo": "arquivo",
+      "bytes": 1259508,
+      "sha256": "c19724084229303f956a81764814d2e9374fb0e926d6eac8cb4c7132bb5dae26"
+    },
+    "design/branding/references/variacoes-neutras-aprovadas.png": {
+      "tipo": "arquivo",
+      "bytes": 959447,
+      "sha256": "75c30e81c074be103621320f214e2aa3d92ccb9d4b667560137e6a62d7802848"
+    },
+    "design/branding/scripts/build_tokens.py": {
+      "tipo": "arquivo",
+      "bytes": 2979,
+      "sha256": "5332070353af3e88cb573419457e93786221f23458f53e12e236355009a4a1bc"
+    },
+    "design/branding/scripts/rebuild_logos.py": {
+      "tipo": "arquivo",
+      "bytes": 5890,
+      "sha256": "80a26b0f129361f8b388de2f3a6dbbf7489369b2d052a3be9ee146526ebd2a8c"
+    },
+    "design/branding/scripts/refresh_manifest.py": {
+      "tipo": "arquivo",
+      "bytes": 825,
+      "sha256": "57d8db6ba19493e9c14d10f94e8a5bf02f077cfa3e1c7963a4268f31de8c992c"
+    },
+    "design/branding/scripts/requirements-build.txt": {
+      "tipo": "arquivo",
+      "bytes": 36,
+      "sha256": "c28de7031bbe8ec05d349c315cc818069f80ddfa4f696bf21d942dbca2614cbc"
+    },
+    "design/branding/scripts/verify_package.py": {
+      "tipo": "arquivo",
+      "bytes": 3435,
+      "sha256": "17fdda4fefbf2934f2d4f21bd417bc21632db045f79106292301eb3d6b2268cd"
+    },
+    "design/branding/styles/pactum.css": {
+      "tipo": "arquivo",
+      "bytes": 5260,
+      "sha256": "87f98c88646abfd4083a7a3255c9d8bae7ff22c1f2013ade707475ec5d660eb1"
+    },
+    "design/branding/styles/tailwind-v4.theme.css": {
+      "tipo": "arquivo",
+      "bytes": 848,
+      "sha256": "a1e6f75bbeec4c10fb4f0eb23089ddc499f3774377588941ad847cc2c9b34bb0"
+    },
+    "design/branding/tokens/pactum.tokens.css": {
+      "tipo": "arquivo",
+      "bytes": 4319,
+      "sha256": "3a3b93fc469672bae130f755217bfbed27be88410a94d3613f2920d0c339d8aa"
+    },
+    "design/branding/tokens/pactum.tokens.json": {
+      "tipo": "arquivo",
+      "bytes": 4917,
+      "sha256": "43e13c3f1503b2af76f278a088ce569a5775fb2be636a62974811f6ea6344ff5"
+    },
+    "docs/README.md": {
+      "tipo": "arquivo",
+      "bytes": 1655,
+      "sha256": "f5d1534954f904f3691eaa59e68a58dee6911f00c6c51451fec098b90e648545"
+    },
+    "docs/agentes-e-guardas.md": {
+      "tipo": "arquivo",
+      "bytes": 6371,
+      "sha256": "1922a91bbe9a0c00f027af3cd922615cad4bc3648910f605724516906d9d4071"
+    },
+    "docs/arquitetura-agentica-v3.md": {
+      "tipo": "arquivo",
+      "bytes": 83767,
+      "sha256": "ff9dee0ba6836dab5d0758b65dd9ac58bc61e5080b114a692444ef2c3ae266c5"
+    },
+    "docs/branding-integracao.md": {
+      "tipo": "arquivo",
+      "bytes": 2036,
+      "sha256": "22df2cb2c0e7246fd99c6edf124733df2e8126b858538e32248169065701f823"
+    },
+    "docs/case-norte-compass.md": {
+      "tipo": "arquivo",
+      "bytes": 35716,
+      "sha256": "45a2ca10bd384829ffe06b25b25d086ecd0a8c16fd34b282547aa15c46e121a7"
+    },
+    "docs/decisoes-integracao-setup.md": {
+      "tipo": "arquivo",
+      "bytes": 2996,
+      "sha256": "e24fd67cd51c0d7156615732cb7f60c209bd51bd6efcb1f8df930a7f04202706"
+    },
+    "docs/desbloqueio-setup.md": {
+      "tipo": "arquivo",
+      "bytes": 8410,
+      "sha256": "77dce008f1b09cffeea13d356c11e70ada146bc55941e0b0a51f7001d1ff8156"
+    },
+    "docs/guias/guia-branding-v1.1.md": {
+      "tipo": "arquivo",
+      "bytes": 43464,
+      "sha256": "1d594c461fce3f94212fe1b7cd02f8b3c37421526205cc4e5b737328f38d1e53"
+    },
+    "docs/guias/guia-pacote-mvp-v3.md": {
+      "tipo": "arquivo",
+      "bytes": 45843,
+      "sha256": "9cc9fd4c5703a112fc159d62a8bed0717514d443fbc51e13dfe8dd5b72a354a5"
+    },
+    "docs/mapeamento-dados.md": {
+      "tipo": "arquivo",
+      "bytes": 3786,
+      "sha256": "ad727ea83f1382a453f0e7eda87fa4a1a5149306cf137d223ad3f6c537c72210"
+    },
+    "docs/operacao.md": {
+      "tipo": "arquivo",
+      "bytes": 5323,
+      "sha256": "629e557a390b7ebc212bc34f54800378e6b42c2bfafc6fc6417f0ecabea3e5c6"
+    },
+    "docs/roteiro-v2.md": {
+      "tipo": "arquivo",
+      "bytes": 57640,
+      "sha256": "afd2a5077dbf477a5bb7579580d9ed16e2998cd0ee6fa7d3f5e0433bf0c53180"
+    },
+    "docs/stack-v2.md": {
+      "tipo": "arquivo",
+      "bytes": 60165,
+      "sha256": "a185e67895bb808c99c4e535d965b03dd2425d0a1999a86f32e0691ddcdca155"
+    },
+    "docs/tese-v4.md": {
+      "tipo": "arquivo",
+      "bytes": 49081,
+      "sha256": "85d393e9a01698f5966008bdeda7bd82617f597819f91cfb28499e0e8674373c"
+    },
+    "ferramentas/agentes/agy.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1710,
+      "sha256": "dce4c1d64fb935ea8efb9b5fab19ac0ef987fede0ca02953c437f36a7e7963d9"
+    },
+    "ferramentas/agentes/agy_prova.mjs": {
+      "tipo": "arquivo",
+      "bytes": 3796,
+      "sha256": "22c38af9f1631425c23cc5588fc45152d6e84fd2585818028106b220cbde028d"
+    },
+    "ferramentas/agentes/agy_prova_hook.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1980,
+      "sha256": "83d18be6a8a2b9ec8018064e7533738af4f05945d8715b84985613f009088aa2"
+    },
+    "ferramentas/agentes/agy_prova_mcp.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2317,
+      "sha256": "8fc630a7a23478f1116c4c1a49fe599b6881eb0b457a22b5fac1f7003e15067d"
+    },
+    "ferramentas/agentes/codex.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1602,
+      "sha256": "bc35c6922a7cb40da2ff7c5299b0e52e368a415c842ffee46f8e3698e96f97c8"
+    },
+    "ferramentas/agentes/configurar.mjs": {
+      "tipo": "arquivo",
+      "bytes": 3049,
+      "sha256": "3455c5fc0005eb285b43585101679795b97b08571ce9b53db3061a1685d7ad66"
+    },
+    "ferramentas/agentes/contexto_isolado.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2665,
+      "sha256": "9056393634a92873d30224f3636c35c9fadfa066e32a470b4047cf903f1afc3b"
+    },
+    "ferramentas/agentes/executar.mjs": {
+      "tipo": "arquivo",
+      "bytes": 3903,
+      "sha256": "ef1525cabd122273337e24225bc7b4b787b7ca1600ac5085180976351fc4adaf"
+    },
+    "ferramentas/agentes/ferramentas_locais.mjs": {
+      "tipo": "arquivo",
+      "bytes": 697,
+      "sha256": "332be4e992340370c2210035d7720e4f9cd5177ff7e751874328e96f6a9b5353"
+    },
+    "ferramentas/agentes/fixtures/agy-leitura/agents/prova.md": {
+      "tipo": "arquivo",
+      "bytes": 368,
+      "sha256": "a0c9df0470e88cd053c731d57a47b445d5fe5ef1b78601ed9f34610cb3b73195"
+    },
+    "ferramentas/agentes/fixtures/agy-leitura/plugin.json": {
+      "tipo": "arquivo",
+      "bytes": 136,
+      "sha256": "4334b77e7a2debd7ff848910ad67385def5c667ae2606a41cf983b2b3893bcd8"
+    },
+    "ferramentas/agentes/integridade.mjs": {
+      "tipo": "arquivo",
+      "bytes": 4352,
+      "sha256": "9f49ebb9e6eab8d6e6cd1bb0c4e57d31f128d0c625bb51cecea2d7bb1261e042"
+    },
+    "ferramentas/agentes/isolamento.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1093,
+      "sha256": "5233dfcb7be485290a588d1a135d9491c041980d56475297acffbe713acaab65"
+    },
+    "ferramentas/agentes/mxc.mjs": {
+      "tipo": "arquivo",
+      "bytes": 3590,
+      "sha256": "3194e38ec1e2fce4c12d9b67eef40e854ae08898dbb6b152efa46cfdede76111"
+    },
+    "ferramentas/agentes/politica.mjs": {
+      "tipo": "arquivo",
+      "bytes": 8576,
+      "sha256": "2643269608d82ff38d9c9eb7ad8a972ff9e0dd50910539dc2470cd15887bb006"
+    },
+    "ferramentas/agentes/preparar_skills.mjs": {
+      "tipo": "arquivo",
+      "bytes": 4910,
+      "sha256": "39a0e7ca582cb9f6cce2e9808a89753c23013524c158dc709d97a36fe13065d2"
+    },
+    "ferramentas/agentes/resultado.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2042,
+      "sha256": "7766d037e3b263ef39b74412b784dfdd0783d11f6d46ad9149f41e0aa81346a7"
+    },
+    "ferramentas/agentes/sincronizar_skills.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2331,
+      "sha256": "caa9c0201c987387d36f493275ceefc909b20d815a9cb9ddb719e6f029b618bf"
+    },
+    "ferramentas/agentes/verificar.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2213,
+      "sha256": "0f7b576990e24c14ae2ec4a33f9750bc2807dc970d9ed35125056f80d0dbd981"
+    },
+    "ferramentas/agentes/wsl_isolado.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2866,
+      "sha256": "31055599d3a234ae2ef8f2adb0a0db0ccdfbff3648c30c9e0cc8b31da6f36c2d"
+    },
+    "ferramentas/agentes/wsl_runner.mjs": {
+      "tipo": "arquivo",
+      "bytes": 3025,
+      "sha256": "03ad58467a02afa3d3bd98ef6fdce1ab7862461eed5fa4a0a5d439a10e8e4684"
+    },
+    "ferramentas/guardas/baseline.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1160,
+      "sha256": "adcd7eccb2a74d17dacd83595e146839bf5554c58557e6ced25c274868dcc983"
+    },
+    "ferramentas/guardas/inicio.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1293,
+      "sha256": "dead12313ca63a2b5735418c8c516c196b1f514c52cccfeaceefd0cea898e642"
+    },
+    "ferramentas/guardas/politica-hook.mjs": {
+      "tipo": "arquivo",
+      "bytes": 4080,
+      "sha256": "3adc438388d471437f8464f46ec1473a9a72b2528b244a0fa6623d3185a445ce"
+    },
+    "ferramentas/guardas/pre.mjs": {
+      "tipo": "arquivo",
+      "bytes": 759,
+      "sha256": "3e2c4f6a9a4b2b8dda07a06db2f3e64f392a7de27635fd5e5321d1557b3c792f"
+    },
+    "ferramentas/guardas/registrar.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1047,
+      "sha256": "907b15dbcf9856d18aa61f28303f77480aa72ca06d7f08fea6be13e7c58e2fb9"
+    },
+    "ferramentas/lib/arquivos.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2621,
+      "sha256": "421cdb04e4675871432f79632bd3319259721b0ef2861ddb27d4cf1af31f4556"
+    },
+    "ferramentas/lib/processos.mjs": {
+      "tipo": "arquivo",
+      "bytes": 3256,
+      "sha256": "1d443dc0202ed783052df9901ee5c006663a1e81054838d19bbcdac28e9b8e23"
+    },
+    "ferramentas/setup/agy.ps1": {
+      "tipo": "arquivo",
+      "bytes": 1021,
+      "sha256": "d798ba686d799e45bfa809863a6c6c4b796ed7c4b976898890abe53f5b397161"
+    },
+    "ferramentas/setup/baixar_ferramentas.mjs": {
+      "tipo": "arquivo",
+      "bytes": 3815,
+      "sha256": "71d4b0097fceb1cddbdbe09a472f28cbd9ad026d8276805307ab0807739dc91f"
+    },
+    "ferramentas/setup/baixar_node_linux.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2737,
+      "sha256": "8b666d498a6272cf169d3dc1110f4906125df82288a41ac85e54edd8199618d7"
+    },
+    "ferramentas/setup/homologar_agy_autenticado.mjs": {
+      "tipo": "arquivo",
+      "bytes": 7106,
+      "sha256": "a5b07883d270a120a7565f27f067afc27b52bafe8860e8eb410d28c99eaaf775"
+    },
+    "ferramentas/setup/homologar_codex_mxc.mjs": {
+      "tipo": "arquivo",
+      "bytes": 3865,
+      "sha256": "ff148752f9c7fefaab8ed13d40c0e04784d552c4c2c5c02d56ff8e5f8d0c9383"
+    },
+    "ferramentas/setup/inspecionar_agy.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1355,
+      "sha256": "01b64744496005a27145277d9921ac17d043d211c850dad868c7fc6d2010e0d8"
+    },
+    "ferramentas/setup/npm.ps1": {
+      "tipo": "arquivo",
+      "bytes": 1755,
+      "sha256": "dee230605129615f293be00f44819daf668f68c82f7f170356d16fe537222f84"
+    },
+    "ferramentas/setup/preparar.ps1": {
+      "tipo": "arquivo",
+      "bytes": 2515,
+      "sha256": "c376fd9d9bf7082081a5d594e62f968aee650e681b08113b84110f5d3e387b79"
+    },
+    "ferramentas/setup/preparar_prova_agy.mjs": {
+      "tipo": "arquivo",
+      "bytes": 3590,
+      "sha256": "c31c95c5c3006099bf3e349b5a6438b324f8d15db0330bb71e8270b70316f6b3"
+    },
+    "ferramentas/setup/registrar_ferramentas_locais.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1044,
+      "sha256": "ea262f60526901432c3ac907d55eecad0f288855db8d61fa3bcb712154d8c41e"
+    },
+    "ferramentas/setup/reproduzir_chamada_agy.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2699,
+      "sha256": "1e56428768b80553943f17e0a34034a5cef0d7fb936f8b44f25e66047084724e"
+    },
+    "ferramentas/setup/sondar_wsl.mjs": {
+      "tipo": "arquivo",
+      "bytes": 994,
+      "sha256": "d9b2734a191a78273a61e39ab4494038ebac6c20450eeae8335e90976aefa24e"
+    },
+    "ferramentas/setup/testar_isolamento_mxc.mjs": {
+      "tipo": "arquivo",
+      "bytes": 5801,
+      "sha256": "a9b1700dc220d76788fd37750370a821700740d02303727c7681e5083ca08cb8"
+    },
+    "ferramentas/setup/testar_isolamento_real.mjs": {
+      "tipo": "arquivo",
+      "bytes": 5016,
+      "sha256": "f1d5788c2001c149c7b2181264ad4eb7eef31e40cd32e31c594c213f453f737c"
+    },
+    "ferramentas/setup/testar_politica_agy.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2289,
+      "sha256": "7f66198d7b5f17861b76b3fcc8bcefaf2e20b43e15a27422ba8088286a564130"
+    },
+    "ferramentas/setup/verificar_sessoes.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1832,
+      "sha256": "3ff698716f980d89d42b915f258cffba301f5ee0d6cb838de5df983c587118fe"
+    },
+    "orquestracao/estado-setup.json": {
+      "tipo": "arquivo",
+      "bytes": 1464,
+      "sha256": "d8a7bb2adbb9ef155e03e543f825d16905e5a7255fb41d4837be51baafadce70"
+    },
+    "orquestracao/insumos.json": {
+      "tipo": "arquivo",
+      "bytes": 1742,
+      "sha256": "c2c86d94eaddd5179ad3a6c714f8db8467fcadf2007b582d2f01ce1c1833e522"
+    },
+    "orquestracao/perfis/batedor.json": {
+      "tipo": "arquivo",
+      "bytes": 848,
+      "sha256": "15e9cd0f4e4d4f850c03335d707ec15502b3e2c0c45b36996458d5140a21c04b"
+    },
+    "orquestracao/perfis/dominio.json": {
+      "tipo": "arquivo",
+      "bytes": 1153,
+      "sha256": "a9382930143111fbc3f5685c643ff2aac9c4b3f76335f4ed54f0f98ef2bb0dec"
+    },
+    "orquestracao/perfis/juiz-gemini.json": {
+      "tipo": "arquivo",
+      "bytes": 863,
+      "sha256": "37176578a5c2ab70b9bcb473f557b4594076ef01e932cac28f46546e6994ec44"
+    },
+    "orquestracao/perfis/juiz-openai.json": {
+      "tipo": "arquivo",
+      "bytes": 843,
+      "sha256": "8d1bfeddae5dd7b0783cb391f7e7cf48c7868a20005ee26b3a1a5f2b4630be2e"
+    },
+    "orquestracao/perfis/oraculo.json": {
+      "tipo": "arquivo",
+      "bytes": 1060,
+      "sha256": "f05feb1e3236d7bb189ec2f1299b6d90ae32c9303d198d06887a5a653b685d2b"
+    },
+    "orquestracao/perfis/revisor-openai.json": {
+      "tipo": "arquivo",
+      "bytes": 896,
+      "sha256": "9d79a81f1d9a1095cee09a786b056a6b76529d4c9a780b13c12e9a6e68c46daa"
+    },
+    "orquestracao/perfis/usabilidade.json": {
+      "tipo": "arquivo",
+      "bytes": 1034,
+      "sha256": "d2c259793da7f47725bdaf498755d4b28d527281fb7d748d18568287009254bd"
+    },
+    "orquestracao/preparacao-skills/README.md": {
+      "tipo": "arquivo",
+      "bytes": 2549,
+      "sha256": "41563ba30154fa8d185e41fbe9bc2cfa1b8107b127dc9b5b45e8104df8d785ba"
+    },
+    "orquestracao/preparacao-skills/apple-design/REVISAO.json": {
+      "tipo": "arquivo",
+      "bytes": 244077,
+      "sha256": "debb8dc613b1a3b0e1e015954ab04ebaa31406334142f22b920b0828c5571ec7"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/.cursorrules": {
+      "tipo": "arquivo",
+      "bytes": 2119,
+      "sha256": "e03cc094faee34de95c19566cd567ce9fe9c599685303da062dd229e28ea32d7"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/.github/FUNDING.yml": {
+      "tipo": "arquivo",
+      "bytes": 15,
+      "sha256": "6d2420f30900289d99e345b3ba4a96e9448e35a2e42f67084e4ebf9ec87c9659"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/.gitignore": {
+      "tipo": "arquivo",
+      "bytes": 39,
+      "sha256": "d807ff48d1f547f172c17203c8f6afe8647be04fe5565b54f45e11d0cf8bcbb9"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/AGENTS.md": {
+      "tipo": "arquivo",
+      "bytes": 7093,
+      "sha256": "3f2e7419ddfffd66a41a8049181bfdafa01e3cd33f495d1ca8e84bfda0c51e60"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/GEMINI.md": {
+      "tipo": "arquivo",
+      "bytes": 2119,
+      "sha256": "e03cc094faee34de95c19566cd567ce9fe9c599685303da062dd229e28ea32d7"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/LICENSE": {
+      "tipo": "arquivo",
+      "bytes": 1066,
+      "sha256": "6c57f1c4a59df247a04182c9d95a45d8e040cf6995b44f1eb51d92a02ca47365"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/README.md": {
+      "tipo": "arquivo",
+      "bytes": 11209,
+      "sha256": "90cd728caa717524ed64fbc8f05408c0a76cb3e52b6098939d0fcf94bdc78fdc"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 28932,
+      "sha256": "56effc258a51b7c8dfefd2813822e886cdc1a80b0509a87f11c3483ef14f14e8"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/code-audit.md": {
+      "tipo": "arquivo",
+      "bytes": 12339,
+      "sha256": "9880d2a9af5444f44b310f4d4a8f202ddacbbcd6e150ae8c83ef33f3db9deb71"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/cross-platform.md": {
+      "tipo": "arquivo",
+      "bytes": 3079,
+      "sha256": "65b47876fd3320726efc80c75b3e07dc1ee2c7291573f0b047cdd3b1eebc17ed"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/heritage.md": {
+      "tipo": "arquivo",
+      "bytes": 16581,
+      "sha256": "29c86ad782670557977a49ed3847df7231115dcc72b61c648a1c8da36bd713f7"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/accessibility.md": {
+      "tipo": "arquivo",
+      "bytes": 17044,
+      "sha256": "358960a892acd1164416af85c09aa8b95d1a995f0eea98d1e9d10a9da9df47e8"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/action-sheets.md": {
+      "tipo": "arquivo",
+      "bytes": 3496,
+      "sha256": "6392f22a8a1b60811d8d123a5ce6f1e0f22a353a94c33a75a1de024b2e138f34"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/activity-views.md": {
+      "tipo": "arquivo",
+      "bytes": 6596,
+      "sha256": "68bcb7eb0cfe225e27ad1e9aa2d288c7c28bd9c3c5f769cb32930dd770069cc8"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/airplay.md": {
+      "tipo": "arquivo",
+      "bytes": 7052,
+      "sha256": "4be53d968269709fc77ce6989479cfe22176b50ea5d2924611694797c3ec4fbb"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/alerts.md": {
+      "tipo": "arquivo",
+      "bytes": 9693,
+      "sha256": "596b06862a5519b605d58aee575495ae3f19112ae425ff6a898a991bec402326"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/app-clips.md": {
+      "tipo": "arquivo",
+      "bytes": 30749,
+      "sha256": "ec76038c8d7074a25f081cd18a27f158b6fdea936f2c5fa163516436fe419660"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/app-icons.md": {
+      "tipo": "arquivo",
+      "bytes": 13519,
+      "sha256": "ed874f36ab4e7078d5bfd6bd84e5f1bf57d03e44c44926b25715acf0023f0607"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/app-shortcuts.md": {
+      "tipo": "arquivo",
+      "bytes": 9012,
+      "sha256": "7108cb538fa9035dcd4e264c5509e01b762cc61a03f10be5744e520d54291f7f"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/apple-in-app-purchase.md": {
+      "tipo": "arquivo",
+      "bytes": 19494,
+      "sha256": "aac191290cbbf82d90dbe0a6116c3349db2627345a7bf6afdd1325e5a5a348aa"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/apple-pay.md": {
+      "tipo": "arquivo",
+      "bytes": 31633,
+      "sha256": "5892171e543ca791e49c6472a6cd082db5f700961fd7bbbf60dc093bb60c3ea8"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/apple-pencil-and-scribble.md": {
+      "tipo": "arquivo",
+      "bytes": 13856,
+      "sha256": "4190258208dd4c7c636d99f173641c13075bef0199eeb1157b2a5df1064d48b7"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/augmented-reality.md": {
+      "tipo": "arquivo",
+      "bytes": 22653,
+      "sha256": "f657105682e0cb67da8148cee84f058c419dcf433738fc8c8ac0afe61abc1bba"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/boxes.md": {
+      "tipo": "arquivo",
+      "bytes": 1812,
+      "sha256": "86aba58cc48a810665c8c652d3388878b6fc517d9ccea97a07f3feb41fe36ec2"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/branding.md": {
+      "tipo": "arquivo",
+      "bytes": 4499,
+      "sha256": "755f3e0ab2d1d5dbc9c5c6ad9347658d70ccadf5d37cd97be085c6e8f3c29d12"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/buttons.md": {
+      "tipo": "arquivo",
+      "bytes": 13196,
+      "sha256": "c1123cba00d693052d692fd6db3d9aeb0530b3cb90205010391877d4dd4a16a2"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/charting-data.md": {
+      "tipo": "arquivo",
+      "bytes": 7208,
+      "sha256": "516d11509c901b8f27d628a06f14872547531e59d42736468877742e93054976"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/charts.md": {
+      "tipo": "arquivo",
+      "bytes": 19534,
+      "sha256": "aa35ab7c113ad84325d02b8819ff1d56f523c0a79118faf89c0a0477013d6393"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/collaboration-and-sharing.md": {
+      "tipo": "arquivo",
+      "bytes": 6279,
+      "sha256": "0fbf452d017b7644aa7bfd383c598d17f54d120ec8f00750d500db3bf88f2eaf"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/collections.md": {
+      "tipo": "arquivo",
+      "bytes": 2186,
+      "sha256": "48d48e45c4887ac9b3708ebc121622c3b77582187498048fd5e2b7783674cee9"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/color-wells.md": {
+      "tipo": "arquivo",
+      "bytes": 1425,
+      "sha256": "a755f786b4ef3aa64e6b8d959d4cb30c47c5240228918d31a6ef6917963d5a9b"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/color.md": {
+      "tipo": "arquivo",
+      "bytes": 27304,
+      "sha256": "6ad99f66a2836487580a7d1857e82a70f8c532095c750766e3909fe969da6417"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/column-views.md": {
+      "tipo": "arquivo",
+      "bytes": 2077,
+      "sha256": "5dfc26f02713fc653c96aecbb0a391985b7f06abb97a6326a4e7824762c623c6"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/combo-boxes.md": {
+      "tipo": "arquivo",
+      "bytes": 1524,
+      "sha256": "dcc8fdd1fced9787abd1fedec6d7f7a897e980d6bc2aaa20ac1c1d853d158d86"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/context-menus.md": {
+      "tipo": "arquivo",
+      "bytes": 7802,
+      "sha256": "8b664df2431cfc8e22c4a76af69858b04dacf819544c258d829d6c7f65278123"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/controls.md": {
+      "tipo": "arquivo",
+      "bytes": 6861,
+      "sha256": "b5f6680744cde0f316356a00b57c67c58e86a11fa199c6421ebc694a9c2f84ca"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/dark-mode.md": {
+      "tipo": "arquivo",
+      "bytes": 7891,
+      "sha256": "4bced5888c10557a4f7645c57ce9ac1125db7872859a7565ede696c48d783675"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/design-principles.md": {
+      "tipo": "arquivo",
+      "bytes": 9420,
+      "sha256": "92106fd83fc15ac2b56b568ced1b36ae72060230d925cd76160f7d143e9aa004"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/designing-for-games.md": {
+      "tipo": "arquivo",
+      "bytes": 12529,
+      "sha256": "7634cf490c32c4242935ce1167fc67119506ce7634a31b0d56416f5e1b5dbee0"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/designing-for-ios.md": {
+      "tipo": "arquivo",
+      "bytes": 3320,
+      "sha256": "3fa9e7d98de8ed00058e65cff0d49b646b1825093d137d20853799403be937e8"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/designing-for-ipados.md": {
+      "tipo": "arquivo",
+      "bytes": 2924,
+      "sha256": "22081179f6c6049ef459c5dc536329555209e954b2e9644874540598fb17e909"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/designing-for-iphone-duo.md": {
+      "tipo": "arquivo",
+      "bytes": 17834,
+      "sha256": "62062c2b947dca76bacacd165caba877f5db330ee8d8422c44079df6328ae69e"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/designing-for-macos.md": {
+      "tipo": "arquivo",
+      "bytes": 2989,
+      "sha256": "7349eaae524ce6326267a9910f515066cf35720ef7f6d61f82a4ff5a573e2e95"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/disclosure-controls.md": {
+      "tipo": "arquivo",
+      "bytes": 3308,
+      "sha256": "dda30f8e20e548ef7a67ef580fe8d4a18f477a570fbc1ae450aee75b6c820622"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/dock-menus.md": {
+      "tipo": "arquivo",
+      "bytes": 1871,
+      "sha256": "55af2a8a044d45abbdc75441b4f01496bbbce6dcecc82aff267c6d1e92900d2a"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/drag-and-drop.md": {
+      "tipo": "arquivo",
+      "bytes": 13998,
+      "sha256": "b77b6e8c57f8ecb8d20798b619e0ca46be14e4b117b175fa6c09e2ab382273c7"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/edit-menus.md": {
+      "tipo": "arquivo",
+      "bytes": 6115,
+      "sha256": "0ce8e29729946c252e5732c8fbaa0876969cbbc0189df0534618e6cc0108d70d"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/entering-data.md": {
+      "tipo": "arquivo",
+      "bytes": 4698,
+      "sha256": "3a5cd88e73f56b1211ff0e7ba8dd44f7e8e12a9e55fb1f766c4959929f722954"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/feedback.md": {
+      "tipo": "arquivo",
+      "bytes": 3600,
+      "sha256": "95ea1a5ac5e7d6e8a411071cfa4d633e23fb7b4b47b52a55d26e8e00abe92933"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/file-management.md": {
+      "tipo": "arquivo",
+      "bytes": 11340,
+      "sha256": "b0b40ef7d2bb977cf10b4eb99740d9701f671c8d4e7fefb3c57f7aafa5b7b31b"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/focus-and-selection.md": {
+      "tipo": "arquivo",
+      "bytes": 8303,
+      "sha256": "502f21df3ba42fae7ee8dd785a801d570773693a7efc3c6babb30fb56dac6d5c"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/game-controls.md": {
+      "tipo": "arquivo",
+      "bytes": 11249,
+      "sha256": "ee5561840196b699df13f92a8c38526b8d0dfe2a8ff209ed22d46c1df3728d10"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/gauges.md": {
+      "tipo": "arquivo",
+      "bytes": 3821,
+      "sha256": "6de299e5299a0f629d4442457de59a13bc893ada4cf7fa1fc9449f6f3b1d17c4"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/generative-ai.md": {
+      "tipo": "arquivo",
+      "bytes": 17391,
+      "sha256": "22b3dae86797627067fdfd5a0d17c957fda9eeccdada454a6cfd460a7899adb7"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/gestures.md": {
+      "tipo": "arquivo",
+      "bytes": 7760,
+      "sha256": "691ede486e3d2bc683482d78538ba6f37a11bffb3aa114e8423d3a4b2686849f"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/going-full-screen.md": {
+      "tipo": "arquivo",
+      "bytes": 6735,
+      "sha256": "17cf3a009bbc713d7c16ab7befe25d51d8b83abe13ba972d65de6e07c412e020"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/gyro-and-accelerometer.md": {
+      "tipo": "arquivo",
+      "bytes": 1690,
+      "sha256": "a83754b24b370388cf29e4451ee4e34b65981f215b44ce805aae397b3cf9b208"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/home-screen-quick-actions.md": {
+      "tipo": "arquivo",
+      "bytes": 3281,
+      "sha256": "452bbb7ddd6902a73b7d16c784eea0b5d5874e9110919b88e7f7d5761181989d"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/icloud.md": {
+      "tipo": "arquivo",
+      "bytes": 4822,
+      "sha256": "9ce1c33decc60aba4e15e5bac9dbdb69f88a384d34062ce66c0b49957f2c095c"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/icons.md": {
+      "tipo": "arquivo",
+      "bytes": 14685,
+      "sha256": "624fc00f292a9a65c109e619f6e01d57169d809c55b7ef6fa6a4e4832d3546f6"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/image-views.md": {
+      "tipo": "arquivo",
+      "bytes": 2887,
+      "sha256": "e96c59b5a5d9327d94201aac13dd8e60c9d3baddca62262d3003fe1ae706bb46"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/image-wells.md": {
+      "tipo": "arquivo",
+      "bytes": 1084,
+      "sha256": "58a292e48ef5331ff41f2511d28e3eadc40695a5262288acd2adbf8b80730538"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/images.md": {
+      "tipo": "arquivo",
+      "bytes": 3829,
+      "sha256": "edfa528e14fa70365eef2149fc0cf4a0b1e89f7eee54c63fae68ca555545adad"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/inclusion.md": {
+      "tipo": "arquivo",
+      "bytes": 15133,
+      "sha256": "3d0480c02efc29cf432670a32e5264cd0091794ff6bfdf512b4f2173f68ad58e"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/keyboards.md": {
+      "tipo": "arquivo",
+      "bytes": 16989,
+      "sha256": "e68d62122ced1c5532c9e2d89e0519023926b23e49f68b1f24367da9da8c2047"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/labels.md": {
+      "tipo": "arquivo",
+      "bytes": 4088,
+      "sha256": "41d56214c14e2ec97b44434332e77e68444edcf91a8d5564604be4a42a808255"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/launching.md": {
+      "tipo": "arquivo",
+      "bytes": 4141,
+      "sha256": "0dd56cdb1d16b16c432c069b765742c461cc6887420b30b3d5ada19bbccc305c"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/layout.md": {
+      "tipo": "arquivo",
+      "bytes": 13510,
+      "sha256": "45b028d988d3e48495851ea41e26af2d5daf1e6f9efcf4467a62e928ee806a45"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/liquid-glass.md": {
+      "tipo": "arquivo",
+      "bytes": 14283,
+      "sha256": "61d05ea762439960f06dda157e1ca101b4ee59aa8ef0dcc3d2dbaeb89d4d59b7"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/lists-and-tables.md": {
+      "tipo": "arquivo",
+      "bytes": 6911,
+      "sha256": "d5ef34413e99ddfdd336d297a9d50457e87895c68c370a575db0b96eba585380"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/live-activities.md": {
+      "tipo": "arquivo",
+      "bytes": 27010,
+      "sha256": "eb43e093a69b2df26a3d90eb453e56cc6855da05a816b2618040296a03d8e783"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/live-viewing-apps.md": {
+      "tipo": "arquivo",
+      "bytes": 6614,
+      "sha256": "4c6615f181905ed4f997f4603ee65d9d8ac2ba415efa3018d3d1b1adacdd0360"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/loading.md": {
+      "tipo": "arquivo",
+      "bytes": 3514,
+      "sha256": "0f74660a15fbd462c40eb8e2c7c89ba5efbcb20a91003c15b98ad3df7f0d93bf"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/machine-learning.md": {
+      "tipo": "arquivo",
+      "bytes": 38242,
+      "sha256": "84a33434c0563cdf82ae004379013c73a1c008f2983e3b358f03717aab3d0668"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/managing-accounts.md": {
+      "tipo": "arquivo",
+      "bytes": 7350,
+      "sha256": "6c3f18f757ace9baa72eb519af339a66af83462f856a6937a48adc7fb5b087ff"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/managing-notifications.md": {
+      "tipo": "arquivo",
+      "bytes": 6853,
+      "sha256": "e603cf8b4acb64236fc81a8037f3d8194b7ae0f7b510633d94e17eecc5b9bcb5"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/maps.md": {
+      "tipo": "arquivo",
+      "bytes": 15729,
+      "sha256": "1979762fa52f01bff89c6051675d08de6bd1e527936233bc2494740e66639b8a"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/materials.md": {
+      "tipo": "arquivo",
+      "bytes": 10288,
+      "sha256": "713eab7141019cb8342a8c87246e909848f5cd203d0917053fbe172e932717a1"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/menus.md": {
+      "tipo": "arquivo",
+      "bytes": 13174,
+      "sha256": "0019420ce6a39949e2019faa5cafbd8ada54aefae9566736247241e32e9d6309"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/modality.md": {
+      "tipo": "arquivo",
+      "bytes": 5613,
+      "sha256": "12a935f47543755f7173692c7a10db246a69b478dffd5c24c7c8740d06b8247d"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/motion.md": {
+      "tipo": "arquivo",
+      "bytes": 4652,
+      "sha256": "8eec582bb4e8dcad7cd7af290c8907bb4aa68eb41678c9723dd0a0da36c6bb62"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/multitasking.md": {
+      "tipo": "arquivo",
+      "bytes": 5963,
+      "sha256": "e157230e132c5d6af2d55c8479a9e3953943a1cf7f66c44b627de2eaeeb51f99"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/nfc.md": {
+      "tipo": "arquivo",
+      "bytes": 2984,
+      "sha256": "7ffdc3cf5bbb870e1d3089eb5aeffe5625b080f35683633809ff0562ced1f1f9"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/notifications.md": {
+      "tipo": "arquivo",
+      "bytes": 10470,
+      "sha256": "d9f3ab076f89e42d11803e242d99422bdacfafa6c9179ba54f96a8284389628c"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/offering-help.md": {
+      "tipo": "arquivo",
+      "bytes": 6941,
+      "sha256": "f780688788a77e0aa7f9310691e6e7064d076e5c3e9e6577a7bae3abd33e1c37"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/onboarding.md": {
+      "tipo": "arquivo",
+      "bytes": 5225,
+      "sha256": "0fe52d5db320ee0b6460be3be8cb9429a55575b02095051dd7bf11f7f3edc3ad"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/outline-views.md": {
+      "tipo": "arquivo",
+      "bytes": 4362,
+      "sha256": "268e9ba17040314653db846675f3b40e9826297faa6f1554a5140a8289366440"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/page-controls.md": {
+      "tipo": "arquivo",
+      "bytes": 6627,
+      "sha256": "eed816cd71f21f5cd73534396af89404b8297b8d7e26606f988fa514c04bf028"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/panels.md": {
+      "tipo": "arquivo",
+      "bytes": 5692,
+      "sha256": "21568d2a5f03d7273ce70eb053d4b7520c751e0a75cb6cb31ec3aae6367c99bb"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/path-controls.md": {
+      "tipo": "arquivo",
+      "bytes": 1737,
+      "sha256": "43a2bed4220e6dc9ce61795e60bb4a8108d33e7b5efae1221caba993354df91c"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/pickers.md": {
+      "tipo": "arquivo",
+      "bytes": 4878,
+      "sha256": "2cb1690168b1e4e26ed6579cdd060b698d246957c5726032ac94dbccf1dfc4a4"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/playing-audio.md": {
+      "tipo": "arquivo",
+      "bytes": 8962,
+      "sha256": "0c671faa6fe77221d1dffc5437e93eba28c8621a56ff230f99228da299d8db13"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/playing-haptics.md": {
+      "tipo": "arquivo",
+      "bytes": 8892,
+      "sha256": "1ea9b09381254623535237e0bcb4abe1bf16f6d325b1c5a3bcb36dfee85180ab"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/playing-video.md": {
+      "tipo": "arquivo",
+      "bytes": 9802,
+      "sha256": "f0580f5ac0a48373a6cc6a6104a273e2a25c3094197f999fd9200ceab933c399"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/pointing-devices.md": {
+      "tipo": "arquivo",
+      "bytes": 20651,
+      "sha256": "f6ef7fad9fc1c4b5154803bd181ea88d31ef191f143161f7cf1d106bcf7cccae"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/pop-up-buttons.md": {
+      "tipo": "arquivo",
+      "bytes": 2771,
+      "sha256": "770f424d98609aa63816541f8b8d810b9cf1054db3b6832e0e2a96d85f9593a6"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/popovers.md": {
+      "tipo": "arquivo",
+      "bytes": 4579,
+      "sha256": "55566647f3555fa0604074d93c448006e52cef5822c9002f3a7432329f27f825"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/printing.md": {
+      "tipo": "arquivo",
+      "bytes": 3389,
+      "sha256": "7c8c2e7f27d3ba03a8cc09608d25c60812b358b5e7f679ccd46363324c319d61"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/privacy.md": {
+      "tipo": "arquivo",
+      "bytes": 15302,
+      "sha256": "94381926f74ff9d4b12c80acc2e56ad0e5cedab32943ba52ae45a3d29b205ee5"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/progress-indicators.md": {
+      "tipo": "arquivo",
+      "bytes": 6677,
+      "sha256": "e225236309a41bda746d3fd048395d41b70b390a46bc83069fb3a2c3e2ac6ca5"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/pull-down-buttons.md": {
+      "tipo": "arquivo",
+      "bytes": 4284,
+      "sha256": "6b7afb90a15577cc3c2711ed9cf05b32802a575f21a234591be898ea602088cd"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/rating-indicators.md": {
+      "tipo": "arquivo",
+      "bytes": 1239,
+      "sha256": "9b18bc783316479b42934b717cfd558701734665679e8fde39d1fd957df8e2f4"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/ratings-and-reviews.md": {
+      "tipo": "arquivo",
+      "bytes": 3451,
+      "sha256": "0ea68b26f5b2b09493cad37781bda3d4a8bc61dba0c99999b5334c1f9c716423"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/right-to-left.md": {
+      "tipo": "arquivo",
+      "bytes": 9856,
+      "sha256": "bde37d1a79cfb17aa75390b5f3407b4bb265985eb48b292ba5283d07cd4ae9c0"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/scroll-views.md": {
+      "tipo": "arquivo",
+      "bytes": 7426,
+      "sha256": "2e5f0ba871c2afdc4bc11e781ad913aa848e45e21209f89c400191b4fdc1389e"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/search-fields.md": {
+      "tipo": "arquivo",
+      "bytes": 11576,
+      "sha256": "a64a7d956e53fd8ad7a0880e8eb0dfd9ec0094c2b6b0742d03645d74a282ee3d"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/searching.md": {
+      "tipo": "arquivo",
+      "bytes": 5050,
+      "sha256": "7602faf8ca8f8c851c03ff9e8cfaaa4067a30b921dde21de625f1b7f65b9404d"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/segmented-controls.md": {
+      "tipo": "arquivo",
+      "bytes": 5437,
+      "sha256": "8a165f456e6803da4ce6c2575a466d903361f0f38d8ebb79b20426ce676e07c2"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/settings.md": {
+      "tipo": "arquivo",
+      "bytes": 6808,
+      "sha256": "b9dd7137c9feb3105cf010195b132786034d44a6b6027ac1068db6ed520439c3"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/sf-symbols.md": {
+      "tipo": "arquivo",
+      "bytes": 20736,
+      "sha256": "e18ce5da6790aeee5a14d542f768735e7dcc0ef008f50305537d63c2ce58bc8b"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/sheets.md": {
+      "tipo": "arquivo",
+      "bytes": 9046,
+      "sha256": "478b5aa57829ed148ba9876b6b92def08dbef88dc4c05e52e493297df37fee20"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/sidebars.md": {
+      "tipo": "arquivo",
+      "bytes": 7220,
+      "sha256": "67f10910cf4430ae9ff216c60e4d19cf03ab93affae9f5f6dcd9b861434a1582"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/sign-in-with-apple.md": {
+      "tipo": "arquivo",
+      "bytes": 18361,
+      "sha256": "0a70e80d407017d631033f48193b4189d12d6f545658c626a297102cdd59c475"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/siri.md": {
+      "tipo": "arquivo",
+      "bytes": 13708,
+      "sha256": "b3322a585bbf2336f93a3fdb390ce0bd20ee8616dfe336cea52b8dace82031a0"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/sliders.md": {
+      "tipo": "arquivo",
+      "bytes": 4953,
+      "sha256": "846cb74afdd569ffa7fb06716bd8b8dd47cfd38ca4227e74331f77e99b5f92ae"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/snippets.md": {
+      "tipo": "arquivo",
+      "bytes": 4161,
+      "sha256": "1de903847513657a2bc2c5d4f55e6059be39a5f1778b6dce788fbbf1d50c885c"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/split-views.md": {
+      "tipo": "arquivo",
+      "bytes": 5175,
+      "sha256": "0bcb8614521aedfb4acce8301e51bb855748dcdeb145eb7890f9da4ac6b6d3d7"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/status-bars.md": {
+      "tipo": "arquivo",
+      "bytes": 1936,
+      "sha256": "d5bf751ee7b27e134f8970e9530924692a15e66cd05aa1ec21904afc29615b06"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/steppers.md": {
+      "tipo": "arquivo",
+      "bytes": 1604,
+      "sha256": "0fca3965ccd57c862a9144bb9016ecba658b7adc866b157a530a258a52afbe33"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/tab-bars.md": {
+      "tipo": "arquivo",
+      "bytes": 7172,
+      "sha256": "a7bbe3cb627006a5747df961e3f840b7cac5ead81f584fc99771a1f03a7a74d5"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/tab-views.md": {
+      "tipo": "arquivo",
+      "bytes": 3153,
+      "sha256": "ddc05a426c409b53ea87462e9e30521427fd948f65c265ba78358efee2d3cb41"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/text-fields.md": {
+      "tipo": "arquivo",
+      "bytes": 5280,
+      "sha256": "0fcbc4a56192f1d4df5fd850f6b48cbc3e726589010562df255b7edd940b9c5c"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/text-views.md": {
+      "tipo": "arquivo",
+      "bytes": 2471,
+      "sha256": "9a283683b25ea5fc0703a311c6d650cb8253337ab7fbacb1ef3cd9d152c95e47"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/the-menu-bar.md": {
+      "tipo": "arquivo",
+      "bytes": 27291,
+      "sha256": "262c3424fab946b0ae6e7fb2d3101b9af1e79b16144b99375e48d923af8e1bc0"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/toggles.md": {
+      "tipo": "arquivo",
+      "bytes": 8629,
+      "sha256": "f44ea298fffb3a68c0fa234be70d66bcfaee6aa1dc1b6c8d61c179818099c33b"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/token-fields.md": {
+      "tipo": "arquivo",
+      "bytes": 2230,
+      "sha256": "a62b10980a16326f9fc2ef2e265ed3802bfb09fc2ad3ca73425a5f46c9f2f06b"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/toolbars.md": {
+      "tipo": "arquivo",
+      "bytes": 12411,
+      "sha256": "836ada706164be2c4b063218210789040513d30f456ad062b70fc164a407cd1e"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/typography.md": {
+      "tipo": "arquivo",
+      "bytes": 30481,
+      "sha256": "9e91d330a5597802bdad751e8da006bf2aba2aee9537df0879f5fe6e82ac9bef"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/undo-and-redo.md": {
+      "tipo": "arquivo",
+      "bytes": 4072,
+      "sha256": "e253a5764811dd9b76be3ab2dc14a66d4bc28f8f03839fc54da42ed6b72e43ed"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/virtual-keyboards.md": {
+      "tipo": "arquivo",
+      "bytes": 8571,
+      "sha256": "6f5bb81c995264f685386aecfb7e1e8164071036d120058c272e4944ee5ac41f"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/voiceover.md": {
+      "tipo": "arquivo",
+      "bytes": 5745,
+      "sha256": "3cd17ca5b15f16b41f335ee2830b231004bb3b4a971e1dc9d1371e2523e576d1"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/web-views.md": {
+      "tipo": "arquivo",
+      "bytes": 1171,
+      "sha256": "4b61d903c52d764ec864cb563e07b77ce5b295af5a5245210d61932a8765ce9b"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/widgets.md": {
+      "tipo": "arquivo",
+      "bytes": 31701,
+      "sha256": "ec85face8f96eb8f42716dfb0002e458959db2c66a6b88e5c5437a75a93890ce"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/windows.md": {
+      "tipo": "arquivo",
+      "bytes": 9098,
+      "sha256": "e259a7459e7c301e18a7f88d16ef617ba615678c3a3f9c422e0bb9f5776f6272"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig/writing.md": {
+      "tipo": "arquivo",
+      "bytes": 9907,
+      "sha256": "b865a5773cfa3619ee9903e6d3867b604e144b529dfedb8cc62f54f3747b195a"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/references/hig-lookup.md": {
+      "tipo": "arquivo",
+      "bytes": 30559,
+      "sha256": "1d6e5eb942bd9f25863e5d2dafe8299f603d0b769e95c3ed4084be66a6be0a58"
+    },
+    "orquestracao/preparacao-skills/apple-design/conteudo/scripts/pull-hig.mjs": {
+      "tipo": "arquivo",
+      "bytes": 34149,
+      "sha256": "45dc5000c63d8b427d96f3df7bf21a34e3d1f29f2fcd25d20ea1e30658fbb1e8"
+    },
+    "orquestracao/preparacao-skills/frontend-design/REVISAO.json": {
+      "tipo": "arquivo",
+      "bytes": 1227,
+      "sha256": "dd6554fa5326e4dbc0fc2d2a978016ca20d9174ef597f81a977492ec5081290a"
+    },
+    "orquestracao/preparacao-skills/frontend-design/conteudo/skills/frontend-design/LICENSE.txt": {
+      "tipo": "arquivo",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "orquestracao/preparacao-skills/frontend-design/conteudo/skills/frontend-design/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 9390,
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+    },
+    "orquestracao/preparacao-skills/manifesto.json": {
+      "tipo": "arquivo",
+      "bytes": 335439,
+      "sha256": "09a9444a9d6a3b99277a1c5c1506ebf2c00741b0d210d5d5fb4d931c63e02bcf"
+    },
+    "orquestracao/preparacao-skills/motion-design/REVISAO.json": {
+      "tipo": "arquivo",
+      "bytes": 12108,
+      "sha256": "f01b1e50a2622a16762250fe65d144bd87da73848978d09de29483123dea3c8e"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/.gitignore": {
+      "tipo": "arquivo",
+      "bytes": 30,
+      "sha256": "8920572359961490db0febe52dc26edb18fcaeee315f6f6b919c3317bdd1c0ba"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/LICENSE": {
+      "tipo": "arquivo",
+      "bytes": 1068,
+      "sha256": "9fc2e8685daa09e28d54b6afa8a38f168417c5735a3cd676c80c159785e93a80"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/README.md": {
+      "tipo": "arquivo",
+      "bytes": 4359,
+      "sha256": "b46a6dc6f32c8babcbaa8fa94ce709b856368348c13c9279bdd3307c5ca1991a"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 13478,
+      "sha256": "c639050706d07e62501db06c90c644d24d4815d5c05908b64771e1bf775778d7"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/choreography.md": {
+      "tipo": "arquivo",
+      "bytes": 3035,
+      "sha256": "c81257b56160b9b2f3d99f78d4b8172b425c22d9ca73be06d3ffaa7305a34deb"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/context-adaptation.md": {
+      "tipo": "arquivo",
+      "bytes": 3066,
+      "sha256": "550e96a1c8c369513304ee74c0e89b63168bc7287b83e9ed5685bb65609986b3"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/core-philosophy.md": {
+      "tipo": "arquivo",
+      "bytes": 1864,
+      "sha256": "7aaa8a065d9940dad0198cf9cfe74979008495e6daf87f46f9022fff1b6a85e9"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/decision-framework.md": {
+      "tipo": "arquivo",
+      "bytes": 2866,
+      "sha256": "4b6758da6742475c928b4f8be8c662f4b5ed0964468ba7760df8f7635c779358"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/disney-principles.md": {
+      "tipo": "arquivo",
+      "bytes": 3197,
+      "sha256": "39024711890c2684a3434659a4d95a52ca8231facea74e87e79503054aaca671"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/emotion-mapping.md": {
+      "tipo": "arquivo",
+      "bytes": 2877,
+      "sha256": "a279e55a3f52a9f5830d38dc54679c652d9a5c26f0dd360700c16e23766d468b"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/motion-personality.md": {
+      "tipo": "arquivo",
+      "bytes": 2998,
+      "sha256": "66a3623b6654869482c02157ca791034a614ca6dcb02a8112049e28d292ee18a"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/narrative-structure.md": {
+      "tipo": "arquivo",
+      "bytes": 2407,
+      "sha256": "d49db19db40425dec027c3012d553b50fd74ed79e27ace9dec1226796469061b"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/patterns/ambient-continuous.md": {
+      "tipo": "arquivo",
+      "bytes": 2823,
+      "sha256": "f9cfa00d3325dceadcb9ffd77dcb5dcbc51d34121f3b1f162979939006056773"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/patterns/entrance-exit.md": {
+      "tipo": "arquivo",
+      "bytes": 2822,
+      "sha256": "70b3fc3a8d58ebe58e293e643b78fd13750d9c8ef1c8fc5fe85e52f7378cbd91"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/patterns/multi-element.md": {
+      "tipo": "arquivo",
+      "bytes": 2362,
+      "sha256": "46c8da91843c593deb763a4a7fa32849bdaeb7a7ecd4d559e3b21bcc976f2c46"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/patterns/state-feedback.md": {
+      "tipo": "arquivo",
+      "bytes": 3062,
+      "sha256": "dac86388c2d8fcdfc2f194b4f8877caedcdc010df9ce29d27dfc99d08cf8c60e"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/reference/export-and-render.md": {
+      "tipo": "arquivo",
+      "bytes": 4911,
+      "sha256": "355468ea4aef4679b18d98c379db5806c07036165e0f63eae978607e89c4ab1b"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/reference/property-selection.md": {
+      "tipo": "arquivo",
+      "bytes": 2922,
+      "sha256": "053d830795fc824fed27618fbd18084207af6aeed55b73c0a6e1d5665de894ae"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/reference/quality-checklist.md": {
+      "tipo": "arquivo",
+      "bytes": 2080,
+      "sha256": "c11bf193b700d9c9ebc5d871f1d5f193bccc441c4eccc0509b53a40d6e8dc558"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/reference/timing-easing-tables.md": {
+      "tipo": "arquivo",
+      "bytes": 2900,
+      "sha256": "e478f3b99c4cac3f96eca008e20f8808d4cfae165f5799f260092baf9b6ebcff"
+    },
+    "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/reference/troubleshooting.md": {
+      "tipo": "arquivo",
+      "bytes": 2709,
+      "sha256": "69e5aaeee108231d51187143ae3fce4db7a42936f10682908ca9462a008a047a"
+    },
+    "orquestracao/preparacao-skills/shadcn/REVISAO.json": {
+      "tipo": "arquivo",
+      "bytes": 35863,
+      "sha256": "d693e3e7f80e8dcc03cd1c4316e721498208d0465a6bba23ed46617f792e85b6"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/LICENSE.md": {
+      "tipo": "arquivo",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 21606,
+      "sha256": "93951e5e83f616a3e046491c00d770bd54c0a64164706cd1191822a233d27592"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/agents/openai.yml": {
+      "tipo": "arquivo",
+      "bytes": 238,
+      "sha256": "35db91b1eef58b2abe01da9b88577de5a44e233b740cd93d692ddeeadd2afe4d"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/assets/shadcn-small.png": {
+      "tipo": "arquivo",
+      "bytes": 1049,
+      "sha256": "0ecc62d682727f68fc4937eed19960c706714fa084d44f63028d611ae02bf3d7"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/assets/shadcn.png": {
+      "tipo": "arquivo",
+      "bytes": 3852,
+      "sha256": "7d60ad6fec4d89a0d44ba5a3c9283d2fea0047af5467f9227040e20d927d39b7"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/assets/showcase/color-pair.tsx": {
+      "tipo": "arquivo",
+      "bytes": 3448,
+      "sha256": "6028f0b677912216822fdaf76ae6b8863c429916ed4a9626b73f4de4506f8ee4"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/assets/showcase/preview-states.css": {
+      "tipo": "arquivo",
+      "bytes": 425,
+      "sha256": "8d9e3cec24dd01b11c5ba12196d0376a131797d9ad247ea624e66eb8bbf61b0e"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/assets/showcase/state-matrix.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1682,
+      "sha256": "07794119fe05ff735358b3f8ca30a8297617ab64dfb3901dce4d89fe5f443458"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/cli.md": {
+      "tipo": "arquivo",
+      "bytes": 17304,
+      "sha256": "a381e35bf36fe7bb851952c13707e01e82434fd7a4a4e53f6df26c6370838904"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/customization.md": {
+      "tipo": "arquivo",
+      "bytes": 6279,
+      "sha256": "a19e81c78843df255e85755e52659268d793845add845b34ad8091f62bff3af9"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/design-system-page.md": {
+      "tipo": "arquivo",
+      "bytes": 15790,
+      "sha256": "c541d661af159548744be3e27f79e7da710ab83f9afd448a4346f7ff1531d328"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/design-system.md": {
+      "tipo": "arquivo",
+      "bytes": 21621,
+      "sha256": "9ed11e93e7e80e34c8795d5ba82e5420ca905e8e9949fef79cbe9239184fd06b"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/evals/evals.json": {
+      "tipo": "arquivo",
+      "bytes": 10626,
+      "sha256": "e82c747326a5c21e37a1c962274d36b1bfebb3e6602ee368b98e2dba5db18369"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/mcp.md": {
+      "tipo": "arquivo",
+      "bytes": 3510,
+      "sha256": "8d696b4e45b7d0e337367248513bd9acebe8f3bcfd7b748c775e5a337c8f38c8"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/registry.md": {
+      "tipo": "arquivo",
+      "bytes": 8817,
+      "sha256": "4f239be36bd2b58e17047db1ca80ab7da00e15a8b73242e5e4d50d113c4caa05"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/base-vs-radix.md": {
+      "tipo": "arquivo",
+      "bytes": 6954,
+      "sha256": "2b2deb47d004285220c1fc6b38bb2edc2d0ccbcdafd031b0b189d5d8ed0d1ba8"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/chat.md": {
+      "tipo": "arquivo",
+      "bytes": 17626,
+      "sha256": "4b4610d487ddc9751f3cfe0c554a06560ac723fcc2460abad77a1d3c7c9a4b95"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/composition.md": {
+      "tipo": "arquivo",
+      "bytes": 4892,
+      "sha256": "f282df828d83a91132a846ddb62eea149a7c7c94822e9ca88cfddf85af01aa41"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/forms.md": {
+      "tipo": "arquivo",
+      "bytes": 4857,
+      "sha256": "29593e14381e34626f8e0e9c15c59f3394b92a0623af6a6ec94585400123853c"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/icons.md": {
+      "tipo": "arquivo",
+      "bytes": 1958,
+      "sha256": "d4a58266648872d9ee07d0c2368843a1cb88b8253b7f528dd7bda9d68b6c2535"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/styling.md": {
+      "tipo": "arquivo",
+      "bytes": 4675,
+      "sha256": "f88fbd72dff862805b786dc7d7e4c74c83030fc278c5b97c993e4e665001798c"
+    },
+    "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/scripts/showcase-coverage.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1453,
+      "sha256": "fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/REVISAO.json": {
+      "tipo": "arquivo",
+      "bytes": 6094,
+      "sha256": "d865a5a8fd99d6b4133d0c51bd08ae27d74dcc8c53f442741a671166e76a4138"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/AGENTS.md": {
+      "tipo": "arquivo",
+      "bytes": 22627,
+      "sha256": "89e3ddd58fcf99a53a50e25dfd21b8cde1be5f10b7df6bacd3dfa6796932f516"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/README.md": {
+      "tipo": "arquivo",
+      "bytes": 2140,
+      "sha256": "85915a43a6f0b4efe525e3cf6398dd866166da2025837c4460468a24a940da94"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 2886,
+      "sha256": "e38e0eaa609316b10423a9a138ed95e35099accd3f735585295c8a8f165c28a3"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/metadata.json": {
+      "tipo": "arquivo",
+      "bytes": 530,
+      "sha256": "49262ed5cb4186f31ee980cf8d990be0170c51efed4908d0464a1cff9905bd05"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/rules/_sections.md": {
+      "tipo": "arquivo",
+      "bytes": 829,
+      "sha256": "a174213b87e6911e2b766995a2cbaf8d1534057076e82fb79fe3f0ecb38047df"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/rules/_template.md": {
+      "tipo": "arquivo",
+      "bytes": 329,
+      "sha256": "587f7d16b0660eb61fee4a4d3d7df2b3077d6835de170602c7d6e60bee559131"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/rules/architecture-avoid-boolean-props.md": {
+      "tipo": "arquivo",
+      "bytes": 2267,
+      "sha256": "007555ebb020f4d552582a2c4db194db71a1fd33094012e5187bcfa4f8c392d5"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/rules/architecture-compound-components.md": {
+      "tipo": "arquivo",
+      "bytes": 2600,
+      "sha256": "f246af13dc269b521cf20eb8ad99a0cb645beac381c8c9b117262c34612c8457"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/rules/patterns-children-over-render-props.md": {
+      "tipo": "arquivo",
+      "bytes": 1886,
+      "sha256": "7c45a0d21b3c4126a32cba916ee31adeae195386ad1dbbe6634aedb7457aa0ad"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/rules/patterns-explicit-variants.md": {
+      "tipo": "arquivo",
+      "bytes": 2395,
+      "sha256": "8c19e596e61807549d01ce8c6954c6358199f97a8511c0c02c625ec0efda8c0e"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/rules/react19-no-forwardref.md": {
+      "tipo": "arquivo",
+      "bytes": 953,
+      "sha256": "881830adb7534c4b2d70db426556646ad9837f5478f744f35641f635ada22227"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/rules/state-context-interface.md": {
+      "tipo": "arquivo",
+      "bytes": 4974,
+      "sha256": "09e73afbf9285fa416679cc864a287b9e8b821d0969272ab784295386d8c9bc3"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/rules/state-decouple-implementation.md": {
+      "tipo": "arquivo",
+      "bytes": 2699,
+      "sha256": "76a8c1eb29a70d8996ab3f71260345af2f7bc89deab815a421d6c87c6591a9c3"
+    },
+    "orquestracao/preparacao-skills/vercel-composition-patterns/conteudo/skills/composition-patterns/rules/state-lift-state.md": {
+      "tipo": "arquivo",
+      "bytes": 3224,
+      "sha256": "74c54038a6c554c748fe31cec673b80861b5d920b7553cf78cdf10d18b4b759b"
+    },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/REVISAO.json": {
+      "tipo": "arquivo",
+      "bytes": 10261,
+      "sha256": "59c14c3dd98ddffa9f498735d44b675caff82c80fd960b815ec9e6f238684cff"
+    },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/AGENTS.md": {
+      "tipo": "arquivo",
+      "bytes": 59088,
+      "sha256": "4bfb2fb46451abace536d85077cc45d98147edf706a418dc15634c5b1ec64d41"
+    },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/README.md": {
+      "tipo": "arquivo",
+      "bytes": 2231,
+      "sha256": "aba31b4ac31c1b13d2a8054179604abd4498b0d7324746635ff0e3b0aea9d608"
+    },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 14502,
+      "sha256": "693acbddd1d2dcf774286867efbc9a5c09dce2da6f21f8e12618187a92f2106a"
+    },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/metadata.json": {
+      "tipo": "arquivo",
+      "bytes": 852,
+      "sha256": "b1a5ae09f3904dc83dab79f518d033bd98f1e2f55caabfdb5beeeaaf0ca5e4c2"
+    },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/references/css-recipes.md": {
+      "tipo": "arquivo",
+      "bytes": 8337,
+      "sha256": "f4a5b92a7aad6befd2779e498ab04311277f179b240d2170f0a68a1444024d51"
+    },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/references/implementation.md": {
+      "tipo": "arquivo",
+      "bytes": 9280,
+      "sha256": "87687de5fa2f775a6b5134ee02863ebede9ee6bc42ea8ed99bd53aa5325e78f4"
+    },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/references/nextjs.md": {
+      "tipo": "arquivo",
+      "bytes": 10700,
+      "sha256": "f926a645d5e4c62fcc2d5832be0f3ad048f2ee1d17f8476324e2bc407e4b3a07"
+    },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/references/patterns.md": {
+      "tipo": "arquivo",
+      "bytes": 11941,
+      "sha256": "da24d7f37c7e6b8ecbcf05525ef613d8f5be94655c233d6fa62833c8a746604f"
+    },
+    "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/references/troubleshooting.md": {
+      "tipo": "arquivo",
+      "bytes": 4940,
+      "sha256": "aa6811d276dcf06dcc9aba90d1e11e1d0a29146604bf7c89a9e93a6fa8883c7a"
+    },
+    "orquestracao/preparacao-skills/web-design-guidelines/REVISAO.json": {
+      "tipo": "arquivo",
+      "bytes": 1775,
+      "sha256": "3b4abe6563633eb4c710db0d39f8e4c16467a5d7abf991fa5b457633f6505d69"
+    },
+    "orquestracao/preparacao-skills/web-design-guidelines/conteudo/skills/web-design-guidelines/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 2077,
+      "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070"
+    },
+    "orquestracao/preparacao-skills/web-design-guidelines/conteudo/skills/web-design-guidelines/references/command.md": {
+      "tipo": "arquivo",
+      "bytes": 8055,
+      "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234"
+    },
+    "orquestracao/proveniencia/arquivos.json": {
+      "tipo": "arquivo",
+      "bytes": 42374,
+      "sha256": "c5f15753c96df6da81fff630e659e0da18916b06f8080f0983ee8967b7c9c5f0"
+    },
+    "orquestracao/proveniencia/autorizacao-reteste-agy.json": {
+      "tipo": "arquivo",
+      "bytes": 673,
+      "sha256": "1a452c2faf52bf2289f908457c478a54e98dcdc9cd621aff024a18b12cce85ce"
+    },
+    "orquestracao/proveniencia/ferramentas-locais.json": {
+      "tipo": "arquivo",
+      "bytes": 1492,
+      "sha256": "e3d01f9d0c2abfaa7ed11a140640219a6fccde4fe92eadbd4797e006200fbadf"
+    },
+    "orquestracao/proveniencia/marca.json": {
+      "tipo": "arquivo",
+      "bytes": 1778,
+      "sha256": "41a102c19fc6fac36a8a869a27bafa91300141383d0207b0ad1a745eefc641c4"
+    },
+    "orquestracao/proveniencia/shell-mxc.json": {
+      "tipo": "arquivo",
+      "bytes": 525,
+      "sha256": "bafe45c15d6481ae4e0278bb4ff3503877f2321d6efbabc2b8f1e4ac7214161d"
+    },
+    "orquestracao/proveniencia/skills.json": {
+      "tipo": "arquivo",
+      "bytes": 2591,
+      "sha256": "a354f2b3a6c125ff6576ec0f79ca5558909fdc14e32775b9b12df43c21494901"
+    },
+    "orquestracao/roteamento.json": {
+      "tipo": "arquivo",
+      "bytes": 396,
+      "sha256": "311b72ca61b5b4525e63c749642fcb1be12b881512f2fec7c6437ab949b2015d"
+    },
+    "orquestracao/skills.json": {
+      "tipo": "arquivo",
+      "bytes": 433,
+      "sha256": "c91dc97560d34dc1230f8f02857873b6e2ee6d85cbb02f577e56e1db05d8b99a"
+    },
+    "package-lock.json": {
+      "tipo": "arquivo",
+      "bytes": 212239,
+      "sha256": "03c8ea40c83e9d84482869084543ec0b25a60517c0881d35e1402ff70323ab87"
+    },
+    "package.json": {
+      "tipo": "arquivo",
+      "bytes": 2042,
+      "sha256": "18993e17a4b1f245d40b8a265e5503bf900afbd38f627a84fe96f51b8ba38ca7"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/00_COMECE_AQUI.md": {
+      "tipo": "arquivo",
+      "bytes": 5706,
+      "sha256": "cc48770e9b29fd62a44459b50a2afaaac60376d951ca9aebacd867625f40da7d"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/01_referencia/norte-compass_etapa-2-case.md": {
+      "tipo": "arquivo",
+      "bytes": 35716,
+      "sha256": "45a2ca10bd384829ffe06b25b25d086ecd0a8c16fd34b282547aa15c46e121a7"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/01_referencia/pacto_tese_2035_v4.md": {
+      "tipo": "arquivo",
+      "bytes": 49081,
+      "sha256": "85d393e9a01698f5966008bdeda7bd82617f597819f91cfb28499e0e8674373c"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/README.md": {
+      "tipo": "arquivo",
+      "bytes": 1852,
+      "sha256": "77c5a88515bc68a195a03b334952ca1c3ed913d6eec91e3a9a2923d268d899a8"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/acoes_e_evidencias.md": {
+      "tipo": "arquivo",
+      "bytes": 5458,
+      "sha256": "5014ae56244d9f4ba85c85684284f1514a71143bba3a13c96065c0169e4aa4f1"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/cenario.json": {
+      "tipo": "arquivo",
+      "bytes": 3930,
+      "sha256": "ca8282664ef8014a4e1bfee51e67a72e4e11527801237db95b0a1f92f09eac4a"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/atores.csv": {
+      "tipo": "arquivo",
+      "bytes": 992,
+      "sha256": "6ba496ea2d26f4c2f4ee2dd95fca42b55c95c277dbac5e9f974d6c522d10baa9"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/documentos_indice.csv": {
+      "tipo": "arquivo",
+      "bytes": 3940,
+      "sha256": "cc8b4f37bd246c2502c726139457e769444ebffcbe564a5183ff4b4ac52b881a"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/economia_tres_anos.csv": {
+      "tipo": "arquivo",
+      "bytes": 298,
+      "sha256": "25cde750fccbbbee996f93d3a9a62a56690471ac0f96edbda1f95fa31f577b00"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/eventos_consolidados.csv": {
+      "tipo": "arquivo",
+      "bytes": 6155,
+      "sha256": "930178def02b2da3c799d6ca7e9300e2f21e2d96206b5cc2d5d2090448eedefe"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/inferencia_opcional.json": {
+      "tipo": "arquivo",
+      "bytes": 708,
+      "sha256": "404854775a8bb71fac09bd75fe863c2b6f89faf5a7171de41b6f7263f3e384e4"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/lancamentos_consolidados.csv": {
+      "tipo": "arquivo",
+      "bytes": 844,
+      "sha256": "b898d53957a9efe3a0d34a101e807c356450e1ede3fb73b2b23a3d0cfadcc816"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/leitura_tardia.csv": {
+      "tipo": "arquivo",
+      "bytes": 179,
+      "sha256": "9ea9b7c98ecd6c99d9948954a3433e14e0affc7eabcd5ceca96051d381e04ea2"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/leituras_completas.csv": {
+      "tipo": "arquivo",
+      "bytes": 2731,
+      "sha256": "403cddbed636a4dc65a0e2c3be297c9d026cab0f930e1110a62f607454243858"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/leituras_parciais.csv": {
+      "tipo": "arquivo",
+      "bytes": 2643,
+      "sha256": "4d2969e7d5bc678c653493717a04bf083b11dc9ad168ae58ebd04ece2402bd1d"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/obrigacoes_resumo.json": {
+      "tipo": "arquivo",
+      "bytes": 1950,
+      "sha256": "39a93c6c5279a7c40c9f7c159a0ebaeb6f67a3402494e1cbfd36d846091b4345"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/permissoes.csv": {
+      "tipo": "arquivo",
+      "bytes": 2435,
+      "sha256": "72b7f8e6917a5e4957eaa1fb179b76b2cf0afff75380e83dbe5a170e05a06a47"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/dados/sensibilidades.csv": {
+      "tipo": "arquivo",
+      "bytes": 861,
+      "sha256": "cbc129675c5e7cb290378bca357591f509ce6e95970f0ea6886d461f62157d8e"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D01.md": {
+      "tipo": "arquivo",
+      "bytes": 2615,
+      "sha256": "5da6f17f4914ce1345432c745d573fbeebf91325f99eb5c849510fc07c154017"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D02.md": {
+      "tipo": "arquivo",
+      "bytes": 1227,
+      "sha256": "80bec028d66fa9aba62e3253b110e66ec7994ec09af672d2cad5dbe57b15a76b"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D03.md": {
+      "tipo": "arquivo",
+      "bytes": 1635,
+      "sha256": "4e151b3163e27938039effd3f324b139d101e7d2a0e119d3718d667ff95dbbb7"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D04.md": {
+      "tipo": "arquivo",
+      "bytes": 879,
+      "sha256": "04969947ec2020a181d5fde90906379655f99dc5f78fce210373353c214afb2f"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D05.md": {
+      "tipo": "arquivo",
+      "bytes": 893,
+      "sha256": "9d67c13bdbaff2beb6c7d613c716019b5eb4874d6d665a2b92d8496be508f128"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D06.md": {
+      "tipo": "arquivo",
+      "bytes": 865,
+      "sha256": "db1d543f606364a917b100bed1b394a42d6be6126c569ff067fb51431f0d1165"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D07.md": {
+      "tipo": "arquivo",
+      "bytes": 985,
+      "sha256": "d4ed4fc14b1aeb100aacee28bdd1ae80abc08c795d199644241e7a6285fe59da"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D08A.md": {
+      "tipo": "arquivo",
+      "bytes": 870,
+      "sha256": "5e7d623b4b145caaea1188ea49415e2bea6b31e92a36a905f4c55df698eae573"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D08F.md": {
+      "tipo": "arquivo",
+      "bytes": 961,
+      "sha256": "c2cd751d67f5a224841de21ed7eec5c97cab60fbf0f5a984b0444f5b4f18e9f4"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D09.md": {
+      "tipo": "arquivo",
+      "bytes": 814,
+      "sha256": "55f1b28ed76844e9125b418f9fe9096cd701d256dd25e05cf0c0ede960983a0b"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D10.md": {
+      "tipo": "arquivo",
+      "bytes": 903,
+      "sha256": "ed3030f0ed775af7f16112b33128842dff6469ee510647ab60ee27a4f8c4d926"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D11.md": {
+      "tipo": "arquivo",
+      "bytes": 947,
+      "sha256": "4d45787190c15b00b598f93738519b40d3e1220a465f2478ed983c960dd0e43e"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D12.md": {
+      "tipo": "arquivo",
+      "bytes": 882,
+      "sha256": "5d4fdf26be14c9e230b644c146d596e9eff6fdd13e5d37e27bae8abb19d61948"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D13.md": {
+      "tipo": "arquivo",
+      "bytes": 828,
+      "sha256": "ff291b57bbdf90d2d3b756627ea6985021570c193d11c7ac23a68f34136f1ab0"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D14.md": {
+      "tipo": "arquivo",
+      "bytes": 1018,
+      "sha256": "52eadae5323fed45cf84f0fe2e937e1f2972f1906de88d5777e39674618c963c"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D15.md": {
+      "tipo": "arquivo",
+      "bytes": 869,
+      "sha256": "22b00785e75d3f8307e353d2ad4f4d3d519995674e6dd0cacf96d633a2a65c1f"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D16.md": {
+      "tipo": "arquivo",
+      "bytes": 1086,
+      "sha256": "15441e5b78c7d421784a10e32bdce475b583357eb4bcfe1b9805cb45729b7a82"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D17.md": {
+      "tipo": "arquivo",
+      "bytes": 974,
+      "sha256": "9aa4b2773374e80f25c961b5b81a1c67115df023bc8c73ef2ef830ec4a89e31d"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D18.md": {
+      "tipo": "arquivo",
+      "bytes": 1424,
+      "sha256": "c771d82ed227d40285bfc5b8e2aa4cc45686a4a573e1ab7d109c9af70ac0a147"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D19.md": {
+      "tipo": "arquivo",
+      "bytes": 959,
+      "sha256": "965f344481c74d313d1f1e8ee243f73ab60ffb476843dd883a41f24483ef88b0"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D20.md": {
+      "tipo": "arquivo",
+      "bytes": 999,
+      "sha256": "957d3208766bc4d799ffa2ff2e175b32fb2b789c9e6b1783e43ff4e61c2ff466"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D21.md": {
+      "tipo": "arquivo",
+      "bytes": 1240,
+      "sha256": "96f79bd8453155696d3951085c984f7f28742befad97ba577f02b535365bd3a7"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos/D22.md": {
+      "tipo": "arquivo",
+      "bytes": 977,
+      "sha256": "f83a45370c22bbe24a3459043310be8310b02c3a12a758ad0c28643e549229e4"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/documentos_manifesto.json": {
+      "tipo": "arquivo",
+      "bytes": 6859,
+      "sha256": "f9d987c983415ac1dd0ac4acda0514da3e1903f352e64294967d7e423cd69926"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/estados_esperados.json": {
+      "tipo": "arquivo",
+      "bytes": 26268,
+      "sha256": "facf44391d5052ca9ca1ba5c36d9aef2ab5a2061f0baef5783d16eef0ce12f11"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/eventos.json": {
+      "tipo": "arquivo",
+      "bytes": 3338,
+      "sha256": "2b6320c0de4a19d164b81db5aeba013f662e10aa8f93b93c5d311464a239d1e4"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/gerar_e_validar.py": {
+      "tipo": "arquivo",
+      "bytes": 38186,
+      "sha256": "cb8bd111cb84251a4d264a176f6f863ddcac0e235a586f230874c4fd19e4237a"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/guia_de_dados.md": {
+      "tipo": "arquivo",
+      "bytes": 7487,
+      "sha256": "eca8edd2b74962d6bba0c2c27ed60536636876618e86d92305a4328048c93ff5"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/pacto_roteiro-mvp_consolidado_v2.md": {
+      "tipo": "arquivo",
+      "bytes": 57640,
+      "sha256": "afd2a5077dbf477a5bb7579580d9ed16e2998cd0ee6fa7d3f5e0433bf0c53180"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/02_cenario_adotado/validacao.json": {
+      "tipo": "arquivo",
+      "bytes": 1686,
+      "sha256": "fa0123a60f37937f380c043c6d39156778b338acb77784c8946a3a2b5d460c01"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/03_originais/LEIA_ANTES_DE_USAR.md": {
+      "tipo": "arquivo",
+      "bytes": 884,
+      "sha256": "6af03c4921629ee43c43a69416e0d39c958263e3219ca55b7cbd20f52769c057"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/03_originais/chatgpt/gerar_e_validar_v1.py": {
+      "tipo": "arquivo",
+      "bytes": 33933,
+      "sha256": "3cb89fa10418c385af2f7a5d4cc602e6812bdcb4e8792466b784ddac4fe4aab8"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/03_originais/chatgpt/prompt_enviado_ao_claude.md": {
+      "tipo": "arquivo",
+      "bytes": 8153,
+      "sha256": "d6dba2eabfdce5c55e602c76e9a468913fd104bd21bc1340b26d1ee05a97562f"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/03_originais/chatgpt/roteiro_consolidado_v2_antes_dos_anexos.md": {
+      "tipo": "arquivo",
+      "bytes": 56097,
+      "sha256": "dfb15debabff4d7dab6d5168939365baceafe225f967d271d17746ffa5224b17"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/03_originais/chatgpt/roteiro_mvp_pacto_v1.md": {
+      "tipo": "arquivo",
+      "bytes": 30217,
+      "sha256": "06d1e8de4303c6de0d4e992bea99ab0609f9b8722e7b8d801c42899212d0bde8"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/03_originais/claude/eventos.csv": {
+      "tipo": "arquivo",
+      "bytes": 3801,
+      "sha256": "32661b25ca666f40969cd54a61022b78bd8ce15cc48b6695877324946ec7dbcc"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/03_originais/claude/gerar_cenario.py": {
+      "tipo": "arquivo",
+      "bytes": 13514,
+      "sha256": "c4089c731ae41eef45d071bacce6f27eb88e7e03675535cbe3907bc1be6571d1"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/03_originais/claude/lancamentos.csv": {
+      "tipo": "arquivo",
+      "bytes": 345,
+      "sha256": "b478509bbb6984f448f6f61388494ef7bd53d61e76d16329f02ea2028a1f9833"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/03_originais/claude/leituras_um01_nov2035.csv": {
+      "tipo": "arquivo",
+      "bytes": 3051,
+      "sha256": "60cadebd4ed6af0e8dcef6ed05bb3feee60bb57e7d9a253075c9eb569c6187fc"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/03_originais/claude/pacto_roteiro-mvp_v1.md": {
+      "tipo": "arquivo",
+      "bytes": 57522,
+      "sha256": "740dc14354b1802a613c7d027744b59312d63933bdc304fd7b0018fe5112f350"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/04_conferencia_e_rastreabilidade/comparacao_csv_gerados_claude.json": {
+      "tipo": "arquivo",
+      "bytes": 1892,
+      "sha256": "b2d5b11f8360833ece36295e2a1223899a6344cd2f65507522f1c7c5d39c4510"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/04_conferencia_e_rastreabilidade/conferencia_pacote.json": {
+      "tipo": "arquivo",
+      "bytes": 1061,
+      "sha256": "8500523ee2670330e297416462de872150eb0c53c829a17a664025b6d1341342"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/04_conferencia_e_rastreabilidade/correspondencia_das_cronologias.csv": {
+      "tipo": "arquivo",
+      "bytes": 3445,
+      "sha256": "ec670d3643006b71c3fecba858d4ef59b546b885cd05397de750824aaffeb37e"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/04_conferencia_e_rastreabilidade/execucao_claude_stdout.txt": {
+      "tipo": "arquivo",
+      "bytes": 2187,
+      "sha256": "35a65dbf677a7ca32552e04b5ef55f90af7789a0cfc1a83d2fc189b0b754f48e"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/04_conferencia_e_rastreabilidade/execucao_consolidado_stdout.txt": {
+      "tipo": "arquivo",
+      "bytes": 170,
+      "sha256": "d83e7b7470364a961043c435f6f322a25bece6eb3c3565d6cbc88bd579431e8e"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/04_conferencia_e_rastreabilidade/integracao_dos_arquivos_claude.md": {
+      "tipo": "arquivo",
+      "bytes": 7653,
+      "sha256": "481536b119fd738603cde8bbca977477fc514508f365e0ca1d30903a36583c69"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/04_conferencia_e_rastreabilidade/manifesto_sha256.json": {
+      "tipo": "arquivo",
+      "bytes": 12103,
+      "sha256": "dd203959a0f0fc2a9ea52244b4e10ecc2edc7226515997e9fbb468c7185ed957"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/04_conferencia_e_rastreabilidade/origens_dos_arquivos_preservados.json": {
+      "tipo": "arquivo",
+      "bytes": 4846,
+      "sha256": "392c1352d36fe8200778fc4c1d01da8efb370e1f378a63df08ce7733e8097535"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/05_pesquisas_de_apoio/pacto_vantagem-economica_e-escala.md": {
+      "tipo": "arquivo",
+      "bytes": 37715,
+      "sha256": "e979e7940fb4c05b9c15418d17725120c3043f497b6e9d90d20ee7a20a314b95"
+    },
+    "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/05_pesquisas_de_apoio/pacto_vinculo-com-2035.md": {
+      "tipo": "arquivo",
+      "bytes": 25681,
+      "sha256": "b8eb905949e13b96226e09cabd4d9bcf269079fdf00c93031c830761545c4e2b"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/AGENT.md": {
+      "tipo": "arquivo",
+      "bytes": 780,
+      "sha256": "44832fcfcea3d9d2920089d91b5f53a45e4d57cc1a6a1f66d3b315db8fc40cfd"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/MANIFEST.json": {
+      "tipo": "arquivo",
+      "bytes": 17038,
+      "sha256": "a7e90cd93bd9205d0267afc7eb3df7ca1b2bcc943919b83d49ba691eba5afa9a"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/README.md": {
+      "tipo": "arquivo",
+      "bytes": 1737,
+      "sha256": "5df155201c10a072b81ae9a3b34a52cba049b9dd964e969de039a4ee0893bc06"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/ACCESSIBILITY.md": {
+      "tipo": "arquivo",
+      "bytes": 2947,
+      "sha256": "1729e35dbb24fcf2da90550be1c41f77572a1a3abbebef8700bb70bf131b368f"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/AGENT_RULES.md": {
+      "tipo": "arquivo",
+      "bytes": 3161,
+      "sha256": "4caf1c547f0bdfa8de4bf483814f3e6ce1b94630042e3b3f3c604edada4f9b69"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/BRAND.md": {
+      "tipo": "arquivo",
+      "bytes": 2061,
+      "sha256": "15e3011e03f4e2f3b6cb99586d68dcf46498c79f1809b8a1d2e45e19a06eb536"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/CHANGELOG.md": {
+      "tipo": "arquivo",
+      "bytes": 1195,
+      "sha256": "65645ab46ef18b5ea06e83db6f0c87f3d5059f33e990911c3c50e75791cc79f7"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/COLORS.md": {
+      "tipo": "arquivo",
+      "bytes": 3379,
+      "sha256": "b205ce293f198b7a12a045d71e4d3619eaed9812a140f35149bd8fa2818e94b0"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/COMPONENTS.md": {
+      "tipo": "arquivo",
+      "bytes": 4439,
+      "sha256": "d1fd8731fffc4c1507cbfa6fc5fb8de90b9439ddc18241583efcba1756416e90"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/CONTENT.md": {
+      "tipo": "arquivo",
+      "bytes": 2877,
+      "sha256": "f672a6fead63815c04549871af1d2ea1cd56757dfeac9e1775412379b9447f4f"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/DESIGN.md": {
+      "tipo": "arquivo",
+      "bytes": 7617,
+      "sha256": "69852b4ab6dd51e152e5f2759c19e6b11dd57da8871bec5ab04a340ca4164c50"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/IMPLEMENTATION.md": {
+      "tipo": "arquivo",
+      "bytes": 3805,
+      "sha256": "3a0e8b70200c2bf363b7daf4a6f794f7160bdc3ac77965c80658bbda11ea6c64"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/LOGOS.md": {
+      "tipo": "arquivo",
+      "bytes": 4679,
+      "sha256": "0f13d736f7284e1a55083e86daf7ca09bf4405743c9ad9132017d8ac38783b18"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/MOTION.md": {
+      "tipo": "arquivo",
+      "bytes": 3497,
+      "sha256": "fb5361cf4cdc450b19a0181967bca26e0999819439d4e1bc6771727140e78079"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/PROMPT_PARA_AGENTE.md": {
+      "tipo": "arquivo",
+      "bytes": 2735,
+      "sha256": "2531d8ca71a899db4eb10d0c2618c1e861b4cddce2bb934d56cd90fbd3b44aa0"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/README.md": {
+      "tipo": "arquivo",
+      "bytes": 6965,
+      "sha256": "ca930a65ca2c77034fe57826dd5e14d82a760abdc15333e6946367df2f2c082d"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/SCREEN_BLUEPRINTS.md": {
+      "tipo": "arquivo",
+      "bytes": 4084,
+      "sha256": "9b45aef0c59953930152be20ab2c62dc053cbe7dba120fb33900071d7515f93d"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/SOURCES.md": {
+      "tipo": "arquivo",
+      "bytes": 2649,
+      "sha256": "b6dc5fb12e0b9156f2cf4c7544e72a2d7f2102a45065f2d03bacf3c77fd00c15"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/TYPOGRAPHY.md": {
+      "tipo": "arquivo",
+      "bytes": 3131,
+      "sha256": "09f00262881961988379eb6a8d4cefad4cbceb1b4d06de077fda6c63865c02a2"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/IBMPlexMono-Regular.woff2": {
+      "tipo": "arquivo",
+      "bytes": 39144,
+      "sha256": "65268859570fa028811d4450aa38116074767b31b5dcd8fdf8fa403c9c8530a4"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/IBMPlexSans-Variable.woff2": {
+      "tipo": "arquivo",
+      "bytes": 230208,
+      "sha256": "d1f20faa21b96ea65ca9555100587bbeb534ed55e96ccb684d92550610038e59"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/OFL-Mono.txt": {
+      "tipo": "arquivo",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/OFL-Sans.txt": {
+      "tipo": "arquivo",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/fonts.css": {
+      "tipo": "arquivo",
+      "bytes": 440,
+      "sha256": "367efabaa99c8e2ec121b207181c3a17c235c751cea9f6f297d9244d00ffc200"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/provenance.json": {
+      "tipo": "arquivo",
+      "bytes": 594,
+      "sha256": "73d451b345bc23c02c6008b2ac52ed684e10abeed6020864174b2bfce842ca34"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/source/IBMPlexMono-Regular.ttf": {
+      "tipo": "arquivo",
+      "bytes": 135580,
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/fonts/source/IBMPlexSans-Variable.ttf": {
+      "tipo": "arquivo",
+      "bytes": 537244,
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/manifest.json": {
+      "tipo": "arquivo",
+      "bytes": 14576,
+      "sha256": "283fb95e473b62aba380596d1aaaf118ae9d3e754ae1f00bcf5749afe42df9d1"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/master/symbol.json": {
+      "tipo": "arquivo",
+      "bytes": 4480,
+      "sha256": "0d687ebf940a49a19be7b4fd0b00f67f626d94861f163710b3694a58a46f3ac0"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 7461,
+      "sha256": "36868bbfa61d33e8ee197790d2bb902c081cac74ec60f288780c1ab1a167c3ae"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 7461,
+      "sha256": "90a5c0d3b95a623d497c22e9577aa912956abe72ec8ddc9d953a2e1fb527d793"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 7471,
+      "sha256": "54e622efe16b2127d6b1d0332efc55ec0f7b71d0317ce1967fc2dbcabffe033d"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-full-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 44625,
+      "sha256": "8dff6980cc267bf8c9faa97e2e52b040a84cd97654501f2d9628c5eab6b43ca1"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-full-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 44625,
+      "sha256": "618ee95fac769994b1fe807f734d72288cbbd3503e7aaab9de8500162567f084"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-full-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 44645,
+      "sha256": "f1becba18610b7521d9edb3db897d83e66ff4c9a9e12d11df892f89d083d47fb"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-full-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 44625,
+      "sha256": "8b4fb5246d90052704f39ed69e5ad1703d9b105c30167f527bfc2ec90c0d07b6"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-full-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 44625,
+      "sha256": "d7310c324ca2336f3c75ff7ca3ceab9da8e37640dcb47ed0704bdc624dd1a0c5"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 7461,
+      "sha256": "7067ae5ac087c101d1226b3a93d455034edc60b55b5c44314ca55d082d5069de"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-tagline-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 22693,
+      "sha256": "82943eca80af0678669086963d8431b4f5451c810d8f67570d7d0bc5259548db"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-tagline-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 22693,
+      "sha256": "35e6792cbac5d20f91832a9f62034cfe2fca62da234e36f3e3dc0b4f3dd9170b"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-tagline-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 22708,
+      "sha256": "0cfd995a771586e4c18bb482c34af0e6523e57b394ace30d0d3460058dc7b9c5"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-tagline-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 22693,
+      "sha256": "077d14551704ab948b06c49116aa7fa05ad45f90c3d8542f08ceb37b312776ce"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-tagline-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 22693,
+      "sha256": "0f77fc522f0cd211ae5870ffb018c2f2da1ca86f0a7e57c9588fa94b9fbed24c"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-horizontal-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 7461,
+      "sha256": "4926a708f9cd5188f420211ad1fbe21ef5b158ecd3d412ac77c196f824cc13b1"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-symbol-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 4354,
+      "sha256": "d9037b8aec832d3b6b6bd1b4d2884539111e8cb6019787764d3d3914991b8e5c"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-symbol-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 4354,
+      "sha256": "1a8165b80ef82b95df20db39286e3cc874508e4f76ab7e5d28e90f2107f20204"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-symbol-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 4359,
+      "sha256": "7b5cc1f64183c402f80bbf04e42d56245d71d76a370e276149225c9129e841b5"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-symbol-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 4354,
+      "sha256": "e9ae358ed1850020a27c8482c5f93f1eb2db5dfff331cbe32d8834f242df8dc2"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-symbol-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 4354,
+      "sha256": "5c6647512d01083dbeacb31594f77333e3823afa920982db00acde98f331fcf7"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 7456,
+      "sha256": "2a697e66b301af404cf5c2138d6a082f14c8010dbbef4f77c344218df67a0f28"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 7456,
+      "sha256": "471fd27e773fd42b7c3f9bf1fcf986b3bebd188de41b0f08ad379ceaaaf64d1a"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 7466,
+      "sha256": "7ed80164d986e583b5e3db71a644e48b02b125a738a0844071f7da0388244fa3"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-full-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 44382,
+      "sha256": "2dcbfab88c6ca0c373744eac814195405f0b6f101d60b5761200007eca8d78cc"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-full-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 44382,
+      "sha256": "4ecc0ee829c559e557765398e28378ec8cb0c7242f0c84a1c1cfc48ceb4844ca"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-full-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 44407,
+      "sha256": "fdfb9ac6314452d4af3f128836c0ef46e086f184b537fc54716d11abc7beaca4"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-full-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 44382,
+      "sha256": "050e8352166e110bd826d34751cdeedb8b545896b6aaa88329ba40f343efa295"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-full-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 44382,
+      "sha256": "8edfed82be13b65db0d6b2db63b0d248b095d18ecb3bc9ce8a003bcd7952e4a8"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 7456,
+      "sha256": "6fc9b1425b117e53a20a1b05399b50a7ec243ba0ebacec6d9fb11229e15a77c6"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-tagline-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 22687,
+      "sha256": "f9d36c48c320cc6840c4bda30c073001b54c1659adedbfb1df7a93a9116a60aa"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-tagline-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 22687,
+      "sha256": "c3df1436c45130c615b7db47f6852eca106fe9df4fb73aece480edfee501c563"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-tagline-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 22702,
+      "sha256": "ddd527ebea2ab04bd5e4c01af0e952775c699a8947856579cf2a9fbce0911340"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-tagline-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 22687,
+      "sha256": "9af98e91efd6f53315b026fe632245ac17b6bc0e985e635a250b20dc3b4c976b"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-tagline-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 22687,
+      "sha256": "69ecff4c37cbb032fdabd23e8456a2232be83d929ab97267c44de3cd667587af"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-vertical-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 7456,
+      "sha256": "65d7328addafbd56260fe6b4d66def36b5a1042b23babda1161c683935f37a55"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-wordmark-black.svg": {
+      "tipo": "arquivo",
+      "bytes": 3221,
+      "sha256": "0962b9632983802cbb65d10eab0911319a058dd653e3e2976fbf89bfe0b13d24"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-wordmark-color.svg": {
+      "tipo": "arquivo",
+      "bytes": 3221,
+      "sha256": "e5d8c65f5805ea8f89fb39e39349345f9a3e57fdfaf2f8961a31c06089f7ca65"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-wordmark-currentcolor.svg": {
+      "tipo": "arquivo",
+      "bytes": 3226,
+      "sha256": "eec59ce931f31f6f6d717f2d5949a52a03e912504a87551a79b8cd6d49120278"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-wordmark-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 3221,
+      "sha256": "972d0e8557cf6d0f281c09a8ceb90cbd3f878c806124440212f66b49fc2b0e3a"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/assets/logos/svg/pactum-wordmark-white.svg": {
+      "tipo": "arquivo",
+      "bytes": 3221,
+      "sha256": "972d0e8557cf6d0f281c09a8ceb90cbd3f878c806124440212f66b49fc2b0e3a"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/examples/PactumLogo.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1176,
+      "sha256": "1892c7961f5aa437e55c8233b526a8c1f8531f8b808820c35be779ba98910115"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/examples/PactumMark.tsx": {
+      "tipo": "arquivo",
+      "bytes": 4611,
+      "sha256": "67217f18c6b2f35b301232d77ee9cee7ab028d18dc57da95268f5bc909da7f05"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/examples/motion.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1421,
+      "sha256": "6bd58ac2a1ab2a0bff031eaafdd02e5c0898dde76769d3d04e21155c3d2c3935"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/examples/ui-fixture.json": {
+      "tipo": "arquivo",
+      "bytes": 678,
+      "sha256": "9ad2db508f65c48687cd8e3e39aaef38d54bb21b65100b3367084025a7e8f2d2"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/preview.html": {
+      "tipo": "arquivo",
+      "bytes": 13706,
+      "sha256": "245696eda862c6fb521524a974ba920f58d3d3ba1a268ba09d061798e13e7374"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/VERIFICATION.md": {
+      "tipo": "arquivo",
+      "bytes": 2337,
+      "sha256": "f32092ec21487f0464cc80611fae7ba6bb61bc9c762e39801ed71af5daea33bb"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/browser-report.json": {
+      "tipo": "arquivo",
+      "bytes": 12068,
+      "sha256": "7631c67979d8df52ef6e8b4d07219b9158557d182f4e09834511c49282dd49fe"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/contrast-report.json": {
+      "tipo": "arquivo",
+      "bytes": 9743,
+      "sha256": "410d4aa6ad3e264f371c91590ca87cf6841f139b9f6745aca9c581d815bbcffb"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/preview-1440.png": {
+      "tipo": "arquivo",
+      "bytes": 288877,
+      "sha256": "cac78b594b910a1fc2c80cfcb65673290e98b94cfcc78c907e4d9f0939cb7f65"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/preview-360.png": {
+      "tipo": "arquivo",
+      "bytes": 259113,
+      "sha256": "019115579c5f67993241cb3682b612775edab0ff46dc45e6109b5df8abf4e730"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/qa/structure-v1.1-report.json": {
+      "tipo": "arquivo",
+      "bytes": 840,
+      "sha256": "05a5086c7799fce5af274899dd15a76a1af2f2eff240e13bc79929e7c28dcfb6"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/references/identidade-aprovada-v1.md": {
+      "tipo": "arquivo",
+      "bytes": 4398,
+      "sha256": "4dc6b723c0e6c7aff9b61610692b008ad859f690d2f70b16018afefa9d25940c"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/references/logo-aprovado.png": {
+      "tipo": "arquivo",
+      "bytes": 1027602,
+      "sha256": "a999275bec9a039ec570c0a44a2da0c68b061a4cff3d1f3bb81f5f387ceed633"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/references/variacoes-cor-aprovadas.png": {
+      "tipo": "arquivo",
+      "bytes": 1259508,
+      "sha256": "c19724084229303f956a81764814d2e9374fb0e926d6eac8cb4c7132bb5dae26"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/references/variacoes-neutras-aprovadas.png": {
+      "tipo": "arquivo",
+      "bytes": 959447,
+      "sha256": "75c30e81c074be103621320f214e2aa3d92ccb9d4b667560137e6a62d7802848"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/scripts/build_tokens.py": {
+      "tipo": "arquivo",
+      "bytes": 2979,
+      "sha256": "5332070353af3e88cb573419457e93786221f23458f53e12e236355009a4a1bc"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/scripts/rebuild_logos.py": {
+      "tipo": "arquivo",
+      "bytes": 5890,
+      "sha256": "80a26b0f129361f8b388de2f3a6dbbf7489369b2d052a3be9ee146526ebd2a8c"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/scripts/refresh_manifest.py": {
+      "tipo": "arquivo",
+      "bytes": 825,
+      "sha256": "57d8db6ba19493e9c14d10f94e8a5bf02f077cfa3e1c7963a4268f31de8c992c"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/scripts/requirements-build.txt": {
+      "tipo": "arquivo",
+      "bytes": 36,
+      "sha256": "c28de7031bbe8ec05d349c315cc818069f80ddfa4f696bf21d942dbca2614cbc"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/scripts/verify_package.py": {
+      "tipo": "arquivo",
+      "bytes": 3435,
+      "sha256": "17fdda4fefbf2934f2d4f21bd417bc21632db045f79106292301eb3d6b2268cd"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/styles/pactum.css": {
+      "tipo": "arquivo",
+      "bytes": 5260,
+      "sha256": "87f98c88646abfd4083a7a3255c9d8bae7ff22c1f2013ade707475ec5d660eb1"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/styles/tailwind-v4.theme.css": {
+      "tipo": "arquivo",
+      "bytes": 848,
+      "sha256": "a1e6f75bbeec4c10fb4f0eb23089ddc499f3774377588941ad847cc2c9b34bb0"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/tokens/pactum.tokens.css": {
+      "tipo": "arquivo",
+      "bytes": 4319,
+      "sha256": "3a3b93fc469672bae130f755217bfbed27be88410a94d3613f2920d0c339d8aa"
+    },
+    "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1/design/branding/tokens/pactum.tokens.json": {
+      "tipo": "arquivo",
+      "bytes": 4917,
+      "sha256": "43e13c3f1503b2af76f278a088ce569a5775fb2be636a62974811f6ea6344ff5"
+    },
+    "public/branding/assets/fonts/IBMPlexMono-Regular.woff2": {
+      "tipo": "arquivo",
+      "bytes": 39144,
+      "sha256": "65268859570fa028811d4450aa38116074767b31b5dcd8fdf8fa403c9c8530a4"
+    },
+    "public/branding/assets/fonts/IBMPlexSans-Variable.woff2": {
+      "tipo": "arquivo",
+      "bytes": 230208,
+      "sha256": "d1f20faa21b96ea65ca9555100587bbeb534ed55e96ccb684d92550610038e59"
+    },
+    "public/branding/assets/fonts/OFL-Mono.txt": {
+      "tipo": "arquivo",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    "public/branding/assets/fonts/OFL-Sans.txt": {
+      "tipo": "arquivo",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    "public/branding/assets/fonts/fonts.css": {
+      "tipo": "arquivo",
+      "bytes": 440,
+      "sha256": "367efabaa99c8e2ec121b207181c3a17c235c751cea9f6f297d9244d00ffc200"
+    },
+    "public/branding/assets/logos/svg/pactum-horizontal-reverse.svg": {
+      "tipo": "arquivo",
+      "bytes": 7461,
+      "sha256": "7067ae5ac087c101d1226b3a93d455034edc60b55b5c44314ca55d082d5069de"
+    },
+    "src/estilos/tokens.css": {
+      "tipo": "arquivo",
+      "bytes": 5543,
+      "sha256": "5c0b6325c723c5be6440d2258346b6b8009ade814dbaa1b9edef9127e82d0431"
+    },
+    "src/gerado/abertura.ts": {
+      "tipo": "arquivo",
+      "bytes": 587,
+      "sha256": "e128b8d8fb2f1880621eefe8950721f299035d8b597376b45a537dca674f4b65"
+    },
+    "src/gerado/documento-abertura.ts": {
+      "tipo": "arquivo",
+      "bytes": 2974,
+      "sha256": "886cd6bf8904acc37e628242baae2d0b05452e8e27e70e03d9ea23d08e7683f7"
+    },
+    "src/gerado/manifesto-build.json": {
+      "tipo": "arquivo",
+      "bytes": 5299,
+      "sha256": "1d76c8702bd0d62d7fd6acf61d9fe31b91748d77227c5403b52f0fec22f7b8c9"
+    },
+    "src/gerado/pacote.ts": {
+      "tipo": "arquivo",
+      "bytes": 22232,
+      "sha256": "0b8d0fd2ec4676e810680f7de57363733a54db9e6f97123f5dbca39174a4a0f8"
+    }
+  }
+}

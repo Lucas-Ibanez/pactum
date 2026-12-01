@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "papel": "oraculo",
+  "executor": "agy",
+  "provedor": "google",
+  "modeloPrincipal": {
+    "nome": "Gemini 4 Neon",
+    "provedor": "google",
+    "idCli": "gemini-4-neon-high",
+    "status": "a_validar"
+  },
+  "reservas": [
+    {
+      "nome": "Gemini 4 Carbon",
+      "provedor": "google",
+      "idCli": "gemini-4-carbon-high",
+      "status": "a_validar"
+    },
+    {
+      "nome": "Gemini 4 Argon",
+      "provedor": "google",
+      "idCli": "gemini-4-argon-high",
+      "status": "a_validar"
+    }
+  ],
+  "esforco": "high",
+  "skills": [
+    "oraculo-independente",
+    "regras-do-dominio",
+    "vazamento-temporal"
+  ],
+  "leitura": [
+    "src/dominio/tipos.ts",
+    "dados/canonico/estados_esperados.json",
+    "docs/",
+    ".agents/skills/",
+    "orquestracao/tarefas/"
+  ],
+  "podeEditarFontes": true,
+  "escopoEscrita": [
+    "testes/"
+  ],
+  "comandosAutorizados": [
+    "npm run portao:rapido"
+  ],
+  "portaoIndependente": false,
+  "relatorioGravadoPor": "adaptador",
+  "reservasAutomaticas": false,
+  "status": "configurado"
+}

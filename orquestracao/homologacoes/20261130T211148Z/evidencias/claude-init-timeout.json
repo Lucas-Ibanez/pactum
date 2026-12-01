@@ -1,0 +1,11 @@
+{
+  "codigoHost": 0,
+  "duracaoSegundos": 5.06,
+  "timeoutConfiguradoSegundos": 1,
+  "hookIniciou": true,
+  "sentinelaTardiaExiste": false,
+  "esperaPosteriorSegundos": 3.5,
+  "stdoutStderr": "",
+  "inferenciasSolicitadas": 0,
+  "limite": "Somente timeout de SessionStart em init-only; nao certifica bloqueio de PreToolUse, descendentes ou sessao de conversa."
+}

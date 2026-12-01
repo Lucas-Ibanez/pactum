@@ -1,0 +1,40 @@
+{
+  "entradaSHA256": "76514210f7b2adcc7e933339763da0e1949ab2e89239442135886980c4a994c8",
+  "fontesEstaveisSHA256": "18344f13fc53532f4febdab22bd144cc6edd57dc92cee60e88c6ed2aae07215e",
+  "arquivosSnapshot": 1066,
+  "arquivosEstaveis": 978,
+  "grupos": [
+    {
+      "grupo": "candidata_shadcn",
+      "arquivos": 5,
+      "divergencias": []
+    },
+    {
+      "grupo": "originais_skills",
+      "arquivos": 216,
+      "divergencias": []
+    },
+    {
+      "grupo": "arvores_ativas",
+      "arquivos": 22,
+      "divergencias": []
+    },
+    {
+      "grupo": "stack",
+      "arquivos": 4,
+      "divergencias": []
+    },
+    {
+      "grupo": "evidencias_anteriores",
+      "arquivos": 278,
+      "divergencias": []
+    }
+  ],
+  "divergenciasRaiz": [],
+  "divergenciasFontesNaCopia": [],
+  "emissoesVariaveisSomenteNaCopia": [
+    "orquestracao/log.jsonl",
+    "orquestracao/execucoes/BOOT-completo-ultimo.json"
+  ],
+  "alteracaoFonteUnica": "processo/registro-ia.md"
+}

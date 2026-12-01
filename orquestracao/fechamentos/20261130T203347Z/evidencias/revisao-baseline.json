@@ -1,0 +1,104 @@
+{
+  "origem": "setup",
+  "autorizacao": "Solicitação atual do Lucas para executar correções locais do plano, sem outras IAs ou MVP",
+  "contrato": "orquestracao/fechamentos/20261130T203347Z/contrato.json",
+  "baselineAnteriorSHA256": "6e37e132a4463ef974bbac81480953f0e3a4f908e599e42f299cd2f0338589b1",
+  "evidenciaAnterior": "orquestracao/fechamentos/20261130T203347Z/evidencias/baseline-protecao-anterior.json",
+  "mudancas": [
+    {
+      "path": "ferramentas/agentes/execucao_vinculada.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3614,
+        "sha256": "e69f9c6be4544ce7096cf259da5acea256ea3c368082318b17dfbef96be7f167"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/resultado.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2042,
+        "sha256": "7766d037e3b263ef39b74412b784dfdd0783d11f6d46ad9149f41e0aa81346a7"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1970,
+        "sha256": "00aa4c40bcb33c7694cd788799699e1d3cc0e3424ef95d3510deb036a498aadc"
+      }
+    },
+    {
+      "path": "ferramentas/lib/processo_windows.cs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8115,
+        "sha256": "e3220f367178cc2f21a47c246d207909504ab2dda0ec5c94d1cf930693bd6c27"
+      }
+    },
+    {
+      "path": "ferramentas/lib/processo_windows.ps1",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1643,
+        "sha256": "7470155cb0d28c25785b56aa2e807497dfa6559dc15b13d94eb28600f780dcb6"
+      }
+    },
+    {
+      "path": "ferramentas/lib/processos.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3256,
+        "sha256": "1d443dc0202ed783052df9901ee5c006663a1e81054838d19bbcdac28e9b8e23"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 6475,
+        "sha256": "42a08f9b44ff594a1b085eb50ad4b4d3ac27733e8e447697803ca2a018e247fd"
+      }
+    },
+    {
+      "path": "ferramentas/setup/homologar_codex_mxc.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3865,
+        "sha256": "ff148752f9c7fefaab8ed13d40c0e04784d552c4c2c5c02d56ff8e5f8d0c9383"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4052,
+        "sha256": "99bb37a84f92f62620072b77bcaee940ddc692e16c17c8035edb4e315fcbfda6"
+      }
+    },
+    {
+      "path": "ferramentas/setup/npm.ps1",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1755,
+        "sha256": "dee230605129615f293be00f44819daf668f68c82f7f170356d16fe537222f84"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1970,
+        "sha256": "cb34ceef8eb8190e7b5ae02a2f10ebc393732368b8aaecc775e9378b93c6f21c"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1593,
+        "sha256": "9431d0fc382984315f689907a26b608ab75b667351520967fd7abc11fda3dc43"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2526,
+        "sha256": "3cb677ade15fcc40859900cf9d1cf001df5ff6b450cc0fabe33501d7972ffbc6"
+      }
+    }
+  ],
+  "revisaoLocal": "Codex desta sessão; fontes/diff e escopo conferidos",
+  "revisaoIndependente": "nao_executada",
+  "aprovacaoDiffR3Lucas": "pendente"
+}

@@ -1,0 +1,983 @@
+{
+  "nome": "shadcn",
+  "repo": "shadcn-ui/ui",
+  "prefixo": "skills/shadcn",
+  "adaptacao": "CLI 4.23.1; sem init --preset, novas dependências ou tema substituto.",
+  "status": "preparacao",
+  "aprovacao": "pendente Lucas",
+  "arquivos": [
+    {
+      "path": "LICENSE.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/LICENSE.md",
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "bytes": 1063
+    },
+    {
+      "path": "skills/shadcn/SKILL.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/SKILL.md",
+      "sha256": "93951e5e83f616a3e046491c00d770bd54c0a64164706cd1191822a233d27592",
+      "bytes": 21606
+    },
+    {
+      "path": "skills/shadcn/agents/openai.yml",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/agents/openai.yml",
+      "sha256": "35db91b1eef58b2abe01da9b88577de5a44e233b740cd93d692ddeeadd2afe4d",
+      "bytes": 238
+    },
+    {
+      "path": "skills/shadcn/assets/shadcn-small.png",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/assets/shadcn-small.png",
+      "sha256": "0ecc62d682727f68fc4937eed19960c706714fa084d44f63028d611ae02bf3d7",
+      "bytes": 1049
+    },
+    {
+      "path": "skills/shadcn/assets/shadcn.png",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/assets/shadcn.png",
+      "sha256": "7d60ad6fec4d89a0d44ba5a3c9283d2fea0047af5467f9227040e20d927d39b7",
+      "bytes": 3852
+    },
+    {
+      "path": "skills/shadcn/assets/showcase/color-pair.tsx",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/assets/showcase/color-pair.tsx",
+      "sha256": "6028f0b677912216822fdaf76ae6b8863c429916ed4a9626b73f4de4506f8ee4",
+      "bytes": 3448
+    },
+    {
+      "path": "skills/shadcn/assets/showcase/preview-states.css",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/assets/showcase/preview-states.css",
+      "sha256": "8d9e3cec24dd01b11c5ba12196d0376a131797d9ad247ea624e66eb8bbf61b0e",
+      "bytes": 425
+    },
+    {
+      "path": "skills/shadcn/assets/showcase/state-matrix.tsx",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/assets/showcase/state-matrix.tsx",
+      "sha256": "07794119fe05ff735358b3f8ca30a8297617ab64dfb3901dce4d89fe5f443458",
+      "bytes": 1682
+    },
+    {
+      "path": "skills/shadcn/cli.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/cli.md",
+      "sha256": "a381e35bf36fe7bb851952c13707e01e82434fd7a4a4e53f6df26c6370838904",
+      "bytes": 17304
+    },
+    {
+      "path": "skills/shadcn/customization.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/customization.md",
+      "sha256": "a19e81c78843df255e85755e52659268d793845add845b34ad8091f62bff3af9",
+      "bytes": 6279
+    },
+    {
+      "path": "skills/shadcn/design-system-page.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/design-system-page.md",
+      "sha256": "c541d661af159548744be3e27f79e7da710ab83f9afd448a4346f7ff1531d328",
+      "bytes": 15790
+    },
+    {
+      "path": "skills/shadcn/design-system.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/design-system.md",
+      "sha256": "9ed11e93e7e80e34c8795d5ba82e5420ca905e8e9949fef79cbe9239184fd06b",
+      "bytes": 21621
+    },
+    {
+      "path": "skills/shadcn/evals/evals.json",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/evals/evals.json",
+      "sha256": "e82c747326a5c21e37a1c962274d36b1bfebb3e6602ee368b98e2dba5db18369",
+      "bytes": 10626
+    },
+    {
+      "path": "skills/shadcn/mcp.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/mcp.md",
+      "sha256": "8d696b4e45b7d0e337367248513bd9acebe8f3bcfd7b748c775e5a337c8f38c8",
+      "bytes": 3510
+    },
+    {
+      "path": "skills/shadcn/registry.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/registry.md",
+      "sha256": "4f239be36bd2b58e17047db1ca80ab7da00e15a8b73242e5e4d50d113c4caa05",
+      "bytes": 8817
+    },
+    {
+      "path": "skills/shadcn/rules/base-vs-radix.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/base-vs-radix.md",
+      "sha256": "2b2deb47d004285220c1fc6b38bb2edc2d0ccbcdafd031b0b189d5d8ed0d1ba8",
+      "bytes": 6954
+    },
+    {
+      "path": "skills/shadcn/rules/chat.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/chat.md",
+      "sha256": "4b4610d487ddc9751f3cfe0c554a06560ac723fcc2460abad77a1d3c7c9a4b95",
+      "bytes": 17626
+    },
+    {
+      "path": "skills/shadcn/rules/composition.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/composition.md",
+      "sha256": "f282df828d83a91132a846ddb62eea149a7c7c94822e9ca88cfddf85af01aa41",
+      "bytes": 4892
+    },
+    {
+      "path": "skills/shadcn/rules/forms.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/forms.md",
+      "sha256": "29593e14381e34626f8e0e9c15c59f3394b92a0623af6a6ec94585400123853c",
+      "bytes": 4857
+    },
+    {
+      "path": "skills/shadcn/rules/icons.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/icons.md",
+      "sha256": "d4a58266648872d9ee07d0c2368843a1cb88b8253b7f528dd7bda9d68b6c2535",
+      "bytes": 1958
+    },
+    {
+      "path": "skills/shadcn/rules/styling.md",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/rules/styling.md",
+      "sha256": "f88fbd72dff862805b786dc7d7e4c74c83030fc278c5b97c993e4e665001798c",
+      "bytes": 4675
+    },
+    {
+      "path": "skills/shadcn/scripts/showcase-coverage.mjs",
+      "destino": "orquestracao/preparacao-skills/shadcn/conteudo/skills/shadcn/scripts/showcase-coverage.mjs",
+      "sha256": "fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa",
+      "bytes": 1453
+    }
+  ],
+  "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+  "analise": {
+    "scripts": [
+      "skills/shadcn/scripts/showcase-coverage.mjs"
+    ],
+    "licencas": [
+      "LICENSE.md"
+    ],
+    "instrucoes": [
+      "skills/shadcn/SKILL.md"
+    ],
+    "execucao": "nenhum conteúdo baixado foi executado",
+    "revisao": "análise estática de padrões; revisão humana integral pendente",
+    "alertas": [
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 5,
+        "trecho": "allowed-tools: Bash(npx shadcn@latest *), Bash(pnpm dlx shadcn@latest *), Bash(bunx --bun shadcn@latest *)"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 12,
+        "trecho": "> **IMPORTANT:** Run all CLI commands using the project's package runner: `npx shadcn@latest`, `pnpm dlx shadcn@latest`, or `bunx --bun shadcn@latest` — based on the project's `packageManager`. Examples below use `npx shadcn@latest` but sub"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 17,
+        "trecho": "!`npx shadcn@latest info --json`"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 20,
+        "trecho": "The JSON above contains the project config and installed components. Use `npx shadcn@latest docs <component>` to get documentation and example URLs for any component."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 24,
+        "trecho": "1. **Use existing components first.** Use `npx shadcn@latest search` to check registries before writing custom UI. Check community registries too."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 55,
+        "trecho": "- **Use `asChild` (radix) or `render` (base) for custom triggers.** Check `base` field from `npx shadcn@latest info`. → [base-vs-radix.md](./rules/base-vs-radix.md)"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 89,
+        "trecho": "- **Never decode preset codes or build preset URLs manually.** Use `npx shadcn@latest preset decode <code>`, `preset url <code>`, or `preset open <code>`. For project-aware preset detection, use `npx shadcn@latest preset resolve`."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 90,
+        "trecho": "- **Apply preset codes directly with the CLI.** Use `npx shadcn@latest apply <code>` for existing projects, or `npx shadcn@latest init --preset <code>` when initializing."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 163,
+        "trecho": "- **`packageManager`** → use this for any non-shadcn dependency installs (e.g. `pnpm add date-fns` vs `npm install date-fns`)."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 164,
+        "trecho": "- **`preset`** → resolved preset code and values for the current project. Use `npx shadcn@latest preset resolve --json` when you only need preset information."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 170,
+        "trecho": "Run `npx shadcn@latest docs <component>` to get the URLs for a component's documentation, examples, and API reference. Fetch these URLs to get the actual content."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 172,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 173,
+        "trecho": "npx shadcn@latest docs button dialog select"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 176,
+        "trecho": "**When creating, fixing, debugging, or using a component, always run `npx shadcn@latest docs` and fetch the URLs first.** This ensures you're working with the correct API and usage patterns rather than guessing."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 180,
+        "trecho": "1. **Get project context** — already injected above. Run `npx shadcn@latest info` again if you need to refresh."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 182,
+        "trecho": "3. **Find components** — `npx shadcn@latest search`."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 183,
+        "trecho": "4. **Get docs and examples** — run `npx shadcn@latest docs <component>` to get URLs, then fetch them. Use `npx shadcn@latest view` to browse registry items you haven't installed. To preview changes to installed components, use `npx shadcn@l"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 184,
+        "trecho": "5. **Install or update** — `npx shadcn@latest add`. When updating existing components, use `--dry-run` and `--diff` to preview changes first (see [Updating Components](#updating-components) below)."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 185,
+        "trecho": "6. **Fix imports in third-party components** — After adding components from community registries (e.g. `@bundui`, `@magicui`), check the added non-UI files for hardcoded import paths like `@/components/ui/...`. These won't match the project"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 189,
+        "trecho": "   - **Inspect current preset**: `npx shadcn@latest preset resolve`. Use `--json` when you need structured values."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 190,
+        "trecho": "   - **Inspect incoming preset**: `npx shadcn@latest preset decode <code>`. Use `preset url <code>` or `preset open <code>` to share or open the preset builder."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 191,
+        "trecho": "   - **Overwrite**: `npx shadcn@latest apply <code>`. Overwrites detected components, fonts, and CSS variables."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 192,
+        "trecho": "   - **Partial**: `npx shadcn@latest apply <code> --only theme,font`. Updates only the selected preset parts without reinstalling UI components. Supported values are `theme` and `font`; comma-separated combinations are allowed. `icon` is in"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 193,
+        "trecho": "   - **Merge**: `npx shadcn@latest init --preset <code> --force --no-reinstall`, then run `npx shadcn@latest info` to list installed components, then for each installed component use `--dry-run` and `--diff` to [smart merge](#updating-compo"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 194,
+        "trecho": "   - **Skip**: `npx shadcn@latest init --preset <code> --force --no-reinstall`. Only updates config and CSS, leaves components as-is."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 212,
+        "trecho": "1. Run `npx shadcn@latest add <component> --dry-run` to see all files that would be affected."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 213,
+        "trecho": "2. For each file, run `npx shadcn@latest add <component> --diff <file>` to see what changed upstream vs local."
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 222,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 224,
+        "trecho": "npx shadcn@latest init --name my-app --preset base-nova"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 225,
+        "trecho": "npx shadcn@latest init --name my-app --preset a2r6bw --template vite"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 228,
+        "trecho": "npx shadcn@latest init --name my-ds --preset b0 --template vite --no-monorepo -y"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 229,
+        "trecho": "npx shadcn@latest init --name my-ds --base base --preset maia --template vite --no-monorepo -y"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 230,
+        "trecho": "npx shadcn@latest add --all -y"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 233,
+        "trecho": "npx shadcn@latest init --name my-app --preset base-nova --monorepo"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 234,
+        "trecho": "npx shadcn@latest init --name my-app --preset base-nova --template next --monorepo"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 237,
+        "trecho": "npx shadcn@latest init --preset base-nova"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 238,
+        "trecho": "npx shadcn@latest init --defaults  # shortcut: --template=next --preset=nova (base style implied)"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 241,
+        "trecho": "npx shadcn@latest apply a2r6bw"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 242,
+        "trecho": "npx shadcn@latest apply a2r6bw --only theme"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 243,
+        "trecho": "npx shadcn@latest apply a2r6bw --only font"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 244,
+        "trecho": "npx shadcn@latest apply a2r6bw --only theme,font"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 247,
+        "trecho": "npx shadcn@latest preset decode a2r6bw"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 248,
+        "trecho": "npx shadcn@latest preset url a2r6bw"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 249,
+        "trecho": "npx shadcn@latest preset open a2r6bw"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 250,
+        "trecho": "npx shadcn@latest preset resolve"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 251,
+        "trecho": "npx shadcn@latest preset resolve --json"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 254,
+        "trecho": "npx shadcn@latest add button card dialog"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 255,
+        "trecho": "npx shadcn@latest add @magicui/shimmer-button"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 256,
+        "trecho": "npx shadcn@latest add owner/repo/item"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 257,
+        "trecho": "npx shadcn@latest add --all"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 260,
+        "trecho": "npx shadcn@latest add button --dry-run"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 261,
+        "trecho": "npx shadcn@latest add button --diff button.tsx"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 262,
+        "trecho": "npx shadcn@latest add @acme/form --view button.tsx"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 263,
+        "trecho": "npx shadcn@latest add owner/repo/item --dry-run"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 266,
+        "trecho": "npx shadcn@latest search @shadcn -q \"sidebar\""
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 267,
+        "trecho": "npx shadcn@latest search @tailark -q \"stats\""
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 268,
+        "trecho": "npx shadcn@latest search owner/repo -q \"login\""
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 269,
+        "trecho": "npx shadcn@latest search                          # all configured registries"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 270,
+        "trecho": "npx shadcn@latest search @shadcn -q \"menu\" -t ui  # filter by item type"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 273,
+        "trecho": "npx shadcn@latest docs button dialog select"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 276,
+        "trecho": "npx shadcn@latest view @shadcn/button"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 277,
+        "trecho": "npx shadcn@latest view owner/repo/item"
+      },
+      {
+        "arquivo": "skills/shadcn/SKILL.md",
+        "linha": 282,
+        "trecho": "**Preset codes:** Version-prefixed base62 strings (e.g. `a2r6bw` or `b0`), from [ui.shadcn.com](https://ui.shadcn.com)."
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 5,
+        "trecho": "> **IMPORTANT:** Always run commands using the project's package runner: `npx shadcn@latest`, `pnpm dlx shadcn@latest`, or `bunx --bun shadcn@latest`. Check `packageManager` from project context to choose the right one. Examples below use `"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 22,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 23,
+        "trecho": "npx shadcn@latest init [components...] [options]"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 43,
+        "trecho": "`npx shadcn@latest create` is an alias for `npx shadcn@latest init`."
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 47,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 48,
+        "trecho": "npx shadcn@latest apply [preset] [options]"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 65,
+        "trecho": "> **IMPORTANT:** To compare local components against upstream or to preview changes, ALWAYS use `npx shadcn@latest add <component> --dry-run`, `--diff`, or `--view`. NEVER fetch raw files from GitHub or other sources manually. The CLI handl"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 67,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 68,
+        "trecho": "npx shadcn@latest add [components...] [options]"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 90,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 92,
+        "trecho": "npx shadcn@latest add button --dry-run"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 95,
+        "trecho": "npx shadcn@latest add button --diff"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 98,
+        "trecho": "npx shadcn@latest add button --diff button.tsx"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 101,
+        "trecho": "npx shadcn@latest add button --view"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 104,
+        "trecho": "npx shadcn@latest add button --view button.tsx"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 107,
+        "trecho": "npx shadcn@latest add https://api.npoint.io/abc123 --dry-run"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 110,
+        "trecho": "npx shadcn@latest add owner/repo/item --dry-run"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 113,
+        "trecho": "npx shadcn@latest add button --diff globals.css"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 124,
+        "trecho": "> **`npx shadcn@latest add --dry-run` vs `npx shadcn@latest view`:** Prefer `npx shadcn@latest add --dry-run/--diff/--view` over `npx shadcn@latest view` when the user wants to preview changes to their project. `npx shadcn@latest view` only"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 132,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 133,
+        "trecho": "npx shadcn@latest search [registries...] [options]"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 136,
+        "trecho": "Fuzzy search across registries. Also aliased as `npx shadcn@latest list`."
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 152,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 153,
+        "trecho": "npx shadcn@latest view <items...> [options]"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 157,
+        "trecho": "`npx shadcn@latest view @shadcn/button`,"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 158,
+        "trecho": "`npx shadcn@latest view owner/repo/item`."
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 162,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 163,
+        "trecho": "npx shadcn@latest docs <components...> [options]"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 168,
+        "trecho": "Example output for `npx shadcn@latest docs input button`:"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 174,
+        "trecho": "  docs      https://ui.shadcn.com/docs/components/radix/input"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 175,
+        "trecho": "  examples  https://raw.githubusercontent.com/.../examples/input-example.tsx"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 178,
+        "trecho": "  docs      https://ui.shadcn.com/docs/components/radix/button"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 179,
+        "trecho": "  examples  https://raw.githubusercontent.com/.../examples/button-example.tsx"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 186,
+        "trecho": "Do not use this command. Use `npx shadcn@latest add --diff` instead."
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 190,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 191,
+        "trecho": "npx shadcn@latest info [options]"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 236,
+        "trecho": "The `info` output includes a **Links** section with templated URLs for component docs, source, and examples. For resolved URLs, use `npx shadcn@latest docs <component>` instead."
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 240,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 241,
+        "trecho": "npx shadcn@latest build [registry] [options]"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 277,
+        "trecho": "3. **URL:** `--preset \"https://ui.shadcn.com/init?base=radix&style=nova&...\"`"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 279,
+        "trecho": "> **IMPORTANT:** Never try to decode, fetch, or resolve preset codes manually. Preset codes are opaque — pass them directly to `npx shadcn@latest init --preset <code>` and let the CLI handle resolution."
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 280,
+        "trecho": "> Use `npx shadcn@latest apply --preset <code>` when overwriting an existing project's preset."
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 286,
+        "trecho": "- **Overwrite / Re-install** → `npx shadcn@latest apply --preset <code>`. Overwrites all detected component files with the new preset styles. Use when the user hasn't customized components."
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 287,
+        "trecho": "- **Merge** → `npx shadcn@latest init --preset <code> --force --no-reinstall`, then run `npx shadcn@latest info` to get the list of installed components and use the [smart merge workflow](./SKILL.md#updating-components) to update them one b"
+      },
+      {
+        "arquivo": "skills/shadcn/cli.md",
+        "linha": 288,
+        "trecho": "- **Skip** → `npx shadcn@latest init --preset <code> --force --no-reinstall`. Only updates config and CSS variables, leaves existing components as-is."
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 66,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 68,
+        "trecho": "npx shadcn@latest apply --preset a2r6bw"
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 71,
+        "trecho": "npx shadcn@latest apply a2r6bw"
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 74,
+        "trecho": "npx shadcn@latest apply --preset nova"
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 77,
+        "trecho": "npx shadcn@latest init --preset nova --force --no-reinstall"
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 80,
+        "trecho": "npx shadcn@latest apply --preset \"https://ui.shadcn.com/init?base=radix&style=nova&theme=blue&...\""
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 89,
+        "trecho": "Add variables to the file at `tailwindCssFile` from `npx shadcn@latest info` (typically `globals.css`). Never create a new CSS file for this."
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 111,
+        "trecho": "When `tailwindVersion` is `\"v3\"` (check via `npx shadcn@latest info`), register in `tailwind.config.js` instead:"
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 200,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 201,
+        "trecho": "npx shadcn@latest add button --diff"
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 206,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 207,
+        "trecho": "npx shadcn@latest add button --dry-run        # see all affected files"
+      },
+      {
+        "arquivo": "skills/shadcn/customization.md",
+        "linha": 208,
+        "trecho": "npx shadcn@latest add button --diff button.tsx # see the diff for a specific file"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 39,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 40,
+        "trecho": "npx shadcn@latest init --preset <code> --template vite --name <app> --no-monorepo -y"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 45,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 46,
+        "trecho": "npx shadcn@latest init --base base --preset <style> --template vite --name <app> --no-monorepo -y"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 51,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 53,
+        "trecho": "npx shadcn@latest info --json"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 77,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 78,
+        "trecho": "npx shadcn@latest add --all -y"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 91,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 92,
+        "trecho": "npx tsc -p tsconfig.app.json --noEmit   # Vite."
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 93,
+        "trecho": "npx tsc --noEmit                        # Next.js."
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 191,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 213,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 214,
+        "trecho": "npm install @fontsource-variable/inter @fontsource-variable/cormorant-garamond @fontsource-variable/jetbrains-mono"
+      },
+      {
+        "arquivo": "skills/shadcn/design-system.md",
+        "linha": 357,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/mcp.md",
+        "linha": 9,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/mcp.md",
+        "linha": 28,
+        "trecho": "> **Tip:** MCP tools handle registry operations (search, view, install). For project configuration (aliases, framework, Tailwind version), use `npx shadcn@latest info` — there is no MCP equivalent."
+      },
+      {
+        "arquivo": "skills/shadcn/mcp.md",
+        "linha": 92,
+        "trecho": "    \"@acme\": \"https://acme.com/r/{name}.json\","
+      },
+      {
+        "arquivo": "skills/shadcn/mcp.md",
+        "linha": 94,
+        "trecho": "      \"url\": \"https://private.com/r/{name}.json\","
+      },
+      {
+        "arquivo": "skills/shadcn/mcp.md",
+        "linha": 105,
+        "trecho": "Community registry index: `https://ui.shadcn.com/r/registries.json`"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 13,
+        "trecho": "  from `public/r`. Use `npx shadcn@latest build` to create this form."
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 29,
+        "trecho": "  \"$schema\": \"https://ui.shadcn.com/schema/registry.json\","
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 31,
+        "trecho": "  \"homepage\": \"https://acme.com\","
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 62,
+        "trecho": "  \"$schema\": \"https://ui.shadcn.com/schema/registry.json\","
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 64,
+        "trecho": "  \"homepage\": \"https://acme.com\","
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 188,
+        "trecho": "| `https://example.com/r/button.json` | url       | Built registry item JSON at that URL.                        |"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 229,
+        "trecho": "  -> read https://raw.githubusercontent.com/{owner}/{repo}/{sha}/registry.json"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 243,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 244,
+        "trecho": "npx shadcn@latest build"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 245,
+        "trecho": "npx shadcn@latest build registry.json --output public/r"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 250,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 251,
+        "trecho": "npx shadcn@latest list @acme"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 252,
+        "trecho": "npx shadcn@latest search @acme -q \"login\""
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 253,
+        "trecho": "npx shadcn@latest view @acme/login-form"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 254,
+        "trecho": "npx shadcn@latest add @acme/login-form --dry-run"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 255,
+        "trecho": "npx shadcn@latest registry validate ./registry.json"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 260,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 261,
+        "trecho": "npx shadcn@latest list owner/repo"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 262,
+        "trecho": "npx shadcn@latest search owner/repo -q \"login\""
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 263,
+        "trecho": "npx shadcn@latest view owner/repo/item"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 264,
+        "trecho": "npx shadcn@latest add owner/repo/item --dry-run"
+      },
+      {
+        "arquivo": "skills/shadcn/registry.md",
+        "linha": 265,
+        "trecho": "npx shadcn@latest registry validate owner/repo"
+      },
+      {
+        "arquivo": "skills/shadcn/rules/base-vs-radix.md",
+        "linha": 3,
+        "trecho": "API differences between `base` and `radix`. Check the `base` field from `npx shadcn@latest info`."
+      },
+      {
+        "arquivo": "skills/shadcn/rules/chat.md",
+        "linha": 6,
+        "trecho": "Install: `npx shadcn@latest add message-scroller message bubble attachment marker trace code-block`"
+      }
+    ]
+  }
+}

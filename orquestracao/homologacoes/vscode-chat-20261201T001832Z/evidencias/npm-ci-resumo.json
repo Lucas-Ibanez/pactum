@@ -1,0 +1,11 @@
+{
+  "codigo": 0,
+  "erro": null,
+  "timeout": false,
+  "duracaoSegundos": 25.922,
+  "launcher": "ferramentas/setup/npm.ps1 ci --offline",
+  "node": "26.13.1",
+  "npm": "11.19.0 verificado pelo launcher",
+  "nodeModulesAnterior": false,
+  "candidato": "3a8bf8998d29e1f182c0a2921c4f00f47ba295c967b2e205a7a3f66824e2aa9a"
+}

@@ -1,0 +1,8 @@
+{
+  "codigo": 0,
+  "stdoutStderr": "",
+  "recibosAdicionais": "{\"evento\":\"SessionStart\",\"papel\":\"orquestrador\",\"modelo\":null,\"campos\":[\"agent_type\",\"cwd\",\"hook_event_name\",\"session_id\",\"source\",\"transcript_path\"]}\n",
+  "configuracao": "command=node, args=[script], timeout2, onFailure=block; formato equivalente ao projeto",
+  "inferenciasSolicitadas": 0,
+  "trustAlterado": false
+}

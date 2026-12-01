@@ -1,0 +1,8 @@
+{
+  "candidatoSHA256": "8ad9cf8bcaf474a71ed95d434eed7b9b93319215e416922a564785c561f51175",
+  "comando": "Node26 ferramentas/pipeline.mjs completo",
+  "codigo": 2148732969,
+  "duracaoSegundos": 22.24,
+  "instalacao": "npm ci limpo codigo0, 248 pacotes, lock original",
+  "cacheNoInicio": false
+}

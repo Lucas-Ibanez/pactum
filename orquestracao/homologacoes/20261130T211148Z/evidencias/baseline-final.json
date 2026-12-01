@@ -1,0 +1,7 @@
+{
+  "origem": "setup",
+  "comando": "Node26 ferramentas/guardas/baseline.mjs",
+  "codigo": 0,
+  "stdout": "Baseline de proteção íntegra.",
+  "produtoLiberado": false
+}

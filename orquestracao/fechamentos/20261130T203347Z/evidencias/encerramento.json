@@ -1,0 +1,14 @@
+{
+  "dataUTC": "2026-11-30T21:08:14.967998+00:00",
+  "candidatoSHA256": "c15e5fcdbb9e3347291f50d155bbb82cfa636634e76eef530971703e20406219",
+  "portaoCodigo": 0,
+  "setupCodigo": 0,
+  "testesPorExecucao": 43,
+  "fontesEstaveis": 730,
+  "alteracoesInesperadas": [],
+  "auditoriaAnteriorPreservada": true,
+  "outrasIAsChamadas": 0,
+  "produtoLiberado": false,
+  "revisaoIndependente": "pendente",
+  "aprovacaoR3Lucas": "pendente"
+}

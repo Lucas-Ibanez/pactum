@@ -1,0 +1,94 @@
+{
+  "id": "BOOT-setup-13773d60-8727-43de-b816-08cc52f8de80",
+  "origem": "setup",
+  "modo": "setup",
+  "codigo": 1,
+  "node": "26.13.1",
+  "npm": "11.19.0",
+  "runtimeAprovado": true,
+  "commit": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "duracaoMs": 14509,
+  "passos": [
+    {
+      "passo": "integridade",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "{\n  \"schema\": 1,\n  \"fontes\": {\n    \"mvp\": {\n      \"raiz\": \"pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"3690d2633311b95310f7e06c8b428fb9d935298e2d52647c8cc6c192b721837a\",\n      \"versao\": \"3.0\",\n      \"arquivos\": 68,\n      \"entradas\": 67,\n      \"manifesto\": \"04_conferencia_e_rastreabilidade/manifesto_sha256.json\",\n      \"sha256\": \"dd203959a0f0fc2a9ea52244b4e10ecc2edc7226515997e9fbb468c7185ed957\",\n      \"extras\": []\n    },\n    \"branding\": {\n      \"raiz\": \"pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"456e44b23648ca85bd8647011075b06cbd2a8faab772fcd89752dedc6f0e91c6\",\n      \"versao\": \"1.1.0\",\n      \"arquivos\": 93,\n      \"entradas\": 92,\n      \"manifesto\": \"MANIFEST.json\",\n      \"sha256\": \"a7e90cd93bd9205d0267afc7eb3df7ca1b2bcc943919b83d49ba691eba5afa9a\",\n      \"extras\": []\n    }\n  },\n  \"versoes\": {\n    \"pacote\": \"3.0\",\n    \"cenario\": \"2.0\",\n    \"roteiro\": \"2.1\",\n    \"branding\": \"1.1.0\"\n  },\n  \"anexos\": [\n    {\n      \"id\": \"arquitetura-agentica-v3\",\n      \"destino\": \"docs/arquitetura-agentica-v3.md\",\n      \"sha256\": \"ff9dee0ba6836dab5d0758b65dd9ac58bc61e5080b114a692444ef2c3ae266c5\"\n    },\n    {\n      \"id\": \"stack-v2\",\n      \"destino\": \"docs/stack-v2.md\",\n      \"sha256\": \"a185e67895bb808c99c4e535d965b03dd2425d0a1999a86f32e0691ddcdca155\"\n    },\n    {\n      \"id\": \"guia-pacote-mvp-v3\",\n      \"destino\": \"docs/guias/guia-pacote-mvp-v3.md\",\n      \"sha256\": \"9cc9fd4c5703a112fc159d62a8bed0717514d443fbc51e13dfe8dd5b72a354a5\"\n    },\n    {\n      \"id\": \"guia-branding-v1.1\",\n      \"destino\": \"docs/guias/guia-branding-v1.1.md\",\n      \"sha256\": \"1d594c461fce3f94212fe1b7cd02f8b3c37421526205cc4e5b737328f38d1e53\"\n    }\n  ]\n}\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "duracaoMs": 1170
+    },
+    {
+      "passo": "skills",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "11 skills próprias conferidas; externas não ativadas.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "duracaoMs": 235
+    },
+    {
+      "passo": "agentes",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "{\n  \"papeis\": 11,\n  \"nativos\": 4,\n  \"externos\": 7,\n  \"status\": \"validado_offline\",\n  \"online\": \"nao_executado\",\n  \"observacao\": \"Sintaxe/campos conforme docs e CLI local. Carregamento de contexto, login, modelos, esforço e hooks no host real pendentes; não consome assinatura.\"\n}\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "duracaoMs": 145
+    },
+    {
+      "passo": "tokens",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "duracaoMs": 1237
+    },
+    {
+      "passo": "dados",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Pacote HZ-2031-01 validado: 16 eventos, 16 referências de estado, 23 documentos; hash 7dd2cc84f2c192c57211e4340f9735308b27a2ce0609a8b5d0c44751405660c1\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "duracaoMs": 1366
+    },
+    {
+      "passo": "typecheck",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "duracaoMs": 883
+    },
+    {
+      "passo": "lint",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "duracaoMs": 200
+    },
+    {
+      "passo": "test",
+      "codigo": 1,
+      "sinal": null,
+      "stdout": "\n RUN  v5.1.2 <repo>\n\n ❯ testes/pacote.test.ts (5 tests | 1 failed) 7144ms\n   ❯ importação do pacote entregue, sem motor fictício (5)\n     × gera os mesmos bytes e hash em outro caminho da máquina 6132ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 4 passed (5)\n   Start at  16:44:48\n   Duration  7.64s (tests 97%, import 3%)\n\n",
+      "stderr": "\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  testes/pacote.test.ts > importação do pacote entregue, sem motor fictício > gera os mesmos bytes e hash em outro caminho da máquina\nTestTimeoutError: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n ❯ testes/pacote.test.ts:20:3\n\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n",
+      "erro": null,
+      "timeout": false,
+      "duracaoMs": 8293
+    }
+  ],
+  "produto": "nao_implementado"
+}

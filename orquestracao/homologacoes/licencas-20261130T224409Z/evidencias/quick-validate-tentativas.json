@@ -1,0 +1,19 @@
+{
+  "comando": "quick_validate.py candidata shadcn-pactum",
+  "tentativas": [
+    {
+      "python": "3.14",
+      "codigo": 1,
+      "erro": "ModuleNotFoundError: No module named 'yaml'"
+    },
+    {
+      "python": "3.12",
+      "codigo": 1,
+      "erro": "ModuleNotFoundError: No module named 'yaml'"
+    }
+  ],
+  "validacaoOficialExecutada": false,
+  "dependenciaInstalada": false,
+  "substituicaoDoValidador": false,
+  "alternativa": "validacao-candidata.json documenta conferência estrutural independente, sem fingir sucesso do helper"
+}

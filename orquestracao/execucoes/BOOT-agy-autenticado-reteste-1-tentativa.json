@@ -1,0 +1,10 @@
+{
+  "origem": "setup",
+  "id": "0f5c16a1-ba9f-4fa5-8134-f923bc1cc5da",
+  "tarefa": "BOOT-agy-autenticado",
+  "modelo": "gemini-4-hydrogen-low",
+  "esforco": "low",
+  "status": "tentativa_iniciada",
+  "candidato": "0847f2e94e5962358685ecb43523fd76b20c96025f0f9611ca3855989ab7326c",
+  "guardaNativaComprovada": true
+}

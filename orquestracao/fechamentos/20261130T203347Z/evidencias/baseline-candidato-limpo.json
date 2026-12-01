@@ -1,0 +1,13 @@
+{
+  "somenteCopia": true,
+  "diferencas": [
+    "ferramentas/agentes/execucao_vinculada.mjs",
+    "ferramentas/agentes/resultado.mjs",
+    "ferramentas/lib/processo_windows.cs",
+    "ferramentas/lib/processo_windows.ps1",
+    "ferramentas/lib/processos.mjs",
+    "ferramentas/setup/homologar_codex_mxc.mjs",
+    "ferramentas/setup/npm.ps1"
+  ],
+  "alteracaoOriginal": false
+}

@@ -1,0 +1,16 @@
+{
+  "id": "BOOT-diagnostico-agy",
+  "papel": "batedor",
+  "estado": "rascunho",
+  "risco": "R1",
+  "modelo": "gemini-4-hydrogen-low",
+  "esforco": "low",
+  "escrita": [],
+  "leitura": ["src/dominio/tipos.ts"],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "criterios": [{ "id": "C1", "comando": "npm run portao", "esperado": "código 0; diagnóstico não chama modelo nem autoriza produto" }],
+  "aprovacaoPlano": null
+}

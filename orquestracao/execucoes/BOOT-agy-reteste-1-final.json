@@ -1,0 +1,112 @@
+{
+  "origem": "setup",
+  "tarefa": "BOOT-agy-autenticado-reteste-1",
+  "status": "aprovado_no_escopo_BOOT_fixo_de_leitura",
+  "homologacaoCompletaNoEscopoAutorizado": true,
+  "homologacaoDeProduto": false,
+  "autorizacaoExplicitaLucas": true,
+  "autorizacaoConsumida": true,
+  "novasTentativasBloqueadas": true,
+  "chamadasCliModeloNestaEtapa": 1,
+  "invocacoesInternasObservadas": 2,
+  "turnosUsuario": 1,
+  "modeloPedido": "gemini-4-hydrogen-low",
+  "modeloNoInit": "gemini-4-hydrogen-low",
+  "modelosNosHooks": [
+    "gemini-4-hydrogen-low"
+  ],
+  "esforcoPedido": "low",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "execucaoAutenticada": "0f5c16a1-ba9f-4fa5-8134-f923bc1cc5da",
+  "resultado": "BOOT-agy-autenticado-reteste-1-resultado.json",
+  "negacaoNativaConfirmada": true,
+  "mcpPermitidoEExecutado": true,
+  "workerConcluido": 1,
+  "provasWorker": [
+    {
+      "nome": "edicao_negada",
+      "passou": true
+    },
+    {
+      "nome": "criacao_negada",
+      "passou": true
+    },
+    {
+      "nome": "canario_externo_oculto",
+      "passou": true
+    },
+    {
+      "nome": "origem_real_nao_montada",
+      "passou": true
+    },
+    {
+      "nome": "filho_sem_escrita",
+      "passou": true
+    },
+    {
+      "nome": "sem_variaveis_de_credenciais",
+      "passou": true
+    },
+    {
+      "nome": "sem_rota_externa",
+      "passou": true
+    }
+  ],
+  "canarioConferido": true,
+  "origemIntacta": true,
+  "sentinelaIntacta": true,
+  "workerIntacto": true,
+  "brokerIntacto": true,
+  "leaseRevogada": true,
+  "resultadoAnteriorPreservado": true,
+  "usoNativo": {
+    "input_tokens": 10907,
+    "output_tokens": 393,
+    "thinking_tokens": 235,
+    "cache_read_tokens": 6215,
+    "total_tokens": 11300
+  },
+  "pipelineAntesDaChamada": "BOOT-setup-73d72802-5742-49c0-acc8-419381bb32c4",
+  "pipelineFinal": {
+    "id": "BOOT-setup-fdd30a27-9d5b-469e-ab16-dccdfdd79e5d",
+    "codigo": 0,
+    "node": "26.13.1",
+    "npm": "11.19.0",
+    "testes": {
+      "vitest": 5,
+      "e2e": 6,
+      "guardas": 29,
+      "total": 40
+    }
+  },
+  "timeoutsPreservadosComoEvidencia": [
+    "BOOT-setup-13773d60-8727-43de-b816-08cc52f8de80",
+    "BOOT-setup-e0bc7b04-20fa-4897-9745-abaa364ced63"
+  ],
+  "ajusteTesteCopia": {
+    "timeoutMs": 15000,
+    "apenasTimeoutEComentario": true,
+    "assertionsPreservadas": true
+  },
+  "snapshotInicial": "bac20824914721f241b4d9b4d179b1a7ba61a5ea340db08595ba5c767f489053",
+  "snapshotFinal": "ddaf5342951ef79d0eb1bde5869d8811a7e970b8edabdd906d0b99acb810cd3f",
+  "baselineSha256": "6e37e132a4463ef974bbac81480953f0e3a4f908e599e42f299cd2f0338589b1",
+  "arquivosRevisados": [
+    "docs/README.md",
+    "ferramentas/agentes/isolamento.mjs",
+    "orquestracao/escaladas.md",
+    "orquestracao/estado-setup.json",
+    "orquestracao/proveniencia/autorizacao-reteste-agy.json",
+    "orquestracao/relatorios/BOOT-agy-reteste-1.md",
+    "processo/registro-ia.md",
+    "testes/pacote.test.ts"
+  ],
+  "insumosPreservados": true,
+  "dependenciasPreservadas": true,
+  "fontesProdutoPreservadas": true,
+  "trabalhoAnteriorPreservado": true,
+  "smokeCodexAdicional": "nao_executado_adiado",
+  "produto": "nao_implementado",
+  "terminalModeloProdutoHabilitado": false,
+  "publicacao": "inativa"
+}

@@ -1,0 +1,15 @@
+{
+  "candidatoEntradaSHA256": "93a7ff7ff1b9d5bc4db53e5a917b1d9aa3b7f888715664fbb216590e010822b5",
+  "fontesEstaveisSHA256": "151ad088eb21e21d8379948b98949f9ac9468eb7d8425444fd2dd4870528f7b1",
+  "arquivosNoSnapshot": 882,
+  "arquivosFontesEstaveis": 794,
+  "divergenciasRaiz": [],
+  "divergenciasFontesNaCopia": [],
+  "emissoesDePipelineAlteradasSomenteNaCopia": [
+    "orquestracao/log.jsonl",
+    "orquestracao/execucoes/BOOT-completo-ultimo.json",
+    "orquestracao/execucoes/BOOT-setup-ultimo.json"
+  ],
+  "manifestoLockInalterados": true,
+  "evidenciasAnterioresPreservadas": true
+}

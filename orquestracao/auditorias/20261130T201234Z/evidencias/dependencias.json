@@ -1,0 +1,238 @@
+[
+  {
+    "pacote": "@base-ui/react",
+    "manifesto": "1.9.0",
+    "lock": "1.9.0",
+    "instalado": "1.9.0",
+    "engines": {
+      "node": ">=14.0.0"
+    },
+    "peers": {
+      "@date-fns/tz": "^1.2.0",
+      "@types/react": "^17 || ^18 || ^19",
+      "date-fns": "^4.0.0",
+      "react": "^17 || ^18 || ^19",
+      "react-dom": "^17 || ^18 || ^19"
+    }
+  },
+  {
+    "pacote": "lucide-react",
+    "manifesto": "1.84.0",
+    "lock": "1.84.0",
+    "instalado": "1.84.0",
+    "engines": null,
+    "peers": {
+      "@types/react": "*",
+      "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+    }
+  },
+  {
+    "pacote": "react",
+    "manifesto": "19.3.1",
+    "lock": "19.3.1",
+    "instalado": "19.3.1",
+    "engines": {
+      "node": ">=0.10.0"
+    },
+    "peers": null
+  },
+  {
+    "pacote": "react-dom",
+    "manifesto": "19.3.1",
+    "lock": "19.3.1",
+    "instalado": "19.3.1",
+    "engines": null,
+    "peers": {
+      "react": "^19.3.1"
+    }
+  },
+  {
+    "pacote": "react-markdown",
+    "manifesto": "10.1.0",
+    "lock": "10.1.0",
+    "instalado": "10.1.0",
+    "engines": null,
+    "peers": {
+      "@types/react": ">=18",
+      "react": ">=18"
+    }
+  },
+  {
+    "pacote": "remark-gfm",
+    "manifesto": "4.0.1",
+    "lock": "4.0.1",
+    "instalado": "4.0.1",
+    "engines": null,
+    "peers": null
+  },
+  {
+    "pacote": "zod",
+    "manifesto": "4.6.7",
+    "lock": "4.6.7",
+    "instalado": "4.6.7",
+    "engines": null,
+    "peers": null
+  },
+  {
+    "pacote": "@axe-core/playwright",
+    "manifesto": "4.14.1",
+    "lock": "4.14.1",
+    "instalado": "4.14.1",
+    "engines": {
+      "node": ">=22.12.0"
+    },
+    "peers": {
+      "playwright-core": ">= 1.0.0"
+    }
+  },
+  {
+    "pacote": "@playwright/test",
+    "manifesto": "1.65.1",
+    "lock": "1.65.1",
+    "instalado": "1.65.1",
+    "engines": {
+      "node": ">=20"
+    },
+    "peers": null
+  },
+  {
+    "pacote": "@tailwindcss/vite",
+    "manifesto": "4.3.5",
+    "lock": "4.3.5",
+    "instalado": "4.3.5",
+    "engines": null,
+    "peers": {
+      "vite": "^5.2.0 || ^6 || ^7 || ^8"
+    }
+  },
+  {
+    "pacote": "@types/node",
+    "manifesto": "26.6.11",
+    "lock": "26.6.11",
+    "instalado": "26.6.11",
+    "engines": null,
+    "peers": {}
+  },
+  {
+    "pacote": "@types/react",
+    "manifesto": "19.3.3",
+    "lock": "19.3.3",
+    "instalado": "19.3.3",
+    "engines": null,
+    "peers": {}
+  },
+  {
+    "pacote": "@types/react-dom",
+    "manifesto": "19.3.0",
+    "lock": "19.3.0",
+    "instalado": "19.3.0",
+    "engines": null,
+    "peers": {
+      "@types/react": "^19.3.0"
+    }
+  },
+  {
+    "pacote": "@vitejs/plugin-react",
+    "manifesto": "6.3.0",
+    "lock": "6.3.0",
+    "instalado": "6.3.0",
+    "engines": {
+      "node": "^20.19.0 || >=22.12.0"
+    },
+    "peers": {
+      "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0 || ^0.3.0",
+      "babel-plugin-react-compiler": "^1.0.0",
+      "oxc-transform-react": ">=0.152.0 <0.157.0",
+      "vite": "^8.0.0"
+    }
+  },
+  {
+    "pacote": "oxlint",
+    "manifesto": "1.95.0",
+    "lock": "1.95.0",
+    "instalado": "1.95.0",
+    "engines": {
+      "node": "^20.19.0 || >=22.12.0"
+    },
+    "peers": {
+      "oxlint-tsgolint": ">=7.0.2008",
+      "vite-plus": "*"
+    }
+  },
+  {
+    "pacote": "tailwindcss",
+    "manifesto": "4.3.5",
+    "lock": "4.3.5",
+    "instalado": "4.3.5",
+    "engines": null,
+    "peers": null
+  },
+  {
+    "pacote": "typescript",
+    "manifesto": "7.0.2",
+    "lock": "7.0.2",
+    "instalado": "7.0.2",
+    "engines": {
+      "node": ">=16.20.0"
+    },
+    "peers": null
+  },
+  {
+    "pacote": "vite",
+    "manifesto": "8.4.0",
+    "lock": "8.4.0",
+    "instalado": "8.4.0",
+    "engines": {
+      "node": "^20.19.0 || >=22.12.0"
+    },
+    "peers": {
+      "@types/node": "^20.19.0 || >=22.12.0",
+      "@vitejs/devtools": "^0.7.1 || ^0.8.0",
+      "esbuild": "^0.27.0 || ^0.28.0",
+      "jiti": ">=1.21.0",
+      "less": "^4.0.0",
+      "sass": "^1.70.0",
+      "sass-embedded": "^1.70.0",
+      "stylus": ">=0.54.8",
+      "sugarss": "^5.0.0",
+      "terser": "^5.16.0",
+      "tsx": "^4.8.1",
+      "yaml": "^2.4.2"
+    }
+  },
+  {
+    "pacote": "vitest",
+    "manifesto": "5.1.2",
+    "lock": "5.1.2",
+    "instalado": "5.1.2",
+    "engines": {
+      "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+    },
+    "peers": {
+      "@edge-runtime/vm": "*",
+      "@opentelemetry/api": "^1.9.0",
+      "@types/node": "^22.0.0 || >=24.0.0",
+      "@vitest/browser-playwright": "5.1.2",
+      "@vitest/browser-preview": "5.1.2",
+      "@vitest/browser-webdriverio": "^5.0.0-beta.5 || >=5.0.0",
+      "@vitest/coverage-istanbul": "5.1.2",
+      "@vitest/coverage-v8": "5.1.2",
+      "@vitest/ui": "5.1.2",
+      "happy-dom": "*",
+      "jsdom": "*",
+      "vite": "^6.4.0 || ^7.0.0 || ^8.0.0"
+    }
+  },
+  {
+    "pacote": "wrangler",
+    "manifesto": "4.169.1",
+    "lock": "4.169.1",
+    "instalado": "4.169.1",
+    "engines": {
+      "node": ">=22.12.0"
+    },
+    "peers": {
+      "@cloudflare/workers-types": "^5.20261127.1"
+    }
+  }
+]

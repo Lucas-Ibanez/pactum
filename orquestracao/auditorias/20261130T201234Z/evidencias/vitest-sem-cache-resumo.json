@@ -1,0 +1,7 @@
+{
+  "comando": "Node26 node_modules/vitest/vitest.mjs run",
+  "ambiente": "copia fiel sem .cache, node_modules copiado",
+  "codigo": 1,
+  "duracaoSegundos": 1.44,
+  "candidato": "e1a5f4c9c3d8f8ce07ab06211e2d243de3b86c87afed6a82d6185dbae2e0ae74"
+}

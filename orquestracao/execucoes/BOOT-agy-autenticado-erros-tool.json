@@ -1,0 +1,18 @@
+{
+  "origem": "setup",
+  "negacoesEmResultadosDeFerramentas": [
+    {
+      "tipo": "GENERIC",
+      "status": "ERROR",
+      "temErro": true,
+      "motivoDoHookConfirmado": true
+    },
+    {
+      "tipo": "GENERIC",
+      "status": "ERROR",
+      "temErro": true,
+      "motivoDoHookConfirmado": true
+    }
+  ],
+  "confirmadas": 2
+}

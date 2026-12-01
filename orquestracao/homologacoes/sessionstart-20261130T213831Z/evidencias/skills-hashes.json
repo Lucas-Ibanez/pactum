@@ -1,0 +1,84 @@
+[
+  {
+    "nome": "motion-design",
+    "repo": "lottiefiles/motion-design-skill",
+    "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+    "arquivosConferidos": 21,
+    "hashesDivergentes": [],
+    "licencasLocais": [
+      "LICENSE"
+    ],
+    "scripts": [],
+    "adaptacao": "Corporate; 150–250 ms; sem loops, números animados, Lottie ou Creator MCP; redução desativa tudo."
+  },
+  {
+    "nome": "apple-design",
+    "repo": "dickwu/apple-design-skill",
+    "commit": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+    "arquivosConferidos": 137,
+    "hashesDivergentes": [],
+    "licencasLocais": [
+      "LICENSE"
+    ],
+    "scripts": [
+      "scripts/pull-hig.mjs"
+    ],
+    "adaptacao": "Somente fundamentos web; sem Liquid Glass/convenções nativas; sem nova paleta/fonte; caixa de frase PT-BR. Submódulo somente após disponibilidade e revisão."
+  },
+  {
+    "nome": "shadcn",
+    "repo": "shadcn-ui/ui",
+    "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+    "arquivosConferidos": 22,
+    "hashesDivergentes": [],
+    "licencasLocais": [
+      "LICENSE.md"
+    ],
+    "scripts": [
+      "skills/shadcn/scripts/showcase-coverage.mjs"
+    ],
+    "adaptacao": "CLI 4.23.1; sem init --preset, novas dependências ou tema substituto."
+  },
+  {
+    "nome": "frontend-design",
+    "repo": "anthropics/skills",
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "arquivosConferidos": 2,
+    "hashesDivergentes": [],
+    "licencasLocais": [
+      "skills/frontend-design/LICENSE.txt"
+    ],
+    "scripts": [],
+    "adaptacao": "Briefing e kit prevalecem sobre preferências de fonte, paleta e direção visual."
+  },
+  {
+    "nome": "web-design-guidelines",
+    "repo": "vercel-labs/agent-skills",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "arquivosConferidos": 2,
+    "hashesDivergentes": [],
+    "licencasLocais": [],
+    "scripts": [],
+    "adaptacao": "Regras devem ser empacotadas e fixadas, sem buscar versão flutuante na rede durante auditoria."
+  },
+  {
+    "nome": "vercel-react-view-transitions",
+    "repo": "vercel-labs/agent-skills",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "arquivosConferidos": 9,
+    "hashesDivergentes": [],
+    "licencasLocais": [],
+    "scripts": [],
+    "adaptacao": "Somente transições previstas; ignorar Next.js e obrigação de implementar todos os padrões."
+  },
+  {
+    "nome": "vercel-composition-patterns",
+    "repo": "vercel-labs/agent-skills",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "arquivosConferidos": 14,
+    "hashesDivergentes": [],
+    "licencasLocais": [],
+    "scripts": [],
+    "adaptacao": "Composição React 19; sem dependências ou ampliação de escopo."
+  }
+]

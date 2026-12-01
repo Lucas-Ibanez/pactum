@@ -1,0 +1,42 @@
+{
+  "id": "BOOT-licencas-20261130T224409Z",
+  "origem": "setup",
+  "autorizacao": "Mensagem atual do Lucas: resolver pendências de licenças e preparar adaptação segura shadcn sem ativar externas, outras IAs ou MVP; preservar originais/evidências",
+  "risco": "R3",
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "escritaExata": [
+    "orquestracao/preparacao-adaptacoes/shadcn-pactum/SKILL.md",
+    "orquestracao/preparacao-adaptacoes/shadcn-pactum/LICENSE",
+    "orquestracao/preparacao-adaptacoes/shadcn-pactum/FONTES.md",
+    "orquestracao/preparacao-adaptacoes/shadcn-pactum/references/composicao.md",
+    "orquestracao/preparacao-adaptacoes/manifesto.json",
+    "processo/registro-ia.md"
+  ],
+  "artefatosDeAuditoria": "orquestracao/homologacoes/licencas-20261130T224409Z/",
+  "plano": "Conferir fontes primárias/commits, separar titularidade e escopos, gerar candidata inerte determinística com MIT/atribuição, validar pacote e portão em cópia limpa, preservar hashes e relatar limites sem inventar licença ou aprovação.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": 0
+    },
+    {
+      "id": "C2",
+      "esperado": "Licenças e exclusões fundamentadas em fontes primárias fixadas; sem inferir licença ausente ou ceder direitos de terceiro"
+    },
+    {
+      "id": "C3",
+      "esperado": "Candidata sem autoexecução, scripts/hooks/permissões ampliadas ou referências herdadas de instruções não revisadas; fora de diretórios ativos"
+    },
+    {
+      "id": "C4",
+      "esperado": "Todos originais/evidências/stack/modelos/guardas iguais por hash; zero outras IAs/MVP"
+    }
+  ],
+  "ativarExternas": false,
+  "chamadasOutrasIAs": 0,
+  "produtoLiberado": false,
+  "revisaoIndependente": "nao_executada",
+  "aprovacaoR3Lucas": "nao_atribuida"
+}

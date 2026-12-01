@@ -1,0 +1,12 @@
+[
+  {
+    "comando": "node node_modules/vitest/vitest.mjs run",
+    "codigo": 0,
+    "duracaoSegundos": 2.89
+  },
+  {
+    "comando": "node --test testes/guardas.node.test.mjs testes/executores.node.test.mjs testes/integridade.node.test.mjs testes/ferramentas-locais.node.test.mjs",
+    "codigo": 0,
+    "duracaoSegundos": 99.2
+  }
+]

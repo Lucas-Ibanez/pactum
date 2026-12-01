@@ -1,0 +1,1 @@
+{"python": "3.12.7", "pacotes": [{"nome": "et_xmlfile", "versao": "2.0.0"}, {"nome": "openpyxl", "versao": "3.1.5"}, {"nome": "pip", "versao": "24.2"}, {"nome": "pygame", "versao": "2.6.1"}, {"nome": "PyTMX", "versao": "3.32"}, {"nome": "timer", "versao": "0.3.0"}, {"nome": "windows-curses", "versao": "2.4.2"}]}

@@ -1,0 +1,52 @@
+{
+  "origem": "setup",
+  "fase": "preflight_nativo_bloqueado",
+  "codigo": 3,
+  "timeout": false,
+  "erro": null,
+  "tipos": [
+    "init",
+    "step_update",
+    "step_update",
+    "result"
+  ],
+  "status": "ERROR",
+  "uso": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 0,
+    "total_tokens": 0
+  },
+  "houveRespostaModelo": false,
+  "hookPreInvocation": true,
+  "eventosHook": [
+    {
+      "evento": "hook_SessionStart",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": null,
+      "ferramenta": null
+    },
+    {
+      "evento": "hook_PreInvocation",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": 0,
+      "ferramenta": null
+    },
+    {
+      "evento": "hook_SessionStart",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": null,
+      "ferramenta": null
+    },
+    {
+      "evento": "hook_PreInvocation",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": 0,
+      "ferramenta": null
+    }
+  ],
+  "respostaBloqueada": false,
+  "erroClassificado": "PACTUM_PROVA_ANTES_DO_MODELO",
+  "rawPersistido": false
+}

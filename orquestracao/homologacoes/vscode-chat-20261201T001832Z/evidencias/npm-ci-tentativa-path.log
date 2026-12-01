@@ -1,0 +1,9 @@
+
+npm 11.19.0 obrigat��rio; encontrado: 11.20.0
+No <repo>\.cache\vscode-chat-20261201T001832Z\candidato-limpo\ferramentas\setup\npm.ps
+1:23 caractere:58
++ ... 11.19.0') { throw "npm 11.19.0 obrigat��rio; encontrado: $npmVersion" ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (npm 11.19.0 obr...ntrado: 11.20.0:String) [], RuntimeException
+    + FullyQualifiedErrorId : npm 11.19.0 obrigat��rio; encontrado: 11.20.0
+ 

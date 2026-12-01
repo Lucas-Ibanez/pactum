@@ -1,0 +1,99 @@
+[
+  {
+    "verificacao": "manifesto pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3",
+    "resultado": "conforme",
+    "quantidade": 68
+  },
+  {
+    "verificacao": "manifesto pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1",
+    "resultado": "conforme",
+    "quantidade": 93
+  },
+  {
+    "verificacao": "espelho dados/canonico",
+    "resultado": "conforme",
+    "quantidade": 45
+  },
+  {
+    "verificacao": "espelho design/branding",
+    "resultado": "conforme",
+    "quantidade": 90
+  },
+  {
+    "verificacao": "anexo arquitetura-agentica-v3",
+    "resultado": "conforme",
+    "sha256": "ff9dee0ba6836dab5d0758b65dd9ac58bc61e5080b114a692444ef2c3ae266c5"
+  },
+  {
+    "verificacao": "anexo stack-v2",
+    "resultado": "conforme",
+    "sha256": "a185e67895bb808c99c4e535d965b03dd2425d0a1999a86f32e0691ddcdca155"
+  },
+  {
+    "verificacao": "anexo guia-pacote-mvp-v3",
+    "resultado": "conforme",
+    "sha256": "9cc9fd4c5703a112fc159d62a8bed0717514d443fbc51e13dfe8dd5b72a354a5"
+  },
+  {
+    "verificacao": "anexo guia-branding-v1.1",
+    "resultado": "conforme",
+    "sha256": "1d594c461fce3f94212fe1b7cd02f8b3c37421526205cc4e5b737328f38d1e53"
+  },
+  {
+    "verificacao": "skill externa motion-design",
+    "resultado": "hashes atuais conferidos; aprovação pendente; commit remoto não reconsultado",
+    "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+    "arquivos": 21,
+    "licencas": [
+      "LICENSE"
+    ]
+  },
+  {
+    "verificacao": "skill externa apple-design",
+    "resultado": "hashes atuais conferidos; aprovação pendente; commit remoto não reconsultado",
+    "commit": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+    "arquivos": 137,
+    "licencas": [
+      "LICENSE"
+    ]
+  },
+  {
+    "verificacao": "skill externa shadcn",
+    "resultado": "hashes atuais conferidos; aprovação pendente; commit remoto não reconsultado",
+    "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+    "arquivos": 22,
+    "licencas": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "verificacao": "skill externa frontend-design",
+    "resultado": "hashes atuais conferidos; aprovação pendente; commit remoto não reconsultado",
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "arquivos": 2,
+    "licencas": [
+      "skills/frontend-design/LICENSE.txt"
+    ]
+  },
+  {
+    "verificacao": "skill externa web-design-guidelines",
+    "resultado": "hashes atuais conferidos; aprovação pendente; commit remoto não reconsultado",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "arquivos": 2,
+    "licencas": []
+  },
+  {
+    "verificacao": "skill externa vercel-react-view-transitions",
+    "resultado": "hashes atuais conferidos; aprovação pendente; commit remoto não reconsultado",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "arquivos": 9,
+    "licencas": []
+  },
+  {
+    "verificacao": "skill externa vercel-composition-patterns",
+    "resultado": "hashes atuais conferidos; aprovação pendente; commit remoto não reconsultado",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "arquivos": 14,
+    "licencas": []
+  }
+]

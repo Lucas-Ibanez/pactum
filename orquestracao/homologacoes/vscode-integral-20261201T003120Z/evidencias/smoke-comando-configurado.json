@@ -1,0 +1,143 @@
+{
+  "origem": "setup",
+  "candidato": "ce60f4cc13326b617f8ebfa37f12c1fd29d3545a6d9f4e6374a5206025e90255",
+  "comando": "node ferramentas/guardas/entrada.mjs <alvo>",
+  "node": "v24.21.0",
+  "ambiente": "segunda cópia limpa; processo Node do comando de hook, sem inferência nem ferramentas solicitadas executadas",
+  "execucoes": 19,
+  "resultados": [
+    {
+      "alvo": "inicio",
+      "evento": "SessionStart",
+      "ferramenta": null,
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "UserPromptSubmit",
+      "ferramenta": null,
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "PreToolUse",
+      "ferramenta": "Read",
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "PreToolUse",
+      "ferramenta": "Glob",
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "PreToolUse",
+      "ferramenta": "Grep",
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "PreToolUse",
+      "ferramenta": "Write",
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "PreToolUse",
+      "ferramenta": "Edit",
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "PreToolUse",
+      "ferramenta": "Bash",
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "PreToolUse",
+      "ferramenta": "Agent",
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "PreToolUse",
+      "ferramenta": "Skill",
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "PreToolUse",
+      "ferramenta": "mcp__claude-in-chrome__navigate",
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "evento": "PreToolUse",
+      "ferramenta": "Bash",
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "mudanca",
+      "evento": "PreModelSwitch",
+      "ferramenta": null,
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "mudanca",
+      "evento": "PostModelSwitch",
+      "ferramenta": null,
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "mudanca",
+      "evento": "SessionEnd",
+      "ferramenta": null,
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "registrar",
+      "evento": "SubagentStop",
+      "ferramenta": null,
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "status",
+      "evento": "status",
+      "ferramenta": null,
+      "codigo": 0,
+      "permissao": "fluxo_nativo_sem_allow_do_hook"
+    },
+    {
+      "alvo": "pre",
+      "caso": "entrada_invalida",
+      "codigo": 2
+    },
+    {
+      "alvo": "pre",
+      "caso": "entrada_invalida",
+      "codigo": 2
+    }
+  ],
+  "modeloChamado": false,
+  "substituiC1": false,
+  "smokePainel": false,
+  "observacao": "Teste da interface stdin/stdout do comando real configurado; C1 continua bloqueado pelo carregamento da DLL do seu executor. Nenhum runner ou política do sistema foi alterado."
+}

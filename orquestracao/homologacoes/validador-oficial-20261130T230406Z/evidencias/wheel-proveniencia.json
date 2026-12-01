@@ -1,0 +1,10 @@
+{
+  "origemMetadata": "https://pypi.org/pypi/PyYAML/6.0.3/json",
+  "metadataSHA256": "ed1ceae926c2f66777da8f1d2643a97f5e589c0a40f0f1fc8c58d160b65dbc3d",
+  "arquivo": "pyyaml-6.0.3-cp312-cp312-win_amd64.whl",
+  "url": "https://files.pythonhosted.org/packages/86/bf/899e81e4cce32febab4fb42bb97dcdf66bc135272882d1987881a4b519e9/pyyaml-6.0.3-cp312-cp312-win_amd64.whl",
+  "sha256": "5fcd34e47f6e0b794d17de1b4ff496c00986e1c83f7ab2fb8fcfe9616ff7477b",
+  "bytes": 154003,
+  "somenteWheel": true,
+  "yanked": false
+}

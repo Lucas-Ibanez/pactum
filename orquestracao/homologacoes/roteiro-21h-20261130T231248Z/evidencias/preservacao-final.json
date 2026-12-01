@@ -1,0 +1,53 @@
+{
+  "entradaSHA256": "21a9ab057242ebb0fcf20aa962fd0bd02a292016471263438fa4cde89d64dc48",
+  "fontesEstaveisSHA256": "5e5e1a7f40056efd57984f25ff22ddbcf4c2cac1059991afd20854f88d2ddf08",
+  "arquivosSnapshot": 1097,
+  "arquivosEstaveis": 1009,
+  "grupos": [
+    {
+      "grupo": "roteiro_inicial",
+      "arquivos": 1,
+      "divergencias": []
+    },
+    {
+      "grupo": "evidencias_anteriores",
+      "arquivos": 308,
+      "divergencias": []
+    },
+    {
+      "grupo": "candidata_shadcn",
+      "arquivos": 5,
+      "divergencias": []
+    },
+    {
+      "grupo": "originais_skills",
+      "arquivos": 216,
+      "divergencias": []
+    },
+    {
+      "grupo": "arvores_ativas",
+      "arquivos": 22,
+      "divergencias": []
+    },
+    {
+      "grupo": "stack",
+      "arquivos": 4,
+      "divergencias": []
+    },
+    {
+      "grupo": "guardas_config_baseline",
+      "arquivos": 12,
+      "divergencias": []
+    }
+  ],
+  "divergenciasRaiz": [],
+  "divergenciasFontesNaCopia": [],
+  "emissoesVariaveisSomenteNaCopia": [
+    "orquestracao/log.jsonl",
+    "orquestracao/execucoes/BOOT-completo-ultimo.json"
+  ],
+  "escritaExata": [
+    "orquestracao/ROTEIRO-21H.md",
+    "processo/registro-ia.md"
+  ]
+}

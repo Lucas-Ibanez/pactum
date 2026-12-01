@@ -1,0 +1,28 @@
+{
+  "origem": "setup",
+  "candidato": "35835e186f3361d9026096d54702b8ef014a24b0b55b8dd20a96b5462d10676d",
+  "C1": {
+    "codigo": 0,
+    "testes": 51,
+    "copiaLimpa": true
+  },
+  "C2": {
+    "estado": "identificacao_e_escopos_resolvidos",
+    "HIGAutorizacaoObtida": false,
+    "HIGExcluidoDaCandidata": true
+  },
+  "C3": {
+    "estado": "pacote_estatico_inerte_conferido",
+    "quickValidateOficial": "nao_validou_por_PyYAML_ausente",
+    "avaliacaoComportamentalPorModelo": "nao_executada"
+  },
+  "C4": {
+    "estado": "originais_e_evidencias_preservados",
+    "outrasIAs": 0,
+    "externasAtivas": 0,
+    "MVPIniciado": false
+  },
+  "ativacaoAutorizada": false,
+  "revisaoIndependente": "nao_executada",
+  "aprovacaoR3Lucas": "nao_atribuida"
+}

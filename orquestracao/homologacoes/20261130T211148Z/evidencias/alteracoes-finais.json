@@ -1,0 +1,68 @@
+[
+  {
+    "path": "ferramentas/agentes/mxc.mjs",
+    "antes": {
+      "bytes": 3590,
+      "sha256": "3194e38ec1e2fce4c12d9b67eef40e854ae08898dbb6b152efa46cfdede76111"
+    },
+    "depois": {
+      "bytes": 3602,
+      "sha256": "67d3adc7f386287c5bd32f03675e16d79d5dac87867b367a1487dbca98b3e9e9"
+    }
+  },
+  {
+    "path": "ferramentas/lib/processo_windows.cs",
+    "antes": {
+      "bytes": 8149,
+      "sha256": "77beac6646b7474cec0ec7021c832f3662c6f26a5a592209ab255a34b7a97e5d"
+    },
+    "depois": {
+      "bytes": 8421,
+      "sha256": "10266e4f33f7f452860fa356ac23a15bb8357e1bc462e4bd0ad32033db236a5c"
+    }
+  },
+  {
+    "path": "orquestracao/baseline-protecao.json",
+    "antes": {
+      "bytes": 139085,
+      "sha256": "e13e8e7aa0daa31c1ccb63b10e7c754e5ffd21415fc10ebd5da0cf586e7da33d"
+    },
+    "depois": {
+      "bytes": 139406,
+      "sha256": "029cb73dd7e6712c9f08186b7201124dc7766989ef204cbafdfee5546c751e74"
+    }
+  },
+  {
+    "path": "orquestracao/estado-setup.json",
+    "antes": {
+      "bytes": 2526,
+      "sha256": "3cb677ade15fcc40859900cf9d1cf001df5ff6b450cc0fabe33501d7972ffbc6"
+    },
+    "depois": {
+      "bytes": 3165,
+      "sha256": "308cecaaec19c0b94cb2af5b2600f153369bcf81cde8f0174824b7aa2b51ab1c"
+    }
+  },
+  {
+    "path": "processo/registro-ia.md",
+    "antes": {
+      "bytes": 12252,
+      "sha256": "e6ac836039b4d31e8f031cfcfa572c5518520770d5e94ab23417c0be38622e07"
+    },
+    "depois": {
+      "bytes": 13903,
+      "sha256": "4d4fc4963e0c942e12da828259f4823161d8a54ce864807b85591b08632c06e2"
+    }
+  },
+  {
+    "path": "testes/executores.node.test.mjs",
+    "antes": {
+      "bytes": 15319,
+      "sha256": "5e783ab797d792f76a83c6ddac34d2a1c9de20aec108ea31afc77994f9620796"
+    },
+    "depois": {
+      "bytes": 16309,
+      "sha256": "a5db51cda6a50dd8368e2d27eadc731f47cccf8a264b9a0e3dc30bb4d4e743a8"
+    }
+  }
+]

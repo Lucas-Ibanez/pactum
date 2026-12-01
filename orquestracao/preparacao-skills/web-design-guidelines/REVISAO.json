@@ -1,0 +1,44 @@
+{
+  "nome": "web-design-guidelines",
+  "repo": "vercel-labs/agent-skills",
+  "prefixo": "skills/web-design-guidelines",
+  "adaptacao": "Regras devem ser empacotadas e fixadas, sem buscar versão flutuante na rede durante auditoria.",
+  "status": "preparacao",
+  "aprovacao": "pendente Lucas",
+  "arquivos": [
+    {
+      "path": "skills/web-design-guidelines/SKILL.md",
+      "destino": "orquestracao/preparacao-skills/web-design-guidelines/conteudo/skills/web-design-guidelines/SKILL.md",
+      "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+      "bytes": 2077
+    },
+    {
+      "path": "skills/web-design-guidelines/references/command.md",
+      "destino": "orquestracao/preparacao-skills/web-design-guidelines/conteudo/skills/web-design-guidelines/references/command.md",
+      "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
+      "bytes": 8055
+    }
+  ],
+  "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+  "analise": {
+    "scripts": [],
+    "licencas": [],
+    "instrucoes": [
+      "skills/web-design-guidelines/SKILL.md"
+    ],
+    "execucao": "nenhum conteúdo baixado foi executado",
+    "revisao": "análise estática de padrões; revisão humana integral pendente",
+    "alertas": [
+      {
+        "arquivo": "skills/web-design-guidelines/SKILL.md",
+        "linha": 27,
+        "trecho": "Source: https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md"
+      },
+      {
+        "arquivo": "skills/web-design-guidelines/SKILL.md",
+        "linha": 39,
+        "trecho": "2. Download it: `curl -fsSL https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/<SHA>/command.md -o references/command.md`"
+      }
+    ]
+  }
+}

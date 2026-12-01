@@ -1,0 +1,15 @@
+{
+  "escopo": "Somente esta sessão de fechamento local",
+  "origem": "Mensagem atual do Lucas",
+  "chamadasModeloMax": {
+    "anthropic": 0,
+    "openai_externo": 0,
+    "google": 0
+  },
+  "cobrancaAdicional": false,
+  "fallbackApi": false,
+  "limiteClaudeInformado": "Semanal, retorno informado para 21h de 30/11/2026 em Brasília; não conferido por inferência",
+  "autorizacaoProduto": false,
+  "planoProduto": "pendente; proposta fora de orquestracao/tarefas/",
+  "pendenciaFutura": "Lucas precisa definir tetos/janelas por fornecedor e aprovar plano de produto; esta sessão não os inventa."
+}

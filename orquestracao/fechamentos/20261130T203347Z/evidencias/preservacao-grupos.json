@@ -1,0 +1,13 @@
+{
+  "arquivosPreexistentesForaDaAutorizacaoInalterados": 800,
+  "gruposConferidosPorSHA256": {
+    "dados": 114,
+    "marca": 189,
+    "stack": 4,
+    "modelos": 12,
+    "produto": 12,
+    "auditoriaAnterior": 40
+  },
+  "diferencasInesperadas": [],
+  "observacao": "E2E alterado só no harness de origem local; fontes src/dados/marca/stack/modelos preservadas"
+}

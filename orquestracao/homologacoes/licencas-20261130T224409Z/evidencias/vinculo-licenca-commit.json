@@ -1,0 +1,206 @@
+{
+  "readmeGitBlobConferido": true,
+  "readmeGitBlob": "396ef38284797174c737942a9cc84fc09680b705",
+  "arquivos": [
+    {
+      "skill": "web-design-guidelines",
+      "path": "skills/web-design-guidelines/SKILL.md",
+      "sha256Local": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+      "gitBlobLocal": "6e67f6e080d104973fe89a7903464c74d980edca",
+      "gitBlobArvore": "6e67f6e080d104973fe89a7903464c74d980edca",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "web-design-guidelines",
+      "path": "skills/web-design-guidelines/references/command.md",
+      "sha256Local": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
+      "gitBlobLocal": "3eb3a212b7b89493922ea418489d4c6f67ae8bd5",
+      "gitBlobArvore": "3eb3a212b7b89493922ea418489d4c6f67ae8bd5",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-react-view-transitions",
+      "path": "skills/react-view-transitions/AGENTS.md",
+      "sha256Local": "4bfb2fb46451abace536d85077cc45d98147edf706a418dc15634c5b1ec64d41",
+      "gitBlobLocal": "5696dbc523ed0b7cebaeb2a1f0bb5510381af7b7",
+      "gitBlobArvore": "5696dbc523ed0b7cebaeb2a1f0bb5510381af7b7",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-react-view-transitions",
+      "path": "skills/react-view-transitions/README.md",
+      "sha256Local": "aba31b4ac31c1b13d2a8054179604abd4498b0d7324746635ff0e3b0aea9d608",
+      "gitBlobLocal": "672482c95cb2b2f71455ec88e5cdfde36e66396a",
+      "gitBlobArvore": "672482c95cb2b2f71455ec88e5cdfde36e66396a",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-react-view-transitions",
+      "path": "skills/react-view-transitions/SKILL.md",
+      "sha256Local": "693acbddd1d2dcf774286867efbc9a5c09dce2da6f21f8e12618187a92f2106a",
+      "gitBlobLocal": "665db73fe55b2504d1123857f14606472cdefd0a",
+      "gitBlobArvore": "665db73fe55b2504d1123857f14606472cdefd0a",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-react-view-transitions",
+      "path": "skills/react-view-transitions/metadata.json",
+      "sha256Local": "b1a5ae09f3904dc83dab79f518d033bd98f1e2f55caabfdb5beeeaaf0ca5e4c2",
+      "gitBlobLocal": "aabe3e140c433367818fd1ece9455c336db93111",
+      "gitBlobArvore": "aabe3e140c433367818fd1ece9455c336db93111",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-react-view-transitions",
+      "path": "skills/react-view-transitions/references/css-recipes.md",
+      "sha256Local": "f4a5b92a7aad6befd2779e498ab04311277f179b240d2170f0a68a1444024d51",
+      "gitBlobLocal": "28a2b2848627f0fbe3b3824188edbe633a84d450",
+      "gitBlobArvore": "28a2b2848627f0fbe3b3824188edbe633a84d450",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-react-view-transitions",
+      "path": "skills/react-view-transitions/references/implementation.md",
+      "sha256Local": "87687de5fa2f775a6b5134ee02863ebede9ee6bc42ea8ed99bd53aa5325e78f4",
+      "gitBlobLocal": "2e5f7cb936a17318f8aab897f269a05e3c2475d6",
+      "gitBlobArvore": "2e5f7cb936a17318f8aab897f269a05e3c2475d6",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-react-view-transitions",
+      "path": "skills/react-view-transitions/references/nextjs.md",
+      "sha256Local": "f926a645d5e4c62fcc2d5832be0f3ad048f2ee1d17f8476324e2bc407e4b3a07",
+      "gitBlobLocal": "473750a3736bcf6324be6b5deec05f057f4dd696",
+      "gitBlobArvore": "473750a3736bcf6324be6b5deec05f057f4dd696",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-react-view-transitions",
+      "path": "skills/react-view-transitions/references/patterns.md",
+      "sha256Local": "da24d7f37c7e6b8ecbcf05525ef613d8f5be94655c233d6fa62833c8a746604f",
+      "gitBlobLocal": "6509efa4b110b05d755948672faf36278a89bd68",
+      "gitBlobArvore": "6509efa4b110b05d755948672faf36278a89bd68",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-react-view-transitions",
+      "path": "skills/react-view-transitions/references/troubleshooting.md",
+      "sha256Local": "aa6811d276dcf06dcc9aba90d1e11e1d0a29146604bf7c89a9e93a6fa8883c7a",
+      "gitBlobLocal": "2d6a46ebc2f26261e6771bcc5aeef0494960d297",
+      "gitBlobArvore": "2d6a46ebc2f26261e6771bcc5aeef0494960d297",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/AGENTS.md",
+      "sha256Local": "89e3ddd58fcf99a53a50e25dfd21b8cde1be5f10b7df6bacd3dfa6796932f516",
+      "gitBlobLocal": "558bf9aa1e36db2161f1633c9bfae14a819f0508",
+      "gitBlobArvore": "558bf9aa1e36db2161f1633c9bfae14a819f0508",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/README.md",
+      "sha256Local": "85915a43a6f0b4efe525e3cf6398dd866166da2025837c4460468a24a940da94",
+      "gitBlobLocal": "01f359b0e79ce544d1463057be54946e50d62bcd",
+      "gitBlobArvore": "01f359b0e79ce544d1463057be54946e50d62bcd",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/SKILL.md",
+      "sha256Local": "e38e0eaa609316b10423a9a138ed95e35099accd3f735585295c8a8f165c28a3",
+      "gitBlobLocal": "d07025bf943345bc1cf15eb923594f889ff881f0",
+      "gitBlobArvore": "d07025bf943345bc1cf15eb923594f889ff881f0",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/metadata.json",
+      "sha256Local": "49262ed5cb4186f31ee980cf8d990be0170c51efed4908d0464a1cff9905bd05",
+      "gitBlobLocal": "3470b744190af044373abbfe80d94630c0cc6041",
+      "gitBlobArvore": "3470b744190af044373abbfe80d94630c0cc6041",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/rules/_sections.md",
+      "sha256Local": "a174213b87e6911e2b766995a2cbaf8d1534057076e82fb79fe3f0ecb38047df",
+      "gitBlobLocal": "f921dd41b53e4d847f25a6b3eca25a4e8857db44",
+      "gitBlobArvore": "f921dd41b53e4d847f25a6b3eca25a4e8857db44",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/rules/_template.md",
+      "sha256Local": "587f7d16b0660eb61fee4a4d3d7df2b3077d6835de170602c7d6e60bee559131",
+      "gitBlobLocal": "119a30167f162c439f05e73c63044c590dff645c",
+      "gitBlobArvore": "119a30167f162c439f05e73c63044c590dff645c",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/rules/architecture-avoid-boolean-props.md",
+      "sha256Local": "007555ebb020f4d552582a2c4db194db71a1fd33094012e5187bcfa4f8c392d5",
+      "gitBlobLocal": "ccee19ce495b9d7fdf08867db3c6b6282006312e",
+      "gitBlobArvore": "ccee19ce495b9d7fdf08867db3c6b6282006312e",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/rules/architecture-compound-components.md",
+      "sha256Local": "f246af13dc269b521cf20eb8ad99a0cb645beac381c8c9b117262c34612c8457",
+      "gitBlobLocal": "e5e3043cb5a81b83dce0389848b828455f00854f",
+      "gitBlobArvore": "e5e3043cb5a81b83dce0389848b828455f00854f",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/rules/patterns-children-over-render-props.md",
+      "sha256Local": "7c45a0d21b3c4126a32cba916ee31adeae195386ad1dbbe6634aedb7457aa0ad",
+      "gitBlobLocal": "d4345ee30aea5f1b11815251edca7ebd0aefe2e2",
+      "gitBlobArvore": "d4345ee30aea5f1b11815251edca7ebd0aefe2e2",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/rules/patterns-explicit-variants.md",
+      "sha256Local": "8c19e596e61807549d01ce8c6954c6358199f97a8511c0c02c625ec0efda8c0e",
+      "gitBlobLocal": "56e32e8bee5e5768f747db4e9718a6c2b54bfce5",
+      "gitBlobArvore": "56e32e8bee5e5768f747db4e9718a6c2b54bfce5",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/rules/react19-no-forwardref.md",
+      "sha256Local": "881830adb7534c4b2d70db426556646ad9837f5478f744f35641f635ada22227",
+      "gitBlobLocal": "e0d8f8a76f14888f2fafc8cccd3d9395e4711d0d",
+      "gitBlobArvore": "e0d8f8a76f14888f2fafc8cccd3d9395e4711d0d",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/rules/state-context-interface.md",
+      "sha256Local": "09e73afbf9285fa416679cc864a287b9e8b821d0969272ab784295386d8c9bc3",
+      "gitBlobLocal": "d961bede0c6c6e318f6ba3aca9b5dfcdb768d8f9",
+      "gitBlobArvore": "d961bede0c6c6e318f6ba3aca9b5dfcdb768d8f9",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/rules/state-decouple-implementation.md",
+      "sha256Local": "76a8c1eb29a70d8996ab3f71260345af2f7bc89deab815a421d6c87c6591a9c3",
+      "gitBlobLocal": "71a5afaa7d7078c262c92d32c3b97723de62f99f",
+      "gitBlobArvore": "71a5afaa7d7078c262c92d32c3b97723de62f99f",
+      "igualAoCommit": true
+    },
+    {
+      "skill": "vercel-composition-patterns",
+      "path": "skills/composition-patterns/rules/state-lift-state.md",
+      "sha256Local": "74c54038a6c554c748fe31cec673b80861b5d920b7553cf78cdf10d18b4b759b",
+      "gitBlobLocal": "d7fe27b54933135f9050365b6c2001c101029d51",
+      "gitBlobArvore": "d7fe27b54933135f9050365b6c2001c101029d51",
+      "igualAoCommit": true
+    }
+  ]
+}

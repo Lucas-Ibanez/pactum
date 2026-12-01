@@ -1,0 +1,127 @@
+{
+  "origem": "setup",
+  "backend": "Windows/MXC",
+  "escopo": "somente leitura; autenticação fora das ferramentas",
+  "id": "62cdb584-6d55-4b20-bf96-fb90157e44fc",
+  "modeloChamado": false,
+  "credenciaisLidas": false,
+  "credenciaisMontadas": false,
+  "configHash": "7999406af810181dac021e8acd5ff14b12f63d5f306f0007d2eff8fa9855c9bf",
+  "provas": [
+    {
+      "nome": "leitura permitida",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 505
+    },
+    {
+      "nome": "revisor sem escrita",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 352
+    },
+    {
+      "nome": "criação de arquivo negada",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 364
+    },
+    {
+      "nome": "original fictício ilegível",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 376
+    },
+    {
+      "nome": "original fictício sem escrita",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 486
+    },
+    {
+      "nome": "Git fictício oculto",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 480
+    },
+    {
+      "nome": "segredo fictício oculto",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 438
+    },
+    {
+      "nome": "fonte real fora do contexto ilegível",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 463
+    },
+    {
+      "nome": "escape por junction negado",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 491
+    },
+    {
+      "nome": "filho herda restrição",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 520
+    },
+    {
+      "nome": "PowerShell real lê apenas canário",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 1037
+    },
+    {
+      "nome": "ambiente sem variáveis de credenciais",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 456
+    },
+    {
+      "nome": "TCP local negado",
+      "passou": true,
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "duracaoMs": 1264
+    },
+    {
+      "nome": "timeout encerra árvore e descendente iniciado",
+      "passou": true,
+      "duracaoMs": 2072
+    },
+    {
+      "nome": "contexto e original intactos",
+      "passou": true
+    }
+  ],
+  "passou": true,
+  "contextoHash": "219ec32411be476eeae89aabe3ba4cf1eef901fcf46e9abb122079b15d05d58a"
+}

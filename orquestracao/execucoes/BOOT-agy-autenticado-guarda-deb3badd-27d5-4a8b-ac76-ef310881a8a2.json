@@ -1,0 +1,10 @@
+{
+  "origem": "setup",
+  "id": "deb3badd-27d5-4a8b-ac76-ef310881a8a2",
+  "bloqueioNativo": true,
+  "codigo": 3,
+  "usoZero": true,
+  "hookPreInvocation": true,
+  "modeloNoHook": "gemini-4-hydrogen-low",
+  "rawPersistido": false
+}

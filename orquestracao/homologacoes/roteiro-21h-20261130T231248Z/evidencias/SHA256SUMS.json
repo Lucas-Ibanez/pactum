@@ -1,0 +1,39 @@
+{
+  "algoritmo": "sha256",
+  "arquivosAuditoria": {
+    "contrato.json": "59d84bc18a8a11218c926568b7fbe3fb3988ef4bff2f1657d33b5477b46f7600",
+    "criterios.json": "53c0c255c636dbf5c7764b507f7ffe97c39ad38aa5e06c5663ce90e625c97a57",
+    "evidencias/alteracoes-finais-intermediario.json": "6e9e43b10c0463b3e7a26f22d89d5a83bd45673af6b3b92dcb05db948b4d2bec",
+    "evidencias/alteracoes-finais.json": "a11e91e677b81a128131514f306e441f53f8ac13f0c4b38c30f4257e7a9522ea",
+    "evidencias/c1-completo-intermediario.json": "6185402a1cf4ad1a7ec303dbade57b69529a0e617dd7c57427bfd2b61a484d89",
+    "evidencias/c1-completo-intermediario.log": "f018ac9796c5e912c093037c7581b94bb7959bf9f9b4e85114a493e09a516929",
+    "evidencias/c1-completo.json": "0ed6b5212bf2f53e5d671014593e446aec99f59834edce31917e71f34c6cf714",
+    "evidencias/c1-completo.log": "1b628433f47745af204b835857240d89b759e18c4e60f5876de8b08494f67ad5",
+    "evidencias/c1-resumo-intermediario.json": "6cca3f2d45a7e99a6fc53fb577bd79805d5a6f8bc1f92055c9992a2340a47e67",
+    "evidencias/c1-resumo.json": "5cf89799d4c53d1f3062ef50fd6ceee5803c6c8ab199f2031abdb8016b48b1c5",
+    "evidencias/candidato-intermediario.json": "10e7916246db331736119cc82e8ddea6dbf3dbb14aa9ec720be149a5e8027b03",
+    "evidencias/candidato.json": "5f9b1e3ec390d538d9f03453e4a648d1d1a7ddf31d5f501ec4ab3023fef2d224",
+    "evidencias/fixtures-conferidas.json": "62588c4c6192e4b759656f9da3855ce9e329a6e3ee866600f2da0bdde5bdf19e",
+    "evidencias/git-final.json": "50d1045256588da3cfe3c9008efd7beae37bd27748972b965c164e58398ad501",
+    "evidencias/inventario-candidato-intermediario.json": "789987c9bd76c5e0c7fab9fac33cec04d916cce2d92367b18c3c087000d77449",
+    "evidencias/inventario-candidato.json": "3cf964cbba7583685e35772bede46bccee2dd35fce8ae4505feb6ce7c2eb02b8",
+    "evidencias/inventario-inicial.json": "184fbdc0a175456b12788db5040c1d5ed96f42073cdb1d6507159fd389430bbc",
+    "evidencias/npm-ci-intermediario.log": "03197d258a4c5389645437e0aac5cf9004209cdf74231b31541b63f6d2764f46",
+    "evidencias/npm-ci-resumo-intermediario.json": "d45b26d41d1cb2cf07ab0e10f0ace43a1525798c50c760b4c1319ae37e9dd409",
+    "evidencias/npm-ci-resumo.json": "d736964637f2fb33c8731fdee4ac3b056459a54f57f8d112db0d38d6729bc1bf",
+    "evidencias/npm-ci.log": "bae7a61bbdf6581b40549c2a52ee58739e87f7cc39b72de652379ba4da6f27e9",
+    "evidencias/preservacao-final.json": "81275a8c8e8401bd31c8fdeb7082f269a68a8d2ccd6c9df259ff46991c33eda6",
+    "evidencias/roteiro-diff.patch": "0381c3b1f744f5673d3f8e737a86501a80b475108bcf3f6c4150d9e8b45ffe77",
+    "evidencias/roteiro-original-preservado.json": "56067220fbf28845101ebc29b6c4c7171098aff205bd6413aa1679ca254a9fa2",
+    "evidencias/roteiro-parse.json": "df20beee1ed6c1a530fc098b409ae87cc31ebe2a82c0b1ae732d0d37b14af995",
+    "evidencias/verificacao-entrega.json": "b4b8754d3056d297fb415c18ca364478fcddca9f8b6e3555f3d33e9ff3cd8700",
+    "evidencias/vinculo-roteiros.json": "46a5f2adb63bd0501767871f8f6b675648353be4289789e2a3cb3b01486c0918",
+    "relatorio.md": "86bc981bfa958f2b1119a8ba9fd172124e0eafa13f3b5a44a9b40e9e7734491a",
+    "responsaveis-e-pendencias.json": "fdc1d0c3008bf3e4e6ef13551b0a0dcd048f6e602b8bbb12bcac69381f0e5e15",
+    "ROTEIRO-21H.md": "d0654aa94dfb5a0205809f7ce0270ea0ee695ed556b90cd8c751811cb9062088"
+  },
+  "roteiroCanonico": {
+    "path": "orquestracao/ROTEIRO-21H.md",
+    "sha256": "ca84cda1a97b5a521c9211788d1cbb0d9443e740cd622a40d8e41e2348ae5180"
+  }
+}

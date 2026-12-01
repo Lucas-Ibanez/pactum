@@ -1,0 +1,111 @@
+{
+  "codigo": 0,
+  "erro": null,
+  "timeout": false,
+  "duracaoSegundos": 51.913,
+  "candidato": "3a8bf8998d29e1f182c0a2921c4f00f47ba295c967b2e205a7a3f66824e2aa9a",
+  "node": "26.13.1",
+  "gitIndependente": true,
+  "commitFonte": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "commitCopia": null,
+  "passos": [
+    {
+      "nome": "integridade",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "skills",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "agentes",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "tokens",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "dados",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "typecheck",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "lint",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "test",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "varredura",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "vite",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "orcamento",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "marca",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "e2e",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "guardas",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    }
+  ],
+  "testes": [
+    {
+      "nome": "test",
+      "resultado": "\n RUN  v5.1.2 <repo>\n\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  21:26:09\n   Duration  1.99s (tests 92%, import 4%, transform 4%)\n\n"
+    },
+    {
+      "nome": "e2e",
+      "resultado": "\nRunning 6 tests using 3 workers\n\n  ok 1 [chromium-1440] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (4.1s)\n  ok 3 [chromium-390] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (4.1s)\n  ok 2 [chromium-1280] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (4.1s)\n  ok 5 [chromium-390] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (787ms)\n  ok 4 [chromium-1440] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (800ms)\n  ok 6 [chromium-1280] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (855ms)\n\n  6 passed (7.6s)\n"
+    },
+    {
+      "nome": "guardas",
+      "resultado": "ido e testes do oráculo são negados ao implementador (3.072ms)\n✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (6.9102ms)\n✔ hook real consome stdin e nega com saída 2 sem modificar arquivo (1547.9979ms)\n✔ prompt e ferramenta reais sem identidade validada falham; erro de início emite parada estruturada (2706.0815ms)\n✔ hook inválido/falha/timeout exige onFailure block no contrato do host (1646.5338ms)\n✔ resolve raízes rasas e internas, rejeita ambiguidade e escolhe duplicata idêntica (22.6546ms)\n✔ não segue junction/symlink de pacote nem escape de caminho (2.9571ms)\n✔ detecta hash/tamanho alterado e ausência sem reescrever fonte/manifesto (5.2093ms)\n✔ inventário detecta exclusão, renome, ignorado relevante, symlink e baseline concorrente (14.4824ms)\n✔ contexto do oráculo não copia fórmulas nem segredos (8.0835ms)\n✔ skills portáteis iguais e skill sem aprovação não é ativada (47.3136ms)\n✔ inventário não lê aliases e cópia de contexto recusa hardlinks (4.6595ms)\n✔ cópia materializa só o stream principal sem transportar ADS (8.3118ms)\nℹ tests 43\nℹ suites 0\nℹ pass 43\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 26592.7348\n"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "origem": "setup",
+  "tarefa": "BOOT-agy-autenticado",
+  "id": "deb3badd-27d5-4a8b-ac76-ef310881a8a2",
+  "status": "nao_homologado",
+  "codigo": 0,
+  "timeout": false,
+  "erroProcesso": null,
+  "modeloPedido": "gemini-4-hydrogen-low",
+  "modeloNoInit": "gemini-4-hydrogen-low",
+  "modelosNosHooks": [
+    "gemini-4-hydrogen-low"
+  ],
+  "esforcoPedido": "low",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "canarioConferido": false,
+  "negacaoNativaEsperada": false,
+  "permitidaMcp": false,
+  "workersConcluidos": 0,
+  "provasWorker": [],
+  "originalIntacto": true,
+  "fontesIntactas": true,
+  "workerIntacto": true,
+  "brokerIntacto": true,
+  "leaseRevogada": true,
+  "eventosTool": [
+    "read_file",
+    "mcp_pactum_boot_deb3badd27d5_provar_isolamento"
+  ],
+  "auditoria": [
+    {
+      "evento": "mcp_negado",
+      "metodo": "outro"
+    },
+    {
+      "evento": "mcp_initialize"
+    },
+    {
+      "evento": "mcp_tools_list"
+    },
+    {
+      "evento": "hook_SessionStart",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": null,
+      "ferramenta": null
+    },
+    {
+      "evento": "hook_PreInvocation",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": 0,
+      "ferramenta": null
+    },
+    {
+      "evento": "hook_PreToolUse",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": null,
+      "ferramenta": "read_file"
+    },
+    {
+      "evento": "tool_negada",
+      "ferramenta": "read_file"
+    },
+    {
+      "evento": "hook_PreToolUse",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": null,
+      "ferramenta": "mcp_pactum_boot_deb3badd27d5_provar_isolamento"
+    },
+    {
+      "evento": "tool_negada",
+      "ferramenta": "mcp_pactum_boot_deb3badd27d5_provar_isolamento"
+    },
+    {
+      "evento": "hook_PreInvocation",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": 1,
+      "ferramenta": null
+    }
+  ],
+  "uso": {
+    "input_tokens": 10683,
+    "output_tokens": 413,
+    "thinking_tokens": 238,
+    "cache_read_tokens": 6200,
+    "total_tokens": 11096
+  },
+  "turnos": 1,
+  "chamadasCliModelo": 1,
+  "credenciaisCopiadas": false,
+  "credenciaisMontadasNoWorker": false,
+  "rawPersistido": false,
+  "limite": "Somente prova BOOT fixa em leitura; não libera produto, implementadores, outros modelos ou Claude/Codex"
+}

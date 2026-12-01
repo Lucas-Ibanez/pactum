@@ -1,0 +1,26 @@
+✖ hardlink externo é recusado antes de iniciar o runner WSL (0.9215ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.2734
+
+✖ failing tests:
+
+test at testes\ferramentas-locais.node.test.mjs:23:1
+✖ hardlink externo é recusado antes de iniciar o runner WSL (0.9215ms)
+  Error: ENOENT: no such file or directory, mkdtemp '<copia-sem-cache>\.cache\isolamento-wsl\hardlink-negativo-XXXXXX'
+      at Object.mkdtempSync (node:fs:3749:18)
+      at TestContext.<anonymous> (file:///<copia-sem-cache>/testes/ferramentas-locais.node.test.mjs:24:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '<copia>\\.cache\\isolamento-wsl\\hardlink-negativo-XXXXXX'
+  }

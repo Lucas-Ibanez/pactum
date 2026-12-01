@@ -1,0 +1,7 @@
+{
+  "comando": "Node26 npm-cli.js ci --offline --cache <cache-exclusivo> --userconfig <vazio> --globalconfig <vazio> --no-audit --no-fund",
+  "codigo": 1,
+  "duracaoSegundos": 1.03,
+  "lockfilePreservado": true,
+  "candidato": "e1a5f4c9c3d8f8ce07ab06211e2d243de3b86c87afed6a82d6185dbae2e0ae74"
+}

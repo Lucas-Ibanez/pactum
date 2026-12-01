@@ -1,0 +1,22 @@
+{
+  "autorizacao": "mesma continuação solicitada; preservar regras existentes na configuração preparada; desabilitar apps explicitamente",
+  "sha256Anterior": "59185d71ef16c2a1c40a5840ddfcaef45c122cf862e89c747aeb4a7a31f2780d",
+  "sha256Nova": "c5a000cf451ca2fc48fe684d0ff1ee60f8ab2276255e3466fea51b086db1abf2",
+  "diferencas": [
+    {
+      "path": "ferramentas/agentes/mxc.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3398,
+        "sha256": "2f4c9e47a0d7702ba61b70ed00887a207f30eb9868076bfed315d2f55a11ed52"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3411,
+        "sha256": "dab107d9e7f9c9af8361250af90fc526faad0ea3a604a4041da602b356d599fa"
+      }
+    }
+  ],
+  "modelosChamados": 0
+}

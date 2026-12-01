@@ -1,0 +1,46 @@
+{
+  "entradaSHA256": "64f8bf6f1b355a68ba6fd65b409fe4bd220d6e7a7208d0ed8bfdb85813905fe1",
+  "fontesEstaveisSHA256": "08658e349d60a536ab0f5bc9d843edcadf553d23c243ad3948044f5ebec82757",
+  "arquivosSnapshot": 955,
+  "arquivosEstaveis": 867,
+  "divergenciasRaiz": [],
+  "divergenciasFontesNaCopia": [],
+  "emissoesVariaveisSomenteNaCopia": [
+    "orquestracao/log.jsonl",
+    "orquestracao/execucoes/BOOT-completo-ultimo.json",
+    "orquestracao/execucoes/BOOT-setup-ultimo.json"
+  ],
+  "grupos": [
+    {
+      "grupo": "dados",
+      "arquivos": 114,
+      "divergencias": []
+    },
+    {
+      "grupo": "branding",
+      "arquivos": 189,
+      "divergencias": []
+    },
+    {
+      "grupo": "stack",
+      "arquivos": 4,
+      "divergencias": []
+    },
+    {
+      "grupo": "modelos_perfis",
+      "arquivos": 12,
+      "divergencias": []
+    },
+    {
+      "grupo": "produto",
+      "arquivos": 12,
+      "divergencias": []
+    },
+    {
+      "grupo": "evidencias_anteriores",
+      "arquivos": 172,
+      "divergencias": []
+    }
+  ],
+  "aposDoisPortoes": true
+}

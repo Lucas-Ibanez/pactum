@@ -1,0 +1,13 @@
+[
+  {
+    "path": "processo/registro-ia.md",
+    "antes": {
+      "bytes": 17418,
+      "sha256": "2007be781b4c90e5dcb1158835f605eb094a8c9a140ffc74d56e2b6b7e04ce00"
+    },
+    "depois": {
+      "bytes": 18432,
+      "sha256": "44cd71a5754e3558ddeae821474cc232ed09e453b8006ba1baf409111bd88d78"
+    }
+  }
+]

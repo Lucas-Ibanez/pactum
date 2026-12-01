@@ -1,0 +1,9 @@
+{
+  "codigo": 0,
+  "stdoutStderr": "",
+  "reciboExiste": true,
+  "recibos": "{\"evento\":\"Setup\",\"papel\":\"orquestrador\",\"modelo\":null,\"campos\":[\"agent_type\",\"cwd\",\"hook_event_name\",\"session_id\",\"transcript_path\",\"trigger\"]}\n{\"evento\":\"SessionStart\",\"papel\":\"orquestrador\",\"modelo\":null,\"campos\":[\"agent_type\",\"cwd\",\"hook_event_name\",\"session_id\",\"source\",\"transcript_path\"]}\n",
+  "trustAlterado": false,
+  "inferenciasSolicitadas": 0,
+  "limite": "Init-only sem conversa; ausência de recibo não comprova hooks. Não houve aceite de trust ou bypass."
+}

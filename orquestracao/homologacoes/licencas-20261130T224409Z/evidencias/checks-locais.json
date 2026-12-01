@@ -1,0 +1,15 @@
+{
+  "geracaoDeterministicaVerificar": {
+    "codigo": 0,
+    "stdout": "Candidata e originais conferidos por hash; nenhuma ativação.\n"
+  },
+  "naoAtivacao": {
+    "codigo": 0,
+    "stdout": "Original e candidata negadas; zero externas ativas.\n"
+  },
+  "gitDiffCheck": {
+    "codigo": 0,
+    "stdoutStderr": ""
+  },
+  "modelosChamados": 0
+}

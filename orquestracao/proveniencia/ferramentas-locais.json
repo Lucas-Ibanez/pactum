@@ -1,0 +1,29 @@
+{
+  "node": {
+    "versao": "26.13.1",
+    "binario": ".cache/ferramentas/node/node-v26.13.1-win-x64/node.exe",
+    "sha256": "f5109dc868ec38703ad8f305e0aceece717cb60d4889873f434017af4e96cccb",
+    "sha256Zip": "e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7"
+  },
+  "agy": {
+    "versao": "1.5.20",
+    "binario": ".cache/ferramentas/agy-1.5.20/agy.exe",
+    "sha512": "6211afaf34960ef8b25650297d160362e1cc3fdab13747f84da1c33f32869a44165666f3fdbf813dc11796fcb9bbe7f7c0eac43d1ccee535bce86b95d0ad3fc5",
+    "sha256": "60c16388d756f661f0286eef2a1911bda8d6e4ed82e810eee528803b2fed709d",
+    "bytes": 246657264,
+    "manifesto": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/windows_amd64.json",
+    "sha256Instalador": "51c2cb4fada22ce0228da71b9506370383d6544bfebcec85fe7616a52b805344",
+    "instaladorExecutado": false
+  },
+  "instalacao": "cache local do projeto; sem PATH/registro/instalação global",
+  "login": "não executado",
+  "nodeLinux": {
+    "versao": "26.13.1",
+    "arquivo": ".cache/ferramentas/node-v26.13.1-linux-x64.tar.xz",
+    "sha256Arquivo": "5c063e46bab0fbc1c17cc445d7ff129cbdcd0471be6ed83b6ab864f8143bc864",
+    "raiz": ".cache/ferramentas/node-linux/node-v26.13.1-linux-x64",
+    "binario": ".cache/ferramentas/node-linux/node-v26.13.1-linux-x64/bin/node",
+    "fonte": "https://nodejs.org/dist/v26.13.1/SHASUMS256.txt",
+    "sha256Binario": "d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9"
+  }
+}

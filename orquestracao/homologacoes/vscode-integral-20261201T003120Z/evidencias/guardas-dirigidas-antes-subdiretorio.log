@@ -1,0 +1,23 @@
+✔ painel usa agente padrão e permissões nativas, sem habilitar bypass ou aprovação irrestrita (2.2991ms)
+✔ dispatcher VSCode devolve escrita de todas as áreas, terminal, Agent, Skill e MCP ao host sem fabricar allow (11337.4437ms)
+✔ dispatcher mantém CLI bloqueante e rejeita payload/evento/raiz inválidos no painel (2697.8596ms)
+✔ SessionStart sem model mantém quarentena até telemetria nativa exata, nunca usa modelo esperado como observado (22.1336ms)
+✔ telemetria anterior ao início não autoriza nem impede o SessionStart posterior (12.7739ms)
+✔ modelo/papel/esforço ausentes ou divergentes, projeto extra e fast mode revogam, sem recuperação por status posterior (70.1845ms)
+✔ sessão, baseline, lock e revogação impedem reaproveitamento de identidade (17.8316ms)
+✔ falha de auditoria durante revogação não conserva uma autorização antiga utilizável (9.0885ms)
+✔ nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura (2.4231ms)
+✔ contrato restringe perfil e não libera comando/arquivo/dependência (5.4923ms)
+✔ edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador (1.1403ms)
+✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (2.762ms)
+✔ hook real consome stdin e nega com saída 2 sem modificar arquivo (1623.885ms)
+✔ prompt e ferramenta reais sem identidade validada falham; erro de início emite parada estruturada (2690.4136ms)
+✔ hook inválido/falha/timeout exige onFailure block no contrato do host (1753.7485ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20392.3929

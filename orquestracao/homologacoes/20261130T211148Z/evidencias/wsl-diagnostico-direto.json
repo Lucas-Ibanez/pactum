@@ -1,0 +1,22 @@
+[
+  {
+    "comando": "C:\\Windows\\System32\\wsl.exe --list --quiet",
+    "codigo": 0,
+    "duracaoSegundos": 0.06,
+    "stdout": "kali-linux\r\ndocker-desktop\r\n",
+    "stderr": ""
+  },
+  {
+    "comando": "C:\\Windows\\System32\\wsl.exe -d kali-linux --exec /usr/bin/wslpath -a -u <capsula>",
+    "codigo": 0,
+    "duracaoSegundos": 2.05,
+    "stdout": "<perfil-wsl>/Desktop/PactumMVP/pactum/.cache/homologacao-sem-modelos-20261130T211148Z/capsula\n",
+    "stderr": ""
+  },
+  {
+    "comando": "mesmo wslpath por rodar/Job",
+    "codigo": 0,
+    "stdout": "{\"codigo\":127,\"sinal\":null,\"stdout\":\"\",\"stderr\":\"/bin/bash: line 1: -d: command not found\\n\",\"erro\":null,\"timeout\":false,\"controleArvore\":\"Windows Job Object\",\"duracaoMs\":2174}\n",
+    "stderr": ""
+  }
+]

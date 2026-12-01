@@ -1,0 +1,175 @@
+{
+  "processo": {
+    "codigo": 1,
+    "erro": null,
+    "timeout": false
+  },
+  "resultado": {
+    "id": "BOOT-completo-23fe31f2-bccc-4e84-ab10-be3ad19fdbb1",
+    "origem": "setup",
+    "modo": "completo",
+    "codigo": 1,
+    "node": "26.13.1",
+    "npm": "11.19.0",
+    "runtimeAprovado": true,
+    "commit": null,
+    "duracaoMs": 50313,
+    "passos": [
+      {
+        "passo": "integridade",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "{\n  \"schema\": 1,\n  \"fontes\": {\n    \"mvp\": {\n      \"raiz\": \"pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"3690d2633311b95310f7e06c8b428fb9d935298e2d52647c8cc6c192b721837a\",\n      \"versao\": \"3.0\",\n      \"arquivos\": 68,\n      \"entradas\": 67,\n      \"manifesto\": \"04_conferencia_e_rastreabilidade/manifesto_sha256.json\",\n      \"sha256\": \"dd203959a0f0fc2a9ea52244b4e10ecc2edc7226515997e9fbb468c7185ed957\",\n      \"extras\": []\n    },\n    \"branding\": {\n      \"raiz\": \"pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"456e44b23648ca85bd8647011075b06cbd2a8faab772fcd89752dedc6f0e91c6\",\n      \"versao\": \"1.1.0\",\n      \"arquivos\": 93,\n      \"entradas\": 92,\n      \"manifesto\": \"MANIFEST.json\",\n      \"sha256\": \"a7e90cd93bd9205d0267afc7eb3df7ca1b2bcc943919b83d49ba691eba5afa9a\",\n      \"extras\": []\n    }\n  },\n  \"versoes\": {\n    \"pacote\": \"3.0\",\n    \"cenario\": \"2.0\",\n    \"roteiro\": \"2.1\",\n    \"branding\": \"1.1.0\"\n  },\n  \"anexos\": [\n    {\n      \"id\": \"arquitetura-agentica-v3\",\n      \"destino\": \"docs/arquitetura-agentica-v3.md\",\n      \"sha256\": \"ff9dee0ba6836dab5d0758b65dd9ac58bc61e5080b114a692444ef2c3ae266c5\"\n    },\n    {\n      \"id\": \"stack-v2\",\n      \"destino\": \"docs/stack-v2.md\",\n      \"sha256\": \"a185e67895bb808c99c4e535d965b03dd2425d0a1999a86f32e0691ddcdca155\"\n    },\n    {\n      \"id\": \"guia-pacote-mvp-v3\",\n      \"destino\": \"docs/guias/guia-pacote-mvp-v3.md\",\n      \"sha256\": \"9cc9fd4c5703a112fc159d62a8bed0717514d443fbc51e13dfe8dd5b72a354a5\"\n    },\n    {\n      \"id\": \"guia-branding-v1.1\",\n      \"destino\": \"docs/guias/guia-branding-v1.1.md\",\n      \"sha256\": \"1d594c461fce3f94212fe1b7cd02f8b3c37421526205cc4e5b737328f38d1e53\"\n    }\n  ]\n}\n\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 2807
+      },
+      {
+        "passo": "skills",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "11 skills próprias conferidas; externas não ativadas.\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 646
+      },
+      {
+        "passo": "agentes",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "{\n  \"papeis\": 11,\n  \"nativos\": 4,\n  \"externos\": 7,\n  \"status\": \"validado_offline\",\n  \"online\": \"nao_executado\",\n  \"observacao\": \"Sintaxe/campos conforme docs e CLI local. Carregamento de contexto, login, modelos, esforço e hooks no host real pendentes; não consome assinatura.\"\n}\n\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 698
+      },
+      {
+        "passo": "tokens",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 1319
+      },
+      {
+        "passo": "dados",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "Pacote HZ-2031-01 validado: 16 eventos, 16 referências de estado, 23 documentos; hash 7dd2cc84f2c192c57211e4340f9735308b27a2ce0609a8b5d0c44751405660c1\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 1192
+      },
+      {
+        "passo": "typecheck",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 974
+      },
+      {
+        "passo": "lint",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "e2e/bootstrap.spec.ts:3:39: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 669
+      },
+      {
+        "passo": "test",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "\n RUN  v5.1.2 <repo>\n\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  21:35:09\n   Duration  2.09s (tests 90%, transform 5%, import 4%)\n\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 3073
+      },
+      {
+        "passo": "varredura",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "Varredura de consumo, imports, dependências, nomes públicos e testes: OK. Limite: análise estática, não detector infalível de segredos.\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 517
+      },
+      {
+        "passo": "vite",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "vite v8.4.0 building client environment for production...\ntransforming...\n✓ 2587 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/.vite/manifest.json                     0.49 kB │ gzip:  0.22 kB\ndist/index.html                              0.51 kB │ gzip:  0.35 kB\ndist/assets/index-C8Tw8zMk.css              32.20 kB │ gzip:  7.54 kB\ndist/assets/DocumentoAbertura-CrZdWCwO.js  167.67 kB │ gzip: 50.97 kB\ndist/assets/index-DShGMJMK.js              289.85 kB │ gzip: 92.75 kB\n\n✓ built in 732ms\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 1952
+      },
+      {
+        "passo": "orcamento",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "JS inicial: 91563 bytes gzip\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 580
+      },
+      {
+        "passo": "marca",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 1139
+      },
+      {
+        "passo": "e2e",
+        "codigo": 0,
+        "sinal": null,
+        "stdout": "\nRunning 6 tests using 3 workers\n\n  ok 3 [chromium-390] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.7s)\n  ok 1 [chromium-1440] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.8s)\n  ok 2 [chromium-1280] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.8s)\n  ok 5 [chromium-1440] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (318ms)\n  ok 4 [chromium-390] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (338ms)\n  ok 6 [chromium-1280] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (317ms)\n\n  6 passed (6.7s)\n",
+        "stderr": "(node:29792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:33816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:36056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 7854
+      },
+      {
+        "passo": "guardas",
+        "codigo": 1,
+        "sinal": null,
+        "stdout": "✔ processo preserva argumentos vazios, Unicode, aspas, barras e metacaracteres sem shell (2077.3363ms)\n✔ broker conserva SystemDrive público e exclui credencial canário (0.7558ms)\n✔ CLI simulada com saída vazia, status ausente, negação suave, erro e timeout é rejeitada (2755.311ms)\n✔ modelo/esforço divergente, relatório sem vínculo e artefato ausente não passam (1120.7604ms)\n✔ relatório antigo, outro candidato, processo fabricado e artefato preexistente são rejeitados (508.5134ms)\n✔ artefato novo vinculado é conferido por hash; alteração posterior, extra e reutilização não passam (1009.6854ms)\n✔ stream agy cruza init, result e negações; Codex exige conclusão estruturada (0.3438ms)\n✔ argumentos oficiais usam vetores e modelo/esforço explícitos sem bypass (0.8879ms)\n✔ diff extra ou baseline alterada rejeita tudo e preserva trabalho prévio (505.4ms)\n✔ revisor/juiz não recebe escrita; evidência de runner é separada e vinculada ao candidato (502.4209ms)\n✔ execução real sem isolamento falha antes de chamar modelo; dry-run não autoriza produto (458.7093ms)\n✔ sanitiza credenciais de saídas sem ler armazenamento de autenticação (0.1642ms)\n✔ timeout Windows encerra também descendente já iniciado e destacado (3271.5649ms)\n✔ término normal Windows também encerra neto destacado sem atingir processo independente (2686.9492ms)\n✔ guarda BOOT agy nega ferramentas nativas, servidor estranho, argumentos livres e inferência sem lease (9431.9796ms)\n✔ MCP BOOT rejeita comandos e caminhos livres antes de iniciar WSL (484.0917ms)\n✔ binário local só é resolvido dentro do cache e com bytes aprovados (13.8243ms)\n✔ hardlink externo é recusado antes de iniciar o runner WSL (6.8785ms)\n✔ streams NTFS ocultos e junction são recusados por metadados (1349.8543ms)\n✔ runner recusa origem real e executável externo antes de iniciar WSL (2.7371ms)\n✔ painel usa agente padrão e permissões nativas, sem habilitar bypass ou aprovação irrestrita (2.6687ms)\n✖ dispatcher VSCode devolve escrita de todas as áreas, terminal, Agent, Skill e MCP ao host sem fabricar allow (2264.3478ms)\n✖ dispatcher mantém CLI bloqueante e rejeita payload/evento/raiz inválidos no painel (950.3823ms)\n✔ SessionStart sem model mantém quarentena até telemetria nativa exata, nunca usa modelo esperado como observado (17.6193ms)\n✔ telemetria anterior ao início não autoriza nem impede o SessionStart posterior (10.4508ms)\n✔ modelo/papel/esforço ausentes ou divergentes, projeto extra e fast mode revogam, sem recuperação por status posterior (88.366ms)\n✔ sessão, baseline, lock e revogação impedem reaproveitamento de identidade (22.9222ms)\n✔ falha de auditoria durante revogação não conserva uma autorização antiga utilizável (10.1984ms)\n✔ nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura (2.4418ms)\n✔ contrato restringe perfil e não libera comando/arquivo/dependência (5.566ms)\n✔ edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador (1.2304ms)\n✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (3.4452ms)\n✖ hook real consome stdin e nega com saída 2 sem modificar arquivo (611.1482ms)\n✖ prompt e ferramenta reais sem identidade validada falham; erro de início emite parada estruturada (509.9602ms)\n✖ hook inválido/falha/timeout exige onFailure block no contrato do host (578.0845ms)\n✔ resolve raízes rasas e internas, rejeita ambiguidade e escolhe duplicata idêntica (29.6968ms)\n✔ não segue junction/symlink de pacote nem escape de caminho (4.6186ms)\n✔ detecta hash/tamanho alterado e ausência sem reescrever fonte/manifesto (8.1747ms)\n✔ inventário detecta exclusão, renome, ignorado relevante, symlink e baseline concorrente (20.9773ms)\n✔ contexto do oráculo não copia fórmulas nem segredos (9.9912ms)\n✔ skills portáteis iguais e skill sem aprovação não é ativada (68.1899ms)\n✔ inventário não lê aliases e cópia de contexto recusa hardlinks (5.2007ms)\n✔ cópia materializa só o stream principal sem transportar ADS (7.7589ms)\nℹ tests 43\nℹ suites 0\nℹ pass 38\nℹ fail 5\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 24941.3984\n\n✖ failing tests:\n\ntest at testes\\guardas.node.test.mjs:30:1\n✖ dispatcher VSCode devolve escrita de todas as áreas, terminal, Agent, Skill e MCP ao host sem fabricar allow (2264.3478ms)\n  AssertionError [ERR_ASSERTION]: PACTUM_JOB_ERRO: Não foi possível carregar arquivo ou assembly 'file:///<perfil>\\AppData\\Local\\Temp\\pactum-job-WWAeOT\\controlador.dll' ou uma de suas dependências. Uma política de Controle de Aplicativo bloqueou este arquivo. (Exceção de HRESULT: 0x800711C7)\n  \n  \n  95 !== 0\n  \n      at TestContext.<anonymous> (file:///<repo>/testes/guardas.node.test.mjs:33:75)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 95,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at testes\\guardas.node.test.mjs:41:1\n✖ dispatcher mantém CLI bloqueante e rejeita payload/evento/raiz inválidos no painel (950.3823ms)\n  AssertionError [ERR_ASSERTION]: PACTUM_JOB_ERRO: Não foi possível carregar arquivo ou assembly 'file:///<perfil>\\AppData\\Local\\Temp\\pactum-job-WWAeOT\\controlador.dll' ou uma de suas dependências. Uma política de Controle de Aplicativo bloqueou este arquivo. (Exceção de HRESULT: 0x800711C7)\n  \n  \n  95 !== 2\n  \n      at TestContext.<anonymous> (file:///<repo>/testes/guardas.node.test.mjs:44:197)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 95,\n    expected: 2,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at testes\\guardas.node.test.mjs:110:1\n✖ hook real consome stdin e nega com saída 2 sem modificar arquivo (611.1482ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  95 !== 2\n  \n      at TestContext.<anonymous> (file:///<repo>/testes/guardas.node.test.mjs:115:10)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 95,\n    expected: 2,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at testes\\guardas.node.test.mjs:121:1\n✖ prompt e ferramenta reais sem identidade validada falham; erro de início emite parada estruturada (509.9602ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  95 !== 2\n  \n      at TestContext.<anonymous> (file:///<repo>/testes/guardas.node.test.mjs:123:250)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 95,\n    expected: 2,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at testes\\guardas.node.test.mjs:128:1\n✖ hook inválido/falha/timeout exige onFailure block no contrato do host (578.0845ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  95 !== 2\n  \n      at TestContext.<anonymous> (file:///<repo>/testes/guardas.node.test.mjs:131:100)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 95,\n    expected: 2,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+        "stderr": "",
+        "erro": null,
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 25612
+      }
+    ],
+    "produto": "nao_implementado"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "dominio": [
+    "dominio",
+    "revisor-claude",
+    "juiz-gemini"
+  ],
+  "oraculo": [
+    "oraculo",
+    "revisor-claude",
+    "juiz-openai"
+  ],
+  "interface": [
+    "interface",
+    "revisor-openai",
+    "juiz-gemini"
+  ],
+  "usabilidade": [
+    "usabilidade",
+    "revisor-claude",
+    "juiz-openai"
+  ],
+  "plataforma": [
+    "plataforma",
+    "revisor-openai",
+    "juiz-gemini"
+  ]
+}

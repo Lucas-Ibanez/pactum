@@ -1,0 +1,22 @@
+{
+  "id": "BOOT-homologacao-local-20261130T211148Z",
+  "autorizacao": "Mensagem atual do Lucas: com acesso total, avançar homologações que não exigem outras IAs, preservar evidências e não iniciar MVP",
+  "risco": "R3",
+  "ciclos": 3,
+  "replanejamentos": 0,
+  "chamadasModeloMax": 0,
+  "produtoLiberado": false,
+  "head": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "hashInicial": "133c75bf96ae1ec939ae85b4850343e50726be128d392fae48515dd421c6a987",
+  "escritaExata": [
+    "orquestracao/estado-setup.json",
+    "orquestracao/baseline-protecao.json",
+    "processo/registro-ia.md",
+    "ferramentas/lib/processo_windows.cs",
+    "ferramentas/agentes/mxc.mjs",
+    "testes/executores.node.test.mjs"
+  ],
+  "revisaoIndependente": "nao_executada",
+  "aprovacaoR3Lucas": "pendente",
+  "motivoCorrecao": "Compatibilidade de argumentos CreateProcess com parser nativo WSL; manter aspas somente quando necessárias, sem shell"
+}

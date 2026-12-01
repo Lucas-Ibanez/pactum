@@ -1,0 +1,7 @@
+{
+  "comando": "claude --init-only --agent orquestrador --model claude-opus-5-5 --effort high",
+  "codigo": 0,
+  "duracaoSegundos": 3.07,
+  "stdoutStderr": "",
+  "inferenciasSolicitadas": 0
+}

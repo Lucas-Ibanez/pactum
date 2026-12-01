@@ -1,0 +1,16 @@
+{
+  "origem": "setup",
+  "comando": "claude.ps1 -InicializarSomente",
+  "codigoHost": 0,
+  "stdoutStderr": "Baseline de proteção íntegra.\nIgnoring 11 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"<perfil>/Desktop/PactumMVP/pactum\"].hasTrustDialogAccepted: true in <perfil>\\Desktop\\PactumMVP\\pactum\\.cache\\sessionstart-20261130T213831Z\\home-vazio\\config\\.claude.json.\n",
+  "recibosNativos": [
+    {
+      "estado": "revogada",
+      "session": "032c68b1-fc39-4c3b-b40e-5f74d14b59e2",
+      "motivo": "Troca de modelo ou fim da sessão; reinicie pela entrada controlada"
+    }
+  ],
+  "modeloChamado": false,
+  "configuracaoPessoalCopiada": false,
+  "limite": "init-only comprova início/papel e quarentena. Não dispara status line interativa nem PreToolUse real."
+}

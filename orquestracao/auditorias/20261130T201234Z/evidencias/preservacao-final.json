@@ -1,0 +1,17 @@
+{
+  "dataUTC": "2026-11-30T20:28:17.233014+00:00",
+  "headAntes": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "headDepois": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "candidatoSHA256Antes": "e1a5f4c9c3d8f8ce07ab06211e2d243de3b86c87afed6a82d6185dbae2e0ae74",
+  "candidatoSHA256Depois": "e1a5f4c9c3d8f8ce07ab06211e2d243de3b86c87afed6a82d6185dbae2e0ae74",
+  "arquivosAntes": 773,
+  "arquivosDepois": 773,
+  "diferencasForaDosRelatorios": [],
+  "statusGitIgualExcluindoNovosRelatorios": true,
+  "gitDiffCheckCodigo": 0,
+  "statusInicial": {
+    "staged": 0,
+    "unstaged": 1,
+    "untracked": 772
+  }
+}

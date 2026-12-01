@@ -1,0 +1,46 @@
+{
+  "tokens": {
+    "origem": "design/branding/tokens/pactum.tokens.json",
+    "sha256": "43e13c3f1503b2af76f278a088ce569a5775fb2be636a62974811f6ea6344ff5",
+    "versao": "1.0.0",
+    "destino": "src/estilos/tokens.css"
+  },
+  "arquivos": [
+    {
+      "origem": "design/branding/assets/logos/svg/pactum-horizontal-reverse.svg",
+      "destino": "public/branding/assets/logos/svg/pactum-horizontal-reverse.svg",
+      "bytes": 7461,
+      "sha256": "7067ae5ac087c101d1226b3a93d455034edc60b55b5c44314ca55d082d5069de"
+    },
+    {
+      "origem": "design/branding/assets/fonts/IBMPlexSans-Variable.woff2",
+      "destino": "public/branding/assets/fonts/IBMPlexSans-Variable.woff2",
+      "bytes": 230208,
+      "sha256": "d1f20faa21b96ea65ca9555100587bbeb534ed55e96ccb684d92550610038e59"
+    },
+    {
+      "origem": "design/branding/assets/fonts/IBMPlexMono-Regular.woff2",
+      "destino": "public/branding/assets/fonts/IBMPlexMono-Regular.woff2",
+      "bytes": 39144,
+      "sha256": "65268859570fa028811d4450aa38116074767b31b5dcd8fdf8fa403c9c8530a4"
+    },
+    {
+      "origem": "design/branding/assets/fonts/fonts.css",
+      "destino": "public/branding/assets/fonts/fonts.css",
+      "bytes": 440,
+      "sha256": "367efabaa99c8e2ec121b207181c3a17c235c751cea9f6f297d9244d00ffc200"
+    },
+    {
+      "origem": "design/branding/assets/fonts/OFL-Sans.txt",
+      "destino": "public/branding/assets/fonts/OFL-Sans.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "origem": "design/branding/assets/fonts/OFL-Mono.txt",
+      "destino": "public/branding/assets/fonts/OFL-Mono.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    }
+  ]
+}

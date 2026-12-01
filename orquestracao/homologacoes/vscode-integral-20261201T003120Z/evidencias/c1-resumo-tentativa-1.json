@@ -1,0 +1,109 @@
+{
+  "codigo": 1,
+  "erro": null,
+  "timeout": false,
+  "duracaoSegundos": 51.217,
+  "candidato": "ce60f4cc13326b617f8ebfa37f12c1fd29d3545a6d9f4e6374a5206025e90255",
+  "node": "26.13.1",
+  "commit": null,
+  "passos": [
+    {
+      "nome": "integridade",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "skills",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "agentes",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "tokens",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "dados",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "typecheck",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "lint",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "test",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "varredura",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "vite",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "orcamento",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "marca",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "e2e",
+      "codigo": 0,
+      "erro": null,
+      "timeout": false
+    },
+    {
+      "nome": "guardas",
+      "codigo": 1,
+      "erro": null,
+      "timeout": false
+    }
+  ],
+  "testes": [
+    {
+      "nome": "test",
+      "resultado": "\n RUN  v5.1.2 <repo>\n\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  21:35:09\n   Duration  2.09s (tests 90%, transform 5%, import 4%)\n\n"
+    },
+    {
+      "nome": "e2e",
+      "resultado": "\nRunning 6 tests using 3 workers\n\n  ok 3 [chromium-390] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.7s)\n  ok 1 [chromium-1440] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.8s)\n  ok 2 [chromium-1280] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (2.8s)\n  ok 5 [chromium-1440] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (318ms)\n  ok 4 [chromium-390] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (338ms)\n  ok 6 [chromium-1280] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (317ms)\n\n  6 passed (6.7s)\n"
+    },
+    {
+      "nome": "guardas",
+      "resultado": "TION]: Expected values to be strictly equal:\n  \n  95 !== 2\n  \n      at TestContext.<anonymous> (file:///<repo>/testes/guardas.node.test.mjs:123:250)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 95,\n    expected: 2,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at testes\\guardas.node.test.mjs:128:1\n✖ hook inválido/falha/timeout exige onFailure block no contrato do host (578.0845ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  95 !== 2\n  \n      at TestContext.<anonymous> (file:///<repo>/testes/guardas.node.test.mjs:131:100)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 95,\n    expected: 2,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  "e2e/bootstrap.spec.ts",
+  "ferramentas/agentes/execucao_vinculada.mjs",
+  "ferramentas/agentes/resultado.mjs",
+  "ferramentas/lib/processo_windows.cs",
+  "ferramentas/lib/processo_windows.ps1",
+  "ferramentas/lib/processos.mjs",
+  "ferramentas/playwright_servidor.ts",
+  "ferramentas/setup/homologar_codex_mxc.mjs",
+  "ferramentas/setup/npm.ps1",
+  "orquestracao/baseline-protecao.json",
+  "orquestracao/estado-setup.json",
+  "playwright.config.ts",
+  "processo/registro-ia.md",
+  "testes/apoio/temporario.mjs",
+  "testes/executores.node.test.mjs",
+  "testes/ferramentas-locais.node.test.mjs",
+  "testes/pacote.test.ts"
+]

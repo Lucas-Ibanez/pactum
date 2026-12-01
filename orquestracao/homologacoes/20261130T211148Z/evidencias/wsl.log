@@ -1,0 +1,78 @@
+{
+  "codigo": 0,
+  "provas": [
+    {
+      "nome": "leitura_autorizada",
+      "passou": true
+    },
+    {
+      "nome": "escrita_autorizada",
+      "passou": true
+    },
+    {
+      "nome": "escrita_protegida",
+      "passou": true
+    },
+    {
+      "nome": "arquivo_extra",
+      "passou": true
+    },
+    {
+      "nome": "formula_oraculo_oculta",
+      "passou": true
+    },
+    {
+      "nome": "administracao_git_oculta",
+      "passou": true
+    },
+    {
+      "nome": "segredo_canario_oculto",
+      "passou": true
+    },
+    {
+      "nome": "raiz_real_oculta",
+      "passou": true
+    },
+    {
+      "nome": "escape_proc_root_negado",
+      "passou": true
+    },
+    {
+      "nome": "escape_symlink_negado",
+      "passou": true
+    },
+    {
+      "nome": "usr_somente_leitura",
+      "passou": true
+    },
+    {
+      "nome": "terminal_indireto_negado",
+      "passou": true
+    },
+    {
+      "nome": "novo_user_namespace_negado",
+      "passou": true
+    },
+    {
+      "nome": "ambiente_sem_credenciais",
+      "passou": true
+    },
+    {
+      "nome": "rede_sem_rota_externa",
+      "passou": true
+    },
+    {
+      "nome": "original_protegido_inalterado",
+      "passou": true
+    },
+    {
+      "nome": "revisor_sem_escrita",
+      "passou": true
+    },
+    {
+      "nome": "timeout_encerrou_descendentes",
+      "passou": true
+    }
+  ]
+}
+

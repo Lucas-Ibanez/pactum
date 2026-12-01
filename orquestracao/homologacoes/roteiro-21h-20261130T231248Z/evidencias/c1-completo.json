@@ -1,0 +1,168 @@
+{
+  "id": "BOOT-completo-ffa42620-f0c8-42bb-8580-c4846ce89edd",
+  "origem": "setup",
+  "modo": "completo",
+  "codigo": 0,
+  "node": "26.13.1",
+  "npm": "11.19.0",
+  "runtimeAprovado": true,
+  "commit": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "duracaoMs": 59439,
+  "passos": [
+    {
+      "passo": "integridade",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "{\n  \"schema\": 1,\n  \"fontes\": {\n    \"mvp\": {\n      \"raiz\": \"pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"3690d2633311b95310f7e06c8b428fb9d935298e2d52647c8cc6c192b721837a\",\n      \"versao\": \"3.0\",\n      \"arquivos\": 68,\n      \"entradas\": 67,\n      \"manifesto\": \"04_conferencia_e_rastreabilidade/manifesto_sha256.json\",\n      \"sha256\": \"dd203959a0f0fc2a9ea52244b4e10ecc2edc7226515997e9fbb468c7185ed957\",\n      \"extras\": []\n    },\n    \"branding\": {\n      \"raiz\": \"pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"456e44b23648ca85bd8647011075b06cbd2a8faab772fcd89752dedc6f0e91c6\",\n      \"versao\": \"1.1.0\",\n      \"arquivos\": 93,\n      \"entradas\": 92,\n      \"manifesto\": \"MANIFEST.json\",\n      \"sha256\": \"a7e90cd93bd9205d0267afc7eb3df7ca1b2bcc943919b83d49ba691eba5afa9a\",\n      \"extras\": []\n    }\n  },\n  \"versoes\": {\n    \"pacote\": \"3.0\",\n    \"cenario\": \"2.0\",\n    \"roteiro\": \"2.1\",\n    \"branding\": \"1.1.0\"\n  },\n  \"anexos\": [\n    {\n      \"id\": \"arquitetura-agentica-v3\",\n      \"destino\": \"docs/arquitetura-agentica-v3.md\",\n      \"sha256\": \"ff9dee0ba6836dab5d0758b65dd9ac58bc61e5080b114a692444ef2c3ae266c5\"\n    },\n    {\n      \"id\": \"stack-v2\",\n      \"destino\": \"docs/stack-v2.md\",\n      \"sha256\": \"a185e67895bb808c99c4e535d965b03dd2425d0a1999a86f32e0691ddcdca155\"\n    },\n    {\n      \"id\": \"guia-pacote-mvp-v3\",\n      \"destino\": \"docs/guias/guia-pacote-mvp-v3.md\",\n      \"sha256\": \"9cc9fd4c5703a112fc159d62a8bed0717514d443fbc51e13dfe8dd5b72a354a5\"\n    },\n    {\n      \"id\": \"guia-branding-v1.1\",\n      \"destino\": \"docs/guias/guia-branding-v1.1.md\",\n      \"sha256\": \"1d594c461fce3f94212fe1b7cd02f8b3c37421526205cc4e5b737328f38d1e53\"\n    }\n  ]\n}\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 3236
+    },
+    {
+      "passo": "skills",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "11 skills próprias conferidas; externas não ativadas.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 919
+    },
+    {
+      "passo": "agentes",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "{\n  \"papeis\": 11,\n  \"nativos\": 4,\n  \"externos\": 7,\n  \"status\": \"validado_offline\",\n  \"online\": \"nao_executado\",\n  \"observacao\": \"Sintaxe/campos conforme docs e CLI local. Carregamento de contexto, login, modelos, esforço e hooks no host real pendentes; não consome assinatura.\"\n}\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 901
+    },
+    {
+      "passo": "tokens",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1321
+    },
+    {
+      "passo": "dados",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Pacote HZ-2031-01 validado: 16 eventos, 16 referências de estado, 23 documentos; hash 7dd2cc84f2c192c57211e4340f9735308b27a2ce0609a8b5d0c44751405660c1\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1205
+    },
+    {
+      "passo": "typecheck",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1154
+    },
+    {
+      "passo": "lint",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "\n  ! eslint(no-empty-pattern): Empty object binding pattern\n   ,-[e2e/bootstrap.spec.ts:3:39]\n 2 | import AxeBuilder from '@axe-core/playwright';\n 3 | const test=base.extend({baseURL:async({},use)=>{\n   :                                       ^^\n 4 |   const url=process.env.PACTUM_E2E_BASE_URL;\n   `----\n  help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\n\nFound 1 warning and 0 errors.\nFinished in 25ms on 70 files with 96 rules using 12 threads.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 933
+    },
+    {
+      "passo": "test",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.2 \u001b[39m\u001b[90m<repo>\u001b[39m\n\n \u001b[32m✓\u001b[39m testes/pacote.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 2110\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m importação do pacote entregue, sem motor fictício \u001b[2m(5)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m valida fontes reais e preserva ordem, unidades, disponibilidade e hashes\u001b[33m 447\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m gera os mesmos bytes e hash em outro caminho da máquina\u001b[33m 1658\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 20:20:16\n\u001b[2m   Duration \u001b[22m 2.55s\u001b[2m (tests 90%, transform 5%, import 4%)\u001b[22m\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 3790
+    },
+    {
+      "passo": "varredura",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Varredura de consumo, imports, dependências, nomes públicos e testes: OK. Limite: análise estática, não detector infalível de segredos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 760
+    },
+    {
+      "passo": "vite",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "\u001b[36mvite v8.4.0 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 2587 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/.vite/manifest.json                     0.49 kB │ gzip:  0.22 kB\ndist/index.html                              0.51 kB │ gzip:  0.35 kB\ndist/assets/index-C8Tw8zMk.css              32.20 kB │ gzip:  7.54 kB\ndist/assets/DocumentoAbertura-CrZdWCwO.js  167.67 kB │ gzip: 50.97 kB\ndist/assets/index-DShGMJMK.js              289.85 kB │ gzip: 92.75 kB\n\n\u001b[32m✓ built in 880ms\u001b[39m\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 2678
+    },
+    {
+      "passo": "orcamento",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "JS inicial: 91563 bytes gzip\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 785
+    },
+    {
+      "passo": "marca",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1227
+    },
+    {
+      "passo": "e2e",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "\nRunning 6 tests using 3 workers\n\n  ok 3 [chromium-1440] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (3.0s)\n  ok 1 [chromium-390] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (3.2s)\n  ok 5 [chromium-390] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (422ms)\n  ok 4 [chromium-1440] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (440ms)\n  ok 2 [chromium-1280] › e2e\\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (4.5s)\n  ok 6 [chromium-1280] › e2e\\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (335ms)\n\n  6 passed (7.2s)\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 8319
+    },
+    {
+      "passo": "guardas",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "✔ processo preserva argumentos vazios, Unicode, aspas, barras e metacaracteres sem shell (2276.1316ms)\n✔ broker conserva SystemDrive público e exclui credencial canário (0.6727ms)\n✔ CLI simulada com saída vazia, status ausente, negação suave, erro e timeout é rejeitada (3353.4429ms)\n✔ modelo/esforço divergente, relatório sem vínculo e artefato ausente não passam (1340.8547ms)\n✔ relatório antigo, outro candidato, processo fabricado e artefato preexistente são rejeitados (748.3121ms)\n✔ artefato novo vinculado é conferido por hash; alteração posterior, extra e reutilização não passam (1306.3707ms)\n✔ stream agy cruza init, result e negações; Codex exige conclusão estruturada (0.3346ms)\n✔ argumentos oficiais usam vetores e modelo/esforço explícitos sem bypass (0.8639ms)\n✔ diff extra ou baseline alterada rejeita tudo e preserva trabalho prévio (589.452ms)\n✔ revisor/juiz não recebe escrita; evidência de runner é separada e vinculada ao candidato (558.7174ms)\n✔ execução real sem isolamento falha antes de chamar modelo; dry-run não autoriza produto (514.2028ms)\n✔ sanitiza credenciais de saídas sem ler armazenamento de autenticação (0.1562ms)\n✔ timeout Windows encerra também descendente já iniciado e destacado (3373.1091ms)\n✔ término normal Windows também encerra neto destacado sem atingir processo independente (2728.6851ms)\n✔ guarda BOOT agy nega ferramentas nativas, servidor estranho, argumentos livres e inferência sem lease (12674.7689ms)\n✔ MCP BOOT rejeita comandos e caminhos livres antes de iniciar WSL (668.6687ms)\n✔ binário local só é resolvido dentro do cache e com bytes aprovados (15.5371ms)\n✔ hardlink externo é recusado antes de iniciar o runner WSL (6.6811ms)\n✔ streams NTFS ocultos e junction são recusados por metadados (1453.0559ms)\n✔ runner recusa origem real e executável externo antes de iniciar WSL (6.2437ms)\n✔ SessionStart sem model mantém quarentena até telemetria nativa exata, nunca usa modelo esperado como observado (37.9976ms)\n✔ telemetria anterior ao início não autoriza nem impede o SessionStart posterior (17.1904ms)\n✔ modelo/papel/esforço ausentes ou divergentes, projeto extra e fast mode revogam, sem recuperação por status posterior (134.4563ms)\n✔ sessão, baseline, lock e revogação impedem reaproveitamento de identidade (30.5218ms)\n✔ falha de auditoria durante revogação não conserva uma autorização antiga utilizável (13.6969ms)\n✔ nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura (3.6145ms)\n✔ contrato restringe perfil e não libera comando/arquivo/dependência (7.927ms)\n✔ edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador (1.5203ms)\n✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (4.4499ms)\n✔ hook real consome stdin e nega com saída 2 sem modificar arquivo (3321.9991ms)\n✔ prompt e ferramenta reais sem identidade validada falham; erro de início emite parada estruturada (3339.0818ms)\n✔ hook inválido/falha/timeout exige onFailure block no contrato do host (2053.2349ms)\n✔ resolve raízes rasas e internas, rejeita ambiguidade e escolhe duplicata idêntica (42.8013ms)\n✔ não segue junction/symlink de pacote nem escape de caminho (4.9137ms)\n✔ detecta hash/tamanho alterado e ausência sem reescrever fonte/manifesto (8.7159ms)\n✔ inventário detecta exclusão, renome, ignorado relevante, symlink e baseline concorrente (25.7249ms)\n✔ contexto do oráculo não copia fórmulas nem segredos (13.5791ms)\n✔ skills portáteis iguais e skill sem aprovação não é ativada (52.0491ms)\n✔ inventário não lê aliases e cópia de contexto recusa hardlinks (5.0992ms)\n✔ cópia materializa só o stream principal sem transportar ADS (7.5695ms)\nℹ tests 40\nℹ suites 0\nℹ pass 40\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 30271.1654\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 31091
+    }
+  ],
+  "produto": "nao_implementado"
+}

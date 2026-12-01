@@ -1,0 +1,15 @@
+{
+  "origem": "setup",
+  "candidato": "ce60f4cc13326b617f8ebfa37f12c1fd29d3545a6d9f4e6374a5206025e90255",
+  "guardasPainel": "acesso_integral_permissoes_nativas",
+  "smokeComandoConfigurado": 19,
+  "nodeHook": "v24.21.0",
+  "C1": 1,
+  "portaoCompletoAprovado": false,
+  "testesC1": null,
+  "smokePainel": "pendente_Lucas",
+  "revisaoIndependente": "nao_executada",
+  "aprovacaoPessoalR3NaoAtribuida": true,
+  "fonteEstavel": true,
+  "produto": "nao_implementado"
+}

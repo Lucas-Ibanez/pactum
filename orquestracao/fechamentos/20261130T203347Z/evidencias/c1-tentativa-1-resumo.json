@@ -1,0 +1,7 @@
+{
+  "comando": "Node26 ferramentas/pipeline.mjs completo",
+  "codigo": 1,
+  "duracaoSegundos": 23.98,
+  "instalacao": "npm ci limpo codigo0, 248 pacotes, lock original",
+  "cacheNoInicio": false
+}

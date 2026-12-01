@@ -1,0 +1,30 @@
+{
+  "origem": "setup",
+  "codigoHost": 0,
+  "comando": "claude.ps1 -InicializarSomente",
+  "stdoutStderr": "Baseline de proteção íntegra.\nIgnoring 11 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"<perfil>/Desktop/PactumMVP/pactum\"].hasTrustDialogAccepted: true in <perfil>\\Desktop\\PactumMVP\\pactum\\.cache\\sessionstart-20261130T213831Z\\home-vazio-2\\config\\.claude.json.\n",
+  "eventosNativos": [
+    {
+      "tipo": "estado_local_hook",
+      "session": "6c93b1c4-ea56-4ddf-ac78-4ca801745680",
+      "estado": "pendente_telemetria",
+      "papel": "orquestrador",
+      "modelo": null,
+      "modeloDeclarado": null,
+      "esforco": null,
+      "motivo": null
+    },
+    {
+      "tipo": "estado_local_hook",
+      "session": "6c93b1c4-ea56-4ddf-ac78-4ca801745680",
+      "estado": "revogada",
+      "papel": null,
+      "modelo": null,
+      "modeloDeclarado": null,
+      "esforco": null,
+      "motivo": "Troca de modelo ou fim da sessão; reinicie pela entrada controlada"
+    }
+  ],
+  "modeloChamado": false,
+  "limite": "Inicialização nativa e SessionEnd; status line/PreToolUse interativos ainda pendentes."
+}

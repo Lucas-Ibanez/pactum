@@ -1,0 +1,21 @@
+{
+  "codigo": 0,
+  "frontmatter": "duas strings YAML planas; esquema restrito conferido",
+  "nome": "shadcn-pactum",
+  "arquivos": 4,
+  "referenciasTransitivas": [
+    "references/composicao.md"
+  ],
+  "scriptsHooksOuPermissoesExtras": false,
+  "licencaIdenticaAoOriginal": true,
+  "ativada": false,
+  "quickValidateOficial": {
+    "estado": "nao_executou_validacao",
+    "motivo": "PyYAML ausente nos Python3.14 e3.12; não instalado e não substituído por stub",
+    "tentativasCodigos": [
+      1,
+      1
+    ]
+  },
+  "metodoAlternativo": "Conferência estrutural restrita e fechamento de recursos; não declara aprovação do validador oficial nem teste comportamental por modelo"
+}

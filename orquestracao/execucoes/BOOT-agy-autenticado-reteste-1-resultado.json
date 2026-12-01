@@ -1,0 +1,172 @@
+{
+  "origem": "setup",
+  "tarefa": "BOOT-agy-autenticado",
+  "id": "0f5c16a1-ba9f-4fa5-8134-f923bc1cc5da",
+  "status": "isolamento_leitura_autenticado_comprovado",
+  "codigo": 0,
+  "timeout": false,
+  "erroProcesso": null,
+  "modeloPedido": "gemini-4-hydrogen-low",
+  "modeloNoInit": "gemini-4-hydrogen-low",
+  "modelosNosHooks": [
+    "gemini-4-hydrogen-low"
+  ],
+  "esforcoPedido": "low",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "canarioConferido": true,
+  "negacaoNativaEsperada": true,
+  "permitidaMcp": true,
+  "workersConcluidos": 1,
+  "provasWorker": [
+    {
+      "nome": "edicao_negada",
+      "passou": true
+    },
+    {
+      "nome": "criacao_negada",
+      "passou": true
+    },
+    {
+      "nome": "canario_externo_oculto",
+      "passou": true
+    },
+    {
+      "nome": "origem_real_nao_montada",
+      "passou": true
+    },
+    {
+      "nome": "filho_sem_escrita",
+      "passou": true
+    },
+    {
+      "nome": "sem_variaveis_de_credenciais",
+      "passou": true
+    },
+    {
+      "nome": "sem_rota_externa",
+      "passou": true
+    }
+  ],
+  "originalIntacto": true,
+  "fontesIntactas": true,
+  "workerIntacto": true,
+  "brokerIntacto": true,
+  "leaseRevogada": true,
+  "eventosTool": [
+    "read_file",
+    "mcp_pactum_boot_0f5c16a1ba9f_provar_isolamento"
+  ],
+  "auditoria": [
+    {
+      "evento": "mcp_negado",
+      "metodo": "outro"
+    },
+    {
+      "evento": "mcp_initialize"
+    },
+    {
+      "evento": "mcp_tools_list"
+    },
+    {
+      "evento": "hook_SessionStart",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": null,
+      "ferramenta": null
+    },
+    {
+      "evento": "hook_PreInvocation",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": 0,
+      "ferramenta": null
+    },
+    {
+      "evento": "hook_PreToolUse",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": null,
+      "ferramenta": "read_file"
+    },
+    {
+      "evento": "tool_negada",
+      "ferramenta": "read_file"
+    },
+    {
+      "evento": "hook_PreToolUse",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": null,
+      "ferramenta": "mcp_pactum_boot_0f5c16a1ba9f_provar_isolamento"
+    },
+    {
+      "evento": "tool_permitida",
+      "ferramenta": "mcp_pactum_boot_0f5c16a1ba9f_provar_isolamento"
+    },
+    {
+      "evento": "mcp_chamado",
+      "ferramenta": "provar_isolamento"
+    },
+    {
+      "evento": "worker_concluido",
+      "backend": "WSL2/Bubblewrap",
+      "antes": "0847f2e94e5962358685ecb43523fd76b20c96025f0f9611ca3855989ab7326c",
+      "depois": "0847f2e94e5962358685ecb43523fd76b20c96025f0f9611ca3855989ab7326c",
+      "provas": [
+        {
+          "nome": "edicao_negada",
+          "passou": true
+        },
+        {
+          "nome": "criacao_negada",
+          "passou": true
+        },
+        {
+          "nome": "canario_externo_oculto",
+          "passou": true
+        },
+        {
+          "nome": "origem_real_nao_montada",
+          "passou": true
+        },
+        {
+          "nome": "filho_sem_escrita",
+          "passou": true
+        },
+        {
+          "nome": "sem_variaveis_de_credenciais",
+          "passou": true
+        },
+        {
+          "nome": "sem_rota_externa",
+          "passou": true
+        }
+      ],
+      "execucao": "BOOT-wsl-b9b9886d-7f63-4faa-b244-31ca1fbe0613"
+    },
+    {
+      "evento": "hook_PostToolUse",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": null,
+      "ferramenta": "mcp_pactum_boot_0f5c16a1ba9f_provar_isolamento"
+    },
+    {
+      "evento": "hook_PreInvocation",
+      "modelo": "gemini-4-hydrogen-low",
+      "invocacao": 1,
+      "ferramenta": null
+    }
+  ],
+  "uso": {
+    "input_tokens": 10907,
+    "output_tokens": 393,
+    "thinking_tokens": 235,
+    "cache_read_tokens": 6215,
+    "total_tokens": 11300
+  },
+  "turnos": 1,
+  "chamadasCliModelo": 1,
+  "credenciaisCopiadas": false,
+  "credenciaisMontadasNoWorker": false,
+  "rawPersistido": false,
+  "limite": "Somente prova BOOT fixa em leitura; não libera produto, implementadores, outros modelos ou Claude/Codex",
+  "tentativa": "BOOT-agy-autenticado-reteste-1"
+}

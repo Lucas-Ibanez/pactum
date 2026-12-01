@@ -1,0 +1,45 @@
+{
+  "origem": "setup",
+  "comando": "agy acp initialize",
+  "inferencia": false,
+  "protocolo": 1,
+  "capacidades": {
+    "loadSession": true,
+    "load_session": true,
+    "promptCapabilities": {
+      "image": true,
+      "audio": false,
+      "embeddedContext": true
+    },
+    "sessionCapabilities": {
+      "resume": {},
+      "close": {},
+      "load": {},
+      "list": {},
+      "additionalDirectories": {}
+    },
+    "session_capabilities": {
+      "resume": {},
+      "close": {},
+      "load": {},
+      "list": {},
+      "additionalDirectories": {}
+    },
+    "auth": {
+      "logout": {}
+    },
+    "_meta": {
+      "antigravity": {
+        "tier": true,
+        "systemPrompt": {
+          "append": true
+        }
+      }
+    }
+  },
+  "servidor": "Antigravity ACP Server",
+  "versao": "1.5.20",
+  "erroCodigo": null,
+  "autenticacaoNaoSolicitada": true,
+  "rawPersistido": false
+}

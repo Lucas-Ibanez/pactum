@@ -1,0 +1,5 @@
+{
+  "codigo": 1,
+  "motivo": "O harness comparou references\\composicao.md no Windows com grafia POSIX; conteúdo da candidata não mudou. Normalizada apenas apresentação de caminho.",
+  "candidataAlterada": false
+}

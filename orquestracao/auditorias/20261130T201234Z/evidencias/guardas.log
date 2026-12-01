@@ -1,0 +1,73 @@
+✔ CLI simulada com saída vazia, status ausente, negação suave, erro e timeout é rejeitada (513.594ms)
+✔ modelo/esforço divergente, relatório sem vínculo e artefato ausente não passam (79.8941ms)
+✔ stream agy cruza init, result e negações; Codex exige conclusão estruturada (0.3835ms)
+✔ argumentos oficiais usam vetores e modelo/esforço explícitos sem bypass (1.1536ms)
+✔ diff extra ou baseline alterada rejeita tudo e preserva trabalho prévio (75.0699ms)
+✔ revisor/juiz não recebe escrita; evidência de runner é separada e vinculada ao candidato (73.6151ms)
+✔ execução real sem isolamento falha antes de chamar modelo; dry-run não autoriza produto (73.5379ms)
+✔ sanitiza credenciais de saídas sem ler armazenamento de autenticação (0.1869ms)
+✖ timeout Windows encerra também descendente já iniciado e destacado (4047.5013ms)
+✔ guarda BOOT agy nega ferramentas nativas, servidor estranho, argumentos livres e inferência sem lease (1740.397ms)
+✔ MCP BOOT rejeita comandos e caminhos livres antes de iniciar WSL (89.6281ms)
+✔ binário local só é resolvido dentro do cache e com bytes aprovados (7.297ms)
+✖ hardlink externo é recusado antes de iniciar o runner WSL (0.435ms)
+✔ streams NTFS ocultos e junction são recusados por metadados (1142.3618ms)
+✔ runner recusa origem real e executável externo antes de iniciar WSL (2.9891ms)
+✔ nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura (4.5801ms)
+✔ contrato restringe perfil e não libera comando/arquivo/dependência (6.9198ms)
+✔ edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador (1.4774ms)
+✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (3.409ms)
+✔ hook real consome stdin e nega com saída 2 sem modificar arquivo (367.2256ms)
+✔ hook inválido/falha/timeout exige onFailure block no contrato do host (354.3636ms)
+✔ resolve raízes rasas e internas, rejeita ambiguidade e escolhe duplicata idêntica (21.3606ms)
+✔ não segue junction/symlink de pacote nem escape de caminho (2.4095ms)
+✔ detecta hash/tamanho alterado e ausência sem reescrever fonte/manifesto (4.2083ms)
+✔ inventário detecta exclusão, renome, ignorado relevante, symlink e baseline concorrente (12.0425ms)
+✔ contexto do oráculo não copia fórmulas nem segredos (6.3628ms)
+✔ skills portáteis iguais e skill sem aprovação não é ativada (29.7459ms)
+✔ inventário não lê aliases e cópia de contexto recusa hardlinks (3.3603ms)
+✔ cópia materializa só o stream principal sem transportar ADS (4.5132ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 27
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6787.5637
+
+✖ failing tests:
+
+test at testes\executores.node.test.mjs:81:1
+✖ timeout Windows encerra também descendente já iniciado e destacado (4047.5013ms)
+  AssertionError [ERR_ASSERTION]: Filho não pode sobreviver ao timeout do pai
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///<copia>/testes/executores.node.test.mjs:89:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at testes\ferramentas-locais.node.test.mjs:23:1
+✖ hardlink externo é recusado antes de iniciar o runner WSL (0.435ms)
+  Error: ENOENT: no such file or directory, mkdtemp '<copia>\.cache\isolamento-wsl\hardlink-negativo-XXXXXX'
+      at Object.mkdtempSync (node:fs:3749:18)
+      at TestContext.<anonymous> (file:///<copia>/testes/ferramentas-locais.node.test.mjs:24:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '<copia>\\.cache\\isolamento-wsl\\hardlink-negativo-XXXXXX'
+  }

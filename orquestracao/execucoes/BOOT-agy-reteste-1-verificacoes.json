@@ -1,0 +1,11 @@
+{
+  "origem": "setup",
+  "retesteAprovado": true,
+  "execucao": "0f5c16a1-ba9f-4fa5-8134-f923bc1cc5da",
+  "resultadoAnteriorPreservado": true,
+  "novaTentativaBloqueadaAntesContexto": true,
+  "novaChamadaModeloExecutada": false,
+  "testeCopiaApenasTimeoutEComentario": true,
+  "timeoutCopiaMs": 15000,
+  "assertionsPreservadas": true
+}

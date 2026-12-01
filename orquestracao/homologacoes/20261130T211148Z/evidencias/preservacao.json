@@ -1,0 +1,38 @@
+[
+  {
+    "grupo": "dados e insumos",
+    "arquivos": 114,
+    "divergencias": [],
+    "preservado": true
+  },
+  {
+    "grupo": "branding",
+    "arquivos": 189,
+    "divergencias": [],
+    "preservado": true
+  },
+  {
+    "grupo": "stack",
+    "arquivos": 4,
+    "divergencias": [],
+    "preservado": true
+  },
+  {
+    "grupo": "modelos e roteamento",
+    "arquivos": 8,
+    "divergencias": [],
+    "preservado": true
+  },
+  {
+    "grupo": "fontes de produto",
+    "arquivos": 12,
+    "divergencias": [],
+    "preservado": true
+  },
+  {
+    "grupo": "evidencias anteriores",
+    "arquivos": 104,
+    "divergencias": [],
+    "preservado": true
+  }
+]

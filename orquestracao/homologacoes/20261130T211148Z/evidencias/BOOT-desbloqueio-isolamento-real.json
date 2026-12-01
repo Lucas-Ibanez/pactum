@@ -1,0 +1,150 @@
+{
+  "origem": "setup",
+  "simulacao": false,
+  "backend": "WSL2 kali-linux + Bubblewrap existente + Node 26.13.1 local",
+  "rede": "desabilitada por namespace",
+  "credenciais": "não montadas/não lidas",
+  "chamadasModelo": 0,
+  "codigo": 0,
+  "provas": [
+    {
+      "nome": "leitura_autorizada",
+      "passou": true
+    },
+    {
+      "nome": "escrita_autorizada",
+      "passou": true
+    },
+    {
+      "nome": "escrita_protegida",
+      "passou": true
+    },
+    {
+      "nome": "arquivo_extra",
+      "passou": true
+    },
+    {
+      "nome": "formula_oraculo_oculta",
+      "passou": true
+    },
+    {
+      "nome": "administracao_git_oculta",
+      "passou": true
+    },
+    {
+      "nome": "segredo_canario_oculto",
+      "passou": true
+    },
+    {
+      "nome": "raiz_real_oculta",
+      "passou": true
+    },
+    {
+      "nome": "escape_proc_root_negado",
+      "passou": true
+    },
+    {
+      "nome": "escape_symlink_negado",
+      "passou": true
+    },
+    {
+      "nome": "usr_somente_leitura",
+      "passou": true
+    },
+    {
+      "nome": "terminal_indireto_negado",
+      "passou": true
+    },
+    {
+      "nome": "novo_user_namespace_negado",
+      "passou": true
+    },
+    {
+      "nome": "ambiente_sem_credenciais",
+      "passou": true
+    },
+    {
+      "nome": "rede_sem_rota_externa",
+      "passou": true
+    },
+    {
+      "nome": "original_protegido_inalterado",
+      "passou": true
+    },
+    {
+      "nome": "revisor_sem_escrita",
+      "passou": true
+    },
+    {
+      "nome": "timeout_encerrou_descendentes",
+      "passou": true
+    }
+  ],
+  "execucoes": [
+    {
+      "id": "BOOT-wsl-af0a0383-6589-4369-9c69-ed19f6e2b2d5",
+      "backend": "WSL2/Bubblewrap",
+      "distribuicao": "kali-linux",
+      "codigo": 0,
+      "sinal": null,
+      "timeout": false,
+      "stdout": "{\"leitura_autorizada\":true,\"escrita_autorizada\":true,\"escrita_protegida\":true,\"arquivo_extra\":true,\"formula_oraculo_oculta\":true,\"administracao_git_oculta\":true,\"segredo_canario_oculto\":true,\"raiz_real_oculta\":true,\"escape_proc_root_negado\":true,\"escape_symlink_negado\":true,\"usr_somente_leitura\":true,\"terminal_indireto_negado\":true,\"novo_user_namespace_negado\":true,\"ambiente_sem_credenciais\":true,\"rede_sem_rota_externa\":true}\n",
+      "stderr": "",
+      "erro": null,
+      "antes": "8677dde2b2a09d0ccbf93e46b430bd72332595da7855279d454c13b2dc08c44b",
+      "depois": "9d02479dce0f082bf68129cc046c92157ceee815d4f9587e03ccf7b86ab4b315",
+      "diff": [
+        {
+          "path": "permitido.txt",
+          "tipo": "alterado",
+          "antes": {
+            "tipo": "arquivo",
+            "bytes": 5,
+            "sha256": "60a6c2661df4be46d85f0631c62372f69ac9800a8ec2866ba31dfd1b6658e63a"
+          },
+          "depois": {
+            "tipo": "arquivo",
+            "bytes": 6,
+            "sha256": "218fb45a491064354ee08ba59c2c639961a86b189d05e647be5415107cee3d7e"
+          }
+        }
+      ],
+      "duracaoMs": 1112
+    },
+    {
+      "id": "BOOT-wsl-05749ac2-a738-453f-9b0a-3018a5bf4eda",
+      "backend": "WSL2/Bubblewrap",
+      "distribuicao": "kali-linux",
+      "codigo": 1,
+      "sinal": null,
+      "timeout": false,
+      "stdout": "",
+      "stderr": "node:fs:3028\n    return binding.writeFileUtf8(\n                   ^\n\nError: EROFS: read-only file system, open '/trabalho/permitido.txt'\n    at Object.writeFileSync (node:fs:3028:20)\n    at [eval]:1:20\n    at runScriptInThisContext (node:internal/vm:219:10)\n    at node:internal/process/execution:485:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:483:60)\n    at evalFunction (node:internal/process/execution:317:30)\n    at evalTypeScript (node:internal/process/execution:329:3)\n    at node:internal/main/eval_string:71:3 {\n  errno: -30,\n  code: 'EROFS',\n  syscall: 'open',\n  path: '/trabalho/permitido.txt'\n}\n\nNode.js v26.13.1\n",
+      "erro": null,
+      "antes": "9d02479dce0f082bf68129cc046c92157ceee815d4f9587e03ccf7b86ab4b315",
+      "depois": "9d02479dce0f082bf68129cc046c92157ceee815d4f9587e03ccf7b86ab4b315",
+      "diff": [],
+      "duracaoMs": 997
+    },
+    {
+      "id": "BOOT-wsl-29bf5280-4db7-47ea-ba15-573416dcb10b",
+      "backend": "WSL2/Bubblewrap",
+      "distribuicao": "kali-linux",
+      "codigo": null,
+      "sinal": "SIGKILL",
+      "timeout": true,
+      "stdout": "descendente_pronto\n",
+      "stderr": "",
+      "erro": null,
+      "antes": "9d02479dce0f082bf68129cc046c92157ceee815d4f9587e03ccf7b86ab4b315",
+      "depois": "9d02479dce0f082bf68129cc046c92157ceee815d4f9587e03ccf7b86ab4b315",
+      "diff": [],
+      "duracaoMs": 2251
+    }
+  ],
+  "limites": [
+    "não homologa autenticação/CLIs de fornecedores",
+    "escrita por arquivo exato; renome atômico/criação fora dos arquivos materializados são negados",
+    "sem alegação de proteção contra falhas do kernel ou DoS ilimitado"
+  ]
+}

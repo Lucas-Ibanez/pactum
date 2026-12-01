@@ -1,0 +1,29 @@
+{
+  "AUD-003": {
+    "estado": "parcial_local; ativacao_nao_autorizada",
+    "local": "vinculo de execucao/artefatos e controle de ciclo de vida corrigidos; adaptador geral permanece fechado",
+    "falta": "transporte preventivo autenticado, runner do mesmo candidato, fluxo completo de aprovacao e evidencia nos papeis reais",
+    "produtoLiberado": false
+  },
+  "AUD-005": {
+    "estado": "host_interativo_nao_exercitado",
+    "procedimento": "procedimento-claude.md",
+    "motivo": "instrucao atual sem outras IAs; Claude no limite informado pelo Lucas"
+  },
+  "AUD-006": {
+    "estado": "sessao_local_delimitada; plano_produto_pendente",
+    "tetoAtual": "0 chamadas externas de modelo",
+    "rascunho": "T-001-proposta.json",
+    "naoAtivadoEm": "orquestracao/tarefas/"
+  },
+  "AUD-007": {
+    "estado": "nao_ativadas; revisaoHumanaPendente",
+    "preservacao": "sete revisoes e seus hashes mantidos",
+    "licencasPendentes": [
+      "web-design-guidelines",
+      "vercel-react-view-transitions",
+      "vercel-composition-patterns"
+    ],
+    "motivo": "sem inventar licenca ou aprovacao da revisao exata; nao necessario para a execucao local sem modelos"
+  }
+}

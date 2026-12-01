@@ -1,0 +1,15 @@
+{
+  "origem": "setup",
+  "roteiroCanonico": "orquestracao/ROTEIRO-21H.md",
+  "validacoesConcluidasIncorporadas": true,
+  "responsaveisDestacados": true,
+  "roteiroInicialPreservado": true,
+  "fixturesConferidasSomenteLeitura": true,
+  "comandosSomenteParser": true,
+  "C1Codigo": 0,
+  "testes": 51,
+  "candidato": "21a9ab057242ebb0fcf20aa962fd0bd02a292016471263438fa4cde89d64dc48",
+  "outrasIAs": 0,
+  "externasAtivas": [],
+  "MVP": false
+}

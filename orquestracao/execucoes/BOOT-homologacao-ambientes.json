@@ -1,0 +1,20 @@
+{
+  "origem": "setup",
+  "tarefa": "BOOT-homologacao",
+  "teste": "timeout Windows encerra descendente já iniciado e destacado",
+  "execucoes": [
+    {
+      "contexto": "ferramenta com token restrito",
+      "passou": false,
+      "asserção": "filho sobreviveu; taskkill da árvore sem capacidade nesse contexto"
+    },
+    {
+      "contexto": "host normal autorizado; require_escalated da ferramenta não significa usuário administrador",
+      "passou": true,
+      "testesExecutor": 9,
+      "falhas": 0
+    }
+  ],
+  "consequencia": "Runner registra falha no encerramento da árvore; provas e portão devem rodar no mesmo ambiente real do executor, sem presumir capacidade por teste em outro contexto",
+  "modeloChamado": false
+}

@@ -1,0 +1,18 @@
+{
+  "codigo": 95,
+  "erro": null,
+  "timeout": false,
+  "duracaoSegundos": 4.528,
+  "candidato": "ce60f4cc13326b617f8ebfa37f12c1fd29d3545a6d9f4e6374a5206025e90255",
+  "node": "26.13.1",
+  "commit": null,
+  "passos": [
+    {
+      "nome": "integridade",
+      "codigo": 95,
+      "erro": "Job Object indisponível; processo alvo não foi liberado",
+      "timeout": false
+    }
+  ],
+  "testes": []
+}

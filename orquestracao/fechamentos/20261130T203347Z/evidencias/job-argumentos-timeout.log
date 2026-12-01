@@ -1,0 +1,3 @@
+{"codigo":0,"sinal":null,"stdout":"[\"á ç\",\"a\\\"b\",\"barra\\\\\",\"$(nãoexecutar);x\"]\n","stderr":"","erro":null,"timeout":false,"controleArvore":"Windows Job Object","duracaoMs":3979}
+{"codigo":0,"sinal":null,"stdout":"[\"á ç\",\"a\\\"b\",\"barra\\\\\",\"$(nãoexecutar);x\"]\n","stderr":"","erro":null,"timeout":false,"controleArvore":"Windows Job Object","duracaoMs":2848}
+{"p":{"codigo":null,"sinal":"SIGTERM","stdout":"CHILD_READY\n","stderr":"","erro":null,"timeout":true,"controleArvore":"Windows Job Object","duracaoMs":1214},"sentinelaCriada":false}

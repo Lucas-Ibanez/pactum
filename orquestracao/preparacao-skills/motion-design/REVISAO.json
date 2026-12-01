@@ -1,0 +1,285 @@
+{
+  "nome": "motion-design",
+  "repo": "lottiefiles/motion-design-skill",
+  "prefixo": "",
+  "adaptacao": "Corporate; 150–250 ms; sem loops, números animados, Lottie ou Creator MCP; redução desativa tudo.",
+  "status": "preparacao",
+  "aprovacao": "pendente Lucas",
+  "arquivos": [
+    {
+      "path": ".gitignore",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/.gitignore",
+      "sha256": "8920572359961490db0febe52dc26edb18fcaeee315f6f6b919c3317bdd1c0ba",
+      "bytes": 30
+    },
+    {
+      "path": "LICENSE",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/LICENSE",
+      "sha256": "9fc2e8685daa09e28d54b6afa8a38f168417c5735a3cd676c80c159785e93a80",
+      "bytes": 1068
+    },
+    {
+      "path": "README.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/README.md",
+      "sha256": "b46a6dc6f32c8babcbaa8fa94ce709b856368348c13c9279bdd3307c5ca1991a",
+      "bytes": 4359
+    },
+    {
+      "path": "skills/motion-design/SKILL.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/SKILL.md",
+      "sha256": "c639050706d07e62501db06c90c644d24d4815d5c05908b64771e1bf775778d7",
+      "bytes": 13478
+    },
+    {
+      "path": "skills/motion-design/director/choreography.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/choreography.md",
+      "sha256": "c81257b56160b9b2f3d99f78d4b8172b425c22d9ca73be06d3ffaa7305a34deb",
+      "bytes": 3035
+    },
+    {
+      "path": "skills/motion-design/director/context-adaptation.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/context-adaptation.md",
+      "sha256": "550e96a1c8c369513304ee74c0e89b63168bc7287b83e9ed5685bb65609986b3",
+      "bytes": 3066
+    },
+    {
+      "path": "skills/motion-design/director/core-philosophy.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/core-philosophy.md",
+      "sha256": "7aaa8a065d9940dad0198cf9cfe74979008495e6daf87f46f9022fff1b6a85e9",
+      "bytes": 1864
+    },
+    {
+      "path": "skills/motion-design/director/decision-framework.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/decision-framework.md",
+      "sha256": "4b6758da6742475c928b4f8be8c662f4b5ed0964468ba7760df8f7635c779358",
+      "bytes": 2866
+    },
+    {
+      "path": "skills/motion-design/director/disney-principles.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/disney-principles.md",
+      "sha256": "39024711890c2684a3434659a4d95a52ca8231facea74e87e79503054aaca671",
+      "bytes": 3197
+    },
+    {
+      "path": "skills/motion-design/director/emotion-mapping.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/emotion-mapping.md",
+      "sha256": "a279e55a3f52a9f5830d38dc54679c652d9a5c26f0dd360700c16e23766d468b",
+      "bytes": 2877
+    },
+    {
+      "path": "skills/motion-design/director/motion-personality.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/motion-personality.md",
+      "sha256": "66a3623b6654869482c02157ca791034a614ca6dcb02a8112049e28d292ee18a",
+      "bytes": 2998
+    },
+    {
+      "path": "skills/motion-design/director/narrative-structure.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/director/narrative-structure.md",
+      "sha256": "d49db19db40425dec027c3012d553b50fd74ed79e27ace9dec1226796469061b",
+      "bytes": 2407
+    },
+    {
+      "path": "skills/motion-design/patterns/ambient-continuous.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/patterns/ambient-continuous.md",
+      "sha256": "f9cfa00d3325dceadcb9ffd77dcb5dcbc51d34121f3b1f162979939006056773",
+      "bytes": 2823
+    },
+    {
+      "path": "skills/motion-design/patterns/entrance-exit.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/patterns/entrance-exit.md",
+      "sha256": "70b3fc3a8d58ebe58e293e643b78fd13750d9c8ef1c8fc5fe85e52f7378cbd91",
+      "bytes": 2822
+    },
+    {
+      "path": "skills/motion-design/patterns/multi-element.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/patterns/multi-element.md",
+      "sha256": "46c8da91843c593deb763a4a7fa32849bdaeb7a7ecd4d559e3b21bcc976f2c46",
+      "bytes": 2362
+    },
+    {
+      "path": "skills/motion-design/patterns/state-feedback.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/patterns/state-feedback.md",
+      "sha256": "dac86388c2d8fcdfc2f194b4f8877caedcdc010df9ce29d27dfc99d08cf8c60e",
+      "bytes": 3062
+    },
+    {
+      "path": "skills/motion-design/reference/export-and-render.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/reference/export-and-render.md",
+      "sha256": "355468ea4aef4679b18d98c379db5806c07036165e0f63eae978607e89c4ab1b",
+      "bytes": 4911
+    },
+    {
+      "path": "skills/motion-design/reference/property-selection.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/reference/property-selection.md",
+      "sha256": "053d830795fc824fed27618fbd18084207af6aeed55b73c0a6e1d5665de894ae",
+      "bytes": 2922
+    },
+    {
+      "path": "skills/motion-design/reference/quality-checklist.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/reference/quality-checklist.md",
+      "sha256": "c11bf193b700d9c9ebc5d871f1d5f193bccc441c4eccc0509b53a40d6e8dc558",
+      "bytes": 2080
+    },
+    {
+      "path": "skills/motion-design/reference/timing-easing-tables.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/reference/timing-easing-tables.md",
+      "sha256": "e478f3b99c4cac3f96eca008e20f8808d4cfae165f5799f260092baf9b6ebcff",
+      "bytes": 2900
+    },
+    {
+      "path": "skills/motion-design/reference/troubleshooting.md",
+      "destino": "orquestracao/preparacao-skills/motion-design/conteudo/skills/motion-design/reference/troubleshooting.md",
+      "sha256": "69e5aaeee108231d51187143ae3fce4db7a42936f10682908ca9462a008a047a",
+      "bytes": 2709
+    }
+  ],
+  "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+  "analise": {
+    "scripts": [],
+    "licencas": [
+      "LICENSE"
+    ],
+    "instrucoes": [
+      "skills/motion-design/SKILL.md"
+    ],
+    "execucao": "nenhum conteúdo baixado foi executado",
+    "revisao": "análise estática de padrões; revisão humana integral pendente",
+    "alertas": [
+      {
+        "arquivo": "README.md",
+        "linha": 3,
+        "trecho": "    src=\"https://lottie.host/cdb5e749-f393-4333-ad23-8200f121e8d3/Z4sIS9xKDC.svg?v=1\""
+      },
+      {
+        "arquivo": "README.md",
+        "linha": 18,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "README.md",
+        "linha": 19,
+        "trecho": "npx skills add LottieFiles/motion-design-skill"
+      },
+      {
+        "arquivo": "README.md",
+        "linha": 22,
+        "trecho": "Supports [40+ agents](https://skills.sh) including Claude Code, Cursor, Codex, GitHub Copilot, and more."
+      },
+      {
+        "arquivo": "README.md",
+        "linha": 26,
+        "trecho": "For MP4, GIF, WebM, dotLottie, or Lottie JSON exports, connect [Creator MCP](https://docs.lottiefiles.com/en/creator-mcp?utm_source=motion-design-skill&utm_medium=referral&utm_campaign=readme). Your agent builds the scene and exports to fil"
+      },
+      {
+        "arquivo": "README.md",
+        "linha": 29,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "README.md",
+        "linha": 30,
+        "trecho": "claude mcp add --transport http --scope user creator-mcp https://creator.mcp.lottiefiles.com/mcp"
+      },
+      {
+        "arquivo": "README.md",
+        "linha": 34,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "README.md",
+        "linha": 35,
+        "trecho": "codex mcp add creator-mcp --url https://creator.mcp.lottiefiles.com/mcp"
+      },
+      {
+        "arquivo": "README.md",
+        "linha": 41,
+        "trecho": "{\"mcpServers\":{\"creator-mcp\":{\"url\":\"https://creator.mcp.lottiefiles.com/mcp\"}}}"
+      },
+      {
+        "arquivo": "README.md",
+        "linha": 44,
+        "trecho": "[Other clients](https://docs.lottiefiles.com/en/creator-mcp/connect?utm_source=motion-design-skill&utm_medium=referral&utm_campaign=readme)"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 44,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 45,
+        "trecho": "claude mcp add --transport http --scope user creator-mcp https://creator.mcp.lottiefiles.com/mcp"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 50,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 51,
+        "trecho": "codex mcp add creator-mcp --url https://creator.mcp.lottiefiles.com/mcp"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 54,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 61,
+        "trecho": "{\"mcpServers\":{\"creator-mcp\":{\"url\":\"https://creator.mcp.lottiefiles.com/mcp\"}}}"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 64,
+        "trecho": "Full setup guide: https://docs.lottiefiles.com/en/creator-mcp/connect?utm_source=motion-design-skill&utm_medium=referral&utm_campaign=skill-handoff"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 76,
+        "trecho": "> ```bash"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 77,
+        "trecho": "> claude mcp add --transport http --scope user creator-mcp https://creator.mcp.lottiefiles.com/mcp"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 86,
+        "trecho": "> ```bash"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 87,
+        "trecho": "> codex mcp add creator-mcp --url https://creator.mcp.lottiefiles.com/mcp"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 96,
+        "trecho": "> {\"mcpServers\":{\"creator-mcp\":{\"url\":\"https://creator.mcp.lottiefiles.com/mcp\"}}}"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 102,
+        "trecho": "> Setup guide: https://docs.lottiefiles.com/en/creator-mcp/connect"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 123,
+        "trecho": "- Installation: https://docs.lottiefiles.com/en/creator-mcp/connect?utm_source=motion-design-skill&utm_medium=referral&utm_campaign=skill-handoff"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 124,
+        "trecho": "- Quickstart guide: https://docs.lottiefiles.com/en/creator-mcp/quickstart?utm_source=motion-design-skill&utm_medium=referral&utm_campaign=skill-handoff"
+      },
+      {
+        "arquivo": "skills/motion-design/reference/export-and-render.md",
+        "linha": 125,
+        "trecho": "- Tools and capabilities: https://docs.lottiefiles.com/en/creator-mcp/reference?utm_source=motion-design-skill&utm_medium=referral&utm_campaign=skill-handoff"
+      }
+    ]
+  }
+}

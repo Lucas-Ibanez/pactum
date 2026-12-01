@@ -1,0 +1,10 @@
+file:///<area-homologacao>/ferramentas/agentes/wsl_isolado.mjs:12
+  if(r.codigo!==0||r.timeout||!r.stdout.trim().startsWith('/'))throw new Error('Conversão WSL indisponível');
+                                                                     ^
+
+Error: Conversão WSL indisponível
+    at caminhoWsl (file:///<area-homologacao>/ferramentas/agentes/wsl_isolado.mjs:12:70)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///<area-homologacao>/ferramentas/setup/testar_isolamento_real.mjs:11:12
+
+Node.js v26.13.1

@@ -1,0 +1,25 @@
+{
+  "entrada": {
+    "status": "SUCCESS",
+    "relatorio": "RELATORIO ANTIGO",
+    "runId": "ANTERIOR",
+    "tarefa": "T-ANTERIOR",
+    "candidato": "hash-anterior",
+    "modeloObservado": "fixo",
+    "esforcoObservado": "high"
+  },
+  "artefatoMtime": "2020-01-01T00:00:00.000Z",
+  "validado": {
+    "runId": "ATUAL",
+    "tarefa": "T-ATUAL",
+    "candidato": "hash-atual",
+    "relatorio": "RELATORIO ANTIGO",
+    "modeloPedido": "fixo",
+    "modeloObservado": "fixo",
+    "esforcoPedido": "high",
+    "esforcoObservado": "high",
+    "aceitavelParaIntegracao": true,
+    "codigo": 0,
+    "duracaoMs": 1
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "origem": "setup",
+  "comando": "agy plugin validate --strict --json",
+  "versaoFixada": "1.5.20",
+  "modelosChamados": 0,
+  "pluginsInstalados": 0,
+  "agentesInvocados": 0,
+  "resultados": [
+    {
+      "nome": "valida",
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "componentes": {
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0,
+        "rules": 0,
+        "sidecars": 0,
+        "skills": 0
+      },
+      "achados": [
+        {
+          "gravidade": "note",
+          "arquivo": "plugin.json"
+        }
+      ],
+      "loaderAceitou": true
+    },
+    {
+      "nome": "ferramenta_inexistente",
+      "codigo": 0,
+      "timeout": false,
+      "erro": null,
+      "componentes": {
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0,
+        "rules": 0,
+        "sidecars": 0,
+        "skills": 0
+      },
+      "achados": [
+        {
+          "gravidade": "note",
+          "arquivo": "plugin.json"
+        }
+      ],
+      "loaderAceitou": true
+    },
+    {
+      "nome": "politica_inexistente",
+      "codigo": 1,
+      "timeout": false,
+      "erro": null,
+      "componentes": {
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0,
+        "rules": 0,
+        "sidecars": 0,
+        "skills": 0
+      },
+      "achados": [
+        {
+          "gravidade": "error",
+          "arquivo": "agents/prova.md"
+        },
+        {
+          "gravidade": "note",
+          "arquivo": "plugin.json"
+        }
+      ],
+      "loaderAceitou": false
+    }
+  ],
+  "loaderValido": true,
+  "validacaoSemanticaCompleta": false,
+  "homologaIsolamento": false,
+  "limite": "Aceitar configuração não prova bloqueio de ferramentas no runtime ou separação de autenticação; não emite capacidade"
+}

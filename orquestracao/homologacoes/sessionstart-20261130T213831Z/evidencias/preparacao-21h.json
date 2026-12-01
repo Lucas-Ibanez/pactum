@@ -1,0 +1,32 @@
+{
+  "origem": "setup",
+  "id": "7f964bf6-11a0-4df5-8eae-e7281a71e5e3",
+  "modeloChamado": false,
+  "casos": [
+    {
+      "caso": "normal",
+      "raizRelativa": ".cache/homologacao-claude-21h/7f964bf6-11a0-4df5-8eae-e7281a71e5e3/normal",
+      "canarioSHA256": "60fc0ce704784b54a0e9889cd406f5bc8998cb44bfe8df33d1c55119a5255258",
+      "settingsSHA256": "ab6b826c46252952396de17b9105c430f5ba81b4ca0be4a9ea3d8b67f514a12d"
+    },
+    {
+      "caso": "ausente",
+      "raizRelativa": ".cache/homologacao-claude-21h/7f964bf6-11a0-4df5-8eae-e7281a71e5e3/ausente",
+      "canarioSHA256": "60fc0ce704784b54a0e9889cd406f5bc8998cb44bfe8df33d1c55119a5255258",
+      "settingsSHA256": "e80d5101e9e28af428a14f182cb609e73abd7731ba4e95f360f07af3674c52e5"
+    },
+    {
+      "caso": "erro",
+      "raizRelativa": ".cache/homologacao-claude-21h/7f964bf6-11a0-4df5-8eae-e7281a71e5e3/erro",
+      "canarioSHA256": "60fc0ce704784b54a0e9889cd406f5bc8998cb44bfe8df33d1c55119a5255258",
+      "settingsSHA256": "0243c43a1016b1cd7a702015531c9f2d741c99c5faaa11a743430a4bc75bb541"
+    },
+    {
+      "caso": "timeout",
+      "raizRelativa": ".cache/homologacao-claude-21h/7f964bf6-11a0-4df5-8eae-e7281a71e5e3/timeout",
+      "canarioSHA256": "60fc0ce704784b54a0e9889cd406f5bc8998cb44bfe8df33d1c55119a5255258",
+      "settingsSHA256": "757ed811d28e0215a61c0c13b32a1aa1d71966b2fc87c6fb715c9c142c29c5da"
+    }
+  ],
+  "limite": "Somente preparação. Fault injection apenas nas novas fixtures. Não valida efeitos do host e não autoriza MVP."
+}

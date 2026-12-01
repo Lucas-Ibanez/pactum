@@ -1,0 +1,9 @@
+{
+  "codigo": 0,
+  "duracaoSegundos": 52.28,
+  "launcher": "ferramentas/setup/npm.ps1 ci --offline",
+  "node": "26.13.1 SHA256 conferido",
+  "npm": "11.19.0 conferido",
+  "nodeModulesAnterior": false,
+  "candidato": "21a9ab057242ebb0fcf20aa962fd0bd02a292016471263438fa4cde89d64dc48"
+}

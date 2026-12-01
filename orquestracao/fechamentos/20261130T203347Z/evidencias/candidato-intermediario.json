@@ -1,0 +1,9 @@
+{
+  "sha256": "fa56a0d0e9dd8edb07e9983961a48d84518b9c5975f994b211b4c8a9453a3bde",
+  "arquivos": 818,
+  "head": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "origemDependencias": "npm ci limpo código0 em instalacao-limpa, com manifesto/lock preservados",
+  "cacheNoInicio": false,
+  "distNoInicio": false,
+  "baseline": "revisao-baseline.json"
+}

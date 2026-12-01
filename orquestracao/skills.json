@@ -1,0 +1,6 @@
+{
+  "proprias": ["regras-do-dominio", "vazamento-temporal", "oraculo-independente", "interface-pactum", "cena-isometrica", "acessibilidade-e2e", "seguranca-e-deploy", "contrato-de-tarefa", "veredito", "registro-ia", "marca-pactum"],
+  "externasAtivas": [],
+  "preparacao": "orquestracao/preparacao-skills/manifesto.json",
+  "aprovacaoExterna": "pendente de revisão do Lucas para cada commit exato; não ativa por tempo decorrido"
+}

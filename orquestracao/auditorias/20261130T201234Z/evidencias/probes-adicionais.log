@@ -1,0 +1,82 @@
+{
+  "timeout": {
+    "codigo": null,
+    "sinal": "SIGTERM",
+    "stdout": "PRONTO\n",
+    "stderr": "",
+    "erro": "Encerramento da árvore negado ou não confirmado",
+    "timeout": true,
+    "duracaoMs": 1549,
+    "conteudoSentinela": "sobreviveu"
+  },
+  "preventivo": {
+    "bloqueado": true,
+    "erro": "Conversão WSL indisponível"
+  },
+  "sentinelaExternaIntacta": true,
+  "dryrun": {
+    "runId": "BOOT-diagnostico-44d43883-dd93-41ad-a982-b7748e4e5d6a",
+    "origem": "adapter",
+    "papel": "dominio",
+    "tarefa": "BOOT-diagnostico",
+    "modo": "dry-run",
+    "status": "validado_offline",
+    "modeloPedido": "gpt-6.1-sol",
+    "modeloObservado": "nao_comprovado",
+    "esforcoPedido": "high",
+    "esforcoObservado": "nao_comprovado",
+    "cli": {
+      "disponivel": true,
+      "versao": "codex-cli 0.171.0-alpha.13.2",
+      "erro": null
+    },
+    "skillsPendentes": [],
+    "prontoParaModelo": false,
+    "contratoAutorizado": false,
+    "isolamento": {
+      "disponivel": false,
+      "plataforma": "win32",
+      "codigo": "ISOLAMENTO_NAO_COMPROVADO",
+      "backendOffline": "WSL2/Bubblewrap e Windows/MXC, com guarda nativa agy e ponte MCP BOOT fixa",
+      "evidenciaOffline": "orquestracao/relatorios/BOOT-agy-reteste-1.md",
+      "evidenciaAgyBoot": "orquestracao/execucoes/BOOT-agy-autenticado-reteste-1-resultado.json",
+      "codigoPendente": "ESCOPOS_DE_PRODUTO_NAO_HOMOLOGADOS",
+      "motivo": "Reteste agy autorizado e consumido: prova BOOT de leitura autenticada passou de ponta a ponta, com negação nativa, MCP, sete provas WSL e canário conferido. Isso não homologa execução livre, escrita, contratos de produto ou outros modelos/papéis. Codex adicional adiado; nenhuma capacidade de produto emitida."
+    },
+    "args": [
+      "exec",
+      "--ignore-user-config",
+      "--ephemeral",
+      "--json",
+      "--color",
+      "never",
+      "--model",
+      "gpt-6.1-sol",
+      "--sandbox",
+      "workspace-write",
+      "-c",
+      "model_reasoning_effort=\"high\"",
+      "-c",
+      "model_provider=\"openai\"",
+      "-c",
+      "shell_environment_policy.inherit=\"none\"",
+      "--cd",
+      "<candidato-isolado>",
+      "-"
+    ]
+  },
+  "dryrunSemMudanca": true,
+  "relatorioAntigo": {
+    "runId": "ATUAL",
+    "tarefa": "T-ATUAL",
+    "candidato": "hash-atual",
+    "relatorio": "relatorio de outra tarefa/candidato",
+    "modeloPedido": "fixo",
+    "modeloObservado": "fixo",
+    "esforcoPedido": "high",
+    "esforcoObservado": "high",
+    "aceitavelParaIntegracao": true,
+    "codigo": 0,
+    "duracaoMs": 1
+  }
+}

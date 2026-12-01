@@ -1,0 +1,34 @@
+{
+  "origem": "setup",
+  "independente": false,
+  "resultado": "coerente_com_escopo_de_consulta",
+  "criterios": [
+    {
+      "item": "Nenhuma configuração é promovida a prova de modelo observado",
+      "resultado": "modeloComprovado=false; papelObservado/modeloDeclarado preservam ausências"
+    },
+    {
+      "item": "Marcador público não autoriza escrita/execução",
+      "resultado": "estado consulta é recusado por exigirSessao; prehook só permite Read/Glob/Grep"
+    },
+    {
+      "item": "Eventos sem papel no painel",
+      "resultado": "permitidos apenas no modo consulta após SessionStart com UUID/raiz/baseline/configuração protegida"
+    },
+    {
+      "item": "Regras privilegiadas CLI",
+      "resultado": "contexto/validade de5s/versão2.1.326/telemetria mantidos; nenhuma promoção por statusLine VSCode"
+    },
+    {
+      "item": "Revogação",
+      "resultado": "SessionEnd e troca de modelo mantêm revogação; consulta exige recibo não revogado"
+    },
+    {
+      "item": "Fronteira da prova",
+      "resultado": "subprocessos determinísticos e init-only; nenhum pedido real de modelo ou smoke da interface"
+    }
+  ],
+  "revisaoR2Pendente": true,
+  "juizPendente": true,
+  "aprovacaoDiffR3LucasPendente": true
+}

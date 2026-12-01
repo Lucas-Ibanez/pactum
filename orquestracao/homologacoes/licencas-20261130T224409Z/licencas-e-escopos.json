@@ -1,0 +1,102 @@
+{
+  "origem": "setup",
+  "escopoDaResolucao": "Identificação da licença e admissibilidade de novas preparações; não é ativação, publicação, autorização Apple ou parecer jurídico universal",
+  "status": "identificacao_e_escopos_resolvidos; restricoes_de_terceiros_preservadas",
+  "fontes": [
+    {
+      "nome": "motion-design",
+      "repo": "lottiefiles/motion-design-skill",
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "licenca": "MIT",
+      "escopo": "Licença local recebida; preservar o texto e avisos do titular, sem estender a marcas/dados ou material de terceiro",
+      "decisao": "licenca_local_confirmada",
+      "prova": "LICENSE",
+      "exclusoes": [],
+      "arquivosOriginaisConferidos": 21,
+      "ativada": false
+    },
+    {
+      "nome": "apple-design",
+      "repo": "dickwu/apple-design-skill",
+      "commit": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+      "licenca": "MIT do autor Peilin Wu; exclui expressamente os textos HIG Apple",
+      "escopo": "Skill, guias curados, notas cross-platform e script autorais conforme Origin and license. Textos HIG não recebem MIT por associação.",
+      "decisao": "escopo_resolvido_com_HIG_excluido",
+      "prova": "README original e evidencias/apple-readme.md, seção Origin and license",
+      "exclusoes": [
+        "Não copiar references/hig/ para candidata, pacote de integração ou distribuição",
+        "Não executar coletor pull-hig.mjs",
+        "Não ativar o original que importa textos HIG; eventual preparação deve remover a importação desses textos",
+        "O arquivo histórico continua preservado e não recebe nova licença; reuso de HIG depende de autorização aplicável do titular, não obtida nesta tarefa"
+      ],
+      "arquivosOriginaisConferidos": 137,
+      "ativada": false
+    },
+    {
+      "nome": "shadcn",
+      "repo": "shadcn-ui/ui",
+      "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      "licenca": "MIT",
+      "escopo": "Licença local recebida; preservar o texto e avisos do titular, sem estender a marcas/dados ou material de terceiro",
+      "decisao": "licenca_local_confirmada",
+      "prova": "LICENSE.md",
+      "exclusoes": [],
+      "arquivosOriginaisConferidos": 22,
+      "ativada": false
+    },
+    {
+      "nome": "frontend-design",
+      "repo": "anthropics/skills",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "licenca": "Apache-2.0",
+      "escopo": "Licença local recebida; preservar o texto e avisos do titular, sem estender a marcas/dados ou material de terceiro",
+      "decisao": "licenca_local_confirmada",
+      "prova": "skills/frontend-design/LICENSE.txt",
+      "exclusoes": [],
+      "arquivosOriginaisConferidos": 2,
+      "ativada": false
+    },
+    {
+      "nome": "web-design-guidelines",
+      "repo": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "licenca": "MIT declarada no README do commit fixado",
+      "escopo": "Conteúdo do repositório, incluindo os25 arquivos locais das três preparações que conferem com seus blobs upstream. A referência bundled também possui MIT no seu upstream fixado.",
+      "decisao": "identificacao_de_licenca_resolvida",
+      "prova": "evidencias/vercel-readme.md, seção License; blob conferido em vinculo-licenca-commit.json",
+      "exclusoes": [],
+      "arquivosOriginaisConferidos": 2,
+      "ativada": false
+    },
+    {
+      "nome": "vercel-react-view-transitions",
+      "repo": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "licenca": "MIT declarada no README do commit fixado",
+      "escopo": "Conteúdo do repositório, incluindo os25 arquivos locais das três preparações que conferem com seus blobs upstream. A referência bundled também possui MIT no seu upstream fixado.",
+      "decisao": "identificacao_de_licenca_resolvida",
+      "prova": "evidencias/vercel-readme.md, seção License; blob conferido em vinculo-licenca-commit.json",
+      "exclusoes": [],
+      "arquivosOriginaisConferidos": 9,
+      "ativada": false
+    },
+    {
+      "nome": "vercel-composition-patterns",
+      "repo": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "licenca": "MIT declarada no README do commit fixado",
+      "escopo": "Conteúdo do repositório, incluindo os25 arquivos locais das três preparações que conferem com seus blobs upstream. A referência bundled também possui MIT no seu upstream fixado.",
+      "decisao": "identificacao_de_licenca_resolvida",
+      "prova": "evidencias/vercel-readme.md, seção License; blob conferido em vinculo-licenca-commit.json",
+      "exclusoes": [],
+      "arquivosOriginaisConferidos": 14,
+      "ativada": false
+    }
+  ],
+  "candidataPreparada": "orquestracao/preparacao-adaptacoes/shadcn-pactum",
+  "nenhumaLicencaInventada": true,
+  "arquivosOriginaisPreservados": 207,
+  "chamadasOutrasIAs": 0,
+  "externasAtivas": [],
+  "produtoLiberado": false
+}

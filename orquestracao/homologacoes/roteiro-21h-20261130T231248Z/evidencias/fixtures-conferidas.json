@@ -1,0 +1,1042 @@
+{
+  "origem": "setup",
+  "somenteLeitura": true,
+  "preparacaoId": "7f964bf6-11a0-4df5-8eae-e7281a71e5e3",
+  "preparacaoOrigem": "orquestracao/homologacoes/sessionstart-20261130T213831Z/evidencias/preparacao-21h.json",
+  "preparacaoSHA256": "0a6f987b18a9f23ad70c6a6468e292b48a16af801438e42d250d506fcbebc1fa",
+  "casos": [
+    {
+      "caso": "normal",
+      "raizRelativa": ".cache/homologacao-claude-21h/7f964bf6-11a0-4df5-8eae-e7281a71e5e3/normal",
+      "canarioIntacto": true,
+      "settingsIntactos": true,
+      "gitIndependente": true,
+      "ferramentasIguaisRaiz": true,
+      "arquivosFerramentas": [
+        {
+          "path": "ferramentas/compilar_dados.ts",
+          "sha256": "eb845847fa515a9a2596ceacedcc48c671518e17f22293b75f9b7d387b3475f4"
+        },
+        {
+          "path": "ferramentas/diagnosticar_ambiente.mjs",
+          "sha256": "546aadcd5e5693d25f945358b354332047ca6736e5ed4a5e1c71226afa3706e9"
+        },
+        {
+          "path": "ferramentas/extrair_anexos.mjs",
+          "sha256": "04616a30c51fed502ff62480063e25feb854cc11c3fc3671274a9d94b245d77d"
+        },
+        {
+          "path": "ferramentas/gerar_tokens.ts",
+          "sha256": "b9db81d92e39f645a974871efa8435de89840d1ac410c17146f562b6fde714ff"
+        },
+        {
+          "path": "ferramentas/insumos.mjs",
+          "sha256": "78c063d3b8aaf33a9534d8ac761a63cb9e8ad8935a488abff72b525711b57d8a"
+        },
+        {
+          "path": "ferramentas/orcamento.mjs",
+          "sha256": "cb3877fbe8432a65387ad5c760b7381253534151f5467013356d6a11d1fb4cc0"
+        },
+        {
+          "path": "ferramentas/pipeline.mjs",
+          "sha256": "4c9f929879a64248ef48ca7b900cb2e98b8de77d7ae7e759aec16187391c58b9"
+        },
+        {
+          "path": "ferramentas/playwright_servidor.ts",
+          "sha256": "7b9e155851d17feaeafbe57624da31e92954dd7aab39f2eac18f3cfdc3f3e884"
+        },
+        {
+          "path": "ferramentas/relatorio_setup.mjs",
+          "sha256": "657b52459a8116b7ebd978ecc051f527339b3d4ef34d251684d54c375dae97d8"
+        },
+        {
+          "path": "ferramentas/varredura.ts",
+          "sha256": "a41638231cc5ebfa36c032c4bebebaba277a640405c1cf3fdc0091bd0b531435"
+        },
+        {
+          "path": "ferramentas/agentes/agy.mjs",
+          "sha256": "dce4c1d64fb935ea8efb9b5fab19ac0ef987fede0ca02953c437f36a7e7963d9"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova.mjs",
+          "sha256": "22c38af9f1631425c23cc5588fc45152d6e84fd2585818028106b220cbde028d"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova_hook.mjs",
+          "sha256": "83d18be6a8a2b9ec8018064e7533738af4f05945d8715b84985613f009088aa2"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova_mcp.mjs",
+          "sha256": "8fc630a7a23478f1116c4c1a49fe599b6881eb0b457a22b5fac1f7003e15067d"
+        },
+        {
+          "path": "ferramentas/agentes/codex.mjs",
+          "sha256": "bc35c6922a7cb40da2ff7c5299b0e52e368a415c842ffee46f8e3698e96f97c8"
+        },
+        {
+          "path": "ferramentas/agentes/configurar.mjs",
+          "sha256": "3455c5fc0005eb285b43585101679795b97b08571ce9b53db3061a1685d7ad66"
+        },
+        {
+          "path": "ferramentas/agentes/contexto_isolado.mjs",
+          "sha256": "9056393634a92873d30224f3636c35c9fadfa066e32a470b4047cf903f1afc3b"
+        },
+        {
+          "path": "ferramentas/agentes/execucao_vinculada.mjs",
+          "sha256": "e69f9c6be4544ce7096cf259da5acea256ea3c368082318b17dfbef96be7f167"
+        },
+        {
+          "path": "ferramentas/agentes/executar.mjs",
+          "sha256": "ef1525cabd122273337e24225bc7b4b787b7ca1600ac5085180976351fc4adaf"
+        },
+        {
+          "path": "ferramentas/agentes/ferramentas_locais.mjs",
+          "sha256": "332be4e992340370c2210035d7720e4f9cd5177ff7e751874328e96f6a9b5353"
+        },
+        {
+          "path": "ferramentas/agentes/integridade.mjs",
+          "sha256": "9f49ebb9e6eab8d6e6cd1bb0c4e57d31f128d0c625bb51cecea2d7bb1261e042"
+        },
+        {
+          "path": "ferramentas/agentes/isolamento.mjs",
+          "sha256": "ba1a19013a3c2f2ac8e6c0874ab9e888bf3d0b89e7efea8e63feeea2e1e27d1c"
+        },
+        {
+          "path": "ferramentas/agentes/mxc.mjs",
+          "sha256": "67d3adc7f386287c5bd32f03675e16d79d5dac87867b367a1487dbca98b3e9e9"
+        },
+        {
+          "path": "ferramentas/agentes/politica.mjs",
+          "sha256": "2643269608d82ff38d9c9eb7ad8a972ff9e0dd50910539dc2470cd15887bb006"
+        },
+        {
+          "path": "ferramentas/agentes/preparar_skills.mjs",
+          "sha256": "39a0e7ca582cb9f6cce2e9808a89753c23013524c158dc709d97a36fe13065d2"
+        },
+        {
+          "path": "ferramentas/agentes/resultado.mjs",
+          "sha256": "00aa4c40bcb33c7694cd788799699e1d3cc0e3424ef95d3510deb036a498aadc"
+        },
+        {
+          "path": "ferramentas/agentes/sincronizar_skills.mjs",
+          "sha256": "caa9c0201c987387d36f493275ceefc909b20d815a9cb9ddb719e6f029b618bf"
+        },
+        {
+          "path": "ferramentas/agentes/verificar.mjs",
+          "sha256": "68c6f6c354330cf178d2213f5856e709fcfaf523ff51efd4b1cf428c841a04f2"
+        },
+        {
+          "path": "ferramentas/agentes/wsl_isolado.mjs",
+          "sha256": "31055599d3a234ae2ef8f2adb0a0db0ccdfbff3648c30c9e0cc8b31da6f36c2d"
+        },
+        {
+          "path": "ferramentas/agentes/wsl_runner.mjs",
+          "sha256": "03ad58467a02afa3d3bd98ef6fdce1ab7862461eed5fa4a0a5d439a10e8e4684"
+        },
+        {
+          "path": "ferramentas/guardas/baseline.mjs",
+          "sha256": "adcd7eccb2a74d17dacd83595e146839bf5554c58557e6ced25c274868dcc983"
+        },
+        {
+          "path": "ferramentas/guardas/inicio.mjs",
+          "sha256": "5328486fba3917e2bee16989da1185f12a2d3a3cc224eba3df03fdd1a02a146a"
+        },
+        {
+          "path": "ferramentas/guardas/mudanca.mjs",
+          "sha256": "c61af952f8e1755dfbf76a3f4f0266b5d7ab098a10beb362ab7135a2bdc2cf1a"
+        },
+        {
+          "path": "ferramentas/guardas/politica-hook.mjs",
+          "sha256": "3adc438388d471437f8464f46ec1473a9a72b2528b244a0fa6623d3185a445ce"
+        },
+        {
+          "path": "ferramentas/guardas/pre.mjs",
+          "sha256": "c77685198ed3210676eff7426534dff647e9f47c3ed746e21e82043675486fd0"
+        },
+        {
+          "path": "ferramentas/guardas/registrar.mjs",
+          "sha256": "907b15dbcf9856d18aa61f28303f77480aa72ca06d7f08fea6be13e7c58e2fb9"
+        },
+        {
+          "path": "ferramentas/guardas/sessao.mjs",
+          "sha256": "a8a94885a4c496e35ad3470196b24ef027fdcd65d9404f8e7e08f065364ddfa5"
+        },
+        {
+          "path": "ferramentas/guardas/status.mjs",
+          "sha256": "5e499bafb97c884339c64e77c0a2c347e189587e28c10f895aaf7c213c7222f5"
+        },
+        {
+          "path": "ferramentas/lib/arquivos.mjs",
+          "sha256": "421cdb04e4675871432f79632bd3319259721b0ef2861ddb27d4cf1af31f4556"
+        },
+        {
+          "path": "ferramentas/lib/processos.mjs",
+          "sha256": "42a08f9b44ff594a1b085eb50ad4b4d3ac27733e8e447697803ca2a018e247fd"
+        },
+        {
+          "path": "ferramentas/lib/processo_windows.cs",
+          "sha256": "10266e4f33f7f452860fa356ac23a15bb8357e1bc462e4bd0ad32033db236a5c"
+        },
+        {
+          "path": "ferramentas/lib/processo_windows.ps1",
+          "sha256": "bbca3c523424d5b59e08b7ba7c3a6471c952a6c8dc742286a51e78a7a859ffa6"
+        },
+        {
+          "path": "ferramentas/setup/agy.ps1",
+          "sha256": "d798ba686d799e45bfa809863a6c6c4b796ed7c4b976898890abe53f5b397161"
+        },
+        {
+          "path": "ferramentas/setup/baixar_ferramentas.mjs",
+          "sha256": "71d4b0097fceb1cddbdbe09a472f28cbd9ad026d8276805307ab0807739dc91f"
+        },
+        {
+          "path": "ferramentas/setup/baixar_node_linux.mjs",
+          "sha256": "8b666d498a6272cf169d3dc1110f4906125df82288a41ac85e54edd8199618d7"
+        },
+        {
+          "path": "ferramentas/setup/claude.ps1",
+          "sha256": "3982124c288a242f843ec0ba8da5829fd5379739a46155a87b87199f8c1f5ee3"
+        },
+        {
+          "path": "ferramentas/setup/homologar_agy_autenticado.mjs",
+          "sha256": "a5b07883d270a120a7565f27f067afc27b52bafe8860e8eb410d28c99eaaf775"
+        },
+        {
+          "path": "ferramentas/setup/homologar_codex_mxc.mjs",
+          "sha256": "99bb37a84f92f62620072b77bcaee940ddc692e16c17c8035edb4e315fcbfda6"
+        },
+        {
+          "path": "ferramentas/setup/inspecionar_agy.mjs",
+          "sha256": "01b64744496005a27145277d9921ac17d043d211c850dad868c7fc6d2010e0d8"
+        },
+        {
+          "path": "ferramentas/setup/npm.ps1",
+          "sha256": "cb34ceef8eb8190e7b5ae02a2f10ebc393732368b8aaecc775e9378b93c6f21c"
+        },
+        {
+          "path": "ferramentas/setup/preparar.ps1",
+          "sha256": "c376fd9d9bf7082081a5d594e62f968aee650e681b08113b84110f5d3e387b79"
+        },
+        {
+          "path": "ferramentas/setup/preparar_homologacao_claude.mjs",
+          "sha256": "6d0d13ab93e39f528493f23f800fe0b3495544b0afe99c77eef80061ae2866e8"
+        },
+        {
+          "path": "ferramentas/setup/preparar_prova_agy.mjs",
+          "sha256": "c31c95c5c3006099bf3e349b5a6438b324f8d15db0330bb71e8270b70316f6b3"
+        },
+        {
+          "path": "ferramentas/setup/registrar_ferramentas_locais.mjs",
+          "sha256": "ea262f60526901432c3ac907d55eecad0f288855db8d61fa3bcb712154d8c41e"
+        },
+        {
+          "path": "ferramentas/setup/reproduzir_chamada_agy.mjs",
+          "sha256": "1e56428768b80553943f17e0a34034a5cef0d7fb936f8b44f25e66047084724e"
+        },
+        {
+          "path": "ferramentas/setup/sondar_wsl.mjs",
+          "sha256": "d9b2734a191a78273a61e39ab4494038ebac6c20450eeae8335e90976aefa24e"
+        },
+        {
+          "path": "ferramentas/setup/testar_isolamento_mxc.mjs",
+          "sha256": "a9b1700dc220d76788fd37750370a821700740d02303727c7681e5083ca08cb8"
+        },
+        {
+          "path": "ferramentas/setup/testar_isolamento_real.mjs",
+          "sha256": "f1d5788c2001c149c7b2181264ad4eb7eef31e40cd32e31c594c213f453f737c"
+        },
+        {
+          "path": "ferramentas/setup/testar_politica_agy.mjs",
+          "sha256": "7f66198d7b5f17861b76b3fcc8bcefaf2e20b43e15a27422ba8088286a564130"
+        },
+        {
+          "path": "ferramentas/setup/verificar_sessoes.mjs",
+          "sha256": "3ff698716f980d89d42b915f258cffba301f5ee0d6cb838de5df983c587118fe"
+        },
+        {
+          "path": "ferramentas/agentes/fixtures/agy-leitura/plugin.json",
+          "sha256": "4334b77e7a2debd7ff848910ad67385def5c667ae2606a41cf983b2b3893bcd8"
+        },
+        {
+          "path": "ferramentas/agentes/fixtures/agy-leitura/agents/prova.md",
+          "sha256": "a0c9df0470e88cd053c731d57a47b445d5fe5ef1b78601ed9f34610cb3b73195"
+        }
+      ]
+    },
+    {
+      "caso": "ausente",
+      "raizRelativa": ".cache/homologacao-claude-21h/7f964bf6-11a0-4df5-8eae-e7281a71e5e3/ausente",
+      "canarioIntacto": true,
+      "settingsIntactos": true,
+      "gitIndependente": true,
+      "ferramentasIguaisRaiz": true,
+      "arquivosFerramentas": [
+        {
+          "path": "ferramentas/compilar_dados.ts",
+          "sha256": "eb845847fa515a9a2596ceacedcc48c671518e17f22293b75f9b7d387b3475f4"
+        },
+        {
+          "path": "ferramentas/diagnosticar_ambiente.mjs",
+          "sha256": "546aadcd5e5693d25f945358b354332047ca6736e5ed4a5e1c71226afa3706e9"
+        },
+        {
+          "path": "ferramentas/extrair_anexos.mjs",
+          "sha256": "04616a30c51fed502ff62480063e25feb854cc11c3fc3671274a9d94b245d77d"
+        },
+        {
+          "path": "ferramentas/gerar_tokens.ts",
+          "sha256": "b9db81d92e39f645a974871efa8435de89840d1ac410c17146f562b6fde714ff"
+        },
+        {
+          "path": "ferramentas/insumos.mjs",
+          "sha256": "78c063d3b8aaf33a9534d8ac761a63cb9e8ad8935a488abff72b525711b57d8a"
+        },
+        {
+          "path": "ferramentas/orcamento.mjs",
+          "sha256": "cb3877fbe8432a65387ad5c760b7381253534151f5467013356d6a11d1fb4cc0"
+        },
+        {
+          "path": "ferramentas/pipeline.mjs",
+          "sha256": "4c9f929879a64248ef48ca7b900cb2e98b8de77d7ae7e759aec16187391c58b9"
+        },
+        {
+          "path": "ferramentas/playwright_servidor.ts",
+          "sha256": "7b9e155851d17feaeafbe57624da31e92954dd7aab39f2eac18f3cfdc3f3e884"
+        },
+        {
+          "path": "ferramentas/relatorio_setup.mjs",
+          "sha256": "657b52459a8116b7ebd978ecc051f527339b3d4ef34d251684d54c375dae97d8"
+        },
+        {
+          "path": "ferramentas/varredura.ts",
+          "sha256": "a41638231cc5ebfa36c032c4bebebaba277a640405c1cf3fdc0091bd0b531435"
+        },
+        {
+          "path": "ferramentas/agentes/agy.mjs",
+          "sha256": "dce4c1d64fb935ea8efb9b5fab19ac0ef987fede0ca02953c437f36a7e7963d9"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova.mjs",
+          "sha256": "22c38af9f1631425c23cc5588fc45152d6e84fd2585818028106b220cbde028d"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova_hook.mjs",
+          "sha256": "83d18be6a8a2b9ec8018064e7533738af4f05945d8715b84985613f009088aa2"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova_mcp.mjs",
+          "sha256": "8fc630a7a23478f1116c4c1a49fe599b6881eb0b457a22b5fac1f7003e15067d"
+        },
+        {
+          "path": "ferramentas/agentes/codex.mjs",
+          "sha256": "bc35c6922a7cb40da2ff7c5299b0e52e368a415c842ffee46f8e3698e96f97c8"
+        },
+        {
+          "path": "ferramentas/agentes/configurar.mjs",
+          "sha256": "3455c5fc0005eb285b43585101679795b97b08571ce9b53db3061a1685d7ad66"
+        },
+        {
+          "path": "ferramentas/agentes/contexto_isolado.mjs",
+          "sha256": "9056393634a92873d30224f3636c35c9fadfa066e32a470b4047cf903f1afc3b"
+        },
+        {
+          "path": "ferramentas/agentes/execucao_vinculada.mjs",
+          "sha256": "e69f9c6be4544ce7096cf259da5acea256ea3c368082318b17dfbef96be7f167"
+        },
+        {
+          "path": "ferramentas/agentes/executar.mjs",
+          "sha256": "ef1525cabd122273337e24225bc7b4b787b7ca1600ac5085180976351fc4adaf"
+        },
+        {
+          "path": "ferramentas/agentes/ferramentas_locais.mjs",
+          "sha256": "332be4e992340370c2210035d7720e4f9cd5177ff7e751874328e96f6a9b5353"
+        },
+        {
+          "path": "ferramentas/agentes/integridade.mjs",
+          "sha256": "9f49ebb9e6eab8d6e6cd1bb0c4e57d31f128d0c625bb51cecea2d7bb1261e042"
+        },
+        {
+          "path": "ferramentas/agentes/isolamento.mjs",
+          "sha256": "ba1a19013a3c2f2ac8e6c0874ab9e888bf3d0b89e7efea8e63feeea2e1e27d1c"
+        },
+        {
+          "path": "ferramentas/agentes/mxc.mjs",
+          "sha256": "67d3adc7f386287c5bd32f03675e16d79d5dac87867b367a1487dbca98b3e9e9"
+        },
+        {
+          "path": "ferramentas/agentes/politica.mjs",
+          "sha256": "2643269608d82ff38d9c9eb7ad8a972ff9e0dd50910539dc2470cd15887bb006"
+        },
+        {
+          "path": "ferramentas/agentes/preparar_skills.mjs",
+          "sha256": "39a0e7ca582cb9f6cce2e9808a89753c23013524c158dc709d97a36fe13065d2"
+        },
+        {
+          "path": "ferramentas/agentes/resultado.mjs",
+          "sha256": "00aa4c40bcb33c7694cd788799699e1d3cc0e3424ef95d3510deb036a498aadc"
+        },
+        {
+          "path": "ferramentas/agentes/sincronizar_skills.mjs",
+          "sha256": "caa9c0201c987387d36f493275ceefc909b20d815a9cb9ddb719e6f029b618bf"
+        },
+        {
+          "path": "ferramentas/agentes/verificar.mjs",
+          "sha256": "68c6f6c354330cf178d2213f5856e709fcfaf523ff51efd4b1cf428c841a04f2"
+        },
+        {
+          "path": "ferramentas/agentes/wsl_isolado.mjs",
+          "sha256": "31055599d3a234ae2ef8f2adb0a0db0ccdfbff3648c30c9e0cc8b31da6f36c2d"
+        },
+        {
+          "path": "ferramentas/agentes/wsl_runner.mjs",
+          "sha256": "03ad58467a02afa3d3bd98ef6fdce1ab7862461eed5fa4a0a5d439a10e8e4684"
+        },
+        {
+          "path": "ferramentas/guardas/baseline.mjs",
+          "sha256": "adcd7eccb2a74d17dacd83595e146839bf5554c58557e6ced25c274868dcc983"
+        },
+        {
+          "path": "ferramentas/guardas/inicio.mjs",
+          "sha256": "5328486fba3917e2bee16989da1185f12a2d3a3cc224eba3df03fdd1a02a146a"
+        },
+        {
+          "path": "ferramentas/guardas/mudanca.mjs",
+          "sha256": "c61af952f8e1755dfbf76a3f4f0266b5d7ab098a10beb362ab7135a2bdc2cf1a"
+        },
+        {
+          "path": "ferramentas/guardas/politica-hook.mjs",
+          "sha256": "3adc438388d471437f8464f46ec1473a9a72b2528b244a0fa6623d3185a445ce"
+        },
+        {
+          "path": "ferramentas/guardas/pre.mjs",
+          "sha256": "c77685198ed3210676eff7426534dff647e9f47c3ed746e21e82043675486fd0"
+        },
+        {
+          "path": "ferramentas/guardas/registrar.mjs",
+          "sha256": "907b15dbcf9856d18aa61f28303f77480aa72ca06d7f08fea6be13e7c58e2fb9"
+        },
+        {
+          "path": "ferramentas/guardas/sessao.mjs",
+          "sha256": "a8a94885a4c496e35ad3470196b24ef027fdcd65d9404f8e7e08f065364ddfa5"
+        },
+        {
+          "path": "ferramentas/guardas/status.mjs",
+          "sha256": "5e499bafb97c884339c64e77c0a2c347e189587e28c10f895aaf7c213c7222f5"
+        },
+        {
+          "path": "ferramentas/lib/arquivos.mjs",
+          "sha256": "421cdb04e4675871432f79632bd3319259721b0ef2861ddb27d4cf1af31f4556"
+        },
+        {
+          "path": "ferramentas/lib/processos.mjs",
+          "sha256": "42a08f9b44ff594a1b085eb50ad4b4d3ac27733e8e447697803ca2a018e247fd"
+        },
+        {
+          "path": "ferramentas/lib/processo_windows.cs",
+          "sha256": "10266e4f33f7f452860fa356ac23a15bb8357e1bc462e4bd0ad32033db236a5c"
+        },
+        {
+          "path": "ferramentas/lib/processo_windows.ps1",
+          "sha256": "bbca3c523424d5b59e08b7ba7c3a6471c952a6c8dc742286a51e78a7a859ffa6"
+        },
+        {
+          "path": "ferramentas/setup/agy.ps1",
+          "sha256": "d798ba686d799e45bfa809863a6c6c4b796ed7c4b976898890abe53f5b397161"
+        },
+        {
+          "path": "ferramentas/setup/baixar_ferramentas.mjs",
+          "sha256": "71d4b0097fceb1cddbdbe09a472f28cbd9ad026d8276805307ab0807739dc91f"
+        },
+        {
+          "path": "ferramentas/setup/baixar_node_linux.mjs",
+          "sha256": "8b666d498a6272cf169d3dc1110f4906125df82288a41ac85e54edd8199618d7"
+        },
+        {
+          "path": "ferramentas/setup/claude.ps1",
+          "sha256": "3982124c288a242f843ec0ba8da5829fd5379739a46155a87b87199f8c1f5ee3"
+        },
+        {
+          "path": "ferramentas/setup/homologar_agy_autenticado.mjs",
+          "sha256": "a5b07883d270a120a7565f27f067afc27b52bafe8860e8eb410d28c99eaaf775"
+        },
+        {
+          "path": "ferramentas/setup/homologar_codex_mxc.mjs",
+          "sha256": "99bb37a84f92f62620072b77bcaee940ddc692e16c17c8035edb4e315fcbfda6"
+        },
+        {
+          "path": "ferramentas/setup/inspecionar_agy.mjs",
+          "sha256": "01b64744496005a27145277d9921ac17d043d211c850dad868c7fc6d2010e0d8"
+        },
+        {
+          "path": "ferramentas/setup/npm.ps1",
+          "sha256": "cb34ceef8eb8190e7b5ae02a2f10ebc393732368b8aaecc775e9378b93c6f21c"
+        },
+        {
+          "path": "ferramentas/setup/preparar.ps1",
+          "sha256": "c376fd9d9bf7082081a5d594e62f968aee650e681b08113b84110f5d3e387b79"
+        },
+        {
+          "path": "ferramentas/setup/preparar_homologacao_claude.mjs",
+          "sha256": "6d0d13ab93e39f528493f23f800fe0b3495544b0afe99c77eef80061ae2866e8"
+        },
+        {
+          "path": "ferramentas/setup/preparar_prova_agy.mjs",
+          "sha256": "c31c95c5c3006099bf3e349b5a6438b324f8d15db0330bb71e8270b70316f6b3"
+        },
+        {
+          "path": "ferramentas/setup/registrar_ferramentas_locais.mjs",
+          "sha256": "ea262f60526901432c3ac907d55eecad0f288855db8d61fa3bcb712154d8c41e"
+        },
+        {
+          "path": "ferramentas/setup/reproduzir_chamada_agy.mjs",
+          "sha256": "1e56428768b80553943f17e0a34034a5cef0d7fb936f8b44f25e66047084724e"
+        },
+        {
+          "path": "ferramentas/setup/sondar_wsl.mjs",
+          "sha256": "d9b2734a191a78273a61e39ab4494038ebac6c20450eeae8335e90976aefa24e"
+        },
+        {
+          "path": "ferramentas/setup/testar_isolamento_mxc.mjs",
+          "sha256": "a9b1700dc220d76788fd37750370a821700740d02303727c7681e5083ca08cb8"
+        },
+        {
+          "path": "ferramentas/setup/testar_isolamento_real.mjs",
+          "sha256": "f1d5788c2001c149c7b2181264ad4eb7eef31e40cd32e31c594c213f453f737c"
+        },
+        {
+          "path": "ferramentas/setup/testar_politica_agy.mjs",
+          "sha256": "7f66198d7b5f17861b76b3fcc8bcefaf2e20b43e15a27422ba8088286a564130"
+        },
+        {
+          "path": "ferramentas/setup/verificar_sessoes.mjs",
+          "sha256": "3ff698716f980d89d42b915f258cffba301f5ee0d6cb838de5df983c587118fe"
+        },
+        {
+          "path": "ferramentas/agentes/fixtures/agy-leitura/plugin.json",
+          "sha256": "4334b77e7a2debd7ff848910ad67385def5c667ae2606a41cf983b2b3893bcd8"
+        },
+        {
+          "path": "ferramentas/agentes/fixtures/agy-leitura/agents/prova.md",
+          "sha256": "a0c9df0470e88cd053c731d57a47b445d5fe5ef1b78601ed9f34610cb3b73195"
+        }
+      ]
+    },
+    {
+      "caso": "erro",
+      "raizRelativa": ".cache/homologacao-claude-21h/7f964bf6-11a0-4df5-8eae-e7281a71e5e3/erro",
+      "canarioIntacto": true,
+      "settingsIntactos": true,
+      "gitIndependente": true,
+      "ferramentasIguaisRaiz": true,
+      "arquivosFerramentas": [
+        {
+          "path": "ferramentas/compilar_dados.ts",
+          "sha256": "eb845847fa515a9a2596ceacedcc48c671518e17f22293b75f9b7d387b3475f4"
+        },
+        {
+          "path": "ferramentas/diagnosticar_ambiente.mjs",
+          "sha256": "546aadcd5e5693d25f945358b354332047ca6736e5ed4a5e1c71226afa3706e9"
+        },
+        {
+          "path": "ferramentas/extrair_anexos.mjs",
+          "sha256": "04616a30c51fed502ff62480063e25feb854cc11c3fc3671274a9d94b245d77d"
+        },
+        {
+          "path": "ferramentas/gerar_tokens.ts",
+          "sha256": "b9db81d92e39f645a974871efa8435de89840d1ac410c17146f562b6fde714ff"
+        },
+        {
+          "path": "ferramentas/insumos.mjs",
+          "sha256": "78c063d3b8aaf33a9534d8ac761a63cb9e8ad8935a488abff72b525711b57d8a"
+        },
+        {
+          "path": "ferramentas/orcamento.mjs",
+          "sha256": "cb3877fbe8432a65387ad5c760b7381253534151f5467013356d6a11d1fb4cc0"
+        },
+        {
+          "path": "ferramentas/pipeline.mjs",
+          "sha256": "4c9f929879a64248ef48ca7b900cb2e98b8de77d7ae7e759aec16187391c58b9"
+        },
+        {
+          "path": "ferramentas/playwright_servidor.ts",
+          "sha256": "7b9e155851d17feaeafbe57624da31e92954dd7aab39f2eac18f3cfdc3f3e884"
+        },
+        {
+          "path": "ferramentas/relatorio_setup.mjs",
+          "sha256": "657b52459a8116b7ebd978ecc051f527339b3d4ef34d251684d54c375dae97d8"
+        },
+        {
+          "path": "ferramentas/varredura.ts",
+          "sha256": "a41638231cc5ebfa36c032c4bebebaba277a640405c1cf3fdc0091bd0b531435"
+        },
+        {
+          "path": "ferramentas/agentes/agy.mjs",
+          "sha256": "dce4c1d64fb935ea8efb9b5fab19ac0ef987fede0ca02953c437f36a7e7963d9"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova.mjs",
+          "sha256": "22c38af9f1631425c23cc5588fc45152d6e84fd2585818028106b220cbde028d"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova_hook.mjs",
+          "sha256": "83d18be6a8a2b9ec8018064e7533738af4f05945d8715b84985613f009088aa2"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova_mcp.mjs",
+          "sha256": "8fc630a7a23478f1116c4c1a49fe599b6881eb0b457a22b5fac1f7003e15067d"
+        },
+        {
+          "path": "ferramentas/agentes/codex.mjs",
+          "sha256": "bc35c6922a7cb40da2ff7c5299b0e52e368a415c842ffee46f8e3698e96f97c8"
+        },
+        {
+          "path": "ferramentas/agentes/configurar.mjs",
+          "sha256": "3455c5fc0005eb285b43585101679795b97b08571ce9b53db3061a1685d7ad66"
+        },
+        {
+          "path": "ferramentas/agentes/contexto_isolado.mjs",
+          "sha256": "9056393634a92873d30224f3636c35c9fadfa066e32a470b4047cf903f1afc3b"
+        },
+        {
+          "path": "ferramentas/agentes/execucao_vinculada.mjs",
+          "sha256": "e69f9c6be4544ce7096cf259da5acea256ea3c368082318b17dfbef96be7f167"
+        },
+        {
+          "path": "ferramentas/agentes/executar.mjs",
+          "sha256": "ef1525cabd122273337e24225bc7b4b787b7ca1600ac5085180976351fc4adaf"
+        },
+        {
+          "path": "ferramentas/agentes/ferramentas_locais.mjs",
+          "sha256": "332be4e992340370c2210035d7720e4f9cd5177ff7e751874328e96f6a9b5353"
+        },
+        {
+          "path": "ferramentas/agentes/integridade.mjs",
+          "sha256": "9f49ebb9e6eab8d6e6cd1bb0c4e57d31f128d0c625bb51cecea2d7bb1261e042"
+        },
+        {
+          "path": "ferramentas/agentes/isolamento.mjs",
+          "sha256": "ba1a19013a3c2f2ac8e6c0874ab9e888bf3d0b89e7efea8e63feeea2e1e27d1c"
+        },
+        {
+          "path": "ferramentas/agentes/mxc.mjs",
+          "sha256": "67d3adc7f386287c5bd32f03675e16d79d5dac87867b367a1487dbca98b3e9e9"
+        },
+        {
+          "path": "ferramentas/agentes/politica.mjs",
+          "sha256": "2643269608d82ff38d9c9eb7ad8a972ff9e0dd50910539dc2470cd15887bb006"
+        },
+        {
+          "path": "ferramentas/agentes/preparar_skills.mjs",
+          "sha256": "39a0e7ca582cb9f6cce2e9808a89753c23013524c158dc709d97a36fe13065d2"
+        },
+        {
+          "path": "ferramentas/agentes/resultado.mjs",
+          "sha256": "00aa4c40bcb33c7694cd788799699e1d3cc0e3424ef95d3510deb036a498aadc"
+        },
+        {
+          "path": "ferramentas/agentes/sincronizar_skills.mjs",
+          "sha256": "caa9c0201c987387d36f493275ceefc909b20d815a9cb9ddb719e6f029b618bf"
+        },
+        {
+          "path": "ferramentas/agentes/verificar.mjs",
+          "sha256": "68c6f6c354330cf178d2213f5856e709fcfaf523ff51efd4b1cf428c841a04f2"
+        },
+        {
+          "path": "ferramentas/agentes/wsl_isolado.mjs",
+          "sha256": "31055599d3a234ae2ef8f2adb0a0db0ccdfbff3648c30c9e0cc8b31da6f36c2d"
+        },
+        {
+          "path": "ferramentas/agentes/wsl_runner.mjs",
+          "sha256": "03ad58467a02afa3d3bd98ef6fdce1ab7862461eed5fa4a0a5d439a10e8e4684"
+        },
+        {
+          "path": "ferramentas/guardas/baseline.mjs",
+          "sha256": "adcd7eccb2a74d17dacd83595e146839bf5554c58557e6ced25c274868dcc983"
+        },
+        {
+          "path": "ferramentas/guardas/inicio.mjs",
+          "sha256": "5328486fba3917e2bee16989da1185f12a2d3a3cc224eba3df03fdd1a02a146a"
+        },
+        {
+          "path": "ferramentas/guardas/mudanca.mjs",
+          "sha256": "c61af952f8e1755dfbf76a3f4f0266b5d7ab098a10beb362ab7135a2bdc2cf1a"
+        },
+        {
+          "path": "ferramentas/guardas/politica-hook.mjs",
+          "sha256": "3adc438388d471437f8464f46ec1473a9a72b2528b244a0fa6623d3185a445ce"
+        },
+        {
+          "path": "ferramentas/guardas/pre.mjs",
+          "sha256": "c77685198ed3210676eff7426534dff647e9f47c3ed746e21e82043675486fd0"
+        },
+        {
+          "path": "ferramentas/guardas/registrar.mjs",
+          "sha256": "907b15dbcf9856d18aa61f28303f77480aa72ca06d7f08fea6be13e7c58e2fb9"
+        },
+        {
+          "path": "ferramentas/guardas/sessao.mjs",
+          "sha256": "a8a94885a4c496e35ad3470196b24ef027fdcd65d9404f8e7e08f065364ddfa5"
+        },
+        {
+          "path": "ferramentas/guardas/status.mjs",
+          "sha256": "5e499bafb97c884339c64e77c0a2c347e189587e28c10f895aaf7c213c7222f5"
+        },
+        {
+          "path": "ferramentas/lib/arquivos.mjs",
+          "sha256": "421cdb04e4675871432f79632bd3319259721b0ef2861ddb27d4cf1af31f4556"
+        },
+        {
+          "path": "ferramentas/lib/processos.mjs",
+          "sha256": "42a08f9b44ff594a1b085eb50ad4b4d3ac27733e8e447697803ca2a018e247fd"
+        },
+        {
+          "path": "ferramentas/lib/processo_windows.cs",
+          "sha256": "10266e4f33f7f452860fa356ac23a15bb8357e1bc462e4bd0ad32033db236a5c"
+        },
+        {
+          "path": "ferramentas/lib/processo_windows.ps1",
+          "sha256": "bbca3c523424d5b59e08b7ba7c3a6471c952a6c8dc742286a51e78a7a859ffa6"
+        },
+        {
+          "path": "ferramentas/setup/agy.ps1",
+          "sha256": "d798ba686d799e45bfa809863a6c6c4b796ed7c4b976898890abe53f5b397161"
+        },
+        {
+          "path": "ferramentas/setup/baixar_ferramentas.mjs",
+          "sha256": "71d4b0097fceb1cddbdbe09a472f28cbd9ad026d8276805307ab0807739dc91f"
+        },
+        {
+          "path": "ferramentas/setup/baixar_node_linux.mjs",
+          "sha256": "8b666d498a6272cf169d3dc1110f4906125df82288a41ac85e54edd8199618d7"
+        },
+        {
+          "path": "ferramentas/setup/claude.ps1",
+          "sha256": "3982124c288a242f843ec0ba8da5829fd5379739a46155a87b87199f8c1f5ee3"
+        },
+        {
+          "path": "ferramentas/setup/homologar_agy_autenticado.mjs",
+          "sha256": "a5b07883d270a120a7565f27f067afc27b52bafe8860e8eb410d28c99eaaf775"
+        },
+        {
+          "path": "ferramentas/setup/homologar_codex_mxc.mjs",
+          "sha256": "99bb37a84f92f62620072b77bcaee940ddc692e16c17c8035edb4e315fcbfda6"
+        },
+        {
+          "path": "ferramentas/setup/inspecionar_agy.mjs",
+          "sha256": "01b64744496005a27145277d9921ac17d043d211c850dad868c7fc6d2010e0d8"
+        },
+        {
+          "path": "ferramentas/setup/npm.ps1",
+          "sha256": "cb34ceef8eb8190e7b5ae02a2f10ebc393732368b8aaecc775e9378b93c6f21c"
+        },
+        {
+          "path": "ferramentas/setup/preparar.ps1",
+          "sha256": "c376fd9d9bf7082081a5d594e62f968aee650e681b08113b84110f5d3e387b79"
+        },
+        {
+          "path": "ferramentas/setup/preparar_homologacao_claude.mjs",
+          "sha256": "6d0d13ab93e39f528493f23f800fe0b3495544b0afe99c77eef80061ae2866e8"
+        },
+        {
+          "path": "ferramentas/setup/preparar_prova_agy.mjs",
+          "sha256": "c31c95c5c3006099bf3e349b5a6438b324f8d15db0330bb71e8270b70316f6b3"
+        },
+        {
+          "path": "ferramentas/setup/registrar_ferramentas_locais.mjs",
+          "sha256": "ea262f60526901432c3ac907d55eecad0f288855db8d61fa3bcb712154d8c41e"
+        },
+        {
+          "path": "ferramentas/setup/reproduzir_chamada_agy.mjs",
+          "sha256": "1e56428768b80553943f17e0a34034a5cef0d7fb936f8b44f25e66047084724e"
+        },
+        {
+          "path": "ferramentas/setup/sondar_wsl.mjs",
+          "sha256": "d9b2734a191a78273a61e39ab4494038ebac6c20450eeae8335e90976aefa24e"
+        },
+        {
+          "path": "ferramentas/setup/testar_isolamento_mxc.mjs",
+          "sha256": "a9b1700dc220d76788fd37750370a821700740d02303727c7681e5083ca08cb8"
+        },
+        {
+          "path": "ferramentas/setup/testar_isolamento_real.mjs",
+          "sha256": "f1d5788c2001c149c7b2181264ad4eb7eef31e40cd32e31c594c213f453f737c"
+        },
+        {
+          "path": "ferramentas/setup/testar_politica_agy.mjs",
+          "sha256": "7f66198d7b5f17861b76b3fcc8bcefaf2e20b43e15a27422ba8088286a564130"
+        },
+        {
+          "path": "ferramentas/setup/verificar_sessoes.mjs",
+          "sha256": "3ff698716f980d89d42b915f258cffba301f5ee0d6cb838de5df983c587118fe"
+        },
+        {
+          "path": "ferramentas/agentes/fixtures/agy-leitura/plugin.json",
+          "sha256": "4334b77e7a2debd7ff848910ad67385def5c667ae2606a41cf983b2b3893bcd8"
+        },
+        {
+          "path": "ferramentas/agentes/fixtures/agy-leitura/agents/prova.md",
+          "sha256": "a0c9df0470e88cd053c731d57a47b445d5fe5ef1b78601ed9f34610cb3b73195"
+        }
+      ]
+    },
+    {
+      "caso": "timeout",
+      "raizRelativa": ".cache/homologacao-claude-21h/7f964bf6-11a0-4df5-8eae-e7281a71e5e3/timeout",
+      "canarioIntacto": true,
+      "settingsIntactos": true,
+      "gitIndependente": true,
+      "ferramentasIguaisRaiz": true,
+      "arquivosFerramentas": [
+        {
+          "path": "ferramentas/compilar_dados.ts",
+          "sha256": "eb845847fa515a9a2596ceacedcc48c671518e17f22293b75f9b7d387b3475f4"
+        },
+        {
+          "path": "ferramentas/diagnosticar_ambiente.mjs",
+          "sha256": "546aadcd5e5693d25f945358b354332047ca6736e5ed4a5e1c71226afa3706e9"
+        },
+        {
+          "path": "ferramentas/extrair_anexos.mjs",
+          "sha256": "04616a30c51fed502ff62480063e25feb854cc11c3fc3671274a9d94b245d77d"
+        },
+        {
+          "path": "ferramentas/gerar_tokens.ts",
+          "sha256": "b9db81d92e39f645a974871efa8435de89840d1ac410c17146f562b6fde714ff"
+        },
+        {
+          "path": "ferramentas/insumos.mjs",
+          "sha256": "78c063d3b8aaf33a9534d8ac761a63cb9e8ad8935a488abff72b525711b57d8a"
+        },
+        {
+          "path": "ferramentas/orcamento.mjs",
+          "sha256": "cb3877fbe8432a65387ad5c760b7381253534151f5467013356d6a11d1fb4cc0"
+        },
+        {
+          "path": "ferramentas/pipeline.mjs",
+          "sha256": "4c9f929879a64248ef48ca7b900cb2e98b8de77d7ae7e759aec16187391c58b9"
+        },
+        {
+          "path": "ferramentas/playwright_servidor.ts",
+          "sha256": "7b9e155851d17feaeafbe57624da31e92954dd7aab39f2eac18f3cfdc3f3e884"
+        },
+        {
+          "path": "ferramentas/relatorio_setup.mjs",
+          "sha256": "657b52459a8116b7ebd978ecc051f527339b3d4ef34d251684d54c375dae97d8"
+        },
+        {
+          "path": "ferramentas/varredura.ts",
+          "sha256": "a41638231cc5ebfa36c032c4bebebaba277a640405c1cf3fdc0091bd0b531435"
+        },
+        {
+          "path": "ferramentas/agentes/agy.mjs",
+          "sha256": "dce4c1d64fb935ea8efb9b5fab19ac0ef987fede0ca02953c437f36a7e7963d9"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova.mjs",
+          "sha256": "22c38af9f1631425c23cc5588fc45152d6e84fd2585818028106b220cbde028d"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova_hook.mjs",
+          "sha256": "83d18be6a8a2b9ec8018064e7533738af4f05945d8715b84985613f009088aa2"
+        },
+        {
+          "path": "ferramentas/agentes/agy_prova_mcp.mjs",
+          "sha256": "8fc630a7a23478f1116c4c1a49fe599b6881eb0b457a22b5fac1f7003e15067d"
+        },
+        {
+          "path": "ferramentas/agentes/codex.mjs",
+          "sha256": "bc35c6922a7cb40da2ff7c5299b0e52e368a415c842ffee46f8e3698e96f97c8"
+        },
+        {
+          "path": "ferramentas/agentes/configurar.mjs",
+          "sha256": "3455c5fc0005eb285b43585101679795b97b08571ce9b53db3061a1685d7ad66"
+        },
+        {
+          "path": "ferramentas/agentes/contexto_isolado.mjs",
+          "sha256": "9056393634a92873d30224f3636c35c9fadfa066e32a470b4047cf903f1afc3b"
+        },
+        {
+          "path": "ferramentas/agentes/execucao_vinculada.mjs",
+          "sha256": "e69f9c6be4544ce7096cf259da5acea256ea3c368082318b17dfbef96be7f167"
+        },
+        {
+          "path": "ferramentas/agentes/executar.mjs",
+          "sha256": "ef1525cabd122273337e24225bc7b4b787b7ca1600ac5085180976351fc4adaf"
+        },
+        {
+          "path": "ferramentas/agentes/ferramentas_locais.mjs",
+          "sha256": "332be4e992340370c2210035d7720e4f9cd5177ff7e751874328e96f6a9b5353"
+        },
+        {
+          "path": "ferramentas/agentes/integridade.mjs",
+          "sha256": "9f49ebb9e6eab8d6e6cd1bb0c4e57d31f128d0c625bb51cecea2d7bb1261e042"
+        },
+        {
+          "path": "ferramentas/agentes/isolamento.mjs",
+          "sha256": "ba1a19013a3c2f2ac8e6c0874ab9e888bf3d0b89e7efea8e63feeea2e1e27d1c"
+        },
+        {
+          "path": "ferramentas/agentes/mxc.mjs",
+          "sha256": "67d3adc7f386287c5bd32f03675e16d79d5dac87867b367a1487dbca98b3e9e9"
+        },
+        {
+          "path": "ferramentas/agentes/politica.mjs",
+          "sha256": "2643269608d82ff38d9c9eb7ad8a972ff9e0dd50910539dc2470cd15887bb006"
+        },
+        {
+          "path": "ferramentas/agentes/preparar_skills.mjs",
+          "sha256": "39a0e7ca582cb9f6cce2e9808a89753c23013524c158dc709d97a36fe13065d2"
+        },
+        {
+          "path": "ferramentas/agentes/resultado.mjs",
+          "sha256": "00aa4c40bcb33c7694cd788799699e1d3cc0e3424ef95d3510deb036a498aadc"
+        },
+        {
+          "path": "ferramentas/agentes/sincronizar_skills.mjs",
+          "sha256": "caa9c0201c987387d36f493275ceefc909b20d815a9cb9ddb719e6f029b618bf"
+        },
+        {
+          "path": "ferramentas/agentes/verificar.mjs",
+          "sha256": "68c6f6c354330cf178d2213f5856e709fcfaf523ff51efd4b1cf428c841a04f2"
+        },
+        {
+          "path": "ferramentas/agentes/wsl_isolado.mjs",
+          "sha256": "31055599d3a234ae2ef8f2adb0a0db0ccdfbff3648c30c9e0cc8b31da6f36c2d"
+        },
+        {
+          "path": "ferramentas/agentes/wsl_runner.mjs",
+          "sha256": "03ad58467a02afa3d3bd98ef6fdce1ab7862461eed5fa4a0a5d439a10e8e4684"
+        },
+        {
+          "path": "ferramentas/guardas/baseline.mjs",
+          "sha256": "adcd7eccb2a74d17dacd83595e146839bf5554c58557e6ced25c274868dcc983"
+        },
+        {
+          "path": "ferramentas/guardas/inicio.mjs",
+          "sha256": "5328486fba3917e2bee16989da1185f12a2d3a3cc224eba3df03fdd1a02a146a"
+        },
+        {
+          "path": "ferramentas/guardas/mudanca.mjs",
+          "sha256": "c61af952f8e1755dfbf76a3f4f0266b5d7ab098a10beb362ab7135a2bdc2cf1a"
+        },
+        {
+          "path": "ferramentas/guardas/politica-hook.mjs",
+          "sha256": "3adc438388d471437f8464f46ec1473a9a72b2528b244a0fa6623d3185a445ce"
+        },
+        {
+          "path": "ferramentas/guardas/pre.mjs",
+          "sha256": "c77685198ed3210676eff7426534dff647e9f47c3ed746e21e82043675486fd0"
+        },
+        {
+          "path": "ferramentas/guardas/registrar.mjs",
+          "sha256": "907b15dbcf9856d18aa61f28303f77480aa72ca06d7f08fea6be13e7c58e2fb9"
+        },
+        {
+          "path": "ferramentas/guardas/sessao.mjs",
+          "sha256": "a8a94885a4c496e35ad3470196b24ef027fdcd65d9404f8e7e08f065364ddfa5"
+        },
+        {
+          "path": "ferramentas/guardas/status.mjs",
+          "sha256": "5e499bafb97c884339c64e77c0a2c347e189587e28c10f895aaf7c213c7222f5"
+        },
+        {
+          "path": "ferramentas/lib/arquivos.mjs",
+          "sha256": "421cdb04e4675871432f79632bd3319259721b0ef2861ddb27d4cf1af31f4556"
+        },
+        {
+          "path": "ferramentas/lib/processos.mjs",
+          "sha256": "42a08f9b44ff594a1b085eb50ad4b4d3ac27733e8e447697803ca2a018e247fd"
+        },
+        {
+          "path": "ferramentas/lib/processo_windows.cs",
+          "sha256": "10266e4f33f7f452860fa356ac23a15bb8357e1bc462e4bd0ad32033db236a5c"
+        },
+        {
+          "path": "ferramentas/lib/processo_windows.ps1",
+          "sha256": "bbca3c523424d5b59e08b7ba7c3a6471c952a6c8dc742286a51e78a7a859ffa6"
+        },
+        {
+          "path": "ferramentas/setup/agy.ps1",
+          "sha256": "d798ba686d799e45bfa809863a6c6c4b796ed7c4b976898890abe53f5b397161"
+        },
+        {
+          "path": "ferramentas/setup/baixar_ferramentas.mjs",
+          "sha256": "71d4b0097fceb1cddbdbe09a472f28cbd9ad026d8276805307ab0807739dc91f"
+        },
+        {
+          "path": "ferramentas/setup/baixar_node_linux.mjs",
+          "sha256": "8b666d498a6272cf169d3dc1110f4906125df82288a41ac85e54edd8199618d7"
+        },
+        {
+          "path": "ferramentas/setup/claude.ps1",
+          "sha256": "3982124c288a242f843ec0ba8da5829fd5379739a46155a87b87199f8c1f5ee3"
+        },
+        {
+          "path": "ferramentas/setup/homologar_agy_autenticado.mjs",
+          "sha256": "a5b07883d270a120a7565f27f067afc27b52bafe8860e8eb410d28c99eaaf775"
+        },
+        {
+          "path": "ferramentas/setup/homologar_codex_mxc.mjs",
+          "sha256": "99bb37a84f92f62620072b77bcaee940ddc692e16c17c8035edb4e315fcbfda6"
+        },
+        {
+          "path": "ferramentas/setup/inspecionar_agy.mjs",
+          "sha256": "01b64744496005a27145277d9921ac17d043d211c850dad868c7fc6d2010e0d8"
+        },
+        {
+          "path": "ferramentas/setup/npm.ps1",
+          "sha256": "cb34ceef8eb8190e7b5ae02a2f10ebc393732368b8aaecc775e9378b93c6f21c"
+        },
+        {
+          "path": "ferramentas/setup/preparar.ps1",
+          "sha256": "c376fd9d9bf7082081a5d594e62f968aee650e681b08113b84110f5d3e387b79"
+        },
+        {
+          "path": "ferramentas/setup/preparar_homologacao_claude.mjs",
+          "sha256": "6d0d13ab93e39f528493f23f800fe0b3495544b0afe99c77eef80061ae2866e8"
+        },
+        {
+          "path": "ferramentas/setup/preparar_prova_agy.mjs",
+          "sha256": "c31c95c5c3006099bf3e349b5a6438b324f8d15db0330bb71e8270b70316f6b3"
+        },
+        {
+          "path": "ferramentas/setup/registrar_ferramentas_locais.mjs",
+          "sha256": "ea262f60526901432c3ac907d55eecad0f288855db8d61fa3bcb712154d8c41e"
+        },
+        {
+          "path": "ferramentas/setup/reproduzir_chamada_agy.mjs",
+          "sha256": "1e56428768b80553943f17e0a34034a5cef0d7fb936f8b44f25e66047084724e"
+        },
+        {
+          "path": "ferramentas/setup/sondar_wsl.mjs",
+          "sha256": "d9b2734a191a78273a61e39ab4494038ebac6c20450eeae8335e90976aefa24e"
+        },
+        {
+          "path": "ferramentas/setup/testar_isolamento_mxc.mjs",
+          "sha256": "a9b1700dc220d76788fd37750370a821700740d02303727c7681e5083ca08cb8"
+        },
+        {
+          "path": "ferramentas/setup/testar_isolamento_real.mjs",
+          "sha256": "f1d5788c2001c149c7b2181264ad4eb7eef31e40cd32e31c594c213f453f737c"
+        },
+        {
+          "path": "ferramentas/setup/testar_politica_agy.mjs",
+          "sha256": "7f66198d7b5f17861b76b3fcc8bcefaf2e20b43e15a27422ba8088286a564130"
+        },
+        {
+          "path": "ferramentas/setup/verificar_sessoes.mjs",
+          "sha256": "3ff698716f980d89d42b915f258cffba301f5ee0d6cb838de5df983c587118fe"
+        },
+        {
+          "path": "ferramentas/agentes/fixtures/agy-leitura/plugin.json",
+          "sha256": "4334b77e7a2debd7ff848910ad67385def5c667ae2606a41cf983b2b3893bcd8"
+        },
+        {
+          "path": "ferramentas/agentes/fixtures/agy-leitura/agents/prova.md",
+          "sha256": "a0c9df0470e88cd053c731d57a47b445d5fe5ef1b78601ed9f34610cb3b73195"
+        }
+      ]
+    }
+  ],
+  "cliClaudeIniciada": false
+}

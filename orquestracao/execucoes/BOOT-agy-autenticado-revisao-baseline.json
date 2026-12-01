@@ -1,0 +1,171 @@
+{
+  "origem": "setup",
+  "autorizacao": "Usuário: homologar agy autenticado, comprovar isolamento, manter Codex adicional de lado, preservar insumos e MVP",
+  "snapshotInicial": "0ff8a71f40df58da387200c39cef652ab4a5e08cb29c155e6c1c1861b340440e",
+  "snapshotRevisado": "c7cc6842cb05fd26d082b08f4dbb77502a7b14018426851f541c63946f093bac",
+  "sha256Anterior": "9095d83e8261f27dc11e1fb02b92240ef2d5bbb979a7fbb9010762dfc90d3026",
+  "sha256Nova": "b46ec6ef14da4dfb8b7938591cd524a98d708d37088ab261e19304bba3525d49",
+  "diferencas": [
+    {
+      "path": "docs/README.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1564,
+        "sha256": "c3645065b8709ab8a0e3b0eec53d460bcd5a4dac81bfe75ae467eb409fc4eab7"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1655,
+        "sha256": "f5d1534954f904f3691eaa59e68a58dee6911f00c6c51451fec098b90e648545"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/agy_prova.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3796,
+        "sha256": "22c38af9f1631425c23cc5588fc45152d6e84fd2585818028106b220cbde028d"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/agy_prova_hook.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1980,
+        "sha256": "83d18be6a8a2b9ec8018064e7533738af4f05945d8715b84985613f009088aa2"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/agy_prova_mcp.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2317,
+        "sha256": "8fc630a7a23478f1116c4c1a49fe599b6881eb0b457a22b5fac1f7003e15067d"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/isolamento.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1162,
+        "sha256": "435a83207a1c4ed132b595daca37c80b73db6689bc226d0afdacc1e25e1ed4f5"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1093,
+        "sha256": "5233dfcb7be485290a588d1a135d9491c041980d56475297acffbe713acaab65"
+      }
+    },
+    {
+      "path": "ferramentas/setup/homologar_agy_autenticado.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7106,
+        "sha256": "a5b07883d270a120a7565f27f067afc27b52bafe8860e8eb410d28c99eaaf775"
+      }
+    },
+    {
+      "path": "ferramentas/setup/preparar_prova_agy.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3590,
+        "sha256": "c31c95c5c3006099bf3e349b5a6438b324f8d15db0330bb71e8270b70316f6b3"
+      }
+    },
+    {
+      "path": "ferramentas/setup/reproduzir_chamada_agy.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2699,
+        "sha256": "1e56428768b80553943f17e0a34034a5cef0d7fb936f8b44f25e66047084724e"
+      }
+    },
+    {
+      "path": "orquestracao/escaladas.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2690,
+        "sha256": "44d76f731dced08ce8ac84ee535fd44240bb4c379979dd2d1d41763dceab4980"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2904,
+        "sha256": "95a7a4f6e51906e96b14d59c1c944f1fbdac65c4319cea6c09cc5c9002862a97"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1363,
+        "sha256": "22e3b6349753d18ab9c4c0f5a24973ff5aa230668a994978ea8affc842fd61a9"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1464,
+        "sha256": "d8a7bb2adbb9ef155e03e543f825d16905e5a7255fb41d4837be51baafadce70"
+      }
+    },
+    {
+      "path": "orquestracao/proveniencia/autorizacao-reteste-agy.json",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 673,
+        "sha256": "1a452c2faf52bf2289f908457c478a54e98dcdc9cd621aff024a18b12cce85ce"
+      }
+    },
+    {
+      "path": "orquestracao/relatorios/BOOT-agy-autenticado.md",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7229,
+        "sha256": "d46f3897b1b82c609de1c0f48903535783d811df3e78099f7f8bb1bc3c13195d"
+      }
+    },
+    {
+      "path": "processo/registro-ia.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 6542,
+        "sha256": "7920c61231fb5c3f1f178a6f8cc06c39904cdbf9ab2ba6ed279d8529d94feb7b"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8293,
+        "sha256": "ceac4cfd73369f2cd66190e55cb778f4f6da6fd6b103b40524aa0589c0809199"
+      }
+    },
+    {
+      "path": "testes/executores.node.test.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 7683,
+        "sha256": "ec0e8bc6d3d5583da4925bc21650fc1a0954ebe593a80b98bbdfd12aa785f679"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 11501,
+        "sha256": "cea346631461b615a2c7d430a28f0c95573120725d8cc062b01d783efb6edacc"
+      }
+    }
+  ],
+  "insumosAlterados": false,
+  "produtoAlterado": false,
+  "dependenciasAlteradas": false,
+  "retesteAgyAutorizado": false,
+  "aprovacaoR3": false
+}

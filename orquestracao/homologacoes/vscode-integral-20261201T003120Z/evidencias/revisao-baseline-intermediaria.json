@@ -1,0 +1,78 @@
+{
+  "origem": "setup",
+  "autorizacao": "pedido expresso de acesso integral no painel",
+  "antes": "d5decb8e16438c1015f05caeef51ba49345ba073b07635ae775423fce1b9ff4b",
+  "alteracoes": [
+    {
+      "path": ".claude/settings.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3540,
+        "sha256": "3a3cfe693f830b25cd2e7296f9005049bec2322aa368ae23d03e7c8e5d53e41c"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3397,
+        "sha256": "e58df5c64a774948f1f086a01626b3d9fbd339f2ddf76c405c92b9dae0e17ad4"
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4849,
+        "sha256": "bd045837efaefa5b5d88aeb6ecbb96a42fb446c91d52aa07cd7df2e2961370af"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 6541,
+        "sha256": "edaea26c1c069e9f5ab73468075c7443015f312551b31fc79addda359b9a5da0"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/verificar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2668,
+        "sha256": "615024b00d190462545a08e7208a5433d831843193e3ddfd8eca9fc9eadc3a85"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2895,
+        "sha256": "a47a3a782d75d39c775f07cbc3f95628e0d80c467191aaff7bde161ef3379873"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4263,
+        "sha256": "8b1538bdf1841f6f94994bd50f5d931b8cef9c1b45d89ae2779cb4dedec86ef6"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4683,
+        "sha256": "626a3c08cfc613bb42f3bceb12022d06ce6d0a9fe493410bbabc84b70b360f2e"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/entrada.mjs",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2212,
+        "sha256": "3a4cbe8261994384af3f8d3a1eded4ccac26e52ebecb17f796004ff66bde35b4"
+      }
+    },
+    {
+      "path": "orquestracao/homologacoes/vscode-integral-20261201T003120Z/evidencias/antes/AGENTS.md",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4849,
+        "sha256": "bd045837efaefa5b5d88aeb6ecbb96a42fb446c91d52aa07cd7df2e2961370af"
+      }
+    }
+  ],
+  "observacao": "Backup byte a byte de AGENTS.md também integra a baseline por regra de nome; artefato histórico desta manutenção.",
+  "revisaoIndependente": false,
+  "aprovacaoPessoalR3": false
+}

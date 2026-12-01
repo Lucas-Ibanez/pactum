@@ -1,0 +1,14 @@
+{
+  "origem": "setup",
+  "registro": "Observações das saídas reais das ferramentas de execução desta sessão; não é reconstrução de stdout integral.",
+  "comandos": [
+    { "comando": "npm install --package-lock-only --ignore-scripts --fetch-retries=0 --fetch-timeout=20000", "codigo": 0, "resultado": "Lockfile gerado com versões exatas; aviso EBADENGINE do projeto para Node 26 versus 24.21.0." },
+    { "comando": "npm ci --fetch-retries=0 --fetch-timeout=20000", "codigo": 0, "resultado": "248 pacotes instalados, 255 auditados, zero vulnerabilidades reportadas pelo npm; sem aprovação adicional dos scripts esbuild/workerd não utilizados no build estático." },
+    { "comando": "python design/branding/scripts/verify_package.py", "cwd": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1", "codigo": 0, "resultado": "40 SVGs outline, checksums, marca, fontes, links locais e fixture conferidos; não certifica domínio/WCAG." },
+    { "comando": "node node_modules/@playwright/test/cli.js install chromium", "codigo": 0, "resultado": "Chromium da versão Playwright 1.65.1 disponível." },
+    { "comando": "npm run test:e2e", "contexto": "execução autorizada fora do sandbox de processo restrito", "codigo": 0, "resultado": "6 passed (4.5s); primeira execução restrita foi interrompida no encerramento e não foi contada como aprovada." }
+  ],
+  "node": "24.21.0",
+  "npm": "11.19.0",
+  "python": "3.13.9"
+}

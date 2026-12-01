@@ -1,0 +1,44 @@
+{
+  "origem": "setup",
+  "comandos": [
+    "binario da extensão --version",
+    "binario da extensão --init-only"
+  ],
+  "flagsAgenteModeloEsforco": false,
+  "credenciaisCopiadas": false,
+  "homeConfigVazios": true,
+  "modeloChamado": false,
+  "smokePainel": false,
+  "versao": "2.1.332 (Claude Code)",
+  "codigo": 0,
+  "erro": null,
+  "timeout": false,
+  "saida": "\nIgnoring 11 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"<repo>/.cache/vscode-chat-20261201T001832Z/host-init-only\"].hasTrustDialogAccepted: true in <repo>\\.cache\\vscode-chat-20261201T001832Z\\home-vazio\\config\\.claude.json.\n",
+  "eventosNativos": [
+    {
+      "tipo": "estado_local_hook",
+      "session": "accd2574-6568-4086-a7bc-23753d45b0ac",
+      "estado": "consulta",
+      "papel": "orquestrador",
+      "papelObservado": "orquestrador",
+      "origemIdentidade": "configuracao_protegida_somente_consulta",
+      "modelo": null,
+      "modeloDeclarado": null,
+      "esforco": null,
+      "motivo": null
+    },
+    {
+      "tipo": "estado_local_hook",
+      "session": "accd2574-6568-4086-a7bc-23753d45b0ac",
+      "estado": "revogada",
+      "papel": null,
+      "papelObservado": null,
+      "origemIdentidade": null,
+      "modelo": null,
+      "modeloDeclarado": null,
+      "esforco": null,
+      "motivo": "Troca de modelo ou fim da sessão; reinicie pela entrada controlada"
+    }
+  ],
+  "limite": "Init-only do binário da extensão com marcador público em fixture; não é conversa real no painel VSCode nem prova de inferência/modelo."
+}

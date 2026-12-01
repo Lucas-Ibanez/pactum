@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "papel": "usabilidade",
+  "executor": "agy",
+  "provedor": "google",
+  "modeloPrincipal": {
+    "nome": "Gemini 4 Neon",
+    "provedor": "google",
+    "idCli": "gemini-4-neon-high",
+    "status": "a_validar"
+  },
+  "reservas": [
+    {
+      "nome": "Gemini 4 Carbon",
+      "provedor": "google",
+      "idCli": "gemini-4-carbon-high",
+      "status": "a_validar"
+    }
+  ],
+  "esforco": "high",
+  "skills": [
+    "marca-pactum",
+    "acessibilidade-e2e",
+    "vazamento-temporal",
+    "web-design-guidelines",
+    "apple-design",
+    "motion-design"
+  ],
+  "leitura": [
+    "src/",
+    "testes/",
+    "e2e/",
+    "dados/",
+    "docs/",
+    "design/branding/",
+    ".agents/skills/",
+    "orquestracao/tarefas/",
+    "package.json",
+    "package-lock.json"
+  ],
+  "podeEditarFontes": true,
+  "escopoEscrita": [
+    "e2e/"
+  ],
+  "comandosAutorizados": [
+    "npm run portao:rapido"
+  ],
+  "portaoIndependente": false,
+  "relatorioGravadoPor": "adaptador",
+  "reservasAutomaticas": false,
+  "status": "configurado"
+}

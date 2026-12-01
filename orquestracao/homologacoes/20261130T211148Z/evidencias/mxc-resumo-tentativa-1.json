@@ -1,0 +1,7 @@
+{
+  "comando": "Node26 ferramentas/setup/testar_isolamento_mxc.mjs",
+  "codigo": 2,
+  "duracaoSegundos": 34.65,
+  "ambiente": "capsula com canarios ficticios, ferramentas/runtimes iguais por copia",
+  "chamadasModelo": 0
+}

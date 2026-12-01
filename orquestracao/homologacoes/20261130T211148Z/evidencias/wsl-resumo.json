@@ -1,0 +1,7 @@
+{
+  "comando": "Node26 ferramentas/setup/testar_isolamento_real.mjs",
+  "codigo": 0,
+  "duracaoSegundos": 24.91,
+  "ambiente": "capsula com canarios ficticios, ferramentas/runtimes iguais por copia",
+  "chamadasModelo": 0
+}

@@ -1,0 +1,7 @@
+COMANDO node node_modules/typescript/bin/tsc --noEmit
+CODIGO 0
+
+COMANDO node node_modules/oxlint/bin/oxlint src ferramentas testes e2e
+CODIGO 0
+ferramentas/agentes/execucao_vinculada.mjs:2:8: warning eslint(no-unused-vars): Identifier 'path' is imported but never used. help: Consider removing this import.
+

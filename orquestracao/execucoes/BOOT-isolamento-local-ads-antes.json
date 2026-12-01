@@ -1,0 +1,7 @@
+{
+  "origem": "setup",
+  "modeloChamado": false,
+  "prova": "CopyFile Windows e streams ocultos em canários",
+  "apiAnteriorTransportouStream": true,
+  "insumosReaisUsados": false
+}

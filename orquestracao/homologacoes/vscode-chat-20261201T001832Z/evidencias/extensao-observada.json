@@ -1,0 +1,11 @@
+{
+  "versao": "2.1.332",
+  "arquivosSHA256": {
+    "package.json": "765185d446fc6bd6786e61d39079e3bf7180e9d9fafcd92d9d021b6559a088c3",
+    "extension.js": "29af37a51d50eb222d35ee7dd1485aec2508d30eb1dcd71b30c8cf488d4481d9",
+    "resources/native-binary/claude.exe": "e6652f9170a07df45f1db3e0520f1df0f7b385181ff74f70f49398a67b5fd320"
+  },
+  "marcadorNoCodigo": "CLAUDE_CODE_ENTRYPOINT=\"claude-vscode\"",
+  "origem": "leitura estática dos arquivos instalados; nenhum estado/autenticação/transcript lido",
+  "marcadorNaoConcedeEscrita": true
+}

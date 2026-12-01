@@ -1,0 +1,53 @@
+[
+  {
+    "path": "orquestracao/preparacao-adaptacoes/manifesto.json",
+    "antes": null,
+    "depois": {
+      "bytes": 6044,
+      "sha256": "d80691ab97b1a8dfc4d4c4c6b8cf2157dc9275c7c40d588db5a3092bcc8f199a"
+    }
+  },
+  {
+    "path": "orquestracao/preparacao-adaptacoes/shadcn-pactum/FONTES.md",
+    "antes": null,
+    "depois": {
+      "bytes": 1690,
+      "sha256": "45a3e3885804440cd4ecccde3aee905896673a42ffd3e0f76d83a21007fde2c4"
+    }
+  },
+  {
+    "path": "orquestracao/preparacao-adaptacoes/shadcn-pactum/LICENSE",
+    "antes": null,
+    "depois": {
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    }
+  },
+  {
+    "path": "orquestracao/preparacao-adaptacoes/shadcn-pactum/SKILL.md",
+    "antes": null,
+    "depois": {
+      "bytes": 3330,
+      "sha256": "0560e096006b2345be68f482f564bb8c771b9534b2fe4204c1d0d505c4086be4"
+    }
+  },
+  {
+    "path": "orquestracao/preparacao-adaptacoes/shadcn-pactum/references/composicao.md",
+    "antes": null,
+    "depois": {
+      "bytes": 1516,
+      "sha256": "17b73d65f5b76a3ae755681e28012234bd1cd77f9f08ab77887123579bdfac55"
+    }
+  },
+  {
+    "path": "processo/registro-ia.md",
+    "antes": {
+      "bytes": 16261,
+      "sha256": "ffa16f15e1dd1735c88ce4aa2acb5e520b8032969f3ab94df35141babf6ad6de"
+    },
+    "depois": {
+      "bytes": 17418,
+      "sha256": "2007be781b4c90e5dcb1158835f605eb094a8c9a140ffc74d56e2b6b7e04ce00"
+    }
+  }
+]

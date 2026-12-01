@@ -1,0 +1,23 @@
+{
+  "dataUTC": "2026-11-30T20:50:01.138350+00:00",
+  "alterados": [
+    "ferramentas/agentes/execucao_vinculada.mjs",
+    "ferramentas/agentes/resultado.mjs",
+    "ferramentas/lib/processo_windows.cs",
+    "ferramentas/lib/processo_windows.ps1",
+    "ferramentas/lib/processos.mjs",
+    "ferramentas/playwright_servidor.ts",
+    "ferramentas/setup/homologar_codex_mxc.mjs",
+    "ferramentas/setup/npm.ps1",
+    "orquestracao/estado-setup.json",
+    "playwright.config.ts",
+    "processo/registro-ia.md",
+    "testes/apoio/temporario.mjs",
+    "testes/executores.node.test.mjs",
+    "testes/ferramentas-locais.node.test.mjs",
+    "testes/pacote.test.ts"
+  ],
+  "foraDoEscopo": [],
+  "dadosMarcaStackModelosFontesProdutoEAuditoriaAnterior": "iguais ao snapshot inicial",
+  "revisor": "Codex desta sessão; não é revisão independente nem aprovação R3 do Lucas"
+}

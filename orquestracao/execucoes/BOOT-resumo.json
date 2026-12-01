@@ -1,0 +1,69 @@
+{
+  "resultado": "concluido_com_bloqueios_de_ambiente_e_integracoes_externas",
+  "node": "24.21.0",
+  "rapido": 0,
+  "portao": 0,
+  "setup": 2,
+  "etapasSetup": [
+    {
+      "passo": "integridade",
+      "codigo": 0
+    },
+    {
+      "passo": "skills",
+      "codigo": 0
+    },
+    {
+      "passo": "agentes",
+      "codigo": 0
+    },
+    {
+      "passo": "tokens",
+      "codigo": 0
+    },
+    {
+      "passo": "dados",
+      "codigo": 0
+    },
+    {
+      "passo": "typecheck",
+      "codigo": 0
+    },
+    {
+      "passo": "lint",
+      "codigo": 0
+    },
+    {
+      "passo": "test",
+      "codigo": 0
+    },
+    {
+      "passo": "varredura",
+      "codigo": 0
+    },
+    {
+      "passo": "vite",
+      "codigo": 0
+    },
+    {
+      "passo": "orcamento",
+      "codigo": 0
+    },
+    {
+      "passo": "marca",
+      "codigo": 0
+    },
+    {
+      "passo": "e2e",
+      "codigo": 0
+    },
+    {
+      "passo": "guardas",
+      "codigo": 0
+    }
+  ],
+  "idempotencia": 0,
+  "produto": "nao_implementado",
+  "chamadasModelo": 0,
+  "publicacao": "inativa"
+}

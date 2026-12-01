@@ -1,0 +1,21 @@
+[
+  {
+    "path": "orquestracao/ROTEIRO-21H.md",
+    "antes": null,
+    "depois": {
+      "bytes": 13478,
+      "sha256": "ca84cda1a97b5a521c9211788d1cbb0d9443e740cd622a40d8e41e2348ae5180"
+    }
+  },
+  {
+    "path": "processo/registro-ia.md",
+    "antes": {
+      "bytes": 18432,
+      "sha256": "44cd71a5754e3558ddeae821474cc232ed09e453b8006ba1baf409111bd88d78"
+    },
+    "depois": {
+      "bytes": 19462,
+      "sha256": "ac4fbb7a30a9985297f1d6168ff6a484950615232349b46a311145cfce65b386"
+    }
+  }
+]

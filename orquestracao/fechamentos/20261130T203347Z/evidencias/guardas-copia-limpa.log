@@ -1,0 +1,39 @@
+✔ CLI simulada com saída vazia, status ausente, negação suave, erro e timeout é rejeitada (13288.3758ms)
+✔ modelo/esforço divergente, relatório sem vínculo e artefato ausente não passam (5705.5422ms)
+✔ relatório antigo, outro candidato, processo fabricado e artefato preexistente são rejeitados (2882.7577ms)
+✔ artefato novo vinculado é conferido por hash; alteração posterior, extra e reutilização não passam (5691.0046ms)
+✔ stream agy cruza init, result e negações; Codex exige conclusão estruturada (0.3987ms)
+✔ argumentos oficiais usam vetores e modelo/esforço explícitos sem bypass (1.062ms)
+✔ diff extra ou baseline alterada rejeita tudo e preserva trabalho prévio (2792.5729ms)
+✔ revisor/juiz não recebe escrita; evidência de runner é separada e vinculada ao candidato (2857.8871ms)
+✔ execução real sem isolamento falha antes de chamar modelo; dry-run não autoriza produto (2782.3693ms)
+✔ sanitiza credenciais de saídas sem ler armazenamento de autenticação (1.0621ms)
+✔ timeout Windows encerra também descendente já iniciado e destacado (3415.6214ms)
+✔ guarda BOOT agy nega ferramentas nativas, servidor estranho, argumentos livres e inferência sem lease (56513.0334ms)
+✔ MCP BOOT rejeita comandos e caminhos livres antes de iniciar WSL (3049.491ms)
+✔ binário local só é resolvido dentro do cache e com bytes aprovados (9.2139ms)
+✔ hardlink externo é recusado antes de iniciar o runner WSL (3.8567ms)
+✔ streams NTFS ocultos e junction são recusados por metadados (1306.2802ms)
+✔ runner recusa origem real e executável externo antes de iniciar WSL (3.8472ms)
+✔ nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura (5.1149ms)
+✔ contrato restringe perfil e não libera comando/arquivo/dependência (9.8116ms)
+✔ edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador (2.3099ms)
+✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (3.8724ms)
+✔ hook real consome stdin e nega com saída 2 sem modificar arquivo (7219.0669ms)
+✔ hook inválido/falha/timeout exige onFailure block no contrato do host (6317.8518ms)
+✔ resolve raízes rasas e internas, rejeita ambiguidade e escolhe duplicata idêntica (20.51ms)
+✔ não segue junction/symlink de pacote nem escape de caminho (2.3007ms)
+✔ detecta hash/tamanho alterado e ausência sem reescrever fonte/manifesto (6.1249ms)
+✔ inventário detecta exclusão, renome, ignorado relevante, symlink e baseline concorrente (13.0812ms)
+✔ contexto do oráculo não copia fórmulas nem segredos (8.8288ms)
+✔ skills portáteis iguais e skill sem aprovação não é ativada (33.6667ms)
+✔ inventário não lê aliases e cópia de contexto recusa hardlinks (4.0876ms)
+✔ cópia materializa só o stream principal sem transportar ADS (5.6646ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99108.6714

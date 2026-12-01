@@ -1,0 +1,34 @@
+{
+  "origem": "setup",
+  "motivo": "Estado/plano delegado e preparação de raízes Git independentes",
+  "anteriorSHA256": "3e481bf4a28e6aeb12de549694de33d02a4df483fca7d0687e873d6135e15a79",
+  "mudancas": [
+    {
+      "path": "ferramentas/setup/preparar_homologacao_claude.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3705,
+        "sha256": "fbadfb81f273d9d22ede1b2f0ba23a03b4f4b3cbcd403083af4388c966c234a3"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5969,
+        "sha256": "6d0d13ab93e39f528493f23f800fe0b3495544b0afe99c77eef80061ae2866e8"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3803,
+        "sha256": "6577baeb2c477c00e5a2f3ed1d3dc9658eac97cdd630989a1ade6d7b26a6a8f1"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3827,
+        "sha256": "998019fd445048acd35b16c5dfd1ce0a6be2bb841c0b51f9b4edb375f5a5cc4e"
+      }
+    }
+  ],
+  "aprovacaoR3": "pendente"
+}

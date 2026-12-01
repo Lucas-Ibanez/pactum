@@ -1,0 +1,6 @@
+{
+  "comando": "node.exe --test testes/guardas.node.test.mjs testes/executores.node.test.mjs testes/integridade.node.test.mjs testes/ferramentas-locais.node.test.mjs",
+  "codigo": 1,
+  "duracaoSegundos": 6.86,
+  "candidato": "e1a5f4c9c3d8f8ce07ab06211e2d243de3b86c87afed6a82d6185dbae2e0ae74"
+}

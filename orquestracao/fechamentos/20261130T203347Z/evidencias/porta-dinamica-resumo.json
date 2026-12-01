@@ -1,0 +1,12 @@
+[
+  {
+    "comando": "node node_modules/typescript/bin/tsc --noEmit",
+    "codigo": 0,
+    "duracaoSegundos": 0.46
+  },
+  {
+    "comando": "node node_modules/@playwright/test/cli.js test",
+    "codigo": 0,
+    "duracaoSegundos": 9.74
+  }
+]

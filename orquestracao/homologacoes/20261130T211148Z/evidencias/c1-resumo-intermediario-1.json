@@ -1,0 +1,96 @@
+[
+  {
+    "modo": "completo",
+    "codigo": 1,
+    "duracaoSegundos": 45.08,
+    "candidato": "00ec7c4c692e29b2fc68db7c1495b9692c4d4f9801d0d2f8e3e3c6bdf0be375a",
+    "node": "26.13.1",
+    "commit": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+    "passos": [
+      {
+        "nome": "integridade",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "skills",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "agentes",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "tokens",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "dados",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "typecheck",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "lint",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "test",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "varredura",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "vite",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "orcamento",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "marca",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "e2e",
+        "codigo": 0,
+        "timeout": false,
+        "erro": null
+      },
+      {
+        "nome": "guardas",
+        "codigo": 1,
+        "timeout": false,
+        "erro": null
+      }
+    ]
+  }
+]

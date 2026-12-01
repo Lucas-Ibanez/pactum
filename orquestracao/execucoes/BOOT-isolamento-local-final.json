@@ -1,0 +1,78 @@
+{
+  "origem": "setup",
+  "tarefa": "BOOT-isolamento-local",
+  "status": "validado_offline_com_correcao_de_aliases",
+  "homologacaoAutenticadaCompleta": false,
+  "modelosChamadosNestaEtapa": {
+    "codex": 0,
+    "agy": 0,
+    "claude": 0
+  },
+  "smokeCodexAdicional": "adiado_por_decisao_de_Lucas",
+  "pipeline": {
+    "id": "BOOT-setup-2f2ce42e-299d-457f-8be1-381effb01d02",
+    "codigo": 0,
+    "node": "26.13.1",
+    "npm": "11.19.0",
+    "testes": {
+      "vitest": 5,
+      "e2e": 6,
+      "guardas": 27,
+      "total": 38
+    }
+  },
+  "isolamento": {
+    "wsl": {
+      "codigo": 0,
+      "provas": 18
+    },
+    "mxc": {
+      "id": "03d48bf5-bd72-4cd8-b0ca-080b01196189",
+      "passou": true,
+      "provas": 17,
+      "preflights": 3
+    }
+  },
+  "correcoes": {
+    "hardlinkExternoBloqueado": true,
+    "canarioExternoIntacto": true,
+    "adsRecusado": true,
+    "copiaSoStreamPrincipal": true
+  },
+  "agy": {
+    "loaderValido": true,
+    "validacaoSemanticaCompleta": false,
+    "homologaIsolamento": false,
+    "pluginsInstalados": 0,
+    "agentesInvocados": 0
+  },
+  "snapshotInicial": "97f051f29e4e34eb680d6b4aca9c401737b2b5bbc5a9d3fd953a300f0248ebff",
+  "snapshotFinal": "0ff8a71f40df58da387200c39cef652ab4a5e08cb29c155e6c1c1861b340440e",
+  "baselineSha256": "9095d83e8261f27dc11e1fb02b92240ef2d5bbb979a7fbb9010762dfc90d3026",
+  "alteracoesRevisadas": [
+    "docs/README.md",
+    "ferramentas/agentes/contexto_isolado.mjs",
+    "ferramentas/agentes/fixtures/agy-leitura/agents/prova.md",
+    "ferramentas/agentes/fixtures/agy-leitura/plugin.json",
+    "ferramentas/agentes/integridade.mjs",
+    "ferramentas/agentes/isolamento.mjs",
+    "ferramentas/agentes/mxc.mjs",
+    "ferramentas/agentes/wsl_isolado.mjs",
+    "ferramentas/agentes/wsl_runner.mjs",
+    "ferramentas/setup/testar_isolamento_mxc.mjs",
+    "ferramentas/setup/testar_politica_agy.mjs",
+    "orquestracao/escaladas.md",
+    "orquestracao/estado-setup.json",
+    "orquestracao/relatorios/BOOT-isolamento-local.md",
+    "processo/registro-ia.md",
+    "testes/ferramentas-locais.node.test.mjs",
+    "testes/integridade.node.test.mjs"
+  ],
+  "insumosPreservados": true,
+  "dependenciasPreservadas": true,
+  "fontesProdutoPreservadas": true,
+  "trabalhoAnteriorPreservado": true,
+  "produto": "nao_implementado",
+  "terminalModeloHabilitado": false,
+  "publicacao": "inativa"
+}

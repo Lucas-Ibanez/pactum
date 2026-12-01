@@ -1,0 +1,11 @@
+{
+  "sha256": "8ad9cf8bcaf474a71ed95d434eed7b9b93319215e416922a564785c561f51175",
+  "inventarioTotalSHA256": "62e8359bc22f48be26e9358152fa1b979ce53267ecb80f29ce687178d131bcdd",
+  "metodo": "Mapa ordenado UTF8 path→bytes/sha256; hash de fontes exclui apenas log/execuções variáveis, saídas/cache e a pasta deste fechamento; baseline protegida incluída",
+  "arquivosFontes": 730,
+  "arquivosInventario": 818,
+  "head": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "origemDependencias": "npm ci limpo código0, manifesto/lock preservados",
+  "cacheNoInicio": false,
+  "distNoInicio": false
+}

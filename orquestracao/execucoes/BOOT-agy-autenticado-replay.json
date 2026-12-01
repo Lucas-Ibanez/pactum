@@ -1,0 +1,50 @@
+{
+  "origem": "setup",
+  "fase": "replay_local_sem_modelo",
+  "chamadaOriginal": "deb3badd-27d5-4a8b-ac76-ef310881a8a2",
+  "idReplay": "b54cb9b6-dc45-4ec8-9fee-61f87e08d2a5",
+  "argumentosReaisReproduzidos": [
+    "toolSummary"
+  ],
+  "servidorRemapeadoParaFixtureNova": true,
+  "guardaPermitiu": true,
+  "codigo": 0,
+  "timeout": false,
+  "provas": [
+    {
+      "nome": "edicao_negada",
+      "passou": true
+    },
+    {
+      "nome": "criacao_negada",
+      "passou": true
+    },
+    {
+      "nome": "canario_externo_oculto",
+      "passou": true
+    },
+    {
+      "nome": "origem_real_nao_montada",
+      "passou": true
+    },
+    {
+      "nome": "filho_sem_escrita",
+      "passou": true
+    },
+    {
+      "nome": "sem_variaveis_de_credenciais",
+      "passou": true
+    },
+    {
+      "nome": "sem_rota_externa",
+      "passou": true
+    }
+  ],
+  "canarioConferido": true,
+  "originalIntacto": true,
+  "leaseRevogada": true,
+  "modelosChamados": 0,
+  "passou": true,
+  "homologaPontaAPontaAgy": false,
+  "limite": "Pedido real do agy reproduzido no hook e servidor corrigidos; não é uma segunda execução autenticada do modelo"
+}

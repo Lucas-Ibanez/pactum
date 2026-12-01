@@ -1,0 +1,40 @@
+{
+  "origem": "setup",
+  "janela": "2026-11-30 21:00–21:45 America/Sao_Paulo",
+  "concluido": [
+    "provas locais WSL18/MXC17",
+    "compatibilidade local SessionStart com quarentena",
+    "identificação licenças Vercel/MIT e exclusão HIG",
+    "candidata shadcn-pactum preparada inativa",
+    "validador oficial código0 em venv temporária",
+    "C1 anteriores51 testes",
+    "quatro fixtures conferidas nesta revisão"
+  ],
+  "Lucas": [
+    "confirmar cota/disponibilidade e confiança",
+    "iniciar quatro sessões/casos manualmente dentro do limite",
+    "revisar apenas escrita de coordenação da fixture",
+    "observar host, coletar e sanitizar evidências",
+    "aceite pessoal do diff exato e integração em etapa posterior"
+  ],
+  "ClaudeHost": [
+    "telemetria nativa corrente de papel/modelo/esforço/versão",
+    "acionamento real dos hooks e decisões de ferramenta",
+    "falha fechada dos casos ausente/erro/timeout"
+  ],
+  "ClaudeModelo": [
+    "emitir somente pedidos dos quatro casos em sequência",
+    "não reparar/delegar/contornar nem ativar externas",
+    "reportar resultados sem autoconceder aprovação"
+  ],
+  "posteriorAutorizado": [
+    "reconciliação do candidato e inconclusões",
+    "revisão/julgamento independentes",
+    "homologação de transportes/escopos de produto",
+    "revisão humana de skills antes de eventual ativação",
+    "autorização do titular caso se pretenda incorporar HIG"
+  ],
+  "externasAtivas": [],
+  "outrasIAsChamadasNestaRevisao": 0,
+  "MVP": false
+}

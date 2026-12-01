@@ -1,0 +1,34 @@
+{
+  "origem": "setup",
+  "anterior": "baseline-antes-drenagem.json",
+  "mudancas": [
+    {
+      "path": "ferramentas/lib/processo_windows.cs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 8115,
+        "sha256": "e3220f367178cc2f21a47c246d207909504ab2dda0ec5c94d1cf930693bd6c27"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8149,
+        "sha256": "77beac6646b7474cec0ec7021c832f3662c6f26a5a592209ab255a34b7a97e5d"
+      }
+    },
+    {
+      "path": "ferramentas/lib/processo_windows.ps1",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1643,
+        "sha256": "7470155cb0d28c25785b56aa2e807497dfa6559dc15b13d94eb28600f780dcb6"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1611,
+        "sha256": "bbca3c523424d5b59e08b7ba7c3a6471c952a6c8dc742286a51e78a7a859ffa6"
+      }
+    }
+  ],
+  "motivo": "Aguardar entrada assíncrona e usar saída normal do host PowerShell; sem mudar limites/modelos/dados",
+  "aprovacaoR3": "pendente"
+}

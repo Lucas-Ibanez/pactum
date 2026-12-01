@@ -1,0 +1,13 @@
+{
+  "sha256Entrada": "a0596f0d4e83c676c371b934cce77a556b2689a033021e8cc85849c4cbc38cd9",
+  "arquivos": 955,
+  "exclusoes": [
+    ".git",
+    ".cache",
+    "node_modules",
+    "dist",
+    "saidas de testes",
+    "segredos",
+    "diretorio desta homologacao"
+  ]
+}

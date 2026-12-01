@@ -1,0 +1,24 @@
+{
+  "origem": "setup",
+  "candidato": "64f8bf6f1b355a68ba6fd65b409fe4bd220d6e7a7208d0ed8bfdb85813905fe1",
+  "C1": {
+    "estado": "verde",
+    "portaoCodigo": 0,
+    "setupCodigo": 0,
+    "testesPorExecucao": 51
+  },
+  "C2": {
+    "estado": "verde_local_host_interativo_pendente"
+  },
+  "C3": {
+    "estado": "init_only_nativo_verde_sem_inferencia; interativo_pendente"
+  },
+  "C4": {
+    "estado": "verde_preservacao_e_copia_limpa"
+  },
+  "C5": {
+    "estado": "revisao_tecnica_concluida; licencas_pendentes; nenhuma_ativacao"
+  },
+  "aprovacaoIntegralR3": "pendente",
+  "produtoLiberado": false
+}

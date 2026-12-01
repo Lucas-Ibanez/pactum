@@ -1,0 +1,187 @@
+{
+  "nome": "vercel-react-view-transitions",
+  "repo": "vercel-labs/agent-skills",
+  "prefixo": "skills/react-view-transitions",
+  "adaptacao": "Somente transições previstas; ignorar Next.js e obrigação de implementar todos os padrões.",
+  "status": "preparacao",
+  "aprovacao": "pendente Lucas",
+  "arquivos": [
+    {
+      "path": "skills/react-view-transitions/AGENTS.md",
+      "destino": "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/AGENTS.md",
+      "sha256": "4bfb2fb46451abace536d85077cc45d98147edf706a418dc15634c5b1ec64d41",
+      "bytes": 59088
+    },
+    {
+      "path": "skills/react-view-transitions/README.md",
+      "destino": "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/README.md",
+      "sha256": "aba31b4ac31c1b13d2a8054179604abd4498b0d7324746635ff0e3b0aea9d608",
+      "bytes": 2231
+    },
+    {
+      "path": "skills/react-view-transitions/SKILL.md",
+      "destino": "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/SKILL.md",
+      "sha256": "693acbddd1d2dcf774286867efbc9a5c09dce2da6f21f8e12618187a92f2106a",
+      "bytes": 14502
+    },
+    {
+      "path": "skills/react-view-transitions/metadata.json",
+      "destino": "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/metadata.json",
+      "sha256": "b1a5ae09f3904dc83dab79f518d033bd98f1e2f55caabfdb5beeeaaf0ca5e4c2",
+      "bytes": 852
+    },
+    {
+      "path": "skills/react-view-transitions/references/css-recipes.md",
+      "destino": "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/references/css-recipes.md",
+      "sha256": "f4a5b92a7aad6befd2779e498ab04311277f179b240d2170f0a68a1444024d51",
+      "bytes": 8337
+    },
+    {
+      "path": "skills/react-view-transitions/references/implementation.md",
+      "destino": "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/references/implementation.md",
+      "sha256": "87687de5fa2f775a6b5134ee02863ebede9ee6bc42ea8ed99bd53aa5325e78f4",
+      "bytes": 9280
+    },
+    {
+      "path": "skills/react-view-transitions/references/nextjs.md",
+      "destino": "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/references/nextjs.md",
+      "sha256": "f926a645d5e4c62fcc2d5832be0f3ad048f2ee1d17f8476324e2bc407e4b3a07",
+      "bytes": 10700
+    },
+    {
+      "path": "skills/react-view-transitions/references/patterns.md",
+      "destino": "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/references/patterns.md",
+      "sha256": "da24d7f37c7e6b8ecbcf05525ef613d8f5be94655c233d6fa62833c8a746604f",
+      "bytes": 11941
+    },
+    {
+      "path": "skills/react-view-transitions/references/troubleshooting.md",
+      "destino": "orquestracao/preparacao-skills/vercel-react-view-transitions/conteudo/skills/react-view-transitions/references/troubleshooting.md",
+      "sha256": "aa6811d276dcf06dcc9aba90d1e11e1d0a29146604bf7c89a9e93a6fa8883c7a",
+      "bytes": 4940
+    }
+  ],
+  "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+  "analise": {
+    "scripts": [],
+    "licencas": [],
+    "instrucoes": [
+      "skills/react-view-transitions/AGENTS.md",
+      "skills/react-view-transitions/SKILL.md"
+    ],
+    "execucao": "nenhum conteúdo baixado foi executado",
+    "revisao": "análise estática de padrões; revisão humana integral pendente",
+    "alertas": [
+      {
+        "arquivo": "skills/react-view-transitions/AGENTS.md",
+        "linha": 337,
+        "trecho": "Use the official [React `<ViewTransition>` reference](https://react.dev/reference/react/ViewTransition) and [Next.js guide](https://nextjs.org/docs/app/guides/view-transitions) for API behavior. This file focuses on audit order, integration"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/AGENTS.md",
+        "linha": 508,
+        "trecho": "Use the official [React `<ViewTransition>` reference](https://react.dev/reference/react/ViewTransition) for API mechanics. This file collects reusable implementation patterns and failure modes from production apps."
+      },
+      {
+        "arquivo": "skills/react-view-transitions/AGENTS.md",
+        "linha": 628,
+        "trecho": "- **Naming an interactive element has a cost:** named participants are skipped by hit-testing while a transition runs ([csswg#10930](https://github.com/w3c/csswg-drafts/issues/10930)) — clicks and hover fall through to whatever is beneath. "
+      },
+      {
+        "arquivo": "skills/react-view-transitions/AGENTS.md",
+        "linha": 813,
+        "trecho": "**Layout VT prevents page VTs from animating:** Nested VTs skip their own enter/exit when they mount or unmount as one unit with a parent VT. Keep route boundaries in pages, not a layout wrapping `{children}`. React has experimental upstrea"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/AGENTS.md",
+        "linha": 1053,
+        "trecho": "Trade-offs: clicks can hit live elements under still-moving snapshots, and it only helps **unnamed** content — named participants are skipped by hit-testing for the transition's duration, no CSS override ([csswg#10930](https://github.com/w3"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/AGENTS.md",
+        "linha": 1154,
+        "trecho": "Read the current [Next.js View Transitions guide](https://nextjs.org/docs/app/guides/view-transitions) and the matching guide under `node_modules/next/dist/docs/` before editing. The installed version is authoritative for flags and API sign"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/AGENTS.md",
+        "linha": 1214,
+        "trecho": "See the Next.js [View Transitions guide](https://nextjs.org/docs/app/guides/view-transitions) and [Prefetching guide](https://nextjs.org/docs/app/guides/prefetching)."
+      },
+      {
+        "arquivo": "skills/react-view-transitions/README.md",
+        "linha": 32,
+        "trecho": "Install via [skills.sh](https://skills.sh):"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/README.md",
+        "linha": 34,
+        "trecho": "```bash"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/README.md",
+        "linha": 35,
+        "trecho": "npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-view-transitions"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/README.md",
+        "linha": 40,
+        "trecho": "- [React `<ViewTransition>` docs](https://react.dev/reference/react/ViewTransition)"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/README.md",
+        "linha": 41,
+        "trecho": "- [React `addTransitionType` docs](https://react.dev/reference/react/addTransitionType)"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/README.md",
+        "linha": 42,
+        "trecho": "- [Next.js View Transitions guide](https://nextjs.org/docs/app/guides/view-transitions)"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/README.md",
+        "linha": 43,
+        "trecho": "- [Next.js `<Link>` `transitionTypes`](https://nextjs.org/docs/app/api-reference/components/link#transitiontypes)"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/README.md",
+        "linha": 44,
+        "trecho": "- [Next.js App Router Playground (view transitions)](https://github.com/vercel/next-app-router-playground/tree/main/app/view-transitions) — Vercel's reference implementation"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/references/css-recipes.md",
+        "linha": 221,
+        "trecho": "Trade-offs: clicks can hit live elements under still-moving snapshots, and it only helps **unnamed** content — named participants are skipped by hit-testing for the transition's duration, no CSS override ([csswg#10930](https://github.com/w3"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/references/implementation.md",
+        "linha": 5,
+        "trecho": "Use the official [React `<ViewTransition>` reference](https://react.dev/reference/react/ViewTransition) and [Next.js guide](https://nextjs.org/docs/app/guides/view-transitions) for API behavior. This file focuses on audit order, integration"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/references/nextjs.md",
+        "linha": 7,
+        "trecho": "Read the current [Next.js View Transitions guide](https://nextjs.org/docs/app/guides/view-transitions) and the matching guide under `node_modules/next/dist/docs/` before editing. The installed version is authoritative for flags and API sign"
+      },
+      {
+        "arquivo": "skills/react-view-transitions/references/nextjs.md",
+        "linha": 67,
+        "trecho": "See the Next.js [View Transitions guide](https://nextjs.org/docs/app/guides/view-transitions) and [Prefetching guide](https://nextjs.org/docs/app/guides/prefetching)."
+      },
+      {
+        "arquivo": "skills/react-view-transitions/references/patterns.md",
+        "linha": 3,
+        "trecho": "Use the official [React `<ViewTransition>` reference](https://react.dev/reference/react/ViewTransition) for API mechanics. This file collects reusable implementation patterns and failure modes from production apps."
+      },
+      {
+        "arquivo": "skills/react-view-transitions/references/patterns.md",
+        "linha": 123,
+        "trecho": "- **Naming an interactive element has a cost:** named participants are skipped by hit-testing while a transition runs ([csswg#10930](https://github.com/w3c/csswg-drafts/issues/10930)) — clicks and hover fall through to whatever is beneath. "
+      },
+      {
+        "arquivo": "skills/react-view-transitions/references/troubleshooting.md",
+        "linha": 31,
+        "trecho": "**Layout VT prevents page VTs from animating:** Nested VTs skip their own enter/exit when they mount or unmount as one unit with a parent VT. Keep route boundaries in pages, not a layout wrapping `{children}`. React has experimental upstrea"
+      }
+    ]
+  }
+}

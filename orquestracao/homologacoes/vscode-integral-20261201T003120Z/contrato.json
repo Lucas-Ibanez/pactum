@@ -1,0 +1,39 @@
+{
+  "id": "BOOT-vscode-integral-20261201T003120Z",
+  "origem": "setup",
+  "risco": "R3",
+  "autorizacao": "Lucas: acesso completo ao projeto pelo chat VSCode; atualizar guardas para permitir trabalho integral",
+  "escritaExata": [
+    "AGENTS.md",
+    ".claude/settings.json",
+    "ferramentas/guardas/entrada.mjs",
+    "ferramentas/agentes/verificar.mjs",
+    "testes/guardas.node.test.mjs",
+    "orquestracao/estado-setup.json",
+    "orquestracao/baseline-protecao.json",
+    "orquestracao/ROTEIRO-21H.md",
+    "processo/registro-ia.md"
+  ],
+  "plano": "Dispatcher por cliente: painel usa permissões nativas e agente principal padrão; CLI/adaptadores conservam guardas anteriores. Edição acceptEdits, terminal/ferramentas deixam de ter negação artificial. Preservar históricos, limites de segredos/publicação e testar no mesmo candidato em cópia limpa.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": 0
+    },
+    {
+      "id": "C2",
+      "esperado": "Prompt, ferramentas, tarefas internas e mudanças de sessão no painel retornam ao fluxo nativo sem identidade/TTL/baseline bloqueantes"
+    },
+    {
+      "id": "C3",
+      "esperado": "CLI permanece restrita; sem bypassPermissions ou liberação automática irrestrita de shell/MCP"
+    },
+    {
+      "id": "C4",
+      "esperado": "Históricos/originais/stack/modelos preservados; zero modelos chamados e MVP não iniciado"
+    }
+  ],
+  "revisaoIndependente": "nao_executada",
+  "produto": "nao_implementado"
+}

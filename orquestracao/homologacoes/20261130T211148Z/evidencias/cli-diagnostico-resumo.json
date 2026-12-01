@@ -1,0 +1,14 @@
+[
+  {
+    "comando": "claude --version",
+    "codigo": 0,
+    "duracaoSegundos": 0.26,
+    "semInferencia": true
+  },
+  {
+    "comando": "claude --help",
+    "codigo": 0,
+    "duracaoSegundos": 0.28,
+    "semInferencia": true
+  }
+]

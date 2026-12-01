@@ -1,0 +1,58 @@
+{
+  "algoritmo": "sha256",
+  "artefatosAuditoria": {
+    "contrato.json": "7d5ce9de1f288311eec532db36cd75d2c27491ae6ea22a2c7839c663124d6cc7",
+    "criterios.json": "c45d8771559d33e24f478e0f212d84acff2de966401cbe3c745afd95b2d59343",
+    "evidencias/alteracoes-finais.json": "2036717f277d1fb52e5518ddb5855d4eaa0bce2efaf813e7eb51e82718504113",
+    "evidencias/apple-readme.md": "90cd728caa717524ed64fbc8f05408c0a76cb3e52b6098939d0fcf94bdc78fdc",
+    "evidencias/c1-completo.json": "9e4f5092a0decb4bdd4c4622d2f7914adfa5a117d83a2ce3a7fda18df8492200",
+    "evidencias/c1-completo.log": "057a4d572f90f70ad7149ba175a2a073431756f5b4e7e27a14359ed915cead45",
+    "evidencias/c1-resumo.json": "3112c5ba136d80f59af8a39c2643f75bf9a801846edd1c090623dc7e74280d41",
+    "evidencias/candidato.json": "b421944dc27a9759a54405113b9383ed56df105b5c92e78bd9514008adb17561",
+    "evidencias/checks-locais.json": "446da78d9e1f74153f900169d0f2132f6f1551ea40cd1e5b0b70523a51c9468e",
+    "evidencias/fontes-primarias.json": "68f245f7b73d3630e6ffdde5376157a9c06cc5327db9ca9cfae2792ef72d42d2",
+    "evidencias/git-final.json": "50d1045256588da3cfe3c9008efd7beae37bd27748972b965c164e58398ad501",
+    "evidencias/inventario-candidato.json": "9ae16c89785896f92c365233d168e4ad4aa6862496b2590b5e9e28f76d602908",
+    "evidencias/inventario-inicial.json": "7d89f1561048ad8ae0f28b667fb91011134f975ca6d7c3dc6f5506448c9662fe",
+    "evidencias/npm-ci-resumo.json": "3366d4cc793c5302df1eafabab79a1b4264f64107095a32a1289e19a4781a61f",
+    "evidencias/npm-ci.log": "26b27b43ca75a59328df25a45605962a9726e2cf3f53b355ae77acd604c773f9",
+    "evidencias/originais-207-hashes.json": "ba4f7ec33459a79026805126fd6dee2cd9f57d978e186eaedf0b0e3f212b7c28",
+    "evidencias/preservacao-final.json": "bd0cad038f7298914cc8de7647bc52c3abe68b04aa37bf439b928f9ec16080a4",
+    "evidencias/quick-validate-tentativas.json": "0fed8053eafd056132d6e2cd671120fd589a4e8bcc093ab68001e141893cae7a",
+    "evidencias/validacao-candidata-tentativa-1.json": "ee7b141160b10b24a21bf583b90efa850f66a748b36ac33dd9ec5ddebf4d6dcf",
+    "evidencias/validacao-candidata.json": "d157e4ed1c1a695e2669a309eec8964538f0de07f9b6c284f3a0841130f44678",
+    "evidencias/vercel-arvore.json": "ee3274bcf4d8e17d9ebccc85bbce86d0fecc05203b1f6a4cfcc6d772efe30cd5",
+    "evidencias/vercel-license-api.json": "6c0109c2ac75f1f264b61da6aff1737f7bc7eac254e6396710ff81a4139f32b1",
+    "evidencias/vercel-readme.md": "9429e781e3fb2f005e619b96fe18cdc59f8db38b619a4c98f0c46c86357e56a0",
+    "evidencias/verificacao-entrega.json": "87a30f60705be4d74624fa690db10e82c35153afc97b76b8e079e29a5b3546f8",
+    "evidencias/vinculo-licenca-commit.json": "d122bba375ef0b43d23818929c51dc9c549658aae86f4693752bd0c8f5f42412",
+    "evidencias/web-guidelines-license.txt": "6cd1609c9c12233507cdd2ce0d32e9a721e3c27494951be06b90090deeeb7af2",
+    "gerar-candidata.mjs": "85d70954d96bd1adaad5f38dd3a4af862d4aa5bb9353b87b3823e5931f6da8b7",
+    "licencas-e-escopos.json": "3011e1e20cc29d9ae02fc119c61778480fb54497577e8c37d15d353ab759670b",
+    "LICENCAS-E-USO.md": "2ce942a15292645916101f8cf55ec466330b90a504145c5dbf5e6d4c482b20a5",
+    "relatorio.md": "f38e723e4b784df5342604dc1f4ff015af3c2cb6df9e414800ce3b1e7e073d1b"
+  },
+  "candidataForaDaPastaAuditoria": [
+    {
+      "path": "orquestracao/preparacao-adaptacoes/shadcn-pactum/FONTES.md",
+      "bytes": 1690,
+      "sha256": "45a3e3885804440cd4ecccde3aee905896673a42ffd3e0f76d83a21007fde2c4"
+    },
+    {
+      "path": "orquestracao/preparacao-adaptacoes/shadcn-pactum/LICENSE",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    },
+    {
+      "path": "orquestracao/preparacao-adaptacoes/shadcn-pactum/references/composicao.md",
+      "bytes": 1516,
+      "sha256": "17b73d65f5b76a3ae755681e28012234bd1cd77f9f08ab77887123579bdfac55"
+    },
+    {
+      "path": "orquestracao/preparacao-adaptacoes/shadcn-pactum/SKILL.md",
+      "bytes": 3330,
+      "sha256": "0560e096006b2345be68f482f564bb8c771b9534b2fe4204c1d0d505c4086be4"
+    }
+  ],
+  "manifestoCandidataSHA256": "d80691ab97b1a8dfc4d4c4c6b8cf2157dc9275c7c40d588db5a3092bcc8f199a"
+}

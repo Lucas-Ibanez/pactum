@@ -1,0 +1,35 @@
+{
+  "motivo": "registrar status oficiais de sessões, sem liberar executores",
+  "sha256Anterior": "ff572527179fea66250bec4c0be411c236d4ffafcb60a047cddf16fe6383f061",
+  "sha256Nova": "c627c6260b3d573d5b04fa830c54b580604b5c1404f0c0fa35603a3d13fa8758",
+  "diferencas": [
+    {
+      "path": "docs/desbloqueio-setup.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 7003,
+        "sha256": "ec025c9dd54c9ee85c708f24f7a04d6332c608f8197d82da64612a9ab83266b7"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7316,
+        "sha256": "e35788a8e8ecc561cd79275dea6d6b9c1e994c028764bdc8f9bbdca9c0269a7e"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 842,
+        "sha256": "7998c45b4b736479cb87cfdcb3c09b13aa6f7786b9a43237dce574a55fd8e69d"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1028,
+        "sha256": "82fb7aea4b46f00243f19f5baf6e45ca01b36016317e729546f798cb20a2b06d"
+      }
+    }
+  ]
+}

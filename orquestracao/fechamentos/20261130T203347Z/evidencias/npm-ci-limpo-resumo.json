@@ -1,0 +1,8 @@
+{
+  "comando": "Node26 npm11.19 ci --cache <exclusivo> --userconfig <vazio> --globalconfig <vazio> --no-audit --no-fund --fetch-retries=0 --fetch-timeout=15000",
+  "codigo": 1,
+  "duracaoSegundos": 1.45,
+  "lockPreservado": true,
+  "runtime": "v26.13.1",
+  "npm": "11.19.0"
+}

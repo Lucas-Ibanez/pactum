@@ -1,0 +1,54 @@
+[
+  {
+    "nome": "vercel-arvore",
+    "url": "https://api.github.com/repos/vercel-labs/agent-skills/git/trees/5a37a6329fbad3666c3207392a6a7c0110e92efb?recursive=1",
+    "httpStatus": 200,
+    "arquivo": "vercel-arvore.json",
+    "bytes": 131334,
+    "sha256": "ee3274bcf4d8e17d9ebccc85bbce86d0fecc05203b1f6a4cfcc6d772efe30cd5",
+    "obtidoUTC": "2026-11-30T22:44:54.611675+00:00",
+    "arvoreCompleta": true,
+    "entradas": 479,
+    "arquivosDeLicenca": []
+  },
+  {
+    "nome": "vercel-readme",
+    "url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/5a37a6329fbad3666c3207392a6a7c0110e92efb/README.md",
+    "httpStatus": 200,
+    "arquivo": "vercel-readme.md",
+    "bytes": 7273,
+    "sha256": "9429e781e3fb2f005e619b96fe18cdc59f8db38b619a4c98f0c46c86357e56a0",
+    "obtidoUTC": "2026-11-30T22:44:54.655098+00:00",
+    "licencaDeclarada": "MIT",
+    "linha": 214
+  },
+  {
+    "nome": "vercel-license-api",
+    "url": "https://api.github.com/repos/vercel-labs/agent-skills/license?ref=5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "httpStatus": 404,
+    "arquivo": "vercel-license-api.json",
+    "bytes": 140,
+    "sha256": "6c0109c2ac75f1f264b61da6aff1737f7bc7eac254e6396710ff81a4139f32b1",
+    "obtidoUTC": "2026-11-30T22:44:54.702055+00:00"
+  },
+  {
+    "nome": "apple-readme",
+    "url": "https://raw.githubusercontent.com/dickwu/apple-design-skill/ab027f02f51572fcf494cbc182dd26b888a1d2bd/README.md",
+    "httpStatus": 200,
+    "arquivo": "apple-readme.md",
+    "bytes": 11209,
+    "sha256": "90cd728caa717524ed64fbc8f05408c0a76cb3e52b6098939d0fcf94bdc78fdc",
+    "obtidoUTC": "2026-11-30T22:44:54.739997+00:00",
+    "igualAoOriginalLocal": true,
+    "escopo": "MIT do autor exclui expressamente texto HIG Apple"
+  },
+  {
+    "nome": "web-guidelines-license",
+    "url": "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f91364665f2f733b310ec54809bf8f37937/LICENSE",
+    "httpStatus": 200,
+    "arquivo": "web-guidelines-license.txt",
+    "bytes": 1068,
+    "sha256": "6cd1609c9c12233507cdd2ce0d32e9a721e3c27494951be06b90090deeeb7af2",
+    "obtidoUTC": "2026-11-30T22:44:54.951090+00:00"
+  }
+]

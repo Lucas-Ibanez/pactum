@@ -1,0 +1,6 @@
+{
+  "sha256Entrada": "21a9ab057242ebb0fcf20aa962fd0bd02a292016471263438fa4cde89d64dc48",
+  "arquivos": 1097,
+  "incluiRoteiroCanonicoCompleto": true,
+  "exclusoes": "pasta atual de auditoria; Git/cache/dependências/saídas/segredos"
+}

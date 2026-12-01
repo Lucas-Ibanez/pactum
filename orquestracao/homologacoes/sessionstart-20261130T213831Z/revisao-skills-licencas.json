@@ -1,0 +1,103 @@
+{
+  "origem": "setup",
+  "metodo": "Conferência SHA-256 integral dos207 arquivos; leitura das instruções e licenças relevantes; varredura estática de comandos/scripts. Não é leitura humana integral das123 páginas HIG nem execução de conteúdo.",
+  "chamadasOutrasIAs": 0,
+  "fontesMantidasPorHash": true,
+  "skills": [
+    {
+      "nome": "motion-design",
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "repo": "lottiefiles/motion-design-skill",
+      "arquivosConferidos": 21,
+      "licenca": "MIT local; copyright LottieFiles2025",
+      "parecerTecnico": "apta_tecnicamente_com_restricoes_nao_ativada",
+      "fundamento": "Creator MCP/exportação, camadas ambiente e duração Corporate de200–400ms conflitam com o contrato. Aplicar150–250ms, sem loops/números animados/Lottie/MCP; manter avisos de licença.",
+      "aprovacaoHumanaIntegral": "nao_atribuida",
+      "ativada": false
+    },
+    {
+      "nome": "apple-design",
+      "commit": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+      "repo": "dickwu/apple-design-skill",
+      "arquivosConferidos": 137,
+      "licenca": "MIT local para o repositório; referências HIG são conteúdo de terceiro",
+      "parecerTecnico": "pendente_direitos_das_referencias_nao_ativada",
+      "fundamento": "MIT do mantenedor não demonstra por si licença de redistribuição das páginas Apple. Não executar pull-hig.mjs, ampliar plataforma nativa ou alterar paleta/fontes.",
+      "aprovacaoHumanaIntegral": "nao_atribuida",
+      "ativada": false
+    },
+    {
+      "nome": "shadcn",
+      "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      "repo": "shadcn-ui/ui",
+      "arquivosConferidos": 22,
+      "licenca": "MIT local; copyright shadcn2023",
+      "parecerTecnico": "reprovada_para_ativacao_como_recebida",
+      "fundamento": "Frontmatter allowed-tools permite npx@latest e SKILL.md contém shell inline !`npx shadcn@latest info --json`. Há presets e CLI flutuante. O texto de adaptação não remove execução em carga. Requer derivado revisado sem injeção shell/CLI livre, Base UI, versão4.23.1 e sem dependências/tema novos; não modificar o original.",
+      "aprovacaoHumanaIntegral": "nao_atribuida",
+      "ativada": false
+    },
+    {
+      "nome": "frontend-design",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "repo": "anthropics/skills",
+      "arquivosConferidos": 2,
+      "licenca": "Apache-2.0 local",
+      "parecerTecnico": "apta_tecnicamente_com_restricoes_nao_ativada",
+      "fundamento": "A proposta de criar tokens/paleta/fontes é subordinada à marca existente. Não iniciar revisão visual/frontend nesta tarefa; preservar licença e avisos em derivado eventual.",
+      "aprovacaoHumanaIntegral": "nao_atribuida",
+      "ativada": false
+    },
+    {
+      "nome": "web-design-guidelines",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "repo": "vercel-labs/agent-skills",
+      "arquivosConferidos": 2,
+      "licenca": "Sem licença no recorte agent-skills; referência bundled tem MIT em upstream fixado",
+      "parecerTecnico": "pendente_licenca_do_wrapper_nao_ativada",
+      "fundamento": "Regra empacotada e hash fixo são adequados. LICENSE e LICENSE.md do agent-skills no commit fixado retornaram404; isso não demonstra ausência universal, mas não fecha a licença do wrapper. MIT de web-interface-guidelines não cobre automaticamente outro repositório.",
+      "aprovacaoHumanaIntegral": "nao_atribuida",
+      "ativada": false
+    },
+    {
+      "nome": "vercel-react-view-transitions",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "repo": "vercel-labs/agent-skills",
+      "arquivosConferidos": 9,
+      "licenca": "Sem licença no recorte agent-skills fixado",
+      "parecerTecnico": "pendente_licenca_nao_ativada",
+      "fundamento": "Ignorar Next.js e obrigação de aplicar todos padrões; preservar stack React19.3.1, redução de movimento e150–250ms. Frontmatter/README não substituem licença ausente.",
+      "aprovacaoHumanaIntegral": "nao_atribuida",
+      "ativada": false
+    },
+    {
+      "nome": "vercel-composition-patterns",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "repo": "vercel-labs/agent-skills",
+      "arquivosConferidos": 14,
+      "licenca": "Sem licença no recorte agent-skills fixado",
+      "parecerTecnico": "pendente_licenca_nao_ativada",
+      "fundamento": "Composição React19 é compatível como referência; não instalar runtime nem ativar sem documentação de licença do commit exato.",
+      "aprovacaoHumanaIntegral": "nao_atribuida",
+      "ativada": false
+    }
+  ],
+  "provasRemotas": [
+    {
+      "url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/5a37a6329fbad3666c3207392a6a7c0110e92efb/LICENSE",
+      "resultado": "404 em30/11/2026"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/5a37a6329fbad3666c3207392a6a7c0110e92efb/LICENSE.md",
+      "resultado": "404 em30/11/2026"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vercel-labs/agent-skills/5a37a6329fbad3666c3207392a6a7c0110e92efb/package.json",
+      "resultado": "Sem campo license; não é comprovação de licença"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f91364665f2f733b310ec54809bf8f37937/LICENSE",
+      "resultado": "MIT, copyright2025Vercel Labs; somente a referência desse repositório"
+    }
+  ]
+}

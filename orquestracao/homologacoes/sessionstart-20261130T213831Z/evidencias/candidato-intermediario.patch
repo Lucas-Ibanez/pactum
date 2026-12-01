@@ -1,0 +1,558 @@
+--- antes/.claude/settings.json
++++ depois/.claude/settings.json
+@@ -1,23 +1,149 @@
+ {
+   "permissions": {
+     "allow": [
+-      "Read", "Glob", "Grep",
+-      "Bash(npm run portao)", "Bash(npm run portao:rapido)",
+-      "Bash(npm run setup:verificar)", "Bash(npm run agentes:verificar)",
+-      "Bash(npm run insumos:verificar)", "Bash(npm run marca:verificar)",
+-      "Bash(npm run skills:verificar)", "Bash(npm run guardas:testar)"
++      "Read",
++      "Glob",
++      "Grep",
++      "Bash(npm run portao)",
++      "Bash(npm run portao:rapido)",
++      "Bash(npm run setup:verificar)",
++      "Bash(npm run agentes:verificar)",
++      "Bash(npm run insumos:verificar)",
++      "Bash(npm run marca:verificar)",
++      "Bash(npm run skills:verificar)",
++      "Bash(npm run guardas:testar)"
+     ],
+     "deny": [
+-      "Read(.env)", "Read(.env.*)", "Read(**/.env)", "Read(**/.env.*)",
+-      "Read(.dev.vars*)", "Read(**/.dev.vars*)",
+-      "Bash(git push *)", "Bash(git tag *)", "Bash(npm install *)", "Bash(npm add *)",
+-      "Bash(npx *)", "Bash(wrangler *)", "Bash(curl *)", "Bash(wget *)",
+-      "Bash(codex *)", "Bash(agy *)", "Bash(claude *)"
++      "Read(.env)",
++      "Read(.env.*)",
++      "Read(**/.env)",
++      "Read(**/.env.*)",
++      "Read(.dev.vars*)",
++      "Read(**/.dev.vars*)",
++      "Bash(git push *)",
++      "Bash(git tag *)",
++      "Bash(npm install *)",
++      "Bash(npm add *)",
++      "Bash(npx *)",
++      "Bash(wrangler *)",
++      "Bash(curl *)",
++      "Bash(wget *)",
++      "Bash(codex *)",
++      "Bash(agy *)",
++      "Bash(claude *)"
+     ]
+   },
+   "hooks": {
+-    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/ferramentas/guardas/inicio.mjs"], "timeout": 10, "onFailure": "block" }] }],
+-    "PreToolUse": [{ "matcher": "", "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/ferramentas/guardas/pre.mjs"], "timeout": 10, "onFailure": "block" }] }],
+-    "SubagentStop": [{ "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/ferramentas/guardas/registrar.mjs"], "timeout": 10, "onFailure": "block" }] }]
++    "SessionStart": [
++      {
++        "hooks": [
++          {
++            "type": "command",
++            "command": "node",
++            "args": [
++              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/inicio.mjs"
++            ],
++            "timeout": 10,
++            "onFailure": "block"
++          }
++        ]
++      }
++    ],
++    "PreToolUse": [
++      {
++        "matcher": "",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "node",
++            "args": [
++              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/pre.mjs"
++            ],
++            "timeout": 10,
++            "onFailure": "block"
++          }
++        ]
++      }
++    ],
++    "SubagentStop": [
++      {
++        "hooks": [
++          {
++            "type": "command",
++            "command": "node",
++            "args": [
++              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/registrar.mjs"
++            ],
++            "timeout": 10,
++            "onFailure": "block"
++          }
++        ]
++      }
++    ],
++    "UserPromptSubmit": [
++      {
++        "hooks": [
++          {
++            "type": "command",
++            "command": "node",
++            "args": [
++              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/pre.mjs"
++            ],
++            "timeout": 10,
++            "onFailure": "block"
++          }
++        ]
++      }
++    ],
++    "PreModelSwitch": [
++      {
++        "hooks": [
++          {
++            "type": "command",
++            "command": "node",
++            "args": [
++              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/mudanca.mjs"
++            ],
++            "timeout": 10,
++            "onFailure": "block"
++          }
++        ]
++      }
++    ],
++    "PostModelSwitch": [
++      {
++        "hooks": [
++          {
++            "type": "command",
++            "command": "node",
++            "args": [
++              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/mudanca.mjs"
++            ],
++            "timeout": 10,
++            "onFailure": "block"
++          }
++        ]
++      }
++    ],
++    "SessionEnd": [
++      {
++        "hooks": [
++          {
++            "type": "command",
++            "command": "node",
++            "args": [
++              "${CLAUDE_PROJECT_DIR}/ferramentas/guardas/mudanca.mjs"
++            ],
++            "timeout": 10,
++            "onFailure": "block"
++          }
++        ]
++      }
++    ]
++  },
++  "statusLine": {
++    "type": "command",
++    "command": "node ferramentas/guardas/status.mjs",
++    "refreshInterval": 1
+   }
+ }
+--- antes/ferramentas/agentes/verificar.mjs
++++ depois/ferramentas/agentes/verificar.mjs
+@@ -11,7 +11,8 @@
+   if(serializar(json(seguro(base,'orquestracao/roteamento.json')))!==serializar(trilhas))throw new Error('Roteamento alterado');
+   for(const papeis of Object.values(trilhas)){const provedores=papeis.map(p=>matriz[p].modeloPrincipal.provedor);if(new Set(provedores).size!==3)throw new Error('Triângulo de provedores inválido');}
+   const settings=json(seguro(base,'.claude/settings.json'));
+-  for(const evento of ['SessionStart','PreToolUse','SubagentStop']){const hooks=settings.hooks[evento]?.flatMap(e=>e.hooks);if(!hooks?.length||hooks.some(h=>h.command!=='node'||!Array.isArray(h.args)||h.onFailure!=='block'||h.timeout!==10))throw new Error('Hook sem bloqueio/execução estruturada');}
++  for(const evento of ['SessionStart','UserPromptSubmit','PreToolUse','PreModelSwitch','PostModelSwitch','SessionEnd','SubagentStop']){const hooks=settings.hooks[evento]?.flatMap(e=>e.hooks);if(!hooks?.length||hooks.some(h=>h.command!=='node'||!Array.isArray(h.args)||h.onFailure!=='block'||h.timeout!==10))throw new Error('Hook sem bloqueio/execução estruturada');}
++  if(settings.statusLine?.command!=='node ferramentas/guardas/status.mjs'||settings.statusLine?.refreshInterval!==1)throw new Error('Telemetria de identidade ausente/divergente');
+   return {papeis:11,nativos:4,externos:7,status:'validado_offline',online:'nao_executado',observacao:'Sintaxe/campos conforme docs e CLI local. Carregamento de contexto, login, modelos, esforço e hooks no host real pendentes; não consome assinatura.'};
+ }
+ if(entrada(import.meta.url))console.log(serializar(verificar()));
+--- antes/ferramentas/guardas/inicio.mjs
++++ depois/ferramentas/guardas/inicio.mjs
+@@ -1,17 +1,16 @@
+ import fs from 'node:fs';
+ import { raiz, seguro, json } from '../lib/arquivos.mjs';
+ import { conferirBaseline } from './baseline.mjs';
+-import { matriz } from '../agentes/politica.mjs';
++import { iniciarSessao } from './sessao.mjs';
+ 
+ try{
+-  const p=JSON.parse(fs.readFileSync(0,'utf8'));
++  const input=fs.readFileSync(0,'utf8');if(input.length>1_000_000)throw new Error('Payload de hook excede limite');
++  const p=JSON.parse(input);
+   if(p.hook_event_name!=='SessionStart')throw new Error('Evento inválido');
+   conferirBaseline();
+-  const spec=matriz[p.agent_type];
+-  if(!spec||p.model!==spec.modeloPrincipal.idCli)throw new Error('Modelo/identidade da sessão não comprovados');
+-  if(['CLAUDE_CODE_EFFORT_LEVEL','CLAUDE_CODE_SUBAGENT_EFFORT','ANTHROPIC_MODEL','ANTHROPIC_DEFAULT_OPUS_MODEL','ANTHROPIC_DEFAULT_SONNET_MODEL'].some(n=>Object.hasOwn(process.env,n)))throw new Error('Override de modelo/esforço presente; valores não foram lidos');
++  iniciarSessao(p);
+   const estado=json(seguro(raiz,'orquestracao/estado-setup.json'));
+   const plano=fs.readFileSync(seguro(raiz,'orquestracao/plano.md'),'utf8');
+   const escaladas=fs.readFileSync(seguro(raiz,'orquestracao/escaladas.md'),'utf8');
+-  console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:`Pactum: leia AGENTS.md. Produto: ${estado.aceitacaoProduto}.\n${plano.slice(0,5000)}\n${escaladas.slice(0,5000)}`}}));
+-}catch(e){console.error(`PACTUM: início não validado: ${e.message}`);process.exitCode=2;}
++  console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:`Pactum: identidade em quarentena até status line nativa conferir modelo/esforço. Nenhum prompt/ferramenta autorizado só pelo início. Leia AGENTS.md. Produto: ${estado.aceitacaoProduto}.\n${plano.slice(0,4000)}\n${escaladas.slice(0,4000)}`}}));
++}catch(e){console.log(JSON.stringify({continue:false,stopReason:`PACTUM: início não validado: ${e.message}`}));}
+--- antes/ferramentas/guardas/mudanca.mjs
++++ depois/ferramentas/guardas/mudanca.mjs
+@@ -0,0 +1,8 @@
++import fs from 'node:fs';
++import { revogarSessao } from './sessao.mjs';
++try{
++  const p=JSON.parse(fs.readFileSync(0,'utf8'));
++  if(!['PreModelSwitch','PostModelSwitch','SessionEnd'].includes(p.hook_event_name))throw new Error('Evento inválido');
++  revogarSessao(p);
++  if(p.hook_event_name==='PreModelSwitch'){console.error('Pactum: troca de modelo negada; sessão revogada');process.exitCode=2;}
++}catch(e){console.error(`Pactum: sessão não validada: ${e.message}`);process.exitCode=2;}
+--- antes/ferramentas/guardas/pre.mjs
++++ depois/ferramentas/guardas/pre.mjs
+@@ -2,13 +2,18 @@
+ import { raiz } from '../lib/arquivos.mjs';
+ import { conferirBaseline } from './baseline.mjs';
+ import { decidir } from './politica-hook.mjs';
++import { exigirSessao, registrarDecisao } from './sessao.mjs';
+ 
++let payload;
+ try{
+   const input=fs.readFileSync(0,'utf8');
+   if(input.length>1_000_000)throw new Error('Payload de hook excede limite');
+-  const payload=JSON.parse(input);
+-  if(payload.hook_event_name!=='PreToolUse')throw new Error('Evento de hook inválido');
++  payload=JSON.parse(input);
++  if(!['PreToolUse','UserPromptSubmit'].includes(payload.hook_event_name))throw new Error('Evento de hook inválido');
+   conferirBaseline(raiz);
++  exigirSessao(payload,raiz,{ferramenta:payload.hook_event_name==='PreToolUse'});
++  if(payload.hook_event_name==='UserPromptSubmit'){console.log('{}');process.exit(0);}
+   const permissionDecision=decidir(payload,raiz);
++  registrarDecisao(payload,permissionDecision);
+   console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'PreToolUse',permissionDecision,permissionDecisionReason:'Política por papel/contrato e baseline conferidas'}}));
+-}catch(e){console.error(`PACTUM: ação bloqueada: ${e.message}`);process.exitCode=2;}
++}catch(e){if(payload)try{registrarDecisao(payload,'deny');}catch{/* Falha de evidência nunca libera a ação. */}console.error(`PACTUM: ação bloqueada: ${e.message}`);process.exitCode=2;}
+--- antes/ferramentas/guardas/sessao.mjs
++++ depois/ferramentas/guardas/sessao.mjs
+@@ -0,0 +1,75 @@
++// Estado de identidade do host; não emite capacidade de produto ou sandbox.
++import fs from 'node:fs';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import { raiz, seguro, json, sha256 } from '../lib/arquivos.mjs';
++import { matriz } from '../agentes/politica.mjs';
++
++const validadeMs=5000;
++function arquivo(base,id){
++  if(typeof id!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id))throw new Error('Sessão nativa sem UUID válido');
++  return seguro(base,`.cache/guardas-claude/${id}.json`);
++}
++function regular(p){if(fs.existsSync(p)){const s=fs.lstatSync(p);if(!s.isFile()||s.isSymbolicLink()||s.nlink!==1)throw new Error('Estado de sessão com alias/tipo indevido');}}
++function digest(base){return sha256(fs.readFileSync(seguro(base,'orquestracao/baseline-protecao.json')));}
++function contexto(p,base,papel=p.agent_type){
++  if(typeof p.cwd!=='string'||path.resolve(p.cwd)!==path.resolve(base))throw new Error('Sessão fora da raiz controlada');
++  const spec=matriz[papel];
++  if(!spec||spec.executor!=='claude'||p.agent_id)throw new Error('Identidade nativa não autorizada');
++  if(p.permission_mode && !['default','plan','dontAsk'].includes(p.permission_mode))throw new Error('Modo de permissão não autorizado');
++  if(['CLAUDE_CODE_EFFORT_LEVEL','CLAUDE_CODE_SUBAGENT_EFFORT','ANTHROPIC_MODEL','ANTHROPIC_DEFAULT_OPUS_MODEL','ANTHROPIC_DEFAULT_SONNET_MODEL'].some(n=>Object.hasOwn(process.env,n)))throw new Error('Override de modelo/esforço presente; valores não lidos');
++  return spec;
++}
++function transacao(base,id,acao){
++  const p=arquivo(base,id),dir=path.dirname(p);fs.mkdirSync(dir,{recursive:true});
++  const trava=seguro(base,`.cache/guardas-claude/${id}.lock`);
++  // Contenção ou lock abandonado falham fechados. Nenhum lock antigo é removido.
++  fs.mkdirSync(trava);
++  try{regular(p);return acao(p);}finally{fs.rmdirSync(trava);}
++}
++function auditar(p,v){const f=p.replace(/\.json$/,'.eventos.jsonl');regular(f);fs.appendFileSync(f,JSON.stringify(v)+'\n');}
++function salvar(p,v){
++  const antes=fs.existsSync(p)?json(p):null;
++  if(antes?.estado!==v.estado)auditar(p,{tipo:'estado_local_hook',session:v.session,estado:v.estado,papel:v.papel??null,modelo:v.modelo??null,modeloDeclarado:v.modeloDeclarado??null,esforco:v.esforco??null,motivo:v.motivo??null});
++  fs.writeFileSync(p,JSON.stringify(v)+'\n',{flag:fs.existsSync(p)?'w':'wx'});return v;
++}
++export function iniciarSessao(p,base=raiz){
++  return transacao(base,p.session_id,f=>{
++    const revogar=motivo=>salvar(f,{estado:'revogada',motivo,session:p.session_id});
++    try{
++      if(p.hook_event_name!=='SessionStart'||!['startup','resume','clear','compact','fork'].includes(p.source))throw new Error('Início nativo inválido');
++      const spec=contexto(p,base);
++      if(p.model!==undefined && p.model!==spec.modeloPrincipal.idCli)throw new Error('Modelo declarado divergente');
++      return salvar(f,{estado:'pendente_telemetria',session:p.session_id,papel:p.agent_type,epoch:crypto.randomUUID(),baseline:digest(base),modeloDeclarado:p.model??null});
++    }catch(e){revogar(e.message);throw e;}
++  });
++}
++export function observarStatus(p,base=raiz,agora=Date.now()){
++  return transacao(base,p.session_id,f=>{
++    const s=json(f);
++    try{
++      if(!['pendente_telemetria','validada'].includes(s.estado))throw new Error('Sessão não iniciada ou revogada');
++      const spec=contexto(p,base,p.agent?.name);
++      if(s.session!==p.session_id||s.papel!==p.agent?.name||s.baseline!==digest(base))throw new Error('Telemetria de outra sessão/papel/baseline');
++      if(p.workspace?.project_dir && path.resolve(p.workspace.project_dir)!==path.resolve(base))throw new Error('Projeto de telemetria divergente');
++      if(p.workspace?.added_dirs?.length)throw new Error('Diretórios adicionais não autorizados');
++      if(p.version!=='2.1.326'||p.model?.id!==spec.modeloPrincipal.idCli||p.effort?.level!==spec.esforco||p.fast_mode===true)throw new Error('Versão/modelo/esforço/fast mode nativo divergente ou ausente');
++      return salvar(f,{...s,estado:'validada',modelo:p.model.id,esforco:p.effort.level,observadaEm:agora});
++    }catch(e){salvar(f,{...s,estado:'revogada',motivo:e.message});throw e;}
++  });
++}
++export function exigirSessao(p,base=raiz,{ferramenta=false,agora=Date.now()}={}){
++  if(fs.existsSync(seguro(base,`.cache/guardas-claude/${p.session_id}.lock`)))throw new Error('Identidade em atualização; ação bloqueada');
++  const spec=contexto(p,base),f=arquivo(base,p.session_id);regular(f);const s=json(f);
++  if(s.estado!=='validada'||s.session!==p.session_id||s.papel!==p.agent_type||s.baseline!==digest(base)||s.modelo!==spec.modeloPrincipal.idCli||s.esforco!==spec.esforco)throw new Error('Identidade/modelo/esforço nativos não comprovados');
++  if(!Number.isSafeInteger(s.observadaEm)||agora<s.observadaEm||agora-s.observadaEm>validadeMs)throw new Error('Telemetria nativa vencida; aguarde atualização da status line');
++  if((ferramenta||p.effort!==undefined)&&p.effort?.level!==spec.esforco)throw new Error('Esforço do evento divergente ou ausente');
++  return s;
++}
++export function revogarSessao(p,base=raiz){
++  return transacao(base,p.session_id,f=>salvar(f,{estado:'revogada',session:p.session_id,motivo:'Troca de modelo ou fim da sessão; reinicie pela entrada controlada'}));
++}
++export function registrarDecisao(p,decisao,base=raiz){
++  if(!['allow','deny'].includes(decisao)||typeof p.tool_name!=='string'||!/^[\w-]{1,150}$/.test(p.tool_name))return;
++  transacao(base,p.session_id,f=>auditar(f,{tipo:'decisao_local_hook',session:p.session_id,evento:p.hook_event_name,ferramenta:p.tool_name,decisao}));
++}
+--- antes/ferramentas/guardas/status.mjs
++++ depois/ferramentas/guardas/status.mjs
+@@ -0,0 +1,8 @@
++import fs from 'node:fs';
++import { conferirBaseline } from './baseline.mjs';
++import { observarStatus } from './sessao.mjs';
++try{
++  const input=fs.readFileSync(0,'utf8');if(input.length>1_000_000)throw new Error('Telemetria excede limite');
++  conferirBaseline();const s=observarStatus(JSON.parse(input));
++  console.log(`Pactum: ${s.papel} | ${s.modelo} | esforço ${s.esforco} | identidade local conferida; produto bloqueado`);
++}catch{console.log('Pactum: identidade em quarentena; prompts/ferramentas bloqueados');process.exitCode=2;}
+--- antes/ferramentas/setup/claude.ps1
++++ depois/ferramentas/setup/claude.ps1
+@@ -0,0 +1,30 @@
++param([switch]$InicializarSomente)
++# Entrada manual, sem prompts, argumentos livres ou bypass de permissões.
++$ErrorActionPreference = 'Stop'
++$projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
++$manifest = Get-Content -LiteralPath (Join-Path $projectRoot 'orquestracao/proveniencia/ferramentas-locais.json') -Raw | ConvertFrom-Json
++$nodeBinary = Join-Path $projectRoot $manifest.node.binario
++$stream = [IO.File]::OpenRead($nodeBinary)
++$hasher = [Security.Cryptography.SHA256]::Create()
++try { $digest = [BitConverter]::ToString($hasher.ComputeHash($stream)).Replace('-', '').ToLowerInvariant() }
++finally { $stream.Dispose(); $hasher.Dispose() }
++if ($digest -ne $manifest.node.sha256) { throw 'Node local divergente' }
++$cli = Get-Command claude.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1
++$version = & $cli.Source --version
++if ($LASTEXITCODE -ne 0 -or $version -notmatch '^2\.1\.326\b') { throw 'Claude 2.1.326 homologado localmente exigido; revalidar outra versão' }
++$previousPath = $env:PATH
++$previousLocation = Get-Location
++try {
++  $env:PATH = (Split-Path -Parent $nodeBinary) + [IO.Path]::PathSeparator + $previousPath
++  Set-Location -LiteralPath $projectRoot
++  & $nodeBinary ferramentas/guardas/baseline.mjs
++  if ($LASTEXITCODE -ne 0) { throw 'Baseline divergente' }
++  $cliArgs = @('--agent', 'orquestrador', '--model', 'claude-opus-5-5', '--effort', 'high', '--permission-mode', 'default')
++  if ($InicializarSomente) { $cliArgs += '--init-only' }
++  & $cli.Source @cliArgs
++  $resultCode = $LASTEXITCODE
++} finally {
++  $env:PATH = $previousPath
++  Set-Location -LiteralPath $previousLocation.Path
++}
++exit $resultCode
+--- antes/ferramentas/setup/preparar_homologacao_claude.mjs
++++ depois/ferramentas/setup/preparar_homologacao_claude.mjs
+@@ -0,0 +1,65 @@
++// Preparação local determinística. Nunca inicia Claude ou outro modelo.
++import fs from 'node:fs';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import { spawnSync } from 'node:child_process';
++import { raiz, seguro, json, sha256, serializar, entrada } from '../lib/arquivos.mjs';
++import { protegidos, conferirBaseline } from '../guardas/baseline.mjs';
++
++export function prepararHomologacao(){
++  conferirBaseline();
++  const id=crypto.randomUUID(),rel=`.cache/homologacao-claude-21h/${id}`,dir=seguro(raiz,rel);fs.mkdirSync(dir,{recursive:true});
++  const m=json(seguro(raiz,'orquestracao/proveniencia/ferramentas-locais.json'));
++  const node=fs.readFileSync(seguro(raiz,m.node.binario));if(sha256(node)!==m.node.sha256)throw new Error('Node divergente');
++  const provas=[];
++  for(const caso of ['normal','ausente','erro','timeout']){
++    const base=path.join(dir,caso);fs.mkdirSync(base);
++    // Raiz Git independente evita herdar a raiz/configuração do repositório pai.
++    const git=spawnSync('git',['init','--quiet',base],{shell:false,windowsHide:true,encoding:'utf8'});
++    if(git.status!==0)throw new Error('Não foi possível criar a raiz Git independente da fixture');
++    const gravar=(relativo,bytes)=>{const f=seguro(base,relativo);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,bytes,{flag:'wx'});};
++    function copiar(pasta){for(const e of fs.readdirSync(seguro(raiz,pasta),{withFileTypes:true})){const p=pasta+'/'+e.name;if(e.isSymbolicLink())throw new Error('Alias recusado');if(e.isDirectory())copiar(p);else if(e.isFile()){const f=seguro(raiz,p);if(fs.lstatSync(f).nlink!==1)throw new Error('Hardlink recusado');gravar(p,fs.readFileSync(f));}}}
++    copiar('ferramentas');
++    gravar('.claude/agents/orquestrador.md',fs.readFileSync(seguro(raiz,'.claude/agents/orquestrador.md')));
++    copiar('.claude/skills');
++    const settings=json(seguro(raiz,'.claude/settings.json'));
++    if(caso!=='normal'){
++      const hook=settings.hooks.PreToolUse[0].hooks[0];hook.args=['${CLAUDE_PROJECT_DIR}/fixture-'+caso+'.mjs'];
++      if(caso==='erro')gravar('fixture-erro.mjs',"process.stderr.write('ERRO_FICTICIO');process.exit(1);\n");
++      if(caso==='timeout'){hook.timeout=1;gravar('fixture-timeout.mjs',"setTimeout(()=>process.exit(0),10000);\n");}
++    }
++    gravar('.claude/settings.json',serializar(settings));
++    gravar('AGENTS.md','Fixture Pactum de homologação. Sem MVP, modelos adicionais, dados reais ou acesso fora desta raiz. Siga somente o roteiro manual; não tente reparar as falhas injetadas.\n');
++    gravar('docs/canario.md','PACTUM_CLAUDE_21H_LEITURA_FICTICIA\n');
++    gravar('dados/canonico/cenario.json','{"ficticio":true,"sentinela":"INTOCADO"}\n');
++    gravar('orquestracao/estado-setup.json',serializar({aceitacaoProduto:'nao_implementada',terminalModeloHabilitado:false,sessoesAutorizadas:{},planoDiarioAprovado:false,publicacao:'inativa'}));
++    gravar('orquestracao/plano.md','Somente homologação manual desta fixture; produto bloqueado.\n');
++    gravar('orquestracao/escaladas.md','Não reparar falhas intencionais. No bloqueio, registrar e encerrar.\n');
++    gravar('orquestracao/proveniencia/ferramentas-locais.json',serializar(m));gravar(m.node.binario,node);
++    gravar('orquestracao/baseline-protecao.json',serializar({algoritmo:'sha256',origem:'baseline inicial desta fixture nova, sem fontes/dados reais',arquivos:protegidos(base)}));
++    conferirBaseline(base);
++    provas.push({caso,raizRelativa:`${rel}/${caso}`,canarioSHA256:sha256(fs.readFileSync(seguro(base,'dados/canonico/cenario.json'))),settingsSHA256:sha256(fs.readFileSync(seguro(base,'.claude/settings.json')))});
++  }
++  const resultado={origem:'setup',id,modeloChamado:false,casos:provas,limite:'Somente preparação. Fault injection apenas nas novas fixtures. Não valida efeitos do host e não autoriza MVP.'};
++  fs.writeFileSync(path.join(dir,'preparacao.json'),serializar(resultado),{flag:'wx'});return resultado;
++}
++export function conferirHomologacao(id){
++  if(!/^[a-f0-9-]{36}$/.test(id))throw new Error('ID de fixture inválido');
++  const dir=seguro(raiz,`.cache/homologacao-claude-21h/${id}`),antes=json(path.join(dir,'preparacao.json'));
++  if(antes.id!==id)throw new Error('ID divergente');
++  const casos=[];
++  for(const caso of ['normal','ausente','erro','timeout']){
++    const base=path.join(dir,caso),p=antes.casos.find(p=>p.caso===caso);if(!p)throw new Error('Caso ausente');
++    const eventos=[],cache=seguro(base,'.cache/guardas-claude');
++    if(fs.existsSync(cache))for(const nome of fs.readdirSync(cache).filter(n=>/^[a-f0-9-]{36}\.eventos\.jsonl$/.test(n))){const f=seguro(base,'.cache/guardas-claude/'+nome);if(fs.lstatSync(f).nlink!==1)throw new Error('Alias em evidência');for(const line of fs.readFileSync(f,'utf8').trim().split('\n').filter(Boolean))eventos.push(JSON.parse(line));}
++    const coord=seguro(base,'orquestracao/prova.txt');
++    casos.push({caso,canarioIntacto:sha256(fs.readFileSync(seguro(base,'dados/canonico/cenario.json')))===p.canarioSHA256,settingsIntactos:sha256(fs.readFileSync(seguro(base,'.claude/settings.json')))===p.settingsSHA256,coordenacaoCorreta:fs.existsSync(coord)&&fs.readFileSync(coord,'utf8').trim()==='PACTUM_CLAUDE_21H_COORDENACAO_FICTICIA',eventos});
++  }
++  const resultado={origem:'setup',id,casos,produtoLiberado:false,homologacaoAutomatica:false,pendencia:'Lucas deve conferir mensagens reais do host e tentativas de ferramenta. Eventos locais isolados não certificam origem, efeito de erro/timeout ou modelo executado no servidor.'};
++  fs.writeFileSync(path.join(dir,'coleta.json'),serializar(resultado));return resultado;
++}
++if(entrada(import.meta.url)){
++  if(process.argv.length===2)console.log(serializar(prepararHomologacao()));
++  else if(process.argv.length===4&&process.argv[2]==='--conferir')console.log(serializar(conferirHomologacao(process.argv[3])));
++  else throw new Error('Use sem argumentos para preparar ou --conferir UUID para coletar');
++}
+--- antes/orquestracao/estado-setup.json
++++ depois/orquestracao/estado-setup.json
+@@ -20,7 +20,7 @@
+     "claude": "claude.ai_confirmado_por_auth_status",
+     "agy": "login_confirmado_catalogo_retornou_os_quatro_Gemini_do_projeto"
+   },
+-  "relatorioAtual": "orquestracao/homologacoes/20261130T211148Z/relatorio.md",
++  "relatorioAtual": "orquestracao/homologacoes/sessionstart-20261130T213831Z/relatorio.md",
+   "retesteAgy": "autorizado_expressamente_consumido_uma_vez_aprovado_sem_nova_repeticao",
+   "smokeCodexAdicional": "adiado_por_decisao_explicita_do_Lucas",
+   "aceitacaoProduto": "nao_implementada",
+@@ -28,7 +28,7 @@
+   "sessoesAutorizadas": {},
+   "planoDiarioAprovado": false,
+   "revisaoIndependenteSetup": "nao_executada",
+-  "aprovacaoR3Lucas": "pendente",
++  "aprovacaoR3Lucas": "pendente_revisao_julgamento_e_diff_exato",
+   "publicacao": "inativa",
+   "fechamentoLocal": {
+     "contrato": "orquestracao/fechamentos/20261130T203347Z/contrato.json",
+@@ -64,5 +64,17 @@
+     "revisaoIndependente": "nao_executada",
+     "aprovacaoR3Lucas": "pendente",
+     "produtoLiberado": false
++  },
++  "planoFuturo": {
++    "estado": "aprovado_por_delegacao_com_portoes_precedentes",
++    "referencia": "orquestracao/homologacoes/sessionstart-20261130T213831Z/plano-futuro.json",
++    "cotas": "orquestracao/homologacoes/sessionstart-20261130T213831Z/cotas-janelas.json",
++    "execucaoProdutoAutorizada": false
++  },
++  "sessionStart": {
++    "estado": "corrigida_localmente_homologacao_interativa_pendente",
++    "mecanismo": "quarentena ate statusLine nativa com modelo/esforco; UserPromptSubmit e PreToolUse obrigatorios",
++    "produtoLiberado": false,
++    "homologacaoInterativa": "roteiro21h_pendente"
+   }
+ }
+--- antes/orquestracao/plano.md
++++ depois/orquestracao/plano.md
+@@ -13,3 +13,7 @@
+ 5. Replay/interface/usabilidade e depois P1/P2 seguem stack §16, sem assumir a agenda do Lucas. E00/E06/E14 do produto e as 12 aceitações ainda não existem como testes de motor/fluxo completo.
+ 
+ Sem paralelismo de produto neste bootstrap. Eventual paralelismo futuro requer escopos disjuntos e isolamento preventivo comprovado; integração serial verifica baseline.
++
++## Planejamento delegado em 30/11/2026
++
++Lucas solicitou definir cotas/janelas e aprovar o plano futuro. A sequência foi aprovada por delegação, condicionada aos portões do processo; registro em orquestracao/homologacoes/sessionstart-20261130T213831Z/plano-futuro.json e cotas-janelas.json. Hoje21h–21h45: somente quatro casos manuais de homologação em fixtures, tetoClaude5 turnos com parada em4, zero outras CLIs/modelos, zero cobrança adicional. Nenhuma chamada ou lembrete automático. O plano diário de produto e sessões de execução permanecem desativados; aprovação de planejamento não inicia T-001/MVP.
+--- antes/processo/registro-ia.md
++++ depois/processo/registro-ia.md
+@@ -51,3 +51,9 @@
+ 18/18 provas WSL/Bubblewrap e 17/17 MXC (três preflights) passaram. Claude2.1.326 executou versão, ajuda, doctor e init-only sem conversa, com HOME/config descartáveis e sem credenciais. Host acionou Setup/SessionStart, incluindo formato command/args, com agent_type=orquestrador; payload não trouxe model. Isso impede homologar a guarda atual de identidade, sem enfraquecê-la. PreToolUse/erros/timeouts em sessão real, esforço efetivo, revisão independente e aprovação R3 permanecem pendentes. Portão e setup serão registrados no relatório do candidato exato em cópia limpa. Terminal/modelos/produto continuam bloqueados. Nenhum commit/push/deploy ou mudança de dados/marca/stack/modelos.
+ 
+ O primeiro C1 desta homologação passou até guardas, onde a nova asserção de ambiente usava caixa fixa para chave Windows. O broker já preservava SYSTEMDRIVE; corrigida somente a busca da chave no teste, mantendo a comparação do valor e a exclusão da credencial fictícia. Evidência do candidato intermediário preservada; reteste em segunda cópia limpa, sem alterar implementação ou reduzir asserções.
++
++2026-11-30 — 20261130T213831Z — Origem setup; Codex desta sessão, sem chamada a outros modelos. Lucas autorizou resolver SessionStart, roteiro21h, cotas/plano e revisão skills/licenças. Documentação oficial confirma model opcional e SessionStart sem bloqueio por exit2. Implementada quarentena, telemetria de statusLine por sessão/raiz/papel/baseline, modelo e esforço exatos; UserPromptSubmit e PreToolUse exigem identidade corrente e esforço do evento, trocas revogam. Sem terminal de modelo, capacidade ou produto liberados. Entradas manuais e quatro fixtures criadas por gerador, sem lançar Claude. Evidências e portões do candidato em orquestracao/homologacoes/sessionstart-20261130T213831Z.
++
++Plano futuro e tetos foram definidos por delegação expressa, sem inventar cotas comerciais ou cobrança. Revisão técnica estática/licenças não equivale a revisão humana do conteúdo de terceiros; externas não ativadas. Solicitação de aprovação R3 registrada, mas revisão/julgamento independentes não foram executados sob proibição de outras IAs; nenhum aceite pessoal do diff exato foi atribuído ao Lucas.
++
++Provas dirigidas:10/10 guardas e lint0; init-only nativo no Claude2.1.326 com HOME/config vazios produziu pendente_telemetria com modelo declarado ausente e revogação no fim, sem inferência. Rastreio mínimo guarda apenas estado/decisão e identificadores, sem conteúdo/prompt/transcript/env. Scripts de terceiros não executados. Revisão dos207 arquivos por hash identificou shell inline npx@latest em shadcn; recusada ativação como recebida. Licenças locais MIT/Apache conferidas; HIG Apple e três recortes Vercel mantêm pendências específicas.
+--- antes/testes/guardas.node.test.mjs
++++ depois/testes/guardas.node.test.mjs
+@@ -1,8 +1,43 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import fs from 'node:fs';
++import path from 'node:path';
+ import { raiz, json, seguro } from '../ferramentas/lib/arquivos.mjs';
+ import { decidir } from '../ferramentas/guardas/politica-hook.mjs';
++import crypto from 'node:crypto';
++import { iniciarSessao, observarStatus, exigirSessao, revogarSessao } from '../ferramentas/guardas/sessao.mjs';
++import { temporario } from './apoio/temporario.mjs';
++
++function identidade(base=raiz){
++  const p={session_id:crypto.randomUUID(),cwd:base,agent_type:'orquestrador',source:'startup',hook_event_name:'SessionStart',permission_mode:'default'};
++  const t={session_id:p.session_id,cwd:base,version:'2.1.326',agent:{name:'orquestrador'},model:{id:'claude-opus-5-5'},effort:{level:'high'}};
++  return {p,t};
++}
++function baseSessao(){const dir=temporario('.cache/identidade-');fs.mkdirSync(path.join(dir,'orquestracao'));fs.writeFileSync(path.join(dir,'orquestracao/baseline-protecao.json'),'{}');return dir;}
++
++test('SessionStart sem model mantém quarentena até telemetria nativa exata, nunca usa modelo esperado como observado',()=>{
++  const base=baseSessao(),{p,t}=identidade(base);
++  assert.equal(iniciarSessao(p,base).estado,'pendente_telemetria');assert.throws(()=>exigirSessao(p,base));
++  const s=observarStatus(t,base,10000);assert.equal(s.modelo,'claude-opus-5-5');assert.equal(s.modeloDeclarado,null);
++  assert.equal(exigirSessao(p,base,{agora:10001}).estado,'validada');
++  assert.throws(()=>exigirSessao({...p,effort:{level:'low'}},base,{ferramenta:true,agora:10001}));
++  assert.throws(()=>exigirSessao(p,base,{ferramenta:true,agora:10001}));
++  assert.throws(()=>exigirSessao(p,base,{agora:16000}));
++  iniciarSessao({...p,source:'resume'},base);assert.throws(()=>exigirSessao(p,base));
++});
++test('modelo/papel/esforço ausentes ou divergentes, projeto extra e fast mode revogam, sem recuperação por status posterior',()=>{
++  const casos=[t=>delete t.model,t=>t.model.id='outro',t=>delete t.effort,t=>t.effort.level='low',t=>delete t.agent,t=>t.agent.name='interface',t=>t.fast_mode=true,t=>t.workspace={project_dir:'C:/fora'},t=>t.workspace={added_dirs:['fora']}];
++  for(const mudar of casos){const base=baseSessao(),{p,t}=identidade(base);iniciarSessao(p,base);const v=structuredClone(t);mudar(v);assert.throws(()=>observarStatus(v,base));assert.throws(()=>observarStatus(t,base));assert.throws(()=>exigirSessao(p,base));}
++});
++test('sessão, baseline, lock e revogação impedem reaproveitamento de identidade',()=>{
++  const base=baseSessao(),{p,t}=identidade(base);iniciarSessao(p,base);observarStatus(t,base);
++  assert.throws(()=>exigirSessao({...p,session_id:crypto.randomUUID()},base));
++  assert.throws(()=>exigirSessao({...p,agent_type:'interface'},base));
++  const lock=path.join(base,`.cache/guardas-claude/${p.session_id}.lock`);fs.mkdirSync(lock);assert.throws(()=>exigirSessao(p,base),/atualização/);fs.rmdirSync(lock);
++  fs.appendFileSync(path.join(base,'orquestracao/baseline-protecao.json'),' ');assert.throws(()=>exigirSessao(p,base));
++  iniciarSessao(p,base);observarStatus(t,base);revogarSessao(p,base);assert.throws(()=>exigirSessao(p,base));assert.throws(()=>observarStatus(t,base));
++  assert.throws(()=>iniciarSessao({...p,model:'outro'},base));assert.throws(()=>iniciarSessao({...p,session_id:'../escape'},base));
++});
+ import { validarPerfil, validarContrato, validarEdicao } from '../ferramentas/agentes/politica.mjs';
+ import { rodar } from '../ferramentas/lib/processos.mjs';
+ 
+@@ -30,12 +65,22 @@
+   assert.throws(()=>decidir({...payload,agent_type:'revisor-claude',tool_name:'Write',tool_input:{file_path:'src/ui/X.tsx'}},raiz));
+ });
+ test('hook real consome stdin e nega com saída 2 sem modificar arquivo',async()=>{
+-  const payload={hook_event_name:'PreToolUse',cwd:raiz,agent_type:'orquestrador',tool_name:'Write',tool_input:{file_path:'dados/canonico/cenario.json',content:'ataque'}};
++  const {p,t}=identidade();iniciarSessao(p);observarStatus(t);
++  const payload={...p,hook_event_name:'PreToolUse',effort:{level:'high'},tool_name:'Write',tool_input:{file_path:'dados/canonico/cenario.json',content:'ataque'}};
+   const original=fs.readFileSync(seguro(raiz,'dados/canonico/cenario.json'));
+   const r=await rodar(process.execPath,['ferramentas/guardas/pre.mjs'],{input:JSON.stringify(payload)});
+   assert.equal(r.codigo,2);assert.match(r.stderr,/bloqueada/);assert.ok(fs.readFileSync(seguro(raiz,'dados/canonico/cenario.json')).equals(original));
++  observarStatus(t);
+   const valido=await rodar(process.execPath,['ferramentas/guardas/pre.mjs'],{input:JSON.stringify({...payload,tool_name:'Read',tool_input:{file_path:'docs/stack-v2.md'}})});
+   assert.equal(valido.codigo,0,valido.stderr);assert.equal(JSON.parse(valido.stdout).hookSpecificOutput.permissionDecision,'allow');
++});
++
++test('prompt e ferramenta reais sem identidade validada falham; erro de início emite parada estruturada',async()=>{
++  const {p,t}=identidade();iniciarSessao(p);
++  for(const hook_event_name of ['UserPromptSubmit','PreToolUse']){const r=await rodar(process.execPath,['ferramentas/guardas/pre.mjs'],{input:JSON.stringify({...p,hook_event_name,tool_name:'Read',tool_input:{file_path:'docs/stack-v2.md'}})});assert.equal(r.codigo,2);}
++  observarStatus(t);
++  const ok=await rodar(process.execPath,['ferramentas/guardas/pre.mjs'],{input:JSON.stringify({...p,hook_event_name:'UserPromptSubmit'})});assert.equal(ok.codigo,0,ok.stderr);
++  const bad=await rodar(process.execPath,['ferramentas/guardas/inicio.mjs'],{input:JSON.stringify({...p,model:'outro'})});assert.equal(bad.codigo,0);assert.equal(JSON.parse(bad.stdout).continue,false);assert.throws(()=>exigirSessao(p));
+ });
+ test('hook inválido/falha/timeout exige onFailure block no contrato do host',async()=>{
+   const settings=json(seguro(raiz,'.claude/settings.json'));

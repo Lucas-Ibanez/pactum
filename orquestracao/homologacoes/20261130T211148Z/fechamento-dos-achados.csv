@@ -1,0 +1,8 @@
+id,estado,evidencia,pendencia
+AUD-001,encerrado_localmente,c1-completo.json; c1-setup.json,Nenhuma local; sujeito à revisão independente do candidato
+AUD-002,encerrado_localmente_refinado,wsl.log; BOOT-homologacao-mxc-26dd5bcd-99bc-4f17-8765-3e5263df1203.json; c1-completo.json,Job controla ciclo de vida; não emite capacidade de produto
+AUD-003,parcial_offline_verde_produto_bloqueado,vinculo-provas-candidato.json; wsl-resumo.json; mxc-resumo.json,"Transportes/papéis/contratos reais, escrita isolada de produto e runner independente ainda não homologados"
+AUD-004,encerrado_localmente,c1-completo.json; c1-setup.json,Vínculo de resultado não substitui revisão/julgamento/aprovação
+AUD-005,parcial_host_init_com_incompatibilidade_confirmada,claude-init-hooks.json; claude-init-exec-form.json; claude-init-guarda-real.json; claude-init-timeout.json,"SessionStart não traz model: guarda rejeita. Identidade verificável, esforço e PreToolUse/error/timeout durante conversa pendentes"
+AUD-006,pendente_Lucas,contrato.json; estado-setup permanece bloqueado,Lucas define orçamento/janelas e aprova plano/contrato antes de produto
+AUD-007,pendente_Lucas_licencas,preservacao.json; inventario-candidato.json,Sete skills externas em preparação; três recortes Vercel ainda sem licença/aprovação documentada

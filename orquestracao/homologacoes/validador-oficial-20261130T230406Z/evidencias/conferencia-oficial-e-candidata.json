@@ -1,0 +1,11 @@
+{
+  "origem": "setup",
+  "validadorOficialHashConfere": true,
+  "copiaDoValidadorIdentica": true,
+  "candidataConfereManifestoAnterior": true,
+  "externasAtivas": [],
+  "scriptsGlobaisModificados": false,
+  "candidataModificada": false,
+  "outrasIAs": 0,
+  "MVP": false
+}

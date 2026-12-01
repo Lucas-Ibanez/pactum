@@ -1,0 +1,36 @@
+{
+  "origem": "setup",
+  "comandos": [
+    "codex login status",
+    "claude auth status",
+    "agy models"
+  ],
+  "chamadasInferencia": 0,
+  "loginIniciado": false,
+  "credenciaisCopiadas": false,
+  "rawStdoutPersistido": false,
+  "codex": {
+    "codigo": 0,
+    "timeout": false,
+    "autenticacao": "ChatGPT"
+  },
+  "claude": {
+    "codigo": 0,
+    "timeout": false,
+    "loggedIn": true,
+    "authMethod": "claude.ai"
+  },
+  "agy": {
+    "codigo": 0,
+    "timeout": false,
+    "catalogoRetornado": true,
+    "modelosDoProjetoEncontrados": [
+      "gemini-4-hydrogen-low",
+      "gemini-4-neon-high",
+      "gemini-4-carbon-high",
+      "gemini-4-argon-high"
+    ],
+    "autenticacaoExigida": false
+  },
+  "limite": "Status oficial e catálogo não comprovam cota, acesso efetivo por inferência, esforço ou isolamento"
+}

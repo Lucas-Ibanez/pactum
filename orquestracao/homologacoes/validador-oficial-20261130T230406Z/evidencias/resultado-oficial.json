@@ -1,0 +1,33 @@
+{
+  "origem": "setup",
+  "comando": "<venv>/Scripts/python.exe -I -B -X utf8 <skill-creator>/scripts/quick_validate.py <copia-fiel>/shadcn-pactum",
+  "codigo": 0,
+  "stdout": "Skill is valid!\n",
+  "stderr": "",
+  "duracaoSegundos": 0.081,
+  "scriptOficialSHA256": "6068513d924ed3559e186dfcdead7439129828dcf402167fd925c06dffbf2806",
+  "scriptOficialAlterado": false,
+  "copiaPreservada": "validador-oficial.py",
+  "inputCandidata": {
+    "FONTES.md": {
+      "sha256": "45a3e3885804440cd4ecccde3aee905896673a42ffd3e0f76d83a21007fde2c4",
+      "bytes": 1690
+    },
+    "LICENSE": {
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "bytes": 1063
+    },
+    "SKILL.md": {
+      "sha256": "0560e096006b2345be68f482f564bb8c771b9534b2fe4204c1d0d505c4086be4",
+      "bytes": 3330
+    },
+    "references/composicao.md": {
+      "sha256": "17b73d65f5b76a3ae755681e28012234bd1cd77f9f08ab77887123579bdfac55",
+      "bytes": 1516
+    }
+  },
+  "candidataAlterada": false,
+  "python": "3.12.7",
+  "pyyaml": "6.0.3",
+  "limite": "Resultado do validador oficial de estrutura/metadados; não é ativação nem teste comportamental por modelo."
+}

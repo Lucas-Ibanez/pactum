@@ -1,0 +1,7 @@
+{
+  "comando": "claude doctor --help",
+  "codigo": 0,
+  "duracaoSegundos": 0.42,
+  "stdoutStderr": "Usage: claude doctor [options]\n\nCheck the health of your Claude Code installation. Reads settings files in the\ncurrent directory without a trust prompt. For a full checkup that can also fix\nissues, run /doctor in a session.\n\nOptions:\n  -h, --help  Display help for command\n",
+  "inferenciasSolicitadas": 0
+}

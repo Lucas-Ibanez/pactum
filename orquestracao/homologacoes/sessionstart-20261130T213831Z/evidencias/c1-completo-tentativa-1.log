@@ -1,0 +1,5 @@
+
+[integridade]
+
+Evidência: orquestracao/execucoes/BOOT-completo-8069682b-5ece-4a16-b843-8b0cbef45277.json; código 95.
+PACTUM_JOB_ERRO: Não foi possível carregar arquivo ou assembly 'file:///<perfil>\AppData\Local\Temp\pactum-job-bFdo0C\controlador.dll' ou uma de suas dependências. Uma política de Controle de Aplicativo bloqueou este arquivo. (Exceção de HRESULT: 0x800711C7)

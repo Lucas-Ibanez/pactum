@@ -1,0 +1,22 @@
+{
+  "python": "3.12.7",
+  "isolated": 1,
+  "dontWriteBytecode": true,
+  "prefix": "<venv-temporaria>",
+  "basePrefix": "<Python3.12-existente>",
+  "userSiteEnabled": false,
+  "yamlVersion": "6.0.3",
+  "yamlFile": "<venv-temporaria>/Lib/site-packages/yaml/__init__.py",
+  "pipFile": "<venv-temporaria>/Lib/site-packages/pip/__init__.py",
+  "pacotes": [
+    {
+      "nome": "pip",
+      "versao": "24.2"
+    },
+    {
+      "nome": "PyYAML",
+      "versao": "6.0.3"
+    }
+  ],
+  "includeSystemSitePackages": false
+}

@@ -1,0 +1,18 @@
+{
+  "origem": "setup",
+  "independente": false,
+  "resultado": "coerente_com_autorizacao_expressa_do_Lucas",
+  "mudancaDeFronteira": "Painel deixa de ser controlado pela política personalizada de capacidades; o host aplica permissões nativas. Marcador de cliente é roteamento, não autenticação.",
+  "verificacoes": [
+    "Todos os hooks configurados e statusLine passam pelo dispatcher.",
+    "Painel não recebe permissionDecision=allow; nenhuma confirmação nativa é substituída.",
+    "Modo de edição acceptEdits, sem perfil orquestrador no agente principal; modelo/esforço preservados.",
+    "Sem baseline/UUID/telemetria/TTL como autorização de tools do painel; subdiretórios do projeto funcionam.",
+    "CLI sem marcador público conserva scripts e política anteriores; adaptadores não foram alterados.",
+    "Regras nativas diretas de segredos e push/tag/deploy/login mantidas; não são sandbox de terminal nem garantia sobre subprocessos arbitrários.",
+    "Instruções de uso e AGENTS reconciliados com a autorização; históricos preservados."
+  ],
+  "revisaoIndependentePendente": true,
+  "confirmacaoPainelPendente": true,
+  "aprovacaoPessoalR3NaoAtribuida": true
+}

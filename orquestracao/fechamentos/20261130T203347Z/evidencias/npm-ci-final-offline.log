@@ -1,0 +1,5 @@
+Comando: Node26/npm11.19 ci --offline, cache/configs exclusivos, workdir candidato-final.
+Código:0 (exec_command sessão41780).
+added 248 packages in 1m
+Aviso de node-domexception e scripts de esbuild/workerd não cobertos por allowScripts mantidos sem alterar política.
+Manifesto/lock conferidos iguais à origem; .cache e dist do candidato ausentes antes de C1.

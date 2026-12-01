@@ -1,0 +1,456 @@
+{
+  "node": "24.21.0",
+  "npm": "11.19.0",
+  "plataforma": "win32",
+  "arquitetura": "x64",
+  "shell": "PowerShell",
+  "nodeAprovado": false,
+  "pacotes": [
+    {
+      "pacote": "typescript",
+      "versao": "7.0.2",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"7.0.2\",\n  \"engines\": {\n    \"node\": \">=16.20.0\"\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1770,
+      "metadata": {
+        "version": "7.0.2",
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      }
+    },
+    {
+      "pacote": "vite",
+      "versao": "8.4.0",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"8.4.0\",\n  \"engines\": {\n    \"node\": \"^20.19.0 || >=22.12.0\"\n  },\n  \"peerDependencies\": {\n    \"tsx\": \"^4.8.1\",\n    \"jiti\": \">=1.21.0\",\n    \"less\": \"^4.0.0\",\n    \"sass\": \"^1.70.0\",\n    \"yaml\": \"^2.4.2\",\n    \"stylus\": \">=0.54.8\",\n    \"terser\": \"^5.16.0\",\n    \"esbuild\": \"^0.27.0 || ^0.28.0\",\n    \"sugarss\": \"^5.0.0\",\n    \"@types/node\": \"^20.19.0 || >=22.12.0\",\n    \"sass-embedded\": \"^1.70.0\",\n    \"@vitejs/devtools\": \"^0.7.1 || ^0.8.0\"\n  },\n  \"peerDependenciesMeta\": {\n    \"tsx\": {\n      \"optional\": true\n    },\n    \"jiti\": {\n      \"optional\": true\n    },\n    \"less\": {\n      \"optional\": true\n    },\n    \"sass\": {\n      \"optional\": true\n    },\n    \"yaml\": {\n      \"optional\": true\n    },\n    \"stylus\": {\n      \"optional\": true\n    },\n    \"terser\": {\n      \"optional\": true\n    },\n    \"esbuild\": {\n      \"optional\": true\n    },\n    \"sugarss\": {\n      \"optional\": true\n    },\n    \"@types/node\": {\n      \"optional\": true\n    },\n    \"sass-embedded\": {\n      \"optional\": true\n    },\n    \"@vitejs/devtools\": {\n      \"optional\": true\n    }\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 3019,
+      "metadata": {
+        "version": "8.4.0",
+        "engines": {
+          "node": "^20.19.0 || >=22.12.0"
+        },
+        "peerDependencies": {
+          "tsx": "^4.8.1",
+          "jiti": ">=1.21.0",
+          "less": "^4.0.0",
+          "sass": "^1.70.0",
+          "yaml": "^2.4.2",
+          "stylus": ">=0.54.8",
+          "terser": "^5.16.0",
+          "esbuild": "^0.27.0 || ^0.28.0",
+          "sugarss": "^5.0.0",
+          "@types/node": "^20.19.0 || >=22.12.0",
+          "sass-embedded": "^1.70.0",
+          "@vitejs/devtools": "^0.7.1 || ^0.8.0"
+        },
+        "peerDependenciesMeta": {
+          "tsx": {
+            "optional": true
+          },
+          "jiti": {
+            "optional": true
+          },
+          "less": {
+            "optional": true
+          },
+          "sass": {
+            "optional": true
+          },
+          "yaml": {
+            "optional": true
+          },
+          "stylus": {
+            "optional": true
+          },
+          "terser": {
+            "optional": true
+          },
+          "esbuild": {
+            "optional": true
+          },
+          "sugarss": {
+            "optional": true
+          },
+          "@types/node": {
+            "optional": true
+          },
+          "sass-embedded": {
+            "optional": true
+          },
+          "@vitejs/devtools": {
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "pacote": "@vitejs/plugin-react",
+      "versao": "6.3.0",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"6.3.0\",\n  \"engines\": {\n    \"node\": \"^20.19.0 || >=22.12.0\"\n  },\n  \"peerDependencies\": {\n    \"vite\": \"^8.0.0\",\n    \"oxc-transform-react\": \">=0.152.0 <0.157.0\",\n    \"@rolldown/plugin-babel\": \"^0.1.7 || ^0.2.0 || ^0.3.0\",\n    \"babel-plugin-react-compiler\": \"^1.0.0\"\n  },\n  \"peerDependenciesMeta\": {\n    \"oxc-transform-react\": {\n      \"optional\": true\n    },\n    \"@rolldown/plugin-babel\": {\n      \"optional\": true\n    },\n    \"babel-plugin-react-compiler\": {\n      \"optional\": true\n    }\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1347,
+      "metadata": {
+        "version": "6.3.0",
+        "engines": {
+          "node": "^20.19.0 || >=22.12.0"
+        },
+        "peerDependencies": {
+          "vite": "^8.0.0",
+          "oxc-transform-react": ">=0.152.0 <0.157.0",
+          "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0 || ^0.3.0",
+          "babel-plugin-react-compiler": "^1.0.0"
+        },
+        "peerDependenciesMeta": {
+          "oxc-transform-react": {
+            "optional": true
+          },
+          "@rolldown/plugin-babel": {
+            "optional": true
+          },
+          "babel-plugin-react-compiler": {
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "pacote": "react",
+      "versao": "19.3.1",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"19.3.1\",\n  \"engines\": {\n    \"node\": \">=0.10.0\"\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1775,
+      "metadata": {
+        "version": "19.3.1",
+        "engines": {
+          "node": ">=0.10.0"
+        }
+      }
+    },
+    {
+      "pacote": "react-dom",
+      "versao": "19.3.1",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"19.3.1\",\n  \"peerDependencies\": {\n    \"react\": \"^19.3.1\"\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1859,
+      "metadata": {
+        "version": "19.3.1",
+        "peerDependencies": {
+          "react": "^19.3.1"
+        }
+      }
+    },
+    {
+      "pacote": "tailwindcss",
+      "versao": "4.3.5",
+      "codigo": 0,
+      "stdout": "\"4.3.5\"\n",
+      "stderr": "",
+      "duracaoMs": 1765,
+      "metadata": "4.3.5"
+    },
+    {
+      "pacote": "@tailwindcss/vite",
+      "versao": "4.3.5",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"4.3.5\",\n  \"peerDependencies\": {\n    \"vite\": \"^5.2.0 || ^6 || ^7 || ^8\"\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1489,
+      "metadata": {
+        "version": "4.3.5",
+        "peerDependencies": {
+          "vite": "^5.2.0 || ^6 || ^7 || ^8"
+        }
+      }
+    },
+    {
+      "pacote": "@base-ui/react",
+      "versao": "1.9.0",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"1.9.0\",\n  \"engines\": {\n    \"node\": \">=14.0.0\"\n  },\n  \"peerDependencies\": {\n    \"react\": \"^17 || ^18 || ^19\",\n    \"date-fns\": \"^4.0.0\",\n    \"react-dom\": \"^17 || ^18 || ^19\",\n    \"@date-fns/tz\": \"^1.2.0\",\n    \"@types/react\": \"^17 || ^18 || ^19\"\n  },\n  \"peerDependenciesMeta\": {\n    \"date-fns\": {\n      \"optional\": true\n    },\n    \"@date-fns/tz\": {\n      \"optional\": true\n    },\n    \"@types/react\": {\n      \"optional\": true\n    }\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1626,
+      "metadata": {
+        "version": "1.9.0",
+        "engines": {
+          "node": ">=14.0.0"
+        },
+        "peerDependencies": {
+          "react": "^17 || ^18 || ^19",
+          "date-fns": "^4.0.0",
+          "react-dom": "^17 || ^18 || ^19",
+          "@date-fns/tz": "^1.2.0",
+          "@types/react": "^17 || ^18 || ^19"
+        },
+        "peerDependenciesMeta": {
+          "date-fns": {
+            "optional": true
+          },
+          "@date-fns/tz": {
+            "optional": true
+          },
+          "@types/react": {
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "pacote": "shadcn",
+      "versao": "4.23.1",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"4.23.1\",\n  \"engines\": {\n    \"node\": \">=20.18.1\"\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1410,
+      "metadata": {
+        "version": "4.23.1",
+        "engines": {
+          "node": ">=20.18.1"
+        }
+      }
+    },
+    {
+      "pacote": "zod",
+      "versao": "4.6.7",
+      "codigo": 0,
+      "stdout": "\"4.6.7\"\n",
+      "stderr": "",
+      "duracaoMs": 1897,
+      "metadata": "4.6.7"
+    },
+    {
+      "pacote": "react-markdown",
+      "versao": "10.1.0",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"10.1.0\",\n  \"peerDependencies\": {\n    \"@types/react\": \">=18\",\n    \"react\": \">=18\"\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1589,
+      "metadata": {
+        "version": "10.1.0",
+        "peerDependencies": {
+          "@types/react": ">=18",
+          "react": ">=18"
+        }
+      }
+    },
+    {
+      "pacote": "remark-gfm",
+      "versao": "4.0.1",
+      "codigo": 0,
+      "stdout": "\"4.0.1\"\n",
+      "stderr": "",
+      "duracaoMs": 1469,
+      "metadata": "4.0.1"
+    },
+    {
+      "pacote": "lucide-react",
+      "versao": "1.84.0",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"1.84.0\",\n  \"peerDependencies\": {\n    \"react\": \"^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0\",\n    \"@types/react\": \"*\"\n  },\n  \"peerDependenciesMeta\": {\n    \"@types/react\": {\n      \"optional\": true\n    }\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1614,
+      "metadata": {
+        "version": "1.84.0",
+        "peerDependencies": {
+          "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+          "@types/react": "*"
+        },
+        "peerDependenciesMeta": {
+          "@types/react": {
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "pacote": "vitest",
+      "versao": "5.1.2",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"5.1.2\",\n  \"engines\": {\n    \"node\": \"^22.12.0 || ^24.0.0 || >=26.0.0\"\n  },\n  \"peerDependencies\": {\n    \"vite\": \"^6.4.0 || ^7.0.0 || ^8.0.0\",\n    \"jsdom\": \"*\",\n    \"happy-dom\": \"*\",\n    \"@vitest/ui\": \"5.1.2\",\n    \"@types/node\": \"^22.0.0 || >=24.0.0\",\n    \"@edge-runtime/vm\": \"*\",\n    \"@opentelemetry/api\": \"^1.9.0\",\n    \"@vitest/coverage-v8\": \"5.1.2\",\n    \"@vitest/browser-preview\": \"5.1.2\",\n    \"@vitest/coverage-istanbul\": \"5.1.2\",\n    \"@vitest/browser-playwright\": \"5.1.2\",\n    \"@vitest/browser-webdriverio\": \"^5.0.0-beta.5 || >=5.0.0\"\n  },\n  \"peerDependenciesMeta\": {\n    \"vite\": {\n      \"optional\": false\n    },\n    \"jsdom\": {\n      \"optional\": true\n    },\n    \"happy-dom\": {\n      \"optional\": true\n    },\n    \"@vitest/ui\": {\n      \"optional\": true\n    },\n    \"@types/node\": {\n      \"optional\": true\n    },\n    \"@edge-runtime/vm\": {\n      \"optional\": true\n    },\n    \"@opentelemetry/api\": {\n      \"optional\": true\n    },\n    \"@vitest/coverage-v8\": {\n      \"optional\": true\n    },\n    \"@vitest/browser-preview\": {\n      \"optional\": true\n    },\n    \"@vitest/coverage-istanbul\": {\n      \"optional\": true\n    },\n    \"@vitest/browser-playwright\": {\n      \"optional\": true\n    },\n    \"@vitest/browser-webdriverio\": {\n      \"optional\": true\n    }\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1624,
+      "metadata": {
+        "version": "5.1.2",
+        "engines": {
+          "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+        },
+        "peerDependencies": {
+          "vite": "^6.4.0 || ^7.0.0 || ^8.0.0",
+          "jsdom": "*",
+          "happy-dom": "*",
+          "@vitest/ui": "5.1.2",
+          "@types/node": "^22.0.0 || >=24.0.0",
+          "@edge-runtime/vm": "*",
+          "@opentelemetry/api": "^1.9.0",
+          "@vitest/coverage-v8": "5.1.2",
+          "@vitest/browser-preview": "5.1.2",
+          "@vitest/coverage-istanbul": "5.1.2",
+          "@vitest/browser-playwright": "5.1.2",
+          "@vitest/browser-webdriverio": "^5.0.0-beta.5 || >=5.0.0"
+        },
+        "peerDependenciesMeta": {
+          "vite": {
+            "optional": false
+          },
+          "jsdom": {
+            "optional": true
+          },
+          "happy-dom": {
+            "optional": true
+          },
+          "@vitest/ui": {
+            "optional": true
+          },
+          "@types/node": {
+            "optional": true
+          },
+          "@edge-runtime/vm": {
+            "optional": true
+          },
+          "@opentelemetry/api": {
+            "optional": true
+          },
+          "@vitest/coverage-v8": {
+            "optional": true
+          },
+          "@vitest/browser-preview": {
+            "optional": true
+          },
+          "@vitest/coverage-istanbul": {
+            "optional": true
+          },
+          "@vitest/browser-playwright": {
+            "optional": true
+          },
+          "@vitest/browser-webdriverio": {
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "pacote": "@playwright/test",
+      "versao": "1.65.1",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"1.65.1\",\n  \"engines\": {\n    \"node\": \">=20\"\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 2140,
+      "metadata": {
+        "version": "1.65.1",
+        "engines": {
+          "node": ">=20"
+        }
+      }
+    },
+    {
+      "pacote": "@axe-core/playwright",
+      "versao": "4.14.1",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"4.14.1\",\n  \"engines\": {\n    \"node\": \">=22.12.0\"\n  },\n  \"peerDependencies\": {\n    \"playwright-core\": \">= 1.0.0\"\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1832,
+      "metadata": {
+        "version": "4.14.1",
+        "engines": {
+          "node": ">=22.12.0"
+        },
+        "peerDependencies": {
+          "playwright-core": ">= 1.0.0"
+        }
+      }
+    },
+    {
+      "pacote": "oxlint",
+      "versao": "1.95.0",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"1.95.0\",\n  \"engines\": {\n    \"node\": \"^20.19.0 || >=22.12.0\"\n  },\n  \"peerDependencies\": {\n    \"vite-plus\": \"*\",\n    \"oxlint-tsgolint\": \">=7.0.2008\"\n  },\n  \"peerDependenciesMeta\": {\n    \"vite-plus\": {\n      \"optional\": true\n    },\n    \"oxlint-tsgolint\": {\n      \"optional\": true\n    }\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 1735,
+      "metadata": {
+        "version": "1.95.0",
+        "engines": {
+          "node": "^20.19.0 || >=22.12.0"
+        },
+        "peerDependencies": {
+          "vite-plus": "*",
+          "oxlint-tsgolint": ">=7.0.2008"
+        },
+        "peerDependenciesMeta": {
+          "vite-plus": {
+            "optional": true
+          },
+          "oxlint-tsgolint": {
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "pacote": "wrangler",
+      "versao": "4.169.1",
+      "codigo": 0,
+      "stdout": "{\n  \"version\": \"4.169.1\",\n  \"engines\": {\n    \"node\": \">=22.12.0\"\n  },\n  \"peerDependencies\": {\n    \"@cloudflare/workers-types\": \"^5.20261127.1\"\n  },\n  \"peerDependenciesMeta\": {\n    \"@cloudflare/workers-types\": {\n      \"optional\": true\n    }\n  }\n}\n",
+      "stderr": "",
+      "duracaoMs": 2245,
+      "metadata": {
+        "version": "4.169.1",
+        "engines": {
+          "node": ">=22.12.0"
+        },
+        "peerDependencies": {
+          "@cloudflare/workers-types": "^5.20261127.1"
+        },
+        "peerDependenciesMeta": {
+          "@cloudflare/workers-types": {
+            "optional": true
+          }
+        }
+      }
+    }
+  ],
+  "tipos": {
+    "@types/react": {
+      "codigo": 0,
+      "stdout": "[\n  {\n    \"version\": \"19.0.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.1\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.2\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.3\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.4\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.5\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.6\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.7\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.8\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.9\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.10\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.11\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.12\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.13\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.14\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.1\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.2\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.3\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.4\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.5\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.6\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.7\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.8\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.9\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.10\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.11\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.12\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.13\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.14\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.15\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.16\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.1.17\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.1\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.2\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.3\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.4\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.5\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.6\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.7\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.8\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.9\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.10\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.11\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.12\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.13\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.14\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.15\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.16\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.17\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.2.18\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.3.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.3.1\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.3.2\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.3.3\",\n    \"peerDependencies\": {}\n  }\n]\n",
+      "stderr": "",
+      "duracaoMs": 527
+    },
+    "@types/react-dom": {
+      "codigo": 0,
+      "stdout": "[\n  {\n    \"version\": \"19.0.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.1\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"19.0.2\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.0.3\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.0.4\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.0.5\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.0.6\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.0\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.1\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.2\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.3\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.4\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.5\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.6\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.7\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.8\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.9\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.10\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.1.11\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.0.0\"\n    }\n  },\n  {\n    \"version\": \"19.2.0\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.2.0\"\n    }\n  },\n  {\n    \"version\": \"19.2.1\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.2.0\"\n    }\n  },\n  {\n    \"version\": \"19.2.2\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.2.0\"\n    }\n  },\n  {\n    \"version\": \"19.2.3\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.2.0\"\n    }\n  },\n  {\n    \"version\": \"19.2.4\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.2.0\"\n    }\n  },\n  {\n    \"version\": \"19.2.5\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.2.0\"\n    }\n  },\n  {\n    \"version\": \"19.2.6\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.2.0\"\n    }\n  },\n  {\n    \"version\": \"19.2.7\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.2.0\"\n    }\n  },\n  {\n    \"version\": \"19.3.0\",\n    \"peerDependencies\": {\n      \"@types/react\": \"^19.3.0\"\n    }\n  }\n]\n",
+      "stderr": "",
+      "duracaoMs": 494
+    },
+    "@types/node": {
+      "codigo": 0,
+      "stdout": "[\n  {\n    \"version\": \"26.0.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.0.1\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.1.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.1.1\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.1.2\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.2.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.3.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.4.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.4.1\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.5.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.5.1\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.0\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.1\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.2\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.3\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.4\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.5\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.6\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.7\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.8\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.9\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.10\",\n    \"peerDependencies\": {}\n  },\n  {\n    \"version\": \"26.6.11\",\n    \"peerDependencies\": {}\n  }\n]\n",
+      "stderr": "",
+      "duracaoMs": 678
+    }
+  },
+  "clis": {
+    "claude": {
+      "codigo": 0,
+      "stdout": "2.1.326 (Claude Code)\n",
+      "stderr": "",
+      "duracaoMs": 391
+    },
+    "codex": {
+      "codigo": 0,
+      "stdout": "codex-cli 0.171.0-alpha.13.2\n",
+      "stderr": "",
+      "duracaoMs": 96
+    },
+    "agy": {
+      "codigo": null,
+      "stdout": "",
+      "stderr": "ENOENT",
+      "duracaoMs": 3
+    }
+  }
+}

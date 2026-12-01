@@ -1,0 +1,35 @@
+{
+  "status": "aprovado_por_delegacao_com_portoes_precedentes",
+  "responsavelDecisao": "Codex por solicitação expressa do Lucas",
+  "referencia": "Mensagem do Lucas nesta sessão: defina as cotas/janelas, aprove o plano futuro, revise skills/licenças e aprove o diff R3.",
+  "alcance": "planejamento e homologação manual; não autoriza implementação ou integração",
+  "etapas": [
+    {
+      "id": "H-21H",
+      "acao": "quatro casos em fixtures: normal, hook ausente, erro, timeout",
+      "janela": "2026-11-30 21:00–21:45 America/Sao_Paulo",
+      "criterio": "identidade/decisões nativas e sentinelas conferidas; ausência de ferramenta real ou evidência = inconclusivo"
+    },
+    {
+      "id": "R-SETUP",
+      "acao": "revisão/julgamento independentes e aprovação R3 do candidato exato",
+      "condicao": "autorização para outras IAs e capacidades efetivas; não executado nesta sessão"
+    },
+    {
+      "id": "T-001",
+      "acao": "conferir contratos/tipos somente após portões anteriores",
+      "estado": "sequência aprovada; contrato de execução não ativado"
+    },
+    {
+      "id": "ORACULO",
+      "acao": "oráculo independente em vermelho documentado antes de domínio",
+      "estado": "futuro condicionado"
+    },
+    {
+      "id": "MVP",
+      "acao": "implementação futura por contratos → portão → revisão → julgamento → aprovação R3 → integração pelo Lucas",
+      "estado": "nao_iniciado"
+    }
+  ],
+  "produtoLiberado": false
+}

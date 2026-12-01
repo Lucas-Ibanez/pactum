@@ -1,0 +1,25 @@
+{
+  "origem": "setup",
+  "candidato": "ce60f4cc13326b617f8ebfa37f12c1fd29d3545a6d9f4e6374a5206025e90255",
+  "fonteEstavel": true,
+  "copiaIgualExcetoLogsGerados": true,
+  "alteracoes": [
+    ".claude/settings.json",
+    "AGENTS.md",
+    "ferramentas/agentes/verificar.mjs",
+    "orquestracao/ROTEIRO-21H.md",
+    "orquestracao/baseline-protecao.json",
+    "orquestracao/estado-setup.json",
+    "processo/registro-ia.md",
+    "testes/guardas.node.test.mjs",
+    "ferramentas/guardas/entrada.mjs"
+  ],
+  "historicosOriginaisDadosMarcaStackModelosSkillsPreservados": true,
+  "baselineIntegra": true,
+  "commit": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
+  "staged": [],
+  "chamadasModelo": 0,
+  "externasAtivadas": 0,
+  "MVP": false,
+  "limite": "Configurações de acesso e instruções foram alteradas por autorização expressa; fontes do produto não foram desenvolvidas."
+}

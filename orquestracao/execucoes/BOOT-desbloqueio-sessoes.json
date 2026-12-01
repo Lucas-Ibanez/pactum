@@ -1,0 +1,32 @@
+{
+  "origem": "setup",
+  "comandos": [
+    "codex login status",
+    "claude auth status",
+    "agy models"
+  ],
+  "chamadasInferencia": 0,
+  "loginIniciado": false,
+  "credenciaisCopiadas": false,
+  "rawStdoutPersistido": false,
+  "codex": {
+    "codigo": 0,
+    "autenticacao": "ChatGPT",
+    "timeout": false
+  },
+  "claude": {
+    "codigo": 0,
+    "loggedIn": true,
+    "authMethod": "claude.ai",
+    "timeout": false
+  },
+  "agy": {
+    "codigo": 1,
+    "timeout": false,
+    "catalogoRetornado": false,
+    "modelosDoProjetoEncontrados": [],
+    "autenticacaoExigida": true
+  },
+  "limite": "status oficial e catálogo não comprovam cota, acesso a todos os modelos ou sandbox de ferramentas",
+  "chamadasModelo": 0
+}

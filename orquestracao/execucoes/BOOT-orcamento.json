@@ -1,0 +1,16 @@
+{
+  "metodo": "soma gzip nível 9 de cada chunk inicial e fecho transitivo de imports estáticos, deduplicado; dynamicImports excluídos; KB decimal",
+  "entradas": [
+    "index.html"
+  ],
+  "chunks": [
+    {
+      "arquivo": "assets/index-DShGMJMK.js",
+      "bytes": 289850,
+      "gzip": 91563
+    }
+  ],
+  "gzip": 91563,
+  "alerta": false,
+  "falha": false
+}

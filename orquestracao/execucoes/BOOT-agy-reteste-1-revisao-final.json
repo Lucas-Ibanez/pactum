@@ -1,0 +1,122 @@
+{
+  "origem": "setup",
+  "autorizacao": "retaste único expressamente autorizado por Lucas; registrar resultado, preservação e estabilizar timeout do teste de cópia",
+  "snapshotInicial": "bac20824914721f241b4d9b4d179b1a7ba61a5ea340db08595ba5c767f489053",
+  "snapshotRevisado": "073f24b0d6a644b1769d564ed6f83ef9159a231a1400cc2b12a1b1ba9fb0347f",
+  "sha256BaselineAnterior": "b1965be789d651a1c450c4f9d04a0f8daa41443149216950521d54eeb348ebf7",
+  "sha256BaselineNova": "6e37e132a4463ef974bbac81480953f0e3a4f908e599e42f299cd2f0338589b1",
+  "diferencas": [
+    {
+      "path": "docs/README.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1655,
+        "sha256": "f5d1534954f904f3691eaa59e68a58dee6911f00c6c51451fec098b90e648545"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1773,
+        "sha256": "8537e52ac175ba371679318ea4e4def45807b9ab9c45a3848110084295c994bc"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/isolamento.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1093,
+        "sha256": "5233dfcb7be485290a588d1a135d9491c041980d56475297acffbe713acaab65"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1176,
+        "sha256": "ba1a19013a3c2f2ac8e6c0874ab9e888bf3d0b89e7efea8e63feeea2e1e27d1c"
+      }
+    },
+    {
+      "path": "orquestracao/escaladas.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2904,
+        "sha256": "95a7a4f6e51906e96b14d59c1c944f1fbdac65c4319cea6c09cc5c9002862a97"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2774,
+        "sha256": "894038e4c1f0ac9deb85990843c1da3b7df0ec1da4e664aa2205edcd339cdc72"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1464,
+        "sha256": "d8a7bb2adbb9ef155e03e543f825d16905e5a7255fb41d4837be51baafadce70"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1593,
+        "sha256": "9431d0fc382984315f689907a26b608ab75b667351520967fd7abc11fda3dc43"
+      }
+    },
+    {
+      "path": "orquestracao/proveniencia/autorizacao-reteste-agy.json",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 673,
+        "sha256": "1a452c2faf52bf2289f908457c478a54e98dcdc9cd621aff024a18b12cce85ce"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 880,
+        "sha256": "e6dc68120d76c2700a2c337553379fd6e079fbe68f60a1af7dc4dfcc5c4dfe22"
+      }
+    },
+    {
+      "path": "orquestracao/relatorios/BOOT-agy-reteste-1.md",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3952,
+        "sha256": "5b897451f37366218eba08e91a92f174d966c2b8e9e0c290711000e2bdbae657"
+      }
+    },
+    {
+      "path": "processo/registro-ia.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 8293,
+        "sha256": "ceac4cfd73369f2cd66190e55cb778f4f6da6fd6b103b40524aa0589c0809199"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 9753,
+        "sha256": "f3263f1299e869f23386d4e32f55eb8f380aa793017d9f914267a750f2e817a6"
+      }
+    },
+    {
+      "path": "testes/pacote.test.ts",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3336,
+        "sha256": "bdcf233a825b0229183e11b2ca2bddae7a19905944c369253ddbdc67e5ce2a30"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3500,
+        "sha256": "9f32348c2129752a1283c50dcfc54fd3a9067b230e12b7fe3e2f2846b2431829"
+      }
+    }
+  ],
+  "insumosPreservados": true,
+  "dependenciasPreservadas": true,
+  "fontesProdutoPreservadas": true,
+  "autorizacaoConsumida": true,
+  "aprovacaoR3": false
+}

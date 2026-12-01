@@ -1,0 +1,8 @@
+{
+  "candidatoSHA256": "c15e5fcdbb9e3347291f50d155bbb82cfa636634e76eef530971703e20406219",
+  "comando": "Node26 ferramentas/pipeline.mjs setup",
+  "codigo": 0,
+  "duracaoSegundos": 49.5,
+  "instalacao": "npm ci limpo codigo0, 248 pacotes, lock original",
+  "cacheNoInicio": "reutilizacao intencional para idempotencia"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "BOOT-validador-oficial-20261130T230406Z",
+  "origem": "setup",
+  "autorizacao": "Mensagem atual do Lucas: validar candidata com validador oficial em ambiente temporário isolado, sem stack/global/ativação/outras IAs/MVP; preservar evidências",
+  "escritaExata": [
+    "processo/registro-ia.md"
+  ],
+  "artefatos": "orquestracao/homologacoes/validador-oficial-20261130T230406Z/",
+  "risco": "R1",
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "plano": "Snapshot → venv temporária sem site global → PyYAML6.0.3 wheel oficial por SHA256 → instalar offline dentro da venv → executar validador oficial inalterado em cópia fiel da candidata → conferir preservação e registrar C1/evidências.",
+  "C1": "npm run portao em cópia limpa, código0",
+  "ativarExternas": false,
+  "outrasIAs": 0,
+  "MVP": false
+}

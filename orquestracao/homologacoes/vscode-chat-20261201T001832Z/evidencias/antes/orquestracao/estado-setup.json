@@ -1,0 +1,80 @@
+{
+  "setupLocal": "validado_Node26_com_integracoes_autenticadas_pendentes",
+  "homologacaoRuntime": "validada_Node_26.13.1_npm_11.19.0_setup_codigo_0",
+  "evidencias": "orquestracao/execucoes/BOOT-setup-ultimo.json",
+  "integracoesOnline": {
+    "claude": "smoke_interativo_pendente",
+    "codex": "uma_tentativa_real_codigo_0_canario_nao_confirmado_nao_homologado",
+    "agy": "BOOT_leitura_autenticado_comprovado_Hydrogen_reteste_1_consumido"
+  },
+  "isolamento": {
+    "processosLinux": "18_provas_WSL_mais_recusa_preventiva_de_aliases",
+    "processosWindows": "MXC_somente_leitura_17_provas_incluindo_3_preflights",
+    "agyBootLeitura": "negacao_nativa_MCP_WSL_sete_provas_e_canario_conferidos_na_mesma_sessao",
+    "contexto": "hardlinks_junctions_streams_NTFS_recusados_copia_so_stream_principal",
+    "transporteCodexAgyWindows": "agy_BOOT_leitura_comprovado_demais_escopos_nao_homologados_para_produto",
+    "credenciaisMontadas": false
+  },
+  "autenticacaoCli": {
+    "codex": "ChatGPT_confirmado_por_login_status_sem_env_API",
+    "claude": "claude.ai_confirmado_por_auth_status",
+    "agy": "login_confirmado_catalogo_retornou_os_quatro_Gemini_do_projeto"
+  },
+  "relatorioAtual": "orquestracao/homologacoes/sessionstart-20261130T213831Z/relatorio.md",
+  "retesteAgy": "autorizado_expressamente_consumido_uma_vez_aprovado_sem_nova_repeticao",
+  "smokeCodexAdicional": "adiado_por_decisao_explicita_do_Lucas",
+  "aceitacaoProduto": "nao_implementada",
+  "terminalModeloHabilitado": false,
+  "sessoesAutorizadas": {},
+  "planoDiarioAprovado": false,
+  "revisaoIndependenteSetup": "nao_executada",
+  "aprovacaoR3Lucas": "pendente_revisao_julgamento_e_diff_exato",
+  "publicacao": "inativa",
+  "fechamentoLocal": {
+    "contrato": "orquestracao/fechamentos/20261130T203347Z/contrato.json",
+    "autorizacao": "mensagem atual do Lucas: correções locais, sem MVP e sem outras IAs",
+    "correcoesAplicadas": [
+      "fixtures independentes de cache",
+      "Job Object Windows antes do código alvo",
+      "resultado/artefatos vinculados à execução",
+      "preview Playwright pela API Vite",
+      "launcher npm com hash por .NET"
+    ],
+    "validacao": "consultar evidências do candidato em orquestracao/fechamentos/20261130T203347Z/evidencias/; sem inferir aprovação de produto",
+    "integracoesOnline": "não exercitadas nesta etapa",
+    "limiteClaude": "Lucas informou limite semanal até 21h de hoje; não consultado por inferência",
+    "chamadasOutrasIAs": 0,
+    "produtoLiberado": false
+  },
+  "homologacaoLocalSemModelos": {
+    "contrato": "orquestracao/homologacoes/20261130T211148Z/contrato.json",
+    "origem": "setup",
+    "provasWsl": {
+      "passaram": 18,
+      "total": 18
+    },
+    "provasMxc": {
+      "passaram": 17,
+      "total": 17,
+      "preflights": 3
+    },
+    "chamadasModelo": 0,
+    "claudeNative": "init-only: Setup/SessionStart reais, papel observado, modelo ausente no payload; PreToolUse pendente",
+    "c1": "consultar evidencias/c1-resumo.json do mesmo candidato",
+    "revisaoIndependente": "nao_executada",
+    "aprovacaoR3Lucas": "pendente",
+    "produtoLiberado": false
+  },
+  "planoFuturo": {
+    "estado": "aprovado_por_delegacao_com_portoes_precedentes",
+    "referencia": "orquestracao/homologacoes/sessionstart-20261130T213831Z/plano-futuro.json",
+    "cotas": "orquestracao/homologacoes/sessionstart-20261130T213831Z/cotas-janelas.json",
+    "execucaoProdutoAutorizada": false
+  },
+  "sessionStart": {
+    "estado": "corrigida_localmente_homologacao_interativa_pendente",
+    "mecanismo": "quarentena ate statusLine nativa com modelo/esforco; UserPromptSubmit e PreToolUse obrigatorios",
+    "produtoLiberado": false,
+    "homologacaoInterativa": "roteiro21h_pendente"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "BOOT-roteiro21h-20261130T231248Z",
+  "origem": "setup",
+  "autorizacao": "Mensagem atual do Lucas: atualizar roteiro21h com validações concluídas e responsáveis; preservar evidências, zero externas/outras IAs/MVP",
+  "risco": "R1",
+  "ciclos": 1,
+  "replanejamentos": 0,
+  "escritaExata": [
+    "orquestracao/ROTEIRO-21H.md",
+    "processo/registro-ia.md"
+  ],
+  "novosArtefatos": "orquestracao/homologacoes/roteiro-21h-20261130T231248Z/",
+  "plano": "Conferir evidências e quatro fixtures sem iniciar CLI → revisão versionada do roteiro e entrada canônica → validar links/comandos por parse → C1 em cópia limpa → hashes e relatório",
+  "C1": "npm run portao, código0",
+  "externasAtivadas": false,
+  "outrasIAs": 0,
+  "MVP": false,
+  "correcaoEditorial": "Precisar que nenhuma CLI de IA foi iniciada; ferramentas locais de validação foram executadas normalmente."
+}

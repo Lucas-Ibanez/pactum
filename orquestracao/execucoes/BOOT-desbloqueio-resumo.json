@@ -1,0 +1,23 @@
+{
+  "resultado": "Node26_e_agy_resolvidos_localmente_isolamento_autenticado_parcial",
+  "runtime": {
+    "node": "26.13.1",
+    "npm": "11.19.0",
+    "setupCodigo": 0,
+    "portaoCodigo": 0
+  },
+  "isolamento": {
+    "backend": "WSL2 kali-linux + Bubblewrap existente + Node 26.13.1 local",
+    "provas": 18,
+    "codigo": 0,
+    "executoresAutenticados": "bloqueados_transporte_pendente"
+  },
+  "autenticacao": {
+    "codex": "ChatGPT",
+    "claude": "claude.ai",
+    "agy": "login_interativo_pendente"
+  },
+  "chamadasModelo": 0,
+  "aceitacaoProduto": "nao_implementada",
+  "publicacao": "inativa"
+}

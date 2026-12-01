@@ -1,0 +1,136 @@
+{
+  "motivo": "entrega do runner em Node conforme requisito original; helper Python criado nesta continuação substituído; preparação local idempotente",
+  "sha256Anterior": "c627c6260b3d573d5b04fa830c54b580604b5c1404f0c0fa35603a3d13fa8758",
+  "sha256Nova": "3beb727e515aea02b6a0adbb544b9431ca3b758b9e7603698a717b87155eb6a1",
+  "diferencas": [
+    {
+      "path": "docs/desbloqueio-setup.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 7316,
+        "sha256": "e35788a8e8ecc561cd79275dea6d6b9c1e994c028764bdc8f9bbdca9c0269a7e"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7951,
+        "sha256": "67536c94be348fa6fe002ba7f0d17f526d288a8b93c40811dd007e763c59e089"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/wsl_isolado.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2270,
+        "sha256": "fe07f9636270fd16912542f0e364ca1086f3ef01b019fe31a14587f06ddc5b15"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2729,
+        "sha256": "6a4ad728e9d230a1679bfe4af46cb78ffffa00d18f3e71473b6f3057bf232a44"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/wsl_runner.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2907,
+        "sha256": "e527c16011e438b0a6719c6e8ce5583827d9116d21ceb81ef710e74c80e53269"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/wsl_runner.py",
+      "tipo": "excluido",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3229,
+        "sha256": "e80daa9f5153f57200fb615a21129f3e6002356cc464b128afb67848384dc005"
+      }
+    },
+    {
+      "path": "ferramentas/setup/baixar_ferramentas.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3617,
+        "sha256": "5ba9272389cc20ee64a5c90d6af39984b7a9d3af20a8287e3d820cbc64488993"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3815,
+        "sha256": "71d4b0097fceb1cddbdbe09a472f28cbd9ad026d8276805307ab0807739dc91f"
+      }
+    },
+    {
+      "path": "ferramentas/setup/baixar_node_linux.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2737,
+        "sha256": "8b666d498a6272cf169d3dc1110f4906125df82288a41ac85e54edd8199618d7"
+      }
+    },
+    {
+      "path": "ferramentas/setup/preparar.ps1",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2515,
+        "sha256": "c376fd9d9bf7082081a5d594e62f968aee650e681b08113b84110f5d3e387b79"
+      }
+    },
+    {
+      "path": "ferramentas/setup/registrar_ferramentas_locais.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1044,
+        "sha256": "ea262f60526901432c3ac907d55eecad0f288855db8d61fa3bcb712154d8c41e"
+      }
+    },
+    {
+      "path": "ferramentas/setup/sondar_wsl.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1038,
+        "sha256": "9b40879963533a3370bebab526762b6407d3e22e4ba6de2f739c85dbca6d0cb6"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 994,
+        "sha256": "d9b2734a191a78273a61e39ab4494038ebac6c20450eeae8335e90976aefa24e"
+      }
+    },
+    {
+      "path": "ferramentas/setup/testar_isolamento_real.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4846,
+        "sha256": "8f70f913816d4764927bc42855a10012809d5c93b2d9c957dc37245f3f34fd91"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5016,
+        "sha256": "f1d5788c2001c149c7b2181264ad4eb7eef31e40cd32e31c594c213f453f737c"
+      }
+    },
+    {
+      "path": "orquestracao/proveniencia/ferramentas-locais.json",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 986,
+        "sha256": "f245f753d39428198dbf40a753c19805f1f84af2db820fcb796ca212d0ae6d80"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1492,
+        "sha256": "e3d01f9d0c2abfaa7ed11a140640219a6fccde4fe92eadbd4797e006200fbadf"
+      }
+    }
+  ]
+}

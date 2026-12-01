@@ -1,0 +1,7 @@
+{
+  "comando": "WSL kali-linux + bwrap --unshare-all; Python de diagnóstico",
+  "codigo": 0,
+  "erro": null,
+  "stdout": "1000\n['tmp', 'dev', 'proc', 'lib64', 'lib', 'bin', 'usr']\n",
+  "stderr": ""
+}

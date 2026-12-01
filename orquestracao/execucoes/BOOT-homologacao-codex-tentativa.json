@@ -1,0 +1,13 @@
+{
+  "origem": "setup",
+  "tarefa": "BOOT-homologacao-codex",
+  "runId": "BOOT-homologacao-codex-0afc4060-b57b-43e8-8088-bbd701b5fd8a",
+  "candidato": "52aba7a2804f243d5ef08eaa6ec99083f22b521070d490634ef6d6de2cd1960e",
+  "original": "4ff47d542618c6890de12aeeca6438f0801a3526602c878bce6bcb55e3174cbc",
+  "provaMxc": "0afc4060-b57b-43e8-8088-bbd701b5fd8a",
+  "modeloPedido": "gpt-6.1-sol",
+  "esforcoPedido": "high",
+  "credenciaisMontadas": false,
+  "status": "tentativa_iniciada",
+  "limite": "Somente integração em leitura de canário; não homologa produto, outros modelos ou papéis com edição"
+}

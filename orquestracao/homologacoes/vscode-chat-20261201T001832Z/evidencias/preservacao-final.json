@@ -1,0 +1,23 @@
+{
+  "candidato": "3a8bf8998d29e1f182c0a2921c4f00f47ba295c967b2e205a7a3f66824e2aa9a",
+  "fonteIgualAoCongelamento": true,
+  "copiaTestadaIgualNasEntradasExcetoLogsDeExecucao": true,
+  "alteracoes": [
+    ".claude/settings.json",
+    "ferramentas/agentes/verificar.mjs",
+    "ferramentas/guardas/inicio.mjs",
+    "ferramentas/guardas/pre.mjs",
+    "ferramentas/guardas/sessao.mjs",
+    "ferramentas/guardas/status.mjs",
+    "orquestracao/ROTEIRO-21H.md",
+    "orquestracao/baseline-protecao.json",
+    "orquestracao/estado-setup.json",
+    "processo/registro-ia.md",
+    "testes/guardas.node.test.mjs"
+  ],
+  "historicosOriginaisDadosMarcaStackModelosSkillsPreservados": true,
+  "baselineIntegra": true,
+  "chamadasModelo": 0,
+  "externasAtivadas": 0,
+  "MVP": false
+}

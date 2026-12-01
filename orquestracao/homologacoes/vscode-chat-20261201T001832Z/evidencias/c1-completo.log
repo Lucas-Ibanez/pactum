@@ -1,0 +1,192 @@
+
+[integridade]
+{
+  "schema": 1,
+  "fontes": {
+    "mvp": {
+      "raiz": "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3",
+      "duplicatas": [],
+      "hashArvore": "3690d2633311b95310f7e06c8b428fb9d935298e2d52647c8cc6c192b721837a",
+      "versao": "3.0",
+      "arquivos": 68,
+      "entradas": 67,
+      "manifesto": "04_conferencia_e_rastreabilidade/manifesto_sha256.json",
+      "sha256": "dd203959a0f0fc2a9ea52244b4e10ecc2edc7226515997e9fbb468c7185ed957",
+      "extras": []
+    },
+    "branding": {
+      "raiz": "pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1",
+      "duplicatas": [],
+      "hashArvore": "456e44b23648ca85bd8647011075b06cbd2a8faab772fcd89752dedc6f0e91c6",
+      "versao": "1.1.0",
+      "arquivos": 93,
+      "entradas": 92,
+      "manifesto": "MANIFEST.json",
+      "sha256": "a7e90cd93bd9205d0267afc7eb3df7ca1b2bcc943919b83d49ba691eba5afa9a",
+      "extras": []
+    }
+  },
+  "versoes": {
+    "pacote": "3.0",
+    "cenario": "2.0",
+    "roteiro": "2.1",
+    "branding": "1.1.0"
+  },
+  "anexos": [
+    {
+      "id": "arquitetura-agentica-v3",
+      "destino": "docs/arquitetura-agentica-v3.md",
+      "sha256": "ff9dee0ba6836dab5d0758b65dd9ac58bc61e5080b114a692444ef2c3ae266c5"
+    },
+    {
+      "id": "stack-v2",
+      "destino": "docs/stack-v2.md",
+      "sha256": "a185e67895bb808c99c4e535d965b03dd2425d0a1999a86f32e0691ddcdca155"
+    },
+    {
+      "id": "guia-pacote-mvp-v3",
+      "destino": "docs/guias/guia-pacote-mvp-v3.md",
+      "sha256": "9cc9fd4c5703a112fc159d62a8bed0717514d443fbc51e13dfe8dd5b72a354a5"
+    },
+    {
+      "id": "guia-branding-v1.1",
+      "destino": "docs/guias/guia-branding-v1.1.md",
+      "sha256": "1d594c461fce3f94212fe1b7cd02f8b3c37421526205cc4e5b737328f38d1e53"
+    }
+  ]
+}
+
+
+[skills]
+11 skills próprias conferidas; externas não ativadas.
+
+[agentes]
+{
+  "papeis": 11,
+  "nativos": 4,
+  "externos": 7,
+  "status": "validado_offline",
+  "online": "nao_executado",
+  "observacao": "Sintaxe/campos conforme docs e CLI local. Carregamento de contexto, login, modelos, esforço e hooks no host real pendentes; não consome assinatura."
+}
+
+
+[tokens]
+Tokens, ponte Tailwind e seis assets públicos conferidos.
+
+[dados]
+Pacote HZ-2031-01 validado: 16 eventos, 16 referências de estado, 23 documentos; hash 7dd2cc84f2c192c57211e4340f9735308b27a2ce0609a8b5d0c44751405660c1
+
+[typecheck]
+
+[lint]
+e2e/bootstrap.spec.ts:3:39: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.
+
+[test]
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  21:26:09
+   Duration  1.99s (tests 92%, import 4%, transform 4%)
+
+
+[varredura]
+Varredura de consumo, imports, dependências, nomes públicos e testes: OK. Limite: análise estática, não detector infalível de segredos.
+
+[vite]
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 2587 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/.vite/manifest.json                     0.49 kB │ gzip:  0.22 kB
+dist/index.html                              0.51 kB │ gzip:  0.35 kB
+dist/assets/index-C8Tw8zMk.css              32.20 kB │ gzip:  7.54 kB
+dist/assets/DocumentoAbertura-CrZdWCwO.js  167.67 kB │ gzip: 50.97 kB
+dist/assets/index-DShGMJMK.js              289.85 kB │ gzip: 92.75 kB
+
+✓ built in 707ms
+
+[orcamento]
+JS inicial: 91563 bytes gzip
+
+[marca]
+Tokens, ponte Tailwind e seis assets públicos conferidos.
+
+[e2e]
+
+Running 6 tests using 3 workers
+
+  ok 1 [chromium-1440] › e2e\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (4.1s)
+  ok 3 [chromium-390] › e2e\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (4.1s)
+  ok 2 [chromium-1280] › e2e\bootstrap.spec.ts:9:1 › shell, identidade local e detalhe acessível por teclado (4.1s)
+  ok 5 [chromium-390] › e2e\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (787ms)
+  ok 4 [chromium-1440] › e2e\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (800ms)
+  ok 6 [chromium-1280] › e2e\bootstrap.spec.ts:44:1 › preferência de movimento reduzido desativa transições (855ms)
+
+  6 passed (7.6s)
+
+[guardas]
+✔ processo preserva argumentos vazios, Unicode, aspas, barras e metacaracteres sem shell (1928.8843ms)
+✔ broker conserva SystemDrive público e exclui credencial canário (0.8333ms)
+✔ CLI simulada com saída vazia, status ausente, negação suave, erro e timeout é rejeitada (2654.2567ms)
+✔ modelo/esforço divergente, relatório sem vínculo e artefato ausente não passam (1107.1687ms)
+✔ relatório antigo, outro candidato, processo fabricado e artefato preexistente são rejeitados (542.8527ms)
+✔ artefato novo vinculado é conferido por hash; alteração posterior, extra e reutilização não passam (1066.5236ms)
+✔ stream agy cruza init, result e negações; Codex exige conclusão estruturada (0.9353ms)
+✔ argumentos oficiais usam vetores e modelo/esforço explícitos sem bypass (3.4063ms)
+✔ diff extra ou baseline alterada rejeita tudo e preserva trabalho prévio (530.4036ms)
+✔ revisor/juiz não recebe escrita; evidência de runner é separada e vinculada ao candidato (531.2606ms)
+✔ execução real sem isolamento falha antes de chamar modelo; dry-run não autoriza produto (449.192ms)
+✔ sanitiza credenciais de saídas sem ler armazenamento de autenticação (0.3914ms)
+✔ timeout Windows encerra também descendente já iniciado e destacado (3347.5967ms)
+✔ término normal Windows também encerra neto destacado sem atingir processo independente (2754.1681ms)
+✔ guarda BOOT agy nega ferramentas nativas, servidor estranho, argumentos livres e inferência sem lease (11006.0811ms)
+✔ MCP BOOT rejeita comandos e caminhos livres antes de iniciar WSL (563.8123ms)
+✔ binário local só é resolvido dentro do cache e com bytes aprovados (10.3855ms)
+✔ hardlink externo é recusado antes de iniciar o runner WSL (6.6477ms)
+✔ streams NTFS ocultos e junction são recusados por metadados (1251.9699ms)
+✔ runner recusa origem real e executável externo antes de iniciar WSL (3.1061ms)
+✔ VSCode sem agent_type observado habilita só consulta, sem fingir identidade/modelo comprovados (23.1851ms)
+✔ texto IDE no prompt não seleciona cliente nem emite recibo de consulta (7.3376ms)
+✔ hook VSCode permite prompt/leitura e bloqueia escrita mesmo de coordenação, terminal, Agent, Skill e MCP (10877.5099ms)
+✔ SessionStart sem model mantém quarentena até telemetria nativa exata, nunca usa modelo esperado como observado (62.1363ms)
+✔ telemetria anterior ao início não autoriza nem impede o SessionStart posterior (23.1203ms)
+✔ modelo/papel/esforço ausentes ou divergentes, projeto extra e fast mode revogam, sem recuperação por status posterior (146.9197ms)
+✔ sessão, baseline, lock e revogação impedem reaproveitamento de identidade (49.9389ms)
+✔ falha de auditoria durante revogação não conserva uma autorização antiga utilizável (31.8681ms)
+✔ nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura (5.5552ms)
+✔ contrato restringe perfil e não libera comando/arquivo/dependência (13.5571ms)
+✔ edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador (3.072ms)
+✔ hook permite leitura segura e coordenação, bloqueia comandos indiretos e ferramentas não revisadas (6.9102ms)
+✔ hook real consome stdin e nega com saída 2 sem modificar arquivo (1547.9979ms)
+✔ prompt e ferramenta reais sem identidade validada falham; erro de início emite parada estruturada (2706.0815ms)
+✔ hook inválido/falha/timeout exige onFailure block no contrato do host (1646.5338ms)
+✔ resolve raízes rasas e internas, rejeita ambiguidade e escolhe duplicata idêntica (22.6546ms)
+✔ não segue junction/symlink de pacote nem escape de caminho (2.9571ms)
+✔ detecta hash/tamanho alterado e ausência sem reescrever fonte/manifesto (5.2093ms)
+✔ inventário detecta exclusão, renome, ignorado relevante, symlink e baseline concorrente (14.4824ms)
+✔ contexto do oráculo não copia fórmulas nem segredos (8.0835ms)
+✔ skills portáteis iguais e skill sem aprovação não é ativada (47.3136ms)
+✔ inventário não lê aliases e cópia de contexto recusa hardlinks (4.6595ms)
+✔ cópia materializa só o stream principal sem transportar ADS (8.3118ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26592.7348
+
+Evidência: orquestracao/execucoes/BOOT-completo-88821bc3-16c6-4875-a85f-e0307d04da77.json; código 0.
+
+(node:16008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

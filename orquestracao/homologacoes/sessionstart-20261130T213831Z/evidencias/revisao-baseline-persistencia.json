@@ -1,0 +1,21 @@
+{
+  "origem": "setup",
+  "motivo": "Lock permanece bloqueado em falha de persistencia; status precoce aguarda inicio",
+  "anteriorSHA256": "f8abd71a37e996eb6baf4ae5c995ea9d6a0f8d5046b802379293b1d3165148ef",
+  "mudancas": [
+    {
+      "path": "ferramentas/guardas/sessao.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 5650,
+        "sha256": "c729b819ab0f53185aa925611305e4e3a147a93f6eb44da34980f3a9e39c95c5"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5980,
+        "sha256": "a8a94885a4c496e35ad3470196b24ef027fdcd65d9404f8e7e08f065364ddfa5"
+      }
+    }
+  ],
+  "aprovacaoR3": "pendente"
+}

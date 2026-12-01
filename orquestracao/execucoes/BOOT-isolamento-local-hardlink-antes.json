@@ -1,0 +1,10 @@
+{
+  "origem": "setup",
+  "prova": "alias de inode fora do contexto; somente fixture descartável",
+  "id": "7daccedb-27ea-4dc7-a740-65c85088cd1c",
+  "chamadaModelo": false,
+  "nlink": 2,
+  "codigo": 0,
+  "canarioExternoAlterado": true,
+  "fonteRealUsada": false
+}

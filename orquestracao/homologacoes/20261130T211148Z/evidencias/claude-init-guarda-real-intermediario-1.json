@@ -1,0 +1,25 @@
+{
+  "codigoHost": 0,
+  "stdoutStderr": "",
+  "recibos": [
+    {
+      "evento": "SessionStart",
+      "papel": "orquestrador",
+      "modelo": null,
+      "campos": [
+        "agent_type",
+        "cwd",
+        "hook_event_name",
+        "session_id",
+        "source",
+        "transcript_path"
+      ],
+      "guardaCodigo": 2,
+      "stdout": "",
+      "stderr": "PACTUM: início não validado: Modelo/identidade da sessão não comprovados\n"
+    }
+  ],
+  "candidato": "00ec7c4c692e29b2fc68db7c1495b9692c4d4f9801d0d2f8e3e3c6bdf0be375a",
+  "inferenciasSolicitadas": 0,
+  "limite": "Guarda real da copia chamada por hook nativo em init-only. Nao exercita PreToolUse ou bloqueio de ferramentas durante conversa."
+}

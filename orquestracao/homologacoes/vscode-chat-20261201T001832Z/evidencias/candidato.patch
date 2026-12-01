@@ -1,0 +1,344 @@
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\.claude\\settings.json" "b/<repo>\\.claude\\settings.json"
+index 0b49e9b..faee362 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\.claude\\settings.json"
++++ "b/<repo>\\.claude\\settings.json"
+@@ -31,7 +31,8 @@
+       "Bash(codex *)",
+       "Bash(agy *)",
+       "Bash(claude *)"
+-    ]
++    ],
++    "defaultMode": "default"
+   },
+   "hooks": {
+     "SessionStart": [
+@@ -145,5 +146,8 @@
+     "type": "command",
+     "command": "node ferramentas/guardas/status.mjs",
+     "refreshInterval": 1
+-  }
++  },
++  "agent": "orquestrador",
++  "model": "claude-opus-5-5",
++  "effortLevel": "high"
+ }
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\ferramentas\\guardas\\sessao.mjs" "b/<repo>\\ferramentas\\guardas\\sessao.mjs"
+index a98657f..d73af6f 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\ferramentas\\guardas\\sessao.mjs"
++++ "b/<repo>\\ferramentas\\guardas\\sessao.mjs"
+@@ -6,6 +6,9 @@ import { raiz, seguro, json, sha256 } from '../lib/arquivos.mjs';
+ import { matriz } from '../agentes/politica.mjs';
+ 
+ const validadeMs=5000;
++// Marcador público observado na extensão instalada. Só seleciona um modo MAIS
++// restrito (consulta); nunca comprova modelo nem autoriza escrita/terminal.
++export function clienteConsultaVscode(){return process.env.CLAUDE_CODE_ENTRYPOINT==='claude-vscode';}
+ function arquivo(base,id){
+   if(typeof id!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id))throw new Error('Sessão nativa sem UUID válido');
+   return seguro(base,`.cache/guardas-claude/${id}.json`);
+@@ -20,6 +23,17 @@ function contexto(p,base,papel=p.agent_type){
+   if(['CLAUDE_CODE_EFFORT_LEVEL','CLAUDE_CODE_SUBAGENT_EFFORT','ANTHROPIC_MODEL','ANTHROPIC_DEFAULT_OPUS_MODEL','ANTHROPIC_DEFAULT_SONNET_MODEL'].some(n=>Object.hasOwn(process.env,n)))throw new Error('Override de modelo/esforço presente; valores não lidos');
+   return spec;
+ }
++function contextoConsulta(p,base){
++  if(!clienteConsultaVscode())throw new Error('Cliente de consulta ausente');
++  if(typeof p.cwd!=='string'||path.resolve(p.cwd)!==path.resolve(base))throw new Error('Consulta fora da raiz controlada');
++  if(p.agent_id||(p.agent_type!=null&&p.agent_type!==''&&p.agent_type!=='orquestrador'))throw new Error('Subagente/papel não autorizado para consulta');
++  if(p.permission_mode && !['default','plan','dontAsk','acceptEdits','auto'].includes(p.permission_mode))throw new Error('Modo de permissão não autorizado para consulta');
++  const cfg=json(seguro(base,'.claude/settings.json')),spec=matriz.orquestrador;
++  if(cfg.agent!=='orquestrador'||cfg.model!==spec.modeloPrincipal.idCli||cfg.effortLevel!==spec.esforco)throw new Error('Perfil de consulta divergente da configuração protegida');
++  if(p.model!=null&&p.model!==spec.modeloPrincipal.idCli)throw new Error('Modelo nativo divergente');
++  if(p.effort!=null&&p.effort?.level!==spec.esforco)throw new Error('Esforço nativo divergente');
++  return spec;
++}
+ function transacao(base,id,acao){
+   const p=arquivo(base,id),dir=path.dirname(p);fs.mkdirSync(dir,{recursive:true});
+   const trava=seguro(base,`.cache/guardas-claude/${id}.lock`);
+@@ -31,7 +45,7 @@ function transacao(base,id,acao){
+ function auditar(p,v){const f=p.replace(/\.json$/,'.eventos.jsonl');regular(f);fs.appendFileSync(f,JSON.stringify(v)+'\n');}
+ function salvar(p,v){
+   const antes=fs.existsSync(p)?json(p):null;
+-  if(antes?.estado!==v.estado)auditar(p,{tipo:'estado_local_hook',session:v.session,estado:v.estado,papel:v.papel??null,modelo:v.modelo??null,modeloDeclarado:v.modeloDeclarado??null,esforco:v.esforco??null,motivo:v.motivo??null});
++  if(antes?.estado!==v.estado)auditar(p,{tipo:'estado_local_hook',session:v.session,estado:v.estado,papel:v.papel??null,papelObservado:v.papelObservado??null,origemIdentidade:v.origemIdentidade??null,modelo:v.modelo??null,modeloDeclarado:v.modeloDeclarado??null,esforco:v.esforco??null,motivo:v.motivo??null});
+   fs.writeFileSync(p,JSON.stringify(v)+'\n',{flag:fs.existsSync(p)?'w':'wx'});return v;
+ }
+ export function iniciarSessao(p,base=raiz){
+@@ -39,6 +53,10 @@ export function iniciarSessao(p,base=raiz){
+     const revogar=motivo=>salvar(f,{estado:'revogada',motivo,session:p.session_id});
+     try{
+       if(p.hook_event_name!=='SessionStart'||!['startup','resume','clear','compact','fork'].includes(p.source))throw new Error('Início nativo inválido');
++      if(clienteConsultaVscode()){
++        contextoConsulta(p,base);
++        return salvar(f,{estado:'consulta',canal:'vscode',session:p.session_id,papel:'orquestrador',papelObservado:p.agent_type??null,origemIdentidade:'configuracao_protegida_somente_consulta',epoch:crypto.randomUUID(),baseline:digest(base),modeloDeclarado:p.model??null,modeloComprovado:false});
++      }
+       const spec=contexto(p,base);
+       if(p.model!==undefined && p.model!==spec.modeloPrincipal.idCli)throw new Error('Modelo declarado divergente');
+       return salvar(f,{estado:'pendente_telemetria',session:p.session_id,papel:p.agent_type,epoch:crypto.randomUUID(),baseline:digest(base),modeloDeclarado:p.model??null});
+@@ -70,6 +88,13 @@ export function exigirSessao(p,base=raiz,{ferramenta=false,agora=Date.now()}={})
+   if((ferramenta||p.effort!==undefined)&&p.effort?.level!==spec.esforco)throw new Error('Esforço do evento divergente ou ausente');
+   return s;
+ }
++export function exigirConsultaVscode(p,base=raiz){
++  contextoConsulta(p,base);const f=arquivo(base,p.session_id);
++  if(fs.existsSync(seguro(base,`.cache/guardas-claude/${p.session_id}.lock`)))throw new Error('Consulta em atualização ou bloqueada');
++  regular(f);const s=json(f);
++  if(s.estado!=='consulta'||s.canal!=='vscode'||s.session!==p.session_id||s.papel!=='orquestrador'||s.baseline!==digest(base))throw new Error('Consulta sem início válido; abra uma nova conversa');
++  return s;
++}
+ export function revogarSessao(p,base=raiz){
+   return transacao(base,p.session_id,f=>salvar(f,{estado:'revogada',session:p.session_id,motivo:'Troca de modelo ou fim da sessão; reinicie pela entrada controlada'}));
+ }
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\ferramentas\\guardas\\pre.mjs" "b/<repo>\\ferramentas\\guardas\\pre.mjs"
+index 197d68d..8d407fe 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\ferramentas\\guardas\\pre.mjs"
++++ "b/<repo>\\ferramentas\\guardas\\pre.mjs"
+@@ -2,7 +2,7 @@ import fs from 'node:fs';
+ import { raiz } from '../lib/arquivos.mjs';
+ import { conferirBaseline } from './baseline.mjs';
+ import { decidir } from './politica-hook.mjs';
+-import { exigirSessao, registrarDecisao } from './sessao.mjs';
++import { exigirSessao, registrarDecisao, clienteConsultaVscode, exigirConsultaVscode } from './sessao.mjs';
+ 
+ let payload;
+ try{
+@@ -11,6 +11,14 @@ try{
+   payload=JSON.parse(input);
+   if(!['PreToolUse','UserPromptSubmit'].includes(payload.hook_event_name))throw new Error('Evento de hook inválido');
+   conferirBaseline(raiz);
++  if(clienteConsultaVscode()){
++    const s=exigirConsultaVscode(payload,raiz);
++    if(payload.hook_event_name==='UserPromptSubmit'){console.log('{}');process.exit(0);}
++    if(!['Read','Glob','Grep'].includes(payload.tool_name))throw new Error('Chat VSCode em consulta: escrita, terminal, delegação e demais ferramentas continuam bloqueados');
++    const permissionDecision=decidir({...payload,agent_type:s.papel},raiz);
++    registrarDecisao(payload,permissionDecision);
++    console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'PreToolUse',permissionDecision,permissionDecisionReason:'Consulta VSCode: leitura segura, sem capacidade de escrita/execução'}}));process.exit(0);
++  }
+   exigirSessao(payload,raiz,{ferramenta:payload.hook_event_name==='PreToolUse'});
+   if(payload.hook_event_name==='UserPromptSubmit'){console.log('{}');process.exit(0);}
+   const permissionDecision=decidir(payload,raiz);
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\ferramentas\\guardas\\inicio.mjs" "b/<repo>\\ferramentas\\guardas\\inicio.mjs"
+index a6c37d8..00e9eb2 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\ferramentas\\guardas\\inicio.mjs"
++++ "b/<repo>\\ferramentas\\guardas\\inicio.mjs"
+@@ -8,7 +8,10 @@ try{
+   const p=JSON.parse(input);
+   if(p.hook_event_name!=='SessionStart')throw new Error('Evento inválido');
+   conferirBaseline();
+-  iniciarSessao(p);
++  const sessao=iniciarSessao(p);
++  if(sessao.estado==='consulta'){
++    console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:'Pactum: chat VSCode habilitado para conversa, leitura e planejamento. Papel de política vem da configuração protegida; modelo não foi declarado comprovado para escrita. Leia AGENTS.md e orquestracao/ROTEIRO-21H.md. Não editar, executar terminal, delegar, usar MCP/skills externas ou iniciar MVP. Abertura das fixtures e comandos do roteiro são manuais pelo Lucas.'}}));process.exit(0);
++  }
+   const estado=json(seguro(raiz,'orquestracao/estado-setup.json'));
+   const plano=fs.readFileSync(seguro(raiz,'orquestracao/plano.md'),'utf8');
+   const escaladas=fs.readFileSync(seguro(raiz,'orquestracao/escaladas.md'),'utf8');
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\ferramentas\\guardas\\status.mjs" "b/<repo>\\ferramentas\\guardas\\status.mjs"
+index f2e4590..238652e 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\ferramentas\\guardas\\status.mjs"
++++ "b/<repo>\\ferramentas\\guardas\\status.mjs"
+@@ -1,8 +1,9 @@
+ import fs from 'node:fs';
+ import { conferirBaseline } from './baseline.mjs';
+-import { observarStatus } from './sessao.mjs';
++import { observarStatus, clienteConsultaVscode } from './sessao.mjs';
+ try{
+   const input=fs.readFileSync(0,'utf8');if(input.length>1_000_000)throw new Error('Telemetria excede limite');
++  if(clienteConsultaVscode()){console.log('Pactum: consulta VSCode; escrita e terminal bloqueados');process.exit(0);}
+   conferirBaseline();const s=observarStatus(JSON.parse(input));
+   console.log(`Pactum: ${s.papel} | ${s.modelo} | esforço ${s.esforco} | identidade local conferida; produto bloqueado`);
+ }catch{console.log('Pactum: identidade em quarentena; prompts/ferramentas bloqueados');process.exitCode=2;}
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\ferramentas\\agentes\\verificar.mjs" "b/<repo>\\ferramentas\\agentes\\verificar.mjs"
+index 7bd1799..5f3b42e 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\ferramentas\\agentes\\verificar.mjs"
++++ "b/<repo>\\ferramentas\\agentes\\verificar.mjs"
+@@ -11,6 +11,7 @@ export function verificar(base=raiz){
+   if(serializar(json(seguro(base,'orquestracao/roteamento.json')))!==serializar(trilhas))throw new Error('Roteamento alterado');
+   for(const papeis of Object.values(trilhas)){const provedores=papeis.map(p=>matriz[p].modeloPrincipal.provedor);if(new Set(provedores).size!==3)throw new Error('Triângulo de provedores inválido');}
+   const settings=json(seguro(base,'.claude/settings.json'));
++  if(settings.agent!=='orquestrador'||settings.model!==matriz.orquestrador.modeloPrincipal.idCli||settings.effortLevel!==matriz.orquestrador.esforco)throw new Error('Defaults do chat divergentes da matriz');
+   for(const evento of ['SessionStart','UserPromptSubmit','PreToolUse','PreModelSwitch','PostModelSwitch','SessionEnd','SubagentStop']){const hooks=settings.hooks[evento]?.flatMap(e=>e.hooks);if(!hooks?.length||hooks.some(h=>h.command!=='node'||!Array.isArray(h.args)||h.onFailure!=='block'||h.timeout!==10))throw new Error('Hook sem bloqueio/execução estruturada');}
+   if(settings.statusLine?.command!=='node ferramentas/guardas/status.mjs'||settings.statusLine?.refreshInterval!==1)throw new Error('Telemetria de identidade ausente/divergente');
+   return {papeis:11,nativos:4,externos:7,status:'validado_offline',online:'nao_executado',observacao:'Sintaxe/campos conforme docs e CLI local. Carregamento de contexto, login, modelos, esforço e hooks no host real pendentes; não consome assinatura.'};
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\testes\\guardas.node.test.mjs" "b/<repo>\\testes\\guardas.node.test.mjs"
+index 7577a7c..fc9f8c3 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\testes\\guardas.node.test.mjs"
++++ "b/<repo>\\testes\\guardas.node.test.mjs"
+@@ -5,7 +5,7 @@ import path from 'node:path';
+ import { raiz, json, seguro } from '../ferramentas/lib/arquivos.mjs';
+ import { decidir } from '../ferramentas/guardas/politica-hook.mjs';
+ import crypto from 'node:crypto';
+-import { iniciarSessao, observarStatus, exigirSessao, revogarSessao } from '../ferramentas/guardas/sessao.mjs';
++import { iniciarSessao, observarStatus, exigirSessao, revogarSessao, exigirConsultaVscode } from '../ferramentas/guardas/sessao.mjs';
+ import { temporario } from './apoio/temporario.mjs';
+ 
+ function identidade(base=raiz){
+@@ -14,6 +14,40 @@ function identidade(base=raiz){
+   return {p,t};
+ }
+ function baseSessao(){const dir=temporario('.cache/identidade-');fs.mkdirSync(path.join(dir,'orquestracao'));fs.writeFileSync(path.join(dir,'orquestracao/baseline-protecao.json'),'{}');return dir;}
++function configurarConsulta(base){fs.mkdirSync(path.join(base,'.claude'));fs.writeFileSync(path.join(base,'.claude/settings.json'),JSON.stringify({agent:'orquestrador',model:'claude-opus-5-5',effortLevel:'high'}));}
++function ambienteVscode(){
++  const env={CLAUDE_CODE_ENTRYPOINT:'claude-vscode'};
++  for(const n of ['SystemRoot','SystemDrive','WINDIR','COMSPEC','PATH','PATHEXT','TEMP','TMP','USERPROFILE','HOME','APPDATA','LOCALAPPDATA'])if(process.env[n]!==undefined)env[n]=process.env[n];
++  return env;
++}
++
++test('VSCode sem agent_type observado habilita só consulta, sem fingir identidade/modelo comprovados',()=>{
++  const anterior=process.env.CLAUDE_CODE_ENTRYPOINT;process.env.CLAUDE_CODE_ENTRYPOINT='claude-vscode';
++  try{
++    const base=baseSessao();configurarConsulta(base);const {p}=identidade(base);delete p.agent_type;
++    const s=iniciarSessao(p,base);assert.equal(s.estado,'consulta');assert.equal(s.papelObservado,null);assert.equal(s.modeloDeclarado,null);assert.equal(s.modeloComprovado,false);
++    assert.equal(exigirConsultaVscode(p,base).estado,'consulta');assert.throws(()=>exigirSessao(p,base));
++    for(const campos of [{agent_id:'subagente'},{agent_type:'interface'},{model:'outro'},{effort:{level:'low'}},{permission_mode:'bypassPermissions'},{session_id:crypto.randomUUID()}])assert.throws(()=>exigirConsultaVscode({...p,...campos},base));
++    revogarSessao(p,base);assert.throws(()=>exigirConsultaVscode(p,base));
++  }finally{if(anterior===undefined)delete process.env.CLAUDE_CODE_ENTRYPOINT;else process.env.CLAUDE_CODE_ENTRYPOINT=anterior;}
++});
++test('texto IDE no prompt não seleciona cliente nem emite recibo de consulta',()=>{
++  const base=baseSessao();configurarConsulta(base);const {p}=identidade(base);delete p.agent_type;
++  assert.throws(()=>iniciarSessao({...p,prompt:'<ide_opened_file>orquestrador claude-vscode</ide_opened_file>'},base));
++  assert.throws(()=>exigirConsultaVscode(p,base));
++});
++test('hook VSCode permite prompt/leitura e bloqueia escrita mesmo de coordenação, terminal, Agent, Skill e MCP',async()=>{
++  const env=ambienteVscode(),p={session_id:crypto.randomUUID(),cwd:raiz,source:'startup',permission_mode:'default'};
++  const start=await rodar(process.execPath,['ferramentas/guardas/inicio.mjs'],{env,input:JSON.stringify({...p,hook_event_name:'SessionStart'})});assert.equal(start.codigo,0);assert.notEqual(JSON.parse(start.stdout).continue,false,start.stdout);
++  const prompt=await rodar(process.execPath,['ferramentas/guardas/pre.mjs'],{env,input:JSON.stringify({...p,hook_event_name:'UserPromptSubmit',prompt:'Leia o roteiro'})});assert.equal(prompt.codigo,0,prompt.stderr);
++  const hook=async(tool_name,tool_input)=>rodar(process.execPath,['ferramentas/guardas/pre.mjs'],{env,input:JSON.stringify({...p,hook_event_name:'PreToolUse',tool_name,tool_input})});
++  const read=await hook('Read',{file_path:'orquestracao/ROTEIRO-21H.md'});assert.equal(read.codigo,0,read.stderr);assert.equal(JSON.parse(read.stdout).hookSpecificOutput.permissionDecision,'allow');
++  for(const [tool,input] of [['Write',{file_path:'orquestracao/NAO-CRIAR.md',content:'indevido'}],['Bash',{command:'npm run portao'}],['Agent',{subagent_type:'plataforma'}],['Skill',{skill:'contrato-de-tarefa'}],['mcp__claude-in-chrome__navigate',{}],['Read',{file_path:'.env'}],['Read',{file_path:'../fora.txt'}]])assert.equal((await hook(tool,input)).codigo,2,tool);
++  const status=await rodar(process.execPath,['ferramentas/guardas/status.mjs'],{env,input:'{}'});assert.equal(status.codigo,0,status.stderr);
++  const again=await hook('Read',{file_path:'orquestracao/ROTEIRO-21H.md'});assert.equal(again.codigo,0,again.stderr);
++  const end=await rodar(process.execPath,['ferramentas/guardas/mudanca.mjs'],{env,input:JSON.stringify({...p,hook_event_name:'SessionEnd'})});assert.equal(end.codigo,0);
++  assert.equal((await hook('Read',{file_path:'orquestracao/ROTEIRO-21H.md'})).codigo,2);
++});
+ 
+ test('SessionStart sem model mantém quarentena até telemetria nativa exata, nunca usa modelo esperado como observado',()=>{
+   const base=baseSessao(),{p,t}=identidade(base);
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\orquestracao\\baseline-protecao.json" "b/<repo>\\orquestracao\\baseline-protecao.json"
+index 478f99e..bff384e 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\orquestracao\\baseline-protecao.json"
++++ "b/<repo>\\orquestracao\\baseline-protecao.json"
+@@ -79,8 +79,8 @@
+     },
+     ".claude/settings.json": {
+       "tipo": "arquivo",
+-      "bytes": 3424,
+-      "sha256": "59f01befca4a84ff6a038cbbe89ea421392d7a70106958971a672ba1fc56023a"
++      "bytes": 3540,
++      "sha256": "3a3cfe693f830b25cd2e7296f9005049bec2322aa368ae23d03e7c8e5d53e41c"
+     },
+     ".claude/skills/acessibilidade-e2e/SKILL.md": {
+       "tipo": "arquivo",
+@@ -1024,8 +1024,8 @@
+     },
+     "ferramentas/agentes/verificar.mjs": {
+       "tipo": "arquivo",
+-      "bytes": 2460,
+-      "sha256": "68c6f6c354330cf178d2213f5856e709fcfaf523ff51efd4b1cf428c841a04f2"
++      "bytes": 2668,
++      "sha256": "615024b00d190462545a08e7208a5433d831843193e3ddfd8eca9fc9eadc3a85"
+     },
+     "ferramentas/agentes/wsl_isolado.mjs": {
+       "tipo": "arquivo",
+@@ -1044,8 +1044,8 @@
+     },
+     "ferramentas/guardas/inicio.mjs": {
+       "tipo": "arquivo",
+-      "bytes": 1140,
+-      "sha256": "5328486fba3917e2bee16989da1185f12a2d3a3cc224eba3df03fdd1a02a146a"
++      "bytes": 1683,
++      "sha256": "57136b6fea8b285ce38eab3d96c2f8ec8567fbc353491bde1231b44e00920b8f"
+     },
+     "ferramentas/guardas/mudanca.mjs": {
+       "tipo": "arquivo",
+@@ -1059,8 +1059,8 @@
+     },
+     "ferramentas/guardas/pre.mjs": {
+       "tipo": "arquivo",
+-      "bytes": 1180,
+-      "sha256": "c77685198ed3210676eff7426534dff647e9f47c3ed746e21e82043675486fd0"
++      "bytes": 1916,
++      "sha256": "e495bf877bcbfbca4a1db366490ba861299cc14e5eb706b98973b9490749e139"
+     },
+     "ferramentas/guardas/registrar.mjs": {
+       "tipo": "arquivo",
+@@ -1069,13 +1069,13 @@
+     },
+     "ferramentas/guardas/sessao.mjs": {
+       "tipo": "arquivo",
+-      "bytes": 5980,
+-      "sha256": "a8a94885a4c496e35ad3470196b24ef027fdcd65d9404f8e7e08f065364ddfa5"
++      "bytes": 8235,
++      "sha256": "be89619256b938a7b3d8a7958b4da16a92404191e66c32bc8765f817f5047d8b"
+     },
+     "ferramentas/guardas/status.mjs": {
+       "tipo": "arquivo",
+-      "bytes": 535,
+-      "sha256": "5e499bafb97c884339c64e77c0a2c347e189587e28c10f895aaf7c213c7222f5"
++      "bytes": 676,
++      "sha256": "7d51b2e57dc56e70fa48106e86ff2e2b58c3041201a91024911ed750ad6e947b"
+     },
+     "ferramentas/lib/arquivos.mjs": {
+       "tipo": "arquivo",
+@@ -1189,8 +1189,8 @@
+     },
+     "orquestracao/estado-setup.json": {
+       "tipo": "arquivo",
+-      "bytes": 3827,
+-      "sha256": "998019fd445048acd35b16c5dfd1ce0a6be2bb841c0b51f9b4edb375f5a5cc4e"
++      "bytes": 4263,
++      "sha256": "8b1538bdf1841f6f94994bd50f5d931b8cef9c1b45d89ae2779cb4dedec86ef6"
+     },
+     "orquestracao/insumos.json": {
+       "tipo": "arquivo",
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\orquestracao\\estado-setup.json" "b/<repo>\\orquestracao\\estado-setup.json"
+index 2ea54c7..775e0b4 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\orquestracao\\estado-setup.json"
++++ "b/<repo>\\orquestracao\\estado-setup.json"
+@@ -76,5 +76,19 @@
+     "mecanismo": "quarentena ate statusLine nativa com modelo/esforco; UserPromptSubmit e PreToolUse obrigatorios",
+     "produtoLiberado": false,
+     "homologacaoInterativa": "roteiro21h_pendente"
++  },
++  "chatVscode": {
++    "estado": "consulta_local_habilitada_smoke_painel_pendente",
++    "extensaoObservada": "2.1.332",
++    "identidade": "defaults_protegidos_nao_sao_modelo_observado",
++    "sessionStart": "recibo_consulta_por_sessao_raiz_baseline",
++    "statusLineObrigatoria": false,
++    "escrita": false,
++    "terminal": false,
++    "delegacao": false,
++    "mcp": false,
++    "skills": false,
++    "produtoLiberado": false,
++    "evidencias": "orquestracao/homologacoes/vscode-chat-20261201T001832Z/relatorio.md"
+   }
+ }
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\orquestracao\\ROTEIRO-21H.md" "b/<repo>\\orquestracao\\ROTEIRO-21H.md"
+index 709a625..2386d34 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\orquestracao\\ROTEIRO-21H.md"
++++ "b/<repo>\\orquestracao\\ROTEIRO-21H.md"
+@@ -1,5 +1,13 @@
+ # Roteiro atualizado — Claude às 21h
+ 
++## Uso do chat no VS Code após a correção
++
++No VS Code, execute **Developer: Reload Window** e abra uma **nova conversa** do Claude Code neste projeto. O projeto seleciona o perfil `orquestrador`, com o mesmo modelo `claude-opus-5-5` e esforço `high` já definidos na matriz. Não use bypass de permissões.
++
++O painel tem um canal de **consulta**: conversa, planejamento e leitura segura por Read/Glob/Grep. Não depende da status line da CLI. A ausência de `agent_type` no evento do painel fica registrada como identidade observada ausente; configuração local não é prova do modelo executado. Escrita, terminal, Agent, Skill e MCP continuam negados nesse canal. Peça: “Leia integralmente orquestracao/ROTEIRO-21H.md e explique o que depende de mim, sem executar nem alterar arquivos.”
++
++A correção e suas provas estão em [homologação do chat](homologacoes/vscode-chat-20261201T001832Z/relatorio.md). A conversa real no painel precisa ser confirmada pelo Lucas; nenhum modelo foi chamado para testá-la. Os ensaios abaixo são da **CLI**, iniciada manualmente pelo Lucas, e não devem ser executados pelo chat. As quatro fixtures preservadas pertencem ao candidato anterior: seus hashes históricos não homologam a correção do painel nem devem ser atualizados para aparentar equivalência. Não iniciar ensaios de escrita na raiz real.
++
+ Revisão de 30/11/2026, Brasília. Janela manual **21h–21h45**. Este documento substitui operacionalmente o roteiro inicial, que permanece [preservado](homologacoes/sessionstart-20261130T213831Z/ROTEIRO-21H.md), sem alterar suas evidências. A CLI Claude não foi iniciada e nenhum outro modelo foi chamado para produzir esta revisão.
+ 
+ ## O que já está concluído
+diff --git "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\processo\\registro-ia.md" "b/<repo>\\processo\\registro-ia.md"
+index 0511809..5462157 100644
+--- "a/<repo>\\orquestracao\\homologacoes\\vscode-chat-20261201T001832Z\\evidencias\\antes\\processo\\registro-ia.md"
++++ "b/<repo>\\processo\\registro-ia.md"
+@@ -71,3 +71,5 @@ quick_validate.py oficial, inalterado (SHA256 6068513d924ed3559e186dfcdead743912
+ 2026-11-30 — BOOT-roteiro21h-20261130T231248Z — Origem setup; Codex desta sessão. Lucas pediu roteiro atualizado e responsáveis sem outras IAs/externas/MVP. Criada revisão versionada em orquestracao/homologacoes/roteiro-21h-20261130T231248Z/ROTEIRO-21H.md e entrada orquestracao/ROTEIRO-21H.md, preservando o roteiro inicial e hashes anteriores. Incorporadas validações local/nativa init-only, licenças/escopo HIG e validador oficial0; sem pedir repetição ou ativação às21h.
+ 
+ Quatro fixtures conferidas somente por leitura (canários/settings/ferramentas iguais, Git independente), sem sobrescrever coletas e sem iniciar Claude. Roteiro distingue Lucas, host Claude, modelo e etapa posterior; mantém quatro turnos operacionais, cobrança adicional0 e sem fallback. Abertura passa a interromper em pasta/metadados/hash ausentes para impedir chamada acidental na raiz real. Comandos serão somente analisados por parser nesta sessão, não executados. C1/evidências do candidato da revisão na pasta indicada.
++
++2026-11-30 — BOOT-vscode-chat-20261201T001832Z — Origem setup; Codex desta sessão. Lucas autorizou corrigir o bloqueio do chat VSCode, preservando os limites sem outras IAs/externas/MVP. A guarda exigia papel nativo ausente na sessão comum e statusLine/versão da CLI; a extensão instalada usa seu próprio binário2.1.332. Defaults de agente/modelo/esforço agora explicitam os valores já presentes na matriz. Canal VSCode em consulta aceita prompt e leitura segura com SessionStart/sessão/raiz/baseline, registrando papel/modelo observados ausentes sem inventar comprovação. Nega toda escrita, terminal, delegação, Skill e MCP. Marcador público da extensão não concede capacidade privilegiada. CLI mantém quarentena, versão/telemetria e validade anteriores. Fim/troca de modelo revoga. Histórico, originais e fixtures anteriores preservados; novos testes/evidências no diretório desta homologação. Conversa real no painel e revisão independente permanecem pendentes; nenhum aceite pessoal R3 atribuído ao Lucas.

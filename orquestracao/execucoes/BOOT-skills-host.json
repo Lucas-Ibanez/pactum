@@ -1,0 +1,57 @@
+[
+  {
+    "skill": "acessibilidade-e2e",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  },
+  {
+    "skill": "cena-isometrica",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  },
+  {
+    "skill": "contrato-de-tarefa",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  },
+  {
+    "skill": "interface-pactum",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  },
+  {
+    "skill": "marca-pactum",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  },
+  {
+    "skill": "oraculo-independente",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  },
+  {
+    "skill": "registro-ia",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  },
+  {
+    "skill": "regras-do-dominio",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  },
+  {
+    "skill": "seguranca-e-deploy",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  },
+  {
+    "skill": "vazamento-temporal",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  },
+  {
+    "skill": "veredito",
+    "codigo": 0,
+    "resultado": "Skill is valid!"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "path": "orquestracao/homologacoes/sessionstart-20261130T213831Z/ROTEIRO-21H.md",
+  "sha256": "8edab838f4acbbd93d30822de232ae75bf6bd1dd51cb3f1794e1e9060631f175",
+  "inalterado": true,
+  "novaEntrada": "orquestracao/ROTEIRO-21H.md",
+  "novaEntradaSHA256": "ca84cda1a97b5a521c9211788d1cbb0d9443e740cd622a40d8e41e2348ae5180",
+  "diff": "roteiro-diff.patch"
+}

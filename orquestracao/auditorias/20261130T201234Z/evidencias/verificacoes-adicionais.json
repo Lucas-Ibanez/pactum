@@ -1,0 +1,36 @@
+{
+  "candidato": "e1a5f4c9c3d8f8ce07ab06211e2d243de3b86c87afed6a82d6185dbae2e0ae74",
+  "comandos": [
+    {
+      "comando": "node ferramentas/pipeline.mjs rapido",
+      "codigo": 0,
+      "duracaoSegundos": 4.15,
+      "log": "rapido.log"
+    },
+    {
+      "comando": "node ferramentas/insumos.mjs",
+      "codigo": 0,
+      "duracaoSegundos": 0.41,
+      "log": "insumos-idempotente-1.log"
+    },
+    {
+      "comando": "node ferramentas/insumos.mjs",
+      "codigo": 0,
+      "duracaoSegundos": 0.4,
+      "log": "insumos-idempotente-2.log"
+    },
+    {
+      "comando": "node ferramentas/gerar_tokens.ts --verificar",
+      "codigo": 0,
+      "duracaoSegundos": 0.52,
+      "log": "tokens-conferir.log"
+    },
+    {
+      "comando": "node ferramentas/compilar_dados.ts --verificar",
+      "codigo": 0,
+      "duracaoSegundos": 0.58,
+      "log": "gerados-conferir.log"
+    }
+  ],
+  "arquivosDerivadosEFontesSemMudanca": 158
+}

@@ -1,0 +1,10 @@
+{
+  "codigo": 0,
+  "duracaoSegundos": 1.53,
+  "stdoutStderr": "Looking in links: <perfil>\\Desktop\\PactumMVP\\pactum\\.cache\\validador-oficial-20261130T230406Z\\wheelhouse\nProcessing <perfil>\\desktop\\pactummvp\\pactum\\.cache\\validador-oficial-20261130t230406z\\wheelhouse\\pyyaml-6.0.3-cp312-cp312-win_amd64.whl (from -r <perfil>\\Desktop\\PactumMVP\\pactum\\.cache\\validador-oficial-20261130T230406Z\\requirements.txt (line 1))\nInstalling collected packages: PyYAML\nSuccessfully installed PyYAML-6.0.3\n",
+  "offline": true,
+  "requireHashes": true,
+  "semDependenciasTransitivas": true,
+  "configPip": "NUL, ambiente limpo sem variáveis de autenticação",
+  "destino": "venv temporária, sem herança de site-packages globais"
+}

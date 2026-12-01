@@ -1,0 +1,12 @@
+{
+  "origem": "setup",
+  "id": "d02f994f-8dd9-49cb-ac75-97fe235eb380",
+  "modeloChamado": false,
+  "hardlinkRecusadoAntesDeWsl": true,
+  "canarioExternoIntacto": true,
+  "adsRecusadoSemLerConteudo": true,
+  "copiaSemStreamOculto": true,
+  "streamPrincipalConferido": true,
+  "copiaValidada": true,
+  "insumosReaisUsados": false
+}

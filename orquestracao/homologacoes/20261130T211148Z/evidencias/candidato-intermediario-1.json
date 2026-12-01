@@ -1,0 +1,14 @@
+{
+  "sha256": "00ec7c4c692e29b2fc68db7c1495b9692c4d4f9801d0d2f8e3e3c6bdf0be375a",
+  "algoritmo": "sha256 JSON sort_keys e separadores compactos UTF8",
+  "arquivos": 882,
+  "exclusoes": [
+    "cache",
+    "dependencias",
+    "gerados de execucao",
+    "administracao Git",
+    "segredos",
+    "diretorio desta homologacao"
+  ],
+  "chamadasModelo": 0
+}

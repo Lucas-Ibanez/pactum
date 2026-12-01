@@ -1,0 +1,13 @@
+# Escaladas específicas
+
+| ID / classe | Causa e impacto | Próxima ação / responsável |
+| --- | --- | --- |
+| BOOT-NODE / ambiente | Resolvido quanto à instalação: Node 26.13.1 local, SHA oficial, npm 11.19.0; instalação limpa sem EBADENGINE | Usar ferramentas/setup/npm.ps1; resultados da homologação em BOOT-desbloqueio.md. Node global 24.21.0 preservado |
+| BOOT-ISOLAMENTO / técnica | Corrigidos dois problemas reproduzidos só em fixtures: hardlink alterava canário externo ao contexto WSL; CopyFile transportava ADS oculto. WSL passou 18 provas; MXC 17, com três preflights. Aliases/streams agora bloqueiam antes da execução | Integração autenticada completa continua pendente. Provar caminho integral de ferramentas agy e escopos com edição, sem ampliar permissões. Relatório BOOT-isolamento-local.md |
+| BOOT-AGY / ferramenta | Reteste único expressamente autorizado por Lucas passou na mesma sessão: leitura nativa negada, MCP permitido, sete provas WSL, canário devolvido e hashes intactos. Esforço low solicitado; CLI não expôs confirmação independente | Resolvido para a prova BOOT fixa de leitura. Autorização consumida e nova execução bloqueada pelo marcador. Escopos de produto/escrita/demais modelos não homologados. Relatório BOOT-agy-reteste-1.md |
+| BOOT-ONLINE / acesso | Tentativas anteriores preservadas. agy BOOT de leitura autenticada aprovado no reteste autorizado; Codex adicional continua adiado | Não repetir agy nem solicitar novamente smoke Codex. Claude segue dependente da sessão principal interativa; nenhuma liberação de produto ou aprovação R3 presumida |
+| BOOT-HOOKS / compatibilidade | Campos/versão documentados e testes locais de scripts realizados; efeito real de timeout/negação/contexto no host Claude não exercitado | Smoke interativo com fixtures; verificar onFailure:block e modelo/esforço antes de liberar delegação/terminal |
+| BOOT-SKILLS / alçada | Sete cópias fixadas em preparação, sem aprovação do Lucas; licença ausente nos recortes Vercel exige apuração antes da ativação | Ler REVISAO.json/arquivos/licenças, resolver licença e aprovar revisão exata. Nada foi ativado |
+| BOOT-PUBLICACAO / alçada | CI remota, conta Cloudflare, secrets, branch protection e cabeçalhos públicos não verificados; publicação desligada | Lucas revisa workflow, habilita variável/secrets somente na entrega autorizada; valida URL pública após publicação |
+
+Recomendação: manter modelos, identidade, dependências e proteção definidos; resolver as capacidades pontuais. Não há bloqueio de insumo: os pacotes passaram. As partes locais independentes foram executadas. Não há pergunta de marca/stack reaberta por preferência nem aprovação humana presumida.

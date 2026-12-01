@@ -1,0 +1,21 @@
+{
+  "origem": "setup",
+  "fonte": "somente transcript da própria prova, identificado por janela de criação após marcador",
+  "shapes": [
+    {
+      "path": ".tool_calls.1",
+      "chaves": [
+        "name",
+        "args"
+      ],
+      "tipos": {
+        "name": "string",
+        "args": "object"
+      },
+      "args": {
+        "toolSummary": "\"Isolation proof check\""
+      }
+    }
+  ],
+  "transcriptCompletoPersistido": false
+}

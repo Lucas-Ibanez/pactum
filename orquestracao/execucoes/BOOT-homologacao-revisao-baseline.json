@@ -1,0 +1,125 @@
+{
+  "autorizacao": "Usuário: continue a integração e homologação dos executores autenticados no isolamento, preservando insumos e sem avançar MVP",
+  "sha256Anterior": "3beb727e515aea02b6a0adbb544b9431ca3b758b9e7603698a717b87155eb6a1",
+  "sha256Nova": "59185d71ef16c2a1c40a5840ddfcaef45c122cf862e89c747aeb4a7a31f2780d",
+  "diferencas": [
+    {
+      "path": "docs/README.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1354,
+        "sha256": "15f6e3ca0efb118f0f7fa5acbaaf56c20362d6333602bec2e95f6e08e3337d44"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1453,
+        "sha256": "0559adf69daf7369d0c9e03273c5415b406cdd337d1cef62ed039000ac2c3f75"
+      }
+    },
+    {
+      "path": "docs/desbloqueio-setup.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 7951,
+        "sha256": "67536c94be348fa6fe002ba7f0d17f526d288a8b93c40811dd007e763c59e089"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8410,
+        "sha256": "77dce008f1b09cffeea13d356c11e70ada146bc55941e0b0a51f7001d1ff8156"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/isolamento.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1104,
+        "sha256": "f5d6470b122314324b404a3432bf3d4b7ebb318a36f676fd56e5430182b13ab2"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1148,
+        "sha256": "3e800d965179722f1e386949d784bcc3aa4e9ce5b01d1c25f96307fd33003534"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/mxc.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3398,
+        "sha256": "2f4c9e47a0d7702ba61b70ed00887a207f30eb9868076bfed315d2f55a11ed52"
+      }
+    },
+    {
+      "path": "ferramentas/lib/processos.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2546,
+        "sha256": "11e8cb1c4f00cfb877e1b17c3e5784d3f2166ba5a8c8af471ebf8e35ce33bd84"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3256,
+        "sha256": "1d443dc0202ed783052df9901ee5c006663a1e81054838d19bbcdac28e9b8e23"
+      }
+    },
+    {
+      "path": "ferramentas/setup/homologar_codex_mxc.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3865,
+        "sha256": "ff148752f9c7fefaab8ed13d40c0e04784d552c4c2c5c02d56ff8e5f8d0c9383"
+      }
+    },
+    {
+      "path": "ferramentas/setup/testar_isolamento_mxc.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5293,
+        "sha256": "c519b021fa53495676747e6f2c383a332861e33b6dc9085521a4d854078c8178"
+      }
+    },
+    {
+      "path": "ferramentas/setup/verificar_sessoes.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1832,
+        "sha256": "3ff698716f980d89d42b915f258cffba301f5ee0d6cb838de5df983c587118fe"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1028,
+        "sha256": "82fb7aea4b46f00243f19f5baf6e45ca01b36016317e729546f798cb20a2b06d"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1192,
+        "sha256": "fdf2dbed618e471d7b1427c386ff6fa894fbdf609aa3af98ef7576837af4e09b"
+      }
+    },
+    {
+      "path": "orquestracao/proveniencia/shell-mxc.json",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 525,
+        "sha256": "bafe45c15d6481ae4e0278bb4ff3503877f2321d6efbabc2b8f1e4ac7214161d"
+      }
+    }
+  ],
+  "insumosAlterados": false,
+  "dependenciasAlteradas": false,
+  "aprovacaoR3": false
+}

@@ -1,0 +1,192 @@
+{
+  "autorizacao": "pedido explícito do usuário para resolver os bloqueios restantes do setup",
+  "sha256Anterior": "cc100ccdf693006ff83403d2c43209069159289ec40033b2b22a46ee5f9c42a3",
+  "sha256Nova": "1d5fbd3c75423dc0478f77364c9e9026e63341813ac90940b94768c57ab8d4af",
+  "diferencas": [
+    {
+      "path": ".node-version",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 8,
+        "sha256": "73fb1b615e2043a933be1c0895cde4358036acc28d785692509b822aa53c761f"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8,
+        "sha256": "5c293036fc0a61ad76e15d85f454c3c7cec157e181e035b69f95058a2c239144"
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4653,
+        "sha256": "224572b9482225b8e8593e88dbf818a814b5e0061b5282e03b4af4cc61250398"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4849,
+        "sha256": "bd045837efaefa5b5d88aeb6ecbb96a42fb446c91d52aa07cd7df2e2961370af"
+      }
+    },
+    {
+      "path": "docs/README.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1272,
+        "sha256": "5a6da6501e12ddcad98f5e2e7deb92a8adffeedec5cd6ad7e0f09440900d950b"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1354,
+        "sha256": "15f6e3ca0efb118f0f7fa5acbaaf56c20362d6333602bec2e95f6e08e3337d44"
+      }
+    },
+    {
+      "path": "docs/agentes-e-guardas.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 5873,
+        "sha256": "733d005d977cdebcb7f4e6ee21ee3d02d6dd61ad39e3b317e720be85e2125ce6"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 6371,
+        "sha256": "1922a91bbe9a0c00f027af3cd922615cad4bc3648910f605724516906d9d4071"
+      }
+    },
+    {
+      "path": "docs/desbloqueio-setup.md",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7003,
+        "sha256": "ec025c9dd54c9ee85c708f24f7a04d6332c608f8197d82da64612a9ab83266b7"
+      }
+    },
+    {
+      "path": "docs/operacao.md",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4889,
+        "sha256": "ffaa808bff013d6f5e46b0aba12ec187aba57df0c5d02c0984b49c5ad3d53516"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5323,
+        "sha256": "629e557a390b7ebc212bc34f54800378e6b42c2bfafc6fc6417f0ecabea3e5c6"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/agy.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1576,
+        "sha256": "405216106414cb24d604665c076f3bd8eeaed9730c8e73a763bf6ff79d2ecb0a"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1710,
+        "sha256": "dce4c1d64fb935ea8efb9b5fab19ac0ef987fede0ca02953c437f36a7e7963d9"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/executar.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3832,
+        "sha256": "b063cc02056fa325e14b5cdc9d31fe782755e9a59241ea668eef5755406ed60a"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3903,
+        "sha256": "ef1525cabd122273337e24225bc7b4b787b7ca1600ac5085180976351fc4adaf"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/ferramentas_locais.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 697,
+        "sha256": "332be4e992340370c2210035d7720e4f9cd5177ff7e751874328e96f6a9b5353"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/isolamento.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 824,
+        "sha256": "a18d6aa129cb48e995058befb7bcbae7910ac858cb593273a1b8b6901b52ba29"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1104,
+        "sha256": "f5d6470b122314324b404a3432bf3d4b7ebb318a36f676fd56e5430182b13ab2"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/wsl_isolado.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2270,
+        "sha256": "fe07f9636270fd16912542f0e364ca1086f3ef01b019fe31a14587f06ddc5b15"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/wsl_runner.py",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3229,
+        "sha256": "e80daa9f5153f57200fb615a21129f3e6002356cc464b128afb67848384dc005"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 562,
+        "sha256": "6822e9bf7ec19d68da5be61987dcb44f0ba1926e1f46ebe19087f0082e25cb9b"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 825,
+        "sha256": "60d0efac4dd9f58216e80e4fa15442ce35ba77b4376e3d09059275a11eaff935"
+      }
+    },
+    {
+      "path": "orquestracao/proveniencia/ferramentas-locais.json",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 986,
+        "sha256": "f245f753d39428198dbf40a753c19805f1f84af2db820fcb796ca212d0ae6d80"
+      }
+    },
+    {
+      "path": "package.json",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1924,
+        "sha256": "bb97619a6f9c3befeba278c13a19c55d77ff6fef6ea74824b97cffd02e32db05"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2042,
+        "sha256": "18993e17a4b1f245d40b8a265e5503bf900afbd38f627a84fe96f51b8ba38ca7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Comando: Node 26.13.1 + npm 11.19.0 ci; workdir cópia .cache/fechamento-20261130T203347Z/instalacao-limpa; cache/configs exclusivos.
+Código de término: 0 (exec_command, sessão 29615).
+added 248 packages in 2m
+Aviso de depreciação de node-domexception@1.0.0; lock preservado.
+Aviso npm: scripts de esbuild@0.28.2 e workerd@1.20261127.1 não cobertos por allowScripts; política padrão mantida; nenhuma aprovação ou configuração global alterada.

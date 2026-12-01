@@ -1,0 +1,31 @@
+{
+  "origem": "setup",
+  "codigoHost": 0,
+  "comando": "claude.ps1 -InicializarSomente",
+  "stdoutStderr": "Baseline de proteção íntegra.\nIgnoring 11 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"<perfil>/Desktop/PactumMVP/pactum/.cache/homologacao-claude-21h/06e99f29-6b74-4f7a-a528-f168468967c5/normal\"].hasTrustDialogAccepted: true in <perfil>\\Desktop\\PactumMVP\\pactum\\.cache\\sessionstart-20261130T213831Z\\home-vazio-final\\config\\.claude.json.\n",
+  "eventosNativos": [
+    {
+      "tipo": "estado_local_hook",
+      "session": "ece96727-9d44-4907-8376-6c3799c9bb20",
+      "estado": "pendente_telemetria",
+      "papel": "orquestrador",
+      "modelo": null,
+      "modeloDeclarado": null,
+      "esforco": null,
+      "motivo": null
+    },
+    {
+      "tipo": "estado_local_hook",
+      "session": "ece96727-9d44-4907-8376-6c3799c9bb20",
+      "estado": "revogada",
+      "papel": null,
+      "modelo": null,
+      "modeloDeclarado": null,
+      "esforco": null,
+      "motivo": "Troca de modelo ou fim da sessão; reinicie pela entrada controlada"
+    }
+  ],
+  "modeloChamado": false,
+  "gitIndependente": true,
+  "limite": "Inicialização nativa e SessionEnd; status line/PreToolUse interativos ainda pendentes."
+}

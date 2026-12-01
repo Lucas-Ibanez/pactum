@@ -1,0 +1,1 @@
+Execução intermediária usou a cópia instalacao-limpa durante a preparação de candidato-final. Não certifica o hash final. Passou até marca; E2E recusou iniciar porque a porta4173 estava ocupada. Log preservado; não houve encerramento de processo de dono desconhecido.

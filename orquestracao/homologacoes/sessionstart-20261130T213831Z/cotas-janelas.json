@@ -1,0 +1,54 @@
+{
+  "timezone": "America/Sao_Paulo",
+  "origem": "definicao_por_Codex_por_delegacao_expressa_do_Lucas",
+  "referencia": "Mensagem do Lucas nesta sessão: defina as cotas/janelas, aprove o plano futuro, revise skills/licenças e aprove o diff R3.",
+  "limiteFinanceiroAdicionalBRL": 0,
+  "apiPagaAutorizada": false,
+  "fallbackAutomatico": false,
+  "usoRealDosPlanos": "nao_consultado; percentuais/capacidade reais devem ser conferidos pelo Lucas em /usage e interfaces oficiais",
+  "unidades": "turnos de usuário Claude e execuções CLI externas; não equivalem a tokens ou cotas comerciais",
+  "parada": "Ao atingir 80% de qualquer teto local ou do recurso comercial, interromper chamadas dependentes; menor limite prevalece. Nunca converter teto em garantia de disponibilidade.",
+  "janelas": [
+    {
+      "data": "2026-11-30",
+      "inicio": "21:00",
+      "fim": "21:45",
+      "objetivo": "somente homologacao manual em fixtures",
+      "provedores": {
+        "anthropic": {
+          "tetoTurnosUsuario": 5,
+          "paradaEmTurnos": 4,
+          "planejados": 4
+        },
+        "openai": {
+          "chamadasAdicionais": 0
+        },
+        "google": {
+          "chamadasAdicionais": 0
+        }
+      },
+      "iniciador": "Lucas; nenhum agendamento ou execução automática"
+    },
+    {
+      "data": "2026-12-01",
+      "inicio": "09:00",
+      "fim": "10:00",
+      "objetivo": "revisar pendencias/contratos; sem iniciar MVP nesta entrega",
+      "execucao": "condicionada a homologação, revisão/julgamento, aprovação exata R3 e autorização da etapa; outras IAs não chamadas nesta sessão",
+      "tetosDefinidosParaEtapaPosterior": {
+        "anthropic": {
+          "tetoTurnosUsuario": 10,
+          "paradaEmTurnos": 8
+        },
+        "openai": {
+          "tetoExecucoesCli": 5,
+          "paradaEmExecucoes": 4
+        },
+        "google": {
+          "tetoExecucoesCli": 5,
+          "paradaEmExecucoes": 4
+        }
+      }
+    }
+  ]
+}

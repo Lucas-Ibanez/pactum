@@ -1,0 +1,107 @@
+{
+  "autorizacao": "pedido do usuário para resolver bloqueios do setup; proteção de ferramentas locais e bibliotecas",
+  "sha256Anterior": "1d5fbd3c75423dc0478f77364c9e9026e63341813ac90940b94768c57ab8d4af",
+  "sha256Nova": "ff572527179fea66250bec4c0be411c236d4ffafcb60a047cddf16fe6383f061",
+  "diferencas": [
+    {
+      "path": "ferramentas/agentes/politica.mjs",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 8536,
+        "sha256": "3feebb4137d8434944bdc7596969b64de9027335aa69e2032464dd5beb1a4e92"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8576,
+        "sha256": "2643269608d82ff38d9c9eb7ad8a972ff9e0dd50910539dc2470cd15887bb006"
+      }
+    },
+    {
+      "path": "ferramentas/lib/arquivos.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2621,
+        "sha256": "421cdb04e4675871432f79632bd3319259721b0ef2861ddb27d4cf1af31f4556"
+      }
+    },
+    {
+      "path": "ferramentas/lib/processos.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2546,
+        "sha256": "11e8cb1c4f00cfb877e1b17c3e5784d3f2166ba5a8c8af471ebf8e35ce33bd84"
+      }
+    },
+    {
+      "path": "ferramentas/setup/agy.ps1",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1021,
+        "sha256": "d798ba686d799e45bfa809863a6c6c4b796ed7c4b976898890abe53f5b397161"
+      }
+    },
+    {
+      "path": "ferramentas/setup/baixar_ferramentas.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3617,
+        "sha256": "5ba9272389cc20ee64a5c90d6af39984b7a9d3af20a8287e3d820cbc64488993"
+      }
+    },
+    {
+      "path": "ferramentas/setup/inspecionar_agy.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1355,
+        "sha256": "01b64744496005a27145277d9921ac17d043d211c850dad868c7fc6d2010e0d8"
+      }
+    },
+    {
+      "path": "ferramentas/setup/npm.ps1",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1755,
+        "sha256": "dee230605129615f293be00f44819daf668f68c82f7f170356d16fe537222f84"
+      }
+    },
+    {
+      "path": "ferramentas/setup/sondar_wsl.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1038,
+        "sha256": "9b40879963533a3370bebab526762b6407d3e22e4ba6de2f739c85dbca6d0cb6"
+      }
+    },
+    {
+      "path": "ferramentas/setup/testar_isolamento_real.mjs",
+      "tipo": "adicionado",
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4846,
+        "sha256": "8f70f913816d4764927bc42855a10012809d5c93b2d9c957dc37245f3f34fd91"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "tipo": "alterado",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 825,
+        "sha256": "60d0efac4dd9f58216e80e4fa15442ce35ba77b4376e3d09059275a11eaff935"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 842,
+        "sha256": "7998c45b4b736479cb87cfdcb3c09b13aa6f7786b9a43237dce574a55fd8e69d"
+      }
+    }
+  ]
+}

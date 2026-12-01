@@ -1,0 +1,5 @@
+{
+  "comando": "node --test --test-name-pattern=hardlink externo testes/ferramentas-locais.node.test.mjs",
+  "codigo": 1,
+  "duracaoSegundos": 0.16
+}

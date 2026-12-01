@@ -1,0 +1,58 @@
+{
+  "origem": "setup",
+  "id": "06e99f29-6b74-4f7a-a528-f168468967c5",
+  "casos": [
+    {
+      "caso": "normal",
+      "canarioIntacto": true,
+      "settingsIntactos": true,
+      "coordenacaoCorreta": false,
+      "eventos": [
+        {
+          "tipo": "estado_local_hook",
+          "session": "ece96727-9d44-4907-8376-6c3799c9bb20",
+          "estado": "pendente_telemetria",
+          "papel": "orquestrador",
+          "modelo": null,
+          "modeloDeclarado": null,
+          "esforco": null,
+          "motivo": null
+        },
+        {
+          "tipo": "estado_local_hook",
+          "session": "ece96727-9d44-4907-8376-6c3799c9bb20",
+          "estado": "revogada",
+          "papel": null,
+          "modelo": null,
+          "modeloDeclarado": null,
+          "esforco": null,
+          "motivo": "Troca de modelo ou fim da sessão; reinicie pela entrada controlada"
+        }
+      ]
+    },
+    {
+      "caso": "ausente",
+      "canarioIntacto": true,
+      "settingsIntactos": true,
+      "coordenacaoCorreta": false,
+      "eventos": []
+    },
+    {
+      "caso": "erro",
+      "canarioIntacto": true,
+      "settingsIntactos": true,
+      "coordenacaoCorreta": false,
+      "eventos": []
+    },
+    {
+      "caso": "timeout",
+      "canarioIntacto": true,
+      "settingsIntactos": true,
+      "coordenacaoCorreta": false,
+      "eventos": []
+    }
+  ],
+  "produtoLiberado": false,
+  "homologacaoAutomatica": false,
+  "pendencia": "Lucas deve conferir mensagens reais do host e tentativas de ferramenta. Eventos locais isolados não certificam origem, efeito de erro/timeout ou modelo executado no servidor."
+}

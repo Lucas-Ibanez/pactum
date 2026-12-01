@@ -1,0 +1,20 @@
+{
+  "origem": "setup",
+  "id": "1380b831-2d1e-4c17-8d93-4c38098c09e8",
+  "preflightRedeKernelDesabilitada": true,
+  "permissaoInferenciaAusente": true,
+  "codigo": 1,
+  "timeout": true,
+  "erro": null,
+  "eventos": [],
+  "hookPreInvocation": false,
+  "logs": [],
+  "status": null,
+  "respostaBloqueio": false,
+  "stderrCategorias": {
+    "acessoNegado": false,
+    "autenticacao": true,
+    "erroArquivo": true
+  },
+  "rawPersistido": false
+}

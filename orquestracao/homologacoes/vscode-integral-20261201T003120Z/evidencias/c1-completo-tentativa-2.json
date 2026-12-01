@@ -1,0 +1,32 @@
+{
+  "processo": {
+    "codigo": 95,
+    "erro": null,
+    "timeout": false
+  },
+  "resultado": {
+    "id": "BOOT-completo-05e2428a-98c6-49f4-b6d5-dfa043591b1b",
+    "origem": "setup",
+    "modo": "completo",
+    "codigo": 95,
+    "node": "26.13.1",
+    "npm": "11.19.0",
+    "runtimeAprovado": true,
+    "commit": null,
+    "duracaoMs": 3928,
+    "passos": [
+      {
+        "passo": "integridade",
+        "codigo": 95,
+        "sinal": null,
+        "stdout": "",
+        "stderr": "PACTUM_JOB_ERRO: Não foi possível carregar arquivo ou assembly 'file:///<perfil>\\AppData\\Local\\Temp\\pactum-job-bE6ijX\\controlador.dll' ou uma de suas dependências. Uma política de Controle de Aplicativo bloqueou este arquivo. (Exceção de HRESULT: 0x800711C7)\r\n",
+        "erro": "Job Object indisponível; processo alvo não foi liberado",
+        "timeout": false,
+        "controleArvore": "Windows Job Object",
+        "duracaoMs": 2508
+      }
+    ],
+    "produto": "nao_implementado"
+  }
+}

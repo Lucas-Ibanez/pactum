@@ -1,0 +1,46 @@
+--- antes/ferramentas/lib/processo_windows.cs
++++ depois/ferramentas/lib/processo_windows.cs
+@@ -68,6 +68,9 @@
+     }
+     // Regras do argv do Windows; nenhum interpretador de shell é chamado.
+     static string Citar(string valor) {
++        // CLIs como wsl.exe também interpretam a linha nativa: flags simples
++        // precisam permanecer sem aspas. Valores vazios/especiais usam argv CRT.
++        if (valor.Length > 0 && valor.IndexOfAny(new char[] { ' ', '\t', '\n', '\r', '"' }) < 0) return valor;
+         var texto = new StringBuilder("\""); int barras = 0;
+         foreach (char c in valor) {
+             if (c == '\\') { barras++; continue; }
+--- antes/ferramentas/agentes/mxc.mjs
++++ depois/ferramentas/agentes/mxc.mjs
+@@ -35,7 +35,7 @@
+ }
+ 
+ export function ambienteBroker(){
+-  return Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(?:SystemRoot|windir|COMSPEC|PATHEXT|PATH|USERPROFILE|HOME|APPDATA|LOCALAPPDATA|TEMP|TMP|CODEX_HOME)$/i.test(k)));
++  return Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(?:SystemRoot|SystemDrive|windir|COMSPEC|PATHEXT|PATH|USERPROFILE|HOME|APPDATA|LOCALAPPDATA|TEMP|TMP|CODEX_HOME)$/i.test(k)));
+ }
+ 
+ export function argumentosSmokeCodexMxc(config){
+--- antes/testes/executores.node.test.mjs
++++ depois/testes/executores.node.test.mjs
+@@ -13,9 +13,20 @@
+ import { executar } from '../ferramentas/agentes/executar.mjs';
+ import { temporario } from './apoio/temporario.mjs';
+ import { iniciarExecucao, rodarVinculado } from '../ferramentas/agentes/execucao_vinculada.mjs';
++import { ambienteBroker } from '../ferramentas/agentes/mxc.mjs';
+ 
+ const vinculo=(opcoes={})=>iniciarExecucao({tarefa:'BOOT-fixture',candidato:'a'.repeat(64),modelo:'fixo',esforco:'high',area:temporario('.cache/resultado-'),...opcoes});
+ async function fixture(codigo,options={}){return rodar(process.execPath,['-e',codigo],options);}
++test('processo preserva argumentos vazios, Unicode, aspas, barras e metacaracteres sem shell',async()=>{
++  const valores=['--flag','', 'ação com espaço', 'fim com espaço\\', 'aspas"internas', '$texto; &(literal)', '\\servidor\\pasta'];
++  const p=await rodar(process.execPath,['-e','console.log(JSON.stringify(process.argv.slice(1)))','--',...valores]);
++  assert.equal(p.codigo,0);assert.equal(p.erro,null);assert.deepEqual(JSON.parse(p.stdout),valores);
++});
++test('broker conserva SystemDrive público e exclui credencial canário',()=>{
++  const nome='PACTUM_TEST_API_KEY',antes=process.env[nome];process.env[nome]='FICTICIO';
++  try{const env=ambienteBroker();assert.equal(env[nome],undefined);if(process.env.SystemDrive)assert.equal(Object.entries(env).find(([k])=>k.toLowerCase()==='systemdrive')?.[1],process.env.SystemDrive);}
++  finally{if(antes===undefined)delete process.env[nome];else process.env[nome]=antes;}
++});
+ async function resultadoFixture(codigo,{artefatos=[],...opcoes}={}){
+   const execucao=vinculo({artefatos});
+   const p=await rodarVinculado(execucao,process.execPath,['-e',codigo],opcoes);

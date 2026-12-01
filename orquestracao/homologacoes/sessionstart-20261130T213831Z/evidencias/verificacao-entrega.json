@@ -1,0 +1,11 @@
+{
+  "origem": "setup",
+  "candidato": "64f8bf6f1b355a68ba6fd65b409fe4bd220d6e7a7208d0ed8bfdb85813905fe1",
+  "linksLocaisValidos": true,
+  "semControlesInvalidosNosDocumentos": true,
+  "quatroFixturesComFerramentasIguaisAoCandidato": true,
+  "baselineCodigo": 0,
+  "hashesRaizIguais": true,
+  "externasAtivas": 0,
+  "produtoLiberado": false
+}
