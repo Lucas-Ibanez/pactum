@@ -84,3 +84,12 @@ Nome: **Laura Narume**, analista da Pactum (personagem fictícia; o Lucas enviar
 
 - Sai: a Visão geral em painel, a navegação Visão geral / Acordo / Evidências / Histórico / Custos, a lista "Pontos do campus" e os botões de destacar cartão.
 - Depois: visor das evidências de cada passo (além do D01), economia da etapa 7 com números (exige módulo de domínio) e a troca do retrato provisório pelo SVG do Lucas.
+
+## Esclarecimentos v2.1 (01/12/2026, antes da interface)
+
+Fecham pontos que a v2 deixava abertos, conforme a revisão dos e2e (T-012-R-5d3432e9). Não mudam nenhuma regra acima.
+
+- **Etapa 1 (Início):** os assuntos em destaque são as duas obrigações, como `section` com os nomes "Água da rede" e "Aporte comunitário", cada uma só com a descrição do compromisso (o que é acompanhado e por quem), **sem nenhum valor, status ou data de E00 em diante**.
+- **Etapa 7 (Conclusão):** o resumo são os quatro cartões do contrato v1 ("Água da rede", "Aporte comunitário", "Garantia" e "Continuidade") com o estado projetado de E14 e os mesmos textos e rótulos do contrato v1, inclusive "No prazo" com essa grafia.
+- **SVGs do palco:** todo SVG dentro da região do palco, inclusive ícones, é decorativo e leva `aria-hidden="true"` e `focusable="false"`.
+- **Avisos de URL:** os textos do contrato v1 podem ganhar um complemento adequado à jornada, mas cada aviso começa exatamente pela primeira frase do contrato v1.
