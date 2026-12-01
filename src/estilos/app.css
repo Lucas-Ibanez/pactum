@@ -40,6 +40,7 @@ button {
   position: relative;
   height: 100dvh;
   max-height: 100dvh;
+  overflow: clip;
   display: flex;
   flex-direction: column;
 }
@@ -50,6 +51,8 @@ button {
 
 .somente-leitor {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 1px;
   height: 1px;
   padding: 0;
@@ -154,6 +157,7 @@ button {
 
 /* Conteúdo principal da jornada — sem rolagem do documento */
 .jornada-principal {
+  position: relative;
   flex: 1 1 0;
   min-height: 0;
   width: 100%;
@@ -335,6 +339,7 @@ p {
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: var(--p-space-5);
   align-items: stretch;
 }
@@ -714,15 +719,17 @@ p {
 
 /* Coluna direita com rolagem contida e rotulada */
 .coluna-narrativa {
+  position: relative;
   height: 100%;
   min-height: 0;
   min-width: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scroll-padding-block: 8px;
   display: flex;
   flex-direction: column;
   gap: var(--p-space-3);
-  padding: 4px;
+  padding: 6px;
 }
 
 /* Guia da analista Laura Narume */
@@ -849,6 +856,7 @@ p {
 
 /* Grade e cartões de assunto */
 .grade-assuntos {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: var(--p-space-3);
@@ -1189,10 +1197,13 @@ p {
 
 /* Evidências deste passo (etapas 2 a 6) */
 .evidencias-passo {
+  position: relative;
   flex-shrink: 0;
+  min-height: 0;
   max-height: 280px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scroll-padding-block: 8px;
   background: var(--p-surface);
   border: 1px solid var(--p-border);
   border-radius: var(--p-radius-md);
@@ -1220,6 +1231,7 @@ p {
 }
 
 .evidencia-botao {
+  position: relative;
   width: 100%;
   min-height: 44px;
   min-width: 44px;

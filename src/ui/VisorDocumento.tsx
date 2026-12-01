@@ -1,11 +1,28 @@
-import { useEffect, useState } from 'react';
+import { Component, lazy, Suspense, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { AlertCircle, Info } from 'lucide-react';
 import { carregarDocumento } from '../gerado/documentos/index';
 import { textos } from '../textos/pt-BR';
-import DocumentoMarkdown from './DocumentoMarkdown';
 import type { EvidenciaPassoItem } from './EvidenciasPasso';
 import { formatarInstante } from './formatos';
+
+const DocumentoMarkdown = lazy(() => import('./DocumentoMarkdown'));
+
+class LimiteDocumentoVisor extends Component<
+  { readonly erroFallback: ReactNode; readonly children: ReactNode },
+  { readonly erro: boolean }
+> {
+  state = { erro: false };
+
+  static getDerivedStateFromError(): { erro: boolean } {
+    return { erro: true };
+  }
+
+  render(): ReactNode {
+    return this.state.erro ? this.props.erroFallback : this.props.children;
+  }
+}
 
 type EstadoCarga =
   | { readonly status: 'pronto'; readonly chave: number; readonly conteudo: string }
@@ -74,6 +91,25 @@ export default function VisorDocumento({
     documento !== null ? formatarInstante(documento.disponivelEm) : '';
   const hashCurto = documento !== null ? documento.sha256.slice(0, 12) : '';
 
+  const estadoCarregando = (
+    <p role="status" className="visor-estado">
+      {textos.evidencias.carregando}
+    </p>
+  );
+
+  const estadoErro = (
+    <div role="alert" className="visor-estado visor-erro">
+      <AlertCircle
+        aria-hidden="true"
+        focusable="false"
+        size={18}
+        strokeWidth={1.75}
+        className="visor-erro-icone"
+      />
+      <span>{textos.evidencias.falha}</span>
+    </div>
+  );
+
   return (
     <Dialog.Root
       open={aberto}
@@ -130,30 +166,22 @@ export default function VisorDocumento({
                 </p>
               </div>
 
-              {cargaAtual === null && (
-                <p role="status" className="visor-estado">
-                  {textos.evidencias.carregando}
-                </p>
-              )}
+              {cargaAtual === null && estadoCarregando}
 
-              {cargaAtual?.status === 'erro' && (
-                <div role="alert" className="visor-estado visor-erro">
-                  <AlertCircle
-                    aria-hidden="true"
-                    focusable="false"
-                    size={18}
-                    strokeWidth={1.75}
-                    className="visor-erro-icone"
-                  />
-                  <span>{textos.evidencias.falha}</span>
-                </div>
-              )}
+              {cargaAtual?.status === 'erro' && estadoErro}
 
               {cargaAtual?.status === 'pronto' && (
-                <DocumentoMarkdown
-                  conteudo={cargaAtual.conteudo}
-                  rotuloArtigo={tituloVisor}
-                />
+                <LimiteDocumentoVisor
+                  key={chaveAbertura}
+                  erroFallback={estadoErro}
+                >
+                  <Suspense fallback={estadoCarregando}>
+                    <DocumentoMarkdown
+                      conteudo={cargaAtual.conteudo}
+                      rotuloArtigo={tituloVisor}
+                    />
+                  </Suspense>
+                </LimiteDocumentoVisor>
               )}
             </>
           )}
