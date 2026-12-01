@@ -1,0 +1,193 @@
+diff --git a/src/dominio/tipos.ts b/src/dominio/tipos.ts
+index 5d459fb..825d763 100644
+--- a/src/dominio/tipos.ts
++++ b/src/dominio/tipos.ts
+@@ -217,9 +217,6 @@ export interface CursorReplay {
+   agora: InstanteEvento;
+ }
+ 
+-/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §6.3 e docs/roteiro-v2.md §6.2, §20.1 item 2. */
+-export type SituacaoVisibilidadeProposta = 'disponivel' | 'indisponivel_no_instante';
+-
+ /** Quantia monetária em centavos inteiros com moeda e base declaradas; Fonte: docs/stack-v2.md §2.3, §6.1 e dados/canonico/dados/economia_tres_anos.csv (money_basis). */
+ export interface ValorMonetario {
+   centavos: Centavos;
+@@ -236,29 +233,44 @@ export interface MedidaVolume {
+ /** código proposto; não consta das fontes; conceito em docs/stack-v2.md §6.3, §7.1 e dados/canonico/guia_de_dados.md (Leituras). */
+ export type MotivoAusenciaProposto = 'nao_disponivel_no_instante' | 'nao_fornecido';
+ 
+-/** Representação explícita de valor ausente, jamais equivalente a zero (discriminador estrutural 'ausente' proposto); Fonte: docs/stack-v2.md §6.1, §7.1 e docs/roteiro-v2.md §6.2, §6.4. */
++/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §6.1, §7.1 e docs/roteiro-v2.md §6.2, §6.4. */
++export type EstadoAusenteProposto = 'ausente';
++
++/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §6.1, §7.1 e dados/canonico/guia_de_dados.md (Leituras). */
++export type EstadoPresenteProposto = 'presente';
++
++/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.1, §13.1 item 2 e docs/roteiro-v2.md §6.2, §20.1 item 2. */
++export type EstadoTotalMensalCompletoProposto = 'completo';
++
++/** Representação explícita de valor ausente, jamais equivalente a zero; Fonte: docs/stack-v2.md §6.1, §7.1 e docs/roteiro-v2.md §6.2, §6.4. */
+ export interface ValorAusente {
+-  estado: 'ausente';
++  estado: EstadoAusenteProposto;
+   motivo: MotivoAusenciaProposto;
+ }
+ 
+-/** Volume de água presente em m³ inteiros com unidade explícita (distinto de ausência; discriminador estrutural 'presente' proposto); Fonte: dados/canonico/dados/leituras_completas.csv e docs/stack-v2.md §2.3, §6.1. */
++/** Volume de água presente em m³ inteiros com unidade explícita (distinto de ausência); Fonte: dados/canonico/dados/leituras_completas.csv e docs/stack-v2.md §2.3, §6.1. */
+ export interface VolumePresente {
+-  estado: 'presente';
++  estado: EstadoPresenteProposto;
+   valor: M3;
+   unidade: UnidadeVolume;
+ }
+ 
+-/** Volume diário discriminado entre medição presente e ausência explícita (nunca imputar zero); Fonte: docs/stack-v2.md §6.1, §7.1, docs/roteiro-v2.md §6.2, §20.1 item 2 e dados/canonico/guia_de_dados.md (Leituras). */
+-export type VolumeDiario = VolumePresente | ValorAusente;
++/** Volume diário discriminado entre medição presente e ausência explícita (nunca imputar zero), distinto de VolumeBlocoAgua em compilação por marca de tipo; Fonte: docs/stack-v2.md §6.1, §7.1, docs/roteiro-v2.md §6.2, §20.1 item 2 e dados/canonico/guia_de_dados.md (Leituras). */
++export type VolumeDiario = (VolumePresente | ValorAusente) & {
++  readonly __volume: 'diario';
++};
+ 
+-/** Volume total de um bloco hídrico (normal ou alerta) discriminado entre volume completo presente e ausência explícita (nunca imputar zero); Fonte: docs/stack-v2.md §6.1, §7.1 e docs/roteiro-v2.md §5.3, §6.1, §6.4. */
+-export type VolumeBlocoAgua = VolumePresente | ValorAusente;
++/** Volume total de um bloco hídrico (normal ou alerta) discriminado entre volume completo presente e ausência explícita (nunca imputar zero), distinto de VolumeDiario em compilação por marca de tipo; Fonte: docs/stack-v2.md §6.1, §7.1 e docs/roteiro-v2.md §5.3, §6.1, §6.4. */
++export type VolumeBlocoAgua = (VolumePresente | ValorAusente) & {
++  readonly __volume: 'bloco';
++};
+ 
+-/** Grandeza observável que separa presença de ausência explícita sem usar zero como sentinela (discriminador estrutural 'presente' proposto); Fonte: docs/stack-v2.md §6.1, §7.1 e dados/canonico/guia_de_dados.md (Leituras). */
+-export type MedicaoObservavel<T> = { estado: 'presente'; valor: T } | ValorAusente;
++/** Grandeza observável que separa presença de ausência explícita sem usar zero como sentinela; Fonte: docs/stack-v2.md §6.1, §7.1 e dados/canonico/guia_de_dados.md (Leituras). */
++export type MedicaoObservavel<T> =
++  | { estado: EstadoPresenteProposto; valor: T }
++  | ValorAusente;
+ 
+-/** Total mensal de água distinguindo total desconhecido (apenas soma observada) de mês completo (discriminadores 'desconhecido' de docs/stack-v2.md §13.1 item 2 e 'completo' proposto); Fonte: docs/stack-v2.md §7.1, §13.1 item 2 e docs/roteiro-v2.md §6.2, §20.1 item 2. */
++/** Total mensal de água distinguindo total desconhecido (apenas soma observada; discriminador 'desconhecido' em docs/stack-v2.md §13.1 item 2) de mês completo (EstadoTotalMensalCompletoProposto); Fonte: docs/stack-v2.md §7.1, §13.1 item 2 e docs/roteiro-v2.md §6.2, §20.1 item 2. */
+ export type TotalMensalAgua =
+   | {
+       estado: 'desconhecido';
+@@ -268,7 +280,7 @@ export type TotalMensalAgua =
+       diasEsperados: number;
+     }
+   | {
+-      estado: 'completo';
++      estado: EstadoTotalMensalCompletoProposto;
+       total: M3;
+       unidade: UnidadeVolume;
+       diasConhecidos: number;
+@@ -384,7 +396,7 @@ export type TipoLancamentoFinanceiro =
+ export type ChaveIdempotenciaFinanceira =
+   `${EscopoFinanceiro}:${string}:${TipoLancamentoFinanceiro}`;
+ 
+-/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.2, §13.2. */
++/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.2; uso previsto nos testes de docs/stack-v2.md §13.2 (grupo Idempotência: marco repetido, mesma referência com outro tipo e conteúdo divergente que abre pendência) e §13.1 item 8. */
+ export type ResultadoIdempotenciaProposto =
+   | 'aplicado'
+   | 'duplicado_mesmo_conteudo'
+@@ -406,7 +418,7 @@ export interface MarcoFinanceiro {
+   chaveIdempotencia: ChaveIdempotenciaFinanceira;
+ }
+ 
+-/** Marco E13 — honra da garantia informada pelo banco (baixa garantia e abre conciliação, sem crédito confirmado); Fonte: dados/canonico/eventos.json (E13, recorded_at), dados/canonico/dados/lancamentos_consolidados.csv (FIN-04, recorded_at), dados/canonico/acoes_e_evidencias.md (E13) e docs/stack-v2.md §7.2. */
++/** Marco E13 — honra da garantia informada pelo banco (baixa garantia e abre conciliação, sem crédito confirmado); Fonte: dados/canonico/eventos.json (E13, recorded_at), dados/canonico/dados/lancamentos_consolidados.csv (FIN-04, recorded_at), dados/canonico/acoes_e_evidencias.md (E13) e docs/stack-v2.md §7.2. Nota: nas fontes só existe recorded_at, mapeado para conhecidoEm (docs/mapeamento-dados.md). */
+ export interface MarcoHonraGarantiaE13 {
+   eventoId: 'E13';
+   ator: 'bank';
+@@ -416,10 +428,10 @@ export interface MarcoHonraGarantiaE13 {
+   pedidoId: string;
+   transacaoId: string;
+   valorCentavos: Centavos;
+-  conhecidoEm: InstanteEvento;
++  conhecidoEm: InstanteConhecimento;
+ }
+ 
+-/** Marco E13B — confirmação de crédito pela beneficiária Fundação (encerra conciliação sem baixar garantia novamente); Fonte: dados/canonico/eventos.json (E13B, recorded_at), dados/canonico/dados/lancamentos_consolidados.csv (FIN-05, recorded_at), dados/canonico/acoes_e_evidencias.md (E13B) e docs/stack-v2.md §7.2. */
++/** Marco E13B — confirmação de crédito pela beneficiária Fundação (encerra conciliação sem baixar garantia novamente); Fonte: dados/canonico/eventos.json (E13B, recorded_at), dados/canonico/dados/lancamentos_consolidados.csv (FIN-05, recorded_at), dados/canonico/acoes_e_evidencias.md (E13B) e docs/stack-v2.md §7.2. Nota: nas fontes só existe recorded_at, mapeado para conhecidoEm (docs/mapeamento-dados.md). */
+ export interface MarcoCreditoConfirmadoE13B {
+   eventoId: 'E13B';
+   ator: 'foundation';
+@@ -429,7 +441,7 @@ export interface MarcoCreditoConfirmadoE13B {
+   pedidoId: string;
+   transacaoId: string;
+   valorCentavos: Centavos;
+-  conhecidoEm: InstanteEvento;
++  conhecidoEm: InstanteConhecimento;
+ }
+ 
+ /** Pré-condições cumulativas exigidas além da exposição positiva para autorizar pedido de garantia; Fonte: docs/stack-v2.md §2.3, §7.2 e docs/roteiro-v2.md §5.2, §8. */
+@@ -469,13 +481,18 @@ export interface EstadoFinanceiro {
+ /** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.3 e dados/canonico/dados/obrigacoes_resumo.json (calendario). */
+ export type RegraCalendarioFicticioProposta = 'segunda_a_sexta_sem_feriados';
+ 
+-/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.3, docs/roteiro-v2.md §5.1–5.2, §7 e dados/canonico/dados/obrigacoes_resumo.json (F1, G1). */
+-export type TipoPrazoProposto =
+-  | 'vencimento_aporte'
++/** código proposto; não consta das fontes; conceito em docs/roteiro-v2.md §5.1 e dados/canonico/dados/obrigacoes_resumo.json (F1.vencimento). */
++export type TipoPrazoDataFixaProposto = 'vencimento_aporte';
++
++/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.3, docs/roteiro-v2.md §5.2, §7 e dados/canonico/dados/obrigacoes_resumo.json (F1, G1, calendario). */
++export type TipoPrazoDiasUteisProposto =
+   | 'cura_financeira'
+   | 'entrega_plano_corretivo'
+   | 'recomposicao_garantia';
+ 
++/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.3, docs/roteiro-v2.md §5.1–5.2, §7 e dados/canonico/dados/obrigacoes_resumo.json (F1, G1). */
++export type TipoPrazoProposto = TipoPrazoDataFixaProposto | TipoPrazoDiasUteisProposto;
++
+ /** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.3, §13.1 item 10 e docs/roteiro-v2.md §5.2, §9, §20.1 item 10. */
+ export type SituacaoPrazoProposta =
+   | 'nao_iniciado'
+@@ -484,9 +501,9 @@ export type SituacaoPrazoProposta =
+   | 'cumprido_no_prazo'
+   | 'encerrado_sem_cumprimento';
+ 
+-/** Definição declarativa de prazo por data civil fixa vencendo às 17h locais (ex.: vencimento do aporte F1); Fonte: dados/canonico/dados/obrigacoes_resumo.json (F1.vencimento) e docs/roteiro-v2.md §5.1. */
++/** Definição declarativa de prazo por data civil fixa vencendo às 17h locais (vencimento do aporte F1); Fonte: dados/canonico/dados/obrigacoes_resumo.json (F1.vencimento) e docs/roteiro-v2.md §5.1. */
+ export interface DefinicaoPrazoDataFixa {
+-  tipo: TipoPrazoProposto;
++  tipo: TipoPrazoDataFixaProposto;
+   obrigacao: ObrigacaoId;
+   fuso: FusoOperacional;
+   venceEmDiaCivil: DiaCivil;
+@@ -499,7 +516,7 @@ export interface DefinicaoPrazoDataFixa {
+ 
+ /** Definição declarativa de prazo por contagem em dias úteis civis vencendo às 17h locais (cura, plano corretivo e recomposição); Fonte: docs/stack-v2.md §7.3 e dados/canonico/dados/obrigacoes_resumo.json (F1, G1, calendario). */
+ export interface DefinicaoPrazoDiasUteis {
+-  tipo: TipoPrazoProposto;
++  tipo: TipoPrazoDiasUteisProposto;
+   obrigacao: ObrigacaoId;
+   calendario: RegraCalendarioFicticioProposta;
+   fuso: FusoOperacional;
+@@ -548,14 +565,6 @@ export interface EstadoPlanoCorretivo {
+   proximaEvidenciaPrevista: DiaCivil | null;
+ }
+ 
+-/** código proposto; não consta das fontes; conceito em docs/stack-v2.md §7.4, §13.1 item 6 e docs/roteiro-v2.md §5.3, §20.1 item 6. */
+-export type ConsequenciaHidricaPermitidaProposta =
+-  | 'nenhuma_antes_da_comunicacao'
+-  | 'comunicacao_e_direito_de_contestacao'
+-  | 'revisao_tecnica_em_curso'
+-  | 'encaminhamento_contratual_para_plano'
+-  | 'acompanhamento_de_plano_sem_sancao_automatica';
+-
+ /** Códigos canônicos do eixo de transição/continuidade; Fonte: dados/canonico/dados/eventos_consolidados.csv (transition) e docs/stack-v2.md §7.4. */
+ export type EstadoTransicaoCanonico = 'not_announced' | 'conditions_not_attested';
+ 
+@@ -566,13 +575,13 @@ export type PendenciaContinuidadeProposta =
+   | 'acessos_operacionais'
+   | 'recomposicao_garantia';
+ 
+-/** Marco E14 — anúncio de intenção de venda sem transferência automática da dívida; Fonte: dados/canonico/eventos.json (E14, recorded_at), dados/canonico/acoes_e_evidencias.md (E14) e dados/canonico/dados/obrigacoes_resumo.json (T1). */
++/** Marco E14 — anúncio de intenção de venda sem transferência automática da dívida; Fonte: dados/canonico/eventos.json (E14, recorded_at), dados/canonico/acoes_e_evidencias.md (E14) e dados/canonico/dados/obrigacoes_resumo.json (T1). Nota: nas fontes só existe recorded_at, mapeado para conhecidoEm (docs/mapeamento-dados.md). */
+ export interface MarcoVendaAnunciadaE14 {
+   eventoId: 'E14';
+   ator: 'owner';
+   acao: 'announce_asset_sale';
+   documento: 'D17';
+-  conhecidoEm: InstanteEvento;
++  conhecidoEm: InstanteConhecimento;
+   compradorPretendido: 'buyer';
+ }
+ 

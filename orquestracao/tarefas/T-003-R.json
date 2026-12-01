@@ -1,0 +1,47 @@
+{
+  "id": "T-003-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R2",
+  "modelo": "claude-opus-5-5-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/dominio/",
+    "src/gerado/parametros.ts",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/mapeamento-dados.md",
+    "dados/canonico/guia_de_dados.md",
+    "dados/canonico/dados/obrigacoes_resumo.json",
+    "orquestracao/tarefas/T-003.json",
+    "orquestracao/tarefas/T-003.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-003/diff-completo.patch",
+    "orquestracao/execucoes/BOOT-completo-8b9c47f1-4162-40de-b006-fc2565e05d0d.json",
+    "orquestracao/execucoes/T-003-de143403-b6f7-452d-a6cc-8f31a63f8449/resposta.md",
+    "orquestracao/execucoes/T-001/revisao-claude-ciclo2.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Revise de forma independente o candidato do T-003: commit fc113a1 da branch tarefa/T-003, que altera só src/dominio/tipos.ts (diff completo contra a main no anexo diff-completo.patch; o arquivo inteiro está no workspace). Contrato: orquestracao/tarefas/T-003.json e T-003.md. Origem dos itens: achados menores M1–M4 do seu parecer anterior (anexo revisao-claude-ciclo2.md). Resposta do implementador: anexo resposta.md. Portão C1: anexo BOOT-completo-8b9c47f1…json (commit fc113a1, código 0, typecheck 0, Vitest 33/33, e2e 6/6, guardas 46/46). Confira por conta própria: (1) M1 — os três marcos usam InstanteConhecimento em conhecidoEm, coerente com DimensoesTempo, e o comentário de fonte não afirma nada que as fontes não tenham; (2) M2 — 'presente', 'ausente' e 'completo' isolados em tipos Proposto com o comentário padrão, e 'desconhecido' preservado com fonte; (3) M3 — VolumeDiario e VolumeBlocoAgua são de fato mutuamente não atribuíveis em compilação (avalie se a marca por interseção com a união cumpre isso sem tornar os tipos inabitáveis ou inúteis) e cada variante de DefinicaoPrazo rejeita o tipo de prazo da outra; (4) M4 — as decisões de remover SituacaoVisibilidadeProposta e ConsequenciaHidricaPermitidaProposta e de manter ResultadoIdempotenciaProposto procedem e estão justificadas; (5) só declarações de tipo, sem runtime; nenhum tipo importado por src/dominio/*.ts, src/gerado/ ou ferramentas/compilar_dados.ts mudou de forma (confira os imports); (6) nada além de M1–M4 foi alterado. Avalie C1 a C5 do T-003. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e trecho.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "código 0 no candidato fc113a1 (conferir anexo)" },
+    { "id": "C2", "esperado": "M1 atendido com comentário de fonte coerente" },
+    { "id": "C3", "esperado": "M2 e M3 atendidos; marcas e amarração de prazo efetivas em compilação" },
+    { "id": "C4", "esperado": "M4 decidido um a um, com justificativa procedente" },
+    { "id": "C5", "esperado": "somente src/dominio/tipos.ts alterado; só tipos; tipos importados fora dele intactos" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo os dois, pode disparar' (cadeia T-003: implementação, revisão e julgamento)."
+  },
+  "cadeia": {
+    "candidato": "fc113a1 (tarefa/T-003)",
+    "julgamento": "juiz-gemini, contrato T-003-J, com esta revisão como anexo"
+  }
+}

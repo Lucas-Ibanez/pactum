@@ -85,3 +85,11 @@
 {"origem":"setup","id":"BOOT-completo-720f47ae-7fd1-460e-9f8a-a78521827482","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"adapter","runId":"T-006-c7a8b9ea-7bc6-4676-8823-66f05b602acc","tarefa":"T-006","papel":"oraculo","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":177036}
 {"origem":"adapter","runId":"T-006-R-182e9499-f0ed-4940-9ff4-a7487fa9297a","tarefa":"T-006-R","papel":"revisor-claude","executor":"agy","status":"rejeitado","modeloPedido":"claude-opus-5-5-high","esforcoPedido":"high","uso":105506}
+{"origem":"adapter","runId":"T-003-de143403-b6f7-452d-a6cc-8f31a63f8449","tarefa":"T-003","papel":"dominio","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":274328}
+{"origem":"setup","id":"BOOT-completo-5449a796-294c-44bb-b131-2204bf8655e6","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-completo-8b9c47f1-4162-40de-b006-fc2565e05d0d","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-003-R-7d633e0f-1eda-4590-91fd-c4e5f9513ee3","tarefa":"T-003-R","papel":"revisor-claude","executor":"agy","status":"concluido","modeloPedido":"claude-opus-5-5-high","esforcoPedido":"high","uso":184368}
+{"origem":"adapter","runId":"T-003-J-54d3efab-0259-4159-a9f3-8670d298edaa","tarefa":"T-003-J","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":216348}
+{"origem":"setup","id":"BOOT-completo-9d2ea3a9-d965-4ca0-b54c-0261094626f8","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","evento":"predefinicao","de":"google","para":"gemini","evidencia":"orquestracao/execucoes/ARQ-05/predefinicoes/20261201T113846Z-google-para-gemini.json"}
+{"origem":"setup","id":"BOOT-completo-aded35f2-ceac-4c39-bf27-5c87ccf34ee4","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}

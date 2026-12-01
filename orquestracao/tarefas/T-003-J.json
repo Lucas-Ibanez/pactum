@@ -1,0 +1,51 @@
+{
+  "id": "T-003-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R2",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/dominio/",
+    "src/gerado/",
+    "testes/projecao.oraculo.test.ts",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/mapeamento-dados.md",
+    "dados/canonico/guia_de_dados.md",
+    "dados/canonico/dados/obrigacoes_resumo.json",
+    "orquestracao/tarefas/T-003.json",
+    "orquestracao/tarefas/T-003.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-003/diff-completo.patch",
+    "orquestracao/execucoes/BOOT-completo-8b9c47f1-4162-40de-b006-fc2565e05d0d.json",
+    "orquestracao/execucoes/T-003-de143403-b6f7-452d-a6cc-8f31a63f8449/resposta.md",
+    "orquestracao/execucoes/T-003-R-7d633e0f-1eda-4590-91fd-c4e5f9513ee3/resposta.md",
+    "orquestracao/execucoes/T-003/conferencia-orquestrador.md",
+    "orquestracao/execucoes/T-001/revisao-claude-ciclo2.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue de forma independente o candidato do T-003: commit fc113a1 da branch tarefa/T-003, que altera só src/dominio/tipos.ts para fechar os achados menores M1–M4 do T-001 (origem no anexo revisao-claude-ciclo2.md). Contrato: orquestracao/tarefas/T-003.json e T-003.md. Anexos: diff completo contra a main, evidência do portão C1 (BOOT-completo-8b9c47f1…json: commit fc113a1, código 0, typecheck 0, Vitest 33/33, e2e 6/6, guardas 46/46), resposta do implementador (dominio, gemini-4-neon-high), parecer do revisor-claude (claude-opus-5-5-high, APROVADO com três achados menores) e a conferência do orquestrador sobre os testes do oráculo. Não se apoie só no parecer do revisor nem no código 0: confira no arquivo src/dominio/tipos.ts do workspace. Questões: (1) M1, M2, M3 e M4 atendidos exatamente como pede o contrato; (2) as marcas de VolumeDiario/VolumeBlocoAgua e a amarração do tipo de prazo funcionam em compilação e não tornam os tipos inabitáveis; (3) as decisões do M4 procedem diante de docs/stack-v2.md §13.1–§13.2; (4) só declarações de tipo, sem runtime, e nenhum tipo importado por src/dominio/*.ts ou src/gerado/ mudou de forma; (5) os achados menores do revisor procedem e se algum deveria impedir a integração; (6) o oráculo T-004 (testes/projecao.oraculo.test.ts) está intacto. Avalie C1 a C5 do T-003. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e trecho.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "código 0 no candidato fc113a1 (conferir anexo)" },
+    { "id": "C2", "esperado": "M1 atendido com comentário de fonte coerente" },
+    { "id": "C3", "esperado": "M2 e M3 atendidos; marcas e amarração de prazo efetivas em compilação" },
+    { "id": "C4", "esperado": "M4 decidido um a um, com justificativa procedente" },
+    { "id": "C5", "esperado": "somente src/dominio/tipos.ts alterado; só tipos; tipos importados fora dele intactos" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo os dois, pode disparar' (cadeia T-003: implementação, revisão e julgamento)."
+  },
+  "cadeia": {
+    "candidato": "fc113a1 (tarefa/T-003)",
+    "revisao": "T-003-R-7d633e0f (APROVADO)",
+    "integracao": "Lucas"
+  }
+}

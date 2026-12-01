@@ -136,26 +136,98 @@ test('sanitiza perfil pessoal do Windows em qualquer escape',()=>{
   for(const s of [`C:${b}Users${b}fulano${b}AppData`,`C:${b}${b}Users${b}${b}fulano${b}${b}x`,'C:/Users/fulano/x',`${b}${b}${b}${b}Device${b}${b}${b}${b}HarddiskVolume3${b}${b}${b}${b}Users${b}${b}${b}${b}fulano`])assert.ok(!sanitizar(s).includes('fulano'),s);
 });
 
-// ARQ-04: só o orquestrador consome a assinatura Claude; os demais papéis rodam via agy.
-import { matriz, papeisNativos } from '../ferramentas/agentes/politica.mjs';
+// ARQ-05: três predefinições de cotas; o orquestrador fica sempre na assinatura Claude.
+import { matriz, papeisNativos, predefinicoes, predefinicaoAtiva, montarMatriz, resolverPredefinicao, subagenteNativoPermitido, trilhas, protegido } from '../ferramentas/agentes/politica.mjs';
 import { tipoPorPapel } from '../ferramentas/agentes/executar.mjs';
 import { verificar } from '../ferramentas/agentes/verificar.mjs';
-test('ARQ-04: todo papel fora o orquestrador usa agy, com tipo de saída e perfil materializado',()=>{
-  assert.deepEqual(papeisNativos,['orquestrador']);
+import { ajustarSettings, daPredefinicao } from '../ferramentas/agentes/predefinicao.mjs';
+import { regravarBaseline, protegidos } from '../ferramentas/guardas/baseline.mjs';
+test('ARQ-05: matriz ativa segue a predefinição, com perfis materializados e orquestrador na assinatura Claude',()=>{
+  const pd=predefinicoes[predefinicaoAtiva];
   for(const [papel,p] of Object.entries(matriz)){
-    if(papel==='orquestrador'){assert.equal(p.executor,'claude');continue;}
-    assert.equal(p.executor,'agy',papel);assert.ok(tipoPorPapel[papel],`${papel} sem tipo de saída`);
-    const perfil=json(seguro(raiz,`orquestracao/perfis/${papel}.json`));assert.equal(perfil.executor,'agy');assert.equal(perfil.modeloPrincipal.idCli,p.modeloPrincipal.idCli);
+    if(papel==='orquestrador'){assert.equal(p.executor,'claude');assert.equal(p.modeloPrincipal.idCli,'claude-opus-5-5');continue;}
+    assert.equal(p.executor,pd.papeis[papel].executor,papel);assert.ok(tipoPorPapel[papel],`${papel} sem tipo de saída`);
+    if(p.executor==='agy'){const perfil=json(seguro(raiz,`orquestracao/perfis/${papel}.json`));assert.equal(perfil.executor,'agy');assert.equal(perfil.modeloPrincipal.idCli,p.modeloPrincipal.idCli);}
+    else{assert.equal(p.escrita.length,0,`${papel} nativo precisa ser somente leitura`);assert.ok(fs.existsSync(seguro(raiz,`.claude/agents/${papel}.md`)));}
   }
-  assert.equal(matriz.interface.modeloPrincipal.idCli,'claude-sonnet-5-5-high');assert.equal(matriz.usabilidade.modeloPrincipal.idCli,'claude-sonnet-5-5-high');assert.equal(matriz['revisor-claude'].modeloPrincipal.idCli,'claude-opus-5-5-high');
-  assert.deepEqual(fs.readdirSync(seguro(raiz,'.claude/agents')).filter(f=>f.endsWith('.md')),['orquestrador.md']);
-  assert.equal(verificar().nativos,1);
+  assert.deepEqual(fs.readdirSync(seguro(raiz,'.claude/agents')).filter(f=>f.endsWith('.md')).sort(),papeisNativos.map(n=>`${n}.md`).sort());
+  const v=verificar();assert.equal(v.nativos,papeisNativos.length);assert.equal(v.predefinicao.ativa,predefinicaoAtiva);
+});
+test('ARQ-05: as três predefinições mudam só executor e modelo, com modelos homologados e trilhas válidas',()=>{
+  const homologados=json(seguro(raiz,'orquestracao/execucoes/BOOT-agy-escrita-resultado.json')).modelosHomologados;
+  const base=montarMatriz('google');
+  assert.deepEqual(Object.keys(predefinicoes),['gemini','google','ambas']);assert.deepEqual(Object.values(predefinicoes).map(p=>p.numero),[1,2,3]);
+  for(const nome of Object.keys(predefinicoes)){
+    const m=montarMatriz(nome);
+    assert.deepEqual(Object.keys(m),Object.keys(base));assert.deepEqual(m.orquestrador,base.orquestrador);
+    for(const [papel,p] of Object.entries(m)){
+      assert.deepEqual([p.esforco,p.escrita,p.skills],[base[papel].esforco,base[papel].escrita,base[papel].skills],`${nome}/${papel}`);
+      if(papel!=='orquestrador'&&p.executor==='claude')assert.equal(p.escrita.length,0,`${nome}/${papel}: nativo com escrita`);
+      if(p.executor==='agy')assert.ok(homologados.includes(p.modeloPrincipal.idCli),`${nome}/${papel}: ${p.modeloPrincipal.idCli} não homologado`);
+      assert.ok(p.reservas.every(r=>r.provedor===p.modeloPrincipal.provedor));
+    }
+    if(predefinicoes[nome].verificadorDeOutroProvedor)for(const papeis of Object.values(trilhas)){const [e,...vs]=papeis.map(x=>m[x].modeloPrincipal.provedor);assert.ok(vs.some(v=>v!==e),`${nome}: trilha sem provedor diferente`);}
+  }
+  const g=montarMatriz('gemini');
+  for(const [papel,p] of Object.entries(g))if(papel!=='orquestrador'){assert.equal(p.executor,'agy');assert.equal(p.modeloPrincipal.provedor,'google',papel);}
+  assert.equal(base.interface.modeloPrincipal.idCli,'claude-sonnet-5-5-high');assert.equal(base['revisor-claude'].modeloPrincipal.idCli,'claude-opus-5-5-high');
+  assert.ok(Object.entries(base).every(([n,p])=>n==='orquestrador'||p.executor==='agy'));
+  const a=montarMatriz('ambas');
+  assert.deepEqual(Object.entries(a).filter(([,p])=>p.executor==='claude').map(([n])=>n),['orquestrador','revisor-claude']);
+  assert.equal(a['revisor-claude'].modeloPrincipal.idCli,'claude-opus-5-5');assert.equal(a.interface.executor,'agy');
+});
+test('ARQ-05: predefinição por número ou nome; hook só libera subagente nativo somente leitura da predefinição',()=>{
+  assert.equal(resolverPredefinicao('1'),'gemini');assert.equal(resolverPredefinicao(2),'google');assert.equal(resolverPredefinicao('ambas'),'ambas');
+  assert.throws(()=>resolverPredefinicao('4'),/desconhecida/);assert.throws(()=>montarMatriz('openai'),/desconhecida/);
+  const a=montarMatriz('ambas');
+  assert.equal(subagenteNativoPermitido(a,'revisor-claude'),true);
+  for(const t of ['interface','orquestrador','dominio','general-purpose',undefined])assert.equal(subagenteNativoPermitido(a,t),false,String(t));
+  for(const n of ['gemini','google'])assert.equal(subagenteNativoPermitido(montarMatriz(n),'revisor-claude'),false,n);
+});
+test('ARQ-05: troca ajusta o deny de Agent e só aceita mudança protegida nos arquivos da predefinição',()=>{
+  const s={permissions:{deny:['Read(.env)','Agent','Bash(git push *)'],defaultMode:'acceptEdits'},model:'claude-opus-5-5'};
+  const tres=ajustarSettings(s,montarMatriz('ambas'));assert.ok(!tres.permissions.deny.includes('Agent'));assert.ok(tres.permissions.deny.includes('Bash(git push *)'));
+  for(const n of ['gemini','google']){const r=ajustarSettings(tres,montarMatriz(n));assert.equal(r.permissions.deny.filter(x=>x==='Agent').length,1);assert.deepEqual(ajustarSettings(r,montarMatriz(n)),r);}
+  for(const p of ['orquestracao/predefinicao.json','.claude/settings.json','orquestracao/roteamento.json','orquestracao/perfis/interface.json','.claude/agents/revisor-claude.md'])assert.ok(daPredefinicao(p),p);
+  for(const p of ['ferramentas/agentes/politica.mjs','AGENTS.md','orquestracao/estado-setup.json','.claude/skills/veredito/SKILL.md','orquestracao/perfis/sub/x.json'])assert.ok(!daPredefinicao(p),p);
+  assert.ok(protegido('orquestracao/predefinicao.json'),'arquivo da predefinição precisa ser protegido');
+  const dir=temporario('.cache/arq05-');
+  {
+    const escrever=(f,t)=>{fs.mkdirSync(path.dirname(path.join(dir,f)),{recursive:true});fs.writeFileSync(path.join(dir,f),t);};
+    escrever('AGENTS.md','regras');escrever('orquestracao/perfis/interface.json','{"a":1}\n');
+    escrever('orquestracao/baseline-protecao.json',JSON.stringify({algoritmo:'sha256',origem:'fixture',arquivos:protegidos(dir)},null,2)+'\n');
+    const antes=fs.readFileSync(path.join(dir,'orquestracao/baseline-protecao.json'));
+    escrever('AGENTS.md','regras alteradas');escrever('orquestracao/perfis/interface.json','{"a":2}\n');
+    const ev='orquestracao/execucoes/ARQ-05/predefinicoes/fixture.json',args={decisao:'ARQ-05',etapa:'fixture',autorizacao:'teste',evidencia:ev,permitidos:daPredefinicao};
+    assert.throws(()=>regravarBaseline(dir,args),/fora do escopo: AGENTS\.md/);
+    assert.ok(fs.readFileSync(path.join(dir,'orquestracao/baseline-protecao.json')).equals(antes));assert.ok(!fs.existsSync(path.join(dir,ev)));
+    escrever('AGENTS.md','regras');
+    const r=regravarBaseline(dir,args);assert.deepEqual(r.alteracoes.map(a=>a.path),['orquestracao/perfis/interface.json']);
+    assert.equal(json(path.join(dir,ev)).alteracoes.length,1);assert.equal(json(path.join(dir,'orquestracao/baseline-protecao.json')).arquivos['orquestracao/perfis/interface.json'].bytes,8);
+  }
+});
+test('ARQ-05: materialização das predefinições em fixture; a 3 gera revisor nativo somente leitura',async()=>{
+  const { materializar }=await import('../ferramentas/agentes/configurar.mjs');
+  const dir=temporario('.cache/arq05-perfis-');
+  fs.mkdirSync(path.join(dir,'.claude/agents'),{recursive:true});fs.mkdirSync(path.join(dir,'orquestracao/perfis'),{recursive:true});
+  for(const f of fs.readdirSync(seguro(raiz,'orquestracao/perfis')))fs.copyFileSync(seguro(raiz,`orquestracao/perfis/${f}`),path.join(dir,'orquestracao/perfis',f));
+  fs.copyFileSync(seguro(raiz,'.claude/agents/orquestrador.md'),path.join(dir,'.claude/agents/orquestrador.md'));
+  const nomes=d=>fs.readdirSync(path.join(dir,d)).sort();
+  assert.deepEqual(materializar(dir,{matriz:montarMatriz('ambas'),atualizar:true}),{nativos:2,externos:7});
+  assert.deepEqual(nomes('.claude/agents'),['orquestrador.md','revisor-claude.md']);assert.ok(!nomes('orquestracao/perfis').includes('revisor-claude.json'));
+  const rev=fs.readFileSync(path.join(dir,'.claude/agents/revisor-claude.md'),'utf8');
+  assert.match(rev,/^model: claude-opus-5-5$/m);assert.match(rev,/^tools: Read, Glob, Grep$/m);assert.doesNotMatch(rev,/^tools:.*(?:Edit|Write|Bash|Agent)/m);
+  assert.deepEqual(materializar(dir,{matriz:montarMatriz('gemini'),atualizar:true}),{nativos:1,externos:8});
+  assert.deepEqual(nomes('.claude/agents'),['orquestrador.md']);
+  for(const [papel,p] of Object.entries(montarMatriz('gemini')))if(papel!=='orquestrador')assert.equal(json(path.join(dir,`orquestracao/perfis/${papel}.json`)).modeloPrincipal.provedor,'google',papel);
+  assert.ok(fs.readFileSync(path.join(dir,'.claude/agents/orquestrador.md')).equals(fs.readFileSync(seguro(raiz,'.claude/agents/orquestrador.md'))),'texto do orquestrador não depende da predefinição');
 });
 test('ARQ-04: adaptador desliga a autoatualização do agy em toda execução',()=>{
   assert.equal(ambienteBroker().AGY_CLI_DISABLE_AUTO_UPDATE,'true');
 });
-test('ARQ-04: papel Claude via agy é validado offline sem cair na trava antiga de executor',async()=>{
-  const r=await executar({papel:'revisor-claude',tarefa:'BOOT-diagnostico',dryRun:true}).catch(e=>e);
+test('ARQ-04/05: papel agy é validado offline sem cair na trava antiga de executor',async()=>{
+  // interface roda pelo agy nas três predefinições.
+  const r=await executar({papel:'interface',tarefa:'BOOT-diagnostico',dryRun:true}).catch(e=>e);
   // BOOT-diagnostico é do papel dominio: a recusa precisa vir do contrato, não do executor.
   assert.ok(r instanceof Error);assert.doesNotMatch(r.message,/Executor/);assert.match(r.message,/Contrato inválido/);
 });
