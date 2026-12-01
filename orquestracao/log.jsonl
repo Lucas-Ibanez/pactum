@@ -93,3 +93,4 @@
 {"origem":"setup","id":"BOOT-completo-9d2ea3a9-d965-4ca0-b54c-0261094626f8","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","evento":"predefinicao","de":"google","para":"gemini","evidencia":"orquestracao/execucoes/ARQ-05/predefinicoes/20261201T113846Z-google-para-gemini.json"}
 {"origem":"setup","id":"BOOT-completo-aded35f2-ceac-4c39-bf27-5c87ccf34ee4","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-006-R-9c7d4904-eda3-489f-8fb6-7e8a3f0a8014","tarefa":"T-006-R","papel":"revisor-claude","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":156939}
