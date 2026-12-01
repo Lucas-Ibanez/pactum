@@ -1,0 +1,97 @@
+{
+  "id": "T-008",
+  "papel": "interface",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "src/App.tsx",
+    "src/telas/VisaoGeral.tsx",
+    "src/telas/useReplay.ts",
+    "src/ui/Cabecalho.tsx",
+    "src/ui/ControlesHistoria.tsx",
+    "src/ui/FaixaCapitulos.tsx",
+    "src/ui/CartoesAssunto.tsx",
+    "src/ui/formatos.ts",
+    "src/ui/CartaoAcordo.tsx",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/API-MOTOR.md",
+    "orquestracao/tarefas/T-008.md",
+    "src/App.tsx",
+    "src/main.tsx",
+    "src/ui/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "src/dominio/projetar.ts",
+    "src/dominio/projecao.ts",
+    "src/dominio/tipos.ts",
+    "src/gerado/pacote.ts",
+    "src/gerado/abertura.ts",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "design/branding/"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "src/App.tsx",
+    "src/telas/VisaoGeral.tsx",
+    "src/telas/useReplay.ts",
+    "src/ui/Cabecalho.tsx",
+    "src/ui/ControlesHistoria.tsx",
+    "src/ui/FaixaCapitulos.tsx",
+    "src/ui/CartoesAssunto.tsx",
+    "src/ui/formatos.ts",
+    "src/ui/CartaoAcordo.tsx",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Construa a Visão geral com replay cumprindo o contrato de UI orquestracao/tarefas/API-INTERFACE-REPLAY.md à letra (leia-o inteiro). Antes de começar, leia design/branding/README.md e os guias que ele indica para construir uma tela (AGENT_RULES, DESIGN, SCREEN_BLUEPRINTS, CONTENT, COMPONENTS, ACCESSIBILITY e MOTION). Regras: (1) o estado do caso vem só de projecaoDoCursor (src/replay/navegacao.ts); a navegação usa reduzirNavegacao, lerUrl, escreverUrl, acaoDaTecla, capitulos e capituloDe dessa API, sem reimplementar nada dela; nenhum componente calcula regra de negócio (somar dias e calcular o percentual recebido para exibir é formatação permitida); (2) metadados do evento atual vêm de pacote.eventos, só do evento do cursor; textos de descrição dos eventos ficam em src/textos/pt-BR.ts, tirados da coluna 'Ator e acontecimento' de docs/roteiro-v2.md §7, com Pactum no lugar de Pacto, e só o do evento do cursor é renderizado; nada de evento posterior aparece em texto, atributo, região viva ou elemento oculto; (3) src/telas/useReplay.ts liga a API pura ao React: useReducer com reduzirNavegacao, estado inicial por lerUrl(location.search), pushState na troca de evento, replaceState na troca só de foco, popstate relendo a URL, listener de keydown com as exclusões do contrato, aviso de URL exibido e URL reescrita; limpe os listeners no unmount; (4) src/App.tsx passa a renderizar a Visão geral; preserve o link de pular, a logo pactum-horizontal-reverse.svg com alt 'Pactum', o rodapé com versão e hash e o CartaoAcordo/diálogo do D01 funcionando; (5) formatos exatos do contrato em src/ui/formatos.ts (instante em America/New_York como DD/MM/AAAA, HHh ou HHhMM; volume; dinheiro compacto em USD; percentual); (6) todos os textos visíveis e nomes acessíveis em src/textos/pt-BR.ts; (7) visual pelos tokens de src/estilos/tokens.css e pela direção do kit (cabeçalho grafite, íris para ação e seleção, cartões com raio 8 px, estados com texto + ícone de lucide-react, números tabulares); nada de verde/marfim antigo, contador animado, barra fixa cobrindo conteúdo ou animação contínua; responsivo em 390, 1280 e 1440 px sem rolagem horizontal; foco visível; prefers-reduced-motion respeitado (a regra global de app.css já zera transições; mantenha-a); (8) use Base UI e lucide-react, já instalados; nenhuma dependência nova, nenhum HTML bruto. Você não tem acesso aos e2e e não deve tentar acessá-los. TypeScript estrito, sem any.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com os e2e do T-009 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "contrato de UI cumprido: estrutura, nomes acessíveis, textos, formatos, avisos, URL e teclado"
+    },
+    {
+      "id": "C3",
+      "esperado": "estado do caso só por projecaoDoCursor; navegação só pela API do replay; nenhum dado de evento posterior exposto"
+    },
+    {
+      "id": "C4",
+      "esperado": "identidade e acessibilidade do kit: tokens, fontes locais, foco, alvos, responsividade e movimento reduzido"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo, inclua o App.tsx no escopo e dispare o T-009' (T-008 e T-009, R3 conjunto)."
+  },
+  "cadeia": {
+    "ordem": "T-009 (e2e em vermelho) antes do T-008, na branch tarefa/T-008 que parte de tarefa/T-009",
+    "implementacao": "interface (modelo da predefinição ativa) via executar.mjs",
+    "portao": "npm run portao na branch tarefa/T-008 com os e2e do T-009",
+    "revisao": "revisor-claude, contrato T-008-R",
+    "julgamento": "juiz-gemini, contrato T-008-J, em conjunto com o T-009",
+    "aprovacaoR3": "Lucas, em conjunto com o T-009",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-INTERFACE-REPLAY v1; API-REPLAY v1; API-MOTOR v1.1"
+}

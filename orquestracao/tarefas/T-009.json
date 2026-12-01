@@ -1,0 +1,75 @@
+{
+  "id": "T-009",
+  "papel": "usabilidade",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "e2e/bootstrap.spec.ts",
+    "e2e/replay.spec.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/API-MOTOR.md",
+    "orquestracao/tarefas/T-009.md",
+    "e2e/bootstrap.spec.ts",
+    "dados/canonico/estados_esperados.json",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "design/branding/README.md",
+    "design/branding/DESIGN.md",
+    "design/branding/SCREEN_BLUEPRINTS.md",
+    "design/branding/CONTENT.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "e2e/bootstrap.spec.ts",
+    "e2e/replay.spec.ts"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Você escreve os testes e2e (Playwright) da Visão geral com replay a partir do contrato de UI orquestracao/tarefas/API-INTERFACE-REPLAY.md (leia-o inteiro), sem ver a implementação, que ainda não existe. Os testes devem falhar agora (vermelho) porque a tela atual é o shell do bootstrap, e passar quando a interface T-008 cumprir o contrato. Mantenha o padrão do e2e/bootstrap.spec.ts atual: fixture de baseURL lida de PACTUM_E2E_BASE_URL (só http://127.0.0.1:<porta>), AxeBuilder de @axe-core/playwright, nenhuma dependência nova e os três projetos de viewport já configurados (1440, 1280 e 390). (1) Reescreva e2e/bootstrap.spec.ts para o shell novo, preservando as verificações que continuam válidas: logo 'Pactum' carregada, IBM Plex Sans e Mono carregadas, 'Cenário fictício · 2035', primeiro Tab no link 'Pular para o conteúdo', botão 'Ler acordo e evidência' abre o diálogo com tabela e o texto 'Tabela derivada do manifesto; não integra o extrato original.', Escape fecha e devolve o foco ao botão, foco visível, sem requisição a outra origem, sem rolagem horizontal, axe sem violação séria ou crítica, e movimento reduzido zerando transições; troque o que mudou de propósito (a h1 passa a ser 'Visão geral do Campus Horizonte'; não presuma a posição do botão do D01 na ordem de tabulação). (2) Crie e2e/replay.spec.ts cobrindo, com nomes de teste que citam a fonte (contrato §seção, stack §13 ou roteiro §20.1): E00 campo a campo conforme o contrato, inclusive 'Total completo do mês: desconhecido' e 'Evento 1 de 16'; percorrer E00→E14 só com 'Avançar história', conferindo em cada evento a posição 'Evento n de 16', o capítulo com aria-current='step' e os textos de status dos cartões derivados de dados/canonico/estados_esperados.json pelas tabelas de rótulos do contrato (escreva a derivação explícita no teste); vazamento temporal (roteiro §20.1 item 2 e stack §6.3): em E00 nem o corpo nem aria-label, alt, title ou a região viva contêm '13.000' ou '580', e nenhum texto de status ou valor monetário que só aparece em estados posteriores do arquivo de expectativas aparece antes do evento correspondente (por exemplo 'Aporte recebido' e '100%' antes de E13B); a região viva anuncia o evento novo depois de avançar e não anuncia nada no carregamento; 'Avançar história' desabilitado com 'Fim da história: este é o último evento.' em E14 e 'Voltar um evento' desabilitado em E00; 'Reiniciar história' volta a E00; capítulos levam ao primeiro evento (1→E00, 2→E01, 3→E05, 4→E08, 5→E14); teclado ArrowRight, ArrowLeft e Home, e Alt+ArrowLeft sem efeito no replay; URL: avançar muda ?v=2.0&evento=…, recarregar mantém o evento, voltar do navegador volta um evento, link direto ?v=2.0&evento=E13&foco=garantia abre E13 com o cartão 'Garantia' em data-foco='true' e o botão 'Destacar Garantia' com aria-pressed='true', e os três avisos do contrato com o estado em E00 (ou evento mantido, no caso do foco) e nunca outro evento; destacar um cartão não muda nenhum valor exibido; axe sem violação séria ou crítica em E00, E06 e E14; sem rolagem horizontal em E00 e E14. Compare texto com espaços normalizados. Não use seletores de CSS de implementação: só papéis, nomes acessíveis, textos e os atributos definidos no contrato (aria-current, aria-pressed, data-foco, disabled). TypeScript estrito, sem any implícito.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: no candidato só com estes arquivos, o portão falha apenas no passo e2e, porque a tela ainda é o shell; fica verde junto com a interface T-008"
+    },
+    {
+      "id": "C2",
+      "esperado": "todos os elementos, nomes acessíveis, textos, formatos e avisos de API-INTERFACE-REPLAY têm verificação; E00 campo a campo e o percurso E00→E14 derivado das expectativas"
+    },
+    {
+      "id": "C3",
+      "esperado": "vazamento temporal, URL, teclado, região viva, axe em E00/E06/E14 e viewports 390/1280/1440 cobertos com nomes que citam a fonte"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato; nenhum seletor ou detalhe de implementação inventado"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/bootstrap.spec.ts e e2e/replay.spec.ts alterados; verificações válidas do bootstrap preservadas"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo, inclua o App.tsx no escopo e dispare o T-009' (T-008 e T-009, R3 conjunto)."
+  },
+  "cadeia": {
+    "implementacao": "usabilidade (modelo da predefinição ativa) via executar.mjs",
+    "vermelho": "orquestrador registra a falha esperada (só no passo e2e) na branch tarefa/T-009",
+    "revisao": "revisor-claude, contrato T-009-R",
+    "julgamento": "juiz-gemini junto com a interface T-008",
+    "aprovacaoR3": "Lucas, em conjunto com o T-008",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-INTERFACE-REPLAY v1; API-REPLAY v1; API-MOTOR v1.1"
+}

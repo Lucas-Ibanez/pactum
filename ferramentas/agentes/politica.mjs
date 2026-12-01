@@ -25,7 +25,8 @@ const papeisBase={
   batedor:{esforco:'low',escrita:[],skills:[]},
   dominio:{esforco:'high',escrita:['src/dominio/','src/replay/','ferramentas/compilar_dados.ts','ferramentas/gerar_propostas.ts'],skills:['regras-do-dominio','vazamento-temporal']},
   oraculo:{esforco:'high',escrita:['testes/'],skills:['oraculo-independente','regras-do-dominio','vazamento-temporal']},
-  interface:{esforco:'high',escrita:['src/telas/','src/ui/','src/cena/','src/textos/','src/estilos/app.css'],skills:['marca-pactum','interface-pactum','cena-isometrica','vazamento-temporal','shadcn','frontend-design','motion-design','vercel-react-view-transitions','vercel-composition-patterns','apple-design']},
+  // ESC-01 (01/12/2026, Lucas): src/App.tsx entra no escopo da interface para montar as telas.
+  interface:{esforco:'high',escrita:['src/App.tsx','src/telas/','src/ui/','src/cena/','src/textos/','src/estilos/app.css'],skills:['marca-pactum','interface-pactum','cena-isometrica','vazamento-temporal','shadcn','frontend-design','motion-design','vercel-react-view-transitions','vercel-composition-patterns','apple-design']},
   usabilidade:{esforco:'high',escrita:['e2e/'],skills:['marca-pactum','acessibilidade-e2e','vazamento-temporal','web-design-guidelines','apple-design','motion-design']},
   plataforma:{esforco:'high',escrita:['.github/workflows/','wrangler.jsonc','vite.config.ts','package.json:scripts','README.md','ferramentas/varredura.ts','ferramentas/gerar_tokens.ts'],skills:['seguranca-e-deploy']},
   'revisor-claude':{esforco:'high',escrita:[],skills:['veredito','regras-do-dominio','marca-pactum','web-design-guidelines']},
