@@ -59,5 +59,14 @@
   "cadeia": {
     "candidato": "78eb207 (tarefa/T-014)",
     "julgamento": "juiz-gemini junto com a interface T-015"
-  }
+  },
+  "historicoTentativas": [
+    {
+      "tentativa": 1,
+      "runId": "T-014-R-2be16723-aad8-430b-a150-db6f7e6924a5",
+      "modelo": "gemini-4-neon-high",
+      "status": "rejeitado",
+      "motivo": "timeout de 20 minutos com 6 invocações, sem saída estruturada nem erro externo; raiz intacta"
+    }
+  ]
 }
