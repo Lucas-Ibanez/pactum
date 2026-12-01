@@ -83,7 +83,7 @@ Nome: **Laura Narume**, analista da Pactum (personagem fictícia; o Lucas enviar
 ## O que sai e o que fica para depois
 
 - Sai: a Visão geral em painel, a navegação Visão geral / Acordo / Evidências / Histórico / Custos, a lista "Pontos do campus" e os botões de destacar cartão.
-- Depois: visor das evidências de cada passo (além do D01), economia da etapa 7 com números (exige módulo de domínio) e a troca do retrato provisório pelo SVG do Lucas.
+- Depois: visor das evidências de cada passo (além do D01), economia da etapa 7 com números (exige módulo de domínio) e a troca do retrato provisório pelas ilustrações do Lucas, que estão em `design/personagens/analista/` com o guia de uso e a pose de cada passo em [README.md](../../design/personagens/analista/README.md) (ASSET-01).
 
 ## Esclarecimentos v2.1 (01/12/2026, antes da interface)
 
