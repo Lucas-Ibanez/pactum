@@ -1,0 +1,15 @@
+export const textos={
+  slogan:'Compromissos em operação.',
+  ficcao:'Cenário fictício · 2035',
+  titulo:'Um compromisso, com origem à vista.',
+  introducao:'Acordo sintético do Campus Horizonte. Consulte o compromisso e sua evidência de abertura.',
+  limite:'Bootstrap de leitura. O motor de regras e o percurso da história ainda não foram implementados.',
+  cartao:'Acordo do Campus Horizonte',
+  descricao:'Partes, obrigações e competências reunidas em um extrato do acordo.',
+  abrir:'Ler acordo e evidência',
+  fechar:'Fechar detalhe',
+  detalhe:'Extrato do acordo',
+  sintetico:'Documento sintético',
+  carregando:'Carregando o extrato local…',
+  falha:'Não foi possível carregar o extrato. Feche o detalhe e tente novamente.',
+} as const;

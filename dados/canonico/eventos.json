@@ -1,0 +1,169 @@
+[
+  {
+    "event_id": "E00",
+    "recorded_at": "2035-12-03T09:00:00-05:00",
+    "actor": "pacto",
+    "action": "open_review",
+    "documents": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D18",
+      "D21"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E01",
+    "recorded_at": "2035-12-03T11:00:00-05:00",
+    "actor": "supplier",
+    "action": "publish_meter_record",
+    "documents": [
+      "D07"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E02",
+    "recorded_at": "2035-12-03T11:30:00-05:00",
+    "actor": "pacto",
+    "action": "prepare_routine_finding",
+    "documents": [
+      "D19"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E03",
+    "recorded_at": "2035-12-03T14:00:00-05:00",
+    "actor": "pacto",
+    "action": "communicate_finding",
+    "documents": [
+      "D08A"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E04",
+    "recorded_at": "2035-12-03T14:05:00-05:00",
+    "actor": "foundation",
+    "action": "issue_financial_notice",
+    "documents": [
+      "D08F"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E05",
+    "recorded_at": "2035-12-04T10:00:00-05:00",
+    "actor": "operator",
+    "action": "submit_contestation",
+    "documents": [
+      "D09"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E06",
+    "recorded_at": "2035-12-06T15:00:00-05:00",
+    "actor": "expert",
+    "action": "issue_technical_opinion",
+    "documents": [
+      "D10"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E07",
+    "recorded_at": "2035-12-07T10:00:00-05:00",
+    "actor": "municipality",
+    "action": "request_corrective_plan",
+    "documents": [
+      "D11"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E08",
+    "recorded_at": "2035-12-11T08:45:00-05:00",
+    "actor": "bank",
+    "action": "refresh_guarantee_status",
+    "documents": [
+      "D20"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E09",
+    "recorded_at": "2035-12-11T10:00:00-05:00",
+    "actor": "foundation",
+    "action": "authorize_draw",
+    "documents": [
+      "D14"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E10",
+    "recorded_at": "2035-12-12T11:00:00-05:00",
+    "actor": "bank",
+    "action": "accept_draw_documents",
+    "documents": [
+      "D15"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E11",
+    "recorded_at": "2035-12-12T16:00:00-05:00",
+    "actor": "owner",
+    "action": "submit_corrective_plan",
+    "documents": [
+      "D12"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E12",
+    "recorded_at": "2035-12-13T10:00:00-05:00",
+    "actor": "municipality",
+    "action": "acknowledge_plan_receipt",
+    "documents": [
+      "D13"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E13",
+    "recorded_at": "2035-12-14T11:00:00-05:00",
+    "actor": "bank",
+    "action": "confirm_settlement",
+    "documents": [
+      "D16"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E13B",
+    "recorded_at": "2035-12-14T16:00:00-05:00",
+    "actor": "foundation",
+    "action": "confirm_beneficiary_credit",
+    "documents": [
+      "D22"
+    ],
+    "synthetic": true
+  },
+  {
+    "event_id": "E14",
+    "recorded_at": "2035-12-17T09:00:00-05:00",
+    "actor": "owner",
+    "action": "announce_asset_sale",
+    "documents": [
+      "D17"
+    ],
+    "synthetic": true
+  }
+]

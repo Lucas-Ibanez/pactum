@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+:root { font-family:var(--p-font-sans); color:var(--p-text); background:var(--p-canvas); font-synthesis:none; }
+* { box-sizing:border-box; }
+body { margin:0; }
+button { font:inherit; }
+:focus-visible { outline:2px solid var(--p-focus); outline-offset:3px; }
+.cabecalho { background:var(--p-canvas); color:var(--p-text); display:flex; align-items:center; justify-content:space-between; gap:var(--p-space-6); padding:var(--p-space-4) var(--p-space-8); flex-wrap:wrap; min-height:88px; }
+.cabecalho img { width:180px; height:auto; margin:var(--p-space-2) 0; }
+main, footer { max-width:1040px; margin:auto; padding:var(--p-space-12) var(--p-space-8); }
+main { min-height:calc(100dvh - 200px); }
+h1 { font-size:var(--p-type-h1-size); line-height:var(--p-type-h1-line); font-weight:var(--p-type-h1-weight); max-width:26ch; margin:var(--p-space-4) 0; }
+h2 { font-size:var(--p-type-h2-size); line-height:var(--p-type-h2-line); font-weight:var(--p-type-h2-weight); margin:var(--p-space-4) 0; }
+h3 { font-size:var(--p-type-h3-size); line-height:var(--p-type-h3-line); font-weight:var(--p-type-h3-weight); }
+p { line-height:var(--p-type-body-line); margin:var(--p-space-4) 0; }
+.rotulo { color:var(--p-primary); font-weight:500; }
+.introducao { max-width:60ch; }
+.contexto,.origem,footer { color:var(--p-text-muted); }
+.referencia { font-family:var(--p-font-mono); font-size:var(--p-type-code-size); overflow-wrap:anywhere; }
+.cartao { background:var(--p-surface); border:1px solid var(--p-border); border-radius:var(--p-radius-md); padding:var(--p-space-6); margin-top:var(--p-space-8); max-width:720px; }
+.botao { display:inline-flex; justify-content:center; align-items:center; gap:var(--p-space-2); padding:var(--p-space-3) var(--p-space-4); min-height:44px; color:var(--p-on-primary); background:var(--p-primary); border:1px solid var(--p-primary); border-radius:var(--p-radius-sm); font-weight:500; cursor:pointer; transition:background var(--p-duration-standard) var(--p-ease-standard); }
+.botao:hover { background:var(--p-primary-hover); }
+.secundario { background:var(--p-surface); border-color:var(--p-control-border); color:var(--p-text); }
+.secundario:hover { background:var(--p-surface-subtle); }
+.limite { border-left:3px solid var(--p-control-border); padding:var(--p-space-4); margin-top:var(--p-space-8); max-width:70ch; color:var(--p-text-muted); }
+footer { padding-top:var(--p-space-6); padding-bottom:var(--p-space-6); border-top:1px solid var(--p-border); }
+.fundo-detalhe { position:fixed; inset:0; background:var(--p-brand-graphite); opacity:.65; }
+.detalhe { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:min(860px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow-y:auto; background:var(--p-surface); color:var(--p-text); border:1px solid var(--p-control-border); border-radius:var(--p-radius-lg); box-shadow:var(--p-shadow-dialog); padding:var(--p-space-8); }
+.titulo-detalhe { display:flex; align-items:start; justify-content:space-between; gap:var(--p-space-4); flex-wrap:wrap; }
+.titulo-detalhe h2 { margin-top:0; }
+.documento { max-width:72ch; margin-top:var(--p-space-8); overflow-wrap:anywhere; }
+.documento strong { font-weight:600; }
+.documento table { width:100%; border-collapse:collapse; text-align:left; font-size:var(--p-type-table-size); }
+.documento th,.documento td { border-bottom:1px solid var(--p-border); padding:var(--p-space-3); vertical-align:top; }
+.documento caption { text-align:left; font-weight:500; padding:var(--p-space-3); }
+.tabela-scroll { overflow:auto; }
+.pular { position:absolute; top:var(--p-space-2); left:var(--p-space-2); transform:translateY(-200%); background:var(--p-surface); color:var(--p-primary); padding:var(--p-space-3); z-index:50; }
+.pular:focus { transform:translateY(0); }
+@media(max-width:639px) { .cabecalho { padding:var(--p-space-4); gap:var(--p-space-2); } main,footer { padding:var(--p-space-8) var(--p-space-4); } .cartao,.detalhe { padding:var(--p-space-4); } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; view-transition-name:none !important; } }

@@ -1,0 +1,24 @@
+document_id,title,issuer,available_at,path,sha256,synthetic,eventos_que_publicam_ou_apresentam
+D01,Extratos do acordo HZ-2031-01,owner,2031-01-01T12:00:00-05:00,documentos/D01.md,5da6f17f4914ce1345432c745d573fbeebf91325f99eb5c849510fc07c154017,True,E00
+D02,Designacao e competencias,municipality,2035-01-02T10:00:00-05:00,documentos/D02.md,80bec028d66fa9aba62e3253b110e66ec7994ec09af672d2cad5dbe57b15a76b,True,E00
+D03,Protocolo sintetico de medicao e qualidade,expert,2035-10-20T10:00:00-04:00,documentos/D03.md,4e151b3163e27938039effd3f324b139d101e7d2a0e119d3718d667ff95dbbb7,True,E00
+D04,Boletim operacional SAVH HZ-2035-11,supplier,2035-11-10T09:00:00-05:00,documentos/D04.md,04969947ec2020a181d5fde90906379655f99dc5f78fce210373353c214afb2f,True,E00
+D05,Manifesto da exportacao parcial de novembro,supplier,2035-12-03T08:30:00-05:00,documentos/D05.md,9d67c13bdbaff2beb6c7d613c716019b5eb4874d6d665a2b92d8496be508f128,True,E00
+D06,Confirmacao de recebimento parcial,bank,2035-11-30T15:10:00-05:00,documentos/D06.md,db1d543f606364a917b100bed1b394a42d6be6126c569ff067fb51431f0d1165,True,E00
+D07,Registro tardio UM-01 de 15/11,supplier,2035-12-03T11:00:00-05:00,documentos/D07.md,d4ed4fc14b1aeb100aacee28bdd1ae80abc08c795d199644241e7a6285fe59da,True,E01
+D08A,Comunicacao do achado hidrico,pacto,2035-12-03T14:00:00-05:00,documentos/D08A.md,5e7d623b4b145caaea1188ea49415e2bea6b31e92a36a905f4c55df698eae573,True,E03
+D08F,Notificacao financeira e recebimento,foundation,2035-12-03T14:05:00-05:00,documentos/D08F.md,c2cd751d67f5a224841de21ed7eec5c97cab60fbf0f5a984b0444f5b4f18e9f4,True,E04
+D09,Contestacao da janela de leitura,operator,2035-12-04T10:00:00-05:00,documentos/D09.md,55f1b28ed76844e9125b418f9fe9096cd701d256dd25e05cf0c0ede960983a0b,True,E05
+D10,Parecer tecnico sobre a contestacao,expert,2035-12-06T15:00:00-05:00,documentos/D10.md,ed3030f0ed775af7f16112b33128842dff6469ee510647ab60ee27a4f8c4d926,True,E06
+D11,Encaminhamento contratual apos revisao,municipality,2035-12-07T10:00:00-05:00,documentos/D11.md,4d45787190c15b00b598f93738519b40d3e1220a465f2478ed983c960dd0e43e,True,E07
+D12,Plano corretivo apresentado,owner,2035-12-12T16:00:00-05:00,documentos/D12.md,5d4fdf26be14c9e230b644c146d596e9eff6fdd13e5d37e27bae8abb19d61948,True,E11
+D13,Recebimento do plano e acompanhamento,municipality,2035-12-13T10:00:00-05:00,documentos/D13.md,ff291b57bbdf90d2d3b756627ea6985021570c193d11c7ac23a68f34136f1ab0,True,E12
+D14,Autorizacao e expediente de acionamento,foundation,2035-12-11T10:00:00-05:00,documentos/D14.md,52eadae5323fed45cf84f0fe2e937e1f2972f1906de88d5777e39674618c963c,True,E09
+D15,Aceite documental pelo banco,bank,2035-12-12T11:00:00-05:00,documentos/D15.md,22b00785e75d3f8307e353d2ad4f4d3d519995674e6dd0cacf96d633a2a65c1f,True,E10
+D16,Honra da garantia e credito a confirmar,bank,2035-12-14T11:00:00-05:00,documentos/D16.md,15441e5b78c7d421784a10e32bdce475b583357eb4bcfe1b9805cb45729b7a82,True,E13
+D22,Confirmacao de credito pela beneficiaria,foundation,2035-12-14T16:00:00-05:00,documentos/D22.md,f83a45370c22bbe24a3459043310be8310b02c3a12a758ad0c28643e549229e4,True,E13B
+D17,Dossie de continuidade para venda anunciada,owner,2035-12-17T09:00:00-05:00,documentos/D17.md,9aa4b2773374e80f25c961b5b81a1c67115df023bc8c73ef2ef830ec4a89e31d,True,E14
+D18,Memoria economica ilustrativa,owner,2035-01-02T11:00:00-05:00,documentos/D18.md,c771d82ed227d40285bfc5b8e2aa4cc45686a4a573e1ab7d109c9af70ac0a147,True,E00
+D19,Ficha tecnica e achado preliminar,pacto,2035-12-03T11:30:00-05:00,documentos/D19.md,965f344481c74d313d1f1e8ee243f73ab60ffb476843dd883a41f24483ef88b0,True,E02
+D20,Situacao atualizada antes do pedido,bank,2035-12-11T08:45:00-05:00,documentos/D20.md,957d3208766bc4d799ffa2ff2e175b32fb2b789c9e6b1783e43ff4e61c2ff466,True,E08
+D21,Extrato do instrumento de garantia SIM-GAR-500,bank,2035-01-02T10:00:00-05:00,documentos/D21.md,96f79bd8453155696d3951085c984f7f28742befad97ba577f02b535365bd3a7,True,E00

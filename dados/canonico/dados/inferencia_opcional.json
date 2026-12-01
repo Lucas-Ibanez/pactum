@@ -1,0 +1,16 @@
+{
+  "kind": "optional_counterfactual_not_main_timeline",
+  "synthetic": true,
+  "compatible_boundaries_assumed": true,
+  "monthly_nominal_m3": 13000,
+  "normal_nominal_m3": 9000,
+  "observed_29_days_m3": 12420,
+  "alert_nominal_inferred_m3": 4000,
+  "alert_conservative_low_m3": 3560,
+  "alert_conservative_high_m3": 4440,
+  "missing_day_nominal_residual_m3": 580,
+  "missing_day_conservative_low_m3": 71.6,
+  "missing_day_conservative_high_m3": 1088.4,
+  "notice_rule": "Se houver fonte suficiente em04/12, tres dias uteis levam a07/12; nao reiniciar em07/12 so porque chegou evidencia direta.",
+  "limitations": "Nao e medicao independente nem dado diario recuperado; nao faz parte do replay principal."
+}

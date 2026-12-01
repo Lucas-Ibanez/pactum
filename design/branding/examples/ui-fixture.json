@@ -1,0 +1,25 @@
+{
+  "fixtureOnly": true,
+  "purpose": "Apenas componentes da galeria; nao e o motor nem o pacote canonico.",
+  "scenario": "Campus Horizonte — ficticio",
+  "cursor": "E00",
+  "measuredPeriod": "2035-11",
+  "scenarioAt": "2035-12-03T09:00:00-05:00",
+  "timeZone": "America/New_York",
+  "water": {
+    "state": "insufficient-evidence",
+    "availableDays": 29,
+    "expectedDays": 30,
+    "observedM3": 12420,
+    "completeMonthlyM3": null
+  },
+  "contribution": {
+    "state": "partially-received",
+    "currency": "USD",
+    "monetaryBaseYear": 2026,
+    "dueMinor": 50000000,
+    "confirmedMinor": 35000000,
+    "outstandingMinor": 15000000,
+    "confirmedPercent": 70
+  }
+}

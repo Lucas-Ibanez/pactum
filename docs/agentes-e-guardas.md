@@ -1,0 +1,31 @@
+# Agentes, adaptadores e guardas
+
+**Atualização:** agy 1.5.20 foi instalado no cache e --version/--help foram conferidos; a versão local aceita `plan`/`accept-edits`, usados explicitamente pelo adaptador em vez de presumir `default`. Um runner real WSL2/Bubblewrap foi acrescentado e testado sem rede/credenciais. Isso valida processos Linux de prova, ainda não o transporte autenticado das CLIs Windows. Consulte [desbloqueio-setup.md](desbloqueio-setup.md); os registros de ausência a seguir são históricos do BOOT-setup.
+
+Exatamente quatro perfis Claude em .claude/agents/ e sete externos em orquestracao/perfis/. A matriz congelada e o roteamento são validados por `agentes:verificar`. Os JSONs pertencem ao projeto; não são formatos nativos das CLIs. Modelos/reservas/esforços continuam os da arquitetura v3. Nenhuma reserva é ativada automaticamente; Argon continua histórico e sujeito ao catálogo real.
+
+Claude Code 2.1.326 e Codex 0.171.0-alpha.13.2 foram observados com --version; agy não foi encontrado. `claude --help` confirma --agent/--model/--effort. Perfis usam model, effort, tools e skills; não usam frontmatter Copilot. Skills externas pendentes constam da matriz, mas não são pré-carregadas nos perfis nativos. Catálogo, autenticação, modelos efetivos e overrides globais não foram validados online. Nenhum arquivo de autenticação/configuração global foi lido; o hook verifica somente presença de nomes conhecidos de override, sem valores.
+
+Uso offline:
+
+```powershell
+node ferramentas/agentes/executar.mjs --papel dominio --tarefa BOOT-diagnostico --dry-run
+```
+
+Este contrato de diagnóstico é rascunho e não autoriza produto. T-001 permanece reservado. Para tarefas futuras o adaptador exige JSON complementar ao Markdown, arquivos exatos, modelo/esforço do papel, C1, plano autorizado e limites de ciclo. A chamada real gera relatório de bloqueio e código 2 neste ambiente; não inicia modelo. Não existe --bypass ou flag de bootstrap.
+
+O isolamento preventivo necessário não foi provisionado/validado no Windows desta sessão. Por isso o entrypoint bloqueia **antes** de executar CLI, mesmo com contrato marcado autorizado. Cópia, inventário, escopo pós-diff e flags workspace-write são mecanismos auxiliares, não prova de sandbox. As funções de transporte exigem capacidade emitida por backend validado; nenhum token é emitido neste setup e um objeto de configuração não a falsifica. Configurar/provar esse backend, inclusive acesso à própria autenticação da CLI sem expô-la ao modelo, é bloqueio de operação externa, não convite para afrouxar permissões.
+
+Os módulos fornecem: baseline de arquivos e status/staged Git; cópia filtrada por leitura/escrita sem administração Git; comparação de arquivos adicionados/alterados/excluídos e symlinks sem seguir links; validação de modelo/esforço/artefatos e resultado estruturado; construção de argumentos oficiais; timeout de processos diretos; sanitização de logs; patch candidato apenas de arquivos autorizados. Não há aplicação automática de patch ou commit. Inventário exclui caches/builds/dependências e metadados de execução, mas inclui ignorados relevantes; nomes de segredos são marcados restritos sem ler conteúdo.
+
+Oracle deve receber apenas tipos, expectativas, docs/skills e contrato autorizados, sem fórmulas implementadas. Juízes/revisores permanecem sem escrita; runner futuro executa portão em cópia separada do mesmo candidato e fornece hash/transcript. Neste ambiente esse runner de agentes também permanece bloqueado. Testes offline usam processos Node descartáveis que simulam contratos de stdout/stderr/status; não representam uma chamada ao fornecedor nem prova de sandbox do SO.
+
+Codex: `exec`, modelo, model_reasoning_effort, model_provider OpenAI, sandbox explícito, --ignore-user-config e --ephemeral, sem flags de bypass. --help local foi conferido. A saída JSONL real pode não comprovar modelo/esforço: nesses casos o relatório marca nao_comprovado e não aceita integração. A autenticação continua sendo responsabilidade da CLI, sem copiar credenciais.
+
+agy: a [documentação headless](https://antigravity.google/docs/cli/headless.md) confirma modelo/esforço, --mode default, --sandbox e stream-json. A sintaxe/política da versão local continua pendente porque a CLI não existe. Saída vazia, status incompleto, soft-denial mesmo com código 0, divergência e artefato ausente são rejeitados. Não ativamos workaround de arquivo para leitura nem afirmamos que a regressão histórica ocorre aqui.
+
+Hooks usam execução estruturada (`command: node`, vetor args) e eventos SessionStart, PreToolUse e SubagentStop em .claude/settings.json. [A referência oficial](https://code.claude.com/docs/en/hooks) documenta onFailure:block desde 2.1.295; a versão instalada é posterior. [Os perfis](https://code.claude.com/docs/en/sub-agents) suportam effort, sujeito a override de ambiente. A verificação é estrutural/offline; o carregamento pelo host, o contexto efetivamente descoberto e negação/timeout na sessão interativa ainda exigem smoke. SessionStart isoladamente não comprova bloqueio das ferramentas: PreToolUse revalida baseline e identidade.
+
+PreToolUse nega por padrão ferramentas não revisadas (inclusive MCP de execução), segredos, caminhos externos/symlinks, escrita protegida e comandos fora de allowlist. Orquestrador pode ler e preparar contratos/relatórios; não muda perfis, estado protegido ou guardas. Produto requer vinculação ao contrato pelo estado protegido. Terminal de modelos e delegação nativa permanecem bloqueados até smoke/runner homologados; o usuário pode executar os comandos locais diretamente. Isso evita executar testes/geradores candidatos sem isolamento por serem citados em uma allowlist.
+
+Para o transporte opcional oficial [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc), Lucas revisará versão/capacidades antes de instalar. Na sessão Claude, os comandos são `/plugin marketplace add openai/codex-plugin-cc`, `/plugin install codex@openai-codex`, `/codex:setup`, `/codex:rescue` e `/codex:adversarial-review`. São comandos da UI Claude, não shell. Não foram executados. Até comprovar controles equivalentes, o transporte previsto é codex exec pelo adaptador bloqueado preventivamente.

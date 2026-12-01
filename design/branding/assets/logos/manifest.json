@@ -1,0 +1,645 @@
+{
+  "version": "1.0.0",
+  "assets": [
+    {
+      "file": "assets/logos/svg/pactum-symbol-color.svg",
+      "layout": "symbol",
+      "scheme": "color",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "label": "símbolo",
+      "background": "#F6F5FA",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-symbol-reverse.svg",
+      "layout": "symbol",
+      "scheme": "reverse",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "label": "símbolo",
+      "background": "#171522",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-symbol-black.svg",
+      "layout": "symbol",
+      "scheme": "black",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "label": "símbolo",
+      "background": "#FFFFFF",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-symbol-white.svg",
+      "layout": "symbol",
+      "scheme": "white",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "label": "símbolo",
+      "background": "#000000",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-symbol-currentcolor.svg",
+      "layout": "symbol",
+      "scheme": "currentcolor",
+      "viewBox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "label": "símbolo",
+      "background": "transparent",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": true
+    },
+    {
+      "file": "assets/logos/svg/pactum-wordmark-color.svg",
+      "layout": "wordmark",
+      "scheme": "color",
+      "viewBox": [
+        0,
+        0,
+        358.106,
+        95.0
+      ],
+      "label": "assinatura nominal",
+      "background": "#F6F5FA",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-wordmark-reverse.svg",
+      "layout": "wordmark",
+      "scheme": "reverse",
+      "viewBox": [
+        0,
+        0,
+        358.106,
+        95.0
+      ],
+      "label": "assinatura nominal",
+      "background": "#171522",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-wordmark-black.svg",
+      "layout": "wordmark",
+      "scheme": "black",
+      "viewBox": [
+        0,
+        0,
+        358.106,
+        95.0
+      ],
+      "label": "assinatura nominal",
+      "background": "#FFFFFF",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-wordmark-white.svg",
+      "layout": "wordmark",
+      "scheme": "white",
+      "viewBox": [
+        0,
+        0,
+        358.106,
+        95.0
+      ],
+      "label": "assinatura nominal",
+      "background": "#000000",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-wordmark-currentcolor.svg",
+      "layout": "wordmark",
+      "scheme": "currentcolor",
+      "viewBox": [
+        0,
+        0,
+        358.106,
+        95.0
+      ],
+      "label": "assinatura nominal",
+      "background": "transparent",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": true
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-color.svg",
+      "layout": "horizontal",
+      "scheme": "color",
+      "viewBox": [
+        0,
+        0,
+        474.106,
+        112
+      ],
+      "label": "horizontal",
+      "background": "#F6F5FA",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-reverse.svg",
+      "layout": "horizontal",
+      "scheme": "reverse",
+      "viewBox": [
+        0,
+        0,
+        474.106,
+        112
+      ],
+      "label": "horizontal",
+      "background": "#171522",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-black.svg",
+      "layout": "horizontal",
+      "scheme": "black",
+      "viewBox": [
+        0,
+        0,
+        474.106,
+        112
+      ],
+      "label": "horizontal",
+      "background": "#FFFFFF",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-white.svg",
+      "layout": "horizontal",
+      "scheme": "white",
+      "viewBox": [
+        0,
+        0,
+        474.106,
+        112
+      ],
+      "label": "horizontal",
+      "background": "#000000",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-currentcolor.svg",
+      "layout": "horizontal",
+      "scheme": "currentcolor",
+      "viewBox": [
+        0,
+        0,
+        474.106,
+        112
+      ],
+      "label": "horizontal",
+      "background": "transparent",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": true
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-color.svg",
+      "layout": "vertical",
+      "scheme": "color",
+      "viewBox": [
+        0,
+        0,
+        360,
+        265.0
+      ],
+      "label": "vertical",
+      "background": "#F6F5FA",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-reverse.svg",
+      "layout": "vertical",
+      "scheme": "reverse",
+      "viewBox": [
+        0,
+        0,
+        360,
+        265.0
+      ],
+      "label": "vertical",
+      "background": "#171522",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-black.svg",
+      "layout": "vertical",
+      "scheme": "black",
+      "viewBox": [
+        0,
+        0,
+        360,
+        265.0
+      ],
+      "label": "vertical",
+      "background": "#FFFFFF",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-white.svg",
+      "layout": "vertical",
+      "scheme": "white",
+      "viewBox": [
+        0,
+        0,
+        360,
+        265.0
+      ],
+      "label": "vertical",
+      "background": "#000000",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-currentcolor.svg",
+      "layout": "vertical",
+      "scheme": "currentcolor",
+      "viewBox": [
+        0,
+        0,
+        360,
+        265.0
+      ],
+      "label": "vertical",
+      "background": "transparent",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": true
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-tagline-color.svg",
+      "layout": "horizontal-tagline",
+      "scheme": "color",
+      "viewBox": [
+        0,
+        0,
+        490.106,
+        138.728
+      ],
+      "label": "horizontal com slogan",
+      "background": "#F6F5FA",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-tagline-reverse.svg",
+      "layout": "horizontal-tagline",
+      "scheme": "reverse",
+      "viewBox": [
+        0,
+        0,
+        490.106,
+        138.728
+      ],
+      "label": "horizontal com slogan",
+      "background": "#171522",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-tagline-black.svg",
+      "layout": "horizontal-tagline",
+      "scheme": "black",
+      "viewBox": [
+        0,
+        0,
+        490.106,
+        138.728
+      ],
+      "label": "horizontal com slogan",
+      "background": "#FFFFFF",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-tagline-white.svg",
+      "layout": "horizontal-tagline",
+      "scheme": "white",
+      "viewBox": [
+        0,
+        0,
+        490.106,
+        138.728
+      ],
+      "label": "horizontal com slogan",
+      "background": "#000000",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-tagline-currentcolor.svg",
+      "layout": "horizontal-tagline",
+      "scheme": "currentcolor",
+      "viewBox": [
+        0,
+        0,
+        490.106,
+        138.728
+      ],
+      "label": "horizontal com slogan",
+      "background": "transparent",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": true
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-tagline-color.svg",
+      "layout": "vertical-tagline",
+      "scheme": "color",
+      "viewBox": [
+        0,
+        0,
+        360,
+        309.728
+      ],
+      "label": "vertical com slogan",
+      "background": "#F6F5FA",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-tagline-reverse.svg",
+      "layout": "vertical-tagline",
+      "scheme": "reverse",
+      "viewBox": [
+        0,
+        0,
+        360,
+        309.728
+      ],
+      "label": "vertical com slogan",
+      "background": "#171522",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-tagline-black.svg",
+      "layout": "vertical-tagline",
+      "scheme": "black",
+      "viewBox": [
+        0,
+        0,
+        360,
+        309.728
+      ],
+      "label": "vertical com slogan",
+      "background": "#FFFFFF",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-tagline-white.svg",
+      "layout": "vertical-tagline",
+      "scheme": "white",
+      "viewBox": [
+        0,
+        0,
+        360,
+        309.728
+      ],
+      "label": "vertical com slogan",
+      "background": "#000000",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-tagline-currentcolor.svg",
+      "layout": "vertical-tagline",
+      "scheme": "currentcolor",
+      "viewBox": [
+        0,
+        0,
+        360,
+        309.728
+      ],
+      "label": "vertical com slogan",
+      "background": "transparent",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": true
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-full-color.svg",
+      "layout": "horizontal-full",
+      "scheme": "color",
+      "viewBox": [
+        0,
+        0,
+        551.353,
+        170.563
+      ],
+      "label": "horizontal completa",
+      "background": "#F6F5FA",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-full-reverse.svg",
+      "layout": "horizontal-full",
+      "scheme": "reverse",
+      "viewBox": [
+        0,
+        0,
+        551.353,
+        170.563
+      ],
+      "label": "horizontal completa",
+      "background": "#171522",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-full-black.svg",
+      "layout": "horizontal-full",
+      "scheme": "black",
+      "viewBox": [
+        0,
+        0,
+        551.353,
+        170.563
+      ],
+      "label": "horizontal completa",
+      "background": "#FFFFFF",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-full-white.svg",
+      "layout": "horizontal-full",
+      "scheme": "white",
+      "viewBox": [
+        0,
+        0,
+        551.353,
+        170.563
+      ],
+      "label": "horizontal completa",
+      "background": "#000000",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-horizontal-full-currentcolor.svg",
+      "layout": "horizontal-full",
+      "scheme": "currentcolor",
+      "viewBox": [
+        0,
+        0,
+        551.353,
+        170.563
+      ],
+      "label": "horizontal completa",
+      "background": "transparent",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": true
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-full-color.svg",
+      "layout": "vertical-full",
+      "scheme": "color",
+      "viewBox": [
+        0,
+        0,
+        430,
+        391.222
+      ],
+      "label": "vertical completa",
+      "background": "#F6F5FA",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-full-reverse.svg",
+      "layout": "vertical-full",
+      "scheme": "reverse",
+      "viewBox": [
+        0,
+        0,
+        430,
+        391.222
+      ],
+      "label": "vertical completa",
+      "background": "#171522",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-full-black.svg",
+      "layout": "vertical-full",
+      "scheme": "black",
+      "viewBox": [
+        0,
+        0,
+        430,
+        391.222
+      ],
+      "label": "vertical completa",
+      "background": "#FFFFFF",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-full-white.svg",
+      "layout": "vertical-full",
+      "scheme": "white",
+      "viewBox": [
+        0,
+        0,
+        430,
+        391.222
+      ],
+      "label": "vertical completa",
+      "background": "#000000",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": false
+    },
+    {
+      "file": "assets/logos/svg/pactum-vertical-full-currentcolor.svg",
+      "layout": "vertical-full",
+      "scheme": "currentcolor",
+      "viewBox": [
+        0,
+        0,
+        430,
+        391.222
+      ],
+      "label": "vertical completa",
+      "background": "transparent",
+      "outlinedText": true,
+      "transparent": true,
+      "inlineOnly": true
+    }
+  ]
+}

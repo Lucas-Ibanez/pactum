@@ -1,0 +1,22 @@
+action,ator_autorizado,observacao,synthetic
+open_review,pacto,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+communicate_finding,pacto,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+refresh_guarantee_status,bank,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+issue_alert,supplier,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+publish_meter_record,supplier,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+prepare_routine_finding,pacto,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+submit_contestation,owner,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+submit_contestation,operator,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+issue_technical_opinion,expert,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+request_corrective_plan,municipality,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+submit_corrective_plan,owner,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+acknowledge_plan_receipt,municipality,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+issue_financial_notice,foundation,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+prepare_draw_package,pacto,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+authorize_draw,foundation,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+accept_draw_documents,bank,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+confirm_settlement,bank,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+confirm_beneficiary_credit,foundation,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+prepare_transition_review,pacto,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+announce_asset_sale,owner,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True
+announce_asset_sale,buyer,Competência fictícia declarada; avaliador apenas percorre fatos predefinidos,True

@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "format": "Pactum JSON, explicito; nao se declara conformidade DTCG.",
+    "approved": [
+      "brand.name",
+      "brand.tagline",
+      "brand.signature",
+      "palette",
+      "typography"
+    ],
+    "operationalExtensions": [
+      "semanticThemes",
+      "spacing",
+      "radii",
+      "motion",
+      "breakpoints",
+      "shadows"
+    ],
+    "note": "Extensoes operacionalizam o briefing e nao representam pesquisa com usuarios."
+  },
+  "brand": {
+    "name": "Pactum",
+    "tagline": "Compromissos em operação.",
+    "signature": "Clareza para acompanhar. Evidência para agir."
+  },
+  "palette": {
+    "canvas": "#F6F5FA",
+    "surface": "#FFFFFF",
+    "ink": "#221F33",
+    "muted": "#635E73",
+    "iris": "#5B46B2",
+    "lilac": "#B8A6FF",
+    "graphite": "#171522",
+    "divider": "#D6D1E2",
+    "black": "#000000",
+    "white": "#FFFFFF"
+  },
+  "semanticThemes": {
+    "light": {
+      "canvas": "#F6F5FA",
+      "surface": "#FFFFFF",
+      "surface-raised": "#FFFFFF",
+      "surface-subtle": "#EFEDF4",
+      "text": "#221F33",
+      "text-muted": "#635E73",
+      "primary": "#5B46B2",
+      "on-primary": "#FFFFFF",
+      "primary-hover": "#4D3A9B",
+      "primary-active": "#403080",
+      "accent": "#B8A6FF",
+      "accent-text": "#221F33",
+      "selection": "#EEE9FA",
+      "selection-text": "#49368F",
+      "border": "#D6D1E2",
+      "control-border": "#80768F",
+      "focus": "#5B46B2",
+      "disabled-bg": "#E7E3ED",
+      "disabled-text": "#746E82",
+      "success-bg": "#E8F5EE",
+      "success-text": "#16624B",
+      "warning-bg": "#FFF4DD",
+      "warning-text": "#8A4B08",
+      "danger-bg": "#FDECEE",
+      "danger-text": "#A12B32",
+      "info-bg": "#EDF4FF",
+      "info-text": "#2457A6",
+      "neutral-bg": "#EFEDF4",
+      "neutral-text": "#635E73",
+      "scene-bg": "#EEEAF5"
+    },
+    "dark": {
+      "canvas": "#171522",
+      "surface": "#211D30",
+      "surface-raised": "#292339",
+      "surface-subtle": "#2C263C",
+      "text": "#FFFFFF",
+      "text-muted": "#C4BED2",
+      "primary": "#B8A6FF",
+      "on-primary": "#171522",
+      "primary-hover": "#C7B9FF",
+      "primary-active": "#A38BEF",
+      "accent": "#B8A6FF",
+      "accent-text": "#171522",
+      "selection": "#352B50",
+      "selection-text": "#DED5FF",
+      "border": "#494056",
+      "control-border": "#8B819D",
+      "focus": "#B8A6FF",
+      "disabled-bg": "#322C42",
+      "disabled-text": "#A198B0",
+      "success-bg": "#17382D",
+      "success-text": "#A4E3C7",
+      "warning-bg": "#392B17",
+      "warning-text": "#F2CB8A",
+      "danger-bg": "#41232B",
+      "danger-text": "#F5B6C0",
+      "info-bg": "#202F48",
+      "info-text": "#B7D1FA",
+      "neutral-bg": "#302A3F",
+      "neutral-text": "#D1CADD",
+      "scene-bg": "#262033"
+    }
+  },
+  "typography": {
+    "sans": "IBM Plex Sans",
+    "mono": "IBM Plex Mono",
+    "scaleRem": {
+      "display": {
+        "size": 3.5,
+        "line": 4,
+        "weight": 500
+      },
+      "h1": {
+        "size": 2,
+        "line": 2.5,
+        "weight": 600
+      },
+      "h2": {
+        "size": 1.5,
+        "line": 2,
+        "weight": 500
+      },
+      "h3": {
+        "size": 1.125,
+        "line": 1.625,
+        "weight": 500
+      },
+      "metric": {
+        "size": 2,
+        "line": 2.5,
+        "weight": 500
+      },
+      "body": {
+        "size": 1,
+        "line": 1.5,
+        "weight": 400
+      },
+      "table": {
+        "size": 0.875,
+        "line": 1.25,
+        "weight": 400
+      },
+      "label": {
+        "size": 0.875,
+        "line": 1.25,
+        "weight": 500
+      },
+      "meta": {
+        "size": 0.75,
+        "line": 1.125,
+        "weight": 400
+      },
+      "code": {
+        "size": 0.75,
+        "line": 1.125,
+        "weight": 400
+      }
+    },
+    "mobile": {
+      "display": {
+        "size": 2.25,
+        "line": 2.75
+      },
+      "h1": {
+        "size": 1.75,
+        "line": 2.25
+      }
+    }
+  },
+  "spacingRem": {
+    "0": 0,
+    "1": 0.25,
+    "2": 0.5,
+    "3": 0.75,
+    "4": 1,
+    "5": 1.25,
+    "6": 1.5,
+    "8": 2,
+    "10": 2.5,
+    "12": 3,
+    "16": 4,
+    "20": 5,
+    "24": 6
+  },
+  "radiiPx": {
+    "xs": 4,
+    "sm": 6,
+    "md": 8,
+    "lg": 12,
+    "xl": 16,
+    "pill": 999
+  },
+  "breakpointsPx": {
+    "mobile": 640,
+    "tablet": 1024,
+    "desktop": 1440
+  },
+  "motion": {
+    "durationMs": {
+      "instant": 0,
+      "fast": 120,
+      "standard": 180,
+      "panel": 220,
+      "page": 280
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    "distancePx": {
+      "micro": 2,
+      "enter": 8,
+      "panel": 12
+    },
+    "reduced": "Sem deslocamento, escala, animacao de entrada ou rolagem suave."
+  },
+  "shadows": {
+    "popover": "0 8px 28px rgb(23 21 34 / 0.12)",
+    "dialog": "0 20px 64px rgb(23 21 34 / 0.20)"
+  }
+}

@@ -1,0 +1,6 @@
+registro_id,event_id,recorded_at,actor,tipo,valor_referencia_usd,transaction_id,request_id,evidence_id,delta_recebido_confirmado_usd,delta_saldo_garantia_usd,delta_pedido_em_curso_usd,delta_em_conciliacao_usd,synthetic
+FIN-01,ANT-REC350,2035-11-30T15:10:00-05:00,bank,credito_inicial_confirmado,350000,SIM-TX-350,,D06,350000,0,0,0,True
+FIN-02,E09,2035-12-11T10:00:00-05:00,foundation,pedido_autorizado,150000,,SIM-REQ-150,D14,0,0,150000,0,True
+FIN-03,E10,2035-12-12T11:00:00-05:00,bank,aceite_documental_sem_pagamento,150000,,SIM-REQ-150,D15,0,0,0,0,True
+FIN-04,E13,2035-12-14T11:00:00-05:00,bank,honra_com_credito_a_conciliar,150000,SIM-TX-GAR-150,SIM-REQ-150,D16,0,-150000,-150000,150000,True
+FIN-05,E13B,2035-12-14T16:00:00-05:00,foundation,credito_beneficiaria_confirmado,150000,SIM-TX-GAR-150,SIM-REQ-150,D22,150000,0,0,-150000,True

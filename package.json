@@ -1,0 +1,53 @@
+{
+  "name": "pactum",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": { "node": ">=26.0.0 <27", "npm": "11.19.0" },
+  "packageManager": "npm@11.19.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node ferramentas/pipeline.mjs build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src ferramentas testes e2e",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "insumos:verificar": "node ferramentas/insumos.mjs --verificar",
+    "insumos:sincronizar": "node ferramentas/insumos.mjs",
+    "marca:gerar": "node ferramentas/gerar_tokens.ts",
+    "marca:verificar": "node ferramentas/gerar_tokens.ts --verificar",
+    "skills:sincronizar": "node ferramentas/agentes/sincronizar_skills.mjs",
+    "skills:verificar": "node ferramentas/agentes/sincronizar_skills.mjs --verificar",
+    "agentes:verificar": "node ferramentas/agentes/verificar.mjs",
+    "isolamento:testar": "node ferramentas/setup/testar_isolamento_real.mjs",
+    "guardas:testar": "node --test testes/guardas.node.test.mjs testes/executores.node.test.mjs testes/integridade.node.test.mjs testes/ferramentas-locais.node.test.mjs",
+    "setup:verificar": "node ferramentas/pipeline.mjs setup",
+    "portao:rapido": "node ferramentas/pipeline.mjs rapido",
+    "portao": "node ferramentas/pipeline.mjs completo"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "lucide-react": "1.84.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "oxlint": "1.95.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.169.1"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.cache/
+coverage/
+test-results/
+playwright-report/
+.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+orquestracao/execucoes/isolados/

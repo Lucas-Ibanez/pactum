@@ -1,0 +1,11 @@
+* text=auto eol=lf
+PACTUM_PROMPT_SETUP_INICIAL_CODEX.md -text
+pacto_mvp_pacote-completo_v3/** -text
+pactum_branding-design_kit_v1.1/** -text
+dados/canonico/** -text
+design/branding/** -text
+docs/** -text
+public/branding/** -text
+.claude/skills/** -text
+.agents/skills/** -text
+orquestracao/preparacao-skills/** -text

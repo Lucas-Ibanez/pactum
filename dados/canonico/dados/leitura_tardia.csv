@@ -1,0 +1,2 @@
+record_id,date_local,meter_id,volume_m3,unit,source_id,evidence_id,available_at,synthetic
+SIM-UM01-20351115,2035-11-15,UM-01,580,m3,SAVH-DEMO,D07,2035-12-03T11:00:00-05:00,True

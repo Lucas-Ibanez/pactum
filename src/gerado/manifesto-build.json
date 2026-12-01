@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "cenario": "HZ-2031-01",
+  "versao": "2.0",
+  "hashConteudo": "7dd2cc84f2c192c57211e4340f9735308b27a2ce0609a8b5d0c44751405660c1",
+  "entradas": [
+    {
+      "path": "dados/canonico/cenario.json",
+      "sha256": "ca8282664ef8014a4e1bfee51e67a72e4e11527801237db95b0a1f92f09eac4a"
+    },
+    {
+      "path": "dados/canonico/eventos.json",
+      "sha256": "2b6320c0de4a19d164b81db5aeba013f662e10aa8f93b93c5d311464a239d1e4"
+    },
+    {
+      "path": "dados/canonico/documentos_manifesto.json",
+      "sha256": "f9d987c983415ac1dd0ac4acda0514da3e1903f352e64294967d7e423cd69926"
+    },
+    {
+      "path": "dados/canonico/estados_esperados.json",
+      "sha256": "facf44391d5052ca9ca1ba5c36d9aef2ab5a2061f0baef5783d16eef0ce12f11"
+    },
+    {
+      "path": "dados/canonico/dados/leituras_completas.csv",
+      "sha256": "403cddbed636a4dc65a0e2c3be297c9d026cab0f930e1110a62f607454243858"
+    },
+    {
+      "path": "dados/canonico/dados/lancamentos_consolidados.csv",
+      "sha256": "b898d53957a9efe3a0d34a101e807c356450e1ede3fb73b2b23a3d0cfadcc816"
+    },
+    {
+      "path": "dados/canonico/documentos/D01.md",
+      "sha256": "5da6f17f4914ce1345432c745d573fbeebf91325f99eb5c849510fc07c154017"
+    },
+    {
+      "path": "dados/canonico/documentos/D02.md",
+      "sha256": "80bec028d66fa9aba62e3253b110e66ec7994ec09af672d2cad5dbe57b15a76b"
+    },
+    {
+      "path": "dados/canonico/documentos/D03.md",
+      "sha256": "4e151b3163e27938039effd3f324b139d101e7d2a0e119d3718d667ff95dbbb7"
+    },
+    {
+      "path": "dados/canonico/documentos/D04.md",
+      "sha256": "04969947ec2020a181d5fde90906379655f99dc5f78fce210373353c214afb2f"
+    },
+    {
+      "path": "dados/canonico/documentos/D05.md",
+      "sha256": "9d67c13bdbaff2beb6c7d613c716019b5eb4874d6d665a2b92d8496be508f128"
+    },
+    {
+      "path": "dados/canonico/documentos/D06.md",
+      "sha256": "db1d543f606364a917b100bed1b394a42d6be6126c569ff067fb51431f0d1165"
+    },
+    {
+      "path": "dados/canonico/documentos/D07.md",
+      "sha256": "d4ed4fc14b1aeb100aacee28bdd1ae80abc08c795d199644241e7a6285fe59da"
+    },
+    {
+      "path": "dados/canonico/documentos/D08A.md",
+      "sha256": "5e7d623b4b145caaea1188ea49415e2bea6b31e92a36a905f4c55df698eae573"
+    },
+    {
+      "path": "dados/canonico/documentos/D08F.md",
+      "sha256": "c2cd751d67f5a224841de21ed7eec5c97cab60fbf0f5a984b0444f5b4f18e9f4"
+    },
+    {
+      "path": "dados/canonico/documentos/D09.md",
+      "sha256": "55f1b28ed76844e9125b418f9fe9096cd701d256dd25e05cf0c0ede960983a0b"
+    },
+    {
+      "path": "dados/canonico/documentos/D10.md",
+      "sha256": "ed3030f0ed775af7f16112b33128842dff6469ee510647ab60ee27a4f8c4d926"
+    },
+    {
+      "path": "dados/canonico/documentos/D11.md",
+      "sha256": "4d45787190c15b00b598f93738519b40d3e1220a465f2478ed983c960dd0e43e"
+    },
+    {
+      "path": "dados/canonico/documentos/D12.md",
+      "sha256": "5d4fdf26be14c9e230b644c146d596e9eff6fdd13e5d37e27bae8abb19d61948"
+    },
+    {
+      "path": "dados/canonico/documentos/D13.md",
+      "sha256": "ff291b57bbdf90d2d3b756627ea6985021570c193d11c7ac23a68f34136f1ab0"
+    },
+    {
+      "path": "dados/canonico/documentos/D14.md",
+      "sha256": "52eadae5323fed45cf84f0fe2e937e1f2972f1906de88d5777e39674618c963c"
+    },
+    {
+      "path": "dados/canonico/documentos/D15.md",
+      "sha256": "22b00785e75d3f8307e353d2ad4f4d3d519995674e6dd0cacf96d633a2a65c1f"
+    },
+    {
+      "path": "dados/canonico/documentos/D16.md",
+      "sha256": "15441e5b78c7d421784a10e32bdce475b583357eb4bcfe1b9805cb45729b7a82"
+    },
+    {
+      "path": "dados/canonico/documentos/D22.md",
+      "sha256": "f83a45370c22bbe24a3459043310be8310b02c3a12a758ad0c28643e549229e4"
+    },
+    {
+      "path": "dados/canonico/documentos/D17.md",
+      "sha256": "9aa4b2773374e80f25c961b5b81a1c67115df023bc8c73ef2ef830ec4a89e31d"
+    },
+    {
+      "path": "dados/canonico/documentos/D18.md",
+      "sha256": "c771d82ed227d40285bfc5b8e2aa4cc45686a4a573e1ab7d109c9af70ac0a147"
+    },
+    {
+      "path": "dados/canonico/documentos/D19.md",
+      "sha256": "965f344481c74d313d1f1e8ee243f73ab60ffb476843dd883a41f24483ef88b0"
+    },
+    {
+      "path": "dados/canonico/documentos/D20.md",
+      "sha256": "957d3208766bc4d799ffa2ff2e175b32fb2b789c9e6b1783e43ff4e61c2ff466"
+    },
+    {
+      "path": "dados/canonico/documentos/D21.md",
+      "sha256": "96f79bd8453155696d3951085c984f7f28742befad97ba577f02b535365bd3a7"
+    }
+  ],
+  "versoesFerramentas": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "oxlint": "1.95.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.169.1"
+  },
+  "capitulos": {
+    "origem": "cenario.json scenes S1–S5; roteiro §4; design/branding/DESIGN.md §5",
+    "ordem": "índice zero do array canônico"
+  },
+  "oraculo": {
+    "origem": "estados_esperados.json",
+    "uso": "verificação de pacote; ausente da saída de runtime"
+  },
+  "selecoes": {
+    "leituras": "leituras_completas.csv; disponibilidade por registro; parciais/tardia são exportações redundantes e não são somadas"
+  }
+}
