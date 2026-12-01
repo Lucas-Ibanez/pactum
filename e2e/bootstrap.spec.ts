@@ -1,5 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+// Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
+// eslint-disable-next-line no-empty-pattern
 const test=base.extend({baseURL:async({},use)=>{
   const url=process.env.PACTUM_E2E_BASE_URL;
   if(!url||!/^http:\/\/127\.0\.0\.1:\d+$/.test(url))throw new Error('URL local do runner não fornecida');
