@@ -1,0 +1,83 @@
+{
+  "id": "T-015",
+  "papel": "interface",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "src/ui/GuiaAnalista.tsx",
+    "src/ui/posesAnalista.ts",
+    "src/telas/Jornada.tsx",
+    "src/telas/useJornada.ts",
+    "src/cena/Palco.tsx",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-015.md",
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/cena/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "design/branding/README.md",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "src/ui/GuiaAnalista.tsx",
+    "src/ui/posesAnalista.ts",
+    "src/telas/Jornada.tsx",
+    "src/telas/useJornada.ts",
+    "src/cena/Palco.tsx",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Cumpra o Complemento v2.2 de orquestracao/tarefas/API-JORNADA.md à letra (leia o contrato inteiro), sem quebrar nada das versões anteriores. Regras: (1) src/ui/posesAnalista.ts importa as 16 WebP das 8 poses (512 e 1024) pelo caminho relativo do complemento, exatamente ../../design/personagens/analista/analista_<pose>_512.webp e ../../design/personagens/analista/analista_<pose>_1024.webp, para as poses boas_vindas, sem_dados, analisando, atencao, pensativa, apresentando, confirmacao e avatar, e exporta a tabela passo → pose do complemento (Início, E00 a E14 com E13B, Conclusão) e uma função que devolve src, srcset e a pose do passo; os arquivos existem no repositório, você não os vê no workspace e não deve copiá-los nem criá-los; (2) src/ui/GuiaAnalista.tsx troca o SVG provisório por um img com alt exato do complemento, data-pose, src da versão de 512, srcset com 512w e 1024w, sizes coerente, width e height explícitos e aspect-ratio 1, sem title; só a imagem do passo atual é renderizada; a troca não tem animação contínua e respeita prefers-reduced-motion; (3) em src/telas/Jornada.tsx, qualquer saída da etapa 1 (botão, teclado ou popstate) fecha o diálogo do D01, e ao voltar ele só reabre com novo clique; (4) em src/telas/useJornada.ts, o parâmetro foco é ignorado na jornada, sem aviso: sem evento nem tela, etapa 1; com evento válido, o passo do evento; remova o aviso foco_desconhecido da jornada e o texto correspondente se ficar sem uso; (5) em src/cena/Palco.tsx, o rótulo de destaque só nas etapas 2 a 5; (6) em src/estilos/app.css, o cabeçalho termina antes do progresso e os controles da etapa têm alvo de 44 × 44 px; escreva font-family sem espaço depois dos dois-pontos (falso positivo da varredura); (7) nenhuma dependência nova, nenhum HTML bruto, nenhuma cópia de imagem para src/ ou public/. Você não tem acesso aos e2e e não deve tentar acessá-los. TypeScript estrito, sem any.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com os e2e do T-014 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "retrato pelo complemento v2.2: img com alt, data-pose da tabela, srcset 512w e 1024w das WebP de design/personagens/analista importadas pelo Vite, proporção 1:1, sem pose futura"
+    },
+    {
+      "id": "C3",
+      "esperado": "acabamento: diálogo do D01 não reabre sozinho, foco ignorado, rótulo de destaque só nas etapas 2 a 5, cabeçalho antes do progresso, alvos de 44 px"
+    },
+    {
+      "id": "C4",
+      "esperado": "nada das versões anteriores do contrato regrediu; sem vazamento; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma imagem copiada; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, faça o commit numa branch e dispare o T-014.' (T-014 e T-015, R3 conjunto; Complemento v2.2 da API-JORNADA)."
+  },
+  "cadeia": {
+    "ordem": "T-014 (e2e em vermelho) antes do T-015, na branch tarefa/T-015 que parte de tarefa/T-014",
+    "implementacao": "interface via executar.mjs",
+    "revisao": "revisor-claude, contrato T-015-R",
+    "julgamento": "juiz-gemini, contrato T-015-J, em conjunto com o T-014",
+    "aprovacaoR3": "Lucas, em conjunto com o T-014",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-JORNADA v2.2"
+}
