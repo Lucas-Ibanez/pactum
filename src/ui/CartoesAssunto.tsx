@@ -1,6 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-  Bookmark,
   Check,
   ClipboardList,
   Clock,
@@ -25,7 +24,7 @@ import type {
   EstadoTransicaoCanonico,
   ProcedimentoHidricoCanonico,
 } from '../dominio/tipos';
-import type { Foco } from '../replay/navegacao';
+import type { AssuntoId } from '../telas/useJornada';
 import { textos } from '../textos/pt-BR';
 import {
   calcularPercentualRecebido,
@@ -42,7 +41,9 @@ interface VisualEstado {
   readonly Icone: LucideIcon;
 }
 
-const visualStatusAgua: Readonly<Record<StatusBlocoAguaProjecao, VisualEstado>> = {
+const visualStatusAgua: Readonly<
+  Record<StatusBlocoAguaProjecao, VisualEstado>
+> = {
   within_rule: { tom: 'success', Icone: Check },
   above_rule: { tom: 'danger', Icone: ShieldAlert },
   insufficient_evidence: { tom: 'warning', Icone: FileWarning },
@@ -73,7 +74,9 @@ const visualStatusFinanceiro: Readonly<
   benefit_received: { tom: 'success', Icone: Check },
 };
 
-const visualTransicao: Readonly<Record<EstadoTransicaoCanonico, VisualEstado>> = {
+const visualTransicao: Readonly<
+  Record<EstadoTransicaoCanonico, VisualEstado>
+> = {
   not_announced: { tom: 'neutral', Icone: Minus },
   conditions_not_attested: { tom: 'warning', Icone: FileWarning },
 };
@@ -90,37 +93,12 @@ function SeloEstado({ rotulo, visual }: SeloEstadoProps) {
       <Icone
         aria-hidden="true"
         focusable="false"
-        size={16}
+        size={15}
         strokeWidth={1.75}
         className="selo-icone"
       />
       <span>{rotulo}</span>
     </span>
-  );
-}
-
-interface BotaoDestacarProps {
-  readonly titulo: string;
-  readonly ativo: boolean;
-  readonly onAlternar: () => void;
-}
-
-function BotaoDestacar({ titulo, ativo, onAlternar }: BotaoDestacarProps) {
-  return (
-    <button
-      type="button"
-      className={ativo ? 'botao-destacar ativo' : 'botao-destacar'}
-      aria-pressed={ativo}
-      onClick={onAlternar}
-    >
-      <Bookmark
-        aria-hidden="true"
-        focusable="false"
-        size={16}
-        strokeWidth={1.75}
-      />
-      <span>{textos.cartoes.destacar(titulo)}</span>
-    </button>
   );
 }
 
@@ -150,21 +128,7 @@ function BlocoAgua({ idTitulo, titulo, bloco }: BlocoAguaProps) {
   );
 }
 
-export interface CartoesAssuntoProps {
-  readonly projecao: ProjecaoCaso;
-  readonly focoAtual: Foco | null;
-  readonly onFocar: (foco: Foco | null) => void;
-}
-
-export default function CartoesAssunto({
-  projecao,
-  focoAtual,
-  onFocar,
-}: CartoesAssuntoProps) {
-  const alternarFoco = (foco: Foco): void => {
-    onFocar(focoAtual === foco ? null : foco);
-  };
-
+function CartaoAgua({ projecao }: { readonly projecao: ProjecaoCaso }) {
   const { water } = projecao;
   const diasObservadosTotal =
     water.normal.observed_days + water.alert.observed_days;
@@ -175,242 +139,277 @@ export default function CartoesAssunto({
       ? textos.cartoes.agua.desconhecido
       : formatarVolume(water.full_month_total_m3);
 
+  return (
+    <section className="cartao-assunto" aria-labelledby="titulo-agua">
+      <div className="cartao-cabecalho">
+        <h2 id="titulo-agua">{textos.cartoes.agua.titulo}</h2>
+      </div>
+
+      <div className="blocos-agua">
+        <BlocoAgua
+          idTitulo="titulo-agua-normal"
+          titulo={textos.cartoes.agua.periodoNormal}
+          bloco={water.normal}
+        />
+        <BlocoAgua
+          idTitulo="titulo-agua-alerta"
+          titulo={textos.cartoes.agua.janelaAlerta}
+          bloco={water.alert}
+        />
+      </div>
+
+      <div className="resumo-cartao">
+        <p className="linha-dado valor-numerico">
+          {textos.cartoes.agua.cobertura(
+            diasObservadosTotal,
+            diasEsperadosTotal,
+          )}
+        </p>
+        <p className="linha-dado valor-numerico">
+          {textos.cartoes.agua.volumeObservado(
+            formatarVolume(water.observed_total_m3),
+          )}
+        </p>
+        <p className="linha-dado valor-numerico">
+          {textos.cartoes.agua.totalCompleto(totalCompletoTexto)}
+        </p>
+        <div className="linha-selo">
+          <span className="prefixo-selo">
+            {textos.cartoes.agua.procedimentoPrefixo}
+          </span>{' '}
+          <SeloEstado
+            rotulo={textos.procedimentoAgua[projecao.water_procedure]}
+            visual={visualProcedimentoAgua[projecao.water_procedure]}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CartaoAporte({ projecao }: { readonly projecao: ProjecaoCaso }) {
   const percentualRecebido = calcularPercentualRecebido(
     projecao.benefit_received,
     projecao.benefit_due,
   );
   const percentualFormatado = formatarPercentual(percentualRecebido);
 
+  return (
+    <section className="cartao-assunto" aria-labelledby="titulo-aporte">
+      <div className="cartao-cabecalho">
+        <h2 id="titulo-aporte">{textos.cartoes.aporte.titulo}</h2>
+        <SeloEstado
+          rotulo={textos.statusFinanceiro[projecao.financial_status]}
+          visual={visualStatusFinanceiro[projecao.financial_status]}
+        />
+      </div>
+
+      <div className="resumo-cartao">
+        <p className="linha-dado valor-numerico">
+          {textos.cartoes.aporte.recebido(
+            formatarDinheiro(projecao.benefit_received),
+            formatarDinheiro(projecao.benefit_due),
+          )}
+        </p>
+
+        <div className="medidor-bloco">
+          <div className="medidor-cabecalho">
+            <span className="medidor-rotulo">
+              {textos.cartoes.aporte.medidorNome}
+            </span>{' '}
+            <span className="medidor-percentual valor-numerico">
+              {percentualFormatado}
+            </span>
+          </div>
+          <div
+            role="meter"
+            aria-label={textos.cartoes.aporte.medidorNome}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={percentualRecebido}
+            aria-valuetext={percentualFormatado}
+            className="medidor-trilha"
+          >
+            <div
+              className="medidor-preenchimento"
+              style={{
+                width: `${Math.min(100, Math.max(0, percentualRecebido))}%`,
+              }}
+            />
+          </div>
+        </div>
+
+        <p className="linha-dado valor-numerico">
+          {textos.cartoes.aporte.aindaDevido(
+            formatarDinheiro(projecao.benefit_open),
+          )}
+        </p>
+
+        {projecao.draw_pending > 0 && (
+          <p className="linha-dado valor-numerico">
+            {textos.cartoes.aporte.pedidoEmCurso(
+              formatarDinheiro(projecao.draw_pending),
+            )}
+          </p>
+        )}
+
+        {projecao.payment_in_reconciliation > 0 && (
+          <p className="linha-dado valor-numerico">
+            {textos.cartoes.aporte.emConciliacao(
+              formatarDinheiro(projecao.payment_in_reconciliation),
+            )}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function CartaoGarantia({ projecao }: { readonly projecao: ProjecaoCaso }) {
   const visualPrazoRecomposicao: VisualEstado = projecao.replenishment_overdue
     ? { tom: 'danger', Icone: ShieldAlert }
     : { tom: 'info', Icone: Clock };
 
-  const aguaEmFoco = focoAtual === 'agua';
-  const aporteEmFoco = focoAtual === 'aporte';
-  const garantiaEmFoco = focoAtual === 'garantia';
-  const transicaoEmFoco = focoAtual === 'transicao';
+  return (
+    <section className="cartao-assunto" aria-labelledby="titulo-garantia">
+      <div className="cartao-cabecalho">
+        <h2 id="titulo-garantia">{textos.cartoes.garantia.titulo}</h2>
+      </div>
+
+      <div className="resumo-cartao">
+        <p className="linha-dado valor-numerico">
+          {textos.cartoes.garantia.saldo(
+            formatarDinheiro(projecao.guarantee_remaining),
+          )}
+        </p>
+        <p className="linha-dado valor-numerico">
+          {textos.cartoes.garantia.exposicao(
+            formatarDinheiro(projecao.financial_exposure_for_new_draw),
+          )}
+        </p>
+
+        {projecao.guarantee_replenishment_due > 0 && (
+          <p className="linha-dado valor-numerico">
+            {textos.cartoes.garantia.recomposicaoDevida(
+              formatarDinheiro(projecao.guarantee_replenishment_due),
+            )}
+          </p>
+        )}
+
+        {projecao.replenishment_deadline !== null && (
+          <div className="linha-selo">
+            <span className="valor-numerico">
+              {textos.cartoes.garantia.prazoRecomposicao(
+                formatarInstante(projecao.replenishment_deadline),
+              )}
+            </span>{' '}
+            <SeloEstado
+              rotulo={
+                projecao.replenishment_overdue
+                  ? textos.cartoes.garantia.vencido
+                  : textos.cartoes.garantia.noPrazo
+              }
+              visual={visualPrazoRecomposicao}
+            />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function CartaoContinuidade({ projecao }: { readonly projecao: ProjecaoCaso }) {
+  return (
+    <section className="cartao-assunto" aria-labelledby="titulo-transicao">
+      <div className="cartao-cabecalho">
+        <h2 id="titulo-transicao">{textos.cartoes.continuidade.titulo}</h2>
+      </div>
+
+      <div className="resumo-cartao">
+        <div className="linha-selo">
+          <span className="prefixo-selo">
+            {textos.cartoes.continuidade.transicaoPrefixo}
+          </span>{' '}
+          <SeloEstado
+            rotulo={textos.transicao[projecao.transition]}
+            visual={visualTransicao[projecao.transition]}
+          />
+        </div>
+        <p className="linha-dado">
+          {textos.cartoes.continuidade.devedorVigente(projecao.debtor)}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export interface CartoesAssuntoProps {
+  readonly assuntos: readonly AssuntoId[];
+  readonly projecao: ProjecaoCaso | null;
+}
+
+export default function CartoesAssunto({
+  assuntos,
+  projecao,
+}: CartoesAssuntoProps) {
+  if (projecao === null) {
+    return (
+      <div className="grade-assuntos">
+        {assuntos.map((assunto) => {
+          if (assunto === 'agua') {
+            return (
+              <section
+                key="agua"
+                className="cartao-assunto"
+                aria-labelledby="titulo-agua"
+              >
+                <div className="cartao-cabecalho">
+                  <h2 id="titulo-agua">{textos.cartoes.agua.titulo}</h2>
+                </div>
+                <p className="descricao-obrigacao">
+                  {textos.jornada.obrigacoesInicio.agua}
+                </p>
+              </section>
+            );
+          }
+          if (assunto === 'aporte') {
+            return (
+              <section
+                key="aporte"
+                className="cartao-assunto"
+                aria-labelledby="titulo-aporte"
+              >
+                <div className="cartao-cabecalho">
+                  <h2 id="titulo-aporte">{textos.cartoes.aporte.titulo}</h2>
+                </div>
+                <p className="descricao-obrigacao">
+                  {textos.jornada.obrigacoesInicio.aporte}
+                </p>
+              </section>
+            );
+          }
+          return null;
+        })}
+      </div>
+    );
+  }
 
   return (
     <div className="grade-assuntos">
-      {/* 1. Água da rede */}
-      <section
-        className="cartao-assunto"
-        aria-labelledby="titulo-agua"
-        data-foco={aguaEmFoco ? 'true' : undefined}
-      >
-        <div className="cartao-cabecalho">
-          <h2 id="titulo-agua">{textos.cartoes.agua.titulo}</h2>
-          <BotaoDestacar
-            titulo={textos.cartoes.agua.titulo}
-            ativo={aguaEmFoco}
-            onAlternar={() => alternarFoco('agua')}
-          />
-        </div>
-
-        <div className="blocos-agua">
-          <BlocoAgua
-            idTitulo="titulo-agua-normal"
-            titulo={textos.cartoes.agua.periodoNormal}
-            bloco={water.normal}
-          />
-          <BlocoAgua
-            idTitulo="titulo-agua-alerta"
-            titulo={textos.cartoes.agua.janelaAlerta}
-            bloco={water.alert}
-          />
-        </div>
-
-        <div className="resumo-cartao">
-          <p className="linha-dado valor-numerico">
-            {textos.cartoes.agua.cobertura(
-              diasObservadosTotal,
-              diasEsperadosTotal,
-            )}
-          </p>
-          <p className="linha-dado valor-numerico">
-            {textos.cartoes.agua.volumeObservado(
-              formatarVolume(water.observed_total_m3),
-            )}
-          </p>
-          <p className="linha-dado valor-numerico">
-            {textos.cartoes.agua.totalCompleto(totalCompletoTexto)}
-          </p>
-          <div className="linha-selo">
-            <span className="prefixo-selo">
-              {textos.cartoes.agua.procedimentoPrefixo}
-            </span>{' '}
-            <SeloEstado
-              rotulo={textos.procedimentoAgua[projecao.water_procedure]}
-              visual={visualProcedimentoAgua[projecao.water_procedure]}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Aporte comunitário */}
-      <section
-        className="cartao-assunto"
-        aria-labelledby="titulo-aporte"
-        data-foco={aporteEmFoco ? 'true' : undefined}
-      >
-        <div className="cartao-cabecalho">
-          <h2 id="titulo-aporte">{textos.cartoes.aporte.titulo}</h2>
-          <BotaoDestacar
-            titulo={textos.cartoes.aporte.titulo}
-            ativo={aporteEmFoco}
-            onAlternar={() => alternarFoco('aporte')}
-          />
-        </div>
-
-        <div className="estado-principal-cartao">
-          <SeloEstado
-            rotulo={textos.statusFinanceiro[projecao.financial_status]}
-            visual={visualStatusFinanceiro[projecao.financial_status]}
-          />
-        </div>
-
-        <div className="resumo-cartao">
-          <p className="linha-dado valor-numerico">
-            {textos.cartoes.aporte.recebido(
-              formatarDinheiro(projecao.benefit_received),
-              formatarDinheiro(projecao.benefit_due),
-            )}
-          </p>
-
-          <div className="medidor-bloco">
-            <div className="medidor-cabecalho">
-              <span className="medidor-rotulo">
-                {textos.cartoes.aporte.medidorNome}
-              </span>{' '}
-              <span className="medidor-percentual valor-numerico">
-                {percentualFormatado}
-              </span>
-            </div>
-            <div
-              role="meter"
-              aria-label={textos.cartoes.aporte.medidorNome}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={percentualRecebido}
-              aria-valuetext={percentualFormatado}
-              className="medidor-trilha"
-            >
-              <div
-                className="medidor-preenchimento"
-                style={{ width: `${Math.min(100, Math.max(0, percentualRecebido))}%` }}
-              />
-            </div>
-          </div>
-
-          <p className="linha-dado valor-numerico">
-            {textos.cartoes.aporte.aindaDevido(
-              formatarDinheiro(projecao.benefit_open),
-            )}
-          </p>
-
-          {projecao.draw_pending > 0 && (
-            <p className="linha-dado valor-numerico">
-              {textos.cartoes.aporte.pedidoEmCurso(
-                formatarDinheiro(projecao.draw_pending),
-              )}
-            </p>
-          )}
-
-          {projecao.payment_in_reconciliation > 0 && (
-            <p className="linha-dado valor-numerico">
-              {textos.cartoes.aporte.emConciliacao(
-                formatarDinheiro(projecao.payment_in_reconciliation),
-              )}
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* 3. Garantia */}
-      <section
-        className="cartao-assunto"
-        aria-labelledby="titulo-garantia"
-        data-foco={garantiaEmFoco ? 'true' : undefined}
-      >
-        <div className="cartao-cabecalho">
-          <h2 id="titulo-garantia">{textos.cartoes.garantia.titulo}</h2>
-          <BotaoDestacar
-            titulo={textos.cartoes.garantia.titulo}
-            ativo={garantiaEmFoco}
-            onAlternar={() => alternarFoco('garantia')}
-          />
-        </div>
-
-        <div className="resumo-cartao">
-          <p className="linha-dado valor-numerico">
-            {textos.cartoes.garantia.saldo(
-              formatarDinheiro(projecao.guarantee_remaining),
-            )}
-          </p>
-          <p className="linha-dado valor-numerico">
-            {textos.cartoes.garantia.exposicao(
-              formatarDinheiro(projecao.financial_exposure_for_new_draw),
-            )}
-          </p>
-
-          {projecao.guarantee_replenishment_due > 0 && (
-            <p className="linha-dado valor-numerico">
-              {textos.cartoes.garantia.recomposicaoDevida(
-                formatarDinheiro(projecao.guarantee_replenishment_due),
-              )}
-            </p>
-          )}
-
-          {projecao.replenishment_deadline !== null && (
-            <div className="linha-selo">
-              <span className="valor-numerico">
-                {textos.cartoes.garantia.prazoRecomposicao(
-                  formatarInstante(projecao.replenishment_deadline),
-                )}
-              </span>{' '}
-              <SeloEstado
-                rotulo={
-                  projecao.replenishment_overdue
-                    ? textos.cartoes.garantia.vencido
-                    : textos.cartoes.garantia.noPrazo
-                }
-                visual={visualPrazoRecomposicao}
-              />
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 4. Continuidade */}
-      <section
-        className="cartao-assunto"
-        aria-labelledby="titulo-transicao"
-        data-foco={transicaoEmFoco ? 'true' : undefined}
-      >
-        <div className="cartao-cabecalho">
-          <h2 id="titulo-transicao">{textos.cartoes.continuidade.titulo}</h2>
-          <BotaoDestacar
-            titulo={textos.cartoes.continuidade.titulo}
-            ativo={transicaoEmFoco}
-            onAlternar={() => alternarFoco('transicao')}
-          />
-        </div>
-
-        <div className="resumo-cartao">
-          <div className="linha-selo">
-            <span className="prefixo-selo">
-              {textos.cartoes.continuidade.transicaoPrefixo}
-            </span>{' '}
-            <SeloEstado
-              rotulo={textos.transicao[projecao.transition]}
-              visual={visualTransicao[projecao.transition]}
-            />
-          </div>
-          <p className="linha-dado">
-            {textos.cartoes.continuidade.devedorVigente(projecao.debtor)}
-          </p>
-        </div>
-      </section>
+      {assuntos.map((assunto) => {
+        switch (assunto) {
+          case 'agua':
+            return <CartaoAgua key="agua" projecao={projecao} />;
+          case 'aporte':
+            return <CartaoAporte key="aporte" projecao={projecao} />;
+          case 'garantia':
+            return <CartaoGarantia key="garantia" projecao={projecao} />;
+          case 'transicao':
+            return <CartaoContinuidade key="transicao" projecao={projecao} />;
+          default:
+            return null;
+        }
+      })}
     </div>
   );
 }

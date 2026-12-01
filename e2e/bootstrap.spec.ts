@@ -23,7 +23,27 @@ async function temFocoVisivel(alvo: Locator): Promise<boolean> {
   });
 }
 
-test('shell da Visão geral, identidade local e extrato D01 acessível por teclado (contrato §Estrutura e nomes acessíveis, §Visual e acessibilidade)', async ({
+async function conferirMovimentoZerado(controle: Locator, rotulo: string): Promise<void> {
+  await expect(controle, `${rotulo} deve estar visível`).toBeVisible();
+  const duracoes = await controle.evaluate((el) => {
+    const estilo = getComputedStyle(el);
+    return {
+      transicao: estilo.transitionDuration,
+      animacao: estilo.animationDuration,
+    };
+  });
+  const transicaoZerada = duracoes.transicao
+    .split(',')
+    .every((parte) => Number.parseFloat(parte.trim()) === 0);
+  const animacaoZerada = duracoes.animacao
+    .split(',')
+    .every((parte) => Number.parseFloat(parte.trim()) === 0);
+
+  expect(transicaoZerada, `transitionDuration de ${rotulo} deve ser 0`).toBe(true);
+  expect(animacaoZerada, `animationDuration de ${rotulo} deve ser 0`).toBe(true);
+}
+
+test('shell da jornada na etapa 1, identidade local, foco visível e diálogo do D01 por teclado (API-JORNADA §Estrutura de cada tela, §Visual e acessibilidade; DESIGN §4; ACCESSIBILITY §Teclado e foco; stack §8.6)', async ({
   page,
   baseURL,
 }, testInfo) => {
@@ -40,18 +60,21 @@ test('shell da Visão geral, identidade local e extrato D01 acessível por tecla
 
   await page.goto('/');
 
-  await expect(page.getByText('Cenário fictício · 2035', { exact: true })).toBeVisible();
-
-  const titulosPrincipais = page.getByRole('heading', { level: 1 });
-  await expect(titulosPrincipais).toHaveCount(1);
-  await expect(titulosPrincipais).toHaveText('Visão geral do Campus Horizonte');
-
   const cabecalho = page.getByRole('banner');
+  await expect(cabecalho).toBeVisible();
+  await expect(cabecalho.getByText('Cenário fictício · 2035', { exact: true })).toBeVisible();
+  await expect(cabecalho).not.toContainText('Posição:');
+  await expect(page.getByRole('navigation', { name: 'Seções' })).toHaveCount(0);
+
   const logo = cabecalho.getByRole('img', { name: 'Pactum', exact: true });
   await expect(logo).toBeVisible();
   expect(
     await logo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
   ).toBe(true);
+
+  const titulosPrincipais = page.getByRole('heading', { level: 1 });
+  await expect(titulosPrincipais).toHaveCount(1);
+  await expect(titulosPrincipais).toHaveText('Um acordo que precisa ser acompanhado');
 
   const fontes = await page.evaluate(async () => {
     await document.fonts.load('400 16px "IBM Plex Sans"');
@@ -76,19 +99,22 @@ test('shell da Visão geral, identidade local e extrato D01 acessível por tecla
   await expect(page.getByRole('main')).toHaveAttribute('id', 'conteudo');
   expect(await temFocoVisivel(pular)).toBe(true);
 
-  const botao = page.getByRole('button', { name: 'Ler acordo e evidência', exact: true });
-  await expect(botao).toBeVisible();
+  const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
+  await expect(botaoComecar).toBeVisible();
+
+  const botaoAcordo = page.getByRole('button', { name: 'Ler o acordo', exact: true });
+  await expect(botaoAcordo).toBeVisible();
   let encontrouBotaoPorTab = false;
   for (let passo = 0; passo < 50; passo += 1) {
     await page.keyboard.press('Tab');
-    if (await botao.evaluate((el) => el === document.activeElement)) {
+    if (await botaoAcordo.evaluate((el) => el === document.activeElement)) {
       encontrouBotaoPorTab = true;
       break;
     }
   }
   expect(encontrouBotaoPorTab).toBe(true);
-  await expect(botao).toBeFocused();
-  expect(await temFocoVisivel(botao)).toBe(true);
+  await expect(botaoAcordo).toBeFocused();
+  expect(await temFocoVisivel(botaoAcordo)).toBe(true);
 
   await page.keyboard.press('Enter');
   const dialogo = page.getByRole('dialog');
@@ -111,7 +137,7 @@ test('shell da Visão geral, identidade local e extrato D01 acessível por tecla
 
   await page.keyboard.press('Escape');
   await expect(dialogo).toBeHidden();
-  await expect(botao).toBeFocused();
+  await expect(botaoAcordo).toBeFocused();
 
   const a11yPagina = await new AxeBuilder({ page }).analyze();
   expect(
@@ -127,9 +153,14 @@ test('shell da Visão geral, identidade local e extrato D01 acessível por tecla
     );
   expect(attrs).not.toMatch(/13\.000|580/);
 
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
-    true,
-  );
+  const medidas = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+    scrollHeight: document.documentElement.scrollHeight,
+    innerHeight: window.innerHeight,
+  }));
+  expect(medidas.scrollWidth).toBeLessThanOrEqual(medidas.innerWidth);
+  expect(Math.abs(medidas.scrollHeight - medidas.innerHeight)).toBeLessThanOrEqual(1);
   expect(externas).toEqual([]);
 
   await page.screenshot({
@@ -138,23 +169,31 @@ test('shell da Visão geral, identidade local e extrato D01 acessível por tecla
   });
 });
 
-test('preferência de movimento reduzido desativa transições (contrato §Visual e acessibilidade; stack §8.6)', async ({
+test('preferência de movimento reduzido zera transições e animações na jornada (API-JORNADA §Visual e acessibilidade; MOTION §Redução de movimento; stack §8.6)', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
 
-  const controles = [
-    page.getByRole('button', { name: 'Ler acordo e evidência', exact: true }),
-    page.getByRole('button', { name: 'Avançar história', exact: true }),
-  ];
+  const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
+  const botaoAcordo = page.getByRole('button', { name: 'Ler o acordo', exact: true });
 
-  for (const controle of controles) {
-    await expect(controle).toBeVisible();
-    const duracao = await controle.evaluate((el) => getComputedStyle(el).transitionDuration);
-    const todasZeradas = duracao
-      .split(',')
-      .every((parte) => Number.parseFloat(parte.trim()) === 0);
-    expect(todasZeradas).toBe(true);
-  }
+  await conferirMovimentoZerado(botaoComecar, 'Começar caso');
+  await conferirMovimentoZerado(botaoAcordo, 'Ler o acordo');
+
+  await botaoComecar.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fechamento incompleto');
+
+  await conferirMovimentoZerado(
+    page.getByRole('button', { name: 'Avançar história', exact: true }),
+    'Avançar história',
+  );
+  await conferirMovimentoZerado(
+    page.getByRole('button', { name: 'Voltar', exact: true }),
+    'Voltar',
+  );
+  await conferirMovimentoZerado(
+    page.getByRole('button', { name: 'Reiniciar caso', exact: true }),
+    'Reiniciar caso',
+  );
 });

@@ -1,3 +1,4 @@
+import type { DestaquePalco } from '../telas/useJornada';
 import {
   VIEWBOX_ALTURA,
   VIEWBOX_LARGURA,
@@ -9,12 +10,12 @@ import {
 import type { CaixaIsometrica } from './primitivas';
 
 export interface CampusIsometricoProps {
-  readonly aguaEmFoco: boolean;
+  readonly destaque: DestaquePalco;
 }
 
 type Coordenada3D = readonly [number, number, number];
 
-/** Pontos 3D de ancoragem usados tanto pelas guias do SVG quanto pelos pinos HTML. */
+/** Pontos 3D de ancoragem usados tanto pelas guias do SVG quanto pelos rótulos HTML. */
 const ANCORA_ACORDO_BASE_3D: Coordenada3D = [16.8, 5.4, 3.65];
 const ANCORA_ACORDO_PINO_3D: Coordenada3D = [15.8, 4.6, 5.2];
 
@@ -266,6 +267,27 @@ const LOTE_CAMPUS = poligonoIso([
   [8.5, 21.5],
 ]);
 
+const CONTORNO_CAMPUS = poligonoIso([
+  [8.0, 1.7, 0.05],
+  [25.5, 1.7, 0.05],
+  [25.5, 22.0, 0.05],
+  [8.0, 22.0, 0.05],
+]);
+
+const CONTORNO_ACORDO = poligonoIso([
+  [9.6, 3.2, 0.05],
+  [23.8, 3.2, 0.05],
+  [23.8, 17.6, 0.05],
+  [9.6, 17.6, 0.05],
+]);
+
+const CONTORNO_UM01 = poligonoIso([
+  [12.3, 21.1, 0.05],
+  [16.3, 21.1, 0.05],
+  [16.3, 24.4, 0.05],
+  [12.3, 24.4, 0.05],
+]);
+
 const PATIO_INTERNO = poligonoIso([
   [10.0, 8.6],
   [23.2, 8.6],
@@ -339,7 +361,11 @@ const GUIA_UM01_FIM = projetarIso(
   ANCORA_UM01_PINO_3D[2],
 );
 
-export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps) {
+export default function CampusIsometrico({ destaque }: CampusIsometricoProps) {
+  const um01EmDestaque = destaque === 'um01';
+  const acordoEmDestaque = destaque === 'acordo';
+  const campusEmDestaque = destaque === 'campus';
+
   return (
     <svg
       className="cena-svg"
@@ -391,6 +417,14 @@ export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps) 
       <polygon points={PATIO_INTERNO} className="cena-patio" />
       <polygon points={CAMINHO_ACESSO_INTERNO} className="cena-patio" />
 
+      {/* Contorno de destaque do campus ou do acordo no plano do terreno */}
+      {campusEmDestaque && (
+        <polygon points={CONTORNO_CAMPUS} className="cena-contorno-destaque" />
+      )}
+      {acordoEmDestaque && (
+        <polygon points={CONTORNO_ACORDO} className="cena-contorno-destaque" />
+      )}
+
       {/* Via de acesso e ligação à rede pública de água */}
       <polygon points={CALCADA_VIA} className="cena-calcada" />
       <polygon points={VIA_PRINCIPAL} className="cena-via" />
@@ -416,15 +450,24 @@ export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps) 
       ))}
 
       {/* Três volumes do campus */}
-      <BlocoVolume geometria={VOLUME_1_CORPO} prefixoClasse="cena-volume" />
-      <BlocoVolume geometria={VOLUME_1_TOPO} prefixoClasse="cena-cobertura" />
+      <g
+        className={
+          acordoEmDestaque ? 'cena-volumes-grupo ativo' : 'cena-volumes-grupo'
+        }
+      >
+        <BlocoVolume geometria={VOLUME_1_CORPO} prefixoClasse="cena-volume" />
+        <BlocoVolume geometria={VOLUME_1_TOPO} prefixoClasse="cena-cobertura" />
 
-      <BlocoVolume geometria={VOLUME_2_CORPO} prefixoClasse="cena-volume" />
-      <BlocoVolume geometria={VOLUME_2_TOPO} prefixoClasse="cena-cobertura" />
+        <BlocoVolume geometria={VOLUME_2_CORPO} prefixoClasse="cena-volume" />
+        <BlocoVolume geometria={VOLUME_2_TOPO} prefixoClasse="cena-cobertura" />
 
-      <BlocoVolume geometria={VOLUME_3_CORPO} prefixoClasse="cena-volume" />
-      <BlocoVolume geometria={VOLUME_3_TOPO} prefixoClasse="cena-cobertura" />
-      <BlocoVolume geometria={VOLUME_3_PORTICO} prefixoClasse="cena-cobertura" />
+        <BlocoVolume geometria={VOLUME_3_CORPO} prefixoClasse="cena-volume" />
+        <BlocoVolume geometria={VOLUME_3_TOPO} prefixoClasse="cena-cobertura" />
+        <BlocoVolume
+          geometria={VOLUME_3_PORTICO}
+          prefixoClasse="cena-cobertura"
+        />
+      </g>
 
       {/* Cerca frontal com abertura no portão de acesso */}
       {CERCA_FRENTE.map((segmento) => (
@@ -439,8 +482,11 @@ export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps) 
         <ArvoreEsquematica key={arvore.id} arvore={arvore} />
       ))}
 
-      {/* Gabinete do medidor UM-01 junto ao acesso, ligado à rede pela via */}
-      <g className={aguaEmFoco ? 'cena-um01-grupo ativo' : 'cena-um01-grupo'}>
+      {/* Contorno e gabinete do medidor UM-01 junto ao acesso, ligado à rede pela via */}
+      {um01EmDestaque && (
+        <polygon points={CONTORNO_UM01} className="cena-contorno-destaque" />
+      )}
+      <g className={um01EmDestaque ? 'cena-um01-grupo ativo' : 'cena-um01-grupo'}>
         <BlocoVolume geometria={UM01_BASE} prefixoClasse="cena-um01-base" />
         <BlocoVolume geometria={UM01_GABINETE} prefixoClasse="cena-um01" />
         <BlocoVolume geometria={UM01_REGISTRO} prefixoClasse="cena-um01-base" />
@@ -454,42 +500,42 @@ export default function CampusIsometrico({ aguaEmFoco }: CampusIsometricoProps) 
         <ArvoreEsquematica key={arvore.id} arvore={arvore} />
       ))}
 
-      {/* Guias discretas ligando cada ponto do campus ao seu pino HTML */}
-      <g>
-        <line
-          x1={GUIA_ACORDO_INICIO.x}
-          y1={GUIA_ACORDO_INICIO.y}
-          x2={GUIA_ACORDO_FIM.x}
-          y2={GUIA_ACORDO_FIM.y}
-          className="cena-guia-pino"
-        />
-        <circle
-          cx={GUIA_ACORDO_INICIO.x}
-          cy={GUIA_ACORDO_INICIO.y}
-          r={4}
-          className="cena-ponto-ancora"
-        />
+      {/* Guia do destaque ativo ligando o ponto ao rótulo HTML */}
+      {acordoEmDestaque && (
+        <g>
+          <line
+            x1={GUIA_ACORDO_INICIO.x}
+            y1={GUIA_ACORDO_INICIO.y}
+            x2={GUIA_ACORDO_FIM.x}
+            y2={GUIA_ACORDO_FIM.y}
+            className="cena-guia-pino cena-guia-pino-ativo"
+          />
+          <circle
+            cx={GUIA_ACORDO_INICIO.x}
+            cy={GUIA_ACORDO_INICIO.y}
+            r={4.5}
+            className="cena-ponto-ancora cena-ponto-ancora-ativo"
+          />
+        </g>
+      )}
 
-        <line
-          x1={GUIA_UM01_INICIO.x}
-          y1={GUIA_UM01_INICIO.y}
-          x2={GUIA_UM01_FIM.x}
-          y2={GUIA_UM01_FIM.y}
-          className={
-            aguaEmFoco ? 'cena-guia-pino cena-guia-pino-ativo' : 'cena-guia-pino'
-          }
-        />
-        <circle
-          cx={GUIA_UM01_INICIO.x}
-          cy={GUIA_UM01_INICIO.y}
-          r={4.5}
-          className={
-            aguaEmFoco
-              ? 'cena-ponto-ancora cena-ponto-ancora-ativo'
-              : 'cena-ponto-ancora'
-          }
-        />
-      </g>
+      {um01EmDestaque && (
+        <g>
+          <line
+            x1={GUIA_UM01_INICIO.x}
+            y1={GUIA_UM01_INICIO.y}
+            x2={GUIA_UM01_FIM.x}
+            y2={GUIA_UM01_FIM.y}
+            className="cena-guia-pino cena-guia-pino-ativo"
+          />
+          <circle
+            cx={GUIA_UM01_INICIO.x}
+            cy={GUIA_UM01_INICIO.y}
+            r={4.5}
+            className="cena-ponto-ancora cena-ponto-ancora-ativo"
+          />
+        </g>
+      )}
     </svg>
   );
 }

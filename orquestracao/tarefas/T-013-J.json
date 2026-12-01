@@ -1,0 +1,78 @@
+{
+  "id": "T-013-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/cena/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "src/dominio/projecao.ts",
+    "src/gerado/pacote.ts",
+    "e2e/",
+    "dados/canonico/estados_esperados.json",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "design/branding/",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-CENA.md",
+    "orquestracao/tarefas/T-012.json",
+    "orquestracao/tarefas/T-013.json",
+    "orquestracao/tarefas/T-013.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-013/diff-completo.patch",
+    "orquestracao/execucoes/BOOT-completo-9b137a79-d119-4508-a453-86e4ddfc68aa.json",
+    "orquestracao/execucoes/T-012/vermelho.md",
+    "orquestracao/execucoes/T-012-R-5d3432e9-1567-4aa6-8ca7-84a1564db000/resposta.md",
+    "orquestracao/execucoes/T-013-5c5e4f52-713c-46bc-bab8-db4d666c47a3/resposta.md",
+    "orquestracao/execucoes/T-013-R-4f89c763-7ffa-4348-ac25-3c2effc74f09/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue de forma independente, em conjunto, os e2e T-012 (e2e/jornada.spec.ts e e2e/bootstrap.spec.ts) e a interface T-013 (jornada guiada: src/App.tsx, src/telas/, src/ui/, src/cena/, src/textos/pt-BR.ts, src/estilos/app.css). Candidato: commit d54debc da branch tarefa/T-013, que parte da tarefa/T-012 (diff completo contra a main no anexo, com a troca de viewports para só computador e a remoção, pelo orquestrador, dos e2e e dos arquivos do painel que saíram pela decisão JORNADA-01). Contratos: orquestracao/tarefas/T-012.json e T-013.json; contrato de UI: orquestracao/tarefas/API-JORNADA.md (v2 com os Esclarecimentos v2.1). Predefinição de cotas 1 (ARQ-05): todos os papéis desta trilha usaram Gemini 4 Neon, sem verificador de outro provedor, por decisão do Lucas; confira por conta própria. Anexos: portão C1 (BOOT-completo-9b137a79…json: commit d54debc, código 0, Vitest 68/68, e2e 36/36, guardas 50/50), vermelho documentado do T-012, revisão do T-012 (APROVADO, quatro menores), resposta do implementador do T-013 e revisão do T-013 (APROVADO, dois menores). Questões centrais: (1) o verde vem da interface cumprindo o contrato, e não de e2e fracos ou alterados (blobs no candidato iguais aos aprovados na revisão do T-012: bootstrap 305f703, jornada c497c0e); procure asserções que passariam com interface errada; (2) a jornada cumpre a API-JORNADA à letra: sete etapas, títulos, progresso, as 18 falas exatas da tabela (confira caractere a caractere em src/textos/pt-BR.ts), guia e retrato provisório com Laura Narume, palco e destaque, cartões da etapa (etapa 1 sem valores; etapa 7 em E14), controles, URL com tela=, avisos, teclado e região viva; (3) estado do caso só pelo replay e nenhuma fala, valor, texto ou pose de passo posterior exposto (confira com dados/canonico/estados_esperados.json e com a tabela de falas, inclusive se alguma fala afirma algo ainda não conhecido no seu passo); (4) sem rolagem do documento nos três tamanhos, ordem do DOM igual à visual, identidade e acessibilidade do kit; (5) a remoção dos arquivos do painel não deixou import quebrado nem código morto, e os e2e removidos não deixaram de cobrir algo que o contrato v2 ainda exige; (6) independência entre e2e e interface; (7) os achados dos pareceres procedem e a severidade está certa, em especial o diálogo do D01 que reabre ao voltar pelo histórico e a URL legada com foco inválido. Avalie C1 a C5 do T-013 e, no resumo, C1 a C5 do T-012. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato d54debc com os e2e do T-012 presentes e inalterados (conferir anexo)"
+    },
+    {
+      "id": "C2",
+      "esperado": "API-JORNADA v2.1 cumprida pela interface e exigida pelos e2e"
+    },
+    {
+      "id": "C3",
+      "esperado": "estado do caso só pelo replay; sem vazamento temporal em texto, fala, atributo ou região viva"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem rolagem do documento; ordem do DOM igual à visual; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos das escritas do T-012 e do T-013 alterados pelos papéis, mais as remoções e a troca de viewports do orquestrador; e2e intactos desde a revisão; independência preservada"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o contrato, as falas e os dois contratos, com o preparo acima. Pode disparar o T-012.' (cadeia T-012 + T-013)."
+  },
+  "cadeia": {
+    "candidato": "d54debc (tarefa/T-013)",
+    "revisoes": "T-012-R-5d3432e9 (APROVADO) e T-013-R-4f89c763 (APROVADO)",
+    "aprovacaoR3": "Lucas, em conjunto, sobre o diff exato",
+    "integracao": "Lucas"
+  }
+}

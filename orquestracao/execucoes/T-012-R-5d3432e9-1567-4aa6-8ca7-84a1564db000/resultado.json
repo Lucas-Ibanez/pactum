@@ -1,0 +1,167 @@
+{
+  "runId": "T-012-R-5d3432e9-1567-4aa6-8ca7-84a1564db000",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-012-R",
+  "papel": "revisor-claude",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 202693,
+    "output_tokens": 59281,
+    "thinking_tokens": 43201,
+    "cache_read_tokens": 981427,
+    "total_tokens": 261974
+  },
+  "turnos": 4,
+  "duracaoMs": 582195,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 30,
+  "ferramentasNegadas": [],
+  "invocacoes": 10,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Revisão independente do candidato T-012 (commit d52c4c4 na branch tarefa/T-012, run T-012-126d354c-ed7b-47fd-911d-f9344d28c50a; modelo observado gemini-4-neon-high, esforço high pedido e não exposto pela CLI segundo .pactum/anexos/orquestracao/execucoes/T-012/vermelho.md:5). Os testes e2e/jornada.spec.ts (1.837 linhas, 10 testes) e e2e/bootstrap.spec.ts (199 linhas, 2 testes) cumprem integralmente C1–C5 contra orquestracao/tarefas/API-JORNADA.md, API-INTERFACE-REPLAY.md, API-CENA.md e dados/canonico/estados_esperados.json, sem achados bloqueantes ou importantes (apenas 4 achados menores). Conferência dos 7 pontos: (1) fidelidade verificada em todos os elementos do contrato (7 etapas e títulos, progresso com aria-current=\"step\" e etapas visitadas clicáveis em ordem decrescente sem acoplar a histórico paralelo, falas, retrato, palco, acontecimento e Evento n de 16, cartões, controles, região viva, URL/popstate/avisos, teclado e exclusões, sem rolagem do documento, ordem DOM/visual, axe nas 7 etapas); (2) as 3 interpretações declaradas em resposta.md são leituras razoáveis do contrato: (a) regiões \"Água da rede\" e \"Aporte comunitário\" sem dados de E00+ na etapa 1 decorrem de API-JORNADA.md:19, 27 e 39 combinados com API-INTERFACE-REPLAY.md:42 e usam correspondência de nome sem exact:true (aceitando prefixos como W1), sem exigir subtextos fechados; (b) os 4 cartões com os valores e rótulos centrais de E14 na etapa 7 decorrem de API-JORNADA.md:25, 39 e 86 com roteiro §10, poupando campos secundários para viabilizar 1280×720 sem rolagem (apenas sensibilidade menor de caixa em \"No prazo\"); (c) exigir só o prefixo normativo nos avisos de URL evita rejeitar tanto o texto literal do v1 quanto um sufixo adaptado para a etapa 1 (API-JORNADA.md:71); (3) todas as 18 falas da analista Laura Narume em e2e/jornada.spec.ts:216-237 batem caractere a caractere com API-JORNADA.md:49-66 após normalização de espaços; (4) vazamento temporal derivado de estados_esperados.json e FALAS_ANALISTA cobre corpo/DOM (textContent e innerText), atributos (aria-label, alt, title, aria-valuetext) e região viva em todos os 18 passos e após reiniciar, sem falsos positivos nos passos legítimos; (5) as verificações de rolagem (|scrollHeight - innerHeight| <= 1 e scrollWidth <= innerWidth) e de ordem DOM vs visual em duas colunas passam em uma interface correta nos 3 viewports (1280×720, 1440×900, 1920×1080) e falham diante de overflow ou inversões visuais por CSS; (6) todas as verificações válidas do bootstrap anterior foram preservadas; (7) TypeScript estrito, zero dependências novas e seletores restritos ao contrato. Decisões orientadas pelas skills veredito, regras-do-dominio, marca-pactum e web-design-guidelines (com precedência de ADAPTACAO-PACTUM.md).",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-012/vermelho.md:7-10 documenta o portão completo (BOOT-completo-c16ea967, código 1): typecheck, lint, Vitest 68/68, varredura, vite, orçamento e marca passam; o passo e2e registra 36 falhas por asserção (12 testes = 2 em e2e/bootstrap.spec.ts:46,172 + 10 em e2e/jornada.spec.ts:1002-1804 × 3 projetos de computador em playwright.config.ts no diff-completo.patch:4142-4144), 0 aprovados e 0 instáveis, porque a tela atual ainda é o painel (skill veredito)."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "e2e/jornada.spec.ts:1002-1060 percorre os 18 passos (Início → E00..E14 → Conclusão) só com o botão primário conferindo h1 (e2e/jornada.spec.ts:156-213, 468-472), progresso ativo com aria-current=\"step\" (497-509), todas as 18 falas exatas normalizadas de Laura Narume conferidas caractere a caractere contra API-JORNADA.md:49-66 (216-237, 511-527), acontecimento e Evento n de 16 (240-321, 529-556), cartões derivados de dados/canonico/estados_esperados.json com grupos \"Período normal\"/\"Janela de alerta\", ausência como \"desconhecido\" e barra \"Recebimento confirmado\" com aria-valuenow e aria-valuetext (558-741; skill regras-do-dominio), ausência de rolagem do documento em cada passo (480-495) e ordem do DOM igual à ordem visual em duas colunas (1621-1802; skill web-design-guidelines + ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "Todos os testes citam a fonte nos nomes. Cobertura conferida em e2e/jornada.spec.ts: vazamento temporal derivado de estados_esperados.json e FALAS_ANALISTA em corpo/DOM oculto, atributos e região viva, nos 18 passos e após reiniciar, sem falsos positivos (748-858, 1062-1176; skill regras-do-dominio); retrato com role=\"img\", nome acessível exato, nome e cargo visíveis e sem campo de chat/mídia (1178-1216); região viva silenciosa na carga inicial e anunciando \"<título>. <fala>\" após cada ação (1218-1281); Voltar, Reiniciar caso, etapas visitadas clicáveis e futuras não clicáveis (860-891, 1283-1381); teclado ArrowRight/ArrowLeft/Home e exclusões de Alt+seta, diálogo aberto e etapa 7 (1383-1456); URL direta (?v=2.0&tela=inicio, ?v=2.0&tela=conclusao, ?v=2.0&evento=E09), reload, goBack no mesmo documento com sentinela em window e avisos abrindo etapa 1 (1458-1571); palco com legenda \"Representação esquemática\", SVG decorativo sem texto/dígitos/SMIL/cor literal e rótulos UM-01/Acordo (893-963, 1573-1619; skill marca-pactum); axe sem violação séria ou crítica nas 7 etapas (1804-1837; skill web-design-guidelines + ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "e2e/bootstrap.spec.ts:1-199 e e2e/jornada.spec.ts:1-1837 usam apenas papéis ARIA, nomes acessíveis, textos e atributos definidos em API-JORNADA.md, API-INTERFACE-REPLAY.md e API-CENA.md, sem seletores CSS de implementação, sem any e sem dependências novas. As 3 interpretações declaradas em .pactum/anexos/orquestracao/execucoes/T-012-126d354c-ed7b-47fd-911d-f9344d28c50a/resposta.md (regiões \"Água da rede\" e \"Aporte comunitário\" sem dados de E00+ na etapa 1 em e2e/jornada.spec.ts:689-693; 4 cartões com valores centrais de E14 na etapa 7 em 695-723; prefixos normativos nos avisos de URL em 331-332 e 1546-1570) são leituras razoáveis do que o contrato deixa aberto."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-012/diff-completo.patch confirma que apenas e2e/bootstrap.spec.ts (linhas 1-162) e e2e/jornada.spec.ts (linhas 1109-2951) foram alterados/criados pelo papel; as remoções de e2e/cena.spec.ts (163-1108) e e2e/replay.spec.ts (2952-4129) e o ajuste de viewports em playwright.config.ts (4130-4147) pertencem ao preparo JORNADA-01 do orquestrador (T-012.json:69; vermelho.md:4). e2e/bootstrap.spec.ts:46-199 preserva todas as verificações válidas do bootstrap anterior: logo Pactum carregada, IBM Plex Sans e Mono carregadas (skill marca-pactum), \"Cenário fictício · 2035\", \"Pular para o conteúdo\" no 1º Tab, \"Ler o acordo\" abrindo diálogo do D01 com tabela e manifesto, Escape devolvendo foco, foco visível, zero requisições externas, axe sem violação séria/crítica e prefers-reduced-motion zerando transições/animações."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/jornada.spec.ts:909-917",
+        "descricao": "Em auditarSvgDecorativoDoPalco, qualquer <svg> com viewBox e >= 3 formas geométricas dentro da região do palco marca encontrouDesenhoPrincipal = true e exige aria-hidden=\"true\" e focusable=\"false\". Se a implementação T-013 exibir um ícone decorativo lucide-react (ex.: FileText ou Droplets, que possuem viewBox e >= 3 elementos gráficos) dentro do rótulo HTML \"UM-01\" ou \"Acordo\", o ícone não recebe focusable=\"false\" por padrão e provocará falso negativo, além de poder mascarar a ausência do SVG principal da cena. Recomendável restringir a exigência de focusable=\"false\" e o sinalizador encontrouDesenhoPrincipal ao SVG principal da cena (por exemplo, o maior SVG do palco por área ou contagem de polígonos)."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/jornada.spec.ts:715",
+        "descricao": "Na etapa 7 (conclusao), a verificação expect(textoGarantia).toContain(e14.replenishment_overdue ? 'Vencido' : 'No prazo') é sensível a maiúsculas. Embora reproduza o texto literal \"No prazo\" de API-INTERFACE-REPLAY.md:65 (mantido por API-JORNADA.md:39), um resumo redigido em frase corrida no cartão Garantia da etapa 7 (ex.: \"recomposição de US$ 150 mil no prazo\") falharia desnecessariamente; usar correspondência insensível a caixa (/no prazo/i) reduziria esse risco sem afrouxar a regra."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/jornada.spec.ts:1692-1721",
+        "descricao": "A conferência visual em conferirComposicao valida que cabeçalho fica acima de palco e guia e que progresso não fica abaixo do título, mas não verifica rectCabecalho.top <= rectProgresso.top + 1. Uma inversão visual por CSS (ex.: order negativo colocando o progresso acima do cabeçalho) passaria na checagem de coordenadas, embora a ordem no DOM seja checada em e2e/jornada.spec.ts:1646-1680 (skill web-design-guidelines + ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/jornada.spec.ts:1002-1060",
+        "descricao": "Cobertura secundária não exigida por T-012.json mas citada em API-JORNADA.md:80 e 85: os testes não medem explicitamente o alvo mínimo de 44 px nos controles nem verificam que os botões \"Destacar <título>\" saíram dos cartões (skill web-design-guidelines + ADAPTACAO-PACTUM.md). Não bloqueia a entrega, mas vale considerar se o contrato evoluir."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-012-R",
+  "risco": "R3",
+  "candidatoBase": "fa5fa4416c7f1500e28640a84db7ea67e2a6acf4c7bbd74c34cd2475ea4d87a2",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

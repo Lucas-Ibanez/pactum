@@ -1,0 +1,181 @@
+{
+  "runId": "T-012-126d354c-ed7b-47fd-911d-f9344d28c50a",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-012",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 331272,
+    "output_tokens": 90446,
+    "thinking_tokens": 53872,
+    "cache_read_tokens": 2399700,
+    "total_tokens": 421718
+  },
+  "turnos": 4,
+  "duracaoMs": 893437,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 40,
+  "ferramentasNegadas": [],
+  "invocacoes": 16,
+  "diff": [
+    {
+      "path": "e2e/bootstrap.spec.ts",
+      "tipo": "alterado",
+      "antes": "1fa17b33b1c3532dd5c37a1a1e457645d3abe48136b1d534064f95f9c79d6499",
+      "depois": "372d21fe8c76ff2ab0abd8596d10ad06d2dd08c4a3701bd9069e59a8602353b9"
+    },
+    {
+      "path": "e2e/jornada.spec.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "3506aee6c853718298927c494707c037cb97ef2857f112f471b78415048ef6f0"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/jornada.spec.ts": null,
+    "e2e/bootstrap.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 5875,
+      "sha256": "1fa17b33b1c3532dd5c37a1a1e457645d3abe48136b1d534064f95f9c79d6499"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-012-126d354c-ed7b-47fd-911d-f9344d28c50a/candidato.patch",
+    "sha256": "dbc9bdfd43983a9ff5c2ede275857b510890eaddab8fe3c3918b0dd3e375e12a"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Reescrevi e2e/bootstrap.spec.ts para o shell da jornada guiada na etapa 1 e criei e2e/jornada.spec.ts cobrindo todo o contrato API-JORNADA.md sem depender da implementação (T-013), em TypeScript estrito e usando exclusivamente papéis ARIA, nomes acessíveis, textos e atributos do contrato.",
+    "arquivos": [
+      "e2e/bootstrap.spec.ts",
+      "e2e/jornada.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Sem terminal neste workspace; a execução de npm run portao cabe ao orquestrador. Estruturalmente em vermelho contra o painel atual: e2e/bootstrap.spec.ts:75-106 e e2e/jornada.spec.ts:995-1053 exigem h1 \"Um acordo que precisa ser acompanhado\", \"Começar caso\", \"Ler o acordo\", nav \"Etapas da jornada\" e section \"Analista da Pactum\" (ausentes no painel v1)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "e2e/jornada.spec.ts:995-1053 percorre os 18 passos (Início → E00..E14 → Conclusão) só com o botão primário conferindo h1, aria-current=\"step\", falas exatas normalizadas (e2e/jornada.spec.ts:216-237, 511-527), acontecimento e Evento n de 16 (e2e/jornada.spec.ts:240-321, 529-556), cartões derivados de dados/canonico/estados_esperados.json com grupos \"Período normal\"/\"Janela de alerta\" e barra \"Recebimento confirmado\" com aria-valuenow/aria-valuetext (e2e/jornada.spec.ts:558-741) e ausência de rolagem do documento (|scrollHeight - innerHeight| <= 1 e scrollWidth <= innerWidth, e2e/jornada.spec.ts:480-495) em todos os passos. e2e/jornada.spec.ts:1614-1795 verifica ordem do DOM igual à ordem visual em duas colunas (cabeçalho → progresso → título → palco → guia → acontecimento → assuntos → controles), orientado pelas skills acessibilidade-e2e, web-design-guidelines e apple-design (ADAPTACAO-PACTUM)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "Todos os testes citam a fonte no nome (API-JORNADA §seção, roteiro §4.1/§7/§14/§20.1, stack §6.3/§8.2/§8.3/§8.6/§13.2, DESIGN, ACCESSIBILITY, MOTION): vazamento temporal derivado das expectativas e da tabela de falas em corpo, atributos aria-label/alt/title/aria-valuetext e região viva (e2e/jornada.spec.ts:748-858, 1055-1169; skill vazamento-temporal); retrato com role img, nome acessível exato, nome e cargo visíveis (e2e/jornada.spec.ts:1171-1209); região viva silenciosa no carregamento e anunciando \"<título>. <fala>\" (e2e/jornada.spec.ts:1211-1274); Voltar, Reiniciar caso e etapas já visitadas com futuras não clicáveis (e2e/jornada.spec.ts:1276-1374); teclado ArrowRight/ArrowLeft/Home, exclusão de Alt+ArrowRight e diálogo aberto, e ArrowRight sem efeito na etapa 7 (e2e/jornada.spec.ts:1376-1449); URL direta, reload, goBack no mesmo documento com sentinela em window e avisos de versão/evento/tela desconhecida abrindo etapa 1 (e2e/jornada.spec.ts:1451-1564); palco com legenda \"Representação esquemática\", SVG decorativo auditado e rótulos de destaque UM-01/Acordo (e2e/jornada.spec.ts:886-956, 1566-1612); axe sem violação séria ou crítica nas sete etapas (e2e/jornada.spec.ts:1797-1830; skill acessibilidade-e2e)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "e2e/bootstrap.spec.ts:1-199 e e2e/jornada.spec.ts:1-1830 usam apenas papéis ARIA (banner, navigation, heading, main, region, group, meter/progressbar, button, link, img, dialog, table, status), nomes acessíveis, textos e atributos do contrato (aria-current, aria-live, aria-valuenow, aria-valuetext, aria-hidden, focusable, href, id, viewBox, fill/stroke/style), sem nenhum seletor CSS de implementação ou dependência nova."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente e2e/bootstrap.spec.ts e e2e/jornada.spec.ts foram modificados/criados. e2e/bootstrap.spec.ts:46-199 preserva as verificações válidas: logo Pactum (naturalWidth > 0), IBM Plex Sans e Mono carregadas (skill marca-pactum), \"Cenário fictício · 2035\", \"Pular para o conteúdo\" no 1º Tab, \"Ler o acordo\" abrindo diálogo do D01 com tabela/manifesto, Escape devolvendo foco, foco visível, zero requisições externas, axe sem violação séria/crítica e prefers-reduced-motion zerando transições/animações (skill motion-design + ADAPTACAO-PACTUM)."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste workspace, tsc --noEmit, oxlint e playwright test ainda não foram executados; o orquestrador precisa validar compilação, lint e o estado vermelho/verde no portão (C1).",
+      "API-JORNADA.md §Etapas descreve \"as duas obrigações\" na etapa 1 e \"resumo dos quatro assuntos\" na etapa 7 sem listar campo a campo todos os subtextos dessas duas telas sem evento; para evitar falsos negativos frente a uma implementação T-013 aderente ao contrato, e2e/jornada.spec.ts:689-723 verifica as regiões nomeadas \"Água da rede\" e \"Aporte comunitário\" na etapa 1 (sem vazar dados de E00+) e as quatro regiões com os estados e valores principais de E14 na etapa 7, reservando a conferência completa campo a campo do contrato v1 às etapas 2 a 6.",
+      "Nos avisos de URL (e2e/jornada.spec.ts:331-332, 1536-1564), o teste confere o prefixo normativo do contrato v1 (\"Este link é de outra versão do cenário.\" e \"Este link aponta para um evento que não existe neste cenário.\") porque API-JORNADA.md §Navegação, URL e teclado indica que os avisos do contrato v1 continuam mas abrem a etapa 1 (o sufixo \"Mostrando a abertura (E00).\" do v1 pode ser mantido ou ajustado na T-013).",
+      "Conforme a skill acessibilidade-e2e e ACCESSIBILITY.md, axe automatizado não substitui leitura guiada nem comprova conformidade integral WCAG 2.2 ou compreensão humana."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-012",
+  "risco": "R3",
+  "candidatoBase": "2a994a0127028ccb52bad949e9f0436cb97170a9a6143e49f1f5c8d7cd799466",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

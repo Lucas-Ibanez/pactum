@@ -1,0 +1,69 @@
+{
+  "id": "T-012-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "e2e/jornada.spec.ts",
+    "e2e/bootstrap.spec.ts",
+    "dados/canonico/estados_esperados.json",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "design/branding/README.md",
+    "design/branding/DESIGN.md",
+    "design/branding/CONTENT.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-CENA.md",
+    "orquestracao/tarefas/T-012.json",
+    "orquestracao/tarefas/T-013.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-012/diff-completo.patch",
+    "orquestracao/execucoes/T-012/vermelho.md",
+    "orquestracao/execucoes/T-012-126d354c-ed7b-47fd-911d-f9344d28c50a/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Revise de forma independente os e2e do T-012: e2e/jornada.spec.ts (novo) e e2e/bootstrap.spec.ts (reescrito) no commit d52c4c4 da branch tarefa/T-012 (diff contra a main no anexo, que também mostra a troca de viewports em playwright.config.ts e a remoção dos e2e do painel pela decisão JORNADA-01). Contrato: orquestracao/tarefas/T-012.json; contrato sob teste: orquestracao/tarefas/API-JORNADA.md (contrato de UI v2), com formatos, rótulos e regras de vazamento dos contratos v1 e v1.1 ainda valendo. A interface T-013 ainda não existe: o C1 é o vermelho documentado no anexo vermelho.md (36 falhas por asserção). Predefinição de cotas 1 (ARQ-05): você roda com Gemini 4 Neon, o mesmo modelo do autor; não aceite nada por confiança, confira cada asserção contra a API-JORNADA. Confira: (1) fidelidade: cada teste exige exatamente o que a API-JORNADA define (sete etapas e títulos, progresso com aria-current=step e etapas visitadas clicáveis, falas exatas da tabela, retrato e nomes, palco e destaque, acontecimento e Evento n de 16, cartões da etapa, controles e rótulos, região viva, URL com tela=inicio|conclusao e avisos, teclado e exclusões, ausência de rolagem do documento, ordem do DOM, axe nas sete etapas), sem exigir o que o contrato não define e sem afrouxar o que ele define; (2) avalie as interpretações declaradas pelo autor no anexo resposta.md para o que o contrato deixa aberto: regiões Água da rede e Aporte comunitário sem dados na etapa 1; os quatro cartões com valores de E14 na etapa 7; só o prefixo dos avisos de URL. Para cada uma, diga se é uma leitura razoável do contrato ou se exige algo que uma interface correta poderia não fazer; (3) as falas no teste batem caractere a caractere, depois de normalizar espaços, com a tabela do contrato (analista Laura Narume); (4) vazamento: as verificações derivam das expectativas e da tabela de falas e pegariam um texto, valor ou fala de passo posterior em texto, atributo ou região viva, sem acusar algo legítimo no passo; (5) as verificações de rolagem e de ordem do DOM passariam com uma interface correta nos três viewports e falhariam com uma errada; (6) as verificações válidas do bootstrap anterior foram preservadas; (7) TypeScript e Playwright estritos, sem dependências novas, seletores só do contrato. Avalie C1 a C5 do T-012. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado no anexo: falha só no passo e2e porque a tela ainda é o painel"
+    },
+    {
+      "id": "C2",
+      "esperado": "jornada inteira, falas exatas, cartões derivados das expectativas, ausência de rolagem e ordem do DOM verificados"
+    },
+    {
+      "id": "C3",
+      "esperado": "vazamento, URL, teclado, região viva, retrato e axe nas sete etapas cobertos"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato; interpretações razoáveis do que o contrato deixa aberto"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/jornada.spec.ts e e2e/bootstrap.spec.ts alterados pelo papel; verificações válidas do bootstrap preservadas"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o contrato, as falas e os dois contratos, com o preparo acima. Pode disparar o T-012.' (cadeia T-012 + T-013)."
+  },
+  "cadeia": {
+    "candidato": "d52c4c4 (tarefa/T-012)",
+    "julgamento": "juiz-gemini junto com a interface T-013"
+  }
+}
