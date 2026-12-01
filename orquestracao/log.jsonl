@@ -36,3 +36,6 @@
 {"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T01:34:38.238Z","papel":"general-purpose","agentId":"fixture","modelosObservados":[],"transcricaoLida":false}
 {"origem":"setup","id":"BOOT-completo-228b5abb-2fc2-42ee-97a5-218bad940095","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"adapter","runId":"T-001-610fb224-2dea-4081-aa5f-9f1c0822ccc4","tarefa":"T-001","papel":"dominio","executor":"agy","status":"rejeitado","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":185592}
+{"origem":"adapter","runId":"T-001-4a1ecbff-3f7c-47d2-bd56-56139d481da9","tarefa":"T-001","papel":"dominio","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":177940}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T01:51:43.548Z","papel":"general-purpose","agentId":"fixture","modelosObservados":[],"transcricaoLida":false}
+{"origem":"setup","id":"BOOT-completo-a9e1b84e-7967-4b26-954f-3d74b5d01bd4","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
