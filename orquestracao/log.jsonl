@@ -169,3 +169,4 @@
 {"origem":"adapter","runId":"T-018-R-e1d8d2c1-7526-48af-8ead-0e61e334656d","tarefa":"T-018-R","papel":"revisor-claude","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":240704}
 {"origem":"adapter","runId":"T-018-J-f0dac663-8f3e-4581-a776-f6bf7d1f2cdc","tarefa":"T-018-J","papel":"juiz-gemini","executor":"agy","status":"rejeitado","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":null}
 {"origem":"adapter","runId":"T-018-J-09f83a45-6fa2-48dc-87a9-21c07be29fc6","tarefa":"T-018-J","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":268550}
+{"origem":"adapter","runId":"T-019-c87ba73b-85ed-4f30-aa2c-5cc8297c72d7","tarefa":"T-019","papel":"oraculo","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":172244}
