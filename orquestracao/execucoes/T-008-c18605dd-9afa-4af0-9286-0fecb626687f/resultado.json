@@ -1,0 +1,264 @@
+{
+  "runId": "T-008-c18605dd-9afa-4af0-9286-0fecb626687f",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-008",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 315773,
+    "output_tokens": 76176,
+    "thinking_tokens": 41808,
+    "cache_read_tokens": 2044546,
+    "total_tokens": 391949
+  },
+  "turnos": 4,
+  "duracaoMs": 845907,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 71,
+  "ferramentasNegadas": [],
+  "invocacoes": 19,
+  "diff": [
+    {
+      "path": "src/App.tsx",
+      "tipo": "alterado",
+      "antes": "2f35eff923b717a0c32c0d8904765863cb9f9e021a1c90c02be1b6ffdb6d79b5",
+      "depois": "05e45d0c0779388400f854e3727d9ba2ea6bdfb0e91252da4b8b07d54a96181d"
+    },
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "7cc6b64f0d2a9a215742a00c951bb1fa5bd5d4ce5ce0fba7e7b73ecf20180a94",
+      "depois": "49bdecdb71d11541a49eda6602987b0bda5f8f92a4c55da6e604e3a05f267275"
+    },
+    {
+      "path": "src/telas/VisaoGeral.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "97d320f3dc615234432d13ee27ee9a16dbcc38fa8b9aa0612d14c118832a2e3e"
+    },
+    {
+      "path": "src/telas/useReplay.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "f90c2540e0109ae4dbef724be4b93c328018fbeaef58f999af2cf07428127352"
+    },
+    {
+      "path": "src/textos/pt-BR.ts",
+      "tipo": "alterado",
+      "antes": "767cbbff036ae7423f18695292c11b43db31a7593ffd97dc2e4e94e1eb852c65",
+      "depois": "ae7173cc1b455b152dc1ecf030fcc36fb7be8b56d2412dcb241201c1f055863f"
+    },
+    {
+      "path": "src/ui/Cabecalho.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "50bbb3a6b3644f7474c46ca5f587862ebfea6a554bfaa7489457d1cf26860ccc"
+    },
+    {
+      "path": "src/ui/CartaoAcordo.tsx",
+      "tipo": "alterado",
+      "antes": "cdb00342b8e7f574cf479a461480835c9c764de865cc5fba066d1c1b63bc127c",
+      "depois": "57e9c2f853b11c2f4a131e7d692e87e7f19bf26fa3012d85cfc12fceca00349a"
+    },
+    {
+      "path": "src/ui/CartoesAssunto.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "7c87ca5ce07007607f1ab54cd89a1cd22c77c5a00a982e37e0ddd8f9f1f30792"
+    },
+    {
+      "path": "src/ui/ControlesHistoria.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "63a784227f6c1056c951ee3ed76381c267196627553150c16eb6babb604daf08"
+    },
+    {
+      "path": "src/ui/FaixaCapitulos.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "673f86a50f315318dcc5cc356f41deab272dc9b4cd334ad4b9d9df3a4aea1933"
+    },
+    {
+      "path": "src/ui/formatos.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "f1fa5f9df7c1060c5f597b6ae53bdd0b4de16547e222517dd1f80ba54ddec1a7"
+    }
+  ],
+  "escritaAntes": {
+    "src/App.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1185,
+      "sha256": "2f35eff923b717a0c32c0d8904765863cb9f9e021a1c90c02be1b6ffdb6d79b5"
+    },
+    "src/telas/VisaoGeral.tsx": null,
+    "src/telas/useReplay.ts": null,
+    "src/ui/Cabecalho.tsx": null,
+    "src/ui/ControlesHistoria.tsx": null,
+    "src/ui/FaixaCapitulos.tsx": null,
+    "src/ui/CartoesAssunto.tsx": null,
+    "src/ui/formatos.ts": null,
+    "src/ui/CartaoAcordo.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1935,
+      "sha256": "cdb00342b8e7f574cf479a461480835c9c764de865cc5fba066d1c1b63bc127c"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 765,
+      "sha256": "767cbbff036ae7423f18695292c11b43db31a7593ffd97dc2e4e94e1eb852c65"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 4218,
+      "sha256": "7cc6b64f0d2a9a215742a00c951bb1fa5bd5d4ce5ce0fba7e7b73ecf20180a94"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-008-c18605dd-9afa-4af0-9286-0fecb626687f/candidato.patch",
+    "sha256": "6bedf321491f1b5b68100a0a492038bc5bf0929ea279e64cd9cf579569d83f77"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Implementada a tela Visão geral com replay cumprindo o contrato orquestracao/tarefas/API-INTERFACE-REPLAY.md e a identidade oficial do kit Pactum (Grafite + Íris, IBM Plex local, Base UI e lucide-react). Criados o formatador (src/ui/formatos.ts), o hook de integração com a API pura de replay, URL e teclado (src/telas/useReplay.ts), os componentes Cabecalho, ControlesHistoria, FaixaCapitulos e CartoesAssunto, a tela VisaoGeral e a centralização dos textos PT-BR (incluindo as 16 descrições de docs/roteiro-v2.md §7 com Pactum no lugar de Pacto). Preservados o link de pular, a logo pactum-horizontal-reverse.svg com alt 'Pactum', o CartaoAcordo/diálogo D01 com Base UI Dialog, o rodapé com versão e hash e a regra global de prefers-reduced-motion em src/estilos/app.css.",
+    "arquivos": [
+      "src/App.tsx",
+      "src/telas/VisaoGeral.tsx",
+      "src/telas/useReplay.ts",
+      "src/ui/Cabecalho.tsx",
+      "src/ui/ControlesHistoria.tsx",
+      "src/ui/FaixaCapitulos.tsx",
+      "src/ui/CartoesAssunto.tsx",
+      "src/ui/formatos.ts",
+      "src/ui/CartaoAcordo.tsx",
+      "src/textos/pt-BR.ts",
+      "src/estilos/app.css"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Sem acesso a terminal nem aos testes e2e de T-009 neste workspace; a verificação de código 0 em npm run portao fica sob responsabilidade do orquestrador."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "Formatos exatos em src/ui/formatos.ts (formatarInstante em America/New_York como DD/MM/AAAA, HHh ou HHhMM, formatarVolume, formatarDinheiro compacto USD e calcularPercentualRecebido/formatarPercentual); textos e nomes acessíveis em src/textos/pt-BR.ts; cabeçalho e nav 'Seções' com itens futuros não interativos ('em etapa posterior') em src/ui/Cabecalho.tsx; controles com limites E00/E14 e mensagem 'Fim da história: este é o último evento.' fora do botão em src/ui/ControlesHistoria.tsx; nav 'Capítulos da história' com aria-current='step' em src/ui/FaixaCapitulos.tsx; quatro seções com aria-labelledby, botões 'Destacar <título>' (aria-pressed), data-foco='true', medidor role='meter' ('Recebimento confirmado') e rótulos de código com ícone em src/ui/CartoesAssunto.tsx; região viva única role='status' aria-live='polite' para avisos de URL e anúncios pós-troca de evento em src/telas/VisaoGeral.tsx; URL (lerUrl, escreverUrl, pushState para evento, replaceState para foco e aviso, popstate) e keydown com acaoDaTecla e exclusões de campos editáveis, tablist/menu/listbox e diálogo aberto em src/telas/useReplay.ts; D01 preservado em src/ui/CartaoAcordo.tsx."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "Orientado pelas skills vazamento-temporal e interface-pactum: src/telas/useReplay.ts obtém o estado do caso somente via projecaoDoCursor(estado), navega apenas por reduzirNavegacao, lerUrl, escreverUrl, acaoDaTecla e capituloDe (e src/ui/FaixaCapitulos.tsx consome capitulos), lê metadados apenas do evento do cursor em pacote.eventos e renderiza somente a descrição do evento atual em src/telas/VisaoGeral.tsx; ausência full_month_total_m3 === null exibida como 'desconhecido' em src/ui/CartoesAssunto.tsx; nenhum dado de evento futuro exposto em texto, atributos ou região viva."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Orientado pelas skills marca-pactum, interface-pactum, frontend-design, motion-design, shadcn (adaptação Pactum), vercel-composition-patterns e apple-design (adaptação Pactum): src/estilos/app.css consome exclusivamente tokens de src/estilos/tokens.css e fontes locais IBM Plex Sans/Mono, cabeçalho grafite (data-pactum-theme='dark') com pactum-horizontal-reverse.svg, íris para ação/seleção, cartões com raio 8px (--p-radius-md), estados com rótulo + ícone lucide-react + cor semântica, lining-nums tabular-nums em valores, foco visível de 2px/3px, alvos mínimos de 44px, layout responsivo em 390/1280/1440px sem barra fixa e na ordem contexto -> acontecimento e controles -> cartões -> capítulos, sem contadores animados nem loops, mantendo @media (prefers-reduced-motion: reduce)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Apenas os 11 arquivos exatos listados na cláusula Escrita do contrato foram criados/editados; nenhuma dependência adicionada e nenhum HTML bruto introduzido."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste workspace, a compilação TypeScript estrita (tsc --noEmit), o linter, os testes unitários e os e2e de T-009 (incluindo axe-core e verificação de overflow real em 390, 1280 e 1440 px) ainda precisam ser confirmados pelo orquestrador em npm run portao.",
+      "Na tabela de docs/roteiro-v2.md §7 (linhas 233, 237 e 238), as descrições de E09, E13 e E13B contêm os termos colados 'pedido150', 'honra150' e 'crédito150'; em src/textos/pt-BR.ts foram normalizados para 'pedido de US$ 150 mil', 'honra de US$ 150 mil' e 'crédito de US$ 150 mil' seguindo TYPOGRAPHY.md (unidades explícitas), mantendo todas as palavras-chave originais — caso algum e2e compare correspondência literal exata da string colada em E09/E13/E13B, será necessário alinhar no ajuste pós-portão.",
+      "O medidor de recebimento em src/ui/CartoesAssunto.tsx usa <div role='meter'> nativo com aria-label, aria-valuemin, aria-valuemax, aria-valuenow e aria-valuetext (cumprindo explicitamente o contrato 'role=meter ou progress') para evitar acoplamento a um subpath não inspecionável de @base-ui/react sem terminal; o diálogo do D01 segue usando @base-ui/react/dialog já comprovado no projeto."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-008",
+  "risco": "R3",
+  "candidatoBase": "929bbec49cc6c716018e3058fc5f3211508354f1f5821edfb31ff19f1801db60",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
