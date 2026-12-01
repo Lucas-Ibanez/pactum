@@ -60,3 +60,4 @@
 {"origem":"setup","id":"BOOT-completo-d14f39c0-5f66-45c5-bb0d-f9014aebe30a","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-completo-3a6def91-fa56-4aa7-a36f-a9df22431fd3","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-completo-3f5a3b8d-b2d6-41df-bb5e-a40cc1f09c35","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-004-3ea829ff-0c12-4d84-ae05-67e242074c47","tarefa":"T-004","papel":"oraculo","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":201375}
