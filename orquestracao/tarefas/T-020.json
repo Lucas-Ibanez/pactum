@@ -1,0 +1,69 @@
+{
+  "id": "T-020",
+  "papel": "dominio",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "src/dominio/economia.ts",
+    "ferramentas/compilar_dados.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "orquestracao/tarefas/T-020.md",
+    "src/dominio/",
+    "src/gerado/",
+    "dados/canonico/dados/sensibilidades.csv",
+    "dados/canonico/dados/economia_tres_anos.csv",
+    "dados/canonico/documentos/D18.md",
+    "docs/mapeamento-dados.md",
+    "docs/stack-v2.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "src/dominio/economia.ts",
+    "ferramentas/compilar_dados.ts"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Implemente a Parte A de orquestracao/tarefas/API-ECONOMIA.md (leia-a inteira). (1) Em ferramentas/compilar_dados.ts, leia dados/canonico/dados/sensibilidades.csv e economia_tres_anos.csv com o parser de CSV que o compilador já tem e o mesmo ler que registra entradas, valide com zod como os outros dados (USD inteiros convertidos para centavos inteiros com a função centavos já existente, anos inteiros positivos, taxa entre 0 e 1, synthetic verdadeiro), confira que as colunas de entrada de economia_tres_anos.csv coincidem com o cenário base (alternativa, recorrente, retidos, implantação só no ano 1), e grave src/gerado/economia.ts (com comentário de gerado) exportando cenariosEconomia com id e parametros de cada linha de sensibilidades.csv, na ordem do arquivo, com os nomes de campo da API. Use só as colunas de entrada: não leia nem leve ao gerado annual_equivalent_usd, difference_annual_equivalent_usd, total_with_pacto_usd nem difference_usd; um parâmetro ausente falha a compilação. Use gravar e o modo verificar como as outras saídas; não mude nenhuma outra saída gerada. (2) Em src/dominio/economia.ts, implemente calcularEconomia e economiaDoCaso exatamente pelas regras da API (por ano, totais, equivalente anual sem e com desconto, arredondamento ao centavo só nos valores que vêm de divisão, meio centavo para cima, percentual como número), importando cenariosEconomia de ../gerado/economia; tudo em centavos inteiros; domínio puro, sem React, relógio, rede ou arquivo. Você não tem acesso ao roteiro nem aos testes do oráculo e não deve tentar acessá-los; não use valores de resultado de nenhuma fonte. Você não grava em src/gerado/: o orquestrador roda o compilador revisado depois. TypeScript estrito, sem any, sem dependências novas.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 depois de o orquestrador rodar o compilador do candidato, com o oráculo T-019 presente e inalterado"
+    },
+    {
+      "id": "C2",
+      "esperado": "API-ECONOMIA Parte A exata: tipos, calcularEconomia, economiaDoCaso, regras e arredondamento"
+    },
+    {
+      "id": "C3",
+      "esperado": "src/gerado/economia.ts só com parâmetros de entrada; nenhuma coluna de resultado lida; consistência de entrada conferida"
+    },
+    {
+      "id": "C4",
+      "esperado": "domínio puro e determinístico, em centavos inteiros"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente src/dominio/economia.ts e ferramentas/compilar_dados.ts alterados pelo papel"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo a Parte A.' (API-ECONOMIA v1, Parte A; T-019 e T-020, R3 conjunto)."
+  },
+  "cadeia": {
+    "ordem": "T-019 (oráculo em vermelho) antes do T-020, na branch tarefa/T-020 que parte de tarefa/T-019",
+    "geracao": "orquestrador roda o compilador revisado e revisa a baseline só para src/gerado/economia.ts",
+    "revisao": "revisor-claude, contrato T-020-R",
+    "julgamento": "juiz-gemini, contrato T-020-J, em conjunto com o T-019",
+    "aprovacaoR3": "Lucas, em conjunto com o T-019",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-ECONOMIA v1 (Parte A)"
+}
