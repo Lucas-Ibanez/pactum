@@ -119,12 +119,14 @@ export default function MapaCampus({
               left: POSICAO_PINO_UM01.left,
               top: POSICAO_PINO_UM01.top,
             }}
-            aria-label={textos.campusCena.pinoUm01Nome(rotuloUm01)}
             aria-pressed={aguaEmFoco}
             onClick={alternarFocoAgua}
           >
             <span className="pino-um01-codigo">
               {textos.campusCena.codigoUm01}
+            </span>
+            <span className="somente-leitor">
+              {textos.campusCena.pinoUm01Separador}
             </span>
             <span className={`pino-um01-status selo-${visualUm01.tom}`}>
               <IconeUm01
