@@ -12,3 +12,7 @@
 Riscos declarados pelo autor: a leitura de `dados/canonico/estados_esperados.json` supõe o Playwright rodando na raiz (premissa já usada pelo portão); a região viva é procurada por `[role="status"][aria-live="polite"]`, como o contrato define.
 
 O portão completo fica verde só junto com a interface T-008, na branch `tarefa/T-008`, que parte desta.
+
+## Ciclo de correção 1
+
+Run `T-009-e31117fa-38cf-4414-9ffc-3e13cebafc3f` (`gemini-4-neon-high`, cerca de 286 mil tokens) aplicou os achados da revisão T-009-R-601ca084 só em `e2e/replay.spec.ts`. Portão `BOOT-completo-17601ae4`: código 1, de novo só no passo e2e (39 falhas por asserção, 0 instáveis); typecheck, lint e Vitest 68/68 passam.

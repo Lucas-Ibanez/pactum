@@ -174,6 +174,96 @@ const AVISOS_URL = {
     'O destaque pedido no link não existe. O evento foi mantido, sem destaque.',
 } as const;
 
+interface DefinicaoAcontecimento {
+  readonly evento: string;
+  readonly descricaoRoteiro: string;
+  readonly trechosSignificativos: readonly string[];
+}
+
+// Derivado da coluna "Ator e acontecimento" de docs/roteiro-v2.md §7, com "Pactum" no lugar de "Pacto" (contrato §Estrutura e nomes acessíveis).
+const ACONTECIMENTOS_ESPERADOS: readonly DefinicaoAcontecimento[] = [
+  {
+    evento: 'E00',
+    descricaoRoteiro: 'Pactum abre revisão; conhece 29 leituras e recibo parcial',
+    trechosSignificativos: ['Pactum', 'abre revisão', '29 leituras', 'recibo parcial'],
+  },
+  {
+    evento: 'E01',
+    descricaoRoteiro: 'SAVH disponibiliza leitura de 15/11',
+    trechosSignificativos: ['SAVH', 'disponibiliza', 'leitura de 15/11'],
+  },
+  {
+    evento: 'E02',
+    descricaoRoteiro: 'Pactum prepara ficha/achado',
+    trechosSignificativos: ['Pactum', 'prepara', 'ficha', 'achado'],
+  },
+  {
+    evento: 'E03',
+    descricaoRoteiro: 'Pactum comunica achado hídrico',
+    trechosSignificativos: ['Pactum', 'comunica achado hídrico'],
+  },
+  {
+    evento: 'E04',
+    descricaoRoteiro: 'Fundação notifica saldo financeiro, com recebimento registrado',
+    trechosSignificativos: ['Fundação', 'notifica saldo financeiro', 'recebimento registrado'],
+  },
+  {
+    evento: 'E05',
+    descricaoRoteiro: 'Operador contesta janela',
+    trechosSignificativos: ['contesta janela'],
+  },
+  {
+    evento: 'E06',
+    descricaoRoteiro: 'Especialista emite parecer',
+    trechosSignificativos: ['emite parecer'],
+  },
+  {
+    evento: 'E07',
+    descricaoRoteiro: 'Fiscal encaminha pedido de plano',
+    trechosSignificativos: ['encaminha pedido de plano'],
+  },
+  {
+    evento: 'E08',
+    descricaoRoteiro: 'Banco atualiza situação da garantia',
+    trechosSignificativos: ['atualiza situação da garantia'],
+  },
+  {
+    evento: 'E09',
+    descricaoRoteiro: 'Fundação autoriza pedido150 com expediente',
+    trechosSignificativos: ['Fundação', 'autoriza pedido', 'expediente'],
+  },
+  {
+    evento: 'E10',
+    descricaoRoteiro: 'Banco aceita documentos',
+    trechosSignificativos: ['aceita documentos'],
+  },
+  {
+    evento: 'E11',
+    descricaoRoteiro: 'Proprietário apresenta plano',
+    trechosSignificativos: ['apresenta plano'],
+  },
+  {
+    evento: 'E12',
+    descricaoRoteiro: 'Fiscal registra recebimento tempestivo',
+    trechosSignificativos: ['registra recebimento tempestivo'],
+  },
+  {
+    evento: 'E13',
+    descricaoRoteiro: 'Banco informa honra150 e baixa',
+    trechosSignificativos: ['informa honra', 'baixa'],
+  },
+  {
+    evento: 'E13B',
+    descricaoRoteiro: 'Fundação confirma crédito150 pela mesma referência',
+    trechosSignificativos: ['Fundação', 'confirma crédito', 'mesma referência'],
+  },
+  {
+    evento: 'E14',
+    descricaoRoteiro: 'Proprietário anuncia venda do ativo',
+    trechosSignificativos: ['anuncia venda do ativo'],
+  },
+];
+
 const formatadorInstanteNy = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'America/New_York',
   day: '2-digit',
@@ -195,6 +285,10 @@ const formatadorMoeda = new Intl.NumberFormat('pt-BR', {
 
 function normalizarEspacos(texto: string): string {
   return texto.replace(/[\s\u00a0\u202f]+/g, ' ').trim();
+}
+
+function escaparRegex(texto: string): string {
+  return texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function formatarInstanteNy(iso: string): string {
@@ -240,8 +334,102 @@ function obterEstadoEsperado(idEvento: string): EstadoEsperado {
   return encontrado;
 }
 
+function obterAcontecimentoEsperado(idEvento: string): DefinicaoAcontecimento {
+  const encontrado = ACONTECIMENTOS_ESPERADOS.find((a) => a.evento === idEvento);
+  if (!encontrado) {
+    throw new Error(`Acontecimento esperado ausente para ${idEvento}`);
+  }
+  return encontrado;
+}
+
 async function lerTextoVisivelNormalizado(alvo: Locator): Promise<string> {
   return normalizarEspacos(await alvo.innerText());
+}
+
+async function lerTextoBlocoAcontecimento(page: Page): Promise<string> {
+  const titulo = page.getByRole('heading', {
+    level: 2,
+    name: 'Acontecimento atual',
+    exact: true,
+  });
+  await expect(titulo).toBeVisible();
+
+  const textoBruto = await titulo.evaluate((h2) => {
+    const ehContenedorExclusivo = (el: HTMLElement | null): el is HTMLElement => {
+      if (!el) {
+        return false;
+      }
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'main' || tag === 'body' || tag === 'html') {
+        return false;
+      }
+      if (el.querySelector('h1, [role="banner"]')) {
+        return false;
+      }
+      return el.querySelectorAll('h2').length === 1;
+    };
+
+    const secaoOuArtigo = h2.closest('section, article');
+    if (secaoOuArtigo instanceof HTMLElement && ehContenedorExclusivo(secaoOuArtigo)) {
+      return secaoOuArtigo.innerText;
+    }
+
+    const paiInicial = h2.parentElement;
+    let candidato: HTMLElement | null = null;
+    if (ehContenedorExclusivo(paiInicial)) {
+      let atual: HTMLElement = paiInicial;
+      let proximo: HTMLElement | null = atual.parentElement;
+      while (ehContenedorExclusivo(proximo)) {
+        atual = proximo;
+        proximo = atual.parentElement;
+      }
+      const textoCandidato = atual.innerText.trim();
+      const textoTitulo = h2.textContent?.trim() ?? '';
+      if (textoCandidato.length > textoTitulo.length) {
+        return atual.innerText;
+      }
+      candidato = atual;
+    }
+
+    const ancora: Element = candidato ?? h2;
+    const partes: string[] = [ancora instanceof HTMLElement ? ancora.innerText : (ancora.textContent ?? '')];
+    let irmao = ancora.nextElementSibling;
+    while (irmao) {
+      const tag = irmao.tagName.toLowerCase();
+      if (/^h[1-6]$/.test(tag) || tag === 'section' || tag === 'article' || tag === 'nav') {
+        break;
+      }
+      partes.push(irmao instanceof HTMLElement ? irmao.innerText : (irmao.textContent ?? ''));
+      irmao = irmao.nextElementSibling;
+    }
+    return partes.join(' ');
+  });
+
+  return normalizarEspacos(textoBruto);
+}
+
+async function conferirAcontecimentoAtual(page: Page, estado: EstadoEsperado): Promise<void> {
+  const acontecimento = obterAcontecimentoEsperado(estado.through_event);
+  const instante = formatarInstanteNy(estado.as_of);
+  const textoBloco = await lerTextoBlocoAcontecimento(page);
+  const textoBlocoMinusculo = textoBloco.toLowerCase();
+
+  expect(
+    textoBloco,
+    `bloco Acontecimento atual deve conter o instante ${instante} em ${estado.through_event}`,
+  ).toContain(instante);
+
+  for (const trecho of acontecimento.trechosSignificativos) {
+    expect(
+      textoBlocoMinusculo,
+      `bloco Acontecimento atual em ${estado.through_event} deve conter "${trecho}" (roteiro §7: "${acontecimento.descricaoRoteiro}")`,
+    ).toContain(trecho.toLowerCase());
+  }
+
+  expect(
+    textoBloco,
+    `bloco Acontecimento atual em ${estado.through_event} não pode conter "Pacto"`,
+  ).not.toMatch(/\bPacto\b/);
 }
 
 async function esperarPosicao(page: Page, numeroEvento: number): Promise<void> {
@@ -484,12 +672,8 @@ test('E00 campo a campo, estrutura, cabeçalho e navegação (contrato §Estrutu
 
   await esperarPosicao(page, 1);
 
-  await expect(
-    page.getByRole('heading', { level: 2, name: 'Acontecimento atual', exact: true }),
-  ).toBeVisible();
-  const textoCorpo = await lerTextoVisivelNormalizado(page.locator('body'));
-  expect(textoCorpo).toContain('03/12/2035, 09h');
-  expect(textoCorpo).toContain('Pactum');
+  await conferirAcontecimentoAtual(page, e00);
+  expect(await lerTextoVisivelNormalizado(page.locator('body'))).not.toMatch(/\bPacto\b/);
 
   for (const cartao of CARTOES) {
     const secao = page.getByRole('region', { name: cartao.titulo });
@@ -555,16 +739,20 @@ test('percurso E00→E14 só com Avançar história derivado das expectativas (c
       .toContain(`Posição: ${instante} (Nova York)`);
 
     await conferirCapituloAtivo(page, capituloDoEvento(estado.through_event));
+    await conferirAcontecimentoAtual(page, estado);
     await conferirCartoesDoEstado(page, estado);
+    expect(
+      await lerTextoVisivelNormalizado(page.locator('body')),
+      `corpo visível em ${estado.through_event} não pode conter "Pacto" isolada`,
+    ).not.toMatch(/\bPacto\b/);
 
     if (indice < estadosEsperados.length - 1) {
       await expect(botaoAvancar).toBeEnabled();
       await botaoAvancar.click();
     } else {
       await expect(botaoAvancar).toBeDisabled();
-      await expect(
-        page.getByText('Fim da história: este é o último evento.', { exact: true }),
-      ).toBeVisible();
+      await expect(page.getByText('Fim da história: este é o último evento.')).toBeVisible();
+      await expect(botaoAvancar).not.toContainText('Fim da história: este é o último evento.');
     }
   }
 });
@@ -645,38 +833,47 @@ test('região viva silenciosa no carregamento e anuncia evento novo ao trocar (c
   await page.goto('/');
   await esperarPosicao(page, 1);
 
-  const regioesStatus = page.getByRole('status');
-  const totalStatus = await regioesStatus.count();
-  expect(totalStatus).toBeGreaterThanOrEqual(1);
+  const regioesPolite = page.getByRole('status').and(page.locator('[aria-live="polite"]'));
+  expect(await regioesPolite.count()).toBeGreaterThanOrEqual(1);
 
-  const regiaoViva = page.getByRole('status').and(page.locator('[aria-live="polite"]')).first();
-  await expect(regiaoViva).toHaveCount(1);
-  await expect(regiaoViva).toHaveAttribute('aria-live', 'polite');
-  expect(normalizarEspacos((await regiaoViva.textContent()) ?? '')).toBe('');
+  const textosIniciais = await regioesPolite.evaluateAll((els) =>
+    els.map((el) => el.textContent ?? ''),
+  );
+  for (const texto of textosIniciais) {
+    expect(normalizarEspacos(texto)).toBe('');
+  }
+
+  const conferirAnuncioEvento = async (idEvento: string): Promise<void> => {
+    const instante = formatarInstanteNy(obterEstadoEsperado(idEvento).as_of);
+    const acontecimento = obterAcontecimentoEsperado(idEvento);
+    const regiaoEvento = regioesPolite.filter({ hasText: instante });
+    await expect(regiaoEvento).toHaveCount(1);
+
+    const padraoAnuncio = new RegExp(`^${escaparRegex(instante)}:\\s+\\S+`);
+    await expect
+      .poll(async () => normalizarEspacos((await regiaoEvento.textContent()) ?? ''))
+      .toMatch(padraoAnuncio);
+
+    const textoAnuncio = normalizarEspacos((await regiaoEvento.textContent()) ?? '');
+    const textoMinusculo = textoAnuncio.toLowerCase();
+    for (const trecho of acontecimento.trechosSignificativos) {
+      expect(textoMinusculo).toContain(trecho.toLowerCase());
+    }
+    expect(textoAnuncio).not.toMatch(/\bPacto\b/);
+  };
 
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
   await botaoAvancar.click();
   await esperarPosicao(page, 2);
-
-  const instanteE01 = formatarInstanteNy(obterEstadoEsperado('E01').as_of);
-  await expect
-    .poll(async () => normalizarEspacos((await regiaoViva.textContent()) ?? ''))
-    .toMatch(new RegExp(`^${instanteE01.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:\\s+\\S+`));
+  await conferirAnuncioEvento('E01');
 
   await botaoAvancar.click();
   await esperarPosicao(page, 3);
-
-  const instanteE02 = formatarInstanteNy(obterEstadoEsperado('E02').as_of);
-  await expect
-    .poll(async () => normalizarEspacos((await regiaoViva.textContent()) ?? ''))
-    .toMatch(new RegExp(`^${instanteE02.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:\\s+\\S+`));
-  expect(normalizarEspacos((await regiaoViva.textContent()) ?? '')).not.toMatch(/\bPacto\b/);
+  await conferirAnuncioEvento('E02');
 
   await page.getByRole('button', { name: 'Voltar um evento', exact: true }).click();
   await esperarPosicao(page, 2);
-  await expect
-    .poll(async () => normalizarEspacos((await regiaoViva.textContent()) ?? ''))
-    .toMatch(new RegExp(`^${instanteE01.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:\\s+\\S+`));
+  await conferirAnuncioEvento('E01');
 });
 
 test('limites dos controles em E00 e E14 e reiniciar história (contrato §Estrutura e nomes acessíveis; stack §13.2)', async ({
@@ -698,9 +895,7 @@ test('limites dos controles em E00 e E14 e reiniciar história (contrato §Estru
 
   await expect(botaoAvancar).toBeDisabled();
   await expect(botaoVoltar).toBeEnabled();
-  await expect(
-    page.getByText('Fim da história: este é o último evento.', { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByText('Fim da história: este é o último evento.')).toBeVisible();
   await expect(botaoAvancar).not.toContainText('Fim da história: este é o último evento.');
 
   await botaoVoltar.click();
@@ -798,9 +993,10 @@ test('URL acompanha avançar, mantém estado ao recarregar, respeita voltar do n
   await esperarPosicao(page, 3);
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E02');
 
-  await page.reload();
-  await esperarPosicao(page, 3);
-  expect(new URL(page.url()).search).toBe('?v=2.0&evento=E02');
+  await page.evaluate(() => {
+    (window as Window & { __pactumMesmoDocumento?: string }).__pactumMesmoDocumento =
+      'sem-recarregar';
+  });
 
   await page.getByRole('button', { name: 'Destacar Garantia', exact: true }).click();
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E02&foco=garantia');
@@ -808,6 +1004,18 @@ test('URL acompanha avançar, mantém estado ao recarregar, respeita voltar do n
   await page.goBack();
   await esperarPosicao(page, 2);
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E01');
+  await expect(page.getByRole('region', { name: 'Garantia' })).not.toHaveAttribute(
+    'data-foco',
+    'true',
+  );
+  const sentinelaMesmoDocumento = await page.evaluate(
+    () => (window as Window & { __pactumMesmoDocumento?: string }).__pactumMesmoDocumento,
+  );
+  expect(sentinelaMesmoDocumento).toBe('sem-recarregar');
+
+  await page.reload();
+  await esperarPosicao(page, 2);
+  expect(new URL(page.url()).search).toBe('?v=2.0&evento=E01');
 
   await page.goto('/?v=2.0&evento=E13&foco=garantia');
   await esperarPosicao(page, 14);
