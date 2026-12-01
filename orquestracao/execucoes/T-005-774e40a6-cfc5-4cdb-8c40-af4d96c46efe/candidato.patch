@@ -1,0 +1,14 @@
+diff --git a/src/dominio/projetar.ts b/src/dominio/projetar.ts
+index 82cbd2b..6c14cb8 100644
+--- a/src/dominio/projetar.ts
++++ b/src/dominio/projetar.ts
+@@ -98,7 +98,8 @@ export function projetar(ate: string): ProjecaoCaso {
+ 
+   const availableDocuments = pacote.documentos
+     .filter((doc) => instanteDisponivelAte(doc.disponivelEm, agora))
+-    .map((doc) => doc.id);
++    .map((doc) => doc.id)
++    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+   const documentosDisponiveis = new Set(availableDocuments);
+ 
+   const water = projetarAgua(pacote.leituras, agora, parametros.agua);

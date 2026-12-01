@@ -98,7 +98,8 @@ export function projetar(ate: string): ProjecaoCaso {
 
   const availableDocuments = pacote.documentos
     .filter((doc) => instanteDisponivelAte(doc.disponivelEm, agora))
-    .map((doc) => doc.id);
+    .map((doc) => doc.id)
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   const documentosDisponiveis = new Set(availableDocuments);
 
   const water = projetarAgua(pacote.leituras, agora, parametros.agua);

@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "LIMPEZA-01 pedida pelo Lucas em 30/11/2026; revisão em orquestracao/homologacoes/limpeza-01-20261201T023826Z/evidencias/revisao-baseline.json",
+  "origem": "dados gerados pelo compilador do motor T-005 (parametros.ts e manifesto), revisados pelo orquestrador; revisão em orquestracao/execucoes/T-005/evidencias/revisao-baseline.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -3154,13 +3154,18 @@
     },
     "src/gerado/manifesto-build.json": {
       "tipo": "arquivo",
-      "bytes": 5299,
-      "sha256": "1d76c8702bd0d62d7fd6acf61d9fe31b91748d77227c5403b52f0fec22f7b8c9"
+      "bytes": 5456,
+      "sha256": "64c409bd535290bb0ef49f63bf362dde0a3da616834d0e4ac0c8b8499909dceb"
     },
     "src/gerado/pacote.ts": {
       "tipo": "arquivo",
       "bytes": 22232,
       "sha256": "0b8d0fd2ec4676e810680f7de57363733a54db9e6f97123f5dbca39174a4a0f8"
+    },
+    "src/gerado/parametros.ts": {
+      "tipo": "arquivo",
+      "bytes": 1282,
+      "sha256": "5c3819165347bdfc011ba00d53655288d1b96c5717b3413be53f2321d43ad53f"
     }
   }
 }

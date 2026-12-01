@@ -93,6 +93,13 @@
       "status": "concluido",
       "medicao": "tsc 0 erros; vitest 26/28; falta só a ordem de available_documents em E13B/E14 (retorno do ciclo 0 do orquestrador estava errado nesse ponto)",
       "tokens": 105538
+    },
+    {
+      "ciclo": 2,
+      "runId": "T-005-774e40a6-cfc5-4cdb-8c40-af4d96c46efe",
+      "status": "concluido",
+      "medicao": "oráculo 28/28; sem leitura de expectativas nem de tabela de resultados; dados gerados sem campos de resultado",
+      "tokens": 42776
     }
   ]
 }
