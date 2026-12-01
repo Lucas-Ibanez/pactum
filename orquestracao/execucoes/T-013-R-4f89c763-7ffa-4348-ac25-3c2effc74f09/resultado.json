@@ -1,0 +1,157 @@
+{
+  "runId": "T-013-R-4f89c763-7ffa-4348-ac25-3c2effc74f09",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-013-R",
+  "papel": "revisor-claude",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 269969,
+    "output_tokens": 41206,
+    "thinking_tokens": 23457,
+    "cache_read_tokens": 2283189,
+    "total_tokens": 311175
+  },
+  "turnos": 4,
+  "duracaoMs": 449725,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 54,
+  "ferramentasNegadas": [],
+  "invocacoes": 18,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Revisão independente da tarefa T-013 (execução T-013-5c5e4f52-713c-46bc-bab8-db4d666c47a3; revisão T-013-R) no candidato d54debca66e2928904460b4d88c6b8e194bfa9b1 (d54debc) da branch tarefa/T-013. Modelo pedido/observado do papel autor: gemini-4-neon-high (predefinição 1, ARQ-05 — mesmo modelo deste revisor, sem confiança implícita no relato ou no portão verde); esforço high pedido (não comprovado por telemetria no anexo). Os critérios C1 a C5 foram integralmente atendidos contra T-013.json, T-013.md, API-JORNADA.md (v2 com Esclarecimentos v2.1), API-INTERFACE-REPLAY.md, API-CENA.md e o kit design/branding/, sem achados bloqueantes nem importantes (restam apenas 2 achados menores em casos de borda). Os 4 achados menores registrados na revisão do T-012 (T-012-R-5d3432e9) não se materializam nesta interface: (a) o palco contém apenas o SVG principal da cena com aria-hidden=\"true\" e focusable=\"false\", sem ícones extras nos rótulos HTML; (b) a etapa 7 reutiliza CartaoGarantia em E14 exibindo o literal \"No prazo\"; (c) cabeçalho e progresso seguem ordem vertical natural no DOM e no CSS sem order invertido; (d) todos os alvos interativos têm min-height/min-width de 44 px e os botões \"Destacar <título>\" foram removidos. Decisões orientadas pelas skills veredito, regras-do-dominio, marca-pactum e web-design-guidelines (com precedência de ADAPTACAO-PACTUM.md).",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/BOOT-completo-9b137a79-d119-4508-a453-86e4ddfc68aa.json confirma commit d54debca66e2928904460b4d88c6b8e194bfa9b1 com código 0 em todos os passos (`npm run portao`): integridade, skills, agentes, tokens, dados, typecheck, lint (0 warnings em src/), Vitest 68/68, varredura, vite, orçamento (JS inicial 110.007 bytes gzip), marca, e2e 36/36 nos viewports 1280×720, 1440×900 e 1920×1080 e guardas 50/50. Em .pactum/anexos/orquestracao/execucoes/T-013/diff-completo.patch:1-2 e 1109-1111, os arquivos e2e/bootstrap.spec.ts (blob 305f703) e e2e/jornada.spec.ts (blob c497c0e) permanecem idênticos aos aprovados no T-012 (skill veredito)."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "Conferidos contra API-JORNADA.md v2.1: 7 etapas, nomes sem número e títulos h1 exatos em src/textos/pt-BR.ts:39-68 e src/telas/Jornada.tsx:116; todas as 18 falas de Laura Narume em src/textos/pt-BR.ts:77-98 conferidas caractere a caractere contra API-JORNADA.md:49-66, renderizando só a do passo atual em src/ui/GuiaAnalista.tsx:51; progresso com nav \"Etapas da jornada\", aria-current=\"step\", visitadas como <button> e futuras como <span> em src/ui/ProgressoJornada.tsx:18-52; guia com <section aria-labelledby>, retrato SVG provisório role=\"img\" com nome acessível exato e iniciais LN em <path> (sem texto), nome Laura Narume e cargo Analista da Pactum em src/ui/GuiaAnalista.tsx:9-52; palco com região \"Mapa esquemático do campus\", legenda \"Representação esquemática\", destaque por etapa (contorno SVG e rótulos HTML \"UM-01\" ou \"Acordo\" não interativos) e único SVG decorativo com aria-hidden=\"true\" e focusable=\"false\" em src/cena/Palco.tsx:13-64 e src/cena/CampusIsometrico.tsx:364-540; acontecimento com instante, ator, descrição v1 e \"Evento <n> de 16\" nas etapas 2–6 em src/telas/Jornada.tsx:130-157; cabeçalho sem navegação e com Posição só nas etapas 2–6 em src/ui/Cabecalho.tsx:8-38; cartões da etapa 1 só com descrição das duas obrigações e etapa 7 com os 4 cartões de E14 (inclusive \"No prazo\") em src/ui/CartoesAssunto.tsx:131-415; controles por etapa e diálogo D01 com retorno de foco em src/ui/ControlesHistoria.tsx:22-112, src/ui/CartaoAcordo.tsx:34-68 e src/telas/Jornada.tsx:43-70; useJornada com etapa derivada de capituloDe + inicio/conclusao, URL (?v=2.0&tela=inicio|conclusao e escreverUrl), avisos iniciando pela primeira frase do v1 (src/textos/pt-BR.ts:116-123), pushState/popstate, teclado ArrowRight/ArrowLeft/Home com exclusões (modificadores, campos editáveis, tablist/menu/listbox, diálogo aberto e ArrowRight na etapa 7), listeners limpos, sem relógio real e região viva silenciosa na carga anunciando \"<título>. <fala>\" em src/telas/useJornada.ts:78-490 e src/telas/Jornada.tsx:89-108."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "O estado do caso é derivado exclusivamente de reduzirNavegacao e projecaoDoCursor em src/telas/useJornada.ts:348-408, 500-501, sem regra de negócio em componentes (apenas soma de dias e percentual recebido para exibição em src/ui/CartoesAssunto.tsx:133-136, 191-194 e src/ui/formatos.ts:72-80; ausência de full_month_total_m3 exibida como \"desconhecido\" em src/ui/CartoesAssunto.tsx:137-140; blocos Período normal e Janela de alerta separados em src/ui/CartoesAssunto.tsx:111-159; skill regras-do-dominio). Na etapa 1, projecao é null, cabeçalho omite Posição, acontecimento não é montado e CartoesAssunto exibe apenas as descrições contratuais sem valores, datas ou status de E00+ (src/textos/pt-BR.ts:100-104; src/ui/CartoesAssunto.tsx:355-395). Somente a fala e o evento do passo atual entram no DOM, atributos ou região viva; vazamento temporal nos 18 passos e após reiniciar também confirmado em BOOT-completo-9b137a79 (e2e/jornada.spec.ts:1062)."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "Sem rolagem do documento nos três tamanhos de computador (height/max-height: 100dvh, palco proporcional via container-type: size 55fr e coluna narrativa 45fr com overflow-y: auto, overscroll-behavior: contain e role=\"region\" tabIndex={0} rotulada em src/estilos/app.css:39-45, 155-165, 332-389, 715-725 e src/telas/Jornada.tsx:121-127), com regras de celular removidas. Ordem do DOM idêntica à ordem visual sem inversões por CSS: cabeçalho → progresso → título → palco → guia → acontecimento → assuntos → controles (src/telas/Jornada.tsx:86-170). Identidade e acessibilidade do kit cumpridas: tokens --p-* sem cores literais, IBM Plex Sans/Mono locais (font-family sem espaço após dois-pontos em src/estilos/app.css:5, 324, 709), cabeçalho grafite com pactum-horizontal-reverse.svg proporcional (width 152px >= mínimo 144px de LOGOS.md; src/ui/Cabecalho.tsx:13-22; src/estilos/app.css:112-117), íris reservada à ação/seleção, estados com texto + ícone Lucide + cor semântica (src/ui/CartoesAssunto.tsx:89-103), números tabulares sem contador animado nem animação contínua, :focus-visible com outline 2px/offset 3px sem recorte, alvos >= 44 px em todos os controles (src/estilos/app.css:34-37, 74-75, 211-212, 1042-1043), overscroll-behavior: contain no diálogo D01 (src/estilos/app.css:1121) e prefers-reduced-motion zerando transições/animações (src/estilos/app.css:1190-1199) (skills marca-pactum e web-design-guidelines com ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": "Inspeção integral de .pactum/anexos/orquestracao/execucoes/T-013/diff-completo.patch confirma que o papel alterou/criou somente 13 arquivos dentro da lista escrita de T-013.json:8-23 (src/App.tsx, src/telas/Jornada.tsx, src/telas/useJornada.ts, src/ui/GuiaAnalista.tsx, src/ui/ProgressoJornada.tsx, src/ui/Cabecalho.tsx, src/ui/ControlesHistoria.tsx, src/ui/CartoesAssunto.tsx, src/ui/CartaoAcordo.tsx, src/cena/Palco.tsx, src/cena/CampusIsometrico.tsx, src/textos/pt-BR.ts e src/estilos/app.css; src/ui/formatos.ts permaneceu intacto). Os demais deltas do diff vêm do T-012 (e2e/bootstrap.spec.ts, e2e/jornada.spec.ts, remoções de e2e/cena.spec.ts e e2e/replay.spec.ts, playwright.config.ts) e da limpeza do orquestrador dos 4 arquivos do painel (src/telas/VisaoGeral.tsx, src/telas/useReplay.ts, src/ui/FaixaCapitulos.tsx e src/cena/MapaCampus.tsx), sem deixar imports quebrados nem referências órfãs. Nenhuma dependência nova em package.json, nenhum any e nenhum HTML bruto."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "src/telas/Jornada.tsx:38-52",
+        "descricao": "O estado local acordoAberto não é reiniciado para false quando a navegação sai da etapa 1 por histórico do navegador (popstate). Como dialogoAcordoAberto é derivado por tela === 'inicio' && acordoAberto, se o diálogo D01 estiver aberto na etapa 1 e o usuário avançar pelo botão do navegador para outra tela e depois retornar à etapa 1, o diálogo reabrirá automaticamente sem nova ação em \"Ler o acordo\" (skill web-design-guidelines com ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/telas/useJornada.ts:190-198",
+        "descricao": "Na leitura de URL com parâmetro legado foco inválido e sem evento nem tela (ex.: ?v=2.0&foco=invalido), lerUrl do contrato v1 devolve evento default E00 com aviso foco_desconhecido, e lerUrlJornada abre a etapa 2 (E00) em vez da etapa 1 (inicio), embora a jornada v2.1 não tenha destaque por foco e API-JORNADA.md:71 determine abrir a etapa 1 quando houver aviso sem evento específico. Não afeta os avisos normativos de versão, evento ou tela desconhecidos."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-013-R",
+  "risco": "R3",
+  "candidatoBase": "bf45f70959e9bd32b45b0a7a0ea8da14173107499420c1dbaffb58bff3dfacfc",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
