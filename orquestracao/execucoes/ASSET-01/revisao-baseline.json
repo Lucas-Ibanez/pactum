@@ -1,0 +1,320 @@
+{
+  "origem": "setup",
+  "decisao": "ASSET-01",
+  "etapa": "imagens da analista Laura Narume em design/personagens/analista e ponteiro no AGENTS.md",
+  "autorizacao": "Lucas no chat VS Code: 'Organize ela corretamente no repositório, a fim de guiar o frontend sempre que precisar usar essas imagens da analista.'",
+  "antes": "63d34d4835340ee12fe36966b34542dd1fb6c8d2a5d6a43b20e72666eb6780d5",
+  "alteracoes": [
+    {
+      "path": "AGENTS.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 11638,
+        "sha256": "fc8ea1c34d2bdb57c3c3f912955c976fb7d7931f1b4ecfab0b2363198a89b99b"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 11884,
+        "sha256": "1973f390a29a5dc66c98bd290cd2a35b7ede9c6a3cb923fa9f57e9a1e090c714"
+      }
+    },
+    {
+      "path": "design/personagens/analista/README.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4391,
+        "sha256": "17e76ce55bce07eb62c1c68524497478fd04a68acf24511d4dee785d83ca65e7"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_analisando_1024.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 70558,
+        "sha256": "4626dfdce87c208accdf65152db86c25d1604ab6d86813a2a962b80ec42d0694"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_analisando_1024.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 58234,
+        "sha256": "19e28af7bc4308690de64f5af92570bebc566d6a654546b72db70591c39e225b"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_analisando_512.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 25339,
+        "sha256": "607404fd5084bd92db46795c9b6d564583452d782efc7be00c3abd5d7a162cf9"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_analisando_512.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 26280,
+        "sha256": "7e6ec38fc9968c5bdefc8d019d171c0512f3ad126ffe35e69757ec3b9c9a3b25"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_apresentando_1024.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 78128,
+        "sha256": "9fced985e7a336c3f0842c7497a9c86dcd4b4692e78be22d1de1c9113cb7a3b3"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_apresentando_1024.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 67012,
+        "sha256": "253b30a7af4e45347439466c7b38fcdae7b95c4051c46a329274412d908611b5"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_apresentando_512.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 28121,
+        "sha256": "2659b489668ebfe00c4edea4e47b373e4a0c7efb39dc702bc7f3e99d19243643"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_apresentando_512.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 29672,
+        "sha256": "add6afabfa2692de7b5e7802fff69e94ec6c5ff005f80370143518ad8a8455ea"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_atencao_1024.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 74708,
+        "sha256": "f9a9a176e7d3a638e0b09000bd270fe3c9467c51531f0bc05fdab7456c337c9f"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_atencao_1024.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 66762,
+        "sha256": "00353c2045170959a4f46be75f9e4205a2aa77f8de2fc690aa58d2a9f2e3b1bc"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_atencao_512.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 27628,
+        "sha256": "31dc2c76cb6dcf9da4526eb9dd07abea8f7dcc66d3ef25e0cf9a05f99e660926"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_atencao_512.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 29524,
+        "sha256": "be8f9e3d5a38f7d616a95622d79f1fc0c0e89401cc28fe56b2e1f0f6f7e0da05"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_avatar_1024.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 56286,
+        "sha256": "b1feb8aeea51f48df8a4e821d90fc0bfc75b0ac3d7e11dacde3cffecb70974e6"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_avatar_1024.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 50732,
+        "sha256": "1c928cb367cbd71a0c56a1728e2736538732d1177f8dcb6b80e1e6ecbaff9222"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_avatar_512.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 20517,
+        "sha256": "ad9ec614e18da3c4f2f8cb5a790708a620bf7b30dc42bffbf383118398c6ca25"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_avatar_512.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 23358,
+        "sha256": "9aac51c7af561a9b3be05d2c5638aa4e6908a524224f80b56974a150ef1047bc"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_boas_vindas_1024.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 73213,
+        "sha256": "2848946397c372601cc3f1effee387fb2cee70e7253224383e5dee5889cabf9e"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_boas_vindas_1024.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 67744,
+        "sha256": "652df3b0aed0218535c6837686483bcd87da9429cf9d606ea4861076859ea979"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_boas_vindas_512.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 27362,
+        "sha256": "7125d4a583cb86110ac1b6d28f893ac7350a53bdf627b18bd17971b67bf3f14c"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_boas_vindas_512.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 30348,
+        "sha256": "d992b33f034ebeaac8a9dd9310ec4c61434a8c376775f3cf440e7c71953e159e"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_confirmacao_1024.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 70227,
+        "sha256": "8704f97703caaf52e2bde3851111e4d9acd115101a20c561331b8fa3b5743f89"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_confirmacao_1024.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 66444,
+        "sha256": "36c23165e4473c1ac8896864c7b5b79e5598d5e8e9d53ca0727b27f1e9f928a2"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_confirmacao_512.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 26360,
+        "sha256": "2f2e257f4fa741ff5b35766d42fd40e377768709c616ba3b09b8a89ca9766a9b"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_confirmacao_512.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 29402,
+        "sha256": "13d2d2349754b35214197c76698872166c1e39aaf4a9d2b8d123b594ee69fe78"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_pensativa_1024.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 61261,
+        "sha256": "4a0a2218bc0a0ce7fbb7b08f5b41e9cfb1b7c933b9234c9381503198ca49deb0"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_pensativa_1024.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 59672,
+        "sha256": "3481417ab64e915335d5ad1ce017f5da9edf13c5179579ae0a8a508b6651639e"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_pensativa_512.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 23424,
+        "sha256": "384fcf8421c211312def4a2776a4c59153f38bb804ccf1ca44e770a008f7a40c"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_pensativa_512.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 26872,
+        "sha256": "611affe24781ba8eeb47a1d759357ffa555a5b2a856e61098f936a2f59ff21e4"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_sem_dados_1024.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 63837,
+        "sha256": "705d9320767a1e26a60d3169ea7cfb7b0429055a0f7400b394ba7df34fd8ad79"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_sem_dados_1024.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 70012,
+        "sha256": "7152ce6e308119c7090ec56264b50797d1cb05ac21d9c47d7d8396e27fe7885f"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_sem_dados_512.png",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 24608,
+        "sha256": "a89558b8a13918ec461c2749bb8824681af00b14d3b9961a9a81473e39f1c025"
+      }
+    },
+    {
+      "path": "design/personagens/analista/analista_sem_dados_512.webp",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 31588,
+        "sha256": "21ff43b0bcfeafdc7a79bb35562b82002e0c5f405aad7e3d2dbc04a8466d629a"
+      }
+    }
+  ],
+  "depois": "7b119f18e8f758a3f146b8ada60d957a836f3ad98be5a375ff2abae51d84209b"
+}
