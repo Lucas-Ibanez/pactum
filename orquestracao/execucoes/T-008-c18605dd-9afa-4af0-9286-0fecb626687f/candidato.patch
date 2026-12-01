@@ -1,0 +1,2461 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 918f5f1..d847bc5 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,23 +1,20 @@
+-import CartaoAcordo from './ui/CartaoAcordo';
+ import { abertura } from './gerado/abertura';
++import VisaoGeral from './telas/VisaoGeral';
+ import { textos } from './textos/pt-BR';
+ 
+-export default function App(){
+-  const posicao=new Intl.DateTimeFormat('pt-BR',{timeZone:abertura.fuso,dateStyle:'short',timeStyle:'short'}).format(new Date(abertura.instante));
+-  return <div className="pactum-ui">
+-    <a className="pular" href="#conteudo">Pular para o conteúdo</a>
+-    <header className="cabecalho" data-pactum-theme="dark">
+-      <img src="/branding/assets/logos/svg/pactum-horizontal-reverse.svg" alt="Pactum" width="180"/>
+-      <span>{textos.ficcao}</span>
+-    </header>
+-    <main id="conteudo" tabIndex={-1}>
+-      <p className="rotulo">{textos.slogan}</p>
+-      <h1>{textos.titulo}</h1>
+-      <p className="introducao">{textos.introducao}</p>
+-      <p className="contexto">Período de referência: novembro de 2035 · Abertura: {posicao}, Nova York.</p>
+-      <CartaoAcordo/>
+-      <aside className="limite" aria-label="Escopo desta versão">{textos.limite}</aside>
+-    </main>
+-    <footer>Cenário {abertura.versao} · <span className="referencia">{abertura.acordo} · {abertura.hash.slice(0,12)}</span></footer>
+-  </div>;
++export default function App() {
++  return (
++    <div className="pactum-ui">
++      <a className="pular" href="#conteudo">
++        {textos.pular}
++      </a>
++      <VisaoGeral />
++      <footer className="rodape">
++        {textos.rodape.cenario} {abertura.versao} ·{' '}
++        <span className="referencia">
++          {abertura.acordo} · {abertura.hash.slice(0, 12)}
++        </span>
++      </footer>
++    </div>
++  );
+ }
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index b4c20b4..4875ce6 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -1,41 +1,949 @@
+ @import "tailwindcss";
+ @import "./tokens.css";
+ 
+-:root { font-family:var(--p-font-sans); color:var(--p-text); background:var(--p-canvas); font-synthesis:none; }
+-* { box-sizing:border-box; }
+-body { margin:0; }
+-button { font:inherit; }
+-:focus-visible { outline:2px solid var(--p-focus); outline-offset:3px; }
+-.cabecalho { background:var(--p-canvas); color:var(--p-text); display:flex; align-items:center; justify-content:space-between; gap:var(--p-space-6); padding:var(--p-space-4) var(--p-space-8); flex-wrap:wrap; min-height:88px; }
+-.cabecalho img { width:180px; height:auto; margin:var(--p-space-2) 0; }
+-main, footer { max-width:1040px; margin:auto; padding:var(--p-space-12) var(--p-space-8); }
+-main { min-height:calc(100dvh - 200px); }
+-h1 { font-size:var(--p-type-h1-size); line-height:var(--p-type-h1-line); font-weight:var(--p-type-h1-weight); max-width:26ch; margin:var(--p-space-4) 0; }
+-h2 { font-size:var(--p-type-h2-size); line-height:var(--p-type-h2-line); font-weight:var(--p-type-h2-weight); margin:var(--p-space-4) 0; }
+-h3 { font-size:var(--p-type-h3-size); line-height:var(--p-type-h3-line); font-weight:var(--p-type-h3-weight); }
+-p { line-height:var(--p-type-body-line); margin:var(--p-space-4) 0; }
+-.rotulo { color:var(--p-primary); font-weight:500; }
+-.introducao { max-width:60ch; }
+-.contexto,.origem,footer { color:var(--p-text-muted); }
+-.referencia { font-family:var(--p-font-mono); font-size:var(--p-type-code-size); overflow-wrap:anywhere; }
+-.cartao { background:var(--p-surface); border:1px solid var(--p-border); border-radius:var(--p-radius-md); padding:var(--p-space-6); margin-top:var(--p-space-8); max-width:720px; }
+-.botao { display:inline-flex; justify-content:center; align-items:center; gap:var(--p-space-2); padding:var(--p-space-3) var(--p-space-4); min-height:44px; color:var(--p-on-primary); background:var(--p-primary); border:1px solid var(--p-primary); border-radius:var(--p-radius-sm); font-weight:500; cursor:pointer; transition:background var(--p-duration-standard) var(--p-ease-standard); }
+-.botao:hover { background:var(--p-primary-hover); }
+-.secundario { background:var(--p-surface); border-color:var(--p-control-border); color:var(--p-text); }
+-.secundario:hover { background:var(--p-surface-subtle); }
+-.limite { border-left:3px solid var(--p-control-border); padding:var(--p-space-4); margin-top:var(--p-space-8); max-width:70ch; color:var(--p-text-muted); }
+-footer { padding-top:var(--p-space-6); padding-bottom:var(--p-space-6); border-top:1px solid var(--p-border); }
+-.fundo-detalhe { position:fixed; inset:0; background:var(--p-brand-graphite); opacity:.65; }
+-.detalhe { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:min(860px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow-y:auto; background:var(--p-surface); color:var(--p-text); border:1px solid var(--p-control-border); border-radius:var(--p-radius-lg); box-shadow:var(--p-shadow-dialog); padding:var(--p-space-8); }
+-.titulo-detalhe { display:flex; align-items:start; justify-content:space-between; gap:var(--p-space-4); flex-wrap:wrap; }
+-.titulo-detalhe h2 { margin-top:0; }
+-.documento { max-width:72ch; margin-top:var(--p-space-8); overflow-wrap:anywhere; }
+-.documento strong { font-weight:600; }
+-.documento table { width:100%; border-collapse:collapse; text-align:left; font-size:var(--p-type-table-size); }
+-.documento th,.documento td { border-bottom:1px solid var(--p-border); padding:var(--p-space-3); vertical-align:top; }
+-.documento caption { text-align:left; font-weight:500; padding:var(--p-space-3); }
+-.tabela-scroll { overflow:auto; }
+-.pular { position:absolute; top:var(--p-space-2); left:var(--p-space-2); transform:translateY(-200%); background:var(--p-surface); color:var(--p-primary); padding:var(--p-space-3); z-index:50; }
+-.pular:focus { transform:translateY(0); }
+-@media(max-width:639px) { .cabecalho { padding:var(--p-space-4); gap:var(--p-space-2); } main,footer { padding:var(--p-space-8) var(--p-space-4); } .cartao,.detalhe { padding:var(--p-space-4); } }
+-@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; view-transition-name:none !important; } }
++:root {
++  font-family: var(--p-font-sans);
++  color: var(--p-text);
++  background: var(--p-canvas);
++  font-synthesis: none;
++}
++
++* {
++  box-sizing: border-box;
++}
++
++body {
++  margin: 0;
++  background: var(--p-canvas);
++  color: var(--p-text);
++  font-size: var(--p-type-body-size);
++  line-height: var(--p-type-body-line);
++  font-weight: var(--p-type-body-weight);
++}
++
++button {
++  font: inherit;
++}
++
++:focus-visible {
++  outline: 2px solid var(--p-focus);
++  outline-offset: 3px;
++}
++
++.pactum-ui {
++  min-height: 100dvh;
++  display: flex;
++  flex-direction: column;
++}
++
++.valor-numerico {
++  font-variant-numeric: lining-nums tabular-nums;
++}
++
++.somente-leitor {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  padding: 0;
++  margin: -1px;
++  overflow: hidden;
++  clip-path: inset(50%);
++  white-space: nowrap;
++  border: 0;
++}
++
++/* Link de pular */
++.pular {
++  position: absolute;
++  top: var(--p-space-2);
++  left: var(--p-space-2);
++  transform: translateY(-200%);
++  background: var(--p-surface);
++  color: var(--p-primary);
++  border: 1px solid var(--p-primary);
++  border-radius: var(--p-radius-sm);
++  padding: var(--p-space-3) var(--p-space-4);
++  min-height: 44px;
++  display: inline-flex;
++  align-items: center;
++  font-weight: 500;
++  text-decoration: none;
++  z-index: 60;
++}
++
++.pular:focus {
++  transform: translateY(0);
++}
++
++/* Cabeçalho institucional em grafite */
++.cabecalho {
++  background: var(--p-canvas);
++  color: var(--p-text);
++  border-bottom: 1px solid var(--p-border);
++}
++
++.cabecalho-interior {
++  max-width: 1440px;
++  margin: 0 auto;
++  padding: var(--p-space-4) var(--p-space-8);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-3);
++}
++
++.cabecalho-topo {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--p-space-6);
++  flex-wrap: wrap;
++}
++
++.cabecalho-identidade {
++  display: flex;
++  align-items: center;
++  gap: var(--p-space-6);
++  flex-wrap: wrap;
++  min-width: 0;
++}
++
++.cabecalho-logo {
++  width: 168px;
++  max-width: 100%;
++  height: auto;
++  display: block;
++  margin: var(--p-space-2) 0;
++}
++
++.cabecalho-contexto {
++  display: flex;
++  align-items: baseline;
++  gap: var(--p-space-3);
++  flex-wrap: wrap;
++  min-width: 0;
++}
++
++.cabecalho-campus {
++  font-size: var(--p-type-body-size);
++  line-height: var(--p-type-body-line);
++  font-weight: 500;
++  color: var(--p-text);
++}
++
++.cabecalho-ficcao {
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  color: var(--p-text-muted);
++}
++
++.cabecalho-tempo {
++  display: flex;
++  align-items: baseline;
++  gap: var(--p-space-4);
++  flex-wrap: wrap;
++  min-width: 0;
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++}
++
++.cabecalho-periodo {
++  color: var(--p-text-muted);
++}
++
++.cabecalho-posicao {
++  color: var(--p-text);
++  font-weight: 500;
++}
++
++/* Navegação principal */
++.nav-principal {
++  border-top: 1px solid var(--p-border);
++  padding-top: var(--p-space-3);
++}
++
++.nav-lista {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: flex;
++  align-items: center;
++  gap: var(--p-space-3);
++  flex-wrap: wrap;
++}
++
++.nav-item {
++  display: inline-flex;
++  align-items: center;
++  min-width: 0;
++}
++
++.nav-link-atual {
++  display: inline-flex;
++  align-items: center;
++  min-height: 44px;
++  padding: 0 var(--p-space-4);
++  border-radius: var(--p-radius-sm);
++  background: var(--p-selection);
++  color: var(--p-selection-text);
++  border: 1px solid var(--p-primary);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 500;
++  text-decoration: none;
++}
++
++.nav-item-futuro {
++  display: inline-flex;
++  align-items: baseline;
++  gap: var(--p-space-2);
++  padding: var(--p-space-2) var(--p-space-3);
++  border-radius: var(--p-radius-sm);
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  color: var(--p-text-muted);
++  flex-wrap: wrap;
++}
++
++.nav-nome-futuro {
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  font-weight: 500;
++  color: var(--p-text-muted);
++}
++
++.nav-motivo-futuro {
++  font-size: var(--p-type-meta-size);
++  line-height: var(--p-type-meta-line);
++  color: var(--p-text-muted);
++}
++
++/* Conteúdo principal */
++.conteudo-principal {
++  flex: 1 0 auto;
++  width: 100%;
++  max-width: 1440px;
++  margin: 0 auto;
++  padding: var(--p-space-6) var(--p-space-8) var(--p-space-10);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-6);
++}
++
++/* Aviso de URL */
++.aviso-url {
++  display: flex;
++  align-items: flex-start;
++  gap: var(--p-space-3);
++  padding: var(--p-space-3) var(--p-space-4);
++  border-radius: var(--p-radius-md);
++  background: var(--p-warning-bg);
++  color: var(--p-warning-text);
++  border: 1px solid var(--p-warning-text);
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  font-weight: 500;
++}
++
++.aviso-url-icone {
++  flex-shrink: 0;
++  margin-top: 1px;
++}
++
++/* Contexto da visão geral */
++.contexto-visao {
++  display: flex;
++  align-items: flex-end;
++  justify-content: space-between;
++  gap: var(--p-space-4);
++  flex-wrap: wrap;
++}
++
++.contexto-texto {
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-1);
++  min-width: 0;
++}
++
++.rotulo {
++  color: var(--p-primary);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 500;
++  margin: 0;
++}
++
++h1 {
++  font-size: var(--p-type-h1-size);
++  line-height: var(--p-type-h1-line);
++  font-weight: var(--p-type-h1-weight);
++  margin: 0;
++  color: var(--p-text);
++}
++
++h2 {
++  font-size: var(--p-type-h2-size);
++  line-height: var(--p-type-h2-line);
++  font-weight: var(--p-type-h2-weight);
++  margin: 0;
++  color: var(--p-text);
++}
++
++h3 {
++  font-size: var(--p-type-h3-size);
++  line-height: var(--p-type-h3-line);
++  font-weight: var(--p-type-h3-weight);
++  margin: 0;
++  color: var(--p-text);
++}
++
++p {
++  line-height: var(--p-type-body-line);
++  margin: 0;
++}
++
++.introducao {
++  max-width: 68ch;
++  color: var(--p-text-muted);
++  font-size: var(--p-type-body-size);
++  line-height: var(--p-type-body-line);
++}
++
++.posicao-evento {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--p-space-2);
++  padding: var(--p-space-2) var(--p-space-4);
++  border-radius: var(--p-radius-sm);
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 500;
++  color: var(--p-text);
++  white-space: nowrap;
++}
++
++.referencia {
++  font-family: var(--p-font-mono);
++  font-size: var(--p-type-code-size);
++  line-height: var(--p-type-code-line);
++  font-weight: var(--p-type-code-weight);
++  overflow-wrap: anywhere;
++}
++
++/* Painel de acontecimento e controles */
++.painel-historia {
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-6);
++  display: grid;
++  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
++  gap: var(--p-space-6);
++  align-items: start;
++}
++
++.acontecimento-atual {
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-2);
++  min-width: 0;
++}
++
++.meta-acontecimento {
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  color: var(--p-text-muted);
++}
++
++.ator-acontecimento {
++  color: var(--p-text);
++  font-weight: 500;
++}
++
++.descricao-acontecimento {
++  font-size: var(--p-type-body-size);
++  line-height: var(--p-type-body-line);
++  color: var(--p-text);
++  max-width: 65ch;
++}
++
++.controles-bloco {
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-3);
++  align-items: flex-end;
++  min-width: 0;
++}
++
++.controles-historia {
++  display: flex;
++  flex-wrap: wrap;
++  justify-content: flex-end;
++  gap: var(--p-space-3);
++}
++
++.fim-historia {
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  font-weight: 500;
++  color: var(--p-text-muted);
++  background: var(--p-surface-subtle);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-sm);
++  padding: var(--p-space-2) var(--p-space-3);
++}
++
++/* Botões */
++.botao {
++  display: inline-flex;
++  justify-content: center;
++  align-items: center;
++  gap: var(--p-space-2);
++  padding: var(--p-space-2) var(--p-space-4);
++  min-height: 44px;
++  min-width: 44px;
++  color: var(--p-on-primary);
++  background: var(--p-primary);
++  border: 1px solid var(--p-primary);
++  border-radius: var(--p-radius-sm);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: var(--p-type-label-weight);
++  cursor: pointer;
++  transition:
++    background-color var(--p-duration-standard) var(--p-ease-standard),
++    border-color var(--p-duration-standard) var(--p-ease-standard),
++    color var(--p-duration-standard) var(--p-ease-standard);
++}
++
++.botao:hover:not(:disabled) {
++  background: var(--p-primary-hover);
++  border-color: var(--p-primary-hover);
++}
++
++.botao:active:not(:disabled) {
++  background: var(--p-primary-active);
++  border-color: var(--p-primary-active);
++}
++
++.botao:disabled {
++  background: var(--p-disabled-bg);
++  border-color: var(--p-border);
++  color: var(--p-disabled-text);
++  cursor: not-allowed;
++}
++
++.secundario {
++  background: var(--p-surface);
++  border-color: var(--p-control-border);
++  color: var(--p-text);
++}
++
++.secundario:hover:not(:disabled) {
++  background: var(--p-surface-subtle);
++  border-color: var(--p-text);
++}
++
++.secundario:active:not(:disabled) {
++  background: var(--p-selection);
++  border-color: var(--p-primary);
++}
++
++/* Grade de cartões de assunto */
++.grade-assuntos {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: var(--p-space-6);
++}
++
++.cartao-assunto {
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-6);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-4);
++  min-width: 0;
++  transition:
++    border-color var(--p-duration-standard) var(--p-ease-standard),
++    box-shadow var(--p-duration-standard) var(--p-ease-standard);
++}
++
++.cartao-assunto[data-foco="true"] {
++  border-color: var(--p-primary);
++  box-shadow: 0 0 0 2px var(--p-primary);
++}
++
++.cartao-cabecalho {
++  display: flex;
++  align-items: flex-start;
++  justify-content: space-between;
++  gap: var(--p-space-3);
++  flex-wrap: wrap;
++}
++
++.botao-destacar {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: var(--p-space-2);
++  min-height: 44px;
++  min-width: 44px;
++  padding: var(--p-space-2) var(--p-space-3);
++  border-radius: var(--p-radius-sm);
++  border: 1px solid var(--p-control-border);
++  background: var(--p-surface);
++  color: var(--p-text);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: var(--p-type-label-weight);
++  cursor: pointer;
++  transition:
++    background-color var(--p-duration-standard) var(--p-ease-standard),
++    border-color var(--p-duration-standard) var(--p-ease-standard),
++    color var(--p-duration-standard) var(--p-ease-standard);
++}
++
++.botao-destacar:hover {
++  background: var(--p-surface-subtle);
++}
++
++.botao-destacar.ativo {
++  background: var(--p-selection);
++  border-color: var(--p-primary);
++  color: var(--p-selection-text);
++}
++
++/* Blocos separados de água */
++.blocos-agua {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: var(--p-space-4);
++}
++
++.bloco-agua {
++  background: var(--p-canvas);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-sm);
++  padding: var(--p-space-4);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-2);
++  min-width: 0;
++}
++
++.bloco-agua-topo {
++  display: flex;
++  flex-direction: column;
++  align-items: flex-start;
++  gap: var(--p-space-2);
++}
++
++.estado-principal-cartao {
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++}
++
++.resumo-cartao {
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-2);
++  border-top: 1px solid var(--p-border);
++  padding-top: var(--p-space-4);
++  min-width: 0;
++}
++
++.linha-dado {
++  font-size: var(--p-type-body-size);
++  line-height: var(--p-type-body-line);
++  color: var(--p-text);
++  overflow-wrap: break-word;
++}
++
++.linha-selo {
++  display: flex;
++  align-items: center;
++  gap: var(--p-space-2);
++  flex-wrap: wrap;
++  font-size: var(--p-type-body-size);
++  line-height: var(--p-type-body-line);
++  color: var(--p-text);
++}
++
++.prefixo-selo {
++  color: var(--p-text);
++}
++
++/* Selos de estado (texto + ícone + cor semântica de apoio) */
++.selo-estado {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--p-space-2);
++  padding: var(--p-space-1) var(--p-space-3);
++  border-radius: var(--p-radius-sm);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 500;
++  max-width: 100%;
++  overflow-wrap: break-word;
++}
++
++.selo-icone {
++  flex-shrink: 0;
++}
++
++.selo-success {
++  background: var(--p-success-bg);
++  color: var(--p-success-text);
++}
++
++.selo-warning {
++  background: var(--p-warning-bg);
++  color: var(--p-warning-text);
++}
++
++.selo-danger {
++  background: var(--p-danger-bg);
++  color: var(--p-danger-text);
++}
++
++.selo-info {
++  background: var(--p-info-bg);
++  color: var(--p-info-text);
++}
++
++.selo-neutral {
++  background: var(--p-neutral-bg);
++  color: var(--p-neutral-text);
++}
++
++/* Medidor de recebimento confirmado */
++.medidor-bloco {
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-2);
++  margin: var(--p-space-2) 0;
++}
++
++.medidor-cabecalho {
++  display: flex;
++  align-items: baseline;
++  justify-content: space-between;
++  gap: var(--p-space-3);
++}
++
++.medidor-rotulo {
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 500;
++  color: var(--p-text-muted);
++}
++
++.medidor-percentual {
++  font-size: var(--p-type-metric-size);
++  line-height: var(--p-type-metric-line);
++  font-weight: var(--p-type-metric-weight);
++  color: var(--p-text);
++}
++
++.medidor-trilha {
++  width: 100%;
++  height: 12px;
++  border-radius: var(--p-radius-pill);
++  background: var(--p-surface-subtle);
++  border: 1px solid var(--p-control-border);
++  overflow: hidden;
++}
++
++.medidor-preenchimento {
++  height: 100%;
++  background: var(--p-primary);
++}
++
++/* Faixa de capítulos */
++.faixa-capitulos {
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-4);
++}
++
++.lista-capitulos {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: grid;
++  grid-template-columns: repeat(5, minmax(0, 1fr));
++  gap: var(--p-space-3);
++}
++
++.item-capitulo {
++  min-width: 0;
++  display: flex;
++}
++
++.botao-capitulo {
++  width: 100%;
++  min-height: 44px;
++  padding: var(--p-space-3);
++  border-radius: var(--p-radius-sm);
++  border: 1px solid var(--p-control-border);
++  background: var(--p-surface);
++  color: var(--p-text);
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 500;
++  text-align: left;
++  cursor: pointer;
++  overflow-wrap: break-word;
++  transition:
++    background-color var(--p-duration-standard) var(--p-ease-standard),
++    border-color var(--p-duration-standard) var(--p-ease-standard),
++    color var(--p-duration-standard) var(--p-ease-standard);
++}
++
++.botao-capitulo:hover {
++  background: var(--p-surface-subtle);
++}
++
++.botao-capitulo.ativo {
++  background: var(--p-selection);
++  border-color: var(--p-primary);
++  color: var(--p-selection-text);
++  box-shadow: inset 0 0 0 1px var(--p-primary);
++}
++
++/* Cartão do acordo D01 */
++.cartao {
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-6);
++}
++
++.cartao-acordo {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--p-space-6);
++  flex-wrap: wrap;
++}
++
++.cartao-acordo-corpo {
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-2);
++  min-width: 0;
++  max-width: 65ch;
++}
++
++.origem {
++  color: var(--p-text-muted);
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++}
++
++/* Rodapé */
++.rodape {
++  width: 100%;
++  max-width: 1440px;
++  margin: 0 auto;
++  padding: var(--p-space-6) var(--p-space-8);
++  border-top: 1px solid var(--p-border);
++  color: var(--p-text-muted);
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++}
++
++/* Diálogo do extrato D01 */
++.fundo-detalhe {
++  position: fixed;
++  inset: 0;
++  background: var(--p-brand-graphite);
++  opacity: 0.65;
++  z-index: 40;
++}
++
++.detalhe {
++  position: fixed;
++  top: 50%;
++  left: 50%;
++  transform: translate(-50%, -50%);
++  width: min(860px, calc(100% - 32px));
++  max-height: calc(100dvh - 32px);
++  overflow-y: auto;
++  background: var(--p-surface);
++  color: var(--p-text);
++  border: 1px solid var(--p-control-border);
++  border-radius: var(--p-radius-lg);
++  box-shadow: var(--p-shadow-dialog);
++  padding: var(--p-space-8);
++  z-index: 50;
++}
++
++.titulo-detalhe {
++  display: flex;
++  align-items: start;
++  justify-content: space-between;
++  gap: var(--p-space-4);
++  flex-wrap: wrap;
++  margin-bottom: var(--p-space-4);
++}
++
++.titulo-detalhe h2 {
++  margin-top: var(--p-space-1);
++}
++
++.documento {
++  max-width: 72ch;
++  margin-top: var(--p-space-6);
++  overflow-wrap: anywhere;
++}
++
++.documento p {
++  margin: var(--p-space-4) 0;
++}
++
++.documento h3 {
++  margin: var(--p-space-6) 0 var(--p-space-2);
++}
++
++.documento strong {
++  font-weight: 600;
++}
++
++.documento table {
++  width: 100%;
++  border-collapse: collapse;
++  text-align: left;
++  font-size: var(--p-type-table-size);
++}
++
++.documento th,
++.documento td {
++  border-bottom: 1px solid var(--p-border);
++  padding: var(--p-space-3);
++  vertical-align: top;
++}
++
++.documento caption {
++  text-align: left;
++  font-weight: 500;
++  padding: var(--p-space-3);
++}
++
++.tabela-scroll {
++  overflow: auto;
++}
++
++/* Responsividade — Tablet (640px a 1023px) */
++@media (max-width: 1023px) {
++  .cabecalho-interior {
++    padding: var(--p-space-4) var(--p-space-6);
++  }
++
++  .conteudo-principal {
++    padding: var(--p-space-6);
++  }
++
++  .rodape {
++    padding: var(--p-space-6);
++  }
++
++  .painel-historia {
++    grid-template-columns: minmax(0, 1fr);
++  }
++
++  .controles-bloco {
++    align-items: flex-start;
++  }
++
++  .controles-historia {
++    justify-content: flex-start;
++  }
++
++  .grade-assuntos {
++    grid-template-columns: minmax(0, 1fr);
++  }
++
++  .lista-capitulos {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++}
++
++/* Responsividade — Celular (até 639px, inclusive 390px) */
++@media (max-width: 639px) {
++  .cabecalho-interior {
++    padding: var(--p-space-4);
++    gap: var(--p-space-3);
++  }
++
++  .cabecalho-topo {
++    gap: var(--p-space-3);
++  }
++
++  .cabecalho-identidade {
++    gap: var(--p-space-3);
++  }
++
++  .cabecalho-logo {
++    width: 148px;
++  }
++
++  .cabecalho-tempo {
++    flex-direction: column;
++    gap: var(--p-space-1);
++  }
++
++  .conteudo-principal {
++    padding: var(--p-space-4) var(--p-space-4) var(--p-space-8);
++    gap: var(--p-space-4);
++  }
++
++  .painel-historia,
++  .cartao-assunto,
++  .cartao,
++  .detalhe {
++    padding: var(--p-space-4);
++  }
++
++  .blocos-agua {
++    grid-template-columns: minmax(0, 1fr);
++  }
++
++  .controles-historia {
++    width: 100%;
++    flex-direction: column;
++  }
++
++  .controles-historia .botao {
++    width: 100%;
++  }
++
++  .lista-capitulos {
++    grid-template-columns: minmax(0, 1fr);
++  }
++
++  .cartao-acordo .botao {
++    width: 100%;
++  }
++
++  .rodape {
++    padding: var(--p-space-4);
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  *,
++  *::before,
++  *::after {
++    animation: none !important;
++    transition: none !important;
++    scroll-behavior: auto !important;
++    view-transition-name: none !important;
++  }
++}
+diff --git b/src/telas/VisaoGeral.tsx b/src/telas/VisaoGeral.tsx
+new file mode 100644
+index 0000000..b15a2ac
+--- /dev/null
++++ b/src/telas/VisaoGeral.tsx
+@@ -0,0 +1,115 @@
++import { FileWarning } from 'lucide-react';
++import { textos } from '../textos/pt-BR';
++import Cabecalho from '../ui/Cabecalho';
++import CartaoAcordo from '../ui/CartaoAcordo';
++import CartoesAssunto from '../ui/CartoesAssunto';
++import ControlesHistoria from '../ui/ControlesHistoria';
++import FaixaCapitulos from '../ui/FaixaCapitulos';
++import { formatarInstante } from '../ui/formatos';
++import { useReplay } from './useReplay';
++
++export default function VisaoGeral() {
++  const {
++    estado,
++    projecao,
++    eventoAtual,
++    descricaoEvento,
++    atorEvento,
++    indiceEvento,
++    totalEventos,
++    capituloAtual,
++    ehPrimeiro,
++    ehUltimo,
++    avisoUrl,
++    anuncioEvento,
++    avancar,
++    recuar,
++    reiniciar,
++    saltarCapitulo,
++    focar,
++  } = useReplay();
++
++  const instanteAtual = formatarInstante(eventoAtual.conhecidoEm);
++
++  return (
++    <>
++      <Cabecalho instante={projecao.as_of} />
++
++      <main id="conteudo" tabIndex={-1} className="conteudo-principal">
++        <div
++          role="status"
++          aria-live="polite"
++          className={avisoUrl !== null ? 'aviso-url' : 'somente-leitor'}
++        >
++          {avisoUrl !== null ? (
++            <>
++              <FileWarning
++                aria-hidden="true"
++                focusable="false"
++                size={18}
++                strokeWidth={1.75}
++                className="aviso-url-icone"
++              />
++              <span>{textos.avisosUrl[avisoUrl]}</span>
++            </>
++          ) : (
++            anuncioEvento
++          )}
++        </div>
++
++        <div className="contexto-visao">
++          <div className="contexto-texto">
++            <p className="rotulo">{textos.slogan}</p>
++            <h1>{textos.visaoGeral.titulo}</h1>
++            <p className="introducao">{textos.visaoGeral.introducao}</p>
++          </div>
++          <p className="posicao-evento valor-numerico">
++            <span className="referencia">{eventoAtual.id}</span>
++            <span aria-hidden="true"> · </span>
++            <span>
++              {textos.visaoGeral.posicaoEvento(indiceEvento + 1, totalEventos)}
++            </span>
++          </p>
++        </div>
++
++        <section
++          className="painel-historia"
++          aria-labelledby="titulo-acontecimento"
++        >
++          <div className="acontecimento-atual">
++            <h2 id="titulo-acontecimento">
++              {textos.visaoGeral.acontecimentoAtual}
++            </h2>
++            <p className="meta-acontecimento">
++              <span className="valor-numerico">{instanteAtual}</span>
++              <span aria-hidden="true"> · </span>
++              <span className="ator-acontecimento">{atorEvento}</span>
++            </p>
++            <p className="descricao-acontecimento">{descricaoEvento}</p>
++          </div>
++
++          <ControlesHistoria
++            ehPrimeiro={ehPrimeiro}
++            ehUltimo={ehUltimo}
++            onAvancar={avancar}
++            onVoltar={recuar}
++            onReiniciar={reiniciar}
++          />
++        </section>
++
++        <CartoesAssunto
++          projecao={projecao}
++          focoAtual={estado.foco}
++          onFocar={focar}
++        />
++
++        <FaixaCapitulos
++          capituloAtual={capituloAtual}
++          onSaltarCapitulo={saltarCapitulo}
++        />
++
++        <CartaoAcordo />
++      </main>
++    </>
++  );
++}
+diff --git b/src/telas/useReplay.ts b/src/telas/useReplay.ts
+new file mode 100644
+index 0000000..ba5d86e
+--- /dev/null
++++ b/src/telas/useReplay.ts
+@@ -0,0 +1,295 @@
++import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
++import { ordemEventos } from '../dominio/projetar';
++import type { ProjecaoCaso } from '../dominio/projetar';
++import type { AtorId, Evento } from '../dominio/tipos';
++import { pacote } from '../gerado/pacote';
++import {
++  acaoDaTecla,
++  capituloDe,
++  escreverUrl,
++  lerUrl,
++  projecaoDoCursor,
++  reduzirNavegacao,
++} from '../replay/navegacao';
++import type {
++  AcaoNavegacao,
++  AvisoUrl,
++  Capitulo,
++  EstadoNavegacao,
++  Foco,
++} from '../replay/navegacao';
++import { textos } from '../textos/pt-BR';
++import { formatarInstante } from '../ui/formatos';
++
++const eventosPorId: ReadonlyMap<string, Evento> = new Map(
++  pacote.eventos.map((evento) => [evento.id, evento]),
++);
++
++const indicesPorEvento: ReadonlyMap<string, number> = new Map(
++  ordemEventos.map((id, indice) => [id, indice]),
++);
++
++type AcaoInterna =
++  | AcaoNavegacao
++  | { readonly tipo: '__sincronizar'; readonly estado: EstadoNavegacao };
++
++function redutorReplay(
++  estado: EstadoNavegacao,
++  acao: AcaoInterna,
++): EstadoNavegacao {
++  if (acao.tipo === '__sincronizar') {
++    const comEvento = reduzirNavegacao(estado, {
++      tipo: 'irPara',
++      evento: acao.estado.evento,
++    });
++    return reduzirNavegacao(comEvento, {
++      tipo: 'focar',
++      foco: acao.estado.foco,
++    });
++  }
++  return reduzirNavegacao(estado, acao);
++}
++
++function obterEvento(id: string): Evento {
++  const encontrado = eventosPorId.get(id);
++  if (encontrado === undefined) {
++    throw new Error(`Evento ausente no pacote: ${id}`);
++  }
++  return encontrado;
++}
++
++export function obterDescricaoEvento(id: string): string {
++  const descricoes: Readonly<Record<string, string>> = textos.eventos;
++  return descricoes[id] ?? '';
++}
++
++export function obterNomeAtor(ator: string): string {
++  const nomes: Readonly<Record<string, string>> = textos.atores;
++  const conhecido = nomes[ator as AtorId];
++  if (conhecido !== undefined) {
++    return conhecido;
++  }
++  return pacote.atores[ator] ?? ator;
++}
++
++function montarAnuncioEvento(eventoId: string): string {
++  const evento = obterEvento(eventoId);
++  const instante = formatarInstante(evento.conhecidoEm);
++  const descricao = obterDescricaoEvento(evento.id);
++  return textos.visaoGeral.anuncioEvento(instante, descricao);
++}
++
++function haDialogoAberto(): boolean {
++  return (
++    document.querySelector(
++      '[role="dialog"]:not([hidden]):not([data-closed]), [role="alertdialog"]:not([hidden]):not([data-closed]), dialog[open]',
++    ) !== null
++  );
++}
++
++function alvoExcluidoDeAtalho(alvo: EventTarget | null): boolean {
++  if (haDialogoAberto()) {
++    return true;
++  }
++  if (!(alvo instanceof Element)) {
++    return false;
++  }
++  if (
++    alvo.matches('input, textarea, select') ||
++    alvo.closest('input, textarea, select') !== null ||
++    alvo.closest('[contenteditable]:not([contenteditable="false"])') !== null ||
++    (alvo instanceof HTMLElement && alvo.isContentEditable)
++  ) {
++    return true;
++  }
++  if (
++    alvo.closest(
++      '[role="tablist"], [role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"], dialog[open]',
++    ) !== null
++  ) {
++    return true;
++  }
++  return false;
++}
++
++export interface ResultadoReplay {
++  readonly estado: EstadoNavegacao;
++  readonly projecao: ProjecaoCaso;
++  readonly eventoAtual: Evento;
++  readonly descricaoEvento: string;
++  readonly atorEvento: string;
++  readonly indiceEvento: number;
++  readonly totalEventos: number;
++  readonly capituloAtual: Capitulo;
++  readonly ehPrimeiro: boolean;
++  readonly ehUltimo: boolean;
++  readonly avisoUrl: AvisoUrl | null;
++  readonly anuncioEvento: string;
++  readonly avancar: () => void;
++  readonly recuar: () => void;
++  readonly reiniciar: () => void;
++  readonly saltarCapitulo: (capitulo: Capitulo) => void;
++  readonly focar: (foco: Foco | null) => void;
++}
++
++export function useReplay(): ResultadoReplay {
++  const [estado, dispatch] = useReducer(
++    redutorReplay,
++    undefined,
++    () => lerUrl(window.location.search).estado,
++  );
++  const [avisoUrl, setAvisoUrl] = useState<AvisoUrl | null>(
++    () => lerUrl(window.location.search).aviso,
++  );
++  const [anuncioEvento, setAnuncioEvento] = useState<string>('');
++
++  const estadoAtualRef = useRef<EstadoNavegacao>(estado);
++
++  useEffect(() => {
++    estadoAtualRef.current = estado;
++  }, [estado]);
++
++  // Quando a URL inicial gerou aviso, reescreve a barra de endereço com o estado normalizado.
++  useEffect(() => {
++    if (avisoUrl === null) {
++      return;
++    }
++    const buscaCanonica = escreverUrl(estadoAtualRef.current);
++    if (window.location.search !== buscaCanonica) {
++      window.history.replaceState(
++        null,
++        '',
++        `${buscaCanonica}${window.location.hash}`,
++      );
++    }
++  }, [avisoUrl]);
++
++  const despachar = useCallback((acao: AcaoNavegacao) => {
++    const anterior = estadoAtualRef.current;
++    const proximo = reduzirNavegacao(anterior, acao);
++
++    const mudouEvento = proximo.evento !== anterior.evento;
++    const mudouFoco = proximo.foco !== anterior.foco;
++
++    if (!mudouEvento && !mudouFoco) {
++      return;
++    }
++
++    estadoAtualRef.current = proximo;
++    dispatch(acao);
++    setAvisoUrl(null);
++
++    const buscaCanonica = escreverUrl(proximo);
++    if (mudouEvento) {
++      window.history.pushState(null, '', buscaCanonica);
++      setAnuncioEvento(montarAnuncioEvento(proximo.evento));
++    } else {
++      window.history.replaceState(null, '', buscaCanonica);
++    }
++  }, []);
++
++  // Sincroniza ao usar Voltar/Avançar do navegador.
++  useEffect(() => {
++    const aoPopState = (): void => {
++      const leitura = lerUrl(window.location.search);
++      const anterior = estadoAtualRef.current;
++      const mudouEvento = leitura.estado.evento !== anterior.evento;
++
++      estadoAtualRef.current = leitura.estado;
++      dispatch({ tipo: '__sincronizar', estado: leitura.estado });
++      setAvisoUrl(leitura.aviso);
++
++      if (leitura.aviso !== null) {
++        const buscaCanonica = escreverUrl(leitura.estado);
++        if (window.location.search !== buscaCanonica) {
++          window.history.replaceState(
++            null,
++            '',
++            `${buscaCanonica}${window.location.hash}`,
++          );
++        }
++      }
++
++      if (mudouEvento && leitura.aviso === null) {
++        setAnuncioEvento(montarAnuncioEvento(leitura.estado.evento));
++      }
++    };
++
++    window.addEventListener('popstate', aoPopState);
++    return () => {
++      window.removeEventListener('popstate', aoPopState);
++    };
++  }, []);
++
++  // Atalhos de teclado no documento com as exclusões do contrato.
++  useEffect(() => {
++    const aoKeyDown = (evento: KeyboardEvent): void => {
++      if (alvoExcluidoDeAtalho(evento.target)) {
++        return;
++      }
++      const acao = acaoDaTecla(evento);
++      if (acao === null) {
++        return;
++      }
++      evento.preventDefault();
++      despachar(acao);
++    };
++
++    document.addEventListener('keydown', aoKeyDown);
++    return () => {
++      document.removeEventListener('keydown', aoKeyDown);
++    };
++  }, [despachar]);
++
++  const avancar = useCallback(() => {
++    despachar({ tipo: 'avancar' });
++  }, [despachar]);
++
++  const recuar = useCallback(() => {
++    despachar({ tipo: 'recuar' });
++  }, [despachar]);
++
++  const reiniciar = useCallback(() => {
++    despachar({ tipo: 'reiniciar' });
++  }, [despachar]);
++
++  const saltarCapitulo = useCallback(
++    (capitulo: Capitulo) => {
++      despachar({ tipo: 'saltarCapitulo', capitulo });
++    },
++    [despachar],
++  );
++
++  const focar = useCallback(
++    (foco: Foco | null) => {
++      despachar({ tipo: 'focar', foco });
++    },
++    [despachar],
++  );
++
++  const projecao = projecaoDoCursor(estado);
++  const eventoAtual = obterEvento(estado.evento);
++  const indiceEvento = indicesPorEvento.get(estado.evento) ?? 0;
++  const totalEventos = ordemEventos.length;
++  const capituloAtual = capituloDe(estado.evento);
++
++  return {
++    estado,
++    projecao,
++    eventoAtual,
++    descricaoEvento: obterDescricaoEvento(eventoAtual.id),
++    atorEvento: obterNomeAtor(eventoAtual.ator),
++    indiceEvento,
++    totalEventos,
++    capituloAtual,
++    ehPrimeiro: indiceEvento === 0,
++    ehUltimo: indiceEvento === totalEventos - 1,
++    avisoUrl,
++    anuncioEvento,
++    avancar,
++    recuar,
++    reiniciar,
++    saltarCapitulo,
++    focar,
++  };
++}
+diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
+index 9c75255..80f66b0 100644
+--- a/src/textos/pt-BR.ts
++++ b/src/textos/pt-BR.ts
+@@ -1,15 +1,198 @@
+-export const textos={
+-  slogan:'Compromissos em operação.',
+-  ficcao:'Cenário fictício · 2035',
+-  titulo:'Um compromisso, com origem à vista.',
+-  introducao:'Acordo sintético do Campus Horizonte. Consulte o compromisso e sua evidência de abertura.',
+-  limite:'Bootstrap de leitura. O motor de regras e o percurso da história ainda não foram implementados.',
+-  cartao:'Acordo do Campus Horizonte',
+-  descricao:'Partes, obrigações e competências reunidas em um extrato do acordo.',
+-  abrir:'Ler acordo e evidência',
+-  fechar:'Fechar detalhe',
+-  detalhe:'Extrato do acordo',
+-  sintetico:'Documento sintético',
+-  carregando:'Carregando o extrato local…',
+-  falha:'Não foi possível carregar o extrato. Feche o detalhe e tente novamente.',
++import type {
++  StatusBlocoAguaProjecao,
++  StatusFinanceiroProjecao,
++} from '../dominio/projecao';
++import type {
++  AtorId,
++  EstadoTransicaoCanonico,
++  EventoId,
++  ProcedimentoHidricoCanonico,
++} from '../dominio/tipos';
++import type { AvisoUrl, Capitulo } from '../replay/navegacao';
++
++export const textos = {
++  pular: 'Pular para o conteúdo',
++  marca: 'Pactum',
++  slogan: 'Compromissos em operação.',
++  campus: 'Campus Horizonte',
++  ficcao: 'Cenário fictício · 2035',
++  periodoApurado: 'Período apurado: novembro de 2035',
++  posicaoCabecalho: (instante: string): string => `Posição: ${instante} (Nova York)`,
++
++  nav: {
++    rotulo: 'Seções',
++    visaoGeral: 'Visão geral',
++    futuras: ['Acordo', 'Evidências', 'Histórico', 'Custos'] as const,
++    emEtapaPosterior: 'em etapa posterior',
++  },
++
++  visaoGeral: {
++    titulo: 'Visão geral do Campus Horizonte',
++    introducao:
++      'Acompanhamento do acordo HZ-2031-01 em novembro de 2035. O que este campus prometeu, o que conseguimos comprovar e quem pode agir agora?',
++    posicaoEvento: (atual: number, total: number): string =>
++      `Evento ${atual} de ${total}`,
++    acontecimentoAtual: 'Acontecimento atual',
++    anuncioEvento: (instante: string, descricao: string): string =>
++      `${instante}: ${descricao}`,
++  },
++
++  controles: {
++    regiao: 'Controles da história',
++    avancar: 'Avançar história',
++    voltar: 'Voltar um evento',
++    reiniciar: 'Reiniciar história',
++    fimDaHistoria: 'Fim da história: este é o último evento.',
++  },
++
++  capitulos: {
++    regiao: 'Capítulos da história',
++    titulos: {
++      1: 'Capítulo 1: Evidência incompleta',
++      2: 'Capítulo 2: Registro recebido',
++      3: 'Capítulo 3: Revisão',
++      4: 'Capítulo 4: Garantia',
++      5: 'Capítulo 5: Continuidade',
++    } satisfies Record<Capitulo, string>,
++  },
++
++  avisosUrl: {
++    versao_diferente:
++      'Este link é de outra versão do cenário. Mostrando a abertura (E00).',
++    evento_desconhecido:
++      'Este link aponta para um evento que não existe neste cenário. Mostrando a abertura (E00).',
++    foco_desconhecido:
++      'O destaque pedido no link não existe. O evento foi mantido, sem destaque.',
++  } satisfies Record<AvisoUrl, string>,
++
++  /** Descrições da coluna "Ator e acontecimento" de docs/roteiro-v2.md §7, com Pactum no lugar de Pacto. */
++  eventos: {
++    E00: 'Pactum abre revisão; conhece 29 leituras e recibo parcial',
++    E01: 'SAVH disponibiliza leitura de 15/11',
++    E02: 'Pactum prepara ficha/achado',
++    E03: 'Pactum comunica achado hídrico',
++    E04: 'Fundação notifica saldo financeiro, com recebimento registrado',
++    E05: 'Operador contesta janela',
++    E06: 'Especialista emite parecer',
++    E07: 'Fiscal encaminha pedido de plano',
++    E08: 'Banco atualiza situação da garantia',
++    E09: 'Fundação autoriza pedido de US$ 150 mil com expediente',
++    E10: 'Banco aceita documentos',
++    E11: 'Proprietário apresenta plano',
++    E12: 'Fiscal registra recebimento tempestivo',
++    E13: 'Banco informa honra de US$ 150 mil e baixa',
++    E13B: 'Fundação confirma crédito de US$ 150 mil pela mesma referência',
++    E14: 'Proprietário anuncia venda do ativo',
++  } satisfies Record<EventoId, string>,
++
++  atores: {
++    owner: 'Campus Horizonte LLC',
++    operator: 'Horizonte Operações LLC',
++    municipality: 'Município fictício de Vale Horizonte',
++    foundation: 'Fundação Horizonte Comunitário',
++    supplier: 'Serviço de Abastecimento de Vale Horizonte (SAVH)',
++    pacto: 'Pactum',
++    expert: 'Núcleo Verifica Água',
++    bank: 'Banco Demonstrativo do Vale',
++    buyer: 'Nova Horizonte LLC',
++    viewer: 'Avaliador',
++  } satisfies Record<AtorId, string>,
++
++  cartoes: {
++    destacar: (titulo: string): string => `Destacar ${titulo}`,
++    agua: {
++      titulo: 'Água da rede',
++      periodoNormal: 'Período normal',
++      janelaAlerta: 'Janela de alerta',
++      dias: (observados: number, esperados: number): string =>
++        `${observados} de ${esperados} dias`,
++      observados: (volume: string): string => `${volume} observados`,
++      cobertura: (observados: number, esperados: number): string =>
++        `Cobertura: ${observados} de ${esperados} dias`,
++      volumeObservado: (volume: string): string => `Volume observado: ${volume}`,
++      totalCompleto: (volumeOuDesconhecido: string): string =>
++        `Total completo do mês: ${volumeOuDesconhecido}`,
++      desconhecido: 'desconhecido',
++      procedimentoPrefixo: 'Procedimento:',
++    },
++    aporte: {
++      titulo: 'Aporte comunitário',
++      recebido: (recebido: string, devido: string): string =>
++        `Recebido: ${recebido} de ${devido}`,
++      medidorNome: 'Recebimento confirmado',
++      aindaDevido: (valor: string): string => `Ainda devido: ${valor}`,
++      pedidoEmCurso: (valor: string): string =>
++        `Pedido à garantia em curso: ${valor}`,
++      emConciliacao: (valor: string): string => `Em conciliação: ${valor}`,
++    },
++    garantia: {
++      titulo: 'Garantia',
++      saldo: (valor: string): string => `Saldo da garantia: ${valor}`,
++      exposicao: (valor: string): string =>
++        `Exposição para novo pedido: ${valor}`,
++      recomposicaoDevida: (valor: string): string =>
++        `Recomposição devida: ${valor}`,
++      prazoRecomposicao: (instante: string): string =>
++        `Prazo de recomposição: ${instante}`,
++      noPrazo: 'No prazo',
++      vencido: 'Vencido',
++    },
++    continuidade: {
++      titulo: 'Continuidade',
++      transicaoPrefixo: 'Transição:',
++      devedorVigente: (nome: string): string => `Devedor vigente: ${nome}`,
++    },
++  },
++
++  statusAgua: {
++    within_rule: 'Dentro da regra',
++    above_rule: 'Acima da regra',
++    insufficient_evidence: 'Evidência insuficiente',
++    inconclusive: 'Inconclusivo',
++  } satisfies Record<StatusBlocoAguaProjecao, string>,
++
++  procedimentoAgua: {
++    not_communicated: 'Sem comunicação de achado',
++    communicated: 'Achado comunicado',
++    contested: 'Contestação em revisão',
++    technical_review_complete: 'Revisão técnica concluída',
++    corrective_plan_requested: 'Plano corretivo solicitado',
++    plan_submitted: 'Plano apresentado',
++    implementation_pending: 'Implementação em acompanhamento',
++  } satisfies Record<ProcedimentoHidricoCanonico, string>,
++
++  statusFinanceiro: {
++    partial_receipt: 'Recebimento parcial',
++    cure_period: 'Prazo de cura em curso',
++    cure_expired_balance_open: 'Cura vencida, saldo em aberto',
++    draw_authorized_not_received: 'Pedido à garantia autorizado, sem recebimento',
++    bank_documents_accepted_not_received:
++      'Documentos aceitos pelo banco, sem recebimento',
++    bank_honored_credit_pending: 'Honrado pelo banco, crédito em conciliação',
++    benefit_received: 'Aporte recebido',
++  } satisfies Record<StatusFinanceiroProjecao, string>,
++
++  transicao: {
++    not_announced: 'Nenhuma transição anunciada',
++    conditions_not_attested: 'Condições de transição não atestadas',
++  } satisfies Record<EstadoTransicaoCanonico, string>,
++
++  cartao: 'Acordo do Campus Horizonte',
++  descricao:
++    'Partes, obrigações e competências reunidas em um extrato do acordo.',
++  origemAcordo: (versao: string): string =>
++    `Origem: D01 · Extratos do acordo · versão do cenário ${versao}`,
++  abrir: 'Ler acordo e evidência',
++  fechar: 'Fechar detalhe',
++  detalhe: 'Extrato do acordo',
++  sintetico: 'Documento sintético',
++  disponibilidadeAcordo: (instante: string): string =>
++    `Fonte canônica conhecida na abertura E00. Disponível em ${instante} (Nova York).`,
++  carregando: 'Carregando o extrato local…',
++  falha:
++    'Não foi possível carregar o extrato. Feche o detalhe e tente novamente.',
++
++  rodape: {
++    cenario: 'Cenário',
++  },
+ } as const;
+diff --git b/src/ui/Cabecalho.tsx b/src/ui/Cabecalho.tsx
+new file mode 100644
+index 0000000..7a397ca
+--- /dev/null
++++ b/src/ui/Cabecalho.tsx
+@@ -0,0 +1,60 @@
++import { textos } from '../textos/pt-BR';
++import { formatarInstante } from './formatos';
++
++export interface CabecalhoProps {
++  readonly instante: string;
++}
++
++export default function Cabecalho({ instante }: CabecalhoProps) {
++  const instanteFormatado = formatarInstante(instante);
++
++  return (
++    <header className="cabecalho" data-pactum-theme="dark">
++      <div className="cabecalho-interior">
++        <div className="cabecalho-topo">
++          <div className="cabecalho-identidade">
++            <img
++              src="/branding/assets/logos/svg/pactum-horizontal-reverse.svg"
++              alt={textos.marca}
++              width={180}
++              className="cabecalho-logo"
++            />
++            <div className="cabecalho-contexto">
++              <span className="cabecalho-campus">{textos.campus}</span>{' '}
++              <span className="cabecalho-ficcao">{textos.ficcao}</span>
++            </div>
++          </div>
++
++          <div className="cabecalho-tempo">
++            <span className="cabecalho-periodo">{textos.periodoApurado}</span>{' '}
++            <span className="cabecalho-posicao valor-numerico">
++              {textos.posicaoCabecalho(instanteFormatado)}
++            </span>
++          </div>
++        </div>
++
++        <nav className="nav-principal" aria-label={textos.nav.rotulo}>
++          <ul className="nav-lista">
++            <li className="nav-item">
++              <a
++                href="#conteudo"
++                className="nav-link-atual"
++                aria-current="page"
++              >
++                {textos.nav.visaoGeral}
++              </a>
++            </li>
++            {textos.nav.futuras.map((secao) => (
++              <li key={secao} className="nav-item nav-item-futuro">
++                <span className="nav-nome-futuro">{secao}</span>{' '}
++                <span className="nav-motivo-futuro">
++                  {textos.nav.emEtapaPosterior}
++                </span>
++              </li>
++            ))}
++          </ul>
++        </nav>
++      </div>
++    </header>
++  );
++}
+diff --git a/src/ui/CartaoAcordo.tsx b/src/ui/CartaoAcordo.tsx
+index 7110721..0fe4f55 100644
+--- a/src/ui/CartaoAcordo.tsx
++++ b/src/ui/CartaoAcordo.tsx
+@@ -4,32 +4,71 @@ import { Dialog } from '@base-ui/react/dialog';
+ import { FileText } from 'lucide-react';
+ import { abertura } from '../gerado/abertura';
+ import { textos } from '../textos/pt-BR';
++import { formatarInstante } from './formatos';
+ 
+-const Documento=lazy(()=>import('./DocumentoAbertura'));
+-class LimiteDocumento extends Component<{children:ReactNode},{erro:boolean}>{
+-  state={erro:false};
+-  static getDerivedStateFromError(){return {erro:true};}
+-  render(){return this.state.erro?<p role="alert">{textos.falha}</p>:this.props.children;}
++const Documento = lazy(() => import('./DocumentoAbertura'));
++
++class LimiteDocumento extends Component<
++  { readonly children: ReactNode },
++  { readonly erro: boolean }
++> {
++  state = { erro: false };
++
++  static getDerivedStateFromError(): { erro: boolean } {
++    return { erro: true };
++  }
++
++  render(): ReactNode {
++    return this.state.erro ? (
++      <p role="alert">{textos.falha}</p>
++    ) : (
++      this.props.children
++    );
++  }
+ }
+-export default function CartaoAcordo(){
+-  return <section className="cartao" aria-labelledby="titulo-acordo">
+-    <span className="referencia">{abertura.acordo} · E00</span>
+-    <h2 id="titulo-acordo">{textos.cartao}</h2>
+-    <p>{textos.descricao}</p>
+-    <p className="origem">Origem: D01 · Extratos do acordo · versão do cenário {abertura.versao}</p>
+-    <Dialog.Root>
+-      <Dialog.Trigger className="botao"><FileText aria-hidden="true" size={20}/>{textos.abrir}</Dialog.Trigger>
+-      <Dialog.Portal>
+-        <Dialog.Backdrop className="fundo-detalhe"/>
+-        <Dialog.Popup className="detalhe">
+-          <header className="titulo-detalhe">
+-            <div><p className="rotulo">{textos.sintetico} · D01</p><Dialog.Title>{textos.detalhe}</Dialog.Title></div>
+-            <Dialog.Close className="botao secundario">{textos.fechar}</Dialog.Close>
+-          </header>
+-          <Dialog.Description>Fonte canônica conhecida na abertura E00. Disponível em {new Intl.DateTimeFormat('pt-BR',{timeZone:abertura.fuso,dateStyle:'short',timeStyle:'short'}).format(new Date(abertura.documento.disponivelEm))}, Nova York.</Dialog.Description>
+-          <LimiteDocumento><Suspense fallback={<p role="status">{textos.carregando}</p>}><Documento/></Suspense></LimiteDocumento>
+-        </Dialog.Popup>
+-      </Dialog.Portal>
+-    </Dialog.Root>
+-  </section>;
++
++export default function CartaoAcordo() {
++  const disponibilidadeFormatada = formatarInstante(
++    abertura.documento.disponivelEm,
++  );
++
++  return (
++    <section className="cartao cartao-acordo" aria-labelledby="titulo-acordo">
++      <div className="cartao-acordo-corpo">
++        <span className="referencia">{abertura.acordo} · E00</span>
++        <h2 id="titulo-acordo">{textos.cartao}</h2>
++        <p>{textos.descricao}</p>
++        <p className="origem">{textos.origemAcordo(abertura.versao)}</p>
++      </div>
++
++      <Dialog.Root>
++        <Dialog.Trigger className="botao secundario">
++          <FileText aria-hidden="true" focusable="false" size={18} strokeWidth={1.75} />
++          <span>{textos.abrir}</span>
++        </Dialog.Trigger>
++        <Dialog.Portal>
++          <Dialog.Backdrop className="fundo-detalhe" />
++          <Dialog.Popup className="detalhe">
++            <header className="titulo-detalhe">
++              <div>
++                <p className="rotulo">{textos.sintetico} · D01</p>
++                <Dialog.Title>{textos.detalhe}</Dialog.Title>
++              </div>
++              <Dialog.Close className="botao secundario">
++                {textos.fechar}
++              </Dialog.Close>
++            </header>
++            <Dialog.Description>
++              {textos.disponibilidadeAcordo(disponibilidadeFormatada)}
++            </Dialog.Description>
++            <LimiteDocumento>
++              <Suspense fallback={<p aria-live="polite">{textos.carregando}</p>}>
++                <Documento />
++              </Suspense>
++            </LimiteDocumento>
++          </Dialog.Popup>
++        </Dialog.Portal>
++      </Dialog.Root>
++    </section>
++  );
+ }
+diff --git b/src/ui/CartoesAssunto.tsx b/src/ui/CartoesAssunto.tsx
+new file mode 100644
+index 0000000..53216ff
+--- /dev/null
++++ b/src/ui/CartoesAssunto.tsx
+@@ -0,0 +1,413 @@
++import type { LucideIcon } from 'lucide-react';
++import {
++  Bookmark,
++  Check,
++  ClipboardList,
++  Clock,
++  FileCheck,
++  FileText,
++  FileWarning,
++  Info,
++  Landmark,
++  Minus,
++  RefreshCw,
++  Scale,
++  Send,
++  ShieldAlert,
++} from 'lucide-react';
++import type {
++  BlocoAguaProjecao,
++  StatusBlocoAguaProjecao,
++  StatusFinanceiroProjecao,
++} from '../dominio/projecao';
++import type { ProjecaoCaso } from '../dominio/projetar';
++import type {
++  EstadoTransicaoCanonico,
++  ProcedimentoHidricoCanonico,
++} from '../dominio/tipos';
++import type { Foco } from '../replay/navegacao';
++import { textos } from '../textos/pt-BR';
++import {
++  calcularPercentualRecebido,
++  formatarDinheiro,
++  formatarInstante,
++  formatarPercentual,
++  formatarVolume,
++} from './formatos';
++
++type TomSemantica = 'success' | 'warning' | 'danger' | 'info' | 'neutral';
++
++interface VisualEstado {
++  readonly tom: TomSemantica;
++  readonly Icone: LucideIcon;
++}
++
++const visualStatusAgua: Readonly<Record<StatusBlocoAguaProjecao, VisualEstado>> = {
++  within_rule: { tom: 'success', Icone: Check },
++  above_rule: { tom: 'danger', Icone: ShieldAlert },
++  insufficient_evidence: { tom: 'warning', Icone: FileWarning },
++  inconclusive: { tom: 'info', Icone: Info },
++};
++
++const visualProcedimentoAgua: Readonly<
++  Record<ProcedimentoHidricoCanonico, VisualEstado>
++> = {
++  not_communicated: { tom: 'neutral', Icone: Minus },
++  communicated: { tom: 'info', Icone: Send },
++  contested: { tom: 'warning', Icone: Scale },
++  technical_review_complete: { tom: 'info', Icone: FileCheck },
++  corrective_plan_requested: { tom: 'warning', Icone: ClipboardList },
++  plan_submitted: { tom: 'info', Icone: FileText },
++  implementation_pending: { tom: 'info', Icone: Clock },
++};
++
++const visualStatusFinanceiro: Readonly<
++  Record<StatusFinanceiroProjecao, VisualEstado>
++> = {
++  partial_receipt: { tom: 'warning', Icone: FileWarning },
++  cure_period: { tom: 'warning', Icone: Clock },
++  cure_expired_balance_open: { tom: 'danger', Icone: ShieldAlert },
++  draw_authorized_not_received: { tom: 'info', Icone: FileCheck },
++  bank_documents_accepted_not_received: { tom: 'info', Icone: Landmark },
++  bank_honored_credit_pending: { tom: 'info', Icone: RefreshCw },
++  benefit_received: { tom: 'success', Icone: Check },
++};
++
++const visualTransicao: Readonly<Record<EstadoTransicaoCanonico, VisualEstado>> = {
++  not_announced: { tom: 'neutral', Icone: Minus },
++  conditions_not_attested: { tom: 'warning', Icone: FileWarning },
++};
++
++interface SeloEstadoProps {
++  readonly rotulo: string;
++  readonly visual: VisualEstado;
++}
++
++function SeloEstado({ rotulo, visual }: SeloEstadoProps) {
++  const { tom, Icone } = visual;
++  return (
++    <span className={`selo-estado selo-${tom}`}>
++      <Icone
++        aria-hidden="true"
++        focusable="false"
++        size={16}
++        strokeWidth={1.75}
++        className="selo-icone"
++      />
++      <span>{rotulo}</span>
++    </span>
++  );
++}
++
++interface BotaoDestacarProps {
++  readonly titulo: string;
++  readonly ativo: boolean;
++  readonly onAlternar: () => void;
++}
++
++function BotaoDestacar({ titulo, ativo, onAlternar }: BotaoDestacarProps) {
++  return (
++    <button
++      type="button"
++      className={ativo ? 'botao-destacar ativo' : 'botao-destacar'}
++      aria-pressed={ativo}
++      onClick={onAlternar}
++    >
++      <Bookmark
++        aria-hidden="true"
++        focusable="false"
++        size={16}
++        strokeWidth={1.75}
++      />
++      <span>{textos.cartoes.destacar(titulo)}</span>
++    </button>
++  );
++}
++
++interface BlocoAguaProps {
++  readonly titulo: string;
++  readonly bloco: BlocoAguaProjecao;
++}
++
++function BlocoAgua({ titulo, bloco }: BlocoAguaProps) {
++  return (
++    <div className="bloco-agua">
++      <div className="bloco-agua-topo">
++        <h3>{titulo}</h3>
++        <SeloEstado
++          rotulo={textos.statusAgua[bloco.status]}
++          visual={visualStatusAgua[bloco.status]}
++        />
++      </div>
++      <p className="linha-dado valor-numerico">
++        {textos.cartoes.agua.dias(bloco.observed_days, bloco.expected_days)}
++      </p>
++      <p className="linha-dado valor-numerico">
++        {textos.cartoes.agua.observados(formatarVolume(bloco.observed_m3))}
++      </p>
++    </div>
++  );
++}
++
++export interface CartoesAssuntoProps {
++  readonly projecao: ProjecaoCaso;
++  readonly focoAtual: Foco | null;
++  readonly onFocar: (foco: Foco | null) => void;
++}
++
++export default function CartoesAssunto({
++  projecao,
++  focoAtual,
++  onFocar,
++}: CartoesAssuntoProps) {
++  const alternarFoco = (foco: Foco): void => {
++    onFocar(focoAtual === foco ? null : foco);
++  };
++
++  const { water } = projecao;
++  const diasObservadosTotal =
++    water.normal.observed_days + water.alert.observed_days;
++  const diasEsperadosTotal =
++    water.normal.expected_days + water.alert.expected_days;
++  const totalCompletoTexto =
++    water.full_month_total_m3 === null
++      ? textos.cartoes.agua.desconhecido
++      : formatarVolume(water.full_month_total_m3);
++
++  const percentualRecebido = calcularPercentualRecebido(
++    projecao.benefit_received,
++    projecao.benefit_due,
++  );
++  const percentualFormatado = formatarPercentual(percentualRecebido);
++
++  const visualPrazoRecomposicao: VisualEstado = projecao.replenishment_overdue
++    ? { tom: 'danger', Icone: ShieldAlert }
++    : { tom: 'info', Icone: Clock };
++
++  const aguaEmFoco = focoAtual === 'agua';
++  const aporteEmFoco = focoAtual === 'aporte';
++  const garantiaEmFoco = focoAtual === 'garantia';
++  const transicaoEmFoco = focoAtual === 'transicao';
++
++  return (
++    <div className="grade-assuntos">
++      {/* 1. Água da rede */}
++      <section
++        className="cartao-assunto"
++        aria-labelledby="titulo-agua"
++        data-foco={aguaEmFoco ? 'true' : undefined}
++      >
++        <div className="cartao-cabecalho">
++          <h2 id="titulo-agua">{textos.cartoes.agua.titulo}</h2>
++          <BotaoDestacar
++            titulo={textos.cartoes.agua.titulo}
++            ativo={aguaEmFoco}
++            onAlternar={() => alternarFoco('agua')}
++          />
++        </div>
++
++        <div className="blocos-agua">
++          <BlocoAgua
++            titulo={textos.cartoes.agua.periodoNormal}
++            bloco={water.normal}
++          />
++          <BlocoAgua
++            titulo={textos.cartoes.agua.janelaAlerta}
++            bloco={water.alert}
++          />
++        </div>
++
++        <div className="resumo-cartao">
++          <p className="linha-dado valor-numerico">
++            {textos.cartoes.agua.cobertura(
++              diasObservadosTotal,
++              diasEsperadosTotal,
++            )}
++          </p>
++          <p className="linha-dado valor-numerico">
++            {textos.cartoes.agua.volumeObservado(
++              formatarVolume(water.observed_total_m3),
++            )}
++          </p>
++          <p className="linha-dado valor-numerico">
++            {textos.cartoes.agua.totalCompleto(totalCompletoTexto)}
++          </p>
++          <div className="linha-selo">
++            <span className="prefixo-selo">
++              {textos.cartoes.agua.procedimentoPrefixo}
++            </span>{' '}
++            <SeloEstado
++              rotulo={textos.procedimentoAgua[projecao.water_procedure]}
++              visual={visualProcedimentoAgua[projecao.water_procedure]}
++            />
++          </div>
++        </div>
++      </section>
++
++      {/* 2. Aporte comunitário */}
++      <section
++        className="cartao-assunto"
++        aria-labelledby="titulo-aporte"
++        data-foco={aporteEmFoco ? 'true' : undefined}
++      >
++        <div className="cartao-cabecalho">
++          <h2 id="titulo-aporte">{textos.cartoes.aporte.titulo}</h2>
++          <BotaoDestacar
++            titulo={textos.cartoes.aporte.titulo}
++            ativo={aporteEmFoco}
++            onAlternar={() => alternarFoco('aporte')}
++          />
++        </div>
++
++        <div className="estado-principal-cartao">
++          <SeloEstado
++            rotulo={textos.statusFinanceiro[projecao.financial_status]}
++            visual={visualStatusFinanceiro[projecao.financial_status]}
++          />
++        </div>
++
++        <div className="resumo-cartao">
++          <p className="linha-dado valor-numerico">
++            {textos.cartoes.aporte.recebido(
++              formatarDinheiro(projecao.benefit_received),
++              formatarDinheiro(projecao.benefit_due),
++            )}
++          </p>
++
++          <div className="medidor-bloco">
++            <div className="medidor-cabecalho">
++              <span className="medidor-rotulo">
++                {textos.cartoes.aporte.medidorNome}
++              </span>{' '}
++              <span className="medidor-percentual valor-numerico">
++                {percentualFormatado}
++              </span>
++            </div>
++            <div
++              role="meter"
++              aria-label={textos.cartoes.aporte.medidorNome}
++              aria-valuemin={0}
++              aria-valuemax={100}
++              aria-valuenow={percentualRecebido}
++              aria-valuetext={percentualFormatado}
++              className="medidor-trilha"
++            >
++              <div
++                className="medidor-preenchimento"
++                style={{ width: `${Math.min(100, Math.max(0, percentualRecebido))}%` }}
++              />
++            </div>
++          </div>
++
++          <p className="linha-dado valor-numerico">
++            {textos.cartoes.aporte.aindaDevido(
++              formatarDinheiro(projecao.benefit_open),
++            )}
++          </p>
++
++          {projecao.draw_pending > 0 && (
++            <p className="linha-dado valor-numerico">
++              {textos.cartoes.aporte.pedidoEmCurso(
++                formatarDinheiro(projecao.draw_pending),
++              )}
++            </p>
++          )}
++
++          {projecao.payment_in_reconciliation > 0 && (
++            <p className="linha-dado valor-numerico">
++              {textos.cartoes.aporte.emConciliacao(
++                formatarDinheiro(projecao.payment_in_reconciliation),
++              )}
++            </p>
++          )}
++        </div>
++      </section>
++
++      {/* 3. Garantia */}
++      <section
++        className="cartao-assunto"
++        aria-labelledby="titulo-garantia"
++        data-foco={garantiaEmFoco ? 'true' : undefined}
++      >
++        <div className="cartao-cabecalho">
++          <h2 id="titulo-garantia">{textos.cartoes.garantia.titulo}</h2>
++          <BotaoDestacar
++            titulo={textos.cartoes.garantia.titulo}
++            ativo={garantiaEmFoco}
++            onAlternar={() => alternarFoco('garantia')}
++          />
++        </div>
++
++        <div className="resumo-cartao">
++          <p className="linha-dado valor-numerico">
++            {textos.cartoes.garantia.saldo(
++              formatarDinheiro(projecao.guarantee_remaining),
++            )}
++          </p>
++          <p className="linha-dado valor-numerico">
++            {textos.cartoes.garantia.exposicao(
++              formatarDinheiro(projecao.financial_exposure_for_new_draw),
++            )}
++          </p>
++
++          {projecao.guarantee_replenishment_due > 0 && (
++            <p className="linha-dado valor-numerico">
++              {textos.cartoes.garantia.recomposicaoDevida(
++                formatarDinheiro(projecao.guarantee_replenishment_due),
++              )}
++            </p>
++          )}
++
++          {projecao.replenishment_deadline !== null && (
++            <div className="linha-selo">
++              <span className="valor-numerico">
++                {textos.cartoes.garantia.prazoRecomposicao(
++                  formatarInstante(projecao.replenishment_deadline),
++                )}
++              </span>{' '}
++              <SeloEstado
++                rotulo={
++                  projecao.replenishment_overdue
++                    ? textos.cartoes.garantia.vencido
++                    : textos.cartoes.garantia.noPrazo
++                }
++                visual={visualPrazoRecomposicao}
++              />
++            </div>
++          )}
++        </div>
++      </section>
++
++      {/* 4. Continuidade */}
++      <section
++        className="cartao-assunto"
++        aria-labelledby="titulo-transicao"
++        data-foco={transicaoEmFoco ? 'true' : undefined}
++      >
++        <div className="cartao-cabecalho">
++          <h2 id="titulo-transicao">{textos.cartoes.continuidade.titulo}</h2>
++          <BotaoDestacar
++            titulo={textos.cartoes.continuidade.titulo}
++            ativo={transicaoEmFoco}
++            onAlternar={() => alternarFoco('transicao')}
++          />
++        </div>
++
++        <div className="resumo-cartao">
++          <div className="linha-selo">
++            <span className="prefixo-selo">
++              {textos.cartoes.continuidade.transicaoPrefixo}
++            </span>{' '}
++            <SeloEstado
++              rotulo={textos.transicao[projecao.transition]}
++              visual={visualTransicao[projecao.transition]}
++            />
++          </div>
++          <p className="linha-dado">
++            {textos.cartoes.continuidade.devedorVigente(projecao.debtor)}
++          </p>
++        </div>
++      </section>
++    </div>
++  );
++}
+diff --git b/src/ui/ControlesHistoria.tsx b/src/ui/ControlesHistoria.tsx
+new file mode 100644
+index 0000000..3b45944
+--- /dev/null
++++ b/src/ui/ControlesHistoria.tsx
+@@ -0,0 +1,61 @@
++import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react';
++import { textos } from '../textos/pt-BR';
++
++export interface ControlesHistoriaProps {
++  readonly ehPrimeiro: boolean;
++  readonly ehUltimo: boolean;
++  readonly onAvancar: () => void;
++  readonly onVoltar: () => void;
++  readonly onReiniciar: () => void;
++}
++
++export default function ControlesHistoria({
++  ehPrimeiro,
++  ehUltimo,
++  onAvancar,
++  onVoltar,
++  onReiniciar,
++}: ControlesHistoriaProps) {
++  return (
++    <div className="controles-bloco">
++      <div
++        className="controles-historia"
++        role="group"
++        aria-label={textos.controles.regiao}
++      >
++        <button
++          type="button"
++          className="botao"
++          onClick={onAvancar}
++          disabled={ehUltimo}
++        >
++          <span>{textos.controles.avancar}</span>
++          <ArrowRight aria-hidden="true" focusable="false" size={18} strokeWidth={1.75} />
++        </button>
++
++        <button
++          type="button"
++          className="botao secundario"
++          onClick={onVoltar}
++          disabled={ehPrimeiro}
++        >
++          <ArrowLeft aria-hidden="true" focusable="false" size={18} strokeWidth={1.75} />
++          <span>{textos.controles.voltar}</span>
++        </button>
++
++        <button
++          type="button"
++          className="botao secundario"
++          onClick={onReiniciar}
++        >
++          <RotateCcw aria-hidden="true" focusable="false" size={18} strokeWidth={1.75} />
++          <span>{textos.controles.reiniciar}</span>
++        </button>
++      </div>
++
++      {ehUltimo && (
++        <p className="fim-historia">{textos.controles.fimDaHistoria}</p>
++      )}
++    </div>
++  );
++}
+diff --git b/src/ui/FaixaCapitulos.tsx b/src/ui/FaixaCapitulos.tsx
+new file mode 100644
+index 0000000..378621c
+--- /dev/null
++++ b/src/ui/FaixaCapitulos.tsx
+@@ -0,0 +1,35 @@
++import { capitulos } from '../replay/navegacao';
++import type { Capitulo } from '../replay/navegacao';
++import { textos } from '../textos/pt-BR';
++
++export interface FaixaCapitulosProps {
++  readonly capituloAtual: Capitulo;
++  readonly onSaltarCapitulo: (capitulo: Capitulo) => void;
++}
++
++export default function FaixaCapitulos({
++  capituloAtual,
++  onSaltarCapitulo,
++}: FaixaCapitulosProps) {
++  return (
++    <nav className="faixa-capitulos" aria-label={textos.capitulos.regiao}>
++      <ol className="lista-capitulos">
++        {capitulos.map((cap) => {
++          const ativo = cap.numero === capituloAtual;
++          return (
++            <li key={cap.numero} className="item-capitulo">
++              <button
++                type="button"
++                className={ativo ? 'botao-capitulo ativo' : 'botao-capitulo'}
++                aria-current={ativo ? 'step' : undefined}
++                onClick={() => onSaltarCapitulo(cap.numero)}
++              >
++                {textos.capitulos.titulos[cap.numero]}
++              </button>
++            </li>
++          );
++        })}
++      </ol>
++    </nav>
++  );
++}
+diff --git b/src/ui/formatos.ts b/src/ui/formatos.ts
+new file mode 100644
+index 0000000..ce71cc4
+--- /dev/null
++++ b/src/ui/formatos.ts
+@@ -0,0 +1,85 @@
++export const FUSO_CENARIO = 'America/New_York';
++
++const formatadorPartesInstante = new Intl.DateTimeFormat('pt-BR', {
++  timeZone: FUSO_CENARIO,
++  day: '2-digit',
++  month: '2-digit',
++  year: 'numeric',
++  hour: '2-digit',
++  minute: '2-digit',
++  hour12: false,
++});
++
++const formatadorNumero = new Intl.NumberFormat('pt-BR');
++
++const formatadorDinheiro = new Intl.NumberFormat('pt-BR', {
++  style: 'currency',
++  currency: 'USD',
++  notation: 'compact',
++  maximumFractionDigits: 1,
++});
++
++/**
++ * Formata um instante ISO 8601 no fuso America/New_York:
++ * `DD/MM/AAAA, HHh` quando minutos são 00; caso contrário `DD/MM/AAAA, HHhMM`.
++ */
++export function formatarInstante(instante: string): string {
++  const partes = formatadorPartesInstante.formatToParts(new Date(instante));
++  let dia = '';
++  let mes = '';
++  let ano = '';
++  let hora = '';
++  let minuto = '';
++
++  for (const parte of partes) {
++    switch (parte.type) {
++      case 'day':
++        dia = parte.value;
++        break;
++      case 'month':
++        mes = parte.value;
++        break;
++      case 'year':
++        ano = parte.value;
++        break;
++      case 'hour':
++        hora = parte.value === '24' ? '00' : parte.value;
++        break;
++      case 'minute':
++        minuto = parte.value;
++        break;
++      default:
++        break;
++    }
++  }
++
++  return minuto === '00'
++    ? `${dia}/${mes}/${ano}, ${hora}h`
++    : `${dia}/${mes}/${ano}, ${hora}h${minuto}`;
++}
++
++/** Formata volume em m³ inteiros com separador pt-BR. */
++export function formatarVolume(m3: number): string {
++  return `${formatadorNumero.format(m3)} m³`;
++}
++
++/** Formata valor monetário em centavos inteiros como USD compacto pt-BR. */
++export function formatarDinheiro(centavos: number): string {
++  return formatadorDinheiro.format(centavos / 100);
++}
++
++/** Calcula o percentual inteiro recebido para exibição (formatação, sem regra de negócio). */
++export function calcularPercentualRecebido(
++  recebidoCentavos: number,
++  devidoCentavos: number,
++): number {
++  if (devidoCentavos <= 0) {
++    return 0;
++  }
++  return Math.round((recebidoCentavos * 100) / devidoCentavos);
++}
++
++/** Formata percentual inteiro com sufixo %. */
++export function formatarPercentual(percentual: number): string {
++  return `${percentual}%`;
++}

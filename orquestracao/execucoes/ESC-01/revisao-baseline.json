@@ -1,0 +1,36 @@
+{
+  "origem": "setup",
+  "decisao": "ESC-01",
+  "etapa": "src/App.tsx no escopo do papel interface",
+  "autorizacao": "Lucas no chat VS Code: 'Aprovo, inclua o App.tsx no escopo e dispare o T-009'",
+  "antes": "a7bd985dbc5bc7a7127122f2809b0b4723cc235246fa369ccd7d0770b602d28f",
+  "alteracoes": [
+    {
+      "path": "ferramentas/agentes/politica.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 11832,
+        "sha256": "acb7d3ea4b8dda9836fc762b2319f6234f9b50f685ae232940d783f854e5987e"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 11942,
+        "sha256": "93e12368c34772c0407c5c3ad482b93de5c743d7f85af29c2b11a1e667ce2eb0"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/interface.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1217,
+        "sha256": "3554d38023c7d1df6b54abe0df5117ff47f34bd1f8e2ee5bf4f8c853b5f94c7d"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1236,
+        "sha256": "e9cdb228b9551ab41c87e63b4b8b1a1b43f8fc4be273327d996c5d3d90ca27af"
+      }
+    }
+  ],
+  "depois": "63d34d4835340ee12fe36966b34542dd1fb6c8d2a5d6a43b20e72666eb6780d5"
+}

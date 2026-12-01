@@ -1,0 +1,63 @@
+{
+  "id": "T-008-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "src/dominio/projetar.ts",
+    "src/dominio/projecao.ts",
+    "src/gerado/pacote.ts",
+    "e2e/",
+    "dados/canonico/estados_esperados.json",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "design/branding/",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/T-008.json",
+    "orquestracao/tarefas/T-009.json",
+    "orquestracao/tarefas/T-008.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-008/diff-completo.patch",
+    "orquestracao/execucoes/BOOT-completo-6b37e40e-bb8b-4920-b5e3-7f32dfaeb156.json",
+    "orquestracao/execucoes/T-009/vermelho.md",
+    "orquestracao/execucoes/T-009-R-601ca084-5207-498d-86b9-72e7dd936c1a/resposta.md",
+    "orquestracao/execucoes/T-009-R-63a176df-2451-4e1f-9b1e-f8e4e71619c5/resposta.md",
+    "orquestracao/execucoes/T-008/retorno-ciclo0.md",
+    "orquestracao/execucoes/T-008/retorno-ciclo1.md",
+    "orquestracao/execucoes/T-008-R-e62197a1-a8b6-4eb6-8210-c26ce9d70d7f/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue de forma independente, em conjunto, os e2e T-009 (e2e/bootstrap.spec.ts e e2e/replay.spec.ts) e a interface T-008 (Visão geral com replay: src/App.tsx, src/telas/, src/ui/, src/textos/pt-BR.ts, src/estilos/app.css). Candidato: commit 702b8ce da branch tarefa/T-008, que parte da tarefa/T-009 (diff completo contra a main no anexo). Contratos: orquestracao/tarefas/T-008.json e T-009.json; contrato de UI: orquestracao/tarefas/API-INTERFACE-REPLAY.md (v1). Predefinição de cotas 1 (ARQ-05): todos os papéis desta trilha usaram Gemini 4 Neon, sem verificador de outro provedor, por decisão do Lucas; confira por conta própria e não aceite os pareceres sem verificação. Anexos: portão C1 (BOOT-completo-6b37e40e…json: commit 702b8ce, código 0, Vitest 68/68, e2e 39/39, guardas 50/50), vermelho documentado do T-009 (ciclos 0 e 1), as duas revisões do T-009 (PRONTO_FRACO e depois APROVADO), os retornos do orquestrador nos ciclos 0 e 1 do T-008 e a revisão do T-008 (APROVADO, três achados menores). Questões centrais: (1) o verde vem da interface cumprindo o contrato, e não de e2e fracos ou alterados (os blobs dos e2e no candidato devem ser os aprovados na revisão do T-009: 88ecb17 e d03b239); procure asserções que passariam com interface errada; (2) a interface cumpre o contrato de UI à letra, inclusive no que os e2e não cobrem; (3) o estado do caso vem só de projecaoDoCursor e a navegação só da API do replay, sem regra de negócio em componente; (4) nenhum dado de evento posterior aparece em texto, atributo, região viva, elemento oculto ou estado inicial, conferindo com dados/canonico/estados_esperados.json; (5) identidade do kit (tokens, Plex local, grafite e íris, estados com texto + ícone, sem contador animado nem animação contínua) e acessibilidade (headings, landmarks, foco, alvos, região viva, meter, diálogo D01); (6) o contorno do ciclo 2 (font-family sem espaço por falso positivo da varredura, registrado em orquestracao/escaladas.md) não esconde nenhuma fonte fora dos tokens; (7) independência: os e2e foram escritos sem a interface e a interface sem os e2e (leitura dos contratos); (8) os achados dos pareceres procedem. Avalie C1 a C5 do T-008 e, no resumo, C1 a C5 do T-009. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "código 0 no candidato 702b8ce com os e2e do T-009 presentes e inalterados (conferir anexo)" },
+    { "id": "C2", "esperado": "contrato de UI cumprido pela interface e exigido pelos e2e" },
+    { "id": "C3", "esperado": "estado do caso só por projecaoDoCursor; navegação só pela API do replay; sem vazamento temporal" },
+    { "id": "C4", "esperado": "identidade e acessibilidade do kit" },
+    { "id": "C5", "esperado": "somente os arquivos das escritas do T-008 e do T-009 alterados; e2e intactos desde a revisão; independência preservada" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo, inclua o App.tsx no escopo e dispare o T-009' (cadeia T-008 + T-009)."
+  },
+  "cadeia": {
+    "candidato": "702b8ce (tarefa/T-008)",
+    "revisoes": "T-009-R-63a176df (APROVADO) e T-008-R-e62197a1 (APROVADO)",
+    "aprovacaoR3": "Lucas, em conjunto, sobre o diff exato",
+    "integracao": "Lucas"
+  }
+}

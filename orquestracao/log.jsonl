@@ -99,3 +99,17 @@
 {"origem":"setup","id":"BOOT-completo-b9b507cb-c15a-474c-979c-6e6deaa8aecb","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"adapter","runId":"T-007-R-5ad39a3a-fc58-4ee8-9876-a69e8cce1a1c","tarefa":"T-007-R","papel":"revisor-claude","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":154258}
 {"origem":"adapter","runId":"T-007-J-a87da026-84bc-417a-92e2-b6a0f916682d","tarefa":"T-007-J","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":200708}
+{"origem":"adapter","runId":"T-009-b8111d42-ce11-471f-bd29-3e5f8bfe5bcc","tarefa":"T-009","papel":"usabilidade","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":499912}
+{"origem":"setup","id":"BOOT-completo-8869628f-c29f-4af7-b10f-61b39943e70b","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-009-R-601ca084-5207-498d-86b9-72e7dd936c1a","tarefa":"T-009-R","papel":"revisor-claude","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":359250}
+{"origem":"adapter","runId":"T-009-e31117fa-38cf-4414-9ffc-3e13cebafc3f","tarefa":"T-009","papel":"usabilidade","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":286041}
+{"origem":"setup","id":"BOOT-completo-17601ae4-0416-4d77-8014-f7d24e4a3eab","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-009-R-63a176df-2451-4e1f-9b1e-f8e4e71619c5","tarefa":"T-009-R","papel":"revisor-claude","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":155522}
+{"origem":"adapter","runId":"T-008-c18605dd-9afa-4af0-9286-0fecb626687f","tarefa":"T-008","papel":"interface","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":391949}
+{"origem":"setup","id":"BOOT-completo-19871217-4e6e-48f3-a7bb-1ae7a62901d2","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-008-05fa7c84-d897-463f-a223-77fe3d489e7f","tarefa":"T-008","papel":"interface","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":113921}
+{"origem":"setup","id":"BOOT-completo-32e37a78-72d6-41be-b217-6f0579893a60","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-008-8c384e25-8d5f-45b5-bad7-2c84327b4956","tarefa":"T-008","papel":"interface","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":94186}
+{"origem":"setup","id":"BOOT-completo-6b37e40e-bb8b-4920-b5e3-7f32dfaeb156","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-008-R-e62197a1-a8b6-4eb6-8210-c26ce9d70d7f","tarefa":"T-008-R","papel":"revisor-claude","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":234884}
+{"origem":"adapter","runId":"T-008-J-1464f598-4143-4394-9ff3-0e1a974f7b41","tarefa":"T-008-J","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":311108}

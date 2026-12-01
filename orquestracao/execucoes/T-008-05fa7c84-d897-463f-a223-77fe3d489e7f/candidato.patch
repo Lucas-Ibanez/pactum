@@ -1,0 +1,14 @@
+diff --git a/src/telas/useReplay.ts b/src/telas/useReplay.ts
+index ba5d86e..8bda724 100644
+--- a/src/telas/useReplay.ts
++++ b/src/telas/useReplay.ts
+@@ -69,7 +69,8 @@ export function obterNomeAtor(ator: string): string {
+   if (conhecido !== undefined) {
+     return conhecido;
+   }
+-  return pacote.atores[ator] ?? ator;
++  const atoresPacote: Readonly<Record<string, string>> = pacote.atores;
++  return atoresPacote[ator] ?? ator;
+ }
+ 
+ function montarAnuncioEvento(eventoId: string): string {

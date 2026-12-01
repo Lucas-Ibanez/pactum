@@ -1,0 +1,115 @@
+import { FileWarning } from 'lucide-react';
+import { textos } from '../textos/pt-BR';
+import Cabecalho from '../ui/Cabecalho';
+import CartaoAcordo from '../ui/CartaoAcordo';
+import CartoesAssunto from '../ui/CartoesAssunto';
+import ControlesHistoria from '../ui/ControlesHistoria';
+import FaixaCapitulos from '../ui/FaixaCapitulos';
+import { formatarInstante } from '../ui/formatos';
+import { useReplay } from './useReplay';
+
+export default function VisaoGeral() {
+  const {
+    estado,
+    projecao,
+    eventoAtual,
+    descricaoEvento,
+    atorEvento,
+    indiceEvento,
+    totalEventos,
+    capituloAtual,
+    ehPrimeiro,
+    ehUltimo,
+    avisoUrl,
+    anuncioEvento,
+    avancar,
+    recuar,
+    reiniciar,
+    saltarCapitulo,
+    focar,
+  } = useReplay();
+
+  const instanteAtual = formatarInstante(eventoAtual.conhecidoEm);
+
+  return (
+    <>
+      <Cabecalho instante={projecao.as_of} />
+
+      <main id="conteudo" tabIndex={-1} className="conteudo-principal">
+        <div
+          role="status"
+          aria-live="polite"
+          className={avisoUrl !== null ? 'aviso-url' : 'somente-leitor'}
+        >
+          {avisoUrl !== null ? (
+            <>
+              <FileWarning
+                aria-hidden="true"
+                focusable="false"
+                size={18}
+                strokeWidth={1.75}
+                className="aviso-url-icone"
+              />
+              <span>{textos.avisosUrl[avisoUrl]}</span>
+            </>
+          ) : (
+            anuncioEvento
+          )}
+        </div>
+
+        <div className="contexto-visao">
+          <div className="contexto-texto">
+            <p className="rotulo">{textos.slogan}</p>
+            <h1>{textos.visaoGeral.titulo}</h1>
+            <p className="introducao">{textos.visaoGeral.introducao}</p>
+          </div>
+          <p className="posicao-evento valor-numerico">
+            <span className="referencia">{eventoAtual.id}</span>
+            <span aria-hidden="true"> · </span>
+            <span>
+              {textos.visaoGeral.posicaoEvento(indiceEvento + 1, totalEventos)}
+            </span>
+          </p>
+        </div>
+
+        <section
+          className="painel-historia"
+          aria-labelledby="titulo-acontecimento"
+        >
+          <div className="acontecimento-atual">
+            <h2 id="titulo-acontecimento">
+              {textos.visaoGeral.acontecimentoAtual}
+            </h2>
+            <p className="meta-acontecimento">
+              <span className="valor-numerico">{instanteAtual}</span>
+              <span aria-hidden="true"> · </span>
+              <span className="ator-acontecimento">{atorEvento}</span>
+            </p>
+            <p className="descricao-acontecimento">{descricaoEvento}</p>
+          </div>
+
+          <ControlesHistoria
+            ehPrimeiro={ehPrimeiro}
+            ehUltimo={ehUltimo}
+            onAvancar={avancar}
+            onVoltar={recuar}
+            onReiniciar={reiniciar}
+          />
+        </section>
+
+        <CartoesAssunto
+          projecao={projecao}
+          focoAtual={estado.foco}
+          onFocar={focar}
+        />
+
+        <FaixaCapitulos
+          capituloAtual={capituloAtual}
+          onSaltarCapitulo={saltarCapitulo}
+        />
+
+        <CartaoAcordo />
+      </main>
+    </>
+  );
+}

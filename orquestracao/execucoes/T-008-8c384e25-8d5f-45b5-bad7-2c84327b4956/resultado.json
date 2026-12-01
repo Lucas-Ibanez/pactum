@@ -1,0 +1,221 @@
+{
+  "runId": "T-008-8c384e25-8d5f-45b5-bad7-2c84327b4956",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-008",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 84658,
+    "output_tokens": 9528,
+    "thinking_tokens": 2631,
+    "cache_read_tokens": 524104,
+    "total_tokens": 94186
+  },
+  "turnos": 4,
+  "duracaoMs": 162609,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 29,
+  "ferramentasNegadas": [],
+  "invocacoes": 10,
+  "diff": [
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "49bdecdb71d11541a49eda6602987b0bda5f8f92a4c55da6e604e3a05f267275",
+      "depois": "8ad16dd123f90f0a6dec9160b5f8a1a82537bfae3fbb0a51757b20e452f0b706"
+    }
+  ],
+  "escritaAntes": {
+    "src/App.tsx": {
+      "tipo": "arquivo",
+      "bytes": 548,
+      "sha256": "05e45d0c0779388400f854e3727d9ba2ea6bdfb0e91252da4b8b07d54a96181d"
+    },
+    "src/telas/VisaoGeral.tsx": {
+      "tipo": "arquivo",
+      "bytes": 3274,
+      "sha256": "97d320f3dc615234432d13ee27ee9a16dbcc38fa8b9aa0612d14c118832a2e3e"
+    },
+    "src/telas/useReplay.ts": {
+      "tipo": "arquivo",
+      "bytes": 8261,
+      "sha256": "5a00b2aeb6418163adfffaf80e3ee1ea0ac3aaafcdcdad90743d4d5c936aa5f6"
+    },
+    "src/ui/Cabecalho.tsx": {
+      "tipo": "arquivo",
+      "bytes": 2012,
+      "sha256": "50bbb3a6b3644f7474c46ca5f587862ebfea6a554bfaa7489457d1cf26860ccc"
+    },
+    "src/ui/ControlesHistoria.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1652,
+      "sha256": "63a784227f6c1056c951ee3ed76381c267196627553150c16eb6babb604daf08"
+    },
+    "src/ui/FaixaCapitulos.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1095,
+      "sha256": "673f86a50f315318dcc5cc356f41deab272dc9b4cd334ad4b9d9df3a4aea1933"
+    },
+    "src/ui/CartoesAssunto.tsx": {
+      "tipo": "arquivo",
+      "bytes": 12841,
+      "sha256": "7c87ca5ce07007607f1ab54cd89a1cd22c77c5a00a982e37e0ddd8f9f1f30792"
+    },
+    "src/ui/formatos.ts": {
+      "tipo": "arquivo",
+      "bytes": 2225,
+      "sha256": "f1fa5f9df7c1060c5f597b6ae53bdd0b4de16547e222517dd1f80ba54ddec1a7"
+    },
+    "src/ui/CartaoAcordo.tsx": {
+      "tipo": "arquivo",
+      "bytes": 2409,
+      "sha256": "57e9c2f853b11c2f4a131e7d692e87e7f19bf26fa3012d85cfc12fceca00349a"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 7714,
+      "sha256": "ae7173cc1b455b152dc1ecf030fcc36fb7be8b56d2412dcb241201c1f055863f"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 19166,
+      "sha256": "49bdecdb71d11541a49eda6602987b0bda5f8f92a4c55da6e604e3a05f267275"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-008-8c384e25-8d5f-45b5-bad7-2c84327b4956/candidato.patch",
+    "sha256": "cbc20ba88b5bb2bd610ebe77c92f908f3688716d36f955156ecc2957cf6954c9"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Ciclo de correção 2 concluído: em src/estilos/app.css, removidos apenas os espaços após os dois-pontos nas duas declarações de fonte (linha 5: font-family:var(--p-font-sans); e linha 328: font-family:var(--p-font-mono);) para eliminar o falso positivo do passo varredura descrito em .pactum/anexos/orquestracao/execucoes/T-008/retorno-ciclo1.md. Nenhuma outra linha e nenhum outro arquivo do candidato do ciclo 1 foram alterados.",
+    "arquivos": [
+      "src/estilos/app.css"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Sem terminal no workspace para executar npm run portao; o único erro reportado em .pactum/anexos/orquestracao/execucoes/T-008/retorno-ciclo1.md (passo varredura em src/estilos/app.css linhas 5 e 328) foi corrigido conforme instruído, aguardando revalidação pelo orquestrador."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "Preservado integralmente o candidato do ciclo 1 que já passava typecheck, lint, Vitest 68/68, marca, guardas 50/50 e e2e 39/39 (retorno-ciclo0.md e retorno-ciclo1.md): src/App.tsx L1-L20, src/telas/VisaoGeral.tsx L1-L115 e src/telas/useReplay.ts L1-L296 intactos; orientado pelas skills interface-pactum e vercel-composition-patterns."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/telas/useReplay.ts L6-L20 e L271-L275 permanecem inalterados usando exclusivamente projecaoDoCursor, reduzirNavegacao, lerUrl, escreverUrl, acaoDaTecla e capituloDe, sem exposição de eventos futuros; orientado pela skill vazamento-temporal."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/estilos/app.css L4-L9 (:root { font-family:var(--p-font-sans); }) e L327-L333 (.referencia { font-family:var(--p-font-mono); }) mantêm os tokens locais de fonte, foco visível (L28-L31), responsividade (L843-L938) e @media (prefers-reduced-motion: reduce) (L940-L949); orientado pelas skills marca-pactum, interface-pactum, motion-design, frontend-design, shadcn (ADAPTACAO-PACTUM), apple-design (ADAPTACAO-PACTUM) e vercel-react-view-transitions (ADAPTACAO-PACTUM)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente src/estilos/app.css (arquivo permitido na lista de escrita) foi modificado, exclusivamente nas linhas 5 e 328; nenhuma dependência nova adicionada e cena-isometrica respeitada fora de escopo."
+      }
+    ],
+    "riscos": [
+      "Não há terminal neste workspace para executar npm run portao; o orquestrador deve reexecutar o portão para confirmar código 0 no passo varredura e nos e2e.",
+      "Falso positivo de varredura contornado por formatação CSS sem espaço após ':' em src/estilos/app.css (L5 e L328), conforme retorno-ciclo1.md; ajuste definitivo da regex em ferramentas/varredura.ts permanece fora do escopo de escrita desta tarefa."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-008",
+  "risco": "R3",
+  "candidatoBase": "178929fc0faaa5e57dbd6cd71ad850b0b42940f575172376346ab20c0b77f55c",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

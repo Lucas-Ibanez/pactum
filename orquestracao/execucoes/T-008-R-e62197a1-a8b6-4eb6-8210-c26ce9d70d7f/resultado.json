@@ -1,0 +1,162 @@
+{
+  "runId": "T-008-R-e62197a1-a8b6-4eb6-8210-c26ce9d70d7f",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-008-R",
+  "papel": "revisor-claude",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 197138,
+    "output_tokens": 37746,
+    "thinking_tokens": 21539,
+    "cache_read_tokens": 1383049,
+    "total_tokens": 234884
+  },
+  "turnos": 4,
+  "duracaoMs": 392500,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 50,
+  "ferramentasNegadas": [],
+  "invocacoes": 15,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Revisão independente T-008-R (papel revisor-claude; modelo Gemini 4 Neon, esforço high não comprovável por telemetria neste workspace; mesmo modelo do autor pela predefinição 1 / ARQ-05) do candidato 702b8ceb033ebaf0e0a639511e7a010c850796bf (branch tarefa/T-008). Todos os critérios C1 a C5 foram atendidos sem achados bloqueantes nem importantes. O contrato API-INTERFACE-REPLAY.md v1 foi cumprido à letra em formatos, estrutura, rótulos de todos os códigos (inclusive inconclusive), avisos de URL, histórico pushState/replaceState/popstate, exclusões de teclado e acessibilidade; o estado do caso deriva exclusivamente de projecaoDoCursor e a navegação apenas da API pura de replay, sem vazamento temporal nem uso de relógio real. As 16 descrições em src/textos/pt-BR.ts conferem com a coluna 'Ator e acontecimento' de docs/roteiro-v2.md §7 (com Pactum no lugar de Pacto), e a normalização de 'pedido150', 'honra150' e 'crédito150' para 'pedido de US$ 150 mil', 'honra de US$ 150 mil' e 'crédito de US$ 150 mil' é fiel aos fatos canônicos e aderente a design/branding/TYPOGRAPHY.md:36. Orientação pelas skills veredito, regras-do-dominio, marca-pactum e web-design-guidelines (com ADAPTACAO-PACTUM.md prevalecendo). Restam apenas três achados menores (defensivo/ergonômico).",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/BOOT-completo-6b37e40e-bb8b-4920-b5e3-7f32dfaeb156.json (linhas 5-165): commit exato 702b8ceb033ebaf0e0a639511e7a010c850796bf, código 0 em todos os 14 passos (integridade, skills, agentes, tokens, dados, typecheck, lint sem erros nos arquivos do T-008, Vitest 68/68, varredura, vite, orçamento 106.053 B gzip, marca, e2e 39/39 em 1280/1440/390 px, guardas 50/50). Anexo diff-completo.patch (linhas 1-2 e 200-202) confirma os e2e de T-009 inalterados nos blobs 88ecb17 (e2e/bootstrap.spec.ts) e d03b239 (e2e/replay.spec.ts). (Skill: veredito.)"
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "Formatos exatos em src/ui/formatos.ts:1-85 (instante em America/New_York com correção de hora '24'->'00', volume pt-BR + m³, dinheiro centavos/100 USD compacto, percentual arredondado). Todos os 20 rótulos de código (statusAgua incluindo inconclusive, procedimentoAgua, statusFinanceiro, transicao) e os 3 avisos de URL exatos em src/textos/pt-BR.ts:59-66,147-178. As 16 descrições em src/textos/pt-BR.ts:69-86 conferem com docs/roteiro-v2.md:224-239 com Pactum no lugar de Pacto; normalização em E09/E13/E13B ('pedido/honra/crédito de US$ 150 mil') é fiel ao cenário e segue TYPOGRAPHY.md:36. Estrutura e controles em src/App.tsx:8-17, src/ui/Cabecalho.tsx:12-58 (nav 'Seções', aria-current='page', itens futuros não interativos com 'em etapa posterior'), src/telas/VisaoGeral.tsx:38-98 (única h1, posição Evento n de 16, h2 Acontecimento atual, role='status' aria-live='polite'), src/ui/ControlesHistoria.tsx:26-58 (disabled em E00/E14 e 'Fim da história: este é o último evento.' fora do botão), src/ui/FaixaCapitulos.tsx:15-33 (nav 'Capítulos da história', aria-current='step'), src/ui/CartoesAssunto.tsx:195-411 (4 sections com aria-labelledby, botões 'Destacar <título>' com aria-pressed, data-foco='true', condicionais e role='meter' 'Recebimento confirmado'), src/ui/CartaoAcordo.tsx:36-72 (D01 preservado). URL (pushState para evento, replaceState para foco e aviso, popstate) e teclado (acaoDaTecla com exclusões de input/textarea/select/contenteditable, tablist/menu/listbox e diálogo aberto) em src/telas/useReplay.ts:83-114,136-243."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "src/telas/useReplay.ts:271 obtém estado do caso exclusivamente via projecaoDoCursor(estado); todas as transições (inclusive __sincronizar no popstate) delegam a reduzirNavegacao (linhas 40-50,170); URL usa lerUrl/escreverUrl (linhas 140,143,158,183,195,204); teclado usa acaoDaTecla (linha 231); capítulos usam capituloDe (linha 275) e capitulos em src/ui/FaixaCapitulos.tsx:1,17. Componentes não calculam regra de negócio: src/ui/CartoesAssunto.tsx:168-181 apenas soma dias observados/esperados e calcula percentual recebido (permitidos pelo contrato), exibindo full_month_total_m3 === null como 'desconhecido' (linhas 172-175). useReplay limpa listeners popstate e keydown no unmount (linhas 220-222,240-242), não muta estado e não usa relógio real. Nenhum dado de evento posterior aparece em texto, atributo, região viva, elemento oculto ou estado inicial (anuncioEvento inicia vazio em useReplay.ts:145 e atualiza somente com o evento do cursor). (Skill: regras-do-dominio.)"
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "Identidade conferida contra design/branding/README.md, DESIGN.md, COLORS.md, TYPOGRAPHY.md, LOGOS.md, COMPONENTS.md, MOTION.md, SCREEN_BLUEPRINTS.md e ACCESSIBILITY.md (skill: marca-pactum): src/estilos/app.css:1-949 consome somente tokens --p-* de tokens.css, IBM Plex Sans/Mono locais (linhas 5,328) com font-synthesis:none (linha 8) e números tabulares (linhas 39-41), cabeçalho grafite via data-pactum-theme='dark' com pactum-horizontal-reverse.svg e alt='Pactum' (src/ui/Cabecalho.tsx:12-21), íris apenas para ação/seleção, cartões com raio 8 px (--p-radius-md), estados com texto + ícone lucide-react + cor semântica (src/ui/CartoesAssunto.tsx:45-100), sem verde/marfim antigo, sem contador animado, barra fixa ou animação contínua, transições explícitas de 180 ms e @media (prefers-reduced-motion: reduce) mantida (app.css:940-949). Ordem responsiva contexto -> acontecimento e controles -> cartões -> capítulos preservada em 390/1280/1440 px. Acessibilidade (skill: web-design-guidelines sob precedência Pactum): hierarquia h1->h2->h3 sem saltos, landmarks nomeados (banner, 2 navs com aria-label distintos, main#conteudo, sections com aria-labelledby, contentinfo), foco visível 2 px/offset 3 px (app.css:28-31), alvos mínimos 44 px (app.css:66,183,405,493,691), região viva silenciosa no carregamento, role='meter' com aria-label/valuemin/valuemax/valuenow/valuetext (CartoesAssunto.tsx:286-299) e diálogo Base UI do D01 preservado (CartaoAcordo.tsx:44-71)."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/T-008/diff-completo.patch lista exatamente 13 arquivos no diff contra main: os 2 arquivos de e2e herdados de tarefa/T-009 (e2e/bootstrap.spec.ts blob 88ecb17 e e2e/replay.spec.ts blob d03b239) e os 11 arquivos exatos autorizados na cláusula 'escrita' de orquestracao/tarefas/T-008.json:8-20 (src/App.tsx, src/estilos/app.css, src/telas/VisaoGeral.tsx, src/telas/useReplay.ts, src/textos/pt-BR.ts, src/ui/Cabecalho.tsx, src/ui/CartaoAcordo.tsx, src/ui/CartoesAssunto.tsx, src/ui/ControlesHistoria.tsx, src/ui/FaixaCapitulos.tsx, src/ui/formatos.ts). Sem alterações em package.json/lockfile, sem dependência nova, sem any e sem HTML bruto."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "src/telas/useReplay.ts:194-217",
+        "descricao": "Em aoPopState, quando leitura.aviso !== null o estado avisoUrl é atualizado, mas anuncioEvento não é limpo com setAnuncioEvento(''). Embora toda URL gravada pela aplicação via pushState/replaceState seja canônica, se o histórico contiver uma URL inválida revisitada após um evento posterior e o usuário alterar apenas o foco (limpando avisoUrl), o anúncio do evento anterior reapareceria na região viva oculta .somente-leitor. Limpar anuncioEvento nesse ramo torna o comportamento defensivamente à prova de vazamento."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/estilos/app.css:771-786",
+        "descricao": "Conforme web-design-guidelines/references/command.md:106, o diálogo rolável .detalhe (overflow-y: auto) não define overscroll-behavior: contain, o que pode permitir scroll chaining para o documento de fundo ao atingir o limite da rolagem do extrato D01."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/ui/Cabecalho.tsx:16-21",
+        "descricao": "Conforme web-design-guidelines/references/command.md:80, a imagem da logo informa width={180} sem o atributo height intrínseco correspondente (enquanto .cabecalho-logo aplica width: 168px e height: auto em app.css:110-116). Informar height proporcional ao SVG (mantendo height: auto no CSS conforme LOGOS.md:36) evita qualquer deslocamento de layout antes da decodificação."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-008-R",
+  "risco": "R3",
+  "candidatoBase": "334b8393c3dee06ebc80b7039ace442414c1bb16976d595aa194ea57ca66734f",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

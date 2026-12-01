@@ -1,0 +1,177 @@
+{
+  "runId": "T-009-e31117fa-38cf-4414-9ffc-3e13cebafc3f",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-009",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 251037,
+    "output_tokens": 35004,
+    "thinking_tokens": 20005,
+    "cache_read_tokens": 1515691,
+    "total_tokens": 286041
+  },
+  "turnos": 4,
+  "duracaoMs": 458752,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 37,
+  "ferramentasNegadas": [],
+  "invocacoes": 16,
+  "diff": [
+    {
+      "path": "e2e/replay.spec.ts",
+      "tipo": "alterado",
+      "antes": "d8ddaebe41d648287ff2d84884e3d261e650bc6c1774a5dbf5425b69d828ac94",
+      "depois": "ddc5f40d0423a3f507c70b56a3e3dbcf8c10cb2eee557057db14f8cb720a24eb"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/bootstrap.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 5875,
+      "sha256": "1fa17b33b1c3532dd5c37a1a1e457645d3abe48136b1d534064f95f9c79d6499"
+    },
+    "e2e/replay.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 36563,
+      "sha256": "d8ddaebe41d648287ff2d84884e3d261e650bc6c1774a5dbf5425b69d828ac94"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-009-e31117fa-38cf-4414-9ffc-3e13cebafc3f/candidato.patch",
+    "sha256": "ed30c0c6eba901c01a118f7d6b028a4b744f99e2bddd483222c2cfc2e3777ba6"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Aplicadas as quatro correções do ciclo 1 em e2e/replay.spec.ts sem alterar e2e/bootstrap.spec.ts nem reescrever o que a revisão T-009-R aprovou sem achado: (a) popstate exercitado em navegação same-document via Destacar Garantia (replaceState) + page.goBack() antes de page.reload(), com sentinela em window confirmando ausência de recarregamento; (b) localização da região viva sem .first(), validando silêncio inicial em todas as regiões role=status[aria-live=polite] e filtrando o anúncio <instante>: <descrição> por .filter({ hasText: instante }); (c) tabela ACONTECIMENTOS_ESPERADOS derivada de docs/roteiro-v2.md §7 com Pactum no lugar de Pacto e verificação real do bloco sob h2 Acontecimento atual (instante e trechos significativos da descrição) em E00 e em cada passo do percurso E00→E14, além da ausência de \\bPacto\\b no corpo visível; (d) remoção de { exact: true } em 'Fim da história: este é o último evento.' mantendo a asserção de que o texto não está dentro do botão Avançar história. Decisões orientadas pelas skills marca-pactum, acessibilidade-e2e, vazamento-temporal, web-design-guidelines (ADAPTACAO-PACTUM.md), apple-design (ADAPTACAO-PACTUM.md) e motion-design (ADAPTACAO-PACTUM.md).",
+    "arquivos": [
+      "e2e/replay.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-009/vermelho.md:7-10 documenta o vermelho do ciclo 0; as correções em e2e/replay.spec.ts:177-265,337-433,675-676,741-756,830-877,896-899,981-1036 preservam o padrão de falha apenas nas asserções e2e contra o shell atual, aguardando reexecução do portão pelo orquestrador."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "e2e/replay.spec.ts:177-265 define ACONTECIMENTOS_ESPERADOS a partir da coluna 'Ator e acontecimento' de docs/roteiro-v2.md §7 com 'Pactum' no lugar de 'Pacto' (skill marca-pactum); e2e/replay.spec.ts:349-433 lê o bloco sob h2 'Acontecimento atual' e valida instante, trechos significativos e ausência de /\\bPacto\\b/ em E00 (e2e/replay.spec.ts:675-676) e em todos os 16 eventos do percurso E00→E14 (e2e/replay.spec.ts:741-747), somando-se às verificações já aprovadas de cabeçalho, navegação, cartões, formatos e avisos de API-INTERFACE-REPLAY.md."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "e2e/replay.spec.ts:981-1036 exercita popstate em navegação no mesmo documento antes de page.reload() (Destacar Garantia com replaceState + page.goBack() de E02 para E01 confirmando window.__pactumMesmoDocumento === 'sem-recarregar' e data-foco removido), seguido de reload em E01 e link direto E13&foco=garantia + reload; e2e/replay.spec.ts:830-877 valida silêncio inicial em todas as regiões status polite e confere anúncios <instante>: <descrição> após avançar e voltar (skills acessibilidade-e2e, vazamento-temporal e web-design-guidelines/ADAPTACAO-PACTUM.md); vazamento temporal, teclado, avisos de URL e axe em E00/E06/E14 nos três viewports permanecem cobertos com citações de fonte nos nomes dos testes."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "e2e/replay.spec.ts:836-863 remove .first() da região viva (filtrando por hasText do instante esperado), e2e/replay.spec.ts:349-409 localiza o bloco de 'Acontecimento atual' apenas a partir do heading h2 sem seletores CSS de implementação, e e2e/replay.spec.ts:754-755,898-899 remove { exact: true } de 'Fim da história: este é o último evento.' mantendo not.toContainText no botão 'Avançar história' (skills acessibilidade-e2e e web-design-guidelines/ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente e2e/replay.spec.ts foi modificado neste ciclo de correção; e2e/bootstrap.spec.ts permanece intacto conforme aprovado sem achados em .pactum/anexos/orquestracao/execucoes/T-009-R-601ca084-5207-498d-86b9-72e7dd936c1a/resposta.md (skills marca-pactum e motion-design/ADAPTACAO-PACTUM.md)."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste workspace, typecheck, lint e a nova execução do portão em vermelho sobre o candidato corrigido dependem da verificação do orquestrador.",
+      "Em docs/roteiro-v2.md §7 há termos sem espaço ('pedido150', 'honra150', 'crédito150'); os trechos significativos em e2e/replay.spec.ts:231-259 ('autoriza pedido', 'informa honra', 'confirma crédito') foram escolhidos para aceitar tanto a grafia literal quanto a grafia revisada com espaço ou unidade monetária sem perder a especificidade do evento.",
+      "Caso a implementação de T-008 emita na região viva apenas a descrição sem o ator em E01/E02 (apesar de API-INTERFACE-REPLAY.md §Estrutura e nomes acessíveis dizer que as descrições vêm da coluna 'Ator e acontecimento' do roteiro §7), o check dos trechos 'SAVH'/'Pactum' em e2e/replay.spec.ts:856-861 exigirá que o texto venha da coluna inteira conforme o contrato."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-009",
+  "risco": "R3",
+  "candidatoBase": "6a9f2ce2db149e92138e389e527704c467bbd203a851adae1e8a23709a2473b8",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

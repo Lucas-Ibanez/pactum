@@ -1,0 +1,70 @@
+{
+  "id": "T-009-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "e2e/bootstrap.spec.ts",
+    "e2e/replay.spec.ts",
+    "dados/canonico/estados_esperados.json",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "design/branding/README.md",
+    "design/branding/SCREEN_BLUEPRINTS.md",
+    "design/branding/CONTENT.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/T-009.json",
+    "orquestracao/tarefas/T-008.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-009/diff-completo.patch",
+    "orquestracao/execucoes/T-009/vermelho.md",
+    "orquestracao/execucoes/T-009-b8111d42-ce11-471f-bd29-3e5f8bfe5bcc/resposta.md",
+    "orquestracao/execucoes/T-009-R-601ca084-5207-498d-86b9-72e7dd936c1a/resposta.md",
+    "orquestracao/execucoes/T-009-e31117fa-38cf-4414-9ffc-3e13cebafc3f/resposta.md"
+  ],
+  "ciclos": 1,
+  "replanejamentos": 0,
+  "instrucoes": "Revise de forma independente os e2e do T-009: e2e/bootstrap.spec.ts (reescrito) e e2e/replay.spec.ts (novo) no commit d0b6587 da branch tarefa/T-009 (candidato do ciclo de correção 1) (diff contra a main no anexo). Contrato: orquestracao/tarefas/T-009.json; contrato de UI sob teste: orquestracao/tarefas/API-INTERFACE-REPLAY.md (v1). A interface T-008 ainda não existe: o C1 é o vermelho documentado no anexo vermelho.md (só o passo e2e falha, 39 = 13 testes × 3 viewports, todas por asserção). Predefinição de cotas 1 (ARQ-05): você roda com Gemini 4 Neon, o mesmo modelo do autor; não aceite nada por confiança, confira cada asserção contra o contrato de UI. Confira: (1) fidelidade: cada teste exige exatamente o que o contrato de UI define (nomes acessíveis, textos, rótulos de código, formatos, avisos, atributos aria-current, aria-pressed, data-foco e disabled, URL com pushState/replaceState/popstate, teclado e exclusões), sem exigir algo que o contrato não define (por exemplo ordem de tabulação, classes CSS, estrutura DOM ou textos extras) e sem afrouxar o que ele define; (2) o percurso E00→E14 deriva os status das expectativas (dados/canonico/estados_esperados.json) pelas tabelas de rótulos do contrato, de forma explícita e correta (confira a conversão de centavos e unidades: as expectativas estão em USD inteiros e m³); (3) vazamento temporal: as verificações de E00 e do percurso realmente pegariam um valor futuro em texto, aria-label, alt, title ou região viva, e não dariam falso positivo com um valor que já é legítimo naquele evento; (4) as verificações válidas do bootstrap antigo foram preservadas (logo, fontes, pular, D01 com tabela e texto do manifesto, Escape e retorno de foco, foco visível, sem outra origem, sem rolagem horizontal, axe, movimento reduzido); (5) testes que passariam com uma interface errada (asserções fracas, waits sem asserção, laços vazios, try/catch engolindo falha) ou que falhariam com uma interface correta (dependência de tempo, de ordem de tabulação, de texto exato que o contrato não fixa, de NBSP); (6) Playwright e TypeScript estritos, sem dependências novas, seletores só por papel, nome, texto e atributos do contrato. Avalie C1 a C5 do T-009. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha. REVISÃO DO CICLO 1: o anexo T-009-R-601ca084…/resposta.md é a sua revisão anterior (PRONTO_FRACO, três achados importantes e um menor) e T-009-e31117fa…/resposta.md é a resposta do autor. Confira um a um se os quatro achados foram corrigidos de fato no arquivo, e se a correção não introduziu teste que passaria com interface errada ou falharia com interface correta (em especial a tabela de acontecimentos contra docs/roteiro-v2.md §7 e o sentinela de window no teste de popstate).",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado no anexo: falha só no passo e2e porque a tela ainda é o shell"
+    },
+    {
+      "id": "C2",
+      "esperado": "todos os elementos, nomes, textos, formatos e avisos do contrato de UI verificados; E00 campo a campo e percurso derivado das expectativas"
+    },
+    {
+      "id": "C3",
+      "esperado": "vazamento temporal, URL, teclado, região viva, axe e viewports cobertos com nomes que citam a fonte"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os dois arquivos e2e alterados; verificações válidas do bootstrap preservadas"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo, inclua o App.tsx no escopo e dispare o T-009' (cadeia T-008 + T-009)."
+  },
+  "cadeia": {
+    "candidato": "d0b6587 (tarefa/T-009, ciclo 1)",
+    "julgamento": "juiz-gemini junto com a interface T-008"
+  }
+}

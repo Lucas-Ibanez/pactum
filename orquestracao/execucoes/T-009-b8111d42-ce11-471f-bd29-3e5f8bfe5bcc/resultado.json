@@ -1,0 +1,182 @@
+{
+  "runId": "T-009-b8111d42-ce11-471f-bd29-3e5f8bfe5bcc",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-009",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 437471,
+    "output_tokens": 62441,
+    "thinking_tokens": 38528,
+    "cache_read_tokens": 1675024,
+    "total_tokens": 499912
+  },
+  "turnos": 4,
+  "duracaoMs": 677853,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 40,
+  "ferramentasNegadas": [],
+  "invocacoes": 16,
+  "diff": [
+    {
+      "path": "e2e/bootstrap.spec.ts",
+      "tipo": "alterado",
+      "antes": "7865b270b40c694909ae669c400ae5017d1a985fdf8d33a1a9bc50b1c3e805d9",
+      "depois": "1fa17b33b1c3532dd5c37a1a1e457645d3abe48136b1d534064f95f9c79d6499"
+    },
+    {
+      "path": "e2e/replay.spec.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "d8ddaebe41d648287ff2d84884e3d261e650bc6c1774a5dbf5425b69d828ac94"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/bootstrap.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 3682,
+      "sha256": "7865b270b40c694909ae669c400ae5017d1a985fdf8d33a1a9bc50b1c3e805d9"
+    },
+    "e2e/replay.spec.ts": null
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-009-b8111d42-ce11-471f-bd29-3e5f8bfe5bcc/candidato.patch",
+    "sha256": "89c37f0c53e6103703843312070c8196c4eb6589b7e820f636ed4020379b0e67"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Reescrito e2e/bootstrap.spec.ts para o novo shell da Visão geral e criado e2e/replay.spec.ts a partir de orquestracao/tarefas/API-INTERFACE-REPLAY.md e dados/canonico/estados_esperados.json, em TypeScript estrito, sem novas dependências e usando apenas papéis ARIA, nomes acessíveis, textos normalizados e atributos do contrato. As decisões de acessibilidade, foco, movimento reduzido, identidade local e bloqueio narrativo seguiram as skills marca-pactum, acessibilidade-e2e, vazamento-temporal, web-design-guidelines, apple-design e motion-design na ordem de precedência do contrato.",
+    "arquivos": [
+      "e2e/bootstrap.spec.ts",
+      "e2e/replay.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "e2e/bootstrap.spec.ts:45-47 (exige h1 'Visão geral do Campus Horizonte' no lugar do shell antigo), e2e/bootstrap.spec.ts:147-150 (inclui controle 'Avançar história' em reducedMotion) e e2e/replay.spec.ts:451-942 (testa a Visão geral com replay ainda não implementada). Sem terminal no workspace; a confirmação do vermelho isolado e do verde com T-008 fica para o orquestrador via npm run portao."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "e2e/replay.spec.ts:74-241 (carrega dados/canonico/estados_esperados.json e define tabelas explícitas ROTULO_STATUS_AGUA, ROTULO_PROCEDIMENTO_AGUA, ROTULO_STATUS_FINANCEIRO, ROTULO_TRANSICAO, CAPITULOS, CARTOES, AVISOS_URL e formatadores de instante NY, volume, moeda e percentual com normalização de espaços); e2e/replay.spec.ts:266-355 e 451-570 (verifica E00 campo a campo, inclusive 'Total completo do mês: desconhecido' e 'Evento 1 de 16', e percorre E00→E14 só com 'Avançar história' conferindo posição, instante no cabeçalho, capítulo com aria-current='step' e todos os campos dos quatro cartões)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "e2e/replay.spec.ts:357-449 e 572-640 (vazamento temporal em E00 sem '13.000'/'580' em corpo, atributos acessíveis e região viva, ausência de todos os status/valores futuros antes do evento de primeira aparição em estados_esperados.json — incluindo 'Aporte recebido' e '100%' antes de E13B — e rechecagem após reiniciar; orientado pela skill vazamento-temporal); e2e/replay.spec.ts:642-679 (região viva silenciosa no load e anunciando '<instante>: <descrição>' após trocas); e2e/replay.spec.ts:681-749 (limites em E00/E14, 'Fim da história: este é o último evento.' fora do botão, reiniciar e capítulos 1→E00, 2→E01, 3→E05, 4→E08, 5→E14); e2e/replay.spec.ts:751-783 (teclado ArrowRight, ArrowLeft, Home, Alt+ArrowLeft/Alt+ArrowRight sem efeito e bloqueio dentro do diálogo aberto); e2e/replay.spec.ts:785-916 (URL pushState/replaceState, reload, goBack, link direto ?v=2.0&evento=E13&foco=garantia, os três avisos de URL e destaque sem alterar valores); e2e/replay.spec.ts:918-942 (axe sem violação séria/crítica em E00, E06 e E14 e sem rolagem horizontal nos três viewports configurados; orientado pelas skills acessibilidade-e2e e web-design-guidelines). Todos os nomes de teste citam a fonte."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "e2e/bootstrap.spec.ts:43-159 e e2e/replay.spec.ts:247-942 usam exclusivamente papéis ARIA (banner, navigation, main, heading, region, link, button, dialog, table, status, meter, progressbar), nomes acessíveis, textos normalizados e os atributos especificados no contrato (aria-current, aria-pressed, aria-live, data-foco, disabled, href, id='conteudo' e atributos acessíveis aria-label/alt/title/aria-valuetext na checagem de vazamento), sem seletores CSS de implementação."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente e2e/bootstrap.spec.ts e e2e/replay.spec.ts foram modificados. e2e/bootstrap.spec.ts:4-160 preserva fixture baseURL (PACTUM_E2E_BASE_URL), logo 'Pactum' carregada (skill marca-pactum), fontes IBM Plex Sans e Mono, 'Cenário fictício · 2035', primeiro Tab em 'Pular para o conteúdo', alcance por teclado sem presumir posição do botão 'Ler acordo e evidência', diálogo com tabela e aviso do manifesto, Escape com retorno de foco, foco visível, bloqueio de requisições externas, ausência de rolagem horizontal, axe sem violação séria/crítica e movimento reduzido zerando transições (skills motion-design e apple-design)."
+      }
+    ],
+    "riscos": [
+      "Execução de tsc --noEmit, oxlint e Playwright não pôde ser rodada localmente porque este workspace não possui terminal; a verificação do vermelho inicial (C1) e da compilação estrita depende do portão do orquestrador.",
+      "Em e2e/replay.spec.ts:74-76, a leitura de dados/canonico/estados_esperados.json usa readFileSync(resolve('dados/canonico/estados_esperados.json'), 'utf8'), assumindo que o Playwright é executado a partir da raiz do projeto (mesma premissa já usada em e2e/bootstrap.spec.ts para test-results/).",
+      "O teste da região viva (e2e/replay.spec.ts:652) localiza '[role=\"status\"][aria-live=\"polite\"]' conforme a redação literal do contrato (API-INTERFACE-REPLAY.md linha 39); se a implementação usar elemento nativo <output aria-live=\"polite\"> sem atributo role=\"status\" explícito, o seletor precisará ser ajustado para getByRole('status').",
+      "O teste de movimento reduzido (e2e/bootstrap.spec.ts:147-159) verifica também o botão 'Avançar história' além de 'Ler acordo e evidência', portanto falhará contra o shell antigo até a integração com T-008 (esperado em C1).",
+      "Conformidade WCAG integral e compreensão humana do percurso não são provadas por axe/Playwright (conforme skill acessibilidade-e2e e stack §13.2)."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-009",
+  "risco": "R3",
+  "candidatoBase": "f94886daa213b538b3645b87eeeab8325b272663360c714b77a8ca74834af1d9",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
