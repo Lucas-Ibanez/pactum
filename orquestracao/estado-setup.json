@@ -276,5 +276,24 @@
     "incidente": "01/12/2026: o updater embutido trocou o binário fixado pela 1.5.21 às 06:04 (interface aberta pelo Lucas) e de novo às 06:19 (chamada com AGY_CLI_DISABLE_AUTO_UPDATE=1); o hash deixou de bater e o adaptador recusou execuções",
     "correcao": "1.5.20 restaurada do .old; 1.5.21 em quarentena em .cache/ferramentas/agy-1.5.21-autoatualizado-quarentena/; binário fixado nunca é executado: adaptador e launcher usam a cópia descartável .cache/ferramentas/agy-execucao/agy.exe, conferida e restaurada pelo hash a cada chamada",
     "atualizarVersao": "só por decisão do Lucas, com nova aquisição oficial, manifesto e nova homologação"
+  },
+  "skills": {
+    "decisao": "SKILL-01",
+    "data": "2026-12-01",
+    "responsavel": "Lucas",
+    "proprias": 11,
+    "externasAtivas": [
+      "apple-design",
+      "frontend-design",
+      "motion-design",
+      "shadcn",
+      "vercel-composition-patterns",
+      "vercel-react-view-transitions",
+      "web-design-guidelines"
+    ],
+    "publicacao": ".agents/skills/ por sincronizar_skills.mjs (Markdown e licença, hash conferido, ADAPTACAO-PACTUM.md prevalece)",
+    "prompt": "executar.mjs exige ler as skills do papel antes de qualquer ação",
+    "claudeCode": "externas não instaladas no orquestrador",
+    "r3": "pendente"
   }
 }

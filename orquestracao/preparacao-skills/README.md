@@ -1,4 +1,8 @@
-# Skills externas em preparação — nenhuma ativa
+# Skills externas — aprovadas em 01/12/2026 (SKILL-01)
+
+**Estado atual:** Lucas aprovou as sete skills nos commits abaixo. Elas são publicadas em .agents/skills/ por ferramentas/agentes/sincronizar_skills.mjs, com hash conferido, junto com o ADAPTACAO-PACTUM.md de cada pasta. O texto abaixo registra a preparação original.
+
+## Preparação original — nenhuma ativa
 
 As sete fontes exigidas foram obtidas sem executar código baixado. Cada REVISAO.json contém repositório, commit completo, adaptação, inventário SHA-256, scripts, instruções e alertas estáticos por arquivo/linha. Conteúdo fica fora de .claude/skills/ e .agents/skills/. O manifesto desta pasta não autoriza ativação.
 

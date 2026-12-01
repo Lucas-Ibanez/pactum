@@ -159,3 +159,11 @@ test('ARQ-04: papel Claude via agy é validado offline sem cair na trava antiga 
   // BOOT-diagnostico é do papel dominio: a recusa precisa vir do contrato, não do executor.
   assert.ok(r instanceof Error);assert.doesNotMatch(r.message,/Executor/);assert.match(r.message,/Contrato inválido/);
 });
+test('SKILL-01: prompt exige ler as skills do papel, com a adaptação antes da externa',async()=>{
+  const { montarPrompt, blocoSkills }=await import('../ferramentas/agentes/executar.mjs');
+  assert.equal(blocoSkills([]),'');
+  const c={id:'T-900',risco:'R2',instrucoes:'x',leitura:['src/'],escrita:['src/ui/X.tsx'],criterios:[{id:'C1',comando:'npm run portao'}]};
+  const p=montarPrompt(c,{modeloPrincipal:matriz.interface.modeloPrincipal,esforco:'high',skills:['marca-pactum','shadcn']},'interface',['shadcn']);
+  assert.match(p,/leia antes de começar/);assert.match(p,/\.agents\/skills\/marca-pactum\/SKILL\.md/);
+  assert.ok(p.indexOf('shadcn/ADAPTACAO-PACTUM.md')<p.indexOf('shadcn/SKILL.md'));assert.ok(p.indexOf('## Skills')<p.indexOf('## Escrita'));
+});
