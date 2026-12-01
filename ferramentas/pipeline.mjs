@@ -25,7 +25,7 @@ try{
   for(const nome of sequencias[modo]){
     console.log(`\n[${nome}]`);
     const r=await comandoFixo(nome,{timeout:nome==='e2e'?180000:120000});
-    const s={passo:nome,...r,stdout:sanitizar(r.stdout),stderr:sanitizar(r.stderr)};passos.push(s);
+    const s={passo:nome,...r,erro:r.erro?sanitizar(r.erro):r.erro,stdout:sanitizar(r.stdout),stderr:sanitizar(r.stderr)};passos.push(s);
     process.stdout.write(s.stdout);process.stderr.write(s.stderr);
     if(r.codigo!==0||r.erro||r.timeout){codigo=r.codigo||1;break;}
   }

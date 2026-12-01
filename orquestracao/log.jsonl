@@ -25,3 +25,13 @@
 {"origem":"setup","id":"BOOT-completo-16017bc8-9c98-4d6b-b9e7-adac88c4ed09","evento":"pipeline","modo":"completo","codigo":95,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-completo-d5097a79-241b-460d-a9b2-4e383f828a73","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-completo-2ec47778-4bb8-4fa3-8774-9ba9e9709749","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T01:27:35.351Z","papel":"general-purpose","agentId":"fixture","modelosObservados":[],"transcricaoLida":false}
+{"origem":"setup","id":"BOOT-completo-616f056c-17ad-428d-8c72-6a6f19cbca0e","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"BOOT-agy-escrita-H-ESCRITA-bf5c977e-2019-41e5-af26-04ea2b7f54a0","tarefa":"BOOT-agy-escrita","papel":"dominio","executor":"agy","status":"rejeitado","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":32949}
+{"origem":"adapter","runId":"BOOT-agy-escrita-H-LEITURA-bf5c977e-2019-41e5-af26-04ea2b7f54a0","tarefa":"BOOT-agy-escrita","papel":"batedor","executor":"agy","status":"rejeitado","modeloPedido":"gemini-4-hydrogen-low","esforcoPedido":"low","uso":20803}
+{"origem":"setup","runId":"BOOT-agy-escrita-bf5c977e-2019-41e5-af26-04ea2b7f54a0","tarefa":"BOOT-agy-escrita","tentativa":1,"status":"nao_homologado","executor":"agy","modelos":[],"chamadasModelo":2}
+{"origem":"adapter","runId":"BOOT-agy-escrita-H-ESCRITA-f6f5908b-a485-4fa0-b1e9-b637d43dbcf6","tarefa":"BOOT-agy-escrita","papel":"dominio","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":33011}
+{"origem":"adapter","runId":"BOOT-agy-escrita-H-LEITURA-f6f5908b-a485-4fa0-b1e9-b637d43dbcf6","tarefa":"BOOT-agy-escrita","papel":"batedor","executor":"agy","status":"concluido","modeloPedido":"gemini-4-hydrogen-low","esforcoPedido":"low","uso":20985}
+{"origem":"setup","runId":"BOOT-agy-escrita-f6f5908b-a485-4fa0-b1e9-b637d43dbcf6","tarefa":"BOOT-agy-escrita","tentativa":2,"status":"escrita_isolada_comprovada","executor":"agy","modelos":["gemini-4-neon-high","gemini-4-hydrogen-low"],"chamadasModelo":2}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T01:34:38.238Z","papel":"general-purpose","agentId":"fixture","modelosObservados":[],"transcricaoLida":false}
+{"origem":"setup","id":"BOOT-completo-228b5abb-2fc2-42ee-97a5-218bad940095","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}

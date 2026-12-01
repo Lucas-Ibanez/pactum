@@ -1,0 +1,34 @@
+{
+  "id": "T-002",
+  "papel": "usabilidade",
+  "estado": "autorizada",
+  "risco": "R2",
+  "modelo": "claude-sonnet-5-5",
+  "esforco": "high",
+  "escrita": ["e2e/bootstrap.spec.ts"],
+  "leitura": ["e2e/", "playwright.config.ts", "package.json", "AGENTS.md"],
+  "comandos": [],
+  "artefatos": ["e2e/bootstrap.spec.ts"],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "O portão C1 emite o aviso do oxlint `eslint(no-empty-pattern)` em e2e/bootstrap.spec.ts:3:39, na fixture `baseURL:async({},use)=>`. Elimine o aviso sem mudar o comportamento do teste. Atenção: o Playwright exige que o primeiro argumento de uma fixture use desestruturação de objeto; trocar `{}` por um identificador quebra o runner. Escolha a correção mínima compatível com o Playwright e com o oxlint, com um comentário curto em PT-BR explicando a exceção. Não altere asserções, seletores, fluxo nem outros arquivos. Não rode comandos que alterem o repositório; o orquestrador roda o portão.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "código 0 e sem o aviso no-empty-pattern no passo lint" },
+    { "id": "C2", "esperado": "fixture continua usando desestruturação de objeto exigida pelo Playwright; teste E2E passa" },
+    { "id": "C3", "esperado": "somente e2e/bootstrap.spec.ts alterado, sem mudança de asserções ou seletores" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-11-30",
+    "referencia": "Mensagem do Lucas no chat VS Code: garantir delegação a subagentes Claude com modelos e esforços distintos e percorrer a cadeia completa, com poder de decisão delegado (ARQ-03)."
+  },
+  "cadeia": {
+    "implementacao": "usabilidade (Claude Sonnet 5.5, high), subagente nativo do painel",
+    "portao": "npm run portao na branch tarefa/T-002",
+    "revisao": "revisor-claude (Claude Opus 5.5, high), subagente nativo do painel",
+    "julgamento": "juiz-gemini (Gemini 4 Neon, high) via executar.mjs, contrato T-002-J",
+    "aprovacaoR3": "não exigida (R2)",
+    "integracao": "Lucas"
+  }
+}

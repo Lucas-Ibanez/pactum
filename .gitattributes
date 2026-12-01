@@ -9,3 +9,5 @@ public/branding/** -text
 .claude/skills/** -text
 .agents/skills/** -text
 orquestracao/preparacao-skills/** -text
+orquestracao/** -text
+processo/** -text

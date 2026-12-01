@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "ARQ-01/ARQ-02 aprovadas pelo Lucas em 30/11/2026; revisão em orquestracao/homologacoes/arquitetura-claude-gemini-20261201T010129Z/evidencias/revisao-baseline.json",
+  "origem": "ARQ-03 e pendências decididas por delegação do Lucas em 30/11/2026; revisão em orquestracao/homologacoes/agy-escrita-20261201T012700Z/estado/evidencias/revisao-baseline.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -139,8 +139,8 @@
     },
     ".gitattributes": {
       "tipo": "arquivo",
-      "bytes": 317,
-      "sha256": "41e1eee16b95624724e0984a2e880dc8ba4fe65faf17954653ec35c2b4c7fcea"
+      "bytes": 357,
+      "sha256": "69596a3e596541fea04ebd2a59890f15d36ad06b2a8f46e669d5d7cf68011225"
     },
     ".gitignore": {
       "tipo": "arquivo",
@@ -164,8 +164,8 @@
     },
     "AGENTS.md": {
       "tipo": "arquivo",
-      "bytes": 7418,
-      "sha256": "917377501f63dbbc1f3f358505a0c9fcac66daa1d6b406492bce0b1b368c7487"
+      "bytes": 9086,
+      "sha256": "bc165d4b16e0f4e4bb3de5a590df2f93a2081c8b4110c05a9652d282c34d4004"
     },
     "CLAUDE.md": {
       "tipo": "arquivo",
@@ -864,8 +864,8 @@
     },
     "docs/agentes-e-guardas.md": {
       "tipo": "arquivo",
-      "bytes": 7145,
-      "sha256": "9a4b743d500f700887ec08156b14c50a3b46af582dd01482b90f81c5940d292a"
+      "bytes": 8130,
+      "sha256": "864ee5de40307d55e34ca60284ab753332e81172b01a132bd21af154796c0567"
     },
     "docs/arquitetura-agentica-v3.md": {
       "tipo": "arquivo",
@@ -884,8 +884,8 @@
     },
     "docs/decisoes-integracao-setup.md": {
       "tipo": "arquivo",
-      "bytes": 4068,
-      "sha256": "4ba682e904fdd110a93c82d839d13fe4adcf0a4d1cd39838f6fe8fa4a2bcb8c8"
+      "bytes": 4588,
+      "sha256": "e51b3d4fa70c92d903e0e7e3ddf1687b2cf302eb5b273d12e332b87610ec915d"
     },
     "docs/desbloqueio-setup.md": {
       "tipo": "arquivo",
@@ -932,6 +932,21 @@
       "bytes": 1710,
       "sha256": "dce4c1d64fb935ea8efb9b5fab19ac0ef987fede0ca02953c437f36a7e7963d9"
     },
+    "ferramentas/agentes/agy_politica.mjs": {
+      "tipo": "arquivo",
+      "bytes": 5149,
+      "sha256": "2ed3f3aee6415b76bac939d4220bdddb20f90c1c473811e14d790711b8542ae4"
+    },
+    "ferramentas/agentes/agy_produto.mjs": {
+      "tipo": "arquivo",
+      "bytes": 14674,
+      "sha256": "8791f5197b6e5ffeb7d33aa3682a46c9603b4e62f8ea98d625254721d0fb5594"
+    },
+    "ferramentas/agentes/agy_produto_hook.mjs": {
+      "tipo": "arquivo",
+      "bytes": 1910,
+      "sha256": "fa98731255ec5238124f053c64731eb59d6c1de1a4f51c912afafde79aba6068"
+    },
     "ferramentas/agentes/agy_prova.mjs": {
       "tipo": "arquivo",
       "bytes": 3796,
@@ -946,6 +961,11 @@
       "tipo": "arquivo",
       "bytes": 2317,
       "sha256": "8fc630a7a23478f1116c4c1a49fe599b6881eb0b457a22b5fac1f7003e15067d"
+    },
+    "ferramentas/agentes/aplicar_candidato.mjs": {
+      "tipo": "arquivo",
+      "bytes": 2398,
+      "sha256": "91d9e835955ed5457c0b1cc91c7b4f3f05908f2cd293a007ec4875d1bccac14d"
     },
     "ferramentas/agentes/codex.mjs": {
       "tipo": "arquivo",
@@ -969,8 +989,8 @@
     },
     "ferramentas/agentes/executar.mjs": {
       "tipo": "arquivo",
-      "bytes": 3907,
-      "sha256": "6a5cf66aad42d480f66b67b0321c48adbc3dd784493ad966964f0dac61284213"
+      "bytes": 6805,
+      "sha256": "80eaeadae11680c9872195dd502e8211f53194f0cc06a818254e6b21dc2a8059"
     },
     "ferramentas/agentes/ferramentas_locais.mjs": {
       "tipo": "arquivo",
@@ -994,8 +1014,8 @@
     },
     "ferramentas/agentes/isolamento.mjs": {
       "tipo": "arquivo",
-      "bytes": 1176,
-      "sha256": "ba1a19013a3c2f2ac8e6c0874ab9e888bf3d0b89e7efea8e63feeea2e1e27d1c"
+      "bytes": 2724,
+      "sha256": "87a0fefb45f78959ba39d47f776548660f2180259c9cc45985e080e58b297d96"
     },
     "ferramentas/agentes/mxc.mjs": {
       "tipo": "arquivo",
@@ -1014,8 +1034,8 @@
     },
     "ferramentas/agentes/resultado.mjs": {
       "tipo": "arquivo",
-      "bytes": 1970,
-      "sha256": "00aa4c40bcb33c7694cd788799699e1d3cc0e3424ef95d3510deb036a498aadc"
+      "bytes": 2342,
+      "sha256": "0a3d7c633a582d7952ea25a1a937317e26b8cebd1809568e17154ebee21905ab"
     },
     "ferramentas/agentes/sincronizar_skills.mjs": {
       "tipo": "arquivo",
@@ -1044,8 +1064,8 @@
     },
     "ferramentas/guardas/entrada.mjs": {
       "tipo": "arquivo",
-      "bytes": 2377,
-      "sha256": "55e2876e4df064d3b97843aa63aaf6aef5e170ac4ffb2de285e8dfdcd039b27b"
+      "bytes": 3840,
+      "sha256": "151a515de1f7fb6b368b4769c72494e634953184abdf86aff4aade6b14eb1ce8"
     },
     "ferramentas/guardas/inicio.mjs": {
       "tipo": "arquivo",
@@ -1094,8 +1114,8 @@
     },
     "ferramentas/lib/processo_windows.ps1": {
       "tipo": "arquivo",
-      "bytes": 1611,
-      "sha256": "bbca3c523424d5b59e08b7ba7c3a6471c952a6c8dc742286a51e78a7a859ffa6"
+      "bytes": 1880,
+      "sha256": "656d7a6370894c6960625e28abd4b6ff40a05c615d995060d63d2b254611e221"
     },
     "ferramentas/lib/processos.mjs": {
       "tipo": "arquivo",
@@ -1126,6 +1146,11 @@
       "tipo": "arquivo",
       "bytes": 7106,
       "sha256": "a5b07883d270a120a7565f27f067afc27b52bafe8860e8eb410d28c99eaaf775"
+    },
+    "ferramentas/setup/homologar_agy_escrita.mjs": {
+      "tipo": "arquivo",
+      "bytes": 10785,
+      "sha256": "55b6c065b027993a77684a2a739a95b77221241a6868520df6cc8aeb0ec794ae"
     },
     "ferramentas/setup/homologar_codex_mxc.mjs": {
       "tipo": "arquivo",
@@ -1194,8 +1219,8 @@
     },
     "orquestracao/estado-setup.json": {
       "tipo": "arquivo",
-      "bytes": 6327,
-      "sha256": "d5ebe3727d9f7efb54053bcc8c03c20d2982d44c8a41ace8b5acec664c2a8a5a"
+      "bytes": 8288,
+      "sha256": "8399e037d15868a8a13e5f3278c93bfb5bc8aa91c9198320af582b0952ba29e0"
     },
     "orquestracao/insumos.json": {
       "tipo": "arquivo",

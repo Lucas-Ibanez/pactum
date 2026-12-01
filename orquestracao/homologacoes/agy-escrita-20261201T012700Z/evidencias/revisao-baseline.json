@@ -1,0 +1,170 @@
+{
+  "origem": "setup",
+  "autorizacao": "Lucas no chat VS Code: execução integral do Gemini, cadeia completa e fechamento das pendências (ARQ-03)",
+  "antes": "00cd0c9885310f972f7745a8463814cc55c2bb7f56c3d14e891f8bc0e7f90bf1",
+  "alteracoes": [
+    {
+      "path": ".gitattributes",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 317,
+        "sha256": "41e1eee16b95624724e0984a2e880dc8ba4fe65faf17954653ec35c2b4c7fcea"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 357,
+        "sha256": "69596a3e596541fea04ebd2a59890f15d36ad06b2a8f46e669d5d7cf68011225"
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 7418,
+        "sha256": "917377501f63dbbc1f3f358505a0c9fcac66daa1d6b406492bce0b1b368c7487"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 9086,
+        "sha256": "bc165d4b16e0f4e4bb3de5a590df2f93a2081c8b4110c05a9652d282c34d4004"
+      }
+    },
+    {
+      "path": "docs/agentes-e-guardas.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 7145,
+        "sha256": "9a4b743d500f700887ec08156b14c50a3b46af582dd01482b90f81c5940d292a"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8130,
+        "sha256": "864ee5de40307d55e34ca60284ab753332e81172b01a132bd21af154796c0567"
+      }
+    },
+    {
+      "path": "docs/decisoes-integracao-setup.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4068,
+        "sha256": "4ba682e904fdd110a93c82d839d13fe4adcf0a4d1cd39838f6fe8fa4a2bcb8c8"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4588,
+        "sha256": "e51b3d4fa70c92d903e0e7e3ddf1687b2cf302eb5b273d12e332b87610ec915d"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/agy_politica.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5149,
+        "sha256": "2ed3f3aee6415b76bac939d4220bdddb20f90c1c473811e14d790711b8542ae4"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/agy_produto.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 13685,
+        "sha256": "1ddff772a294aa8515f43236e61008748be8798b14cb352e8f43692f7bf5ee36"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/agy_produto_hook.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1910,
+        "sha256": "fa98731255ec5238124f053c64731eb59d6c1de1a4f51c912afafde79aba6068"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/aplicar_candidato.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2398,
+        "sha256": "91d9e835955ed5457c0b1cc91c7b4f3f05908f2cd293a007ec4875d1bccac14d"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/executar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3907,
+        "sha256": "6a5cf66aad42d480f66b67b0321c48adbc3dd784493ad966964f0dac61284213"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 6805,
+        "sha256": "80eaeadae11680c9872195dd502e8211f53194f0cc06a818254e6b21dc2a8059"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/isolamento.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1176,
+        "sha256": "ba1a19013a3c2f2ac8e6c0874ab9e888bf3d0b89e7efea8e63feeea2e1e27d1c"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2724,
+        "sha256": "87a0fefb45f78959ba39d47f776548660f2180259c9cc45985e080e58b297d96"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/resultado.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1970,
+        "sha256": "00aa4c40bcb33c7694cd788799699e1d3cc0e3424ef95d3510deb036a498aadc"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2342,
+        "sha256": "0a3d7c633a582d7952ea25a1a937317e26b8cebd1809568e17154ebee21905ab"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/entrada.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2377,
+        "sha256": "55e2876e4df064d3b97843aa63aaf6aef5e170ac4ffb2de285e8dfdcd039b27b"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3840,
+        "sha256": "151a515de1f7fb6b368b4769c72494e634953184abdf86aff4aade6b14eb1ce8"
+      }
+    },
+    {
+      "path": "ferramentas/lib/processo_windows.ps1",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1611,
+        "sha256": "bbca3c523424d5b59e08b7ba7c3a6471c952a6c8dc742286a51e78a7a859ffa6"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1880,
+        "sha256": "656d7a6370894c6960625e28abd4b6ff40a05c615d995060d63d2b254611e221"
+      }
+    },
+    {
+      "path": "ferramentas/setup/homologar_agy_escrita.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 10785,
+        "sha256": "55b6c065b027993a77684a2a739a95b77221241a6868520df6cc8aeb0ec794ae"
+      }
+    }
+  ],
+  "depois": "fa47dac0a986927684b6af262a0e24a2fcb0fb7e54cbdcf06a7c557ca52acfa8"
+}

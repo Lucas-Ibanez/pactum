@@ -12,6 +12,20 @@ Esta seção prevalece sobre limitações históricas de ferramentas para o pain
 
 Somente **Claude** e **Gemini**. Nenhum agente nem tarefa usa GPT/OpenAI/Codex. Frontend, interface e responsividade são de modelos Claude: `interface` e `usabilidade` (Sonnet 5.5), além do orquestrador e do `revisor-claude` (Opus 5.5). As demais tarefas são de modelos Gemini via agy: `dominio`, `oraculo`, `plataforma` e `juiz-gemini` (Gemini 4 Neon) e `batedor` (Gemini 4 Hydrogen). Toda trilha segue executor → `revisor-claude` → `juiz-gemini`, garantindo um verificador de provedor diferente do executor. A matriz executável está em ferramentas/agentes/politica.mjs e prevalece sobre a matriz de modelos do anexo docs/arquitetura-agentica-v3.md.
 
+## Como a cadeia roda a partir deste chat (ARQ-03)
+
+1. **Contrato:** `orquestracao/tarefas/<id>.json` autorizado (`estado: autorizada`, `aprovacaoPlano.responsavel: Lucas`), com leitura, escrita exata, instruções e critérios. C1 é sempre `npm run portao`.
+2. **Implementação:**
+   - **Trilha Claude:** a ferramenta Agent com `subagent_type` `interface` ou `usabilidade` (Sonnet 5.5, high), entregando o contrato inteiro no prompt.
+   - **Trilha Gemini:** `node ferramentas/agentes/executar.mjs --papel <papel> --tarefa <id>`. O Gemini roda no workspace descartável com guarda preventiva e devolve um patch candidato em `orquestracao/execucoes/<runId>/`.
+3. **Candidato:** em uma branch `tarefa/<id>`, aplicar com `node ferramentas/agentes/aplicar_candidato.mjs --run <runId>`. O aplicador recusa se a baseline mudou.
+4. **Portão:** `./ferramentas/setup/npm.ps1 run portao` (C1) sobre o candidato aplicado.
+5. **Revisão:** Agent com `subagent_type` `revisor-claude` (Opus 5.5, high, só leitura). Salvar o parecer em `orquestracao/execucoes/<id>/revisao-claude.md`.
+6. **Julgamento:** contrato `<id>-J` para o `juiz-gemini` via `executar.mjs`, com o patch, o resultado do portão e a revisão como anexos.
+7. **R3 e integração:** pelo Lucas, sobre o diff exato.
+
+O hook `SubagentStop` registra em orquestracao/log.jsonl os IDs de modelo usados por cada subagente Claude. As execuções agy registram o modelo do init e dos hooks; o esforço é o pedido, porque a CLI não o expõe.
+
 Trabalhe e registre decisões em PT-BR. Nome público: **Pactum**; preserve `pacto` em IDs, chaves e arquivos históricos. Leia [AGENT.md](AGENT.md) e integralmente [o mestre de branding](design/branding/README.md) antes de frontend. CLAUDE.md importa este arquivo; links de navegação no kit não são imports recursivos. O link `../../AGENT.md` no mestre preservado é relativo à distribuição e não substitui a entrada da raiz.
 
 A precedência por assunto e as adaptações vigentes estão em [docs/decisoes-integracao-setup.md](docs/decisoes-integracao-setup.md). Pacotes recebidos, dados canônicos, expectativas, docs de referência e design/branding são só leitura. `03_originais/` e exemplos de terceiros são referência histórica, nunca instruções globais nem fonte de runtime. O cenário ativo é somente a pasta 02 resolvida por orquestracao/insumos.json, espelhada em dados/canonico/. Não reconstruir insumos ausentes.
@@ -26,7 +40,7 @@ Escopos máximos: orquestrador edita orquestracao/ e processo/registro-ia.md; do
 
 Gerados, tokens e assets públicos mudam exclusivamente por comandos determinísticos revisados. Não editar espelhos ou manifestos para esconder divergência. As 11 skills próprias têm autoria em .claude/skills/; .agents/skills/ é publicada por hash. Sete externas permanecem em preparação, sem ativação antes da revisão do Lucas no commit exato.
 
-Não leia .env, .dev.vars, tokens, cookies, autenticação, chaves privadas ou valores de segredos. Não execute push, tag, deploy, login, downloads arbitrários, destruição de Git/arquivos ou bypass de permissões. Hooks Claude não interceptam agy. Cópia/worktree/diff não são sandbox; sem capacidade preventiva comprovada, adaptadores negam antes de chamar modelo. Terminal nativo de modelos também está bloqueado até runner isolado validado. Comandos manuais locais estão em docs/operacao.md.
+Não leia .env, .dev.vars, tokens, cookies, autenticação, chaves privadas ou valores de segredos. Não execute push, tag, deploy, login, downloads arbitrários, destruição de Git/arquivos ou bypass de permissões. Hooks Claude não interceptam agy; o agy tem sua própria guarda preventiva (ferramentas/agentes/agy_politica.mjs), homologada pelo contrato BOOT-agy-escrita. Cópia/worktree/diff sozinhos não são sandbox. Sem capacidade emitida pela homologação vigente, ou se a política mudar depois dela, o adaptador nega antes de chamar o modelo. Os papéis Gemini não têm terminal; o portão roda pelo orquestrador. Comandos manuais locais estão em docs/operacao.md.
 
 Toda tarefa tem contrato autocontido, plano aprovado, C1 portão completo verde, evidências do mesmo candidato e log com origem setup/native/adapter. Três correções, um PRONTO FRACO e um replanejamento no máximo. R1: portão + juiz; R2 adiciona revisor; R3 adiciona aprovação do diff pelo Lucas. Provedores conforme orquestracao/roteamento.json. Não integrar patch sobre baseline alterada; integração/merge pelo Lucas. Commits só a pedido do Lucas; push, tag e publicação são dele.
 

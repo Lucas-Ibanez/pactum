@@ -1,0 +1,49 @@
+{
+  "id": "T-001",
+  "papel": "dominio",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": ["src/dominio/tipos.ts"],
+  "leitura": [
+    "src/dominio/tipos.ts",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/mapeamento-dados.md",
+    "dados/canonico/README.md",
+    "dados/canonico/cenario.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/guia_de_dados.md",
+    "dados/canonico/acoes_e_evidencias.md",
+    "dados/canonico/dados/",
+    "orquestracao/tarefas/T-001.md"
+  ],
+  "comandos": [],
+  "artefatos": ["src/dominio/tipos.ts"],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Confira src/dominio/tipos.ts contra os dados reais do cenário (cenario.json, eventos.json, documentos_manifesto.json, guia_de_dados.md, acoes_e_evidencias.md e os CSV/JSON em dados/canonico/dados/) e contra docs/stack-v2.md §6 (6.1 tipos centrais, 6.2 quatro dimensões de tempo, 6.3 visibilidade), §7 (7.1 água, 7.2 financeiro, 7.3 prazos, 7.4 eixos separados) e §13, e docs/roteiro-v2.md (§5–6, §9 e §20.1). Amplie somente os contratos de tipo necessários aos próximos testes do oráculo independente: as dimensões de tempo (instante do evento, conhecimento, disponibilidade e competência, sem relógio real), dinheiro em centavos inteiros, volume em m³ inteiros, ausência explícita diferente de zero (tipos que distinguem valor ausente de zero), estados e eixos separados e os marcos E13, E13B e E14 quando constarem das fontes. Regras: (1) só declarações de tipo TypeScript exportadas (type/interface); nenhuma função, constante, fórmula, import de dados ou de React; (2) não renomeie, remova nem altere campos dos tipos existentes (Instante, DiaCivil, Centavos, M3, Evento, Documento, Leitura, Lancamento, Pacote), pois são usados por src/gerado/pacote.ts e ferramentas/compilar_dados.ts; acrescente tipos novos; (3) cada tipo novo leva um comentário curto citando a fonte (arquivo e seção ou campo); (4) não use estados esperados como molde de snapshot nem invente campos ausentes das fontes; se algo não existir nas fontes, registre como risco na resposta em vez de criar o tipo; (5) preserve a ordem e os nomes das chaves reais (ids pacto preservados).",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "código 0 no candidato com o patch aplicado" },
+    { "id": "C2", "esperado": "contratos citam campos reais e unidades (centavos inteiros, m³ inteiros, ausência distinta de zero) sem fórmulas" },
+    { "id": "C3", "esperado": "src/dominio/tipos.ts contém somente declarações de tipo; sem React, sem runtime, sem import de dados" },
+    { "id": "C4", "esperado": "cada distinção temporal, financeira, de prazo e de eixo necessária ao oráculo tem fonte identificada em comentário" },
+    { "id": "C5", "esperado": "somente src/dominio/tipos.ts alterado; tipos existentes intactos; baseline verificada" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-11-30",
+    "referencia": "Mensagem do Lucas no chat VS Code: percorrer a cadeia completa (implementação, revisão e julgamento) com poder de decisão delegado; plano diário aprovado por delegação (ARQ-03)."
+  },
+  "cadeia": {
+    "implementacao": "dominio (Gemini 4 Neon, high) via executar.mjs",
+    "portao": "npm run portao na branch tarefa/T-001 com o patch aplicado",
+    "revisao": "revisor-claude (Claude Opus 5.5, high), subagente nativo do painel",
+    "julgamento": "juiz-gemini (Gemini 4 Neon, high) via executar.mjs, contrato T-001-J",
+    "aprovacaoR3": "Lucas, sobre o diff exato",
+    "integracao": "Lucas"
+  }
+}

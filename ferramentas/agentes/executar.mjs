@@ -1,12 +1,32 @@
+// Entrada única dos papéis Gemini (ARQ-01/ARQ-03). O orquestrador no painel chama:
+//   node ferramentas/agentes/executar.mjs --papel <papel> --tarefa <id> [--dry-run]
+// A execução real exige contrato autorizado pelo Lucas, CLI agy íntegra, capacidade emitida
+// pela homologação e modelo homologado. Sem isso, registra bloqueio e não chama modelo.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { raiz, seguro, json, serializar, gravar, entrada } from '../lib/arquivos.mjs';
 import { validarPerfil, validarContrato } from './politica.mjs';
 import { baseline } from './integridade.mjs';
-import { capacidadeIsolamento, exigirIsolamento } from './isolamento.mjs';
-import { argumentosAgy } from './agy.mjs';
+import { capacidadeIsolamento } from './isolamento.mjs';
 import { rodar } from '../lib/processos.mjs';
 import { binarioLocal } from './ferramentas_locais.mjs';
+import { prepararExecucaoAgy, rodarAgy, publicarResultado } from './agy_produto.mjs';
+
+export const tipoPorPapel=Object.freeze({dominio:'implementacao',oraculo:'implementacao',plataforma:'implementacao','juiz-gemini':'veredito',batedor:'relatorio'});
+export const limitesPorTipo=Object.freeze({implementacao:{maxInvocacoes:80,timeoutMs:30*60_000},veredito:{maxInvocacoes:50,timeoutMs:20*60_000},relatorio:{maxInvocacoes:30,timeoutMs:10*60_000}});
+export function aprovacaoValida(c){return c.estado==='autorizada'&&c.aprovacaoPlano?.responsavel==='Lucas'&&typeof c.aprovacaoPlano?.referencia==='string'&&c.aprovacaoPlano.referencia.trim().length>0;}
+
+export function montarPrompt(c,perfil,papel){
+  const tipo=tipoPorPapel[papel];
+  const criterios=c.criterios.map(k=>`- ${k.id}: ${k.esperado??k.descricao??''}${k.comando?` (o orquestrador verifica com \`${k.comando}\`)`:''}`).join('\n');
+  return [`Contrato ${c.id} — papel ${papel} (${perfil.modeloPrincipal.nome}, esforço ${perfil.esforco}), risco ${c.risco}.`,
+    `## Instruções\n${c.instrucoes}`,
+    `## Leitura disponível neste workspace\n${c.leitura.map(l=>'- '+l).join('\n')}`,
+    c.anexos?.length?`## Anexos de evidência (somente leitura)\n${c.anexos.map(a=>'- .pactum/anexos/'+a).join('\n')}`:'',
+    `## Escrita\n${c.escrita.length?c.escrita.map(e=>'- '+e).join('\n'):'Nenhuma. Papel somente leitura.'}`,
+    `## Critérios\n${criterios}`,
+    `## Regras\n- Não há terminal: o orquestrador roda o portão depois. Não tente comandos, rede, MCP ou subagentes.\n- Use as skills em .agents/skills/ do seu papel quando forem úteis.\n- Negativas da guarda são finais; não contorne.\n- Termine respondendo somente com o JSON do esquema exigido (${tipo}).`].filter(Boolean).join('\n\n');
+}
 
 export async function executar({papel,tarefa,dryRun=false},base=raiz){
   if(!/^[a-z][a-z-]+$/.test(papel??'')||!/^(?:T|BOOT)-[A-Za-z0-9-]+$/.test(tarefa??''))throw new Error('Papel/tarefa inválidos');
@@ -14,34 +34,42 @@ export async function executar({papel,tarefa,dryRun=false},base=raiz){
   if(perfil.executor!=='agy')throw new Error('Executor externo não permitido: somente Gemini via agy (decisão ARQ-01)');
   const contrato=validarContrato(json(seguro(base,`orquestracao/tarefas/${tarefa}.json`)),perfil);
   if(contrato.id!==tarefa)throw new Error('ID do contrato diverge do solicitado');
-  const disponibilidade=await rodar(binarioLocal(perfil.executor),['--version'],{cwd:base,timeout:10000});
-  const isolamento=capacidadeIsolamento();
+  const disponibilidade=await rodar(binarioLocal(perfil.executor),['--version'],{cwd:base,timeout:15000});
+  const isolamento=capacidadeIsolamento(base);
   const registroSkills=json(seguro(base,'orquestracao/skills.json'));
   const pendentes=perfil.skills.filter(s=>!registroSkills.proprias.includes(s)&&!registroSkills.externasAtivas.includes(s));
   for(const s of perfil.skills.filter(s=>!pendentes.includes(s)))if(!fs.existsSync(seguro(base,`.agents/skills/${s}/SKILL.md`)))throw new Error(`Skill aprovada ausente: ${s}`);
-  const args=argumentosAgy(perfil,'Leia o contrato fornecido; devolva relatório por critério.');
-  const relatorio={runId:`${tarefa}-${crypto.randomUUID()}`,origem:'adapter',papel,tarefa,modo:dryRun?'dry-run':'real',status:'validado_offline',modeloPedido:perfil.modeloPrincipal.idCli,modeloObservado:'nao_comprovado',esforcoPedido:perfil.esforco,esforcoObservado:'nao_comprovado',cli:{disponivel:disponibilidade.codigo===0,versao:disponibilidade.stdout.trim(),erro:disponibilidade.erro},skillsPendentes:pendentes,prontoParaModelo:false,contratoAutorizado:contrato.estado==='autorizada'&&contrato.aprovacaoPlano?.responsavel==='Lucas'&&Boolean(contrato.aprovacaoPlano?.referencia),isolamento,args};
+  const modelo=perfil.modeloPrincipal.idCli;
+  const relatorio={runId:`${tarefa}-${crypto.randomUUID()}`,origem:'adapter',papel,tarefa,modo:dryRun?'dry-run':'real',status:'validado_offline',modeloPedido:modelo,esforcoPedido:perfil.esforco,cli:{disponivel:disponibilidade.codigo===0,versao:disponibilidade.stdout.trim(),erro:disponibilidade.erro},skillsPendentes:pendentes,isolamento:{disponivel:isolamento.disponivel,codigo:isolamento.codigo,modelos:isolamento.modelos??[]},contratoAutorizado:aprovacaoValida(contrato),tipoSaida:tipoPorPapel[papel]};
   if(dryRun)return relatorio;
   const snap=await baseline(base);
   relatorio.candidato=snap.hash;
-  relatorio.baseline={hash:snap.hash,git:snap.git};
   const bloqueios=[];
   if(!relatorio.contratoAutorizado)bloqueios.push('Contrato/plano sem autorização registrada do Lucas');
-  if(!relatorio.cli.disponivel)bloqueios.push('CLI indisponível');
+  if(!relatorio.cli.disponivel)bloqueios.push('CLI agy indisponível');
   if(pendentes.length)bloqueios.push(`Skills sem revisão: ${pendentes.join(', ')}`);
-  if(!isolamento.disponivel)bloqueios.push(isolamento.codigo);
-  // Nenhum backend está configurado neste SO. Não existe flag para ignorar a barreira.
-  try{exigirIsolamento();}catch(e){bloqueios.push(e.message);}
-  relatorio.status='bloqueado';relatorio.bloqueios=[...new Set(bloqueios)];
-  gravar(seguro(base,`orquestracao/execucoes/${relatorio.runId}.json`),serializar(relatorio));
-  fs.appendFileSync(seguro(base,'orquestracao/log.jsonl'),JSON.stringify({origem:'adapter',runId:relatorio.runId,papel,tarefa,status:'bloqueado',candidato:snap.hash})+'\n');
-  return relatorio;
+  if(!isolamento.disponivel)bloqueios.push(`${isolamento.codigo}: ${isolamento.motivo}`);
+  else if(!isolamento.modelos.includes(modelo))bloqueios.push(`MODELO_NAO_HOMOLOGADO: ${modelo}`);
+  if(typeof contrato.instrucoes!=='string'||!contrato.instrucoes.trim())bloqueios.push('Contrato sem instruções para o executor');
+  if(!tipoPorPapel[papel])bloqueios.push('Papel sem tipo de saída definido');
+  // Independência do oráculo: nunca recebe patches/resultados de implementação como anexo.
+  if(papel==='oraculo'&&(contrato.anexos??[]).some(a=>a.startsWith('orquestracao/execucoes/')))bloqueios.push('Oráculo não recebe evidências de implementação');
+  if(bloqueios.length){
+    relatorio.status='bloqueado';relatorio.bloqueios=bloqueios;
+    gravar(seguro(base,`orquestracao/execucoes/${relatorio.runId}.json`),serializar(relatorio));
+    fs.appendFileSync(seguro(base,'orquestracao/log.jsonl'),JSON.stringify({origem:'adapter',runId:relatorio.runId,papel,tarefa,status:'bloqueado',candidato:snap.hash})+'\n');
+    return relatorio;
+  }
+  const tipo=tipoPorPapel[papel],lim=limitesPorTipo[tipo];
+  const prep=prepararExecucaoAgy({base,runId:relatorio.runId,papel,perfil,contrato,modelo,esforco:perfil.esforco,tipoSaida:tipo,maxInvocacoes:lim.maxInvocacoes});
+  const exec=await rodarAgy(prep,montarPrompt(contrato,perfil,papel),{timeoutMs:lim.timeoutMs,tipoSaida:tipo,exigirAlteracao:contrato.escrita.length>0});
+  return publicarResultado(prep,exec,{contrato:contrato.id,risco:contrato.risco,candidatoBase:snap.hash,capacidade:isolamento.codigo,cliVersao:relatorio.cli.versao});
 }
 if(entrada(import.meta.url)){
   try{
     const args=process.argv.slice(2),aceitos=new Set(['--papel','--tarefa','--dry-run']);
     for(let i=0;i<args.length;i++){if(!aceitos.has(args[i]))throw new Error(`Argumento não permitido: ${args[i]}`);if(args[i]!=='--dry-run')i++;}
     const r=await executar({papel:args[args.indexOf('--papel')+1],tarefa:args[args.indexOf('--tarefa')+1],dryRun:args.includes('--dry-run')});
-    console.log(serializar(r));if(r.status==='bloqueado')process.exitCode=2;
+    console.log(serializar(r));if(['bloqueado','rejeitado'].includes(r.status))process.exitCode=2;
   }catch(e){console.error(JSON.stringify({status:'rejeitado',erro:e.message}));process.exitCode=2;}
 }

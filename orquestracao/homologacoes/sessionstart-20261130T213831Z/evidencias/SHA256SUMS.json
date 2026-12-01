@@ -39,7 +39,7 @@
     "evidencias/candidato.patch": "d4b37d3db0ed3bfac52f3803256c6882953f754298cf6747d7f4ae2621021b9b",
     "evidencias/coleta-preliminar-sem-inferencia-antes-persistencia.json": "63410c76c07584b1672fc4af9b230ad08827647635e650b7c6db21fda336e40e",
     "evidencias/coleta-preliminar-sem-inferencia.json": "86fcfdb7b733d60d2a216bec7b0ce7e453d2d0f45787ece08e41bd61c937f167",
-    "evidencias/controle-aplicativo-diagnostico.json": "474f0e8fbf04c3720809216a1887b457ddd2cbde70837677aa9796629c9bd8fd",
+    "evidencias/controle-aplicativo-diagnostico.json": "14e79da43e487ac7876807744a0d1da0d65997801f0f9c9728b66581f769f26d",
     "evidencias/git-final.json": "fc988bc07eabd2f0e57e76c5ee224e64bd3a12f742a5f864d5975139dbd063b6",
     "evidencias/guardas-dirigidas.log": "3b4078a742c51be9cd5d8db9e6b4620f23f9f243cc182523d3f8b7f54ea4551d",
     "evidencias/inventario-candidato-intermediario.json": "b5f1f5404b02f04d1cc84636676b69a4b89056924e6a7368b70a5385fc025a84",
@@ -75,5 +75,15 @@
     "revisao-skills-licencas.json": "5404e26198c02875fc791ad69f748d350ed13e7d274617ec19ecd3f0a16eeada",
     "revisao-skills-licencas.md": "813550461a5e03d99e3324eef95e5b3976e85e7143bd6ae0fb17969220bcbbe0",
     "ROTEIRO-21H.md": "8edab838f4acbbd93d30822de232ae75bf6bd1dd51cb3f1794e1e9060631f175"
-  }
+  },
+  "sanitizacoes": [
+    {
+      "arquivo": "evidencias/controle-aplicativo-diagnostico.json",
+      "data": "2026-11-30",
+      "motivo": "remoção de caminho pessoal (perfil do Windows) exigida por AGENTS.md; somente o trecho do caminho virou <perfil>",
+      "sha256Anterior": "474f0e8fbf04c3720809216a1887b457ddd2cbde70837677aa9796629c9bd8fd",
+      "sha256Atual": "14e79da43e487ac7876807744a0d1da0d65997801f0f9c9728b66581f769f26d",
+      "decisao": "ARQ-03"
+    }
+  ]
 }

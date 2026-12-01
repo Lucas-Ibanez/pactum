@@ -2,10 +2,28 @@
 // de permissões; isso não comprova identidade, não é sandbox e não aprova tools.
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { raiz } from '../lib/arquivos.mjs';
 
 const eventos={inicio:['SessionStart'],pre:['UserPromptSubmit','PreToolUse'],mudanca:['PreModelSwitch','PostModelSwitch','SessionEnd'],registrar:['SubagentStop'],status:[]};
+// Delegação Claude no painel: registra papel e IDs de modelo efetivamente usados pelo subagente,
+// lidos só do campo "model" da transcrição do próprio subagente (sem conteúdo, prompt ou env).
+function registrarSubagente(p){
+  try{
+    const modelos=new Set();
+    const t=p.agent_transcript_path;
+    const permitida=typeof t==='string'&&t.endsWith('.jsonl')&&!path.relative(path.join(os.homedir(),'.claude','projects'),path.resolve(t)).startsWith('..');
+    if(permitida&&fs.existsSync(t)&&fs.statSync(t).size<50_000_000){
+      for(const linha of fs.readFileSync(t,'utf8').split('\n')){
+        if(!linha.includes('"model"'))continue;
+        try{const m=JSON.parse(linha)?.message?.model;if(typeof m==='string'&&/^[a-z0-9.-]{3,80}$/i.test(m)&&m!=='<synthetic>')modelos.add(m);}catch{}
+      }
+    }
+    const papel=typeof p.agent_type==='string'?p.agent_type.slice(0,60):null;
+    fs.appendFileSync(path.join(raiz,'orquestracao','log.jsonl'),JSON.stringify({origem:'native',canal:'vscode',evento:'SubagentStop',instante:new Date().toISOString(),papel,agentId:typeof p.agent_id==='string'?p.agent_id.slice(0,80):null,modelosObservados:[...modelos],transcricaoLida:permitida})+'\n');
+  }catch{/* registro é evidência, não guarda */}
+}
 try{
   const alvo=process.argv[2];
   if(!Object.hasOwn(eventos,alvo))throw new Error('Entrada de hook inválida');
@@ -23,7 +41,10 @@ try{
     console.log('Pactum: acesso ao projeto | permissões nativas do Claude Code');
   }else{
     if(!eventos[alvo].includes(p.hook_event_name))throw new Error('Evento de hook inválido');
-    if(alvo==='inicio')console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:'Lucas autorizou acesso operacional completo ao projeto pelo painel VSCode: ler, editar, executar comandos e usar ferramentas pelo fluxo nativo de permissões do Claude Code. O modo anterior de consulta e seus limites de papel/telemetria não se aplicam ao painel. Leia AGENTS.md e siga a tarefa atual do Lucas. Acesso a ferramentas não inicia tarefa de MVP por si só. Preserve evidências, segredos e decisões de stack/marca/dados; ações externas ou destrutivas seguem a autorização aplicável. Não há comprovação adicional de modelo ou isolamento por este hook.'}}));
-    else console.log('{}'); // Sem allow/deny/ask: o host decide pelas permissões nativas.
+    if(alvo==='inicio')console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:'Lucas autorizou acesso operacional completo ao projeto pelo painel VSCode: ler, editar, executar comandos e usar ferramentas pelo fluxo nativo de permissões do Claude Code. Este chat é o orquestrador do MVP (ARQ-02): delegue trilhas Claude aos subagentes nativos interface, usabilidade e revisor-claude, e trilhas Gemini por node ferramentas/agentes/executar.mjs (ARQ-01/ARQ-03). Leia AGENTS.md e docs/agentes-e-guardas.md e siga a tarefa atual do Lucas. Acesso a ferramentas não inicia tarefa de MVP por si só. Preserve evidências, segredos e decisões de stack/marca/dados; ações externas ou destrutivas seguem a autorização aplicável.'}}));
+    else{
+      if(alvo==='registrar')registrarSubagente(p); // melhor esforço: registro nunca bloqueia o host
+      console.log('{}'); // Sem allow/deny/ask: o host decide pelas permissões nativas.
+    }
   }
 }catch(e){console.error(`PACTUM: entrada inválida: ${e.message}`);process.exitCode=2;}

@@ -21,3 +21,7 @@ Lucas solicitou definir cotas/janelas e aprovar o plano futuro. A sequência foi
 ## Atualização de 30/11/2026 — setup aprovado e nova arquitetura
 
 Lucas aprovou o setup (revisão independente e R3; SETUP-R3) e decidiu ARQ-01 (somente Claude e Gemini) e ARQ-02 (MVP conduzido pelo chat do Claude Code no VS Code). A sequência continua a mesma: T-001 (contratos/tipos) → oráculo independente em vermelho → implementação → portão → revisão Claude → julgamento Gemini → R3 → integração pelo Lucas. T-001, oráculo, domínio e plataforma são trilhas Gemini e dependem de homologar a execução de escrita do agy pelo adaptador. Interface e usabilidade são trilhas Claude e podem rodar por subagentes nativos do painel assim que houver contrato autorizado. O plano diário de produto ainda precisa da aprovação do Lucas.
+
+## Atualização ARQ-03 — Gemini integral e cadeia completa
+
+Execução Gemini homologada (BOOT-agy-escrita). Primeiras cadeias: T-001 (dominio Gemini → portão → revisor-claude → juiz-gemini → R3 do Lucas) e T-002 (usabilidade Claude Sonnet → portão → revisor-claude → juiz-gemini). Cada uma roda em branch `tarefa/<id>`; a integração em main é do Lucas. Próximo passo de produto depois do R3 do T-001: oráculo independente em vermelho documentado.

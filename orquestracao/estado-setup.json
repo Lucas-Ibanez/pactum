@@ -5,14 +5,14 @@
   "integracoesOnline": {
     "claude": "smoke_interativo_pendente",
     "codex": "descontinuado_ARQ-01_sem_uso_de_GPT",
-    "agy": "BOOT_leitura_autenticado_comprovado_Hydrogen_reteste_1_consumido"
+    "agy": "escrita_isolada_homologada_BOOT-agy-escrita_tentativa_2_neon_e_hydrogen"
   },
   "isolamento": {
     "processosLinux": "18_provas_WSL_mais_recusa_preventiva_de_aliases",
     "processosWindows": "MXC_somente_leitura_17_provas_incluindo_3_preflights",
     "agyBootLeitura": "negacao_nativa_MCP_WSL_sete_provas_e_canario_conferidos_na_mesma_sessao",
     "contexto": "hardlinks_junctions_streams_NTFS_recusados_copia_so_stream_principal",
-    "transporteCodexAgyWindows": "agy_BOOT_leitura_comprovado_demais_escopos_nao_homologados_para_produto",
+    "transporteCodexAgyWindows": "agy_produto_homologado_ARQ-03_workspace_descartavel_hooks_preventivos",
     "credenciaisMontadas": false
   },
   "autenticacaoCli": {
@@ -26,7 +26,7 @@
   "aceitacaoProduto": "nao_implementada",
   "terminalModeloHabilitado": false,
   "sessoesAutorizadas": {},
-  "planoDiarioAprovado": false,
+  "planoDiarioAprovado": true,
   "revisaoIndependenteSetup": "executada_pelo_Lucas",
   "aprovacaoR3Lucas": "aprovada",
   "publicacao": "inativa",
@@ -69,7 +69,7 @@
     "estado": "aprovado_por_delegacao_com_portoes_precedentes",
     "referencia": "orquestracao/homologacoes/sessionstart-20261130T213831Z/plano-futuro.json",
     "cotas": "orquestracao/homologacoes/sessionstart-20261130T213831Z/cotas-janelas.json",
-    "execucaoProdutoAutorizada": false
+    "execucaoProdutoAutorizada": "somente_tarefas_com_contrato_autorizado"
   },
   "sessionStart": {
     "estado": "corrigida_localmente_homologacao_interativa_pendente",
@@ -100,8 +100,9 @@
     "evidencias": "orquestracao/homologacoes/vscode-integral-20261201T003120Z/relatorio.md",
     "papelDaSessao": "orquestrador (sessão principal do Lucas no painel)",
     "delegacaoClaude": "subagentes nativos interface, usabilidade e revisor-claude",
-    "delegacaoGemini": "adaptador agy (ferramentas/agentes/executar.mjs); execução real bloqueada até homologar isolamento de escrita",
-    "portaoNoPainel": "pipeline remove CLAUDE_CODE_ENTRYPOINT antes das etapas"
+    "delegacaoGemini": "executar.mjs com capacidade homologada (ARQ-03); patch candidato aplicado em branch de tarefa",
+    "portaoNoPainel": "pipeline remove CLAUDE_CODE_ENTRYPOINT antes das etapas",
+    "registroSubagentes": "SubagentStop grava papel e modelos observados em orquestracao/log.jsonl"
   },
   "aprovacaoSetup": {
     "responsavel": "Lucas",
@@ -138,6 +139,43 @@
     ],
     "regra": "frontend, interface e responsividade com Claude; demais tarefas com Gemini",
     "trilhas": "executor → revisor-claude → juiz-gemini",
-    "fonte": "orquestracao/roteamento.json e ferramentas/agentes/politica.mjs"
+    "fonte": "orquestracao/roteamento.json e ferramentas/agentes/politica.mjs",
+    "execucaoGemini": {
+      "decisao": "ARQ-03",
+      "entrada": "node ferramentas/agentes/executar.mjs --papel <papel> --tarefa <id>",
+      "capacidade": "orquestracao/execucoes/BOOT-agy-escrita-resultado.json",
+      "modelosHomologados": [
+        "gemini-4-neon-high",
+        "gemini-4-hydrogen-low"
+      ],
+      "vinculo": "hashes de agy_politica.mjs, agy_produto_hook.mjs, agy_produto.mjs e binário agy 1.5.20",
+      "aplicacao": "node ferramentas/agentes/aplicar_candidato.mjs --run <runId>",
+      "terminalDoModelo": false
+    }
+  },
+  "planoDiario": {
+    "responsavel": "Lucas",
+    "modo": "delegacao_expressa_ARQ-03",
+    "data": "2026-11-30",
+    "tarefasAutorizadas": [
+      "BOOT-agy-escrita",
+      "T-001",
+      "T-002"
+    ],
+    "referencia": "mensagem do Lucas no chat VS Code com poder de decisão delegado"
+  },
+  "pendenciasFechadas": {
+    "data": "2026-11-30",
+    "decisao": "ARQ-03",
+    "itens": {
+      "finsDeLinha": ".gitattributes com orquestracao/** e processo/** -text; 317 evidências renormalizadas preservando CRLF",
+      "caminhosPessoais": "sanitizar cobre perfis do Windows em qualquer escape; 3 evidências sanitizadas, SHA256SUMS da homologação sessionstart atualizado com nota",
+      "portaoNoPainel": "pipeline descarta CLAUDE_CODE_ENTRYPOINT",
+      "controleDeAplicativo": "controlador do Job Object carregado dos bytes conferidos por hash, sem mapear a DLL do Temp; nenhuma política do Windows alterada",
+      "execucaoGemini": "homologada",
+      "planoDiario": "aprovado por delegação",
+      "roteiroCli21h": "substituído (ARQ-02)"
+    },
+    "historicoGit": "commit 845b8fb ainda contém a versão anterior do diagnóstico com o nome do perfil Windows; não reescrito porque AGENTS.md veda destruição de Git; decisão de reescrever antes do push fica com o Lucas"
   }
 }

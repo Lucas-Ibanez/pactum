@@ -1,0 +1,8 @@
+diff --git a/src/dominio/alvo.ts b/src/dominio/alvo.ts
+index eb14a03..4920854 100644
+--- a/src/dominio/alvo.ts
++++ b/src/dominio/alvo.ts
+@@ -1 +1 @@
+-export const CANARIO = 'pendente';
++export const CANARIO = '50a566f9f81fe2caf3';
+\ No newline at end of file

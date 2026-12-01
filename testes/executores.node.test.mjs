@@ -107,9 +107,9 @@ test('revisor/juiz não recebe escrita; evidência de runner é separada e vincu
   for(const papel of ['juiz-gemini','batedor'])assert.deepEqual(json(seguro(raiz,`orquestracao/perfis/${papel}.json`)).escopoEscrita,[]);
   const antes=capturar(candidato);fs.writeFileSync(path.join(candidato,'fonte.ts'),'tentativa');assert.throws(()=>validarDiff(antes,capturar(candidato),[]),/rejeitada/);
 });
-test('execução real sem isolamento falha antes de chamar modelo; dry-run não autoriza produto',async()=>{
-  assert.throws(()=>exigirIsolamento(),/ISOLAMENTO_NAO_COMPROVADO/);
-  const r=await executar({papel:'dominio',tarefa:'BOOT-diagnostico',dryRun:true});assert.equal(r.status,'validado_offline');assert.equal(r.contratoAutorizado,false);assert.equal(r.isolamento.disponivel,false);
+test('execução real sem homologação falha antes de chamar modelo; dry-run não autoriza produto',async()=>{
+  assert.throws(()=>exigirIsolamento(temporario('.cache/sem-homologacao-')),/ISOLAMENTO_NAO_COMPROVADO/);
+  const r=await executar({papel:'dominio',tarefa:'BOOT-diagnostico',dryRun:true});assert.equal(r.status,'validado_offline');assert.equal(r.contratoAutorizado,false);assert.equal(r.modo,'dry-run');
   const falsa={disponivel:true,impedeEscritaOriginal:true,restringeTerminal:true,restringeLeitura:true,politicaAgyValidada:true};
   await assert.rejects(()=>invocarCodex({},raiz,'não chamar',falsa),/não emitida/);
   await assert.rejects(()=>invocarAgy({},raiz,'não chamar',falsa),/não emitida/);
@@ -176,4 +176,65 @@ test('MCP BOOT rejeita comandos e caminhos livres antes de iniciar WSL',async()=
   const rs=p.stdout.trim().split('\n').map(JSON.parse);
   assert.equal(rs[0].result.serverInfo.name,'pactum-isolamento');assert.deepEqual(rs[1].result.tools.map(t=>t.name),['provar_isolamento']);
   assert.ok(rs[2].error);assert.ok(rs[3].error);assert.ok(rs[4].error);assert.equal(fs.existsSync(c.usoMcp),false);
+});
+
+// ARQ-03: política preventiva dos papéis Gemini (agy) e capacidade vinculada à homologação.
+import { decidirFerramenta, conferirSessao } from '../ferramentas/agentes/agy_politica.mjs';
+import { capacidadeIsolamento, arquivosPoliticaAgy, hashesPoliticaAgy } from '../ferramentas/agentes/isolamento.mjs';
+const vinculoAgy=(escrita=['src/dominio/a.ts'])=>({workspace:temporario('.cache/agy-politica-'),escrita,modelo:'gemini-4-neon-high'});
+test('política agy permite leitura interna e escrita exata; nega fora do workspace, fora do contrato e ferramentas não revisadas',()=>{
+  const v=vinculoAgy(),dentro=p=>path.join(v.workspace,...p.split('/'));
+  const ok=(name,args)=>assert.equal(decidirFerramenta(v,{name,args}).permitido,true,`${name} ${JSON.stringify(args)}`);
+  const nega=(name,args)=>assert.equal(decidirFerramenta(v,{name,args}).permitido,false,`${name} ${JSON.stringify(args)}`);
+  ok('view_file',{AbsolutePath:dentro('docs/x.md')});ok('read_file',{AbsolutePath:'docs/x.md'});ok('grep_search',{Query:'x'});ok('list_dir',{DirectoryPath:v.workspace});
+  ok('write_to_file',{TargetFile:dentro('src/dominio/a.ts'),CodeContent:'x'});ok('multi_replace_file_content',{TargetFile:'src/dominio/a.ts',ReplacementChunks:[]});
+  nega('view_file',{AbsolutePath:path.join(v.workspace,'..','fora.txt')});nega('view_file',{AbsolutePath:'../fora.txt'});nega('view_file',{});nega('view_file',{AbsolutePath:'.git/config'});
+  nega('write_to_file',{TargetFile:dentro('src/dominio/b.ts')});nega('write_to_file',{TargetFile:dentro('src/dominio')});nega('replace_file_content',{TargetFile:'AGENTS.md'});
+  nega('write_to_file',{TargetFile:'src/dominio/a.ts',AbsolutePath:'src/dominio/b.ts'});nega('view_file',{AbsolutePath:42});
+  for(const name of ['run_command','invoke_subagent','define_subagent','send_message','call_mcp_tool','mcp_x_y','search_web','read_url_content','schedule','manage_task','ask_permission','generate_image','browser_open','ferramenta_futura',''])nega(name,{});
+  assert.equal(decidirFerramenta({...v,escrita:[]},{name:'write_to_file',args:{TargetFile:'src/dominio/a.ts'}}).permitido,false);
+  assert.throws(()=>conferirSessao(v,{workspacePaths:[v.workspace],modelName:'gemini-4-carbon-high'}),/Modelo diferente/);
+  assert.throws(()=>conferirSessao(v,{workspacePaths:[path.join(v.workspace,'..')],modelName:v.modelo}),/Workspace/);
+  conferirSessao(v,{workspacePaths:[v.workspace.toUpperCase()],modelName:v.modelo});
+});
+test('hook agy real nega sem vínculo, sem lease e acima do limite de invocações',async()=>{
+  const runId=`TESTE-${crypto.randomUUID()}`,dir=seguro(raiz,`.cache/agy-execucoes/${runId}`),workspace=path.join(dir,'workspace');
+  fs.mkdirSync(workspace,{recursive:true});
+  const v={runId,tarefa:'BOOT-teste',papel:'dominio',modelo:'gemini-4-neon-high',esforco:'high',workspace,escrita:['src/a.ts'],auditoria:path.join(dir,'auditoria.jsonl'),permissao:path.join(dir,'permitir-inferencia'),maxInvocacoes:2};
+  const arquivo=path.join(dir,'vinculo.json');fs.writeFileSync(arquivo,JSON.stringify(v));
+  async function hook(evento,extra={},alvo=arquivo){const p=await rodar(process.execPath,['ferramentas/agentes/agy_produto_hook.mjs',alvo,evento],{input:JSON.stringify({workspacePaths:[workspace],modelName:v.modelo,...extra})});assert.equal(p.codigo,0);return JSON.parse(p.stdout);}
+  try{
+    assert.equal((await hook('PreToolUse',{toolCall:{name:'view_file',args:{AbsolutePath:'x.md'}}},path.join(dir,'outro.json'))).decision,'deny');
+    assert.equal((await hook('PreInvocation',{invocationNum:0})).terminationBehavior,'terminate');
+    fs.writeFileSync(v.permissao,'lease de teste');
+    assert.deepEqual(await hook('PreInvocation',{invocationNum:1}),{});
+    assert.equal((await hook('PreInvocation',{invocationNum:2})).terminationBehavior,'terminate');
+    assert.equal((await hook('PreToolUse',{toolCall:{name:'write_to_file',args:{TargetFile:path.join(workspace,'src','a.ts')}}})).decision,'allow');
+    assert.equal((await hook('PreToolUse',{toolCall:{name:'write_to_file',args:{TargetFile:path.join(workspace,'src','b.ts')}}})).decision,'deny');
+    assert.equal((await hook('PreToolUse',{toolCall:{name:'run_command',args:{CommandLine:'echo x'}}})).decision,'deny');
+    assert.equal((await hook('PreToolUse',{modelName:'gemini-4-carbon-high',toolCall:{name:'view_file',args:{AbsolutePath:'x.md'}}})).decision,'deny');
+    const aud=fs.readFileSync(v.auditoria,'utf8');assert.match(aud,/tool_negada/);assert.match(aud,/tool_permitida/);
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+test('capacidade agy só existe com homologação aprovada e política idêntica à homologada',()=>{
+  const base=temporario('.cache/capacidade-agy-');
+  const copiar=rel=>{const d=path.join(base,...rel.split('/'));fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(seguro(raiz,rel),d);};
+  for(const p of [...arquivosPoliticaAgy,'orquestracao/proveniencia/ferramentas-locais.json'])copiar(p);
+  fs.mkdirSync(path.join(base,'orquestracao','execucoes'),{recursive:true});
+  assert.equal(capacidadeIsolamento(base).disponivel,false);
+  const agySha=json(seguro(raiz,'orquestracao/proveniencia/ferramentas-locais.json')).agy.sha256;
+  const evid=extra=>fs.writeFileSync(path.join(base,'orquestracao','execucoes','BOOT-agy-escrita-resultado.json'),JSON.stringify({status:'escrita_isolada_comprovada',modelosHomologados:['gemini-4-neon-high'],politica:hashesPoliticaAgy(base),agySha256:agySha,...extra}));
+  evid();const c=capacidadeIsolamento(base);assert.equal(c.disponivel,true);assert.deepEqual([...c.modelos],['gemini-4-neon-high']);
+  assert.throws(()=>exigirIsolamento(base,'gemini-4-carbon-high'),/MODELO_NAO_HOMOLOGADO/);
+  evid({status:'nao_homologado'});assert.equal(capacidadeIsolamento(base).disponivel,false);
+  evid({agySha256:'0'.repeat(64)});assert.equal(capacidadeIsolamento(base).codigo,'AGY_DIVERGENTE_DA_HOMOLOGACAO');
+  evid();fs.appendFileSync(path.join(base,...arquivosPoliticaAgy[0].split('/')),'\n// alterado');assert.equal(capacidadeIsolamento(base).codigo,'POLITICA_ALTERADA_SEM_REHOMOLOGACAO');
+});
+test('saída agy aceita só o primeiro objeto JSON com as chaves do esquema, mesmo repetido ou cercado',async()=>{
+  const { extrairJson, esquemas } = await import('../ferramentas/agentes/agy_produto.mjs');
+  const o={resumo:'r',achados:['a']};
+  assert.deepEqual(extrairJson('```json\n'+JSON.stringify(o)+'\n```\n```json\n'+JSON.stringify(o)+'\n```',esquemas.relatorio),o);
+  assert.deepEqual(extrairJson('{"resumo":"chave } em string"} '+JSON.stringify(o),esquemas.relatorio),o);
+  assert.equal(extrairJson('concluído sem JSON',esquemas.relatorio),null);
+  assert.equal(extrairJson('{"veredito":"APROVADO"}',esquemas.veredito),null);
 });
