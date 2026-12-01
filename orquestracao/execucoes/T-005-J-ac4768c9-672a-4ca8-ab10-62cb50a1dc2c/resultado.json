@@ -1,0 +1,167 @@
+{
+  "runId": "T-005-J-ac4768c9-672a-4ca8-ab10-62cb50a1dc2c",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-005-J",
+  "papel": "juiz-gemini",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 373542,
+    "output_tokens": 30063,
+    "thinking_tokens": 16750,
+    "cache_read_tokens": 760449,
+    "total_tokens": 403605
+  },
+  "turnos": 4,
+  "duracaoMs": 300799,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 34,
+  "ferramentasNegadas": [],
+  "invocacoes": 9,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Julgamento independente conjunto de T-004 (oráculo, blob 65efbb7) e T-005 (motor, commit 588b0629fbf990f43679ee48640e77e7a42cafb9, portão BOOT-completo-5a813b37-b930-4e8a-abc3-781e407abec0, código 0, Vitest 33/33; papel juiz-gemini, modelo pedido gemini-4-neon-high, esforço high — observação de modelo/esforço e portão aferidos pelo runner/orquestrador). Questão central respondida com evidência direta: o verde provém de regras puras de domínio aplicadas aos dados canônicos, e não de resultados embutidos — não há tabela de resultados por evento, nem switch por id de evento devolvendo valores, nem leitura de dados/canonico/estados_esperados.json ou dados/canonico/dados/eventos_consolidados.csv pelo motor ou na saída de runtime do compilador. Validade do oráculo T-004 confirmada: testes/projecao.oraculo.test.ts (475 linhas, blob 65efbb7) permaneceu idêntico desde o vermelho documentado (T-004/vermelho.md), não foi enfraquecido para o motor passar, verifica os 16 estados esperados campo a campo com as convenções da API-MOTOR v1/v1.1, cobre ordemEventos, os critérios 2, 3, 4, 5, 7, 8, 9 e 10 de docs/roteiro-v2.md §20.1, determinismo com relógio falso e id inválido, sem contradizer as expectativas nem vazar detalhes internos. Os achados do revisor Claude para T-004 e T-005 procedem no mérito técnico/processual e correspondem apenas a observações menores sem achado bloqueante ou importante pendente.",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/BOOT-completo-5a813b37-b930-4e8a-abc3-781e407abec0.json (linhas 5, 8-9, 57-165): commit 588b0629fbf990f43679ee48640e77e7a42cafb9, codigo 0, Node 26.13.1 aprovado; todos os 14 passos com código 0, incluindo dados, typecheck, lint, test (2 arquivos, 33/33 testes: 5 de pacote + 28 do oráculo T-004), varredura, vite, orcamento (91563 bytes gzip), e2e (6/6) e guardas (40/40)."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "src/dominio/projetar.ts (linhas 13, 27-29, 36-38, 87-142) e src/dominio/projecao.ts (linhas 9-74) exportam exatamente projetar, blocoAgua, ordemEventos e ProjecaoCaso conforme orquestracao/tarefas/API-MOTOR.md v1 e Esclarecimentos v1.1: 9 campos monetários em centavos inteiros (src/dominio/financeiro.ts:189-203), faixas em centésimos de m³ interval_low_m3_x100 = 98*V e interval_high_m3_x100 = 102*V sem chaves legadas (src/dominio/agua.ts:116-117), ausência explícita como null em full_month_total_m3 (src/dominio/agua.ts:175) e replenishment_deadline (src/dominio/financeiro.ts:205-213), as_of igual ao recorded_at do evento (src/dominio/projetar.ts:93,121), available_documents ordenado por id crescente em comparação de texto (src/dominio/projetar.ts:99-102) e financial_status com o vocabulário fechado e condições da v1.1 (src/dominio/financeiro.ts:91-154)."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "Inspeção integral de src/dominio/{projetar,projecao,agua,financeiro,prazos,tipos}.ts, src/gerado/{pacote,parametros}.ts e .pactum/anexos/orquestracao/execucoes/T-005/diff-completo.patch (linhas 1-1058): nenhuma tabela de resultados por evento, nenhum switch por evento.id (projetar.ts:46-67 e 76-78 operam sobre evento.acao), e nenhuma leitura ou importação de estados_esperados.json ou eventos_consolidados.csv no motor ou em src/gerado/. Água calcula blocos normal e alerta independentemente por dia civil e seleciona versões só após filtro de disponibilidade (agua.ts:30-53,133-177); financeiro consolida lançamentos disponíveis com chave composta de idempotência escopo:referencia:tipo sem duplicar recebimento nem confundir D16/D22 (financeiro.ts:28-89,160-240); prazos somam dias úteis civis com vencimento às 17h (prazos.ts:93-168). Em ferramentas/compilar_dados.ts, a leitura de estados_esperados.json é anterior ao T-005 e restrita à validação de build (diff-completo.patch:64; src/gerado/manifesto-build.json:147-150)."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "src/dominio/{projetar,projecao,agua,financeiro,prazos,tipos}.ts: sem imports de React, DOM, rede ou módulos node:, sem Date.now() ou new Date() sem argumento, sem estado mutável entre chamadas (eventosOrdenados e ordemEventos congelados via Object.freeze em projetar.ts:15-29). Prazos usam aritmética inteira gregoriana (algoritmo de Sakamoto em prazos.ts:6,93-101) e validação estrita de offset ISO 8601 antes de Date.parse (prazos.ts:5,52-61). Classificação hídrica aplica exclusivamente desigualdades inteiras cruzadas 98*V > 100*orçamento e 102*V <= 100*orçamento, sem divisão nem arredondamento (agua.ts:63-84)."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-005/diff-completo.patch lista exatamente 10 arquivos: os 7 arquivos autorizados em T-005.json (ferramentas/compilar_dados.ts e src/dominio/{agua,financeiro,prazos,projecao,projetar,tipos}.ts, com tipos.ts contendo apenas acréscimos nas linhas 589-638), 2 saídas determinísticas do compilador em src/gerado/ (parametros.ts e manifesto-build.json, verificadas pelo passo dados com código 0 no BOOT sem alterar src/gerado/pacote.ts) e o arquivo autorizado em T-004.json (testes/projecao.oraculo.test.ts, 475 linhas, blob 65efbb7 intacto desde T-004/vermelho.md e T-004/revisao-claude.md)."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "ferramentas/compilar_dados.ts",
+        "descricao": "Nas linhas 85-89 do diff-completo.patch (geração de src/gerado/parametros.ts), o compilador também consulta eventos.json junto de obrigacoes_resumo.json para derivar os inteiros curaDiasUteis (5) e recomposicaoDiasUteis (5) por diferença entre datas, e grava parametros.financeiro.curaTermina (src/gerado/parametros.ts:25), campo que não é consumido em runtime. Não viola C3 (não lê expectativas nem embute resultados por evento, e o motor calcula ambos os vencimentos com somarDiasUteis), mas torna a extração de build levemente circular em relação às datas-fim de obrigacoes_resumo.json e deixa um campo ocioso em parametros.ts."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/dominio/financeiro.ts",
+        "descricao": "Na linha 153 de derivarStatusFinanceiro, 'partial_receipt' é retornado como fallback padrão sem verificar explicitamente contas.benefitReceived < contas.benefitDue && avisoFinanceiro === null. Sem impacto nos 16 eventos canônicos, mas menos defensivo caso surja cenário futuro com pagamento integral sem ação confirm_beneficiary_credit."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/dominio/prazos.ts",
+        "descricao": "extrairDiaCivilLocal (linhas 67-72) recorta instante.slice(0, 10) assumindo que o instante de entrada já está no fuso local, e src/dominio/financeiro.ts (linhas 111, 211) passa offsetPadraoInverno ('-05:00') fixo ao calcular prazos. Está correto para todos os prazos de dezembro de 2035 do cenário, mas não generalizaria para prazos em horário de verão (-04:00) ou eventos expressos em UTC."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "testes/projecao.oraculo.test.ts",
+        "descricao": "O teste de determinismo (linhas 445-467) ativa vi.useFakeTimers() após o import do módulo, o que não detectaria captura de relógio no carregamento do módulo (embora a auditoria estática de src/dominio/ comprove ausência de relógio real). Em termos de processo, os retornos dos ciclos 0 e 1 informaram ao implementador os nomes dos campos divergentes (sem valores esperados) e fecharam as lacunas na API-MOTOR v1.1 com anotação em T-004.json, preservando o oráculo intacto no blob 65efbb7."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-005-J",
+  "risco": "R3",
+  "candidatoBase": "a44d2a99cec8b2c6c72a1301274cbf0cdcff429ae2df80381476936f5f7a3c6b",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
