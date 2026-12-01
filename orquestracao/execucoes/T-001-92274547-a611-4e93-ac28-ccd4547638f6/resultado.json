@@ -1,0 +1,185 @@
+{
+  "runId": "T-001-92274547-a611-4e93-ac28-ccd4547638f6",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-001",
+  "papel": "dominio",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 223028,
+    "output_tokens": 41603,
+    "thinking_tokens": 17766,
+    "cache_read_tokens": 723640,
+    "total_tokens": 264631
+  },
+  "turnos": 4,
+  "duracaoMs": 360830,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 28,
+  "ferramentasNegadas": [],
+  "invocacoes": 10,
+  "diff": [
+    {
+      "path": "src/dominio/tipos.ts",
+      "tipo": "alterado",
+      "antes": "963b5b9c4f419cc4931ed9e7a90e283015a129f44cbb179787dfbd8150a7bca3",
+      "depois": "61514e494752273e2b77e8c8362502216ed338ca3f38a670e73edeb2e3011903"
+    }
+  ],
+  "escritaAntes": {
+    "src/dominio/tipos.ts": {
+      "tipo": "arquivo",
+      "bytes": 23352,
+      "sha256": "963b5b9c4f419cc4931ed9e7a90e283015a129f44cbb179787dfbd8150a7bca3"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-001-92274547-a611-4e93-ac28-ccd4547638f6/candidato.patch",
+    "sha256": "8eea26786583237fe8e4622d234665e41f81f87d8d3ff8afba3d26ee216c58a3"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Aplicadas as correções (a)–(e) do Ciclo de Correção 2 em src/dominio/tipos.ts mantendo intactas as linhas 1–60 e todos os IDs e literais canônicos conferidos sem divergência: (a) removidos ComparacaoFaixaInteira e ApuracaoBlocoAgua.comparacaoFaixa; (b) isolados todos os literais não presentes literalmente nas fontes em tipos com sufixo Proposto/Proposta e comentário padronizado ('código proposto; não consta das fontes; conceito em <arquivo §>'), separando ClassificacaoBlocoAgua em StatusAguaCanonico | ClassificacaoBlocoAguaProposta; (c) distinguidos em compilação InstanteEvento, InstanteConhecimento e InstanteDisponibilidade via marca de tipo readonly __tempo sem runtime, documentando onde as fontes só possuem recorded_at; (d) removido EstadoCasoProjetado; (e) corrigido ApuracaoBlocoAgua.volumeCompleto para VolumeBlocoAgua, ajustado o comentário de BaseMonetaria para citar dados/canonico/dados/economia_tres_anos.csv, ampliado DefinicaoPrazo para união de DefinicaoPrazoDataFixa (vencimento do aporte F1) e DefinicaoPrazoDiasUteis, e flexibilizado BoletimAlerta para permitir base: string | null e documentoFonte: DocumentoId | null quando comprovado for false.",
+    "arquivos": [
+      "src/dominio/tipos.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Sem terminal neste workspace; a validação de código 0 via `npm run portao` sobre o candidato atualizado em src/dominio/tipos.ts será executada pelo orquestrador."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/dominio/tipos.ts L78–79 (BaseMonetaria em economia_tres_anos.csv), L224–228 (ValorMonetario em Centavos), L231–234 (MedidaVolume em M3 e 'm3'), L240–276 (ValorAusente, VolumePresente, VolumeDiario, VolumeBlocoAgua, MedicaoObservavel, TotalMensalAgua sem zero como ausência), L282–299 (BoletimAlerta discriminado por comprovado), L348–357 (ApuracaoBlocoAgua sem ComparacaoFaixaInteira e usando VolumeBlocoAgua), L455–467 (EstadoFinanceiro em Centavos) e L488–514 (DefinicaoPrazo aceitando DefinicaoPrazoDataFixa e DefinicaoPrazoDiasUteis)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/dominio/tipos.ts L1–587 contém exclusivamente comentários e declarações `export type` e `export interface`, sem imports, funções, constantes, enums, código de runtime ou React (incluindo marcas de tipo puras em L189, L192 e L195)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/dominio/tipos.ts L66–587: todos os tipos novos citam fonte (arquivo e seção/campo); dimensões de tempo separadas por marca de tipo em L188–218; literais canônicos separados dos propostos em L335–345 (StatusAguaCanonico vs ClassificacaoBlocoAguaProposta) e demais tipos *Proposto/*Proposta com comentário padrão; marcos E13 (L409–420), E13B (L422–433) e E14 (L569–577) preservados; EstadoCasoProjetado removido."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente src/dominio/tipos.ts foi editado; linhas 1–60 (Instante, DiaCivil, Centavos, M3, Evento, Documento, Leitura, Lancamento e Pacote) mantidas integralmente inalteradas, preservando compatibilidade com src/gerado/pacote.ts e ferramentas/compilar_dados.ts."
+      }
+    ],
+    "riscos": [
+      "Dimensões de tempo nas fontes: dados/canonico/eventos.json e dados/canonico/dados/lancamentos_consolidados.csv possuem apenas o campo recorded_at (sem campo separado para instante do evento vs. conhecimento, nem campos estruturados para data de emissão documental ou registro no sistema; em leituras_completas.csv não há timestamps de início/fim individuais por leitura). O motor e o oráculo precisarão converter explicitamente para as marcas de tipo InstanteEvento, InstanteConhecimento e InstanteDisponibilidade na borda de entrada.",
+      "Literais propostos mantidos em SituacaoVisibilidadeProposta (L221): 'disponivel', 'indisponivel_no_instante' (conceito em docs/stack-v2.md §6.3 e docs/roteiro-v2.md §6.2, §20.1 item 2).",
+      "Literais propostos mantidos em MotivoAusenciaProposto (L237): 'nao_disponivel_no_instante', 'nao_fornecido' (conceito em docs/stack-v2.md §6.3, §7.1 e dados/canonico/guia_de_dados.md).",
+      "Discriminadores estruturais de união mantidos em ValorAusente/VolumePresente/MedicaoObservavel/TotalMensalAgua (L240–276): 'ausente', 'presente', 'completo' (não são códigos literais dos dados; 'desconhecido' consta em backticks em docs/stack-v2.md §13.1 item 2).",
+      "Literais propostos mantidos em BlocoAguaProposto (L279): 'normal', 'alerta' (conceito em docs/stack-v2.md §7.1, docs/roteiro-v2.md §5.3, §6.1 e dados/canonico/dados/obrigacoes_resumo.json W1).",
+      "Literais propostos mantidos em EstadoCoberturaEvidenciaProposto (L314): 'completa', 'parcial', 'ausente' (conceito em docs/stack-v2.md §7.1, §7.4 e docs/roteiro-v2.md §6.4).",
+      "Literais propostos mantidos em ClassificacaoBlocoAguaProposta (L339–342): 'above_rule_limited', 'inconclusive', 'applicability_pending' (conceito descrito em prosa PT-BR em docs/stack-v2.md §7.1, §13.2 e docs/roteiro-v2.md §6.4, §13; não constam nos dados canônicos e exigem alinhamento entre oráculo e motor).",
+      "Literais propostos mantidos em ResultadoIdempotenciaProposto (L388–391): 'aplicado', 'duplicado_mesmo_conteudo', 'divergencia_abre_pendencia' (conceito em docs/stack-v2.md §7.2, §13.2).",
+      "Literais propostos mantidos em SituacaoDocumentalPedidoProposta (L446–452): 'sem_pedido', 'autorizado_aguardando_exame', 'aceito_sem_pagamento', 'recusado', 'honrado_em_conciliacao', 'credito_confirmado' (conceito em docs/stack-v2.md §7.2, §13.2 e docs/roteiro-v2.md §9, §13; recusa bancária não tem registro no CSV canônico).",
+      "Literal proposto mantido em RegraCalendarioFicticioProposta (L470): 'segunda_a_sexta_sem_feriados' (conceito em texto livre em dados/canonico/dados/obrigacoes_resumo.json calendario e docs/stack-v2.md §7.3).",
+      "Literais propostos mantidos em TipoPrazoProposto (L473–477): 'vencimento_aporte', 'cura_financeira', 'entrega_plano_corretivo', 'recomposicao_garantia' (conceito em docs/stack-v2.md §7.3, docs/roteiro-v2.md §5.1–5.2, §7 e dados/canonico/dados/obrigacoes_resumo.json F1/G1).",
+      "Literais propostos mantidos em SituacaoPrazoProposta (L480–485): 'nao_iniciado', 'no_prazo', 'vencido', 'cumprido_no_prazo', 'encerrado_sem_cumprimento' (conceito em docs/stack-v2.md §7.3, §13.1 item 10 e docs/roteiro-v2.md §5.2, §9, §20.1 item 10).",
+      "Literais propostos mantidos em SituacaoPlanoCorretivoProposta (L534–538): 'nao_solicitado', 'solicitado', 'apresentado', 'recebido_em_acompanhamento' (conceito em docs/stack-v2.md §7.4 e docs/roteiro-v2.md §7, §10, §20.1 item 9).",
+      "Literais propostos mantidos em EficaciaPlanoCorretivoProposta (L541): 'nao_examinada', 'pendente_proxima_evidencia' (conceito em docs/roteiro-v2.md §10, §20.1 item 9 e dados/canonico/dados/obrigacoes_resumo.json W1.plano).",
+      "Literais propostos mantidos em ConsequenciaHidricaPermitidaProposta (L552–557): 'nenhuma_antes_da_comunicacao', 'comunicacao_e_direito_de_contestacao', 'revisao_tecnica_em_curso', 'encaminhamento_contratual_para_plano', 'acompanhamento_de_plano_sem_sancao_automatica' (conceito em docs/stack-v2.md §7.4, §13.1 item 6 e docs/roteiro-v2.md §5.3, §20.1 item 6).",
+      "Literais propostos mantidos em PendenciaContinuidadeProposta (L563–567): 'assuncao_contratual', 'consentimentos', 'acessos_operacionais', 'recomposicao_garantia' (conceito em dados/canonico/acoes_e_evidencias.md E14 e docs/roteiro-v2.md §4.1 S5, §10)."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-001",
+  "risco": "R3",
+  "candidatoBase": "29ea9fa3e2b91d6d5eda14c9e5d406b49633bd8d01cad877ae3dd6dc767af14b",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

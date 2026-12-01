@@ -1,0 +1,170 @@
+{
+  "runId": "T-001-4a1ecbff-3f7c-47d2-bd56-56139d481da9",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-001",
+  "papel": "dominio",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 134837,
+    "output_tokens": 43103,
+    "thinking_tokens": 27288,
+    "cache_read_tokens": 793121,
+    "total_tokens": 177940
+  },
+  "turnos": 4,
+  "duracaoMs": 393880,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 29,
+  "ferramentasNegadas": [],
+  "invocacoes": 11,
+  "diff": [
+    {
+      "path": "src/dominio/tipos.ts",
+      "tipo": "alterado",
+      "antes": "e5d8a881d899f31cb8fc270616a70d5ad94193434ab4c41206df084a479c764e",
+      "depois": "963b5b9c4f419cc4931ed9e7a90e283015a129f44cbb179787dfbd8150a7bca3"
+    }
+  ],
+  "escritaAntes": {
+    "src/dominio/tipos.ts": {
+      "tipo": "arquivo",
+      "bytes": 1351,
+      "sha256": "e5d8a881d899f31cb8fc270616a70d5ad94193434ab4c41206df084a479c764e"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-001-4a1ecbff-3f7c-47d2-bd56-56139d481da9/candidato.patch",
+    "sha256": "2a713cb7db28e39c3bd0ae0740807f520dc542920568c071cba2dc2ac4886709"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Conferidos os contratos existentes em src/dominio/tipos.ts contra dados/canonico/ (cenario.json, eventos.json, documentos_manifesto.json, guia_de_dados.md, acoes_e_evidencias.md e CSV/JSON em dados/canonico/dados/), docs/mapeamento-dados.md, docs/stack-v2.md (§6, §7 e §13) e docs/roteiro-v2.md (§5–6, §9 e §20.1). Preservados integralmente os nove tipos existentes (linhas 1–60) e acrescentados somente contratos de tipo TypeScript exportados (linhas 62–579) cobrindo: identificadores canônicos na ordem real do pacote, dimensões de tempo sem relógio real e visibilidade temporal, unidades inteiras (Centavos e M3) com ausência explícita distinta de zero, blocos normal/alerta e comparação de faixa inteira ±2%, contas financeiras separadas com idempotência composta e pré-condições de acionamento, prazos em dias úteis civis vencendo às 17h em America/New_York, eixos independentes (cobertura, resultado técnico, procedimento, plano, consequência e continuidade) e os marcos E13, E13B e E14. Execução de C1 (npm run portao) fica pendente de verificação pelo orquestrador.",
+    "arquivos": [
+      "src/dominio/tipos.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/dominio/tipos.ts (L66–579): declara tipos baseados nos campos reais do pacote, centavos inteiros (ValorMonetario L224–228, MarcoFinanceiro L389–402, EstadoFinanceiro L450–462), m³ inteiros com unidade 'm3' (MedidaVolume L231–234, ApuracaoBlocoAgua L342–352) e ausência explícita distinta de zero (ValorAusente L240–243, VolumeDiario L253, MedicaoObservavel L256, TotalMensalAgua L259–273), sem nenhuma fórmula."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/dominio/tipos.ts (L1–579): contém exclusivamente comentários e declarações export type/export interface; zero imports, zero React, zero funções, constantes, enums ou código de runtime."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/dominio/tipos.ts (L66–579): cada um dos tipos adicionados possui comentário JSDoc com citação explícita de fonte (arquivo e seção/campo) para dimensões de tempo e visibilidade (L185–221), água e ausência (L230–365), financeiro e marcos E13/E13B (L367–462), prazos (L464–500) e eixos separados com marco E14 (L502–579), sem usar estados_esperados.json como molde."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente src/dominio/tipos.ts foi editado; linhas 1–60 (Instante, DiaCivil, Centavos, M3, Evento, Documento, Leitura, Lancamento, Pacote) permaneceram idênticas ao baseline."
+      }
+    ],
+    "riscos": [
+      "C1 (npm run portao com código 0) não foi executado neste workspace por ausência de terminal e depende da execução pelo orquestrador.",
+      "Divergência entre docs/stack-v2.md §6.1 e dados reais de leituras: o esboço cita inicio, fim e versaoExportacao em Leitura, mas dados/canonico/dados/leituras_completas.csv e docs/mapeamento-dados.md (L22) não fornecem timestamps individuais de início/fim nem coluna versaoExportacao; esses campos não foram inventados.",
+      "Lacuna na dimensão de emissão/registro: docs/stack-v2.md §6.2 lista emissão e registro de sistema entre as quatro dimensões de tempo, mas dados/canonico/documentos_manifesto.json e dados/canonico/dados/documentos_indice.csv trazem apenas available_at (sem campo estruturado issued_at), enquanto o registro de build fica fora do pacote no manifesto de build (docs/mapeamento-dados.md L24); nenhum campo inexistente foi criado nos contratos de documento.",
+      "Divergência de nomenclatura financeira: docs/stack-v2.md §6.1 esboça aceite_documental, honra_informada e credito_confirmado, mas dados/canonico/dados/lancamentos_consolidados.csv usa os literais credito_inicial_confirmado, pedido_autorizado, aceite_documental_sem_pagamento, honra_com_credito_a_conciliar e credito_beneficiaria_confirmado; TipoLancamentoFinanceiro preservou os literais reais do CSV.",
+      "dados/canonico/dados/lancamentos_consolidados.csv não possui coluna explícita escopo (F1/G1) e deixa transaction_id vazio em FIN-02/FIN-03 (que carregam apenas request_id SIM-REQ-150); o oráculo e o motor precisarão derivar escopo e referencia ao montar ChaveIdempotenciaFinanceira.",
+      "O tipo existente Pacote (src/dominio/tipos.ts L49–60, mantido intacto pela regra 2) não inclui alert, permissions e scenes de dados/canonico/cenario.json nem os parâmetros/prazos de dados/canonico/dados/obrigacoes_resumo.json; tarefas futuras precisarão decidir como suprir esses insumos ao motor sem quebrar o compilador atual."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-001",
+  "risco": "R3",
+  "candidatoBase": "35cb799675bcd5844bf48ebfb5a068eced489c0baeb37d43c4f2236a3eaaa04c",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

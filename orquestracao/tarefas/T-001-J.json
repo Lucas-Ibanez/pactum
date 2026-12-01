@@ -1,0 +1,48 @@
+{
+  "id": "T-001-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/dominio/tipos.ts",
+    "src/gerado/pacote.ts",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/mapeamento-dados.md",
+    "dados/canonico/README.md",
+    "dados/canonico/cenario.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/guia_de_dados.md",
+    "dados/canonico/acoes_e_evidencias.md",
+    "dados/canonico/dados/",
+    "orquestracao/tarefas/T-001.json",
+    "orquestracao/tarefas/T-001.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-001-4a1ecbff-3f7c-47d2-bd56-56139d481da9/candidato.patch",
+    "orquestracao/execucoes/T-001-4a1ecbff-3f7c-47d2-bd56-56139d481da9/resultado.json",
+    "orquestracao/execucoes/BOOT-completo-8fdfe7da-5f88-41c3-8d14-1682c2cbd16c.json",
+    "orquestracao/execucoes/T-001/revisao-claude.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue de forma independente o candidato da tarefa T-001 (contrato em orquestracao/tarefas/T-001.json). O arquivo src/dominio/tipos.ts deste workspace já contém o candidato aplicado; o diff exato está no anexo candidato.patch (linhas 1–60 originais preservadas, acréscimos depois). Anexos: o resultado do executor (resultado.json, com os riscos que ele declarou), a evidência do portão C1 (BOOT-completo-8fdfe7da…json, commit 4c4f583, campo codigo e passos) e o parecer do revisor Claude (revisao-claude.md). Não confie em nenhum deles sem conferir: verifique por amostragem, nas fontes reais (dados/canonico/ e docs/), se os literais e campos dos tipos novos existem; se cada tipo novo cita fonte; se há só declarações de tipo (sem função, constante, fórmula, import de dados ou React); se os 9 tipos originais ficaram intactos; se a ausência é distinta de zero; se estados e eixos estão separados; e se os achados do revisor procedem. Avalie C1 a C5. Veredito: APROVADO só se todos os critérios forem atendidos sem achado bloqueante; PRONTO_FRACO se houver só lacunas importantes que não invalidam a entrega; REPROVADO se houver achado bloqueante. Cite arquivo e trecho em cada evidência.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "código 0 no candidato com o patch aplicado (conferir anexo do portão)" },
+    { "id": "C2", "esperado": "contratos citam campos reais e unidades (centavos inteiros, m³ inteiros, ausência distinta de zero) sem fórmulas" },
+    { "id": "C3", "esperado": "somente declarações de tipo; sem React, sem runtime, sem import de dados" },
+    { "id": "C4", "esperado": "cada distinção temporal, financeira, de prazo e de eixo tem fonte identificada" },
+    { "id": "C5", "esperado": "somente src/dominio/tipos.ts alterado; tipos existentes intactos" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-11-30",
+    "referencia": "Cadeia completa T-001 autorizada por delegação do Lucas no chat VS Code (ARQ-03)."
+  }
+}

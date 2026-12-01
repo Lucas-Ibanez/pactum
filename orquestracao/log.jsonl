@@ -39,3 +39,17 @@
 {"origem":"setup","evento":"correcao_de_registro","instante":"2026-12-01T02:10:00Z","alvo":"linhas SubagentStop com agentId fixture e transcricaoLida false","motivo":"geradas por testes de guarda que simulam o painel; não são execuções reais. entrada.mjs passou a exigir transcrição real antes de registrar.","linhasPreservadas":true}
 {"origem":"setup","id":"BOOT-completo-fbc2c695-cdcc-4217-b722-5b18ee59cabc","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-completo-1e4a1486-3391-42ce-b51b-47a6acff53cc","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-001-4a1ecbff-3f7c-47d2-bd56-56139d481da9","tarefa":"T-001","papel":"dominio","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":177940}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T01:51:43.548Z","papel":"general-purpose","agentId":"fixture","modelosObservados":[],"transcricaoLida":false}
+{"origem":"setup","id":"BOOT-completo-a9e1b84e-7967-4b26-954f-3d74b5d01bd4","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T01:52:48.203Z","papel":"","agentId":"a8ec659c4d571d66d","modelosObservados":[],"transcricaoLida":true}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T01:54:15.341Z","papel":"revisor-claude","agentId":"ad12c69b9468fd90f","modelosObservados":["claude-opus-5-5"],"transcricaoLida":true}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T01:55:40.151Z","papel":"general-purpose","agentId":"fixture","modelosObservados":[],"transcricaoLida":false}
+{"origem":"setup","id":"BOOT-completo-8fdfe7da-5f88-41c3-8d14-1682c2cbd16c","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"adapter","runId":"T-001-J-4b9c951f-da73-4ef0-9712-7984999023e0","tarefa":"T-001-J","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":177122}
+{"origem":"adapter","runId":"T-001-92274547-a611-4e93-ac28-ccd4547638f6","tarefa":"T-001","papel":"dominio","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":264631}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T02:15:08.938Z","papel":"general-purpose","agentId":"fixture","modelosObservados":[],"transcricaoLida":false}
+{"origem":"setup","id":"BOOT-completo-50bd782b-b694-4e03-ae46-c83cbe90288c","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T02:15:59.949Z","papel":"","agentId":"a72203dba1d976088","modelosObservados":[],"transcricaoLida":true}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T02:17:03.660Z","papel":"revisor-claude","agentId":"a3e01dde4afdc9264","modelosObservados":["claude-opus-5-5"],"transcricaoLida":true}
+{"origem":"adapter","runId":"T-001-J2-4e41fec7-449f-4fb6-9778-8d08d611eaca","tarefa":"T-001-J2","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":163979}

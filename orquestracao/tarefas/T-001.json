@@ -26,10 +26,13 @@
   "artefatos": [
     "src/dominio/tipos.ts"
   ],
-  "anexos": [],
-  "ciclos": 1,
+  "anexos": [
+    "orquestracao/execucoes/T-001/revisao-claude.md",
+    "orquestracao/execucoes/T-001-J-4b9c951f-da73-4ef0-9712-7984999023e0/resultado.json"
+  ],
+  "ciclos": 2,
   "replanejamentos": 0,
-  "instrucoes": "Confira src/dominio/tipos.ts contra os dados reais do cenário (cenario.json, eventos.json, documentos_manifesto.json, guia_de_dados.md, acoes_e_evidencias.md e os CSV/JSON em dados/canonico/dados/) e contra docs/stack-v2.md §6 (6.1 tipos centrais, 6.2 quatro dimensões de tempo, 6.3 visibilidade), §7 (7.1 água, 7.2 financeiro, 7.3 prazos, 7.4 eixos separados) e §13, e docs/roteiro-v2.md (§5–6, §9 e §20.1). Amplie somente os contratos de tipo necessários aos próximos testes do oráculo independente: as dimensões de tempo (instante do evento, conhecimento, disponibilidade e competência, sem relógio real), dinheiro em centavos inteiros, volume em m³ inteiros, ausência explícita diferente de zero (tipos que distinguem valor ausente de zero), estados e eixos separados e os marcos E13, E13B e E14 quando constarem das fontes. Regras: (1) só declarações de tipo TypeScript exportadas (type/interface); nenhuma função, constante, fórmula, import de dados ou de React; (2) não renomeie, remova nem altere campos dos tipos existentes (Instante, DiaCivil, Centavos, M3, Evento, Documento, Leitura, Lancamento, Pacote), pois são usados por src/gerado/pacote.ts e ferramentas/compilar_dados.ts; acrescente tipos novos; (3) cada tipo novo leva um comentário curto citando a fonte (arquivo e seção ou campo); (4) não use estados esperados como molde de snapshot nem invente campos ausentes das fontes; se algo não existir nas fontes, registre como risco na resposta em vez de criar o tipo; (5) preserve a ordem e os nomes das chaves reais (ids pacto preservados).",
+  "instrucoes": "Confira src/dominio/tipos.ts contra os dados reais do cenário (cenario.json, eventos.json, documentos_manifesto.json, guia_de_dados.md, acoes_e_evidencias.md e os CSV/JSON em dados/canonico/dados/) e contra docs/stack-v2.md §6 (6.1 tipos centrais, 6.2 quatro dimensões de tempo, 6.3 visibilidade), §7 (7.1 água, 7.2 financeiro, 7.3 prazos, 7.4 eixos separados) e §13, e docs/roteiro-v2.md (§5–6, §9 e §20.1). Amplie somente os contratos de tipo necessários aos próximos testes do oráculo independente: as dimensões de tempo (instante do evento, conhecimento, disponibilidade e competência, sem relógio real), dinheiro em centavos inteiros, volume em m³ inteiros, ausência explícita diferente de zero (tipos que distinguem valor ausente de zero), estados e eixos separados e os marcos E13, E13B e E14 quando constarem das fontes. Regras: (1) só declarações de tipo TypeScript exportadas (type/interface); nenhuma função, constante, fórmula, import de dados ou de React; (2) não renomeie, remova nem altere campos dos tipos existentes (Instante, DiaCivil, Centavos, M3, Evento, Documento, Leitura, Lancamento, Pacote), pois são usados por src/gerado/pacote.ts e ferramentas/compilar_dados.ts; acrescente tipos novos; (3) cada tipo novo leva um comentário curto citando a fonte (arquivo e seção ou campo); (4) não use estados esperados como molde de snapshot nem invente campos ausentes das fontes; se algo não existir nas fontes, registre como risco na resposta em vez de criar o tipo; (5) preserve a ordem e os nomes das chaves reais (ids pacto preservados). CICLO DE CORREÇÃO 2: src/dominio/tipos.ts deste workspace já contém o candidato do ciclo 1. O revisor Claude e o juiz Gemini julgaram PRONTO_FRACO (anexos revisao-claude.md e o resultado.json do julgamento). Corrija o candidato, sem reescrevê-lo do zero, aplicando exatamente: (a) remova ComparacaoFaixaInteira e o campo comparacaoFaixa de ApuracaoBlocoAgua, que codificam a fórmula 98×V/102×V; (b) todo literal de união que não aparece literalmente nas fontes (por exemplo above_rule_limited, inconclusive, applicability_pending, nao_fornecido e as uniões em PT-BR de situação documental, prazo, plano corretivo, consequência hídrica e regra de calendário) deve ser removido ou isolado em tipo próprio com sufixo Proposto/Proposta e comentário \"código proposto; não consta das fontes; conceito em <arquivo §>\"; separe ClassificacaoBlocoAgua em parte canônica e parte proposta; (c) torne InstanteEvento, InstanteConhecimento e InstanteDisponibilidade distintos em compilação por marca de tipo (por exemplo Instante & { readonly __tempo: \"evento\" }), sem runtime, e onde as fontes só têm recorded_at registre isso no comentário e nos riscos; (d) remova EstadoCasoProjetado, que antecipa o formato de saída de projetar(); (e) corrija ApuracaoBlocoAgua.volumeCompleto para um tipo de volume do bloco e não diário, o comentário de BaseMonetaria (o literal constant_2026 está em dados/canonico/dados/economia_tres_anos.csv), DefinicaoPrazo para aceitar prazo por data fixa (vencimento do aporte F1) além de contagem em dias úteis, e BoletimAlerta.base para não restringir a um único literal quando comprovado for false. Mantenha intactas as linhas 1–60 originais e tudo que os dois pareceres conferiram sem divergência. Liste nos riscos cada literal proposto que permanecer.",
   "criterios": [
     {
       "id": "C1",
@@ -74,6 +77,15 @@
       "motivo": "saída estruturada fora das chaves exigidas; o prompt não mostrava o esquema (corrigido em executar.mjs)",
       "diffDentroDoContrato": true,
       "tokens": 185592
+    },
+    {
+      "ciclo": 1,
+      "runId": "T-001-4a1ecbff-3f7c-47d2-bd56-56139d481da9",
+      "status": "concluido",
+      "portao": "BOOT-completo-8fdfe7da (commit 4c4f583, código 0)",
+      "revisao": "PRONTO FRACO (revisor-claude, claude-opus-5-5)",
+      "julgamento": "PRONTO_FRACO (juiz-gemini, run T-001-J-4b9c951f)",
+      "tokens": 177940
     }
   ]
 }
