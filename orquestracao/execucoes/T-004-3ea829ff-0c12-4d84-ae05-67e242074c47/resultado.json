@@ -1,0 +1,167 @@
+{
+  "runId": "T-004-3ea829ff-0c12-4d84-ae05-67e242074c47",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-004",
+  "papel": "oraculo",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 164564,
+    "output_tokens": 36811,
+    "thinking_tokens": 22164,
+    "cache_read_tokens": 869244,
+    "total_tokens": 201375
+  },
+  "turnos": 4,
+  "duracaoMs": 400910,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 18,
+  "ferramentasNegadas": [],
+  "invocacoes": 11,
+  "diff": [
+    {
+      "path": "testes/projecao.oraculo.test.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "c9c6a876632079e84397e307d01e7565e9c6eeb287a69ef98f7af30c38d2f1da"
+    }
+  ],
+  "escritaAntes": {
+    "testes/projecao.oraculo.test.ts": null
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-004-3ea829ff-0c12-4d84-ae05-67e242074c47/candidato.patch",
+    "sha256": "692d0d25b8c559efebfe52ea78e6af26b99c8b44c42ac2f034263ca5e8dbba00"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Criado o oráculo independente em testes/projecao.oraculo.test.ts em TypeScript estrito (sem any implícito e sem dependências novas) contra a interface pública de orquestracao/tarefas/API-MOTOR.md. O arquivo implementa conversão explícita e tipada de dados/canonico/estados_esperados.json para as convenções da API (9 campos monetários ×100 em centavos inteiros; interval_low_m3_x100 = 98×observed_m3 e interval_high_m3_x100 = 102×observed_m3 validados contra Math.round(interval_*_m3×100) do arquivo e garantindo ausência das chaves legadas; preservação estrita de null) e cobre todos os 16 estados campo a campo, ordemEventos (16 ids com E13 → E13B → E14), os critérios 2, 3, 4, 5, 7, 8, 9 e 10 de docs/roteiro-v2.md §20.1 e docs/stack-v2.md §13.1, determinismo em chamadas repetidas e sob vi.useFakeTimers/vi.setSystemTime em datas distintas (inclusive posterior a 2035-12-21T17:00:00-05:00), e lançamento de Error para ids desconhecidos.",
+    "arquivos": [
+      "testes/projecao.oraculo.test.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "testes/projecao.oraculo.test.ts:L10-L13 importa projetar, blocoAgua, ordemEventos e type ProjecaoCaso exclusivamente de ../src/dominio/projetar (ausente nesta etapa) e dados/canonico/estados_esperados.json, em TS estrito e sem expects condicionais; pronto para o orquestrador registrar o vermelho esperado com npm run portao e validar o verde junto com T-005."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "testes/projecao.oraculo.test.ts:L99-L147 (converterUsdParaCentavos, converterBlocoAgua, converterEstadoEsperado) e L177-L233 verificam todos os 16 itens de dados/canonico/estados_esperados.json campo a campo, conferem 98×observed_m3 === Math.round(interval_low_m3×100) e 102×observed_m3 === Math.round(interval_high_m3×100), rejeitam chaves interval_low_m3/interval_high_m3, verificam inteiros e preservam null."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "testes/projecao.oraculo.test.ts:L235-L475 contém testes nomeados citando docs/roteiro-v2.md §20.1 e docs/stack-v2.md §13.1 para ordemEventos (L235-L259), Critério 2 em E00 com null !== 0 e bloqueio de 13000/580 (L262-L290), Critério 3 com bordas locais e UTC em blocoAgua (L292-L308), Critério 4 em E00–E02 com D19 (L310-L327), Critério 5 em E04–E05 (L329-L342), Critério 7 em E07–E13B sem dupla contagem (L344-L391), Critério 8 exposição zero em E09–E13B (L393-L405), Critério 9 status above_rule em E12–E14 (L407-L414), Critério 10 em E14 com prazo no prazo, transição pendente e devedor mantido (L416-L437), determinismo com relógio falso (L440-L467) e erro para id desconhecido (L469-L474)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "testes/projecao.oraculo.test.ts:L10-L13 utiliza somente a interface pública exportada definida em orquestracao/tarefas/API-MOTOR.md e deriva os valores esperados exclusivamente de dados/canonico/estados_esperados.json, docs/roteiro-v2.md e docs/stack-v2.md, sem detalhes internos do motor."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente testes/projecao.oraculo.test.ts foi criado/alterado neste workspace."
+      }
+    ],
+    "riscos": [
+      "Sem acesso a terminal neste workspace, tsc --noEmit, oxlint e vitest não foram executados localmente; o orquestrador deve confirmar o vermelho exclusivo por ausência de src/dominio/projetar.ts via npm run portao.",
+      "Em T-005, o tipo exportado ProjecaoCaso precisa declarar todas as 21 chaves de topo e os blocos water.normal/water.alert com interval_low_m3_x100 e interval_high_m3_x100 conforme orquestracao/tarefas/API-MOTOR.md para que as verificações tipadas sobre ProjecaoCaso compilem em tsc --noEmit."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-004",
+  "risco": "R3",
+  "candidatoBase": "494705836f6a20177f66b6c47accf7a6b2ce8985bf8da79ad477e7f539da8981",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

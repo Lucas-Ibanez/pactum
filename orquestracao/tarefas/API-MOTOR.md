@@ -29,6 +29,26 @@ Tem as mesmas chaves e a mesma estrutura de cada item de `dados/canonico/estados
 
 Os demais campos têm o mesmo valor e tipo do arquivo: strings, booleanos, inteiros e `available_documents` na mesma ordem. Volumes (`observed_m3`, `budget_m3`, `observed_total_m3`, `full_month_total_m3`) são m³ inteiros.
 
+## Esclarecimentos v1.1 (01/12/2026)
+
+Duas lacunas foram apontadas pelo motor no ciclo 0. Esta seção as fecha sem alterar a v1.
+
+- **`available_documents`:** ids dos documentos com `available_at ≤ as_of`, em ordem crescente de id por comparação de texto. Por exemplo, D08A vem antes de D08F, que vem antes de D09, e D22 é o último. A ordem do manifesto não é a ordem de saída.
+- **`as_of`:** é o `recorded_at` do evento `ate`.
+- **`financial_status`:** vocabulário fechado, derivado das ações financeiras ocorridas até o evento (stack §7.2, "Efeitos") e do fim da cura. A cura termina 5 dias úteis depois do aviso financeiro, às 17h (stack §7.3); em 2035 isso é 10/12 às 17h. Vale o primeiro estado da lista abaixo, de baixo para cima, cuja condição já ocorreu:
+
+| Valor | Condição |
+| --- | --- |
+| `partial_receipt` | recebido confirmado menor que o devido e nenhum aviso financeiro (`issue_financial_notice`) até o evento |
+| `cure_period` | aviso financeiro já emitido e o instante do evento é anterior ao fim da cura |
+| `cure_expired_balance_open` | cura vencida no instante do evento, saldo ainda aberto e nenhum acionamento autorizado |
+| `draw_authorized_not_received` | acionamento autorizado (`authorize_draw`), pedido em curso, sem aceite documental do banco |
+| `bank_documents_accepted_not_received` | aceite documental do banco (`accept_draw_documents`), pedido em curso, ainda sem honra |
+| `bank_honored_credit_pending` | honra do banco (`confirm_settlement`): valor em conciliação, crédito da beneficiária ainda não confirmado |
+| `benefit_received` | crédito da beneficiária confirmado (`confirm_beneficiary_credit`); recebido igual ao devido |
+
+Eventos sem efeito financeiro (contestação, parecer, plano, venda de ativo etc.) não mudam o estado financeiro.
+
 ## Convenções dos testes
 
 - Vitest em `testes/*.test.ts`, ambiente node: `import { describe, it, expect, vi } from 'vitest'`.

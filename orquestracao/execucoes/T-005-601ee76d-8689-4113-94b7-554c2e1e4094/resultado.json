@@ -1,0 +1,207 @@
+{
+  "runId": "T-005-601ee76d-8689-4113-94b7-554c2e1e4094",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-005",
+  "papel": "dominio",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 86939,
+    "output_tokens": 18599,
+    "thinking_tokens": 11864,
+    "cache_read_tokens": 575008,
+    "total_tokens": 105538
+  },
+  "turnos": 4,
+  "duracaoMs": 217572,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 24,
+  "ferramentasNegadas": [],
+  "invocacoes": 11,
+  "diff": [
+    {
+      "path": "src/dominio/financeiro.ts",
+      "tipo": "alterado",
+      "antes": "bb344cb6724701b6e7aa67c11aa0f1d463291be8df40cc483ff85d0fc91d0968",
+      "depois": "baa4ed5405d0648158426c3c7e0f614f45d12e2d7b76cb7aa9d1bba983304d35"
+    },
+    {
+      "path": "src/dominio/projecao.ts",
+      "tipo": "alterado",
+      "antes": "d9c1417d3dc0f6d81aca30da8ccbcd7eceddcf1fc6fb24752fb82707d2490ef5",
+      "depois": "5b142ed29221f4c68214f71d3b09be76bcd855cd83844d8eb3108f041b5804c9"
+    }
+  ],
+  "escritaAntes": {
+    "src/dominio/projetar.ts": {
+      "tipo": "arquivo",
+      "bytes": 4754,
+      "sha256": "f9e9fd2d904b19e264a9c088d3d477a902de863ee6dcd50f338ee2cff71e405c"
+    },
+    "src/dominio/projecao.ts": {
+      "tipo": "arquivo",
+      "bytes": 1793,
+      "sha256": "d9c1417d3dc0f6d81aca30da8ccbcd7eceddcf1fc6fb24752fb82707d2490ef5"
+    },
+    "src/dominio/agua.ts": {
+      "tipo": "arquivo",
+      "bytes": 5122,
+      "sha256": "48330abb0c5fe06e357a4b3b56b5ae915603ad57a1127e5e9382a2e5d3def506"
+    },
+    "src/dominio/financeiro.ts": {
+      "tipo": "arquivo",
+      "bytes": 6870,
+      "sha256": "bb344cb6724701b6e7aa67c11aa0f1d463291be8df40cc483ff85d0fc91d0968"
+    },
+    "src/dominio/prazos.ts": {
+      "tipo": "arquivo",
+      "bytes": 5206,
+      "sha256": "8cff29b3655d34c3c8a9b89118d1e1d6ccaf993c01a34c31f381f6e6669607f9"
+    },
+    "src/dominio/tipos.ts": {
+      "tipo": "arquivo",
+      "bytes": 27070,
+      "sha256": "ba5b9ff09e3f795d5e476c18a0e9812384836a6303061cb84cb091b4aa4815fa"
+    },
+    "ferramentas/compilar_dados.ts": {
+      "tipo": "arquivo",
+      "bytes": 21122,
+      "sha256": "4e6cb34d4608150b82710f2a90ca11ad44b286aea6314fdec491adac8e1eaeb2"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-005-601ee76d-8689-4113-94b7-554c2e1e4094/candidato.patch",
+    "sha256": "b28f2a35f61e5e3aaeb17730c27cf98105b721b73b9069e39f95d273a0a43c9b"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Corrigida exclusivamente a derivação de financial_status em src/dominio/financeiro.ts e tipado o vocabulário fechado StatusFinanceiroProjecao em src/dominio/projecao.ts conforme os Esclarecimentos v1.1 de orquestracao/tarefas/API-MOTOR.md. A função derivarStatusFinanceiro calcula o fim da cura em 5 dias úteis às 17h a partir do evento issue_financial_notice (via calcularPrazoDiasUteis e prazoVencido) e avalia, de baixo para cima, os sete estados fechados (benefit_received, bank_honored_credit_pending, bank_documents_accepted_not_received, draw_authorized_not_received, cure_expired_balance_open, cure_period e partial_receipt) somente a partir das ações financeiras ocorridas até o evento e das contas projetadas, preservando intactos os demais módulos e cálculos já aprovados no ciclo 0.",
+    "arquivos": [
+      "src/dominio/financeiro.ts",
+      "src/dominio/projecao.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "Derivação de financial_status corrigida para todos os 16 eventos (E00–E14) em src/dominio/financeiro.ts:91-154 conforme API-MOTOR v1.1; a execução efetiva de npm run portao e testes/projecao.oraculo.test.ts cabe ao orquestrador (sem terminal neste workspace)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/dominio/projecao.ts:17-24 e 52-74 define StatusFinanceiroProjecao com o vocabulário fechado da API-MOTOR v1.1 em ProjecaoCaso, preservando centavos inteiros, centésimos de m³ inteiros, null para ausências e os exports de src/dominio/projetar.ts."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/dominio/financeiro.ts:91-154 deriva financial_status exclusivamente das ações financeiras (issue_financial_notice, authorize_draw, accept_draw_documents, confirm_settlement, confirm_beneficiary_credit), contas consolidadas e cálculo de prazo de cura (calcularPrazoDiasUteis/prazoVencido), sem tabela por evento e sem leitura de estados_esperados.json."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/dominio/financeiro.ts:1-240 e src/dominio/projecao.ts:1-74 mantêm domínio puro sem React, I/O ou relógio real; src/dominio/agua.ts não foi alterado e mantém desigualdades inteiras exatas."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente src/dominio/financeiro.ts e src/dominio/projecao.ts (ambos autorizados no contrato) foram alterados; src/gerado/, ferramentas/compilar_dados.ts, src/dominio/tipos.ts e os demais módulos do ciclo 0 permaneceram inalterados."
+      }
+    ],
+    "riscos": [
+      "Sem acesso a terminal neste workspace; a confirmação final de tsc --noEmit, oxlint e testes/projecao.oraculo.test.ts depende do portão executado pelo orquestrador."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-005",
+  "risco": "R3",
+  "candidatoBase": "3c749bef6369f92bb9096c73526b3d85b42e968260dd27256f26590520cd03f9",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

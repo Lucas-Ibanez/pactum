@@ -1,0 +1,30 @@
+{
+  "origem": "setup",
+  "autorizacao": "Lucas no chat VS Code: T-005: src/gerado regenerado por ferramentas/compilar_dados.ts",
+  "antes": "ab1bd0b28a2c6f432a52aa7d96ca0206d3384933e6f5d2aafd09e43e744c33f8",
+  "alteracoes": [
+    {
+      "path": "src/gerado/manifesto-build.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 5299,
+        "sha256": "1d76c8702bd0d62d7fd6acf61d9fe31b91748d77227c5403b52f0fec22f7b8c9"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5456,
+        "sha256": "64c409bd535290bb0ef49f63bf362dde0a3da616834d0e4ac0c8b8499909dceb"
+      }
+    },
+    {
+      "path": "src/gerado/parametros.ts",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1282,
+        "sha256": "5c3819165347bdfc011ba00d53655288d1b96c5717b3413be53f2321d43ad53f"
+      }
+    }
+  ],
+  "depois": "a4be36e3553187816993c1e459972f62dca423a8d3af55ef8d7af3acd97e753f"
+}
