@@ -3,7 +3,7 @@
   "papel": "revisor-claude",
   "estado": "autorizada",
   "risco": "R3",
-  "modelo": "claude-opus-5-5-high",
+  "modelo": "gemini-4-neon-high",
   "esforco": "high",
   "escrita": [],
   "leitura": [
@@ -29,21 +29,47 @@
   ],
   "ciclos": 0,
   "replanejamentos": 0,
-  "instrucoes": "Revise de forma independente o oráculo do replay T-006: testes/replay.oraculo.test.ts no commit 0f1fcda da branch tarefa/T-006 (diff no anexo diff-completo.patch). Contrato: orquestracao/tarefas/T-006.json e T-006.md; interface sob teste: orquestracao/tarefas/API-REPLAY.md (v1), com o estado do caso vindo de projetar e ordemEventos da API-MOTOR v1.1 (src/dominio/projetar.ts e projecao.ts estão no workspace só para você conferir tipos e exportações). A implementação src/replay/navegacao.ts ainda não existe: o C1 é o vermelho documentado no anexo vermelho.md (tsc e vitest falham só pela ausência do módulo; com uma declaração só de tipos da API, tsc dá código 0; lint limpo). Resposta do oráculo: anexo resposta.md. Confira por conta própria: (1) fidelidade à API-REPLAY: cada teste exige exatamente o que a API diz, sem exigir comportamento que ela não define nem afrouxar o que ela define (preste atenção à precedência e aos estados de lerUrl, à preservação de foco, a reiniciar, a entradas inválidas e aos modificadores de teclado); (2) o mapeamento de capítulos confere com as cenas S1–S5 de dados/canonico/cenario.json; (3) cobertura dos 13 itens das instruções do T-006 e dos grupos Replay e URL de docs/stack-v2.md §13.2, §8.2 itens 2 e 3 e roteiro §20.1 item 2, com nomes que citam a fonte; (4) independência: só interfaces públicas, projeções comparadas a projetar() e não a valores copiados ou inventados; (5) testes que passariam com uma implementação errada (asserções fracas, toEqual entre o mesmo objeto, laços vazios, testes que não chegam a afirmar nada) ou que falhariam com uma implementação correta; (6) TypeScript estrito, sem dependências novas, um único arquivo. Avalie C1 a C5 do T-006. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e trecho.",
+  "instrucoes": "Revise de forma independente o oráculo do replay T-006 (predefinição de cotas 1, ARQ-05: você roda como revisor com Gemini 4 Neon, o mesmo modelo que escreveu o oráculo; por isso não aceite nada por confiança no autor e confira cada asserção contra a API-REPLAY): testes/replay.oraculo.test.ts no commit 0f1fcda da branch tarefa/T-006 (diff no anexo diff-completo.patch). Contrato: orquestracao/tarefas/T-006.json e T-006.md; interface sob teste: orquestracao/tarefas/API-REPLAY.md (v1), com o estado do caso vindo de projetar e ordemEventos da API-MOTOR v1.1 (src/dominio/projetar.ts e projecao.ts estão no workspace só para você conferir tipos e exportações). A implementação src/replay/navegacao.ts ainda não existe: o C1 é o vermelho documentado no anexo vermelho.md (tsc e vitest falham só pela ausência do módulo; com uma declaração só de tipos da API, tsc dá código 0; lint limpo). Resposta do oráculo: anexo resposta.md. Confira por conta própria: (1) fidelidade à API-REPLAY: cada teste exige exatamente o que a API diz, sem exigir comportamento que ela não define nem afrouxar o que ela define (preste atenção à precedência e aos estados de lerUrl, à preservação de foco, a reiniciar, a entradas inválidas e aos modificadores de teclado); (2) o mapeamento de capítulos confere com as cenas S1–S5 de dados/canonico/cenario.json; (3) cobertura dos 13 itens das instruções do T-006 e dos grupos Replay e URL de docs/stack-v2.md §13.2, §8.2 itens 2 e 3 e roteiro §20.1 item 2, com nomes que citam a fonte; (4) independência: só interfaces públicas, projeções comparadas a projetar() e não a valores copiados ou inventados; (5) testes que passariam com uma implementação errada (asserções fracas, toEqual entre o mesmo objeto, laços vazios, testes que não chegam a afirmar nada) ou que falhariam com uma implementação correta; (6) TypeScript estrito, sem dependências novas, um único arquivo. Avalie C1 a C5 do T-006. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e trecho.",
   "criterios": [
-    { "id": "C1", "comando": "npm run portao", "esperado": "vermelho documentado no anexo: falha só por ausência de src/replay/navegacao.ts" },
-    { "id": "C2", "esperado": "toda ação de AcaoNavegacao tem testes de efeito, limite e entrada inválida; nenhum teste aceita salto para evento diferente do pedido" },
-    { "id": "C3", "esperado": "grupos Replay e URL de stack §13.2 e roteiro §20.1 item 2 com testes nomeados; projeções comparadas a projetar() nos 16 eventos" },
-    { "id": "C4", "esperado": "independência: só interfaces públicas de API-REPLAY e API-MOTOR; nada inventado" },
-    { "id": "C5", "esperado": "somente testes/replay.oraculo.test.ts alterado" }
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado no anexo: falha só por ausência de src/replay/navegacao.ts"
+    },
+    {
+      "id": "C2",
+      "esperado": "toda ação de AcaoNavegacao tem testes de efeito, limite e entrada inválida; nenhum teste aceita salto para evento diferente do pedido"
+    },
+    {
+      "id": "C3",
+      "esperado": "grupos Replay e URL de stack §13.2 e roteiro §20.1 item 2 com testes nomeados; projeções comparadas a projetar() nos 16 eventos"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só interfaces públicas de API-REPLAY e API-MOTOR; nada inventado"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente testes/replay.oraculo.test.ts alterado"
+    }
   ],
   "aprovacaoPlano": {
     "responsavel": "Lucas",
     "data": "2026-12-01",
-    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo os dois, pode disparar' (cadeia T-006: oráculo e revisão; julgamento e R3 junto com o T-007)."
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Refaça a revisão T-006-R com Gemini Neon' (predefinição 1 ativa, ARQ-05), sobre a cadeia T-006 aprovada em 'Aprovo os dois, pode disparar'."
   },
   "cadeia": {
     "candidato": "0f1fcda (tarefa/T-006)",
     "julgamento": "juiz-gemini junto com a implementação T-007"
-  }
+  },
+  "historicoTentativas": [
+    {
+      "tentativa": 1,
+      "runId": "T-006-R-182e9499-f0ed-4940-9ff4-a7487fa9297a",
+      "modelo": "claude-opus-5-5-high",
+      "status": "rejeitado",
+      "motivo": "cota Claude da assinatura Google esgotada (429 RESOURCE_EXHAUSTED); sem saída estruturada; raiz intacta",
+      "tokens": 105506
+    }
+  ]
 }
