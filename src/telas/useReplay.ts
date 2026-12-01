@@ -69,7 +69,8 @@ export function obterNomeAtor(ator: string): string {
   if (conhecido !== undefined) {
     return conhecido;
   }
-  return pacote.atores[ator] ?? ator;
+  const atoresPacote: Readonly<Record<string, string>> = pacote.atores;
+  return atoresPacote[ator] ?? ator;
 }
 
 function montarAnuncioEvento(eventoId: string): string {
