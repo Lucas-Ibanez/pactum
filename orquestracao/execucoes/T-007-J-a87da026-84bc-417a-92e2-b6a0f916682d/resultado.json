@@ -1,0 +1,152 @@
+{
+  "runId": "T-007-J-a87da026-84bc-417a-92e2-b6a0f916682d",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-007-J",
+  "papel": "juiz-gemini",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 172258,
+    "output_tokens": 28450,
+    "thinking_tokens": 14243,
+    "cache_read_tokens": 836315,
+    "total_tokens": 200708
+  },
+  "turnos": 4,
+  "duracaoMs": 494359,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 26,
+  "ferramentasNegadas": [],
+  "invocacoes": 10,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Julgamento independente conjunto do oráculo T-006 (testes/replay.oraculo.test.ts, execução T-006-c7a8b9ea-7bc6-4676-8823-66f05b602acc) e da implementação T-007 (src/replay/navegacao.ts, execução T-007-d5874503-f3da-4a56-bbc4-704e1617373e) no candidato commit 214a4175b65a548ff80f8c7c748bc7ab921b1163 (214a417, branch tarefa/T-007 sobre tarefa/T-006). Predefinição de cotas 1 (ARQ-05): modelo pedido/observado Gemini 4 Neon (gemini-4-neon-high) em toda a trilha, sem verificador de outro provedor por decisão do Lucas; esforço pedido high não comprovado pela CLI. Decisão orientada pela skill .agents/skills/veredito/SKILL.md. Todos os critérios C1–C5 do T-007 e C1–C5 do T-006 estão atendidos: (1) o verde no portão (BOOT-completo-b9b507cb-c15a-474c-979c-6e6deaa8aecb.json, código 0, Vitest 68/68, e2e 6/6, guardas 50/50) vem da implementação cumprindo a API-REPLAY v1 contra o oráculo inalterado desde o vermelho documentado (709 linhas, 35 testes rigorosos sem asserções vacuas); (2) todos os tipos, constantes, funções, ações, limites E00/E14, inválidos, foco, reiniciar, precedência 1–5 de lerUrl, formato de escreverUrl e teclado com 4 modificadores cumprem a API-REPLAY v1 à letra; (3) versaoCenario e capitulos derivam de src/gerado/pacote.ts e coincidem com S1–S5 de dados/canonico/cenario.json, com navegação por ordemEventos (E13 → E13B → E14); (4) projecaoDoCursor delega somente a projetar(estado.evento) e voltar de E14 a E00 devolve exatamente projetar('E00') sem 13000 nem 580 (conferido em dados/canonico/estados_esperados.json:3-56 vs :933-1001, roteiro §20.1 item 2); (5) núcleo puro, determinístico, sem React/DOM/relógio/aleatoriedade/rede/arquivo e sem mutação; (6) independência preservada no contrato T-007 e no oráculo; (7) os pareceres T-006-R e T-007-R procedem: na implementação não há achados e no oráculo resta apenas o achado menor de autocontenção em testes/replay.oraculo.test.ts:218,241, já coberto por Object.freeze em :395-396,409-416. Validade do T-006 confirmada integralmente (C1 vermelho documentado e agora verde; C2 todas as ações/limites/inválidos sem salto indevido; C3 grupos Replay/URL de stack §13.2 e roteiro §20.1 item 2 comparados a projetar() nos 16 eventos; C4 só interfaces públicas; C5 somente testes/replay.oraculo.test.ts alterado).",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/BOOT-completo-b9b507cb-c15a-474c-979c-6e6deaa8aecb.json:1-168 comprova npm run portao com código 0 no commit exato 214a4175b65a548ff80f8c7c748bc7ab921b1163 (214a417): integridade, skills, agentes, tokens, dados, typecheck (0), lint (0, sem avisos nos arquivos da tarefa), test (Vitest 5.1.2, 3 arquivos, 68/68), varredura (0), vite (0), orcamento (91563 bytes gzip), marca (0), e2e (6/6) e guardas (50/50). Conferência direta com .pactum/anexos/orquestracao/execucoes/T-006/vermelho.md:3,9 confirma que testes/replay.oraculo.test.ts mantém exatamente 709 linhas, os 2 imports de ../src/replay/navegacao (L4-24) e os 3 callbacks em capitulos nas linhas exatas L95, L99 e L299 registradas no vermelho (skill veredito)."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "Conferência item a item contra orquestracao/tarefas/API-REPLAY.md:13-107: src/replay/navegacao.ts exporta os 7 tipos exatos (L6-42), as 4 constantes (L48-112) e as 6 funções: capituloDe lançando Error fora de ordemEventos (L119-128); reduzirNavegacao cumprindo as 6 ações, limites E00/E14, preservação de foco, reiniciar para estadoInicial, rejeição estrita de capítulos não inteiros 1..5 via === incluindo NaN/Infinity/2.5 (L65-67,L166-175), irPara sensível a caixa via Map de ordemEventos (L55-58,L177-182) e focar (L184-189); lerUrl com URLSearchParams (com/sem '?', primeiro valor, presença de chave vazia, chaves desconhecidas ignoradas) na precedência exata das regras 1 a 5 (L208-247); escreverUrl produzindo '?v=<versaoCenario>&evento=<id>' + '&foco=<foco>' opcional (L252-260); acaoDaTecla mapeando ArrowRight/ArrowLeft/Home e devolvendo null para outras teclas ou qualquer modificador altKey/ctrlKey/metaKey/shiftKey (L265-280). O oráculo exige cada item em 35 testes (testes/replay.oraculo.test.ts:77-709), incluindo 80 ida-e-voltas de URL (:421-433) e 12 combinações de modificadores (:628-647)."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "src/replay/navegacao.ts:48 deriva versaoCenario diretamente de pacote.versao (src/gerado/pacote.ts:5 = '2.0'). src/replay/navegacao.ts:70-98 deriva capitulos de [...pacote.eventos].sort((a, b) => a.ordem - b.ordem) agrupados por evento.capitulo 1..5, correspondendo exatamente às cenas S1=[E00], S2=[E01..E04], S3=[E05..E07], S4=[E08..E13,E13B] e S5=[E14] de dados/canonico/cenario.json:106-163 (S0 e S6 vazias) e concatenando em ordemEventos (src/dominio/projetar.ts:15-29, com E13B entre E13 e E14). Toda navegação usa ordemEventos/indicePorEvento (src/replay/navegacao.ts:55-58,139-182). projecaoDoCursor delega unicamente a projetar(estado.evento) (src/replay/navegacao.ts:200-202), sem regra de negócio no replay. Voltar de E14 a E00 devolve projetar('E00') com water.full_month_total_m3 null e sem 13000 nem 580, conferido contra dados/canonico/estados_esperados.json:3-56 (E00) e :933-1001 (E14) e testado em testes/replay.oraculo.test.ts:275-372 (docs/stack-v2.md §13.2 Replay e docs/roteiro-v2.md §20.1 item 2)."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "src/replay/navegacao.ts:1-280 é TypeScript estrito sem any, importa apenas ../dominio/projetar e ../gerado/pacote, sem React, window/document/location/history/localStorage, Date/Date.now/performance, Math.random, rede ou arquivo (usa apenas URLSearchParams, permitido pela API-REPLAY §URL). Congela focos (:51), capitulos e seus elementos/arrays (:88-98) e estadoInicial (:109-112) com Object.freeze; ordena cópia de pacote.eventos (:70); nunca muta estado em reduzirNavegacao (:134-194). Verificado pelo oráculo com Object.freeze e snapshot separado para todas as ações (testes/replay.oraculo.test.ts:374-418) e por determinismo com vi.useFakeTimers/vi.setSystemTime em 4 datas incluindo 2035-12-25 após o prazo de 21/12 (:650-709)."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/T-007/diff-completo.patch:1-1001 contra a main contém exatamente dois arquivos criados e nenhuma outra modificação: src/replay/navegacao.ts (L1-286, 280 linhas) e testes/replay.oraculo.test.ts (L287-1001, 709 linhas idênticas às do workspace e ao vermelho documentado em T-006/vermelho.md:3,9). Independência preservada: orquestracao/tarefas/T-007.json:11-20 exclui testes/replay.oraculo.test.ts e dados/canonico/estados_esperados.json da leitura do implementador, o passo guardas (50/50) no portão valida a política de escopo, e testes/replay.oraculo.test.ts:1-24 consome exclusivamente as exportações públicas de API-REPLAY v1 e API-MOTOR v1.1."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "testes/replay.oraculo.test.ts:218,241",
+        "descricao": "Confirma-se o achado menor da revisão T-006-R: nos testes de entrada inválida de saltarCapitulo (:213-220) e irPara (:238-243), expect(resultado).toEqual(origem) compara o retorno com a mesma referência mutável origem passada a reduzirNavegacao, sem Object.freeze nem snapshot separado. Isoladamente, esses dois testes não detectariam mutação in-place de origem seguida de retorno da mesma referência; contudo, o risco já é fechado na mesma suíte pelo teste de imutabilidade com Object.freeze e snapshot independente em testes/replay.oraculo.test.ts:395-396,409-416, e a implementação src/replay/navegacao.ts:166-182 não muta estado. Não impede aprovação."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-007-J",
+  "risco": "R3",
+  "candidatoBase": "620f0275a2c96f56e6b8b33daf2b220ce4e2636251b7c114cad14799ad612981",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

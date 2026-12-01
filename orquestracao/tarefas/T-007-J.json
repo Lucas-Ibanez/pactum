@@ -1,0 +1,55 @@
+{
+  "id": "T-007-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/replay/",
+    "src/dominio/",
+    "src/gerado/pacote.ts",
+    "testes/replay.oraculo.test.ts",
+    "dados/canonico/cenario.json",
+    "dados/canonico/estados_esperados.json",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/decisoes-integracao-setup.md",
+    "orquestracao/tarefas/API-REPLAY.md",
+    "orquestracao/tarefas/API-MOTOR.md",
+    "orquestracao/tarefas/T-006.json",
+    "orquestracao/tarefas/T-007.json"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-007/diff-completo.patch",
+    "orquestracao/execucoes/BOOT-completo-b9b507cb-c15a-474c-979c-6e6deaa8aecb.json",
+    "orquestracao/execucoes/T-006/vermelho.md",
+    "orquestracao/execucoes/T-006-R-9c7d4904-eda3-489f-8fb6-7e8a3f0a8014/resposta.md",
+    "orquestracao/execucoes/T-007-d5874503-f3da-4a56-bbc4-704e1617373e/resposta.md",
+    "orquestracao/execucoes/T-007-R-5ad39a3a-fc58-4ee8-9876-a69e8cce1a1c/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue de forma independente, em conjunto, o oráculo do replay T-006 (testes/replay.oraculo.test.ts) e a implementação T-007 (src/replay/navegacao.ts). Candidato: commit 214a417 da branch tarefa/T-007, que parte da tarefa/T-006 (diff completo contra a main no anexo). Contratos: orquestracao/tarefas/T-006.json e T-007.json; interface: orquestracao/tarefas/API-REPLAY.md (v1), com o estado do caso vindo de projetar da API-MOTOR v1.1. Predefinição de cotas 1 (ARQ-05): oráculo, implementação, revisões e este julgamento usam Gemini 4 Neon; sem verificador de outro provedor, por decisão do Lucas. Por isso, confira por conta própria e não aceite os pareceres anteriores sem verificação. Anexos: portão C1 (BOOT-completo-b9b507cb…json: commit 214a417, código 0, Vitest 68/68, e2e 6/6, guardas 50/50), vermelho documentado do oráculo, revisão do oráculo (APROVADO, um achado menor), resposta do implementador e revisão da implementação (APROVADO, sem achados). Questões centrais: (1) o verde vem da implementação cumprindo a API, e não de testes fracos ou alterados (compare o oráculo com o vermelho documentado e procure asserções que passariam com uma implementação errada); (2) a API-REPLAY é cumprida à letra pela implementação e exigida à letra pelo oráculo: tabela de ações, limites E00/E14, entradas inválidas, preservação de foco, reiniciar, regras 1 a 5 e precedência de lerUrl, formato de escreverUrl, teclado e modificadores; (3) versão e capítulos derivados do pacote gerado e iguais às cenas S1–S5 de dados/canonico/cenario.json, navegação por ordemEventos com E13B entre E13 e E14; (4) o replay não recalcula regra: projecaoDoCursor é projetar(estado.evento), e voltar de E14 a E00 dá exatamente projetar('E00') (roteiro §20.1 item 2; confira com dados/canonico/estados_esperados.json que E00 não contém valores futuros); (5) pureza e determinismo, sem React, DOM global, relógio, aleatoriedade, rede ou arquivo, e sem mutação do estado recebido; (6) independência: o implementador não teve acesso ao oráculo nem às expectativas (leitura do contrato T-007), e o oráculo usa só as interfaces públicas; (7) os achados dos pareceres procedem. Avalie C1 a C5 do T-007 e, no resumo, a validade do T-006 (C1 a C5 dele). Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e trecho.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "código 0 no candidato 214a417 com o oráculo T-006 presente e inalterado (conferir anexo)" },
+    { "id": "C2", "esperado": "API exata da API-REPLAY v1, cumprida pela implementação e exigida pelo oráculo" },
+    { "id": "C3", "esperado": "versão e capítulos derivados do pacote; navegação por ordemEventos; projeção só por projetar(); sem vazamento ao voltar no tempo" },
+    { "id": "C4", "esperado": "núcleo puro e determinístico; não muta o estado recebido" },
+    { "id": "C5", "esperado": "somente src/replay/navegacao.ts e testes/replay.oraculo.test.ts alterados; oráculo intacto desde o vermelho; independência preservada" }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Siga com a cadeia completa até o julgamento' (cadeia T-006 + T-007, predefinição de cotas 1)."
+  },
+  "cadeia": {
+    "candidato": "214a417 (tarefa/T-007)",
+    "revisoes": "T-006-R-9c7d4904 (APROVADO) e T-007-R-5ad39a3a (APROVADO)",
+    "aprovacaoR3": "Lucas, em conjunto, sobre o diff exato",
+    "integracao": "Lucas"
+  }
+}
