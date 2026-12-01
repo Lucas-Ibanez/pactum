@@ -1,0 +1,111 @@
+diff --git a/e2e/jornada.spec.ts b/e2e/jornada.spec.ts
+index 13dfc5a..456e870 100644
+--- a/e2e/jornada.spec.ts
++++ b/e2e/jornada.spec.ts
+@@ -2009,7 +2009,7 @@ test('acessibilidade axe sem violação séria ou crítica e sem rolagem do docu
+   }
+ });
+ 
+-test('Complemento v2.2 — retrato da analista nos 18 passos com alt exato, data-pose da tabela, carga completa, srcset 512w e 1024w, proporção 1:1, sem title e sem pose futura no DOM (API-JORNADA §Complemento v2.2)', async ({
++test('Complemento v2.2 — retrato da analista nos 18 passos com alt exato, data-pose da tabela, carga completa, srcset 512w e 1024w, sizes, width e height explícitos, proporção 1:1, sem title e sem pose futura no DOM (API-JORNADA §Complemento v2.2)', async ({
+   page,
+ }) => {
+   expect(PASSOS_JORNADA).toHaveLength(18);
+@@ -2072,6 +2072,27 @@ test('Complemento v2.2 — retrato da analista nos 18 passos com alt exato, data
+       `srcset do retrato em ${passo.id} deve conter descritor 1024w (atual: "${String(srcset)}")`,
+     ).toBe(true);
+ 
++    const sizes = await retrato.getAttribute('sizes');
++    expect(
++      (sizes ?? '').trim().length,
++      `retrato em ${passo.id} deve declarar atributo sizes presente`,
++    ).toBeGreaterThan(0);
++
++    const widthAttr = (await retrato.getAttribute('width'))?.trim() ?? '';
++    const heightAttr = (await retrato.getAttribute('height'))?.trim() ?? '';
++    expect(
++      widthAttr,
++      `retrato em ${passo.id} deve declarar atributo width explícito e positivo (atual: "${widthAttr}")`,
++    ).toMatch(/^[1-9]\d*$/);
++    expect(
++      heightAttr,
++      `retrato em ${passo.id} deve declarar atributo height explícito e positivo (atual: "${heightAttr}")`,
++    ).toMatch(/^[1-9]\d*$/);
++    expect(
++      Number(widthAttr),
++      `atributos width (${widthAttr}) e height (${heightAttr}) do retrato em ${passo.id} devem ser iguais`,
++    ).toBe(Number(heightAttr));
++
+     const rectRetrato = await obterRetanguloViewport(retrato, `retrato em ${passo.id}`);
+     expect(rectRetrato.width, `largura do retrato em ${passo.id}`).toBeGreaterThan(0);
+     expect(rectRetrato.height, `altura do retrato em ${passo.id}`).toBeGreaterThan(0);
+@@ -2161,7 +2182,7 @@ test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da
+   ).toEqual([]);
+ });
+ 
+-test('Complemento v2.2 — diálogo do D01 fecha ao sair da etapa 1 com Começar caso e não reabre sozinho ao voltar pelo histórico ou por Home (API-JORNADA §Complemento v2.2)', async ({
++test('Complemento v2.2 — diálogo do D01 fecha ao sair da etapa 1 pelo histórico e não reabre sozinho ao voltar pelo histórico ou por Home (API-JORNADA §Complemento v2.2)', async ({
+   page,
+ }) => {
+   await page.goto('/?v=2.0&tela=inicio');
+@@ -2171,17 +2192,34 @@ test('Complemento v2.2 — diálogo do D01 fecha ao sair da etapa 1 com Começar
+   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
+   const dialogo = page.getByRole('dialog');
+ 
+-  // 1. Abre o diálogo, sai da etapa 1 com Começar caso e volta pelo botão voltar do navegador
++  // 1. Cria histórico navegando da etapa 1 para E00 com Começar caso e voltando à etapa 1 com page.goBack()
++  await botaoComecar.click();
++  await esperarTituloEtapa(page, obterEtapaPorNumero(2));
++  await esperarPosicaoEvento(page, 1);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E00');
++
++  await page.goBack();
++  await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
++
++  // 2. Abre o diálogo com Ler o acordo e confere que está visível
+   await botaoAcordo.click();
+   await expect(dialogo).toBeVisible();
+ 
+-  await botaoComecar.click();
++  // 3. Com o diálogo aberto, sai da etapa 1 pelo histórico do navegador (page.goForward())
++  await page.goForward();
+   await esperarTituloEtapa(page, obterEtapaPorNumero(2));
+   await esperarPosicaoEvento(page, 1);
+-  await expect(dialogo).toBeHidden();
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E00');
++  await expect(
++    dialogo,
++    'diálogo do D01 deve fechar ao sair da etapa 1 pelo histórico do navegador',
++  ).toBeHidden();
+ 
++  // 4. Volta à etapa 1 pelo histórico (page.goBack()) e confere que o diálogo não reabre sozinho
+   await page.goBack();
+   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
+   await expect(
+     dialogo,
+     'diálogo do D01 não pode reabrir sozinho ao voltar à etapa 1 pelo histórico do navegador',
+@@ -2191,14 +2229,19 @@ test('Complemento v2.2 — diálogo do D01 fecha ao sair da etapa 1 com Começar
+   await botaoAcordo.click();
+   await expect(dialogo).toBeVisible();
+ 
+-  // 2. Com o diálogo aberto novamente, sai com Começar caso e volta com Home
+-  await botaoComecar.click();
++  // 5. Repete a saída pelo histórico com o diálogo aberto e volta à etapa 1 com a tecla Home
++  await page.goForward();
+   await esperarTituloEtapa(page, obterEtapaPorNumero(2));
+   await esperarPosicaoEvento(page, 1);
+-  await expect(dialogo).toBeHidden();
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E00');
++  await expect(
++    dialogo,
++    'diálogo do D01 deve fechar ao sair novamente da etapa 1 pelo histórico do navegador',
++  ).toBeHidden();
+ 
+   await page.keyboard.press('Home');
+   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
+   await expect(
+     dialogo,
+     'diálogo do D01 não pode reabrir sozinho ao voltar à etapa 1 com a tecla Home',

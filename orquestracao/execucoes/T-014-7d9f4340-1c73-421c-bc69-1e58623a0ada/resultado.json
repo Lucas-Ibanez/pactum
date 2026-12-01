@@ -1,0 +1,171 @@
+{
+  "runId": "T-014-7d9f4340-1c73-421c-bc69-1e58623a0ada",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-014",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 141617,
+    "output_tokens": 20276,
+    "thinking_tokens": 9571,
+    "cache_read_tokens": 847407,
+    "total_tokens": 161893
+  },
+  "turnos": 4,
+  "duracaoMs": 228443,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 27,
+  "ferramentasNegadas": [],
+  "invocacoes": 10,
+  "diff": [
+    {
+      "path": "e2e/jornada.spec.ts",
+      "tipo": "alterado",
+      "antes": "97cddb30cd219d807a69d9c4ac652d2f3ca4838405a1194e150552059f310f1b",
+      "depois": "199adb99ee8ea274cfbf2490124a272132a90c35cdbe386db414920a1927fff7"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/jornada.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 96725,
+      "sha256": "97cddb30cd219d807a69d9c4ac652d2f3ca4838405a1194e150552059f310f1b"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-014-7d9f4340-1c73-421c-bc69-1e58623a0ada/candidato.patch",
+    "sha256": "c7acc1a7c576478006bc292fb97fb0207c2df042792a7e68e6e2223e78833956"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Ciclo de correção 1 do T-014 em e2e/jornada.spec.ts conforme a revisão T-014-R-6ed1256f: (1) reescrito exclusivamente o teste do diálogo do D01 (L2185-2255) para não clicar em \"Começar caso\" com o diálogo modal aberto, usando histórico real (Começar caso → E00 → page.goBack() → Ler o acordo → page.goForward() com diálogo aberto → page.goBack() verificando que não reabre sozinho → novo clique em Ler o acordo → page.goForward() com diálogo aberto → tecla Home verificando que continua fechado → novo clique em Ler o acordo e Escape); (2) acrescentada ao teste do retrato nos 18 passos (L2012-2110) a conferência de sizes presente e de atributos width e height explícitos, inteiros positivos e iguais (L2075-2094). Nenhum outro teste nem verificação existente foi alterado. Decisões orientadas pelas skills acessibilidade-e2e, vazamento-temporal, marca-pactum, web-design-guidelines/ADAPTACAO-PACTUM (references/command.md:80), apple-design/ADAPTACAO-PACTUM e motion-design/ADAPTACAO-PACTUM.",
+    "arquivos": [
+      "e2e/jornada.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "A execução do ciclo 0 (.pactum/anexos/orquestracao/execucoes/T-014/vermelho.md:6-9) passou TypeScript/lint/build e falhou só no passo e2e nos testes do Complemento v2.2; no ciclo 1, e2e/jornada.spec.ts:2185-2255 substitui o clique bloqueado pelo backdrop modal pela saída via histórico (page.goForward()), capturando em vermelho o bug real de reabertura ao retornar por page.goBack()/Home antes do T-015 e permitindo ficar verde com a interface T-015 (reexecução de npm run portao a cargo do orquestrador, pois o papel roda sem terminal)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "e2e/jornada.spec.ts:2012-2110 verifica nos 18 passos com o botão primário o img em \"Analista da Pactum\", alt exato (L2052), data-pose da tabela de API-JORNADA.md:110-129 (L346-366, L2053), sem title nem role redundante (L2054-2055), complete e naturalWidth > 0 (L1064-1097, L2057-2061), srcset com 512w e 1024w (L2063-2073), sizes presente (L2075-2079), atributos width e height explícitos, positivos e iguais (L2081-2094, conforme API-JORNADA.md:105-106 e skill web-design-guidelines/references/command.md:80), proporção renderizada 1:1 ±1 px (L2096-2102) e unicidade sem pose futura no DOM (L2033-2044, skill vazamento-temporal); L2112-2183 valida mesma origem e ausência de requisições externas nos 18 passos."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "e2e/jornada.spec.ts:2185-2255 testa o diálogo do D01 sem exigir clique através de backdrop modal (alinhado a design/branding/ACCESSIBILITY.md:19 e skills acessibilidade-e2e e apple-design/ADAPTACAO-PACTUM), validando fechamento na saída pelo histórico (page.goForward()), não reabertura automática ao voltar por page.goBack() e por Home, e reabertura apenas por novo clique em \"Ler o acordo\"; mantidos intactos os testes aprovados na revisão para foco ignorado sem aviso (L2257-2287), rótulo de destaque UM-01/Acordo por etapa (L2289-2351), cabeçalho antes do progresso e alvos mínimos de 44 × 44 px (L2353-2440) e movimento reduzido sem animação ativa no retrato (L2442-2509, skill motion-design/ADAPTACAO-PACTUM)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Todas as alterações em e2e/jornada.spec.ts:2012-2110 e L2185-2255 usam somente papéis ARIA (region, img, button, dialog, heading), nomes acessíveis, textos e atributos do contrato (alt, data-pose, srcset, sizes, width, height, title, role), sem seletores CSS de implementação, nomes de arquivos WebP, any implícito ou novas dependências."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Apenas e2e/jornada.spec.ts foi modificado e somente nos dois pontos determinados pelo ciclo de correção 1 (L2012, L2075-2094 e L2185-2255), preservando integralmente todos os testes existentes (inclusive identidade da skill marca-pactum, vazamento temporal e ajustes de propósito já aprovados em T-014-R-6ed1256f)."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste workspace, a compilação TypeScript, lint e reexecução do portão (vermelho antes do T-015 e verde junto com T-015) dependem da validação pelo orquestrador.",
+      "Mantida a premissa já registrada na revisão T-014-R-6ed1256f (achado menor em e2e/jornada.spec.ts:2132-2149 do ciclo 0, agora L2153-2170) de que o Vite sirva as imagens WebP como assets HTTP da mesma origem sem embuti-las como data: URI."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-014",
+  "risco": "R3",
+  "candidatoBase": "869009066b884083f5b97d1816cf7db138aac523242ac010c471a93ab86a3db1",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
