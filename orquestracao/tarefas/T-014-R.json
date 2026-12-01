@@ -1,0 +1,63 @@
+{
+  "id": "T-014-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "e2e/jornada.spec.ts",
+    "e2e/bootstrap.spec.ts",
+    "src/ui/CartaoAcordo.tsx",
+    "src/telas/Jornada.tsx",
+    "dados/canonico/estados_esperados.json",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/T-014.json",
+    "orquestracao/tarefas/T-015.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-014/diff-completo.patch",
+    "orquestracao/execucoes/T-014/vermelho.md",
+    "orquestracao/execucoes/T-014-9c9d55c7-cbdf-4164-af20-ca13d7f0c854/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Revise de forma independente os acréscimos do T-014 em e2e/jornada.spec.ts no commit 78eb207 da branch tarefa/T-014 (diff contra a main no anexo). Contrato: orquestracao/tarefas/T-014.json; contrato sob teste: o Complemento v2.2 de orquestracao/tarefas/API-JORNADA.md, com o resto do contrato ainda valendo. A interface T-015 ainda não existe: o C1 é o vermelho documentado no anexo vermelho.md (18 falhas esperadas, 39 aprovados). Predefinição de cotas 1 (ARQ-05): você roda com Gemini 4 Neon, o mesmo modelo do autor; confira cada asserção contra o complemento. Confira: (1) fidelidade ao complemento: retrato como img com alt exato, data-pose da tabela nos 18 passos, carga, srcset com 512w e 1024w, proporção 1:1, mesma origem, sem pose futura; diálogo do D01 que não reabre pelo histórico; foco ignorado; rótulo de destaque só nas etapas 2 a 5; cabeçalho antes do progresso; alvos de 44 px; movimento reduzido; sem exigir o que o complemento não define (nome de arquivo, classes, estrutura) e sem afrouxar nada; (2) RISCO DECLARADO, avalie com prioridade: o teste do diálogo do D01 (perto das linhas 2178 e 2195) sai da etapa 1 clicando em Começar caso com o diálogo aberto. O diálogo atual (src/ui/CartaoAcordo.tsx e src/telas/Jornada.tsx, que estão no workspace só para você conferir isso) é modal, com fundo bloqueante, e um diálogo modal correto impede esse clique. Diga se o teste falharia contra uma interface correta e, se sim, qual fluxo cumpre o complemento sem exigir algo impossível (por exemplo, fechar o diálogo e depois sair da etapa, ou abrir o diálogo, usar o voltar do navegador com ele aberto e conferir que ele fecha e não reabre); (3) o teste de origem do retrato aceitaria uma imagem embutida como data: ou falharia por isso; diga se a premissa é razoável para WebP de 20 a 70 KB no Vite; (4) os testes existentes ajustados de propósito (retrato deixa de ser SVG role=img; aviso foco_desconhecido sai da jornada) mudaram só o que o complemento muda; (5) nenhum teste passaria com interface errada nem falharia com interface correta por tempo, rolagem ou fonte; (6) TypeScript e Playwright estritos, sem dependências novas, seletores só do contrato. Avalie C1 a C5 do T-014. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado no anexo: falha só no passo e2e, nos testes do complemento e nos ajustes de propósito"
+    },
+    {
+      "id": "C2",
+      "esperado": "retrato verificado nos 18 passos conforme o complemento"
+    },
+    {
+      "id": "C3",
+      "esperado": "acabamento verificado com fluxos possíveis para uma interface correta (em especial o diálogo modal do D01)"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/jornada.spec.ts alterado; nenhuma verificação existente removida ou afrouxada além das mudanças de propósito"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, faça o commit numa branch e dispare o T-014.' (cadeia T-014 + T-015)."
+  },
+  "cadeia": {
+    "candidato": "78eb207 (tarefa/T-014)",
+    "julgamento": "juiz-gemini junto com a interface T-015"
+  }
+}
