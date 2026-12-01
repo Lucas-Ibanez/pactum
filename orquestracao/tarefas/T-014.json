@@ -1,0 +1,69 @@
+{
+  "id": "T-014",
+  "papel": "usabilidade",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "e2e/jornada.spec.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-015.md",
+    "e2e/jornada.spec.ts",
+    "e2e/bootstrap.spec.ts",
+    "dados/canonico/estados_esperados.json",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "e2e/jornada.spec.ts"
+  ],
+  "anexos": [
+    "orquestracao/execucoes/T-014-R-6ed1256f-470d-4db6-ae63-7c9290aeb8b0/resposta.md",
+    "orquestracao/execucoes/T-014/vermelho.md"
+  ],
+  "ciclos": 1,
+  "replanejamentos": 0,
+  "instrucoes": "Você acrescenta a e2e/jornada.spec.ts as verificações do Complemento v2.2 de orquestracao/tarefas/API-JORNADA.md (leia-o inteiro, junto com o resto do contrato), sem ver a implementação. Os testes novos devem falhar agora (vermelho) porque o retrato ainda é o provisório e o acabamento não existe, e passar quando a interface T-015 cumprir o complemento. Não remova nem afrouxe nenhuma verificação existente; ajuste só o que o complemento muda de propósito (o retrato deixa de ser role=img em SVG e passa a ser um img com alt; o aviso foco_desconhecido deixa de existir na jornada). Cubra, com nomes que citam o complemento: (1) retrato: na seção Analista da Pactum há um img com o alt exato do complemento, data-pose igual ao da tabela em cada um dos 18 passos da jornada percorrida com o botão primário, imagem carregada (complete e naturalWidth maior que zero), srcset com 512w e 1024w, largura e altura renderizadas iguais (proporção 1:1, tolerância de 1 px), sem title, e só uma imagem de retrato renderizada por passo (nenhuma pose de passo posterior no DOM); (2) a imagem do retrato vem da mesma origem da página e o retrato não cria requisição a outra origem; (3) diálogo do D01: abrir com Ler o acordo, sair da etapa 1 com Começar caso, voltar com o botão voltar do navegador e com Home, e conferir que o diálogo não reabre sozinho, abrindo de novo só com novo clique; (4) foco ignorado: ?v=2.0&foco=agua e ?v=2.0&foco=invalido abrem a etapa 1 sem aviso; ?v=2.0&evento=E05&foco=invalido abre o passo E05 sem aviso; (5) palco: o rótulo de destaque UM-01 ou Acordo não aparece nas etapas 1, 6 e 7 (e continua aparecendo nas etapas 2 a 5); (6) composição: o retângulo do cabeçalho termina antes do início do progresso (tolerância de 1 px) e cada botão de controle da etapa (Começar caso, Ler o acordo, Avançar história, Voltar, Reiniciar caso, conforme a etapa) tem pelo menos 44 × 44 px; (7) movimento reduzido: com prefers-reduced-motion, a troca de passo não deixa animação ativa no retrato. Só papéis, nomes acessíveis, textos e atributos do contrato (alt, data-pose, srcset); nenhum seletor de CSS de implementação nem nome de arquivo. TypeScript estrito, sem any implícito, sem dependências novas. CICLO DE CORREÇÃO 1: e2e/jornada.spec.ts deste workspace já contém o candidato do ciclo 0 (run T-014-9c9d55c7). A revisão T-014-R-6ed1256f (anexo resposta.md) deu REPROVADO por um achado bloqueante no teste do diálogo do D01: ele clica em Começar caso com o diálogo modal aberto, o que um diálogo modal correto impede, e fechar o diálogo antes de sair daria falso positivo contra o bug real. Reescreva só esse teste com o fluxo que a revisão descreve: (1) criar histórico navegando da etapa 1 para E00 com Começar caso e voltando à etapa 1 com page.goBack(); (2) abrir o diálogo com Ler o acordo e conferir que está visível; (3) com o diálogo aberto, sair da etapa 1 pelo histórico do navegador (page.goForward()) e conferir que chegou ao passo E00 e que o diálogo fechou; (4) voltar à etapa 1 pelo histórico (page.goBack()) e conferir que o diálogo não reabre sozinho, reabrindo só com novo clique em Ler o acordo; (5) repetir a saída pelo histórico com o diálogo aberto e voltar à etapa 1 com a tecla Home, conferindo de novo que ele continua fechado e só reabre com novo clique. Acrescente também ao teste do retrato a conferência dos atributos width e height explícitos e iguais no img e de sizes presente, como o complemento define. Não altere mais nada que a revisão julgou fiel.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: o portão falha só no passo e2e, nos testes novos do complemento v2.2 e nos ajustes de propósito; fica verde junto com a interface T-015"
+    },
+    {
+      "id": "C2",
+      "esperado": "retrato verificado nos 18 passos: alt, data-pose da tabela, carga, srcset, proporção, origem e ausência de pose futura"
+    },
+    {
+      "id": "C3",
+      "esperado": "acabamento verificado: diálogo do D01 após histórico, foco ignorado, rótulo de destaque por etapa, cabeçalho antes do progresso, alvos de 44 px e movimento reduzido"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/jornada.spec.ts alterado; nenhuma verificação existente removida ou afrouxada além das mudanças de propósito do complemento"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, faça o commit numa branch e dispare o T-014.' (T-014 e T-015, R3 conjunto; Complemento v2.2 da API-JORNADA)."
+  },
+  "cadeia": {
+    "implementacao": "usabilidade via executar.mjs",
+    "vermelho": "orquestrador registra a falha esperada na branch tarefa/T-014",
+    "revisao": "revisor-claude, contrato T-014-R",
+    "julgamento": "juiz-gemini junto com a interface T-015",
+    "aprovacaoR3": "Lucas, em conjunto com o T-015",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-JORNADA v2.2"
+}

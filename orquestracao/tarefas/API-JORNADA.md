@@ -93,3 +93,44 @@ Fecham pontos que a v2 deixava abertos, conforme a revisão dos e2e (T-012-R-5d3
 - **Etapa 7 (Conclusão):** o resumo são os quatro cartões do contrato v1 ("Água da rede", "Aporte comunitário", "Garantia" e "Continuidade") com o estado projetado de E14 e os mesmos textos e rótulos do contrato v1, inclusive "No prazo" com essa grafia.
 - **SVGs do palco:** todo SVG dentro da região do palco, inclusive ícones, é decorativo e leva `aria-hidden="true"` e `focusable="false"`.
 - **Avisos de URL:** os textos do contrato v1 podem ganhar um complemento adequado à jornada, mas cada aviso começa exatamente pela primeira frase do contrato v1.
+
+## Complemento v2.2 — retrato da analista e acabamento (T-014 e2e, T-015 interface)
+
+Decisão do orquestrador em 01/12/2026, aprovada pelo Lucas. Substitui o retrato provisório pelas ilustrações da ASSET-01 e fecha os achados menores do julgamento T-013-J. A fonte é `design/personagens/analista/README.md`; o que os papéis precisam dele está reproduzido aqui, porque eles não leem `design/personagens/`.
+
+### Retrato
+
+- Elemento `img` dentro da seção "Analista da Pactum", com `alt` igual ao nome acessível do contrato: "Retrato ilustrado de Laura Narume, analista da Pactum (personagem fictícia)", o mesmo em todas as poses. Sem `role` redundante, sem `title`.
+- Atributo `data-pose` com o nome da pose do passo atual (tabela abaixo).
+- Arquivos WebP importados pelo Vite direto de `design/personagens/analista/` (caminho relativo a partir de `src/ui/`: `../../design/personagens/analista/analista_<pose>_<512|1024>.webp`), com `srcset` contendo as versões `512w` e `1024w` e `sizes` coerente com o espaço do retrato. Não copiar arquivos para `src/` ou `public/`.
+- `width` e `height` explícitos e `aspect-ratio: 1`, para não haver salto de layout; nenhum texto, número ou balão sobre a imagem.
+- A troca de pose acompanha a troca de passo, sem animação contínua; com `prefers-reduced-motion`, troca direta.
+- Nada de pose de passo posterior: só a imagem do passo atual é renderizada.
+
+| Passo | `data-pose` |
+| --- | --- |
+| Início | `boas_vindas` |
+| E00 | `sem_dados` |
+| E01 | `analisando` |
+| E02 | `atencao` |
+| E03 | `apresentando` |
+| E04 | `atencao` |
+| E05 | `pensativa` |
+| E06 | `analisando` |
+| E07 | `apresentando` |
+| E08 | `atencao` |
+| E09 | `pensativa` |
+| E10 | `atencao` |
+| E11 | `pensativa` |
+| E12 | `analisando` |
+| E13 | `atencao` |
+| E13B | `confirmacao` |
+| E14 | `atencao` |
+| Conclusão | `apresentando` |
+
+### Acabamento
+
+- **Diálogo do D01:** qualquer saída da etapa 1 (botão, teclado ou histórico do navegador) fecha o diálogo; ao voltar à etapa 1, ele só abre com um novo clique em "Ler o acordo".
+- **Parâmetro `foco` na jornada:** o `foco` do contrato v1 não tem efeito na jornada e é ignorado, sem aviso. Sem `evento` nem `tela`, abre a etapa 1; com `evento` válido, abre o passo do evento. O aviso `foco_desconhecido` deixa de existir na jornada.
+- **Palco:** o rótulo de destaque ("UM-01" ou "Acordo") só aparece nas etapas 2 a 5; nas etapas 1, 6 e 7 não há rótulo de destaque.
+- **Composição e alvos:** o cabeçalho termina antes do início do progresso; os controles da etapa têm alvo de pelo menos 44 × 44 px.

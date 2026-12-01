@@ -1,0 +1,75 @@
+{
+  "id": "T-015-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/cena/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "e2e/jornada.spec.ts",
+    "e2e/bootstrap.spec.ts",
+    "design/branding/README.md",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/T-014.json",
+    "orquestracao/tarefas/T-015.json",
+    "orquestracao/tarefas/T-015.md",
+    "orquestracao/tarefas/T-014.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-015/diff-completo.patch",
+    "orquestracao/execucoes/BOOT-completo-3cb73e33-7dfb-452c-92d3-51785532d2ba.json",
+    "orquestracao/execucoes/T-014/vermelho.md",
+    "orquestracao/execucoes/T-014-R-6ed1256f-470d-4db6-ae63-7c9290aeb8b0/resposta.md",
+    "orquestracao/execucoes/T-014-R-9a74633e-3f68-4f03-b6fd-89f85bc5ea17/resposta.md",
+    "orquestracao/execucoes/T-015-58794701-57f9-4947-9c3a-171eb04e0c7b/resposta.md",
+    "orquestracao/execucoes/T-015-R-e65b5b8e-2966-4f67-bb2b-d9c00e3fb8bc/resposta.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue de forma independente, em conjunto, os e2e T-014 (acréscimos do Complemento v2.2 em e2e/jornada.spec.ts) e a interface T-015 (retrato da analista e acabamento). Candidato: commit 7f54f9b da branch tarefa/T-015, que parte da tarefa/T-014 (diff completo contra a main no anexo). Contrato: Complemento v2.2 de orquestracao/tarefas/API-JORNADA.md, com o resto do contrato ainda valendo; tarefas orquestracao/tarefas/T-014.json e T-015.json. Predefinição de cotas 1 (ARQ-05): todos os papéis desta trilha usaram Gemini 4 Neon, sem verificador de outro provedor, por decisão do Lucas; confira por conta própria. Anexos: portão C1 (BOOT-completo-3cb73e33-7dfb-452c-92d3-51785532d2ba.json: commit 7f54f9b, código 0, Vitest 68/68, e2e 57/57, guardas 50/50, com as 16 WebP de design/personagens/analista/ emitidas com hash no build), vermelho documentado do T-014 com o ciclo 1, as duas revisões do T-014 (REPROVADO pelo teste do diálogo modal, depois APROVADO), a resposta do implementador do T-015 e a revisão do T-015 (APROVADO sem achados). As imagens não estão no seu workspace; julgue as importações pelos caminhos do complemento e pelo build. Questões centrais: (1) o verde vem da interface cumprindo o complemento, e não de e2e fracos ou alterados (blobs no candidato iguais aos aprovados no ciclo 1 do T-014: bootstrap 305f703, jornada 456e870); (2) o teste do D01 corrigido no ciclo 1 exercita de fato o bug (sair da etapa 1 pelo histórico com o diálogo aberto) e a interface o corrige sem deixar a página inerte; (3) retrato: mapa passo → pose igual à tabela nos 18 passos, img único com alt, data-pose, srcset, width, height, sizes e proporção 1:1, sem pose futura; (4) foco ignorado, rótulo de destaque só nas etapas 2 a 5, cabeçalho antes do progresso e alvos de 44 px; (5) nada das versões anteriores regrediu (falas, etapas, vazamento, URL, teclado, região viva, sem rolagem do documento, ordem do DOM); (6) independência entre e2e e interface; (7) os achados dos pareceres procedem. Avalie C1 a C5 do T-015 e, no resumo, C1 a C5 do T-014. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato 7f54f9b com os e2e do T-014 presentes e inalterados (conferir anexo)"
+    },
+    {
+      "id": "C2",
+      "esperado": "retrato pelo complemento v2.2: img com alt, data-pose da tabela nos 18 passos, srcset 512w e 1024w das WebP importadas pelo Vite, width, height e sizes, proporção 1:1, sem pose futura"
+    },
+    {
+      "id": "C3",
+      "esperado": "acabamento: diálogo do D01 fecha ao sair da etapa 1 por qualquer caminho e não reabre sozinho; foco ignorado; rótulo de destaque só nas etapas 2 a 5; cabeçalho antes do progresso; alvos de 44 px"
+    },
+    {
+      "id": "C4",
+      "esperado": "nada das versões anteriores do contrato regrediu; sem vazamento; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos das escritas alterados; nenhuma imagem copiada para src/ ou public/; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, faça o commit numa branch e dispare o T-014.' (cadeia T-014 + T-015)."
+  },
+  "cadeia": {
+    "candidato": "7f54f9b (tarefa/T-015)",
+    "revisoes": "T-014-R-9a74633e (APROVADO, ciclo 1) e T-015-R-e65b5b8e (APROVADO)",
+    "aprovacaoR3": "Lucas, em conjunto, sobre o diff exato",
+    "integracao": "Lucas"
+  }
+}

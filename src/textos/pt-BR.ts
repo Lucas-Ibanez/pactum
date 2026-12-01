@@ -12,6 +12,7 @@ import type { AvisoUrl } from '../replay/navegacao';
 
 export type EtapaJornada = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export type PassoFala = 'inicio' | EventoId | 'conclusao';
+export type AvisoUrlJornada = Exclude<AvisoUrl, 'foco_desconhecido'>;
 
 export interface DefinicaoEtapaTexto {
   readonly nome: string;
@@ -118,9 +119,7 @@ export const textos = {
       'Este link é de outra versão do cenário. Mostrando o início da jornada.',
     evento_desconhecido:
       'Este link aponta para um evento que não existe neste cenário. Mostrando o início da jornada.',
-    foco_desconhecido:
-      'O destaque pedido no link não existe. O evento foi mantido, sem destaque.',
-  } satisfies Record<AvisoUrl, string>,
+  } satisfies Record<AvisoUrlJornada, string>,
 
   /** Descrições da coluna "Ator e acontecimento" de docs/roteiro-v2.md §7, com Pactum no lugar de Pacto. */
   eventos: {

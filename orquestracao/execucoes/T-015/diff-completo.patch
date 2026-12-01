@@ -1,0 +1,1338 @@
+diff --git a/e2e/jornada.spec.ts b/e2e/jornada.spec.ts
+index c497c0e..456e870 100644
+--- a/e2e/jornada.spec.ts
++++ b/e2e/jornada.spec.ts
+@@ -43,6 +43,15 @@ type DestaquePalco = 'campus' | 'UM-01' | 'Acordo';
+ 
+ type NumeroEtapa = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+ 
++type PoseAnalista =
++  | 'boas_vindas'
++  | 'sem_dados'
++  | 'analisando'
++  | 'atencao'
++  | 'apresentando'
++  | 'pensativa'
++  | 'confirmacao';
++
+ interface BlocoAguaEsperado {
+   readonly expected_days: number;
+   readonly observed_days: number;
+@@ -97,6 +106,12 @@ interface PassoJornada {
+   readonly evento: string | null;
+   readonly numeroEvento: number | null;
+   readonly fala: string;
++  readonly pose: PoseAnalista;
++}
++
++interface EntradaSrcset {
++  readonly url: string;
++  readonly descritor: string;
+ }
+ 
+ interface RetanguloViewport {
+@@ -328,8 +343,31 @@ const NOME_REGIAO_PALCO = 'Mapa esquemático do campus';
+ const NOME_REGIAO_GUIA = 'Analista da Pactum';
+ const LEGENDA_PALCO = 'Representação esquemática';
+ 
++// Tabela de poses da analista por passo (API-JORNADA §Complemento v2.2).
++const POSES_ANALISTA: Readonly<Record<string, PoseAnalista>> = {
++  inicio: 'boas_vindas',
++  E00: 'sem_dados',
++  E01: 'analisando',
++  E02: 'atencao',
++  E03: 'apresentando',
++  E04: 'atencao',
++  E05: 'pensativa',
++  E06: 'analisando',
++  E07: 'apresentando',
++  E08: 'atencao',
++  E09: 'pensativa',
++  E10: 'atencao',
++  E11: 'pensativa',
++  E12: 'analisando',
++  E13: 'atencao',
++  E13B: 'confirmacao',
++  E14: 'atencao',
++  conclusao: 'apresentando',
++};
++
+ const AVISO_VERSAO_PREFIXO = 'Este link é de outra versão do cenário.';
+ const AVISO_EVENTO_PREFIXO = 'Este link aponta para um evento que não existe neste cenário.';
++const AVISO_FOCO_PREFIXO = 'O destaque pedido no link não existe.';
+ 
+ const formatadorInstanteNy = new Intl.DateTimeFormat('pt-BR', {
+   timeZone: 'America/New_York',
+@@ -425,6 +463,27 @@ function obterFalaEsperada(chave: string): string {
+   return normalizarEspacos(fala);
+ }
+ 
++function obterPoseEsperada(chave: string): PoseAnalista {
++  const pose = POSES_ANALISTA[chave];
++  if (!pose) {
++    throw new Error(`Pose da analista ausente para ${chave}`);
++  }
++  return pose;
++}
++
++function extrairEntradasSrcset(srcset: string): readonly EntradaSrcset[] {
++  const entradas: EntradaSrcset[] = [];
++  const padrao = /(?:^|,)\s*(\S+)\s+(\d+w)(?=\s*(?:,|$))/g;
++  for (const match of srcset.matchAll(padrao)) {
++    const url = match[1];
++    const descritor = match[2];
++    if (url && descritor) {
++      entradas.push({ url, descritor });
++    }
++  }
++  return entradas;
++}
++
+ function extrairPrimeiraFrase(fala: string): string {
+   const normalizada = normalizarEspacos(fala);
+   const fimPrimeiraFrase = normalizada.indexOf('. ');
+@@ -442,6 +501,7 @@ const PASSOS_JORNADA: readonly PassoJornada[] = [
+     evento: null,
+     numeroEvento: null,
+     fala: obterFalaEsperada('inicio'),
++    pose: obterPoseEsperada('inicio'),
+   },
+   ...estadosEsperados.map((estado, idx): PassoJornada => ({
+     indice: idx + 1,
+@@ -450,6 +510,7 @@ const PASSOS_JORNADA: readonly PassoJornada[] = [
+     evento: estado.through_event,
+     numeroEvento: idx + 1,
+     fala: obterFalaEsperada(estado.through_event),
++    pose: obterPoseEsperada(estado.through_event),
+   })),
+   {
+     indice: estadosEsperados.length + 1,
+@@ -458,6 +519,7 @@ const PASSOS_JORNADA: readonly PassoJornada[] = [
+     evento: null,
+     numeroEvento: null,
+     fala: obterFalaEsperada('conclusao'),
++    pose: obterPoseEsperada('conclusao'),
+   },
+ ];
+ 
+@@ -999,6 +1061,110 @@ async function conferirPrecedenciaDom(
+   }
+ }
+ 
++async function esperarRetratoCarregado(
++  retrato: Locator,
++  contexto: string,
++): Promise<{
++  readonly currentSrc: string;
++  readonly naturalWidth: number;
++  readonly naturalHeight: number;
++}> {
++  await expect
++    .poll(
++      async () =>
++        retrato.evaluate((el) => {
++          if (!(el instanceof HTMLImageElement)) {
++            return false;
++          }
++          return el.complete && el.naturalWidth > 0 && el.naturalHeight > 0;
++        }),
++      {
++        message: `imagem do retrato deve carregar completamente (complete e naturalWidth > 0) em ${contexto}`,
++      },
++    )
++    .toBe(true);
++
++  return retrato.evaluate((el) => {
++    if (!(el instanceof HTMLImageElement)) {
++      throw new Error(`Retrato não é elemento img em ${contexto}`);
++    }
++    return {
++      currentSrc: el.currentSrc,
++      naturalWidth: el.naturalWidth,
++      naturalHeight: el.naturalHeight,
++    };
++  });
++}
++
++async function conferirSemAvisoDeUrl(page: Page, url: string): Promise<void> {
++  const statuses = page.getByRole('status');
++  const textosStatus = await statuses.evaluateAll((els) => els.map((el) => el.textContent ?? ''));
++  for (const texto of textosStatus) {
++    expect(normalizarEspacos(texto), `nenhum role="status" deve exibir aviso em ${url}`).toBe('');
++  }
++
++  const textoCorpo = await lerTextoVisivelNormalizado(page.locator('body'));
++  expect(textoCorpo, `${url} não pode exibir aviso de foco desconhecido`).not.toContain(
++    AVISO_FOCO_PREFIXO,
++  );
++  expect(textoCorpo, `${url} não pode exibir aviso de versão diferente`).not.toContain(
++    AVISO_VERSAO_PREFIXO,
++  );
++  expect(textoCorpo, `${url} não pode exibir aviso de evento desconhecido`).not.toContain(
++    AVISO_EVENTO_PREFIXO,
++  );
++}
++
++async function conferirRetratoSemAnimacaoAtiva(
++  guia: Locator,
++  retrato: Locator,
++  contexto: string,
++): Promise<void> {
++  const diagnostico = await retrato.evaluate((el) => {
++    const estilo = getComputedStyle(el);
++    const ativasRetrato = el
++      .getAnimations()
++      .filter((animacao) => animacao.playState !== 'finished' && animacao.playState !== 'idle');
++    return {
++      transitionDuration: estilo.transitionDuration,
++      animationDuration: estilo.animationDuration,
++      ativasRetrato: ativasRetrato.length,
++    };
++  });
++
++  const ativasGuia = await guia.evaluate(
++    (el) =>
++      el
++        .getAnimations({ subtree: true })
++        .filter((animacao) => animacao.playState !== 'finished' && animacao.playState !== 'idle')
++        .length,
++  );
++
++  const transicaoZerada = diagnostico.transitionDuration
++    .split(',')
++    .every((parte) => Number.parseFloat(parte.trim()) === 0);
++  const animacaoZerada = diagnostico.animationDuration
++    .split(',')
++    .every((parte) => Number.parseFloat(parte.trim()) === 0);
++
++  expect(
++    diagnostico.ativasRetrato,
++    `retrato não pode ter animação ativa com movimento reduzido em ${contexto}`,
++  ).toBe(0);
++  expect(
++    ativasGuia,
++    `seção Analista da Pactum não pode ter animação ativa com movimento reduzido em ${contexto}`,
++  ).toBe(0);
++  expect(
++    transicaoZerada,
++    `transitionDuration do retrato deve ser 0 com movimento reduzido em ${contexto} (atual: ${diagnostico.transitionDuration})`,
++  ).toBe(true);
++  expect(
++    animacaoZerada,
++    `animationDuration do retrato deve ser 0 com movimento reduzido em ${contexto} (atual: ${diagnostico.animationDuration})`,
++  ).toBe(true);
++}
++
+ test('jornada inteira só com o botão primário (Início → E00..E14 → Conclusão), falas exatas, acontecimento, cartões derivados das expectativas e sem rolagem do documento (API-JORNADA §Princípios, §Etapas, §Estrutura de cada tela, §Falas da analista; roteiro §4.1, §14, §20.1)', async ({
+   page,
+ }) => {
+@@ -1175,7 +1341,7 @@ test('vazamento temporal em todos os passos e após reiniciar: corpo, atributos
+   }
+ });
+ 
+-test('retrato da analista com role img, nome acessível do contrato, nome e cargo visíveis e sem campo de chat (API-JORNADA §Princípios, §Estrutura de cada tela, §Falas da analista, §Visual e acessibilidade; roteiro §14)', async ({
++test('retrato da analista como img com alt do contrato, sem role redundante, nome e cargo visíveis e sem campo de chat (API-JORNADA §Princípios, §Estrutura de cada tela, §Falas da analista, §Visual e acessibilidade, §Complemento v2.2; roteiro §14)', async ({
+   page,
+ }) => {
+   const conferencias: readonly { readonly url: string; readonly etapa: DefinicaoEtapa }[] = [
+@@ -1193,6 +1359,13 @@ test('retrato da analista com role img, nome acessível do contrato, nome e carg
+ 
+     const retrato = guia.getByRole('img', { name: NOME_ACESSIVEL_RETRATO, exact: true });
+     await expect(retrato).toBeVisible();
++    expect(
++      await retrato.evaluate((el) => el.tagName),
++      `retrato na etapa ${item.etapa.numero} deve ser elemento img`,
++    ).toBe('IMG');
++    await expect(retrato).toHaveAttribute('alt', NOME_ACESSIVEL_RETRATO);
++    await expect(retrato).not.toHaveAttribute('role');
++    await expect(retrato).not.toHaveAttribute('title');
+ 
+     const caixaRetrato = await retrato.boundingBox();
+     expect(caixaRetrato).not.toBeNull();
+@@ -1835,3 +2008,502 @@ test('acessibilidade axe sem violação séria ou crítica e sem rolagem do docu
+     await conferirSemRolagemDoDocumento(page, `axe etapa ${item.etapa.numero} (${item.url})`);
+   }
+ });
++
++test('Complemento v2.2 — retrato da analista nos 18 passos com alt exato, data-pose da tabela, carga completa, srcset 512w e 1024w, sizes, width e height explícitos, proporção 1:1, sem title e sem pose futura no DOM (API-JORNADA §Complemento v2.2)', async ({
++  page,
++}) => {
++  expect(PASSOS_JORNADA).toHaveLength(18);
++
++  await page.goto('/');
++
++  const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
++  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++
++  for (const passo of PASSOS_JORNADA) {
++    await esperarTituloEtapa(page, passo.etapa);
++    if (passo.numeroEvento !== null) {
++      await esperarPosicaoEvento(page, passo.numeroEvento);
++    }
++    await conferirFalaDaAnalista(page, passo.fala, passo.id);
++
++    const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
++    await expect(guia).toBeVisible();
++
++    // Só uma imagem de retrato renderizada por passo e nenhuma pose de passo posterior no DOM
++    await expect(
++      guia.locator('img'),
++      `seção Analista da Pactum deve renderizar exatamente um img em ${passo.id}`,
++    ).toHaveCount(1);
++    await expect(
++      page.getByRole('img', { name: NOME_ACESSIVEL_RETRATO, exact: true }),
++      `só um retrato acessível da analista pode existir no DOM em ${passo.id}`,
++    ).toHaveCount(1);
++    await expect(
++      page.locator('[data-pose]'),
++      `nenhuma pose de passo posterior pode existir no DOM em ${passo.id}`,
++    ).toHaveCount(1);
++
++    const retrato = guia.getByRole('img', { name: NOME_ACESSIVEL_RETRATO, exact: true });
++    await expect(retrato).toBeVisible();
++    expect(
++      await retrato.evaluate((el) => el.tagName),
++      `retrato em ${passo.id} deve ser elemento img`,
++    ).toBe('IMG');
++    await expect(retrato).toHaveAttribute('alt', NOME_ACESSIVEL_RETRATO);
++    await expect(retrato).toHaveAttribute('data-pose', passo.pose);
++    await expect(retrato).not.toHaveAttribute('title');
++    await expect(retrato).not.toHaveAttribute('role');
++
++    const infoImagem = await esperarRetratoCarregado(retrato, `${passo.id} (${passo.pose})`);
++    expect(
++      infoImagem.naturalWidth,
++      `naturalWidth do retrato deve ser maior que zero em ${passo.id}`,
++    ).toBeGreaterThan(0);
++
++    const srcset = await retrato.getAttribute('srcset');
++    expect(srcset, `retrato em ${passo.id} deve declarar srcset`).toBeTruthy();
++    const entradasSrcset = extrairEntradasSrcset(srcset ?? '');
++    expect(
++      entradasSrcset.some((entrada) => entrada.descritor === '512w'),
++      `srcset do retrato em ${passo.id} deve conter descritor 512w (atual: "${String(srcset)}")`,
++    ).toBe(true);
++    expect(
++      entradasSrcset.some((entrada) => entrada.descritor === '1024w'),
++      `srcset do retrato em ${passo.id} deve conter descritor 1024w (atual: "${String(srcset)}")`,
++    ).toBe(true);
++
++    const sizes = await retrato.getAttribute('sizes');
++    expect(
++      (sizes ?? '').trim().length,
++      `retrato em ${passo.id} deve declarar atributo sizes presente`,
++    ).toBeGreaterThan(0);
++
++    const widthAttr = (await retrato.getAttribute('width'))?.trim() ?? '';
++    const heightAttr = (await retrato.getAttribute('height'))?.trim() ?? '';
++    expect(
++      widthAttr,
++      `retrato em ${passo.id} deve declarar atributo width explícito e positivo (atual: "${widthAttr}")`,
++    ).toMatch(/^[1-9]\d*$/);
++    expect(
++      heightAttr,
++      `retrato em ${passo.id} deve declarar atributo height explícito e positivo (atual: "${heightAttr}")`,
++    ).toMatch(/^[1-9]\d*$/);
++    expect(
++      Number(widthAttr),
++      `atributos width (${widthAttr}) e height (${heightAttr}) do retrato em ${passo.id} devem ser iguais`,
++    ).toBe(Number(heightAttr));
++
++    const rectRetrato = await obterRetanguloViewport(retrato, `retrato em ${passo.id}`);
++    expect(rectRetrato.width, `largura do retrato em ${passo.id}`).toBeGreaterThan(0);
++    expect(rectRetrato.height, `altura do retrato em ${passo.id}`).toBeGreaterThan(0);
++    expect(
++      Math.abs(rectRetrato.width - rectRetrato.height),
++      `retrato em ${passo.id} deve ter proporção 1:1 com tolerância de 1 px (atual: ${rectRetrato.width} × ${rectRetrato.height})`,
++    ).toBeLessThanOrEqual(1);
++
++    if (passo.id === 'inicio') {
++      await botaoComecar.click();
++    } else if (passo.id !== 'conclusao') {
++      await botaoAvancar.click();
++    }
++  }
++});
++
++test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da página e não cria requisição a outra origem nos 18 passos (API-JORNADA §Complemento v2.2)', async ({
++  page,
++  baseURL,
++}) => {
++  if (!baseURL) {
++    throw new Error('URL base ausente no contexto do teste');
++  }
++  const origemPagina = new URL(baseURL).origin;
++  const requisicoesOutraOrigem: string[] = [];
++
++  page.on('request', (req) => {
++    const urlReq = req.url();
++    if (urlReq.startsWith('data:') || urlReq.startsWith('blob:')) {
++      return;
++    }
++    if (new URL(urlReq).origin !== origemPagina) {
++      requisicoesOutraOrigem.push(urlReq);
++    }
++  });
++
++  await page.goto('/');
++
++  const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
++  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++
++  for (const passo of PASSOS_JORNADA) {
++    await esperarTituloEtapa(page, passo.etapa);
++    if (passo.numeroEvento !== null) {
++      await esperarPosicaoEvento(page, passo.numeroEvento);
++    }
++    await conferirFalaDaAnalista(page, passo.fala, passo.id);
++
++    const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
++    const retrato = guia.getByRole('img', { name: NOME_ACESSIVEL_RETRATO, exact: true });
++    await expect(retrato).toHaveAttribute('data-pose', passo.pose);
++
++    const infoImagem = await esperarRetratoCarregado(retrato, `${passo.id} (${passo.pose})`);
++    expect(
++      infoImagem.currentSrc.length,
++      `currentSrc do retrato não pode ser vazio em ${passo.id}`,
++    ).toBeGreaterThan(0);
++    expect(
++      new URL(infoImagem.currentSrc).origin,
++      `currentSrc do retrato em ${passo.id} deve ter a mesma origem da página`,
++    ).toBe(origemPagina);
++
++    const srcset = await retrato.getAttribute('srcset');
++    expect(srcset, `srcset ausente no retrato em ${passo.id}`).toBeTruthy();
++    const entradasSrcset = extrairEntradasSrcset(srcset ?? '');
++    expect(
++      entradasSrcset.length,
++      `srcset do retrato em ${passo.id} deve conter as candidatas 512w e 1024w`,
++    ).toBeGreaterThanOrEqual(2);
++    for (const entrada of entradasSrcset) {
++      expect(
++        new URL(entrada.url, page.url()).origin,
++        `URL "${entrada.url}" do srcset em ${passo.id} deve pertencer à mesma origem da página`,
++      ).toBe(origemPagina);
++    }
++
++    if (passo.id === 'inicio') {
++      await botaoComecar.click();
++    } else if (passo.id !== 'conclusao') {
++      await botaoAvancar.click();
++    }
++  }
++
++  expect(
++    requisicoesOutraOrigem,
++    'o retrato não pode criar nenhuma requisição a outra origem',
++  ).toEqual([]);
++});
++
++test('Complemento v2.2 — diálogo do D01 fecha ao sair da etapa 1 pelo histórico e não reabre sozinho ao voltar pelo histórico ou por Home (API-JORNADA §Complemento v2.2)', async ({
++  page,
++}) => {
++  await page.goto('/?v=2.0&tela=inicio');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++
++  const botaoAcordo = page.getByRole('button', { name: 'Ler o acordo', exact: true });
++  const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
++  const dialogo = page.getByRole('dialog');
++
++  // 1. Cria histórico navegando da etapa 1 para E00 com Começar caso e voltando à etapa 1 com page.goBack()
++  await botaoComecar.click();
++  await esperarTituloEtapa(page, obterEtapaPorNumero(2));
++  await esperarPosicaoEvento(page, 1);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E00');
++
++  await page.goBack();
++  await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
++
++  // 2. Abre o diálogo com Ler o acordo e confere que está visível
++  await botaoAcordo.click();
++  await expect(dialogo).toBeVisible();
++
++  // 3. Com o diálogo aberto, sai da etapa 1 pelo histórico do navegador (page.goForward())
++  await page.goForward();
++  await esperarTituloEtapa(page, obterEtapaPorNumero(2));
++  await esperarPosicaoEvento(page, 1);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E00');
++  await expect(
++    dialogo,
++    'diálogo do D01 deve fechar ao sair da etapa 1 pelo histórico do navegador',
++  ).toBeHidden();
++
++  // 4. Volta à etapa 1 pelo histórico (page.goBack()) e confere que o diálogo não reabre sozinho
++  await page.goBack();
++  await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
++  await expect(
++    dialogo,
++    'diálogo do D01 não pode reabrir sozinho ao voltar à etapa 1 pelo histórico do navegador',
++  ).toBeHidden();
++
++  // Só abre de novo com novo clique em Ler o acordo
++  await botaoAcordo.click();
++  await expect(dialogo).toBeVisible();
++
++  // 5. Repete a saída pelo histórico com o diálogo aberto e volta à etapa 1 com a tecla Home
++  await page.goForward();
++  await esperarTituloEtapa(page, obterEtapaPorNumero(2));
++  await esperarPosicaoEvento(page, 1);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E00');
++  await expect(
++    dialogo,
++    'diálogo do D01 deve fechar ao sair novamente da etapa 1 pelo histórico do navegador',
++  ).toBeHidden();
++
++  await page.keyboard.press('Home');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
++  await expect(
++    dialogo,
++    'diálogo do D01 não pode reabrir sozinho ao voltar à etapa 1 com a tecla Home',
++  ).toBeHidden();
++
++  // Só abre de novo com novo clique em Ler o acordo
++  await botaoAcordo.click();
++  await expect(dialogo).toBeVisible();
++  await page.keyboard.press('Escape');
++  await expect(dialogo).toBeHidden();
++});
++
++test('Complemento v2.2 — parâmetro foco na URL é ignorado sem aviso em ?v=2.0&foco=agua, ?v=2.0&foco=invalido e ?v=2.0&evento=E05&foco=invalido (API-JORNADA §Complemento v2.2)', async ({
++  page,
++}) => {
++  // ?v=2.0&foco=agua abre a etapa 1 sem aviso
++  await page.goto('/?v=2.0&foco=agua');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++  await conferirProgressoAtivo(page, obterEtapaPorNumero(1));
++  await conferirFalaDaAnalista(page, obterFalaEsperada('inicio'), '?v=2.0&foco=agua');
++  await conferirSemAvisoDeUrl(page, '/?v=2.0&foco=agua');
++
++  // ?v=2.0&foco=invalido abre a etapa 1 sem aviso
++  await page.goto('/?v=2.0&foco=invalido');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++  await conferirProgressoAtivo(page, obterEtapaPorNumero(1));
++  await conferirFalaDaAnalista(page, obterFalaEsperada('inicio'), '?v=2.0&foco=invalido');
++  await conferirSemAvisoDeUrl(page, '/?v=2.0&foco=invalido');
++
++  // ?v=2.0&evento=E05&foco=invalido abre o passo E05 sem aviso
++  const passoE05 = PASSOS_JORNADA.find((p) => p.id === 'E05');
++  if (!passoE05 || passoE05.numeroEvento === null) {
++    throw new Error('Passo E05 não encontrado na definição da jornada');
++  }
++
++  await page.goto('/?v=2.0&evento=E05&foco=invalido');
++  await esperarTituloEtapa(page, passoE05.etapa);
++  await conferirProgressoAtivo(page, passoE05.etapa);
++  await conferirFalaDaAnalista(page, passoE05.fala, '?v=2.0&evento=E05&foco=invalido');
++  await conferirAcontecimentoDoEvento(page, obterEstadoEsperado('E05'), passoE05.numeroEvento);
++  await conferirCartoesDaEtapa(page, passoE05);
++  await conferirSemAvisoDeUrl(page, '/?v=2.0&evento=E05&foco=invalido');
++});
++
++test('Complemento v2.2 — palco omite o rótulo de destaque UM-01 ou Acordo nas etapas 1, 6 e 7 e exibe nas etapas 2 a 5 (API-JORNADA §Complemento v2.2)', async ({
++  page,
++}) => {
++  const etapasPalco: readonly {
++    readonly url: string;
++    readonly etapa: DefinicaoEtapa;
++    readonly rotuloEsperado: 'UM-01' | 'Acordo' | null;
++  }[] = [
++    { url: '/?v=2.0&tela=inicio', etapa: obterEtapaPorNumero(1), rotuloEsperado: null },
++    { url: '/?v=2.0&evento=E00', etapa: obterEtapaPorNumero(2), rotuloEsperado: 'UM-01' },
++    { url: '/?v=2.0&evento=E01', etapa: obterEtapaPorNumero(3), rotuloEsperado: 'UM-01' },
++    { url: '/?v=2.0&evento=E05', etapa: obterEtapaPorNumero(4), rotuloEsperado: 'UM-01' },
++    { url: '/?v=2.0&evento=E08', etapa: obterEtapaPorNumero(5), rotuloEsperado: 'Acordo' },
++    { url: '/?v=2.0&evento=E14', etapa: obterEtapaPorNumero(6), rotuloEsperado: null },
++    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(7), rotuloEsperado: null },
++  ];
++
++  for (const item of etapasPalco) {
++    await page.goto(item.url);
++    await esperarTituloEtapa(page, item.etapa);
++
++    const palco = page.getByRole('region', { name: NOME_REGIAO_PALCO });
++    await expect(palco).toBeVisible();
++    const textoPalco = await lerTextoVisivelNormalizado(palco);
++
++    if (item.rotuloEsperado === null) {
++      await expect(
++        palco.getByText(/\bUM-01\b/),
++        `rótulo "UM-01" não deve aparecer no palco na etapa ${item.etapa.numero}`,
++      ).toHaveCount(0);
++      await expect(
++        palco.getByText(/\bAcordo\b/),
++        `rótulo "Acordo" não deve aparecer no palco na etapa ${item.etapa.numero}`,
++      ).toHaveCount(0);
++      expect(
++        textoPalco,
++        `texto do palco na etapa ${item.etapa.numero} não deve conter "UM-01"`,
++      ).not.toMatch(/\bUM-01\b/);
++      expect(
++        textoPalco,
++        `texto do palco na etapa ${item.etapa.numero} não deve conter "Acordo"`,
++      ).not.toMatch(/\bAcordo\b/);
++    } else if (item.rotuloEsperado === 'UM-01') {
++      await expect(
++        palco.getByText('UM-01', { exact: false }),
++        `rótulo "UM-01" deve aparecer no palco na etapa ${item.etapa.numero}`,
++      ).toBeVisible();
++      await expect(
++        palco.getByText(/\bAcordo\b/),
++        `rótulo "Acordo" não deve aparecer no palco na etapa ${item.etapa.numero}`,
++      ).toHaveCount(0);
++    } else {
++      await expect(
++        palco.getByText('Acordo', { exact: false }),
++        `rótulo "Acordo" deve aparecer no palco na etapa ${item.etapa.numero}`,
++      ).toBeVisible();
++      await expect(
++        palco.getByText(/\bUM-01\b/),
++        `rótulo "UM-01" não deve aparecer no palco na etapa ${item.etapa.numero}`,
++      ).toHaveCount(0);
++    }
++  }
++});
++
++test('Complemento v2.2 — composição com cabeçalho terminando antes do progresso (tolerância de 1 px) e controles da etapa com alvo mínimo de 44 × 44 px (API-JORNADA §Complemento v2.2; ACCESSIBILITY §Alvos e dispositivos de toque)', async ({
++  page,
++}) => {
++  const verificacoesEtapas: readonly {
++    readonly url: string;
++    readonly etapa: DefinicaoEtapa;
++    readonly numeroEvento: number | null;
++    readonly controles: readonly string[];
++  }[] = [
++    {
++      url: '/?v=2.0&tela=inicio',
++      etapa: obterEtapaPorNumero(1),
++      numeroEvento: null,
++      controles: ['Começar caso', 'Ler o acordo'],
++    },
++    {
++      url: '/?v=2.0&evento=E00',
++      etapa: obterEtapaPorNumero(2),
++      numeroEvento: 1,
++      controles: ['Avançar história', 'Voltar', 'Reiniciar caso'],
++    },
++    {
++      url: '/?v=2.0&evento=E01',
++      etapa: obterEtapaPorNumero(3),
++      numeroEvento: 2,
++      controles: ['Avançar história', 'Voltar', 'Reiniciar caso'],
++    },
++    {
++      url: '/?v=2.0&evento=E05',
++      etapa: obterEtapaPorNumero(4),
++      numeroEvento: 6,
++      controles: ['Avançar história', 'Voltar', 'Reiniciar caso'],
++    },
++    {
++      url: '/?v=2.0&evento=E08',
++      etapa: obterEtapaPorNumero(5),
++      numeroEvento: 9,
++      controles: ['Avançar história', 'Voltar', 'Reiniciar caso'],
++    },
++    {
++      url: '/?v=2.0&evento=E14',
++      etapa: obterEtapaPorNumero(6),
++      numeroEvento: 16,
++      controles: ['Avançar história', 'Voltar', 'Reiniciar caso'],
++    },
++    {
++      url: '/?v=2.0&tela=conclusao',
++      etapa: obterEtapaPorNumero(7),
++      numeroEvento: null,
++      controles: ['Reiniciar caso'],
++    },
++  ];
++
++  for (const item of verificacoesEtapas) {
++    await page.goto(item.url);
++    await esperarTituloEtapa(page, item.etapa);
++    if (item.numeroEvento !== null) {
++      await esperarPosicaoEvento(page, item.numeroEvento);
++    }
++
++    const cabecalho = page.getByRole('banner');
++    const progresso = page.getByRole('navigation', { name: NOME_NAV_PROGRESSO });
++
++    const rectCabecalho = await obterRetanguloViewport(cabecalho, `cabeçalho em ${item.url}`);
++    const rectProgresso = await obterRetanguloViewport(progresso, `progresso em ${item.url}`);
++
++    expect(
++      rectCabecalho.bottom,
++      `${item.url}: cabeçalho (bottom=${rectCabecalho.bottom}) deve terminar antes do início do progresso (top=${rectProgresso.top}) com tolerância de 1 px`,
++    ).toBeLessThanOrEqual(rectProgresso.top + 1);
++
++    for (const nomeControle of item.controles) {
++      const botao = page.getByRole('button', { name: nomeControle, exact: true });
++      const rectBotao = await obterRetanguloViewport(
++        botao,
++        `botão "${nomeControle}" em ${item.url}`,
++      );
++      expect(
++        rectBotao.width,
++        `${item.url}: botão "${nomeControle}" deve ter largura de pelo menos 44 px (atual: ${rectBotao.width})`,
++      ).toBeGreaterThanOrEqual(44);
++      expect(
++        rectBotao.height,
++        `${item.url}: botão "${nomeControle}" deve ter altura de pelo menos 44 px (atual: ${rectBotao.height})`,
++      ).toBeGreaterThanOrEqual(44);
++    }
++  }
++});
++
++test('Complemento v2.2 — com prefers-reduced-motion, a troca de passo não deixa animação ativa no retrato (API-JORNADA §Complemento v2.2; MOTION §Redução de movimento)', async ({
++  page,
++}) => {
++  await page.emulateMedia({ reducedMotion: 'reduce' });
++  await page.goto('/');
++
++  const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
++  const retrato = guia.getByRole('img', { name: NOME_ACESSIVEL_RETRATO, exact: true });
++  const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
++  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++
++  // Passo inicial (boas_vindas)
++  await esperarTituloEtapa(page, obterEtapaPorNumero(1));
++  await expect(retrato).toHaveAttribute('data-pose', obterPoseEsperada('inicio'));
++  await esperarRetratoCarregado(retrato, 'inicio com movimento reduzido');
++  await conferirRetratoSemAnimacaoAtiva(guia, retrato, 'inicio');
++
++  // Sequência de trocas de passo com mudança efetiva de pose (boas_vindas → sem_dados → analisando → atencao → apresentando)
++  const transicoes: readonly {
++    readonly evento: string;
++    readonly numeroEvento: number;
++    readonly etapa: DefinicaoEtapa;
++    readonly pose: PoseAnalista;
++    readonly usarComecar: boolean;
++  }[] = [
++    {
++      evento: 'E00',
++      numeroEvento: 1,
++      etapa: obterEtapaPorNumero(2),
++      pose: obterPoseEsperada('E00'),
++      usarComecar: true,
++    },
++    {
++      evento: 'E01',
++      numeroEvento: 2,
++      etapa: obterEtapaPorNumero(3),
++      pose: obterPoseEsperada('E01'),
++      usarComecar: false,
++    },
++    {
++      evento: 'E02',
++      numeroEvento: 3,
++      etapa: obterEtapaPorNumero(3),
++      pose: obterPoseEsperada('E02'),
++      usarComecar: false,
++    },
++    {
++      evento: 'E03',
++      numeroEvento: 4,
++      etapa: obterEtapaPorNumero(3),
++      pose: obterPoseEsperada('E03'),
++      usarComecar: false,
++    },
++  ];
++
++  for (const transicao of transicoes) {
++    if (transicao.usarComecar) {
++      await botaoComecar.click();
++    } else {
++      await botaoAvancar.click();
++    }
++
++    await expect(retrato).toHaveAttribute('data-pose', transicao.pose);
++    await conferirRetratoSemAnimacaoAtiva(guia, retrato, `${transicao.evento} (${transicao.pose})`);
++    await esperarTituloEtapa(page, transicao.etapa);
++    await esperarPosicaoEvento(page, transicao.numeroEvento);
++  }
++});
+diff --git a/src/cena/Palco.tsx b/src/cena/Palco.tsx
+index 399eb6a..f727f28 100644
+--- a/src/cena/Palco.tsx
++++ b/src/cena/Palco.tsx
+@@ -1,5 +1,6 @@
+ import type { DestaquePalco } from '../telas/useJornada';
+ import { textos } from '../textos/pt-BR';
++import type { EtapaJornada } from '../textos/pt-BR';
+ import CampusIsometrico, {
+   POSICAO_PINO_ACORDO,
+   POSICAO_PINO_UM01,
+@@ -7,10 +8,15 @@ import CampusIsometrico, {
+ import { VIEWBOX_ALTURA, VIEWBOX_LARGURA } from './primitivas';
+ 
+ export interface PalcoProps {
++  readonly etapa: EtapaJornada;
+   readonly destaque: DestaquePalco;
+ }
+ 
+-export default function Palco({ destaque }: PalcoProps) {
++export default function Palco({ etapa, destaque }: PalcoProps) {
++  const exibirRotuloDestaque = etapa >= 2 && etapa <= 5;
++  const exibirRotuloUm01 = exibirRotuloDestaque && destaque === 'um01';
++  const exibirRotuloAcordo = exibirRotuloDestaque && destaque === 'acordo';
++
+   return (
+     <section
+       className="palco-campus"
+@@ -30,7 +36,7 @@ export default function Palco({ destaque }: PalcoProps) {
+         >
+           <CampusIsometrico destaque={destaque} />
+ 
+-          {destaque === 'um01' && (
++          {exibirRotuloUm01 && (
+             <div
+               className="rotulo-palco rotulo-palco-um01"
+               data-destaque="um01"
+@@ -45,7 +51,7 @@ export default function Palco({ destaque }: PalcoProps) {
+             </div>
+           )}
+ 
+-          {destaque === 'acordo' && (
++          {exibirRotuloAcordo && (
+             <div
+               className="rotulo-palco rotulo-palco-acordo"
+               data-destaque="acordo"
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index b4c787c..55f5bf3 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -86,6 +86,7 @@ button {
+ 
+ /* Cabeçalho institucional em grafite */
+ .cabecalho {
++  position: relative;
+   flex-shrink: 0;
+   background: var(--p-canvas);
+   color: var(--p-text);
+@@ -725,6 +726,16 @@ p {
+ }
+ 
+ /* Guia da analista Laura Narume */
++@keyframes guia-retrato-troca {
++  from {
++    opacity: 0.72;
++  }
++
++  to {
++    opacity: 1;
++  }
++}
++
+ .guia-analista {
+   flex-shrink: 0;
+   background: var(--p-surface);
+@@ -733,41 +744,29 @@ p {
+   border-radius: var(--p-radius-md);
+   padding: var(--p-space-4);
+   display: flex;
+-  flex-direction: column;
+-  gap: var(--p-space-3);
+-}
+-
+-.guia-cabecalho {
+-  display: flex;
+-  align-items: center;
+-  gap: var(--p-space-3);
++  align-items: flex-start;
++  gap: var(--p-space-4);
+ }
+ 
+ .guia-retrato {
+   flex-shrink: 0;
+-  width: 52px;
+-  height: 52px;
+   display: block;
++  width: 112px;
++  height: 112px;
++  aspect-ratio: 1;
++  object-fit: cover;
++  border-radius: var(--p-radius-md);
++  border: 1px solid var(--p-border);
++  background: var(--p-surface-subtle);
++  animation: guia-retrato-troca var(--p-duration-standard) var(--p-ease-standard);
+ }
+ 
+-.guia-retrato-fundo {
+-  fill: var(--p-selection);
+-  stroke: var(--p-primary);
+-  stroke-width: 2;
+-}
+-
+-.guia-retrato-moldura {
+-  fill: none;
+-  stroke: var(--p-accent);
+-  stroke-width: 1.5;
+-}
+-
+-.guia-retrato-traco {
+-  fill: none;
+-  stroke: var(--p-selection-text);
+-  stroke-width: 3.5;
+-  stroke-linecap: round;
+-  stroke-linejoin: round;
++.guia-conteudo {
++  flex: 1 1 0;
++  min-width: 0;
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-2);
+ }
+ 
+ .guia-identidade {
+@@ -1034,6 +1033,7 @@ p {
+ 
+ /* Botões */
+ .botao {
++  flex-shrink: 0;
+   display: inline-flex;
+   justify-content: center;
+   align-items: center;
+diff --git a/src/telas/Jornada.tsx b/src/telas/Jornada.tsx
+index 9e402f0..02acbe1 100644
+--- a/src/telas/Jornada.tsx
++++ b/src/telas/Jornada.tsx
+@@ -27,6 +27,7 @@ export default function Jornada() {
+     indiceEvento,
+     totalEventos,
+     passoChave,
++    idVisita,
+     avisoUrl,
+     anuncioPasso,
+     avancar,
+@@ -35,28 +36,37 @@ export default function Jornada() {
+     irParaEtapa,
+   } = useJornada();
+ 
+-  const [acordoAberto, setAcordoAberto] = useState(false);
++  const [acordoAbertoNaVisita, setAcordoAbertoNaVisita] = useState<
++    number | null
++  >(null);
+   const acionadorAcordoRef = useRef<HTMLButtonElement | null>(null);
+   const acordoEstavaAbertoRef = useRef(false);
+   const colunaNarrativaRef = useRef<HTMLDivElement | null>(null);
+ 
+-  const abrirAcordo = useCallback((acionador: HTMLButtonElement) => {
+-    acionadorAcordoRef.current = acionador;
+-    setAcordoAberto(true);
+-  }, []);
++  const abrirAcordo = useCallback(
++    (acionador: HTMLButtonElement) => {
++      acionadorAcordoRef.current = acionador;
++      setAcordoAbertoNaVisita(idVisita);
++    },
++    [idVisita],
++  );
+ 
+-  const alterarAcordoAberto = useCallback((proximoAberto: boolean) => {
+-    setAcordoAberto(proximoAberto);
+-  }, []);
++  const alterarAcordoAberto = useCallback(
++    (proximoAberto: boolean) => {
++      setAcordoAbertoNaVisita(proximoAberto ? idVisita : null);
++    },
++    [idVisita],
++  );
+ 
+-  const dialogoAcordoAberto = tela === 'inicio' && acordoAberto;
++  const dialogoAcordoAberto =
++    tela === 'inicio' && acordoAbertoNaVisita === idVisita;
+ 
+-  // Garante retorno do foco ao botão "Ler o acordo" ao fechar o diálogo D01.
++  // Garante retorno do foco ao botão "Ler o acordo" ao fechar o diálogo D01 na etapa 1.
+   useEffect(() => {
+     const estavaAberto = acordoEstavaAbertoRef.current;
+     acordoEstavaAbertoRef.current = dialogoAcordoAberto;
+ 
+-    if (estavaAberto && !dialogoAcordoAberto) {
++    if (estavaAberto && !dialogoAcordoAberto && tela === 'inicio') {
+       const alvo = acionadorAcordoRef.current;
+       if (alvo !== null && alvo.isConnected) {
+         alvo.focus();
+@@ -67,7 +77,7 @@ export default function Jornada() {
+         });
+       }
+     }
+-  }, [dialogoAcordoAberto]);
++  }, [dialogoAcordoAberto, tela]);
+ 
+   // Volta a rolagem contida da coluna direita ao topo a cada mudança de passo.
+   useEffect(() => {
+@@ -116,7 +126,7 @@ export default function Jornada() {
+         <h1 className="jornada-titulo">{tituloEtapa}</h1>
+ 
+         <div className="jornada-colunas">
+-          <Palco destaque={destaquePalco} />
++          <Palco etapa={etapa} destaque={destaquePalco} />
+ 
+           <div
+             ref={colunaNarrativaRef}
+@@ -125,7 +135,7 @@ export default function Jornada() {
+             aria-label={textos.jornada.colunaNarrativaRegiao}
+             tabIndex={0}
+           >
+-            <GuiaAnalista fala={falaAtual} />
++            <GuiaAnalista passo={passoChave} fala={falaAtual} />
+ 
+             {eventoAtual !== null && instanteEvento !== null && (
+               <section
+diff --git a/src/telas/useJornada.ts b/src/telas/useJornada.ts
+index ce618aa..80e056a 100644
+--- a/src/telas/useJornada.ts
++++ b/src/telas/useJornada.ts
+@@ -13,9 +13,9 @@ import {
+   reduzirNavegacao,
+   versaoCenario,
+ } from '../replay/navegacao';
+-import type { AvisoUrl, Capitulo, EstadoNavegacao } from '../replay/navegacao';
++import type { Capitulo, EstadoNavegacao } from '../replay/navegacao';
+ import { textos } from '../textos/pt-BR';
+-import type { EtapaJornada, PassoFala } from '../textos/pt-BR';
++import type { AvisoUrlJornada, EtapaJornada, PassoFala } from '../textos/pt-BR';
+ 
+ export type TelaJornada = 'inicio' | 'evento' | 'conclusao';
+ export type DestaquePalco = 'campus' | 'um01' | 'acordo';
+@@ -28,7 +28,7 @@ interface PosicaoJornada {
+ 
+ interface LeituraUrlJornada {
+   readonly posicao: PosicaoJornada;
+-  readonly aviso: AvisoUrl | null;
++  readonly aviso: AvisoUrlJornada | null;
+ }
+ 
+ const eventosPorId: ReadonlyMap<string, Evento> = new Map(
+@@ -155,12 +155,13 @@ function escreverUrlJornada(posicao: PosicaoJornada): string {
+ 
+ function lerUrlJornada(busca: string): LeituraUrlJornada {
+   const params = new URLSearchParams(busca);
++  params.delete('foco');
++
+   const temVersao = params.has('v');
+   const temTela = params.has('tela');
+   const temEvento = params.has('evento');
+-  const temFoco = params.has('foco');
+ 
+-  if (!temVersao && !temTela && !temEvento && !temFoco) {
++  if (!temVersao && !temTela && !temEvento) {
+     return { posicao: POSICAO_INICIO, aviso: null };
+   }
+ 
+@@ -179,7 +180,8 @@ function lerUrlJornada(busca: string): LeituraUrlJornada {
+     return { posicao: POSICAO_INICIO, aviso: 'evento_desconhecido' };
+   }
+ 
+-  const leitura = lerUrl(busca);
++  const buscaSemFoco = params.toString();
++  const leitura = lerUrl(buscaSemFoco ? `?${buscaSemFoco}` : '');
+   if (
+     leitura.aviso === 'versao_diferente' ||
+     leitura.aviso === 'evento_desconhecido'
+@@ -187,16 +189,6 @@ function lerUrlJornada(busca: string): LeituraUrlJornada {
+     return { posicao: POSICAO_INICIO, aviso: leitura.aviso };
+   }
+ 
+-  if (leitura.aviso === 'foco_desconhecido') {
+-    return {
+-      posicao: {
+-        tela: 'evento',
+-        replay: { evento: leitura.estado.evento, foco: null },
+-      },
+-      aviso: 'foco_desconhecido',
+-    };
+-  }
+-
+   if (!temEvento) {
+     return { posicao: POSICAO_INICIO, aviso: null };
+   }
+@@ -257,8 +249,9 @@ export interface ResultadoJornada {
+   readonly atorEvento: string;
+   readonly indiceEvento: number;
+   readonly totalEventos: number;
+-  readonly passoChave: string;
+-  readonly avisoUrl: AvisoUrl | null;
++  readonly passoChave: PassoFala;
++  readonly idVisita: number;
++  readonly avisoUrl: AvisoUrlJornada | null;
+   readonly anuncioPasso: string;
+   readonly avancar: () => void;
+   readonly voltar: () => void;
+@@ -273,10 +266,11 @@ export function useJornada(): ResultadoJornada {
+   const [maiorEtapaVisitada, setMaiorEtapaVisitada] = useState<EtapaJornada>(
+     () => etapaDe(lerUrlJornada(window.location.search).posicao),
+   );
+-  const [avisoUrl, setAvisoUrl] = useState<AvisoUrl | null>(
++  const [avisoUrl, setAvisoUrl] = useState<AvisoUrlJornada | null>(
+     () => lerUrlJornada(window.location.search).aviso,
+   );
+   const [anuncioPasso, setAnuncioPasso] = useState<string>('');
++  const [idVisita, setIdVisita] = useState<number>(0);
+ 
+   const posicaoRef = useRef<PosicaoJornada>(posicao);
+   const maiorEtapaRef = useRef<EtapaJornada>(maiorEtapaVisitada);
+@@ -325,6 +319,7 @@ export function useJornada(): ResultadoJornada {
+       setMaiorEtapaVisitada(proximaMaior);
+       setAvisoUrl(null);
+       setAnuncioPasso(montarAnuncioPasso(proxima));
++      setIdVisita((atual) => atual + 1);
+ 
+       const buscaCanonica = escreverUrlJornada(proxima);
+       window.history.pushState(null, '', buscaCanonica);
+@@ -427,6 +422,10 @@ export function useJornada(): ResultadoJornada {
+       setMaiorEtapaVisitada(proximaMaior);
+       setAvisoUrl(leitura.aviso);
+ 
++      if (mudou) {
++        setIdVisita((atual) => atual + 1);
++      }
++
+       if (leitura.aviso !== null) {
+         setAnuncioPasso('');
+         const buscaCanonica = escreverUrlJornada(leitura.posicao);
+@@ -502,8 +501,10 @@ export function useJornada(): ResultadoJornada {
+   const indiceEvento =
+     eventoAtual !== null ? (indicesPorEvento.get(eventoAtual.id) ?? 0) : 0;
+   const totalEventos = ordemEventos.length;
+-  const passoChave =
+-    posicao.tela === 'evento' ? posicao.replay.evento : posicao.tela;
++  const passoChave: PassoFala =
++    posicao.tela === 'evento'
++      ? (posicao.replay.evento as EventoId)
++      : posicao.tela;
+ 
+   return {
+     tela: posicao.tela,
+@@ -521,6 +522,7 @@ export function useJornada(): ResultadoJornada {
+     indiceEvento,
+     totalEventos,
+     passoChave,
++    idVisita,
+     avisoUrl,
+     anuncioPasso,
+     avancar,
+diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
+index 70eee7c..0b66918 100644
+--- a/src/textos/pt-BR.ts
++++ b/src/textos/pt-BR.ts
+@@ -12,6 +12,7 @@ import type { AvisoUrl } from '../replay/navegacao';
+ 
+ export type EtapaJornada = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+ export type PassoFala = 'inicio' | EventoId | 'conclusao';
++export type AvisoUrlJornada = Exclude<AvisoUrl, 'foco_desconhecido'>;
+ 
+ export interface DefinicaoEtapaTexto {
+   readonly nome: string;
+@@ -118,9 +119,7 @@ export const textos = {
+       'Este link é de outra versão do cenário. Mostrando o início da jornada.',
+     evento_desconhecido:
+       'Este link aponta para um evento que não existe neste cenário. Mostrando o início da jornada.',
+-    foco_desconhecido:
+-      'O destaque pedido no link não existe. O evento foi mantido, sem destaque.',
+-  } satisfies Record<AvisoUrl, string>,
++  } satisfies Record<AvisoUrlJornada, string>,
+ 
+   /** Descrições da coluna "Ator e acontecimento" de docs/roteiro-v2.md §7, com Pactum no lugar de Pacto. */
+   eventos: {
+diff --git a/src/ui/GuiaAnalista.tsx b/src/ui/GuiaAnalista.tsx
+index 3bb9f90..48f37b7 100644
+--- a/src/ui/GuiaAnalista.tsx
++++ b/src/ui/GuiaAnalista.tsx
+@@ -1,54 +1,44 @@
+ import { textos } from '../textos/pt-BR';
++import { obterRetratoAnalista } from './posesAnalista';
++import type { PassoAnalista } from './posesAnalista';
++
++const TAMANHO_RETRATO = 112;
+ 
+ export interface GuiaAnalistaProps {
++  readonly passo: PassoAnalista;
+   readonly fala: string;
+ }
+ 
+-export default function GuiaAnalista({ fala }: GuiaAnalistaProps) {
++export default function GuiaAnalista({ passo, fala }: GuiaAnalistaProps) {
++  const retrato = obterRetratoAnalista(passo);
++
+   return (
+     <section
+       className="guia-analista"
+       aria-labelledby="titulo-guia-analista"
+     >
+-      <div className="guia-cabecalho">
+-        <svg
+-          className="guia-retrato"
+-          viewBox="0 0 64 64"
+-          width={56}
+-          height={56}
+-          role="img"
+-          aria-label={textos.jornada.analista.retratoAlt}
+-          focusable="false"
+-        >
+-          <rect
+-            x={2}
+-            y={2}
+-            width={60}
+-            height={60}
+-            rx={14}
+-            className="guia-retrato-fundo"
+-          />
+-          <rect
+-            x={6}
+-            y={6}
+-            width={52}
+-            height={52}
+-            rx={10}
+-            className="guia-retrato-moldura"
+-          />
+-          <path d="M 18 21 V 43 H 30" className="guia-retrato-traco" />
+-          <path d="M 35 43 V 21 L 46 43 V 21" className="guia-retrato-traco" />
+-        </svg>
++      <img
++        key={retrato.pose}
++        className="guia-retrato"
++        src={retrato.src}
++        srcSet={retrato.srcset}
++        sizes={`${TAMANHO_RETRATO}px`}
++        alt={textos.jornada.analista.retratoAlt}
++        data-pose={retrato.pose}
++        width={TAMANHO_RETRATO}
++        height={TAMANHO_RETRATO}
++      />
+ 
++      <div className="guia-conteudo">
+         <div className="guia-identidade">
+           <p className="guia-nome">{textos.jornada.analista.nome}</p>
+           <h2 id="titulo-guia-analista" className="guia-cargo">
+             {textos.jornada.analista.cargo}
+           </h2>
+         </div>
+-      </div>
+ 
+-      <p className="guia-fala">{fala}</p>
++        <p className="guia-fala">{fala}</p>
++      </div>
+     </section>
+   );
+ }
+diff --git a/src/ui/posesAnalista.ts b/src/ui/posesAnalista.ts
+new file mode 100644
+index 0000000..00acb0f
+--- /dev/null
++++ b/src/ui/posesAnalista.ts
+@@ -0,0 +1,112 @@
++import analistaAnalisando512 from '../../design/personagens/analista/analista_analisando_512.webp';
++import analistaAnalisando1024 from '../../design/personagens/analista/analista_analisando_1024.webp';
++import analistaApresentando512 from '../../design/personagens/analista/analista_apresentando_512.webp';
++import analistaApresentando1024 from '../../design/personagens/analista/analista_apresentando_1024.webp';
++import analistaAtencao512 from '../../design/personagens/analista/analista_atencao_512.webp';
++import analistaAtencao1024 from '../../design/personagens/analista/analista_atencao_1024.webp';
++import analistaAvatar512 from '../../design/personagens/analista/analista_avatar_512.webp';
++import analistaAvatar1024 from '../../design/personagens/analista/analista_avatar_1024.webp';
++import analistaBoasVindas512 from '../../design/personagens/analista/analista_boas_vindas_512.webp';
++import analistaBoasVindas1024 from '../../design/personagens/analista/analista_boas_vindas_1024.webp';
++import analistaConfirmacao512 from '../../design/personagens/analista/analista_confirmacao_512.webp';
++import analistaConfirmacao1024 from '../../design/personagens/analista/analista_confirmacao_1024.webp';
++import analistaPensativa512 from '../../design/personagens/analista/analista_pensativa_512.webp';
++import analistaPensativa1024 from '../../design/personagens/analista/analista_pensativa_1024.webp';
++import analistaSemDados512 from '../../design/personagens/analista/analista_sem_dados_512.webp';
++import analistaSemDados1024 from '../../design/personagens/analista/analista_sem_dados_1024.webp';
++import type { PassoFala } from '../textos/pt-BR';
++
++export type PoseAnalista =
++  | 'boas_vindas'
++  | 'sem_dados'
++  | 'analisando'
++  | 'atencao'
++  | 'pensativa'
++  | 'apresentando'
++  | 'confirmacao'
++  | 'avatar';
++
++export type PassoAnalista = PassoFala;
++
++interface ArquivosPoseAnalista {
++  readonly w512: string;
++  readonly w1024: string;
++}
++
++export interface RetratoAnalista {
++  readonly pose: PoseAnalista;
++  readonly src: string;
++  readonly srcset: string;
++}
++
++/** Recursos WebP (512w e 1024w) de todas as 8 poses da analista Laura Narume (ASSET-01). */
++export const RECURSOS_POSE_ANALISTA: Readonly<
++  Record<PoseAnalista, ArquivosPoseAnalista>
++> = Object.freeze({
++  boas_vindas: Object.freeze({
++    w512: analistaBoasVindas512,
++    w1024: analistaBoasVindas1024,
++  }),
++  sem_dados: Object.freeze({
++    w512: analistaSemDados512,
++    w1024: analistaSemDados1024,
++  }),
++  analisando: Object.freeze({
++    w512: analistaAnalisando512,
++    w1024: analistaAnalisando1024,
++  }),
++  atencao: Object.freeze({
++    w512: analistaAtencao512,
++    w1024: analistaAtencao1024,
++  }),
++  pensativa: Object.freeze({
++    w512: analistaPensativa512,
++    w1024: analistaPensativa1024,
++  }),
++  apresentando: Object.freeze({
++    w512: analistaApresentando512,
++    w1024: analistaApresentando1024,
++  }),
++  confirmacao: Object.freeze({
++    w512: analistaConfirmacao512,
++    w1024: analistaConfirmacao1024,
++  }),
++  avatar: Object.freeze({
++    w512: analistaAvatar512,
++    w1024: analistaAvatar1024,
++  }),
++});
++
++/** Tabela passo -> pose do Complemento v2.2 de API-JORNADA.md. */
++export const POSE_POR_PASSO: Readonly<Record<PassoAnalista, PoseAnalista>> =
++  Object.freeze({
++    inicio: 'boas_vindas',
++    E00: 'sem_dados',
++    E01: 'analisando',
++    E02: 'atencao',
++    E03: 'apresentando',
++    E04: 'atencao',
++    E05: 'pensativa',
++    E06: 'analisando',
++    E07: 'apresentando',
++    E08: 'atencao',
++    E09: 'pensativa',
++    E10: 'atencao',
++    E11: 'pensativa',
++    E12: 'analisando',
++    E13: 'atencao',
++    E13B: 'confirmacao',
++    E14: 'atencao',
++    conclusao: 'apresentando',
++  });
++
++/** Devolve pose, src (512w) e srcset (512w e 1024w) para o passo atual. */
++export function obterRetratoAnalista(passo: PassoAnalista): RetratoAnalista {
++  const pose = POSE_POR_PASSO[passo];
++  const arquivos = RECURSOS_POSE_ANALISTA[pose];
++  return {
++    pose,
++    src: arquivos.w512,
++    srcset: `${arquivos.w512} 512w, ${arquivos.w1024} 1024w`,
++  };
++}

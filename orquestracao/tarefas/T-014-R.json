@@ -1,0 +1,73 @@
+{
+  "id": "T-014-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "e2e/jornada.spec.ts",
+    "e2e/bootstrap.spec.ts",
+    "src/ui/CartaoAcordo.tsx",
+    "src/telas/Jornada.tsx",
+    "dados/canonico/estados_esperados.json",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/MOTION.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/T-014.json",
+    "orquestracao/tarefas/T-015.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-014/diff-ciclo1.patch",
+    "orquestracao/execucoes/T-014/diff-completo.patch",
+    "orquestracao/execucoes/T-014/vermelho.md",
+    "orquestracao/execucoes/T-014-R-6ed1256f-470d-4db6-ae63-7c9290aeb8b0/resposta.md"
+  ],
+  "ciclos": 1,
+  "replanejamentos": 0,
+  "instrucoes": "Revisão do ciclo de correção 1 do T-014: candidato d496000 da branch tarefa/T-014 (diff só do ciclo em diff-ciclo1.patch; diff completo contra a main em diff-completo.patch). A sua revisão anterior (anexo T-014-R-6ed1256f…/resposta.md) deu REPROVADO por um achado bloqueante no teste do diálogo do D01 e julgou fiel todo o resto. Confira só o que o ciclo mudou, sem reler o arquivo inteiro: (1) o teste do D01 segue o fluxo que você propôs (criar histórico, abrir o diálogo, sair da etapa 1 pelo histórico com o diálogo aberto, conferir que chegou a E00 e que o diálogo fechou, voltar e conferir que não reabre sozinho, repetir com Home) e não exige clique impossível com o diálogo modal aberto; (2) o vermelho atual desse teste (vermelho.md: depois de sair pelo histórico, a h1 da etapa nova não aparece na árvore de acessibilidade) é falha legítima da interface atual, que deixa o modal bloqueando a página, e passaria com uma interface correta que fecha o diálogo ao sair da etapa 1; avalie src/ui/CartaoAcordo.tsx e src/telas/Jornada.tsx para isso; (3) os acréscimos de width, height e sizes no teste do retrato seguem o complemento; (4) nada mais mudou. Avalie C1 a C5 do T-014 sobre o candidato d496000. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado no anexo: falha só no passo e2e, nos testes do complemento, com o teste do D01 falhando por causa legítima"
+    },
+    {
+      "id": "C2",
+      "esperado": "retrato verificado nos 18 passos conforme o complemento"
+    },
+    {
+      "id": "C3",
+      "esperado": "acabamento verificado com fluxos possíveis para uma interface correta (em especial o diálogo modal do D01)"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/jornada.spec.ts alterado; nenhuma verificação existente removida ou afrouxada além das mudanças de propósito"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, faça o commit numa branch e dispare o T-014.' (cadeia T-014 + T-015)."
+  },
+  "cadeia": {
+    "candidato": "d496000 (tarefa/T-014, ciclo 1)",
+    "julgamento": "juiz-gemini junto com a interface T-015"
+  },
+  "historicoTentativas": [
+    {
+      "tentativa": 1,
+      "runId": "T-014-R-2be16723-aad8-430b-a150-db6f7e6924a5",
+      "modelo": "gemini-4-neon-high",
+      "status": "rejeitado",
+      "motivo": "timeout de 20 minutos com 6 invocações, sem saída estruturada nem erro externo; raiz intacta"
+    }
+  ]
+}
