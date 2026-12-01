@@ -1,4 +1,5 @@
 import { calcularPrazoDiasUteis, instanteDisponivelAte, prazoVencido } from './prazos';
+import type { StatusFinanceiroProjecao } from './projecao';
 import type {
   Centavos,
   EscopoFinanceiro,
@@ -9,7 +10,7 @@ import type {
 } from './tipos';
 
 export interface ResultadoFinanceiroProjecao {
-  financial_status: string;
+  financial_status: StatusFinanceiroProjecao;
   benefit_due: Centavos;
   benefit_received: Centavos;
   benefit_open: Centavos;
@@ -89,31 +90,65 @@ export function consolidarLancamentosDisponiveis(
 
 function derivarStatusFinanceiro(
   eventosAte: readonly Evento[],
+  agora: Instante,
+  params: ParametrosFinanceiro,
   contas: {
+    benefitDue: Centavos;
+    benefitReceived: Centavos;
     benefitOpen: Centavos;
     drawPending: Centavos;
     paymentInReconciliation: Centavos;
-    replenishmentDue: Centavos;
   },
-): string {
+): StatusFinanceiroProjecao {
   const acoes = new Set(eventosAte.map((e) => e.acao));
+  const avisoFinanceiro = eventosAte.find((e) => e.acao === 'issue_financial_notice') ?? null;
+  const fimCura: Instante | null =
+    avisoFinanceiro !== null
+      ? calcularPrazoDiasUteis(
+          avisoFinanceiro.conhecidoEm,
+          params.curaDiasUteis,
+          params.horaLimiteLocal,
+          params.offsetPadraoInverno,
+        )
+      : null;
 
-  if (contas.benefitOpen === 0 && contas.paymentInReconciliation === 0) {
-    return contas.replenishmentDue > 0
-      ? 'benefit_received_replenishment_pending'
-      : 'benefit_received';
+  if (
+    acoes.has('confirm_beneficiary_credit') &&
+    contas.benefitReceived === contas.benefitDue
+  ) {
+    return 'benefit_received';
   }
-  if (contas.paymentInReconciliation > 0) {
-    return 'settled_pending_credit_confirmation';
+  if (
+    acoes.has('confirm_settlement') &&
+    contas.paymentInReconciliation > 0 &&
+    !acoes.has('confirm_beneficiary_credit')
+  ) {
+    return 'bank_honored_credit_pending';
   }
-  if (contas.drawPending > 0) {
-    return acoes.has('accept_draw_documents') ? 'draw_documents_accepted' : 'draw_authorized';
+  if (
+    acoes.has('accept_draw_documents') &&
+    contas.drawPending > 0 &&
+    !acoes.has('confirm_settlement')
+  ) {
+    return 'bank_documents_accepted_not_received';
   }
-  if (acoes.has('refresh_guarantee_status')) {
-    return 'guarantee_refreshed_ready_for_draw';
+  if (
+    acoes.has('authorize_draw') &&
+    contas.drawPending > 0 &&
+    !acoes.has('accept_draw_documents')
+  ) {
+    return 'draw_authorized_not_received';
   }
-  if (acoes.has('issue_financial_notice')) {
-    return 'cure_notice_issued';
+  if (
+    fimCura !== null &&
+    prazoVencido(agora, fimCura) &&
+    contas.benefitOpen > 0 &&
+    !acoes.has('authorize_draw')
+  ) {
+    return 'cure_expired_balance_open';
+  }
+  if (fimCura !== null && !prazoVencido(agora, fimCura)) {
+    return 'cure_period';
   }
   return 'partial_receipt';
 }
@@ -179,11 +214,12 @@ export function projetarFinanceiro(
 
   const replenishmentOverdue = prazoVencido(agora, replenishmentDeadline);
 
-  const financialStatus = derivarStatusFinanceiro(eventosAte, {
+  const financialStatus = derivarStatusFinanceiro(eventosAte, agora, params, {
+    benefitDue,
+    benefitReceived,
     benefitOpen,
     drawPending,
     paymentInReconciliation,
-    replenishmentDue: guaranteeReplenishmentDue,
   });
 
   return {

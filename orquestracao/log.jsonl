@@ -63,3 +63,4 @@
 {"origem":"adapter","runId":"T-004-3ea829ff-0c12-4d84-ae05-67e242074c47","tarefa":"T-004","papel":"oraculo","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":201375}
 {"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T03:02:16.344Z","papel":"revisor-claude","agentId":"a1b6438ac53029c63","modelosObservados":["claude-opus-5-5"],"transcricaoLida":true}
 {"origem":"adapter","runId":"T-005-a66aaad6-c9e4-41f3-a005-de0298353bbe","tarefa":"T-005","papel":"dominio","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":451953}
+{"origem":"adapter","runId":"T-005-601ee76d-8689-4113-94b7-554c2e1e4094","tarefa":"T-005","papel":"dominio","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":105538}

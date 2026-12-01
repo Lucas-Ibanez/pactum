@@ -14,6 +14,15 @@ export type StatusBlocoAguaProjecao =
   | 'insufficient_evidence'
   | 'inconclusive';
 
+export type StatusFinanceiroProjecao =
+  | 'partial_receipt'
+  | 'cure_period'
+  | 'cure_expired_balance_open'
+  | 'draw_authorized_not_received'
+  | 'bank_documents_accepted_not_received'
+  | 'bank_honored_credit_pending'
+  | 'benefit_received';
+
 export interface BlocoAguaProjecao {
   expected_days: number;
   observed_days: number;
@@ -47,7 +56,7 @@ export interface ProjecaoCaso {
   water: AguaProjecao;
   water_procedure: ProcedimentoHidricoCanonico;
   routine_finding_issued: boolean;
-  financial_status: string;
+  financial_status: StatusFinanceiroProjecao;
   benefit_due: Centavos;
   benefit_received: Centavos;
   benefit_open: Centavos;

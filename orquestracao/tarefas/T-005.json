@@ -36,11 +36,11 @@
     "src/dominio/projetar.ts"
   ],
   "anexos": [
-    "orquestracao/execucoes/T-005/retorno-ciclo0.md"
+    "orquestracao/execucoes/T-005/retorno-ciclo1.md"
   ],
-  "ciclos": 1,
+  "ciclos": 2,
   "replanejamentos": 0,
-  "instrucoes": "Implemente o motor de projeção do caso conforme orquestracao/tarefas/API-MOTOR.md (leia-a inteira; a interface e as três convenções de ProjecaoCaso são obrigatórias). Regras de negócio: docs/stack-v2.md §6 (tempo e visibilidade) e §7 (7.1 água, 7.2 financeiro, 7.3 prazos, 7.4 eixos separados) e docs/roteiro-v2.md (§5–6, §9, §20.1). Dados: src/gerado/pacote.ts (export pacote, tipado por src/dominio/tipos.ts) e as fontes em dados/canonico/. Se precisar de parâmetros que não estão no Pacote (janela de alerta, orçamento diário por bloco, valores e prazos de F1/G1, devedor, transição), acrescente-os em ferramentas/compilar_dados.ts gerando um novo export tipado em src/gerado/ (por exemplo src/gerado/parametros.ts) a partir das fontes reais, com o mesmo estilo determinístico do arquivo; não edite src/gerado/ à mão (o portão regenera) e não quebre os exports existentes nem os testes de testes/pacote.test.ts. Organize em src/dominio/: projetar.ts (projetar, blocoAgua, ordemEventos), projecao.ts (tipo ProjecaoCaso), agua.ts, financeiro.ts e prazos.ts; tipos.ts só recebe acréscimos. Obrigatório: domínio sem React e sem I/O; nenhum relógio real; dinheiro em centavos inteiros; m³ inteiros; classificação de água pelas desigualdades inteiras de §7.1 (102×V ≤ 100×orçamento; 98×V > 100×orçamento), sem divisão nem arredondamento; ausência é null, nunca 0; disponibilidade antes da versão (só dados com disponibilidade até o instante do evento); blocos normal e alerta nunca compensados entre si; contas financeiras sem dupla contagem (autorização e aceite não aumentam recebido; honra baixa garantia e abre conciliação; crédito confirmado encerra conciliação sem duplicar recebimento); um valor em pedido ou conciliação não gera nova exposição. PROIBIDO: ler, copiar ou embutir dados/canonico/estados_esperados.json ou qualquer tabela de resultados por evento; os resultados devem sair das regras aplicadas aos dados. TypeScript estrito: tsc --noEmit precisa passar (não há terminal aqui; revise tipos com cuidado). Sem dependências novas. CICLO DE CORREÇÃO 1: o workspace já contém a sua implementação do ciclo 0. Leia o anexo retorno-ciclo0.md e a seção \"Esclarecimentos v1.1\" de orquestracao/tarefas/API-MOTOR.md. Corrija somente a derivação de financial_status para o vocabulário fechado e as condições da v1.1, sem alterar o que já passa. Termine com status \"concluido\".",
+  "instrucoes": "Implemente o motor de projeção do caso conforme orquestracao/tarefas/API-MOTOR.md (leia-a inteira; a interface e as três convenções de ProjecaoCaso são obrigatórias). Regras de negócio: docs/stack-v2.md §6 (tempo e visibilidade) e §7 (7.1 água, 7.2 financeiro, 7.3 prazos, 7.4 eixos separados) e docs/roteiro-v2.md (§5–6, §9, §20.1). Dados: src/gerado/pacote.ts (export pacote, tipado por src/dominio/tipos.ts) e as fontes em dados/canonico/. Se precisar de parâmetros que não estão no Pacote (janela de alerta, orçamento diário por bloco, valores e prazos de F1/G1, devedor, transição), acrescente-os em ferramentas/compilar_dados.ts gerando um novo export tipado em src/gerado/ (por exemplo src/gerado/parametros.ts) a partir das fontes reais, com o mesmo estilo determinístico do arquivo; não edite src/gerado/ à mão (o portão regenera) e não quebre os exports existentes nem os testes de testes/pacote.test.ts. Organize em src/dominio/: projetar.ts (projetar, blocoAgua, ordemEventos), projecao.ts (tipo ProjecaoCaso), agua.ts, financeiro.ts e prazos.ts; tipos.ts só recebe acréscimos. Obrigatório: domínio sem React e sem I/O; nenhum relógio real; dinheiro em centavos inteiros; m³ inteiros; classificação de água pelas desigualdades inteiras de §7.1 (102×V ≤ 100×orçamento; 98×V > 100×orçamento), sem divisão nem arredondamento; ausência é null, nunca 0; disponibilidade antes da versão (só dados com disponibilidade até o instante do evento); blocos normal e alerta nunca compensados entre si; contas financeiras sem dupla contagem (autorização e aceite não aumentam recebido; honra baixa garantia e abre conciliação; crédito confirmado encerra conciliação sem duplicar recebimento); um valor em pedido ou conciliação não gera nova exposição. PROIBIDO: ler, copiar ou embutir dados/canonico/estados_esperados.json ou qualquer tabela de resultados por evento; os resultados devem sair das regras aplicadas aos dados. TypeScript estrito: tsc --noEmit precisa passar (não há terminal aqui; revise tipos com cuidado). Sem dependências novas. CICLO DE CORREÇÃO 2 (último): o workspace já contém a sua implementação corrigida. Leia o anexo retorno-ciclo1.md: falta só ordenar available_documents por id crescente (comparação de texto) conforme a seção \"Esclarecimentos v1.1\" de orquestracao/tarefas/API-MOTOR.md. Não altere mais nada. Termine com status \"concluido\".",
   "criterios": [
     {
       "id": "C1",
@@ -86,6 +86,13 @@
       "statusDeclarado": "bloqueado (lacunas de especificação procedentes)",
       "medicao": "tsc 0 erros; vitest 16/28; só financial_status diverge em E04–E14",
       "tokens": 451953
+    },
+    {
+      "ciclo": 1,
+      "runId": "T-005-601ee76d-8689-4113-94b7-554c2e1e4094",
+      "status": "concluido",
+      "medicao": "tsc 0 erros; vitest 26/28; falta só a ordem de available_documents em E13B/E14 (retorno do ciclo 0 do orquestrador estava errado nesse ponto)",
+      "tokens": 105538
     }
   ]
 }
