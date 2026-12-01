@@ -1,0 +1,531 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ordemEventos } from '../dominio/projetar';
+import type { ProjecaoCaso } from '../dominio/projetar';
+import type { AtorId, Evento, EventoId } from '../dominio/tipos';
+import { pacote } from '../gerado/pacote';
+import {
+  acaoDaTecla,
+  capituloDe,
+  escreverUrl,
+  estadoInicial,
+  lerUrl,
+  projecaoDoCursor,
+  reduzirNavegacao,
+  versaoCenario,
+} from '../replay/navegacao';
+import type { AvisoUrl, Capitulo, EstadoNavegacao } from '../replay/navegacao';
+import { textos } from '../textos/pt-BR';
+import type { EtapaJornada, PassoFala } from '../textos/pt-BR';
+
+export type TelaJornada = 'inicio' | 'evento' | 'conclusao';
+export type DestaquePalco = 'campus' | 'um01' | 'acordo';
+export type AssuntoId = 'agua' | 'aporte' | 'garantia' | 'transicao';
+
+interface PosicaoJornada {
+  readonly tela: TelaJornada;
+  readonly replay: EstadoNavegacao;
+}
+
+interface LeituraUrlJornada {
+  readonly posicao: PosicaoJornada;
+  readonly aviso: AvisoUrl | null;
+}
+
+const eventosPorId: ReadonlyMap<string, Evento> = new Map(
+  pacote.eventos.map((evento) => [evento.id, evento]),
+);
+
+const indicesPorEvento: ReadonlyMap<string, number> = new Map(
+  ordemEventos.map((id, indice) => [id, indice]),
+);
+
+const primeiroEvento = ordemEventos[0] ?? estadoInicial.evento;
+const ultimoEvento =
+  ordemEventos[ordemEventos.length - 1] ?? estadoInicial.evento;
+
+const POSICAO_INICIO: PosicaoJornada = {
+  tela: 'inicio',
+  replay: estadoInicial,
+};
+
+const POSICAO_CONCLUSAO: PosicaoJornada = {
+  tela: 'conclusao',
+  replay: { evento: ultimoEvento, foco: null },
+};
+
+const DESTAQUE_POR_ETAPA: Readonly<Record<EtapaJornada, DestaquePalco>> = {
+  1: 'campus',
+  2: 'um01',
+  3: 'um01',
+  4: 'um01',
+  5: 'acordo',
+  6: 'campus',
+  7: 'campus',
+};
+
+const ASSUNTOS_POR_ETAPA: Readonly<
+  Record<EtapaJornada, readonly AssuntoId[]>
+> = {
+  1: ['agua', 'aporte'],
+  2: ['agua', 'aporte'],
+  3: ['agua', 'aporte'],
+  4: ['agua'],
+  5: ['aporte', 'garantia'],
+  6: ['transicao', 'garantia'],
+  7: ['agua', 'aporte', 'garantia', 'transicao'],
+};
+
+function etapaDe(posicao: PosicaoJornada): EtapaJornada {
+  if (posicao.tela === 'inicio') {
+    return 1;
+  }
+  if (posicao.tela === 'conclusao') {
+    return 7;
+  }
+  const capitulo = capituloDe(posicao.replay.evento);
+  return (capitulo + 1) as EtapaJornada;
+}
+
+function obterEvento(id: string): Evento {
+  const encontrado = eventosPorId.get(id);
+  if (encontrado === undefined) {
+    throw new Error(`Evento ausente no pacote: ${id}`);
+  }
+  return encontrado;
+}
+
+function obterDescricaoEvento(id: string): string {
+  const descricoes: Readonly<Record<string, string>> = textos.eventos;
+  return descricoes[id] ?? '';
+}
+
+function obterNomeAtor(ator: string): string {
+  const nomes: Readonly<Record<string, string>> = textos.atores;
+  const conhecido = nomes[ator as AtorId];
+  if (conhecido !== undefined) {
+    return conhecido;
+  }
+  const atoresPacote: Readonly<Record<string, string>> = pacote.atores;
+  return atoresPacote[ator] ?? ator;
+}
+
+function obterFala(posicao: PosicaoJornada): string {
+  if (posicao.tela === 'inicio') {
+    return textos.jornada.falas.inicio;
+  }
+  if (posicao.tela === 'conclusao') {
+    return textos.jornada.falas.conclusao;
+  }
+  const falas: Readonly<Record<PassoFala, string>> = textos.jornada.falas;
+  return falas[posicao.replay.evento as EventoId] ?? '';
+}
+
+function montarAnuncioPasso(posicao: PosicaoJornada): string {
+  const etapa = etapaDe(posicao);
+  const titulo = textos.jornada.etapas[etapa].titulo;
+  const fala = obterFala(posicao);
+  return textos.jornada.anuncioPasso(titulo, fala);
+}
+
+function posicoesIguais(a: PosicaoJornada, b: PosicaoJornada): boolean {
+  if (a.tela !== b.tela) {
+    return false;
+  }
+  if (a.tela === 'evento') {
+    return a.replay.evento === b.replay.evento;
+  }
+  return true;
+}
+
+function escreverUrlJornada(posicao: PosicaoJornada): string {
+  if (posicao.tela === 'inicio') {
+    const params = new URLSearchParams();
+    params.set('v', versaoCenario);
+    params.set('tela', 'inicio');
+    return `?${params.toString()}`;
+  }
+  if (posicao.tela === 'conclusao') {
+    const params = new URLSearchParams();
+    params.set('v', versaoCenario);
+    params.set('tela', 'conclusao');
+    return `?${params.toString()}`;
+  }
+  return escreverUrl({ evento: posicao.replay.evento, foco: null });
+}
+
+function lerUrlJornada(busca: string): LeituraUrlJornada {
+  const params = new URLSearchParams(busca);
+  const temVersao = params.has('v');
+  const temTela = params.has('tela');
+  const temEvento = params.has('evento');
+  const temFoco = params.has('foco');
+
+  if (!temVersao && !temTela && !temEvento && !temFoco) {
+    return { posicao: POSICAO_INICIO, aviso: null };
+  }
+
+  if (temTela) {
+    const versao = params.get('v');
+    if (!temVersao || versao !== versaoCenario) {
+      return { posicao: POSICAO_INICIO, aviso: 'versao_diferente' };
+    }
+    const telaParam = params.get('tela');
+    if (telaParam === 'inicio') {
+      return { posicao: POSICAO_INICIO, aviso: null };
+    }
+    if (telaParam === 'conclusao') {
+      return { posicao: POSICAO_CONCLUSAO, aviso: null };
+    }
+    return { posicao: POSICAO_INICIO, aviso: 'evento_desconhecido' };
+  }
+
+  const leitura = lerUrl(busca);
+  if (
+    leitura.aviso === 'versao_diferente' ||
+    leitura.aviso === 'evento_desconhecido'
+  ) {
+    return { posicao: POSICAO_INICIO, aviso: leitura.aviso };
+  }
+
+  if (leitura.aviso === 'foco_desconhecido') {
+    return {
+      posicao: {
+        tela: 'evento',
+        replay: { evento: leitura.estado.evento, foco: null },
+      },
+      aviso: 'foco_desconhecido',
+    };
+  }
+
+  if (!temEvento) {
+    return { posicao: POSICAO_INICIO, aviso: null };
+  }
+
+  return {
+    posicao: {
+      tela: 'evento',
+      replay: { evento: leitura.estado.evento, foco: null },
+    },
+    aviso: null,
+  };
+}
+
+function haDialogoAberto(): boolean {
+  return (
+    document.querySelector(
+      '[role="dialog"]:not([hidden]):not([data-closed]), [role="alertdialog"]:not([hidden]):not([data-closed]), dialog[open]',
+    ) !== null
+  );
+}
+
+function alvoExcluidoDeAtalho(alvo: EventTarget | null): boolean {
+  if (haDialogoAberto()) {
+    return true;
+  }
+  if (!(alvo instanceof Element)) {
+    return false;
+  }
+  if (
+    alvo.matches('input, textarea, select') ||
+    alvo.closest('input, textarea, select') !== null ||
+    alvo.closest('[contenteditable]:not([contenteditable="false"])') !== null ||
+    (alvo instanceof HTMLElement && alvo.isContentEditable)
+  ) {
+    return true;
+  }
+  if (
+    alvo.closest(
+      '[role="tablist"], [role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"], dialog[open]',
+    ) !== null
+  ) {
+    return true;
+  }
+  return false;
+}
+
+export interface ResultadoJornada {
+  readonly tela: TelaJornada;
+  readonly etapa: EtapaJornada;
+  readonly maiorEtapaVisitada: EtapaJornada;
+  readonly tituloEtapa: string;
+  readonly falaAtual: string;
+  readonly destaquePalco: DestaquePalco;
+  readonly assuntosVisiveis: readonly AssuntoId[];
+  readonly projecao: ProjecaoCaso | null;
+  readonly eventoAtual: Evento | null;
+  readonly descricaoEvento: string;
+  readonly atorEvento: string;
+  readonly indiceEvento: number;
+  readonly totalEventos: number;
+  readonly passoChave: string;
+  readonly avisoUrl: AvisoUrl | null;
+  readonly anuncioPasso: string;
+  readonly avancar: () => void;
+  readonly voltar: () => void;
+  readonly reiniciar: () => void;
+  readonly irParaEtapa: (destino: EtapaJornada) => void;
+}
+
+export function useJornada(): ResultadoJornada {
+  const [posicao, setPosicao] = useState<PosicaoJornada>(
+    () => lerUrlJornada(window.location.search).posicao,
+  );
+  const [maiorEtapaVisitada, setMaiorEtapaVisitada] = useState<EtapaJornada>(
+    () => etapaDe(lerUrlJornada(window.location.search).posicao),
+  );
+  const [avisoUrl, setAvisoUrl] = useState<AvisoUrl | null>(
+    () => lerUrlJornada(window.location.search).aviso,
+  );
+  const [anuncioPasso, setAnuncioPasso] = useState<string>('');
+
+  const posicaoRef = useRef<PosicaoJornada>(posicao);
+  const maiorEtapaRef = useRef<EtapaJornada>(maiorEtapaVisitada);
+
+  useEffect(() => {
+    posicaoRef.current = posicao;
+  }, [posicao]);
+
+  useEffect(() => {
+    maiorEtapaRef.current = maiorEtapaVisitada;
+  }, [maiorEtapaVisitada]);
+
+  // Quando a URL inicial gerou aviso, reescreve a barra de endereço com a URL canônica.
+  useEffect(() => {
+    if (avisoUrl === null) {
+      return;
+    }
+    const buscaCanonica = escreverUrlJornada(posicaoRef.current);
+    if (window.location.search !== buscaCanonica) {
+      window.history.replaceState(
+        null,
+        '',
+        `${buscaCanonica}${window.location.hash}`,
+      );
+    }
+  }, [avisoUrl]);
+
+  const navegarPara = useCallback(
+    (proxima: PosicaoJornada, opcoes?: { readonly resetarVisitadas?: boolean }) => {
+      const anterior = posicaoRef.current;
+      if (posicoesIguais(anterior, proxima)) {
+        return;
+      }
+
+      const novaEtapa = etapaDe(proxima);
+      const proximaMaior: EtapaJornada = opcoes?.resetarVisitadas
+        ? 1
+        : novaEtapa > maiorEtapaRef.current
+          ? novaEtapa
+          : maiorEtapaRef.current;
+
+      posicaoRef.current = proxima;
+      maiorEtapaRef.current = proximaMaior;
+
+      setPosicao(proxima);
+      setMaiorEtapaVisitada(proximaMaior);
+      setAvisoUrl(null);
+      setAnuncioPasso(montarAnuncioPasso(proxima));
+
+      const buscaCanonica = escreverUrlJornada(proxima);
+      window.history.pushState(null, '', buscaCanonica);
+    },
+    [],
+  );
+
+  const avancar = useCallback(() => {
+    const atual = posicaoRef.current;
+    if (atual.tela === 'conclusao') {
+      return;
+    }
+    if (atual.tela === 'inicio') {
+      navegarPara({ tela: 'evento', replay: estadoInicial });
+      return;
+    }
+    if (atual.replay.evento === ultimoEvento) {
+      navegarPara(POSICAO_CONCLUSAO);
+      return;
+    }
+    const proximoReplay = reduzirNavegacao(atual.replay, { tipo: 'avancar' });
+    navegarPara({ tela: 'evento', replay: proximoReplay });
+  }, [navegarPara]);
+
+  const voltar = useCallback(() => {
+    const atual = posicaoRef.current;
+    if (atual.tela === 'inicio') {
+      return;
+    }
+    if (atual.tela === 'conclusao') {
+      const replayUltimo = reduzirNavegacao(estadoInicial, {
+        tipo: 'irPara',
+        evento: ultimoEvento,
+      });
+      navegarPara({ tela: 'evento', replay: replayUltimo });
+      return;
+    }
+    if (atual.replay.evento === primeiroEvento) {
+      navegarPara(POSICAO_INICIO);
+      return;
+    }
+    const replayAnterior = reduzirNavegacao(atual.replay, { tipo: 'recuar' });
+    navegarPara({ tela: 'evento', replay: replayAnterior });
+  }, [navegarPara]);
+
+  const reiniciar = useCallback(() => {
+    const replayReiniciado = reduzirNavegacao(posicaoRef.current.replay, {
+      tipo: 'reiniciar',
+    });
+    const destino: PosicaoJornada = { tela: 'inicio', replay: replayReiniciado };
+    if (posicoesIguais(posicaoRef.current, destino)) {
+      if (maiorEtapaRef.current !== 1) {
+        maiorEtapaRef.current = 1;
+        setMaiorEtapaVisitada(1);
+      }
+      setAvisoUrl(null);
+      return;
+    }
+    navegarPara(destino, { resetarVisitadas: true });
+  }, [navegarPara]);
+
+  const irParaEtapa = useCallback(
+    (destino: EtapaJornada) => {
+      if (destino > maiorEtapaRef.current) {
+        return;
+      }
+      if (destino === 1) {
+        navegarPara(POSICAO_INICIO);
+        return;
+      }
+      if (destino === 7) {
+        navegarPara(POSICAO_CONCLUSAO);
+        return;
+      }
+      const capitulo = (destino - 1) as Capitulo;
+      const replayDestino = reduzirNavegacao(posicaoRef.current.replay, {
+        tipo: 'saltarCapitulo',
+        capitulo,
+      });
+      navegarPara({ tela: 'evento', replay: replayDestino });
+    },
+    [navegarPara],
+  );
+
+  // Sincroniza ao usar Voltar/Avançar do navegador.
+  useEffect(() => {
+    const aoPopState = (): void => {
+      const leitura = lerUrlJornada(window.location.search);
+      const anterior = posicaoRef.current;
+      const mudou = !posicoesIguais(anterior, leitura.posicao);
+
+      const novaEtapa = etapaDe(leitura.posicao);
+      const proximaMaior: EtapaJornada =
+        novaEtapa > maiorEtapaRef.current ? novaEtapa : maiorEtapaRef.current;
+
+      posicaoRef.current = leitura.posicao;
+      maiorEtapaRef.current = proximaMaior;
+
+      setPosicao(leitura.posicao);
+      setMaiorEtapaVisitada(proximaMaior);
+      setAvisoUrl(leitura.aviso);
+
+      if (leitura.aviso !== null) {
+        setAnuncioPasso('');
+        const buscaCanonica = escreverUrlJornada(leitura.posicao);
+        if (window.location.search !== buscaCanonica) {
+          window.history.replaceState(
+            null,
+            '',
+            `${buscaCanonica}${window.location.hash}`,
+          );
+        }
+        return;
+      }
+
+      if (mudou) {
+        setAnuncioPasso(montarAnuncioPasso(leitura.posicao));
+      }
+    };
+
+    window.addEventListener('popstate', aoPopState);
+    return () => {
+      window.removeEventListener('popstate', aoPopState);
+    };
+  }, []);
+
+  // Atalhos de teclado no documento com as exclusões do contrato.
+  useEffect(() => {
+    const aoKeyDown = (evento: KeyboardEvent): void => {
+      if (alvoExcluidoDeAtalho(evento.target)) {
+        return;
+      }
+      const acao = acaoDaTecla(evento);
+      if (acao === null) {
+        return;
+      }
+      if (acao.tipo === 'avancar') {
+        if (posicaoRef.current.tela === 'conclusao') {
+          return;
+        }
+        evento.preventDefault();
+        avancar();
+        return;
+      }
+      if (acao.tipo === 'recuar') {
+        if (posicaoRef.current.tela === 'inicio') {
+          return;
+        }
+        evento.preventDefault();
+        voltar();
+        return;
+      }
+      if (acao.tipo === 'reiniciar') {
+        evento.preventDefault();
+        reiniciar();
+      }
+    };
+
+    document.addEventListener('keydown', aoKeyDown);
+    return () => {
+      document.removeEventListener('keydown', aoKeyDown);
+    };
+  }, [avancar, voltar, reiniciar]);
+
+  const etapa = etapaDe(posicao);
+  const tituloEtapa = textos.jornada.etapas[etapa].titulo;
+  const falaAtual = obterFala(posicao);
+  const destaquePalco = DESTAQUE_POR_ETAPA[etapa];
+  const assuntosVisiveis = ASSUNTOS_POR_ETAPA[etapa];
+
+  const eventoAtual =
+    posicao.tela === 'evento' ? obterEvento(posicao.replay.evento) : null;
+  const projecao =
+    posicao.tela === 'inicio' ? null : projecaoDoCursor(posicao.replay);
+  const indiceEvento =
+    eventoAtual !== null ? (indicesPorEvento.get(eventoAtual.id) ?? 0) : 0;
+  const totalEventos = ordemEventos.length;
+  const passoChave =
+    posicao.tela === 'evento' ? posicao.replay.evento : posicao.tela;
+
+  return {
+    tela: posicao.tela,
+    etapa,
+    maiorEtapaVisitada,
+    tituloEtapa,
+    falaAtual,
+    destaquePalco,
+    assuntosVisiveis,
+    projecao,
+    eventoAtual,
+    descricaoEvento:
+      eventoAtual !== null ? obterDescricaoEvento(eventoAtual.id) : '',
+    atorEvento: eventoAtual !== null ? obterNomeAtor(eventoAtual.ator) : '',
+    indiceEvento,
+    totalEventos,
+    passoChave,
+    avisoUrl,
+    anuncioPasso,
+    avancar,
+    voltar,
+    reiniciar,
+    irParaEtapa,
+  };
+}

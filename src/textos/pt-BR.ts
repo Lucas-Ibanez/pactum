@@ -8,7 +8,15 @@ import type {
   EventoId,
   ProcedimentoHidricoCanonico,
 } from '../dominio/tipos';
-import type { AvisoUrl, Capitulo } from '../replay/navegacao';
+import type { AvisoUrl } from '../replay/navegacao';
+
+export type EtapaJornada = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type PassoFala = 'inicio' | EventoId | 'conclusao';
+
+export interface DefinicaoEtapaTexto {
+  readonly nome: string;
+  readonly titulo: string;
+}
 
 export const textos = {
   pular: 'Pular para o conteúdo',
@@ -16,51 +24,100 @@ export const textos = {
   slogan: 'Compromissos em operação.',
   campus: 'Campus Horizonte',
   ficcao: 'Cenário fictício · 2035',
-  periodoApurado: 'Período apurado: novembro de 2035',
-  posicaoCabecalho: (instante: string): string => `Posição: ${instante} (Nova York)`,
+  posicaoCabecalho: (instante: string): string =>
+    `Posição: ${instante} (Nova York)`,
 
-  nav: {
-    rotulo: 'Seções',
-    visaoGeral: 'Visão geral',
-    futuras: ['Acordo', 'Evidências', 'Histórico', 'Custos'] as const,
-    emEtapaPosterior: 'em etapa posterior',
-  },
-
-  visaoGeral: {
-    titulo: 'Visão geral do Campus Horizonte',
-    introducao:
-      'Acompanhamento do acordo HZ-2031-01 em novembro de 2035. O que este campus prometeu, o que conseguimos comprovar e quem pode agir agora?',
+  jornada: {
+    progressoRegiao: 'Etapas da jornada',
+    colunaNarrativaRegiao: 'Narrativa e assuntos da etapa',
     posicaoEvento: (atual: number, total: number): string =>
       `Evento ${atual} de ${total}`,
     acontecimentoAtual: 'Acontecimento atual',
-    anuncioEvento: (instante: string, descricao: string): string =>
-      `${instante}: ${descricao}`,
+    anuncioPasso: (tituloEtapa: string, fala: string): string =>
+      `${tituloEtapa}. ${fala}`,
+
+    etapas: {
+      1: {
+        nome: 'Início',
+        titulo: 'Um acordo que precisa ser acompanhado',
+      },
+      2: {
+        nome: 'Evidência incompleta',
+        titulo: 'Fechamento incompleto',
+      },
+      3: {
+        nome: 'Registro recebido',
+        titulo: 'A regra muda o teste',
+      },
+      4: {
+        nome: 'Revisão',
+        titulo: 'Contestar é parte do processo',
+      },
+      5: {
+        nome: 'Garantia',
+        titulo: 'Benefício e garantia',
+      },
+      6: {
+        nome: 'Continuidade',
+        titulo: 'Mudança de proprietário',
+      },
+      7: {
+        nome: 'Conclusão',
+        titulo: 'O que a Pactum entrega',
+      },
+    } satisfies Record<EtapaJornada, DefinicaoEtapaTexto>,
+
+    analista: {
+      nome: 'Laura Narume',
+      cargo: 'Analista da Pactum',
+      retratoAlt:
+        'Retrato ilustrado de Laura Narume, analista da Pactum (personagem fictícia)',
+    },
+
+    falas: {
+      inicio:
+        'Olá, eu sou Laura Narume, analista da Pactum. Estamos em 2035, num cenário fictício. O Campus Horizonte, na Pensilvânia, assumiu dois compromissos com a comunidade: respeitar um limite de uso de água da rede e pagar um aporte de US$ 500 mil a um fundo local. A Pactum acompanha esse acordo para o proprietário e torna o cumprimento examinável por quem tem direito de cobrar. Vou mostrar, passo a passo, o fechamento de novembro.',
+      E00: 'É 3 de dezembro, e estamos fechando novembro. Falta uma leitura de água: temos 29 de 30 dias e 12.420 m³ observados, então o total do mês ainda é desconhecido. O fundo recebeu US$ 350 mil dos US$ 500 mil devidos. Antes de concluir qualquer coisa, eu mostro o que ainda não dá para afirmar.',
+      E01: 'Chegou a leitura que faltava, do dia 15. Agora o mês está completo: 13.000 m³. Olhando só o total, parece dentro do esperado. Mas o acordo tem uma regra própria para os dias de alerta.',
+      E02: 'Separo a janela de alerta, de 11 a 20 de novembro. Nesses dez dias, foram 4.000 m³ diante de um orçamento de 3.500. A média do mês escondia esse excesso.',
+      E03: 'Comunico o achado às partes. Comunicar não é punir: o operador tem prazo para contestar, e eu deixo claro quem pode agir agora.',
+      E04: 'No outro compromisso, a Fundação notifica o saldo de US$ 150 mil. O prazo de cura vai até 10 de dezembro, às 17h. Um compromisso não suspende o outro.',
+      E05: 'O operador contestou a janela da leitura. A contestação entra no processo, mas a leitura continua registrada: nada é apagado para resolver uma divergência.',
+      E06: 'Um especialista examinou a evidência e manteve o achado. A revisão fica identificada, com autor e data.',
+      E07: 'O fiscal pede um plano de correção, com prazo até 12 de dezembro, às 17h. O caminho é corrigir, não aplicar uma sanção automática.',
+      E08: 'A cura venceu sem o pagamento do saldo. O banco confirma que a garantia cobre US$ 500 mil. Só agora a Fundação pode pedir o acionamento.',
+      E09: 'A Fundação autoriza o pedido de US$ 150 mil à garantia. Pedir não é receber: o fundo continua com US$ 350 mil.',
+      E10: 'O banco aceitou os documentos do pedido. Aceite ainda não é dinheiro na conta: o recebido continua em US$ 350 mil.',
+      E11: 'Voltando à água: o proprietário apresentou o plano no prazo. Apresentar um plano não prova que ele funciona.',
+      E12: 'O fiscal registra que o plano chegou a tempo. O achado continua acima da regra; agora acompanhamos a implementação.',
+      E13: 'O banco honrou US$ 150 mil e a garantia baixou para US$ 350 mil, com recomposição devida até 21 de dezembro. O valor está em conciliação: até a Fundação confirmar o crédito, eu não conto como recebido.',
+      E13B: 'A Fundação confirmou o crédito da mesma operação. O fundo chega a US$ 500 mil, sem contar o dinheiro duas vezes.',
+      E14: 'O proprietário anunciou a venda do campus. A venda não transfere as obrigações sozinha: as condições de transição não foram atestadas, a recomposição da garantia segue no prazo e a dívida continua com a Campus Horizonte LLC.',
+      conclusao:
+        'Ao fim, não há um selo de "tudo certo". Há um achado de água em acompanhamento, um aporte recebido sem contar duas vezes e uma venda com pendências identificadas. É isso que a Pactum entrega: clareza para acompanhar e evidência para agir. O proprietário contrata esse serviço se ele custar menos ou entregar a qualidade necessária frente à alternativa; economia real e aceitação pelas partes ainda precisam ser validadas.',
+    } satisfies Record<PassoFala, string>,
+
+    obrigacoesInicio: {
+      agua: 'Compromisso de respeitar o limite de uso de água da rede pública no ponto UM-01, com regra própria para dias de alerta. Acompanhado pela Pactum com registros da SAVH, sob fiscalização do Município de Vale Horizonte.',
+      aporte:
+        'Compromisso financeiro da Campus Horizonte LLC com o programa Fundo Horizonte, administrado pela Fundação Horizonte Comunitário e respaldado por garantia bancária vinculada.',
+    },
   },
 
   controles: {
-    regiao: 'Controles da história',
+    regiao: 'Controles da jornada',
+    comecarCaso: 'Começar caso',
+    lerAcordo: 'Ler o acordo',
     avancar: 'Avançar história',
-    voltar: 'Voltar um evento',
-    reiniciar: 'Reiniciar história',
-    fimDaHistoria: 'Fim da história: este é o último evento.',
-  },
-
-  capitulos: {
-    regiao: 'Capítulos da história',
-    titulos: {
-      1: 'Capítulo 1: Evidência incompleta',
-      2: 'Capítulo 2: Registro recebido',
-      3: 'Capítulo 3: Revisão',
-      4: 'Capítulo 4: Garantia',
-      5: 'Capítulo 5: Continuidade',
-    } satisfies Record<Capitulo, string>,
+    voltar: 'Voltar',
+    reiniciar: 'Reiniciar caso',
   },
 
   avisosUrl: {
     versao_diferente:
-      'Este link é de outra versão do cenário. Mostrando a abertura (E00).',
+      'Este link é de outra versão do cenário. Mostrando o início da jornada.',
     evento_desconhecido:
-      'Este link aponta para um evento que não existe neste cenário. Mostrando a abertura (E00).',
+      'Este link aponta para um evento que não existe neste cenário. Mostrando o início da jornada.',
     foco_desconhecido:
       'O destaque pedido no link não existe. O evento foi mantido, sem destaque.',
   } satisfies Record<AvisoUrl, string>,
@@ -99,7 +156,6 @@ export const textos = {
   } satisfies Record<AtorId, string>,
 
   cartoes: {
-    destacar: (titulo: string): string => `Destacar ${titulo}`,
     agua: {
       titulo: 'Água da rede',
       periodoNormal: 'Período normal',
@@ -109,7 +165,8 @@ export const textos = {
       observados: (volume: string): string => `${volume} observados`,
       cobertura: (observados: number, esperados: number): string =>
         `Cobertura: ${observados} de ${esperados} dias`,
-      volumeObservado: (volume: string): string => `Volume observado: ${volume}`,
+      volumeObservado: (volume: string): string =>
+        `Volume observado: ${volume}`,
       totalCompleto: (volumeOuDesconhecido: string): string =>
         `Total completo do mês: ${volumeOuDesconhecido}`,
       desconhecido: 'desconhecido',
@@ -177,12 +234,6 @@ export const textos = {
     conditions_not_attested: 'Condições de transição não atestadas',
   } satisfies Record<EstadoTransicaoCanonico, string>,
 
-  cartao: 'Acordo do Campus Horizonte',
-  descricao:
-    'Partes, obrigações e competências reunidas em um extrato do acordo.',
-  origemAcordo: (versao: string): string =>
-    `Origem: D01 · Extratos do acordo · versão do cenário ${versao}`,
-  abrir: 'Ler acordo e evidência',
   fechar: 'Fechar detalhe',
   detalhe: 'Extrato do acordo',
   sintetico: 'Documento sintético',
@@ -195,14 +246,8 @@ export const textos = {
   campusCena: {
     titulo: 'Mapa esquemático do campus',
     legenda: 'Representação esquemática',
-    ocultarMapa: 'Ocultar mapa do campus',
-    mostrarMapa: 'Mostrar mapa do campus',
-    codigoUm01: 'UM-01',
-    pinoUm01Separador: ' — janela de alerta: ',
-    pinoAcordo: 'Acordo · 2 obrigações',
-    listaTitulo: 'Pontos do campus',
-    destacarUm01Lista: 'Destacar UM-01 na lista',
-    abrirAcordoLista: 'Abrir o acordo pela lista',
+    rotuloUm01: 'UM-01',
+    rotuloAcordo: 'Acordo',
   },
 
   rodape: {

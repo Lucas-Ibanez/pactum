@@ -1,5 +1,5 @@
 import { abertura } from './gerado/abertura';
-import VisaoGeral from './telas/VisaoGeral';
+import Jornada from './telas/Jornada';
 import { textos } from './textos/pt-BR';
 
 export default function App() {
@@ -8,7 +8,7 @@ export default function App() {
       <a className="pular" href="#conteudo">
         {textos.pular}
       </a>
-      <VisaoGeral />
+      <Jornada />
       <footer className="rodape">
         {textos.rodape.cenario} {abertura.versao} ·{' '}
         <span className="referencia">
