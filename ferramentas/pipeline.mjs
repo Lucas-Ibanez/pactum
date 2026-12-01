@@ -5,6 +5,9 @@ import { comandoFixo, rodar } from './lib/processos.mjs';
 import { conferirBaseline } from './guardas/baseline.mjs';
 import { sanitizar } from './agentes/resultado.mjs';
 
+// O portão verifica o candidato, não o cliente que o iniciou. O marcador do painel VS Code
+// desviava os testes de guarda da CLI; os testes que precisam dele definem o próprio env.
+delete process.env.CLAUDE_CODE_ENTRYPOINT;
 const modo=process.argv[2];
 const sequencias={
   build:['integridade','tokens','dados','vite','orcamento','marca'],

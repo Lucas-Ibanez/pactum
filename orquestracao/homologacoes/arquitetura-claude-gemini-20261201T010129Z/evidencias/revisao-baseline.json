@@ -1,0 +1,257 @@
+{
+  "origem": "setup",
+  "autorizacao": "Lucas no chat VS Code: ARQ-01 (somente Claude e Gemini) e ARQ-02 (MVP pelo chat)",
+  "antes": "f000e00c6f84e698530f26b13813af3a81155e00e6b9811ad9e24aaf8c4e4043",
+  "alteracoes": [
+    {
+      "path": ".claude/agents/orquestrador.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1132,
+        "sha256": "22e319f01c56a980fd85856c94fef7e127a7b9e2a759cb666f8a9bdbb22a7de4"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1218,
+        "sha256": "267f0327bfcc6ad21414a11f87c9c06cd2c4af19cc45d66f32e165e46d4d31c8"
+      }
+    },
+    {
+      "path": ".claude/agents/plataforma.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 951,
+        "sha256": "d59117280d1560b71f4c3d7a51cb18c6151d68891526da652521df36b8702669"
+      },
+      "depois": null
+    },
+    {
+      "path": ".claude/agents/revisor-claude.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 833,
+        "sha256": "fc82e2af21ea0efdab176d553670c4fc8f41284908f86406c6aa29a2be393e28"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 850,
+        "sha256": "7cb42aa2810a72d5db546953c41052c7d44c8793308962d7ae495b947c997710"
+      }
+    },
+    {
+      "path": ".claude/agents/usabilidade.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 855,
+        "sha256": "5af8653dd9993db0ce655c93095bd1aa106faacbc11f543b93e050c295941e02"
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 6541,
+        "sha256": "edaea26c1c069e9f5ab73468075c7443015f312551b31fc79addda359b9a5da0"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7418,
+        "sha256": "917377501f63dbbc1f3f358505a0c9fcac66daa1d6b406492bce0b1b368c7487"
+      }
+    },
+    {
+      "path": "docs/agentes-e-guardas.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 6371,
+        "sha256": "1922a91bbe9a0c00f027af3cd922615cad4bc3648910f605724516906d9d4071"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7145,
+        "sha256": "9a4b743d500f700887ec08156b14c50a3b46af582dd01482b90f81c5940d292a"
+      }
+    },
+    {
+      "path": "docs/decisoes-integracao-setup.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2996,
+        "sha256": "e24fd67cd51c0d7156615732cb7f60c209bd51bd6efcb1f8df930a7f04202706"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4068,
+        "sha256": "4ba682e904fdd110a93c82d839d13fe4adcf0a4d1cd39838f6fe8fa4a2bcb8c8"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/configurar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3049,
+        "sha256": "3455c5fc0005eb285b43585101679795b97b08571ce9b53db3061a1685d7ad66"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3233,
+        "sha256": "6aa987da4879cfdfa171c929ef5943a21d30f0b132b0371743fdc02b0494e6af"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/executar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3903,
+        "sha256": "ef1525cabd122273337e24225bc7b4b787b7ca1600ac5085180976351fc4adaf"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3907,
+        "sha256": "6a5cf66aad42d480f66b67b0321c48adbc3dd784493ad966964f0dac61284213"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/politica.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 8576,
+        "sha256": "2643269608d82ff38d9c9eb7ad8a972ff9e0dd50910539dc2470cd15887bb006"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 8667,
+        "sha256": "02cc20654ed233c50a8a208d11a8df6c3d2ad04a3c6e7da7b306af1e8fcd3c61"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/verificar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2895,
+        "sha256": "a47a3a782d75d39c775f07cbc3f95628e0d80c467191aaff7bde161ef3379873"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4178,
+        "sha256": "41318f78f79e1732b77ff2bb1895175da48e3d958c1db9d03589cd940f09a51f"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/politica-hook.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4080,
+        "sha256": "3adc438388d471437f8464f46ec1473a9a72b2528b244a0fa6623d3185a445ce"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4095,
+        "sha256": "9ccfb14524d98e48750065ee262772fed144e33da61341418691a5ce27103b4d"
+      }
+    },
+    {
+      "path": "ferramentas/setup/verificar_sessoes.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1832,
+        "sha256": "3ff698716f980d89d42b915f258cffba301f5ee0d6cb838de5df983c587118fe"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1629,
+        "sha256": "6c220ce21a2c5ea7f294dc14a528890fee6c1f7429021d4cc1ab054e5e3922c4"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4683,
+        "sha256": "626a3c08cfc613bb42f3bceb12022d06ce6d0a9fe493410bbabc84b70b360f2e"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 6327,
+        "sha256": "d5ebe3727d9f7efb54053bcc8c03c20d2982d44c8a41ace8b5acec664c2a8a5a"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/batedor.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 848,
+        "sha256": "15e9cd0f4e4d4f850c03335d707ec15502b3e2c0c45b36996458d5140a21c04b"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 844,
+        "sha256": "f5c1a2f3a749d195399c4f9c933c0f624068857249f49c85a631a003c20d0e2d"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/dominio.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1153,
+        "sha256": "a9382930143111fbc3f5685c643ff2aac9c4b3f76335f4ed54f0f98ef2bb0dec"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1180,
+        "sha256": "624aeae86218197e9ce9bcc8a9d09ecd44c1ba19638ad08379ab1881bd4ddaef"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/juiz-openai.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 843,
+        "sha256": "8d1bfeddae5dd7b0783cb391f7e7cf48c7868a20005ee26b3a1a5f2b4630be2e"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/perfis/plataforma.json",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1087,
+        "sha256": "5e25fea14553b1e265938a5f0d247d40bcd1842ce8a85bc8b8c02970be6b56d4"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/revisor-openai.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 896,
+        "sha256": "9d79a81f1d9a1095cee09a786b056a6b76529d4c9a780b13c12e9a6e68c46daa"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/perfis/usabilidade.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1034,
+        "sha256": "d2c259793da7f47725bdaf498755d4b28d527281fb7d748d18568287009254bd"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/roteamento.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 396,
+        "sha256": "311b72ca61b5b4525e63c749642fcb1be12b881512f2fec7c6437ab949b2015d"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 396,
+        "sha256": "9b46ed2df0547f34ce8a665805e730adfc40b5e96da4f6de27e09e4872158b16"
+      }
+    }
+  ],
+  "depois": "00cd0c9885310f972f7745a8463814cc55c2bb7f56c3d14e891f8bc0e7f90bf1"
+}

@@ -1,5 +1,7 @@
 # Roteiro atualizado — Claude às 21h
 
+> **Atualização de 30/11/2026 (ARQ-02):** o MVP é conduzido pelo chat do Claude Code no VS Code. A homologação da CLI descrita abaixo foi substituída e não precisa ser executada. O smoke do painel foi concluído nesta data. Provedores vigentes: somente Claude e Gemini (ARQ-01).
+
 ## Uso integral do chat no VS Code — autorização vigente
 
 Lucas autorizou acesso operacional completo ao projeto pelo painel. Execute **Developer: Reload Window** e abra uma **nova conversa**. A sessão principal usa o agente padrão do Claude Code, preservando o modelo e esforço configurados, com edição em `acceptEdits`. Pode ler, editar as áreas do projeto, executar comandos e usar ferramentas pelo fluxo nativo. Terminal e ações sensíveis podem pedir confirmação normal do host. O antigo canal de consulta, papel obrigatório, recibo de sessão, prazo de5s e baseline bloqueante deixaram de se aplicar ao painel. Não há `bypassPermissions` ou sandbox implícito.

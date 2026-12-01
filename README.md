@@ -23,6 +23,6 @@ O hash integral do kit e os hashes dos manifestos estão em [orquestracao/insumo
 
 Comece pelo [índice da documentação](docs/README.md), [AGENTS.md](AGENTS.md) e [mestre de branding](design/branding/README.md). Os quatro anexos foram extraídos byte a byte com SHA-256. O [mapa de proveniência](orquestracao/proveniencia/arquivos.json) lista cada cópia operacional.
 
-Após resolver os bloqueios de isolamento e conferir modelos/cotas, Lucas inicia `claude --agent orquestrador --model claude-opus-5-5 --effort high` no terminal integrado. A sessão é interativa; conferir `/status`, `/usage`, permissões e contexto. Os 11 papéis estão configurados e podem ser validados offline; isso não equivale a 11 agentes autenticados. Nenhuma chamada paga foi feita. As sete skills externas estão em preparação, sem ativação.
+O MVP é conduzido pelo chat do Claude Code no VS Code (decisão ARQ-02), que atua como orquestrador. Pela decisão ARQ-01 a arquitetura usa somente Claude e Gemini: frontend, interface e responsividade com Claude; domínio, oráculo, plataforma e julgamento com Gemini via agy. Os 9 papéis podem ser validados offline com `npm run agentes:verificar`; isso não equivale a agentes autenticados. As sete skills externas estão em preparação, sem ativação.
 
 CI foi preparada em .github/workflows/ci.yml. Publicação manual fica inativa até habilitação explícita; nenhuma conta, segredo remoto, deploy, push, commit, PR ou tag foi criado. Veja [docs/operacao.md](docs/operacao.md).

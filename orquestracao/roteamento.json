@@ -7,21 +7,21 @@
   "oraculo": [
     "oraculo",
     "revisor-claude",
-    "juiz-openai"
+    "juiz-gemini"
   ],
   "interface": [
     "interface",
-    "revisor-openai",
+    "revisor-claude",
     "juiz-gemini"
   ],
   "usabilidade": [
     "usabilidade",
     "revisor-claude",
-    "juiz-openai"
+    "juiz-gemini"
   ],
   "plataforma": [
     "plataforma",
-    "revisor-openai",
+    "revisor-claude",
     "juiz-gemini"
   ]
 }

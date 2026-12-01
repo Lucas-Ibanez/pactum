@@ -85,14 +85,14 @@ import { validarPerfil, validarContrato, validarEdicao } from '../ferramentas/ag
 import { rodar } from '../ferramentas/lib/processos.mjs';
 
 const perfil=()=>structuredClone(json(seguro(raiz,'orquestracao/perfis/dominio.json')));
-const contrato=()=>({id:'BOOT-negacao',papel:'dominio',estado:'rascunho',risco:'R3',ciclos:0,replanejamentos:0,modelo:'gpt-6.1-sol',esforco:'high',escrita:['src/dominio/agua.ts'],leitura:['src/dominio/tipos.ts'],comandos:['npm run portao:rapido'],artefatos:['src/dominio/agua.ts'],criterios:[{id:'C1',comando:'npm run portao'}]});
+const contrato=()=>({id:'BOOT-negacao',papel:'dominio',estado:'rascunho',risco:'R3',ciclos:0,replanejamentos:0,modelo:'gemini-4-neon-high',esforco:'high',escrita:['src/dominio/agua.ts'],leitura:['src/dominio/tipos.ts'],comandos:['npm run portao:rapido'],artefatos:['src/dominio/agua.ts'],criterios:[{id:'C1',comando:'npm run portao'}]});
 test('nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura',()=>{
   validarPerfil(perfil());
   for(const mutar of [p=>p.modeloPrincipal.idCli='modelo-livre',p=>p.esforco='low',p=>p.reservas.reverse(),p=>p.leitura.push('.env'),p=>p.escopoEscrita.push('docs/'),p=>p.comandosAutorizados.push('npm install')]){const p=perfil();mutar(p);assert.throws(()=>validarPerfil(p));}
 });
 test('contrato restringe perfil e não libera comando/arquivo/dependência',()=>{
   validarContrato(contrato(),perfil());
-  for(const mutar of [c=>c.escrita=['docs/fonte.md'],c=>c.comandos=['npm install react'],c=>c.escrita=['src/dominio/'],c=>c.leitura=['../segredo'],c=>c.ciclos=4,c=>c.modelo='gpt-6-astra',c=>c.artefatos=['extra.ts']]){const c=contrato();mutar(c);assert.throws(()=>validarContrato(c,perfil()));}
+  for(const mutar of [c=>c.escrita=['docs/fonte.md'],c=>c.comandos=['npm install react'],c=>c.escrita=['src/dominio/'],c=>c.leitura=['../segredo'],c=>c.ciclos=4,c=>c.modelo='gemini-4-carbon-high',c=>c.artefatos=['extra.ts']]){const c=contrato();mutar(c);assert.throws(()=>validarContrato(c,perfil()));}
 });
 test('edição autorizada é precisa; original protegido e testes do oráculo são negados ao implementador',()=>{
   assert.equal(validarEdicao(raiz,'dominio',contrato(),'src/dominio/agua.ts'),'src/dominio/agua.ts');

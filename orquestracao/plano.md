@@ -17,3 +17,7 @@ Sem paralelismo de produto neste bootstrap. Eventual paralelismo futuro requer e
 ## Planejamento delegado em 30/11/2026
 
 Lucas solicitou definir cotas/janelas e aprovar o plano futuro. A sequência foi aprovada por delegação, condicionada aos portões do processo; registro em orquestracao/homologacoes/sessionstart-20261130T213831Z/plano-futuro.json e cotas-janelas.json. Hoje21h–21h45: somente quatro casos manuais de homologação em fixtures, tetoClaude5 turnos com parada em4, zero outras CLIs/modelos, zero cobrança adicional. Nenhuma chamada ou lembrete automático. O plano diário de produto e sessões de execução permanecem desativados; aprovação de planejamento não inicia T-001/MVP.
+
+## Atualização de 30/11/2026 — setup aprovado e nova arquitetura
+
+Lucas aprovou o setup (revisão independente e R3; SETUP-R3) e decidiu ARQ-01 (somente Claude e Gemini) e ARQ-02 (MVP conduzido pelo chat do Claude Code no VS Code). A sequência continua a mesma: T-001 (contratos/tipos) → oráculo independente em vermelho → implementação → portão → revisão Claude → julgamento Gemini → R3 → integração pelo Lucas. T-001, oráculo, domínio e plataforma são trilhas Gemini e dependem de homologar a execução de escrita do agy pelo adaptador. Interface e usabilidade são trilhas Claude e podem rodar por subagentes nativos do painel assim que houver contrato autorizado. O plano diário de produto ainda precisa da aprovação do Lucas.

@@ -7,6 +7,7 @@ tools: Read, Glob, Grep
 skills:
   - veredito
   - regras-do-dominio
+  - marca-pactum
 ---
 Leia AGENTS.md e docs/arquitetura-agentica-v3.md (Agentes, modelos e escopo).
 Somente leitura. Devolva achados por critério, arquivo e linha; não edite fontes nem rode terminal.

@@ -3,7 +3,7 @@
   "papel": "dominio",
   "estado": "rascunho",
   "risco": "R3",
-  "modelo": "gpt-6.1-sol",
+  "modelo": "gemini-4-neon-high",
   "esforco": "high",
   "escrita": [],
   "leitura": ["src/dominio/tipos.ts"],

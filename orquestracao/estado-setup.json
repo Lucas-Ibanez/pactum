@@ -4,7 +4,7 @@
   "evidencias": "orquestracao/execucoes/BOOT-setup-ultimo.json",
   "integracoesOnline": {
     "claude": "smoke_interativo_pendente",
-    "codex": "uma_tentativa_real_codigo_0_canario_nao_confirmado_nao_homologado",
+    "codex": "descontinuado_ARQ-01_sem_uso_de_GPT",
     "agy": "BOOT_leitura_autenticado_comprovado_Hydrogen_reteste_1_consumido"
   },
   "isolamento": {
@@ -22,13 +22,13 @@
   },
   "relatorioAtual": "orquestracao/homologacoes/sessionstart-20261130T213831Z/relatorio.md",
   "retesteAgy": "autorizado_expressamente_consumido_uma_vez_aprovado_sem_nova_repeticao",
-  "smokeCodexAdicional": "adiado_por_decisao_explicita_do_Lucas",
+  "smokeCodexAdicional": "cancelado_ARQ-01",
   "aceitacaoProduto": "nao_implementada",
   "terminalModeloHabilitado": false,
   "sessoesAutorizadas": {},
   "planoDiarioAprovado": false,
-  "revisaoIndependenteSetup": "nao_executada",
-  "aprovacaoR3Lucas": "pendente_revisao_julgamento_e_diff_exato",
+  "revisaoIndependenteSetup": "executada_pelo_Lucas",
+  "aprovacaoR3Lucas": "aprovada",
   "publicacao": "inativa",
   "fechamentoLocal": {
     "contrato": "orquestracao/fechamentos/20261130T203347Z/contrato.json",
@@ -75,10 +75,10 @@
     "estado": "corrigida_localmente_homologacao_interativa_pendente",
     "mecanismo": "quarentena ate statusLine nativa com modelo/esforco; UserPromptSubmit e PreToolUse obrigatorios",
     "produtoLiberado": false,
-    "homologacaoInterativa": "roteiro21h_pendente"
+    "homologacaoInterativa": "substituida_pelo_painel_VSCode_ARQ-02"
   },
   "chatVscode": {
-    "estado": "acesso_integral_projeto_permissoes_nativas",
+    "estado": "canal_oficial_do_MVP_ARQ-02",
     "autorizacao": "pedido expresso do Lucas para trabalho integral pelo chat VSCode",
     "agentePrincipal": "padrao_Claude_Code_sem_perfil_orquestrador_restritivo",
     "permissionMode": "acceptEdits",
@@ -96,7 +96,48 @@
     "CLI": "guardas_anteriores_preservadas",
     "adaptadores": "guardas_anteriores_preservadas",
     "produtoIniciadoNestaManutencao": false,
-    "smokePainel": "pendente_Lucas",
-    "evidencias": "orquestracao/homologacoes/vscode-integral-20261201T003120Z/relatorio.md"
+    "smokePainel": "concluido_2026-11-30_Read_Write_Edit_Bash_Glob_Grep_sem_bloqueio",
+    "evidencias": "orquestracao/homologacoes/vscode-integral-20261201T003120Z/relatorio.md",
+    "papelDaSessao": "orquestrador (sessão principal do Lucas no painel)",
+    "delegacaoClaude": "subagentes nativos interface, usabilidade e revisor-claude",
+    "delegacaoGemini": "adaptador agy (ferramentas/agentes/executar.mjs); execução real bloqueada até homologar isolamento de escrita",
+    "portaoNoPainel": "pipeline remove CLAUDE_CODE_ENTRYPOINT antes das etapas"
+  },
+  "aprovacaoSetup": {
+    "responsavel": "Lucas",
+    "data": "2026-11-30",
+    "fuso": "America/Sao_Paulo",
+    "revisaoIndependente": "executada pessoalmente pelo Lucas",
+    "aprovacaoR3": "diff do setup aprovado pelo Lucas",
+    "candidato": "845b8fbbf5692912f2f93d76124da6b8b264e953",
+    "c1Candidato": "orquestracao/execucoes/BOOT-completo-d5097a79-241b-460d-a9b2-4e383f828a73.json",
+    "referencia": "mensagem do Lucas no chat VS Code: revisão independente e aprovação R3 do diff já realizadas",
+    "observacao": "Aprova o setup commitado; não implementa nem aceita as 12 aceitações do MVP"
+  },
+  "arquitetura": {
+    "decisao": "ARQ-01",
+    "data": "2026-11-30",
+    "responsavel": "Lucas",
+    "provedores": [
+      "anthropic",
+      "google"
+    ],
+    "openai": "proibido_em_todos_os_papeis_e_tarefas",
+    "claude": [
+      "orquestrador",
+      "interface",
+      "usabilidade",
+      "revisor-claude"
+    ],
+    "gemini": [
+      "batedor",
+      "dominio",
+      "oraculo",
+      "plataforma",
+      "juiz-gemini"
+    ],
+    "regra": "frontend, interface e responsividade com Claude; demais tarefas com Gemini",
+    "trilhas": "executor → revisor-claude → juiz-gemini",
+    "fonte": "orquestracao/roteamento.json e ferramentas/agentes/politica.mjs"
   }
 }

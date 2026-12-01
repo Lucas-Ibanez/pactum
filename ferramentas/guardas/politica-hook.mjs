@@ -51,7 +51,7 @@ export function decidir(payload,base){
     throw new Error('Terminal fora da allowlist isolada');
   }
   if(tool==='Agent'){
-    if(papel!=='orquestrador'||!['interface','plataforma','revisor-claude'].includes(input.subagent_type))throw new Error('Delegação nativa não autorizada');
+    if(papel!=='orquestrador'||!(input.subagent_type!=='orquestrador'&&matriz[input.subagent_type]?.executor==='claude'))throw new Error('Delegação nativa não autorizada');
     const p=matriz[input.subagent_type];
     if(input.model && input.model!==p.modeloPrincipal.idCli)throw new Error('Modelo divergente');
     if(input.effort && input.effort!==p.esforco)throw new Error('Esforço divergente');

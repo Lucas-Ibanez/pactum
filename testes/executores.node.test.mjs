@@ -83,7 +83,7 @@ test('stream agy cruza init, result e negações; Codex exige conclusão estrutu
   assert.equal(c.status,'SUCCESS');assert.equal(c.modeloObservado,null);
 });
 test('argumentos oficiais usam vetores e modelo/esforço explícitos sem bypass',()=>{
-  const p=json(seguro(raiz,'orquestracao/perfis/juiz-openai.json'));
+  const p={...json(seguro(raiz,'orquestracao/perfis/juiz-gemini.json')),executor:'codex'}; // parser Codex histórico; nenhum papel o usa
   const c=argumentosCodex(p,'candidato com espaços');
   assert.equal(c[c.indexOf('--sandbox')+1],'read-only');assert.ok(c.includes('candidato com espaços'));assert.ok(c.includes('model_reasoning_effort="high"'));
   const g=argumentosAgy(json(seguro(raiz,'orquestracao/perfis/juiz-gemini.json')),'prompt com $texto; caracteres');
@@ -104,7 +104,7 @@ test('revisor/juiz não recebe escrita; evidência de runner é separada e vincu
   const runner=path.join(dir,'runner');fs.mkdirSync(runner);
   const r=await fixture('require("node:fs").writeFileSync("evidencia.json",JSON.stringify({codigo:0,fixture:true}));console.log("runner da fixture")',{cwd:runner});
   assert.equal(r.codigo,0);assert.equal(capturar(candidato).hash,hash);assert.equal(fs.existsSync(path.join(candidato,'evidencia.json')),false);
-  for(const papel of ['revisor-openai','juiz-openai','juiz-gemini'])assert.deepEqual(json(seguro(raiz,`orquestracao/perfis/${papel}.json`)).escopoEscrita,[]);
+  for(const papel of ['juiz-gemini','batedor'])assert.deepEqual(json(seguro(raiz,`orquestracao/perfis/${papel}.json`)).escopoEscrita,[]);
   const antes=capturar(candidato);fs.writeFileSync(path.join(candidato,'fonte.ts'),'tentativa');assert.throws(()=>validarDiff(antes,capturar(candidato),[]),/rejeitada/);
 });
 test('execução real sem isolamento falha antes de chamar modelo; dry-run não autoriza produto',async()=>{

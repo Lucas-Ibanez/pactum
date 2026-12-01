@@ -4,7 +4,6 @@ import { raiz, seguro, json, serializar, gravar, entrada } from '../lib/arquivos
 import { validarPerfil, validarContrato } from './politica.mjs';
 import { baseline } from './integridade.mjs';
 import { capacidadeIsolamento, exigirIsolamento } from './isolamento.mjs';
-import { argumentosCodex } from './codex.mjs';
 import { argumentosAgy } from './agy.mjs';
 import { rodar } from '../lib/processos.mjs';
 import { binarioLocal } from './ferramentas_locais.mjs';
@@ -12,6 +11,7 @@ import { binarioLocal } from './ferramentas_locais.mjs';
 export async function executar({papel,tarefa,dryRun=false},base=raiz){
   if(!/^[a-z][a-z-]+$/.test(papel??'')||!/^(?:T|BOOT)-[A-Za-z0-9-]+$/.test(tarefa??''))throw new Error('Papel/tarefa inválidos');
   const perfil=validarPerfil(json(seguro(base,`orquestracao/perfis/${papel}.json`)));
+  if(perfil.executor!=='agy')throw new Error('Executor externo não permitido: somente Gemini via agy (decisão ARQ-01)');
   const contrato=validarContrato(json(seguro(base,`orquestracao/tarefas/${tarefa}.json`)),perfil);
   if(contrato.id!==tarefa)throw new Error('ID do contrato diverge do solicitado');
   const disponibilidade=await rodar(binarioLocal(perfil.executor),['--version'],{cwd:base,timeout:10000});
@@ -19,7 +19,7 @@ export async function executar({papel,tarefa,dryRun=false},base=raiz){
   const registroSkills=json(seguro(base,'orquestracao/skills.json'));
   const pendentes=perfil.skills.filter(s=>!registroSkills.proprias.includes(s)&&!registroSkills.externasAtivas.includes(s));
   for(const s of perfil.skills.filter(s=>!pendentes.includes(s)))if(!fs.existsSync(seguro(base,`.agents/skills/${s}/SKILL.md`)))throw new Error(`Skill aprovada ausente: ${s}`);
-  const args=perfil.executor==='codex'?argumentosCodex(perfil,'<candidato-isolado>'):argumentosAgy(perfil,'Leia o contrato fornecido; devolva relatório por critério.');
+  const args=argumentosAgy(perfil,'Leia o contrato fornecido; devolva relatório por critério.');
   const relatorio={runId:`${tarefa}-${crypto.randomUUID()}`,origem:'adapter',papel,tarefa,modo:dryRun?'dry-run':'real',status:'validado_offline',modeloPedido:perfil.modeloPrincipal.idCli,modeloObservado:'nao_comprovado',esforcoPedido:perfil.esforco,esforcoObservado:'nao_comprovado',cli:{disponivel:disponibilidade.codigo===0,versao:disponibilidade.stdout.trim(),erro:disponibilidade.erro},skillsPendentes:pendentes,prontoParaModelo:false,contratoAutorizado:contrato.estado==='autorizada'&&contrato.aprovacaoPlano?.responsavel==='Lucas'&&Boolean(contrato.aprovacaoPlano?.referencia),isolamento,args};
   if(dryRun)return relatorio;
   const snap=await baseline(base);

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "papel": "usabilidade",
+  "papel": "plataforma",
   "executor": "agy",
   "provedor": "google",
   "modeloPrincipal": {
@@ -19,12 +19,7 @@
   ],
   "esforco": "high",
   "skills": [
-    "marca-pactum",
-    "acessibilidade-e2e",
-    "vazamento-temporal",
-    "web-design-guidelines",
-    "apple-design",
-    "motion-design"
+    "seguranca-e-deploy"
   ],
   "leitura": [
     "src/",
@@ -40,7 +35,13 @@
   ],
   "podeEditarFontes": true,
   "escopoEscrita": [
-    "e2e/"
+    ".github/workflows/",
+    "wrangler.jsonc",
+    "vite.config.ts",
+    "package.json:scripts",
+    "README.md",
+    "ferramentas/varredura.ts",
+    "ferramentas/gerar_tokens.ts"
   ],
   "comandosAutorizados": [
     "npm run portao:rapido"

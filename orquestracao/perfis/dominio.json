@@ -1,25 +1,25 @@
 {
   "schema": 1,
   "papel": "dominio",
-  "executor": "codex",
-  "provedor": "openai",
+  "executor": "agy",
+  "provedor": "google",
   "modeloPrincipal": {
-    "nome": "GPT-6.1 Sol",
-    "provedor": "openai",
-    "idCli": "gpt-6.1-sol",
+    "nome": "Gemini 4 Neon",
+    "provedor": "google",
+    "idCli": "gemini-4-neon-high",
     "status": "a_validar"
   },
   "reservas": [
     {
-      "nome": "GPT-6 Astra",
-      "provedor": "openai",
-      "idCli": "gpt-6-astra",
+      "nome": "Gemini 4 Carbon",
+      "provedor": "google",
+      "idCli": "gemini-4-carbon-high",
       "status": "a_validar"
     },
     {
-      "nome": "GPT-5.3-Codex",
-      "provedor": "openai",
-      "idCli": "gpt-5.3-codex",
+      "nome": "Gemini 4 Argon",
+      "provedor": "google",
+      "idCli": "gemini-4-argon-high",
       "status": "a_validar"
     }
   ],
