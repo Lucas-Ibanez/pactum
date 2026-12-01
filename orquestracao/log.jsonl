@@ -39,3 +39,6 @@
 {"origem":"setup","evento":"correcao_de_registro","instante":"2026-12-01T02:10:00Z","alvo":"linhas SubagentStop com agentId fixture e transcricaoLida false","motivo":"geradas por testes de guarda que simulam o painel; não são execuções reais. entrada.mjs passou a exigir transcrição real antes de registrar.","linhasPreservadas":true}
 {"origem":"setup","id":"BOOT-completo-fbc2c695-cdcc-4217-b722-5b18ee59cabc","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T02:03:29.048Z","papel":"usabilidade","agentId":"a9a4bc3097319d3da","modelosObservados":["claude-sonnet-5-5"],"transcricaoLida":true}
+{"origem":"setup","id":"BOOT-completo-b326d4ab-5267-42ac-9e1f-3fc06f2312c6","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T02:05:27.235Z","papel":"revisor-claude","agentId":"a8d8706971f9e9c32","modelosObservados":["claude-opus-5-5"],"transcricaoLida":true}
+{"origem":"adapter","runId":"T-002-J-96ffd988-e5a4-4fab-b90c-a8f69ef174e2","tarefa":"T-002-J","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":41531}
