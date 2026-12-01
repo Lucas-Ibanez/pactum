@@ -1,0 +1,10 @@
+{
+  "tarefa": "T-002",
+  "papel": "usabilidade",
+  "executor": "claude (subagente nativo do painel)",
+  "modeloObservado": "claude-sonnet-5-5",
+  "fonteDoModelo": "SubagentStop em orquestracao/log.jsonl, 2026-12-01T02:03:29Z",
+  "esforcoConfigurado": "high",
+  "diffConferidoPeloOrquestrador": "somente e2e/bootstrap.spec.ts, +2 linhas de comentário antes da fixture; assinatura async({},use) intacta",
+  "saida": {"status":"concluido","resumo":"Diretiva eslint-disable-next-line no-empty-pattern com comentário em PT-BR acima da fixture; oxlint e2e sem avisos.","arquivos":["e2e/bootstrap.spec.ts"],"criterios":[{"id":"C2","atendido":true,"evidencia":"fixture continua async({},use)=>"},{"id":"C3","atendido":true,"evidencia":"só e2e/bootstrap.spec.ts, 2 linhas de comentário"}],"riscos":["portão confirma ausência do aviso no passo lint"]}
+}
