@@ -1,0 +1,175 @@
+{
+  "runId": "T-003-de143403-b6f7-452d-a6cc-8f31a63f8449",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-003",
+  "papel": "dominio",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 235818,
+    "output_tokens": 38510,
+    "thinking_tokens": 20535,
+    "cache_read_tokens": 767216,
+    "total_tokens": 274328
+  },
+  "turnos": 4,
+  "duracaoMs": 408482,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 27,
+  "ferramentasNegadas": [],
+  "invocacoes": 12,
+  "diff": [
+    {
+      "path": "src/dominio/tipos.ts",
+      "tipo": "alterado",
+      "antes": "ba5b9ff09e3f795d5e476c18a0e9812384836a6303061cb84cb091b4aa4815fa",
+      "depois": "8646939329927000c7ec5c47d07639612f6a3f7bd505011fead99bf418ebca8d"
+    }
+  ],
+  "escritaAntes": {
+    "src/dominio/tipos.ts": {
+      "tipo": "arquivo",
+      "bytes": 27070,
+      "sha256": "ba5b9ff09e3f795d5e476c18a0e9812384836a6303061cb84cb091b4aa4815fa"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-003-de143403-b6f7-452d-a6cc-8f31a63f8449/candidato.patch",
+    "sha256": "d70e7fbe8248c90df9ba12dd404cca0f7d7599c7a15a34250de2ff4ede9a6a23"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Ajustados os quatro achados menores M1–M4 de revisao-claude-ciclo2.md exclusivamente em src/dominio/tipos.ts, preservando apenas declarações de tipo exportadas e mantendo intactos todos os tipos importados pelo motor (src/dominio/*.ts), pelos gerados (src/gerado/parametros.ts e src/gerado/pacote.ts) e pelo compilador. M1: conhecidoEm de MarcoHonraGarantiaE13, MarcoCreditoConfirmadoE13B e MarcoVendaAnunciadaE14 alterado de InstanteEvento para InstanteConhecimento, com nota em cada comentário de que nas fontes só existe recorded_at (docs/mapeamento-dados.md). M2: isolados os discriminadores estruturais sem fonte em EstadoAusenteProposto ('ausente'), EstadoPresenteProposto ('presente') e EstadoTotalMensalCompletoProposto ('completo') com comentário padrão, aplicados em ValorAusente, VolumePresente, MedicaoObservavel e TotalMensalAgua, preservando 'desconhecido' (docs/stack-v2.md §13.1 item 2). M3: VolumeDiario e VolumeBlocoAgua tornados nominalmente distintos em compilação sem runtime via marca readonly __volume ('diario' vs. 'bloco'); criados TipoPrazoDataFixaProposto ('vencimento_aporte') e TipoPrazoDiasUteisProposto ('cura_financeira' | 'entrega_plano_corretivo' | 'recomposicao_garantia') amarrados respectivamente a DefinicaoPrazoDataFixa.tipo e DefinicaoPrazoDiasUteis.tipo, mantendo TipoPrazoProposto como união dos quatro. M4 (decisão um a um): SituacaoVisibilidadeProposta removida por redundância com o filtro booleano sobre InstanteDisponibilidade e com MotivoAusenciaProposto ('nao_disponivel_no_instante'), sem exigência em docs/stack-v2.md §13.1–§13.2; ResultadoIdempotenciaProposto mantido com comentário apontando uso futuro nos testes de docs/stack-v2.md §13.2 (grupo Idempotência) e §13.1 item 8, por refletir 1-para-1 os três desfechos da idempotência composta; ConsequenciaHidricaPermitidaProposta removida por espelhar informalmente ProcedimentoHidricoCanonico com cinco literais sem fonte, enquanto o teste em docs/stack-v2.md §13.1 item 6 verifica ausência de termos proibidos nos textos gerados.",
+    "arquivos": [
+      "src/dominio/tipos.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Sem terminal neste papel; a execução de npm run portao (typecheck do motor e testes do oráculo T-004 inalterados) cabe ao orquestrador. Conferência estática em src/dominio/projetar.ts (L7-11), src/dominio/projecao.ts (L1-7), src/dominio/agua.ts (L8), src/dominio/financeiro.ts (L3-10), src/dominio/prazos.ts (L1) e src/gerado/parametros.ts (L2) confirmou que nenhum tipo importado foi alterado."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/dominio/tipos.ts: MarcoHonraGarantiaE13 (L421-432), MarcoCreditoConfirmadoE13B (L434-445) e MarcoVendaAnunciadaE14 (L578-586) agora tipam conhecidoEm como InstanteConhecimento (coerente com DimensoesTempo.conhecidoEm em L206) e incluem no comentário a nota de que nas fontes só existe recorded_at, mapeado para conhecidoEm (docs/mapeamento-dados.md). Orientado pelas skills .agents/skills/vazamento-temporal/SKILL.md e .agents/skills/regras-do-dominio/SKILL.md."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/dominio/tipos.ts: M2 em L236-243 (EstadoAusenteProposto = 'ausente', EstadoPresenteProposto = 'presente', EstadoTotalMensalCompletoProposto = 'completo', todos com comentário padrão 'código proposto; não consta das fontes; conceito em ...'), aplicados em ValorAusente (L246-249), VolumePresente (L252-256), MedicaoObservavel (L269-271) e TotalMensalAgua (L274-288, preservando 'desconhecido' de docs/stack-v2.md §13.1 item 2); M3 em L258-266 (VolumeDiario com readonly __volume: 'diario' e VolumeBlocoAgua com readonly __volume: 'bloco', mutuamente incompatíveis em compilação sem runtime) e L484-531 (TipoPrazoDataFixaProposto = 'vencimento_aporte' em DefinicaoPrazoDataFixa.tipo L506; TipoPrazoDiasUteisProposto = 'cura_financeira' | 'entrega_plano_corretivo' | 'recomposicao_garantia' em DefinicaoPrazoDiasUteis.tipo L519; TipoPrazoProposto L494 como união dos quatro). Orientado pelas skills .agents/skills/regras-do-dominio/SKILL.md e .agents/skills/vazamento-temporal/SKILL.md."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/dominio/tipos.ts: SituacaoVisibilidadeProposta (antiga L221) removida (coberta por InstanteDisponibilidade + MotivoAusenciaProposto, sem uso previsto em docs/stack-v2.md §13.1–§13.2); ResultadoIdempotenciaProposto (L399-403) mantido com comentário citando uso futuro em docs/stack-v2.md §13.2 (grupo Idempotência) e §13.1 item 8; ConsequenciaHidricaPermitidaProposta (antiga L552) removida (docs/stack-v2.md §13.1 item 6 testa varredura de termos proibidos nos textos gerados, não esses cinco literais). Justificativa detalhada incluída em resumo; orientado pelas skills .agents/skills/regras-do-dominio/SKILL.md e .agents/skills/vazamento-temporal/SKILL.md."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente src/dominio/tipos.ts (L1-647) foi alterado; contém exclusivamente comentários e declarações export type / export interface, sem runtime, funções, constantes, fórmulas ou imports. Intactos: Instante, DiaCivil, Centavos, M3, Evento, Documento, Leitura, Lancamento, Pacote (L1-60), FusoOperacional, PontoMedicao, UnidadeVolume, AtorId, CompetenciaMensal (L67-186), EscopoFinanceiro (L385), ProcedimentoHidricoCanonico (L541-548), EstadoTransicaoCanonico (L569) e ParametrosAgua, ParametrosFinanceiro, ParametrosContinuidade, ParametrosCenario (L603-647), conforme conferido nos imports de src/dominio/*.ts e src/gerado/parametros.ts."
+      }
+    ],
+    "riscos": [
+      "Verificação de C1 (npm run portao, typecheck do motor e testes do oráculo T-004) pendente de execução pelo orquestrador, pois não há terminal disponível neste papel.",
+      "Literais propostos remanescentes em src/dominio/tipos.ts (isolados em tipos *Proposto/*Proposta com comentário padrão): MotivoAusenciaProposto ('nao_disponivel_no_instante', 'nao_fornecido'); EstadoAusenteProposto ('ausente'); EstadoPresenteProposto ('presente'); EstadoTotalMensalCompletoProposto ('completo'); BlocoAguaProposto ('normal', 'alerta'); EstadoCoberturaEvidenciaProposto ('completa', 'parcial', 'ausente'); ClassificacaoBlocoAguaProposta ('above_rule_limited', 'inconclusive', 'applicability_pending'); ResultadoIdempotenciaProposto ('aplicado', 'duplicado_mesmo_conteudo', 'divergencia_abre_pendencia'); SituacaoDocumentalPedidoProposta ('sem_pedido', 'autorizado_aguardando_exame', 'aceito_sem_pagamento', 'recusado', 'honrado_em_conciliacao', 'credito_confirmado'); RegraCalendarioFicticioProposta ('segunda_a_sexta_sem_feriados'); TipoPrazoDataFixaProposto ('vencimento_aporte'); TipoPrazoDiasUteisProposto ('cura_financeira', 'entrega_plano_corretivo', 'recomposicao_garantia'); SituacaoPrazoProposta ('nao_iniciado', 'no_prazo', 'vencido', 'cumprido_no_prazo', 'encerrado_sem_cumprimento'); SituacaoPlanoCorretivoProposta ('nao_solicitado', 'solicitado', 'apresentado', 'recebido_em_acompanhamento'); EficaciaPlanoCorretivoProposta ('nao_examinada', 'pendente_proxima_evidencia'); PendenciaContinuidadeProposta ('assuncao_contratual', 'consentimentos', 'acessos_operacionais', 'recomposicao_garantia').",
+      "Marcas nominais estáticas de compilação (sem runtime, não constam das fontes): readonly __tempo ('evento', 'conhecimento', 'disponibilidade') em L189/192/195 e readonly __volume ('diario', 'bloco') em L260/265.",
+      "Ambiguidade de fonte temporal: em dados/canonico/eventos.json e dados/canonico/dados/lancamentos_consolidados.csv existe apenas recorded_at, mapeado para conhecidoEm/registradoEm (docs/mapeamento-dados.md); não há campos estruturados separados para instante de ocorrência, emissão de documento e registro no sistema.",
+      "Lacuna estrutural de fonte em prazos: em dados/canonico/dados/obrigacoes_resumo.json constam campos estruturados para vencimento do aporte F1, cura e recomposição, mas o prazo de entrega do plano corretivo (3 dias úteis até 12/12 17h) aparece apenas em texto em docs/stack-v2.md §7.3 e docs/roteiro-v2.md §7 (E07), enquanto W1.plano cita apenas 15/01/2036 como próxima evidência.",
+      "Assimetria de idioma entre contratos ampliados em src/dominio/tipos.ts (BlocoAguaProposto e EstadoCoberturaEvidenciaProposto em português) e a API do motor v1 em src/dominio/projecao.ts ('normal' | 'alert', 'partial' | 'complete_for_synthetic_test'), mantida intocada por restrição de escopo de escrita."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-003",
+  "risco": "R2",
+  "candidatoBase": "7b3e31b6b53610a99632d4f648e1be4b48222ce66e2d361b38ee8a0e49245fe3",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
