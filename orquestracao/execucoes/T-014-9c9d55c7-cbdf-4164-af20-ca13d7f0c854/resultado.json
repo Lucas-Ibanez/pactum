@@ -1,0 +1,172 @@
+{
+  "runId": "T-014-9c9d55c7-cbdf-4164-af20-ca13d7f0c854",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-014",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 165081,
+    "output_tokens": 53875,
+    "thinking_tokens": 34498,
+    "cache_read_tokens": 1232807,
+    "total_tokens": 218956
+  },
+  "turnos": 4,
+  "duracaoMs": 535789,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 33,
+  "ferramentasNegadas": [],
+  "invocacoes": 12,
+  "diff": [
+    {
+      "path": "e2e/jornada.spec.ts",
+      "tipo": "alterado",
+      "antes": "3506aee6c853718298927c494707c037cb97ef2857f112f471b78415048ef6f0",
+      "depois": "97cddb30cd219d807a69d9c4ac652d2f3ca4838405a1194e150552059f310f1b"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/jornada.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 73568,
+      "sha256": "3506aee6c853718298927c494707c037cb97ef2857f112f471b78415048ef6f0"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-014-9c9d55c7-cbdf-4164-af20-ca13d7f0c854/candidato.patch",
+    "sha256": "b5cf78837be4c43acb7c0f8868c5090292d57e7130588522e630f91ed646fb6b"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Acrescentadas em e2e/jornada.spec.ts as verificações do Complemento v2.2 de orquestracao/tarefas/API-JORNADA.md em sete testes dedicados e ajustado apenas o teste existente do retrato para refletir a mudança de propósito (de SVG com role=\"img\" para elemento img com alt do contrato, sem role redundante e sem title). Todas as verificações existentes foram preservadas sem afrouxamento, usando exclusivamente papéis, nomes acessíveis, textos e atributos do contrato em TypeScript estrito sem novas dependências. Decisões orientadas pelas skills acessibilidade-e2e, vazamento-temporal, motion-design (ADAPTACAO-PACTUM), marca-pactum, apple-design (ADAPTACAO-PACTUM) e web-design-guidelines (ADAPTACAO-PACTUM).",
+    "arquivos": [
+      "e2e/jornada.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "e2e/jornada.spec.ts:L1344-L1389 (ajuste de propósito do retrato para img com alt sem role redundante nem title) e e2e/jornada.spec.ts:L2012-L2466 (sete testes novos do Complemento v2.2); código revisado em TypeScript estrito (tipos explícitos, readonly, checagem de undefined e instanceof HTMLImageElement) sem dependências novas, projetado para falhar apenas no passo e2e contra o retrato provisório e acabamento ausente e ficar verde com T-015 na validação de npm run portao pelo orquestrador."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "e2e/jornada.spec.ts:L46-L53, L346-L366 e L496-L524 (tabela de poses dos 18 passos conforme API-JORNADA §Complemento v2.2), L1064-L1097 (esperarRetratoCarregado com complete e naturalWidth > 0), L2012-L2089 (teste 1: alt exato, data-pose nos 18 passos com botão primário, carga completa, srcset com 512w e 1024w, proporção 1:1 com tolerância de 1 px, sem title/role redundante e unicidade de img/[data-pose] no DOM impedindo pose futura — skill vazamento-temporal) e L2091-L2162 (teste 2: mesma origem em currentSrc e candidatas do srcset e ausência de requisição a outra origem nos 18 passos)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "e2e/jornada.spec.ts:L2164-L2212 (teste 3: diálogo do D01 fecha ao sair com Começar caso e não reabre sozinho ao voltar com goBack() ou Home, reabrindo só com novo clique), L2214-L2244 e L1099-L1116 (teste 4: ?v=2.0&foco=agua e ?v=2.0&foco=invalido abrem etapa 1 sem aviso e ?v=2.0&evento=E05&foco=invalido abre E05 sem aviso), L2246-L2308 (teste 5: palco omite UM-01 e Acordo nas etapas 1, 6 e 7 e exibe nas etapas 2 a 5), L2310-L2397 (teste 6: retângulo do cabeçalho termina antes do início do progresso com tolerância de 1 px e alvos mínimos de 44 × 44 px para Começar caso, Ler o acordo, Avançar história, Voltar e Reiniciar caso conforme a etapa — skills acessibilidade-e2e e apple-design/ADAPTACAO-PACTUM), e L2399-L2466 com L1118-L1166 (teste 7: prefers-reduced-motion: reduce sem animação ativa no retrato nem na seção Analista da Pactum e durações zeradas ao trocar de passo — skill motion-design/ADAPTACAO-PACTUM)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "e2e/jornada.spec.ts:L1064-L1166, L1344-L1389 e L2012-L2466 utilizam exclusivamente papéis ARIA (banner, navigation, region, img, button, dialog, status, heading, main), nomes acessíveis, textos e atributos do contrato (alt, data-pose, srcset, title, role) e a tag img prevista no complemento; sem nenhum seletor CSS de implementação, data-testid nem nome de arquivo."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente e2e/jornada.spec.ts foi modificado; todos os 10 testes preexistentes permanecem íntegros, com ajuste estrito apenas no teste do retrato (L1344-L1389) pela mudança de propósito do Complemento v2.2 (aviso foco_desconhecido já não era asserido na suíte anterior)."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste workspace, a compilação TypeScript, o lint e a execução em vermelho/verde de npm run portao não foram rodados localmente e dependem da verificação do orquestrador.",
+      "No teste 3 (diálogo do D01, e2e/jornada.spec.ts:L2178 e L2195), o fluxo segue literalmente o contrato (abrir com Ler o acordo e sair da etapa 1 clicando em Começar caso); caso a implementação de T-015 torne o diálogo modal com backdrop bloqueante impedindo clique direto em Começar caso enquanto aberto, o clique normal sem fechamento prévio falharia por interceptação de ponteiro.",
+      "No teste 2 (e2e/jornada.spec.ts:L2132-L2135), assume-se que as ilustrações WebP de 512w/1024w do retrato permanecem acima do limite de inline do Vite e são servidas via HTTP da mesma origem da página (não como data: URI)."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-014",
+  "risco": "R3",
+  "candidatoBase": "fd79e1f4d521a79794bb223e4e77e6c501062a438101fbbbe15d4a4d55f0e2d0",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
