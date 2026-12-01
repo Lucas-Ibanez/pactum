@@ -45,3 +45,8 @@
 {"origem":"setup","id":"BOOT-completo-8fdfe7da-5f88-41c3-8d14-1682c2cbd16c","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"adapter","runId":"T-001-J-4b9c951f-da73-4ef0-9712-7984999023e0","tarefa":"T-001-J","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":177122}
 {"origem":"adapter","runId":"T-001-92274547-a611-4e93-ac28-ccd4547638f6","tarefa":"T-001","papel":"dominio","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":264631}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T02:15:08.938Z","papel":"general-purpose","agentId":"fixture","modelosObservados":[],"transcricaoLida":false}
+{"origem":"setup","id":"BOOT-completo-50bd782b-b694-4e03-ae46-c83cbe90288c","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T02:15:59.949Z","papel":"","agentId":"a72203dba1d976088","modelosObservados":[],"transcricaoLida":true}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-01T02:17:03.660Z","papel":"revisor-claude","agentId":"a3e01dde4afdc9264","modelosObservados":["claude-opus-5-5"],"transcricaoLida":true}
+{"origem":"adapter","runId":"T-001-J2-4e41fec7-449f-4fb6-9778-8d08d611eaca","tarefa":"T-001-J2","papel":"juiz-gemini","executor":"agy","status":"concluido","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":163979}

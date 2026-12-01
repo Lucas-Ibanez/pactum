@@ -1,0 +1,67 @@
+{
+  "id": "T-001-J2",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "leitura": [
+    "src/dominio/tipos.ts",
+    "src/gerado/pacote.ts",
+    "docs/stack-v2.md",
+    "docs/roteiro-v2.md",
+    "docs/mapeamento-dados.md",
+    "dados/canonico/README.md",
+    "dados/canonico/cenario.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/guia_de_dados.md",
+    "dados/canonico/acoes_e_evidencias.md",
+    "dados/canonico/dados/",
+    "orquestracao/tarefas/T-001.json",
+    "orquestracao/tarefas/T-001.md"
+  ],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": [
+    "orquestracao/execucoes/T-001-92274547-a611-4e93-ac28-ccd4547638f6/candidato.patch",
+    "orquestracao/execucoes/T-001-92274547-a611-4e93-ac28-ccd4547638f6/resultado.json",
+    "orquestracao/execucoes/BOOT-completo-50bd782b-b694-4e03-ae46-c83cbe90288c.json",
+    "orquestracao/execucoes/T-001/revisao-claude-ciclo2.md",
+    "orquestracao/execucoes/T-001-J-4b9c951f-da73-4ef0-9712-7984999023e0/resultado.json",
+    "orquestracao/execucoes/T-001/revisao-claude.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue de forma independente o CICLO DE CORREÇÃO 2 da tarefa T-001 (contrato em orquestracao/tarefas/T-001.json; leia o trecho CICLO DE CORREÇÃO 2 das instruções, com as correções (a) a (e)). O arquivo src/dominio/tipos.ts deste workspace já contém o candidato do ciclo 2 (commit cea1735). Anexos: candidato.patch (diff do ciclo 1 para o ciclo 2), o resultado.json do executor do ciclo 2 (riscos declarados), a evidência do portão C1 (BOOT-completo-50bd782b…json, commit cea1735), o parecer do revisor Claude do ciclo 2 (revisao-claude-ciclo2.md) e, para rastreabilidade, o seu julgamento anterior (resultado.json do T-001-J-4b9c951f) e o parecer anterior do revisor. Confira por conta própria nas fontes reais: (1) cada correção (a)–(e) e cada achado importante do julgamento anterior foi resolvido; (2) literais NÃO marcados como Proposto/Proposta existem literalmente nas fontes; (3) não surgiram problemas novos: runtime, fórmula, alteração das linhas 1–60 originais, ausência tratada como zero ou regressão. Avalie C1 a C5. Veredito: APROVADO só se todos os critérios forem atendidos sem achado bloqueante e sem achado importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e trecho.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato do ciclo 2 (commit cea1735; conferir anexo do portão)"
+    },
+    {
+      "id": "C2",
+      "esperado": "contratos citam campos reais e unidades (centavos inteiros, m³ inteiros, ausência distinta de zero) sem fórmulas"
+    },
+    {
+      "id": "C3",
+      "esperado": "somente declarações de tipo; sem React, sem runtime, sem import de dados"
+    },
+    {
+      "id": "C4",
+      "esperado": "cada distinção temporal, financeira, de prazo e de eixo tem fonte identificada"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente src/dominio/tipos.ts alterado; tipos existentes intactos"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-11-30",
+    "referencia": "Cadeia completa T-001 autorizada por delegação do Lucas no chat VS Code (ARQ-03)."
+  },
+  "referenciaCiclo": 2
+}
