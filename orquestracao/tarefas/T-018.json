@@ -72,7 +72,7 @@
   "aprovacaoPlano": {
     "responsavel": "Lucas",
     "data": "2026-12-01",
-    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, pode fazer o commit numa branch e disparar o T-016.' (T-016, T-017 e T-018; API-EVIDENCIAS v2.3)."
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, pode fazer o commit numa branch e disparar o T-016.' (T-016, T-017 e T-018; API-EVIDENCIAS v2.3). Disparo confirmado pelo Lucas: 'Eu aprovo, pode disparar a interface T-018.'"
   },
   "cadeia": {
     "ordem": "T-016 (documentos gerados) → T-017 (e2e em vermelho) → T-018, na branch tarefa/T-018 que parte de tarefa/T-017",
