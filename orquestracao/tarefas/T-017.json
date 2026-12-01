@@ -1,0 +1,72 @@
+{
+  "id": "T-017",
+  "papel": "usabilidade",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "e2e/evidencias.spec.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-018.md",
+    "e2e/jornada.spec.ts",
+    "e2e/bootstrap.spec.ts",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/documentos/",
+    "docs/stack-v2.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/CONTENT.md",
+    "design/branding/ACCESSIBILITY.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "e2e/evidencias.spec.ts"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Você cria e2e/evidencias.spec.ts com os testes da Parte B de orquestracao/tarefas/API-EVIDENCIAS.md (leia-a inteira, junto com a API-JORNADA, que continua valendo), sem ver a implementação. Os testes devem falhar agora (vermelho) porque o visor ainda não existe, e passar quando a interface T-018 cumprir o contrato. Reaproveite os padrões e ajudantes de e2e/jornada.spec.ts (fixture de baseURL por PACTUM_E2E_BASE_URL, AxeBuilder, normalização de espaços, navegação pela jornada, formato de instante), sem importar dele: copie o que precisar para o novo arquivo; não altere e2e/jornada.spec.ts nem e2e/bootstrap.spec.ts. Derive tudo de dados/canonico (manifesto, eventos.json com o campo documents, estados_esperados.json com available_documents e os .md). Cubra, com nomes que citam a fonte (API-EVIDENCIAS §seção, roteiro §4.2, stack §6.3 e §8.5): (1) em cada passo de E00 a E14, a seção Evidências deste passo lista exatamente os documentos do evento (ordem do campo documents, filtrados por available_documents), com referência, título do manifesto e Disponível desde <instante>, e botões Abrir <ID> — <título>; nas etapas 1 e 7 a seção não existe; (2) abrir cada documento de cada passo: título do diálogo <ID> — <título>, Emissor, Disponível desde, Versão do cenário 2.0 · <12 primeiros caracteres do sha256>, selo Documento sintético, e o corpo contendo o texto do .md canônico (compare por trechos significativos normalizados, como o primeiro parágrafo depois do cabeçalho e a última linha), incluindo em E01 o D07 com o registro SIM-UM01-20351115; (3) Fechar documento e Escape fecham e devolvem o foco ao botão; trocar de passo com o visor aberto pelo histórico do navegador fecha o visor e ele não reabre ao voltar; (4) com o visor aberto, ArrowRight não avança a jornada; (5) vazamento: em cada passo, nenhuma referência, título ou botão de documento fora de available_documents aparece no DOM, em atributos ou na região viva, e nenhum documento de passo posterior é requisitado pela rede antes do passo (observe page.on(request) e confira que nenhuma requisição carrega o módulo de um documento ainda indisponível; não dependa de nomes de arquivo com hash, use o conteúdo da resposta quando preciso); (6) sem rolagem do documento em 1280×720, 1440×900 e 1920×1080 em E00 (oito documentos) com a lista visível; (7) axe sem violação séria ou crítica com o visor aberto em E00 e E13; (8) alvos de 44 px nos botões da lista e do visor. Só papéis, nomes acessíveis, textos e atributos do contrato; nenhum seletor de CSS de implementação. TypeScript estrito, sem any implícito, sem dependências novas.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: o portão falha só no passo e2e, nos testes novos; fica verde junto com a interface T-018"
+    },
+    {
+      "id": "C2",
+      "esperado": "lista por passo e visor verificados para todos os documentos de E00 a E14, com o texto canônico"
+    },
+    {
+      "id": "C3",
+      "esperado": "fechamento, foco, troca de passo pelo histórico, teclado bloqueado, vazamento no DOM e na rede, ausência de rolagem, axe e alvos cobertos"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato; valores derivados de dados/canonico"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/evidencias.spec.ts criado; jornada.spec.ts e bootstrap.spec.ts intactos"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, pode fazer o commit numa branch e disparar o T-016.' (T-016, T-017 e T-018; API-EVIDENCIAS v2.3)."
+  },
+  "cadeia": {
+    "implementacao": "usabilidade via executar.mjs, na branch tarefa/T-017 que parte de tarefa/T-016",
+    "vermelho": "orquestrador registra a falha esperada",
+    "revisao": "revisor-claude, contrato T-017-R",
+    "julgamento": "juiz-gemini junto com a interface T-018",
+    "aprovacaoR3": "Lucas, em conjunto com o T-018",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-EVIDENCIAS v2.3 (Parte B)"
+}

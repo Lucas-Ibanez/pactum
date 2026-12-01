@@ -1,0 +1,86 @@
+{
+  "id": "T-018",
+  "papel": "interface",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "src/ui/EvidenciasPasso.tsx",
+    "src/ui/VisorDocumento.tsx",
+    "src/ui/DocumentoMarkdown.tsx",
+    "src/telas/Jornada.tsx",
+    "src/telas/useJornada.ts",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-018.md",
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/cena/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "src/dominio/projecao.ts",
+    "src/gerado/pacote.ts",
+    "src/gerado/documentos/index.ts",
+    "docs/stack-v2.md",
+    "design/branding/"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "src/ui/EvidenciasPasso.tsx",
+    "src/ui/VisorDocumento.tsx",
+    "src/ui/DocumentoMarkdown.tsx",
+    "src/telas/Jornada.tsx",
+    "src/telas/useJornada.ts",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Implemente a Parte B de orquestracao/tarefas/API-EVIDENCIAS.md à letra (leia-a inteira, junto com a API-JORNADA, que continua valendo), sem quebrar nada das versões anteriores. Antes, leia design/branding/README.md, COMPONENTS.md (Evidência, Diálogo), CONTENT.md (Ausência e falha) e ACCESSIBILITY.md, e docs/stack-v2.md §6.3 e §8.5. Regras: (1) src/ui/DocumentoMarkdown.tsx extrai a renderização segura de documento usada em src/ui/DocumentoAbertura.tsx (react-markdown, remark-gfm, skipHtml, urlTransform vazio, links como texto, sem imagens, títulos rebaixados para h3, tabelas em região rolável rotulada) para reuso; não altere o comportamento nem os textos do diálogo do D01 (DocumentoAbertura pode continuar como está); (2) src/ui/EvidenciasPasso.tsx monta a seção Evidências deste passo com os documentos do evento atual (pacote.eventos do cursor, campo documentos, na ordem) filtrados por projecao.available_documents, mostrando referência, título do manifesto (pacote.documentos, sem reescrever), Disponível desde no formato de instante existente e botões Abrir <ID> — <título>; lista rolável e rotulada se não couber; nas etapas 1 e 7, nada; (3) src/ui/VisorDocumento.tsx é um diálogo modal Base UI com título <ID> — <título>, cabeçalho Emissor, Disponível desde, Versão do cenário <versão> · <12 primeiros caracteres do sha256 de pacote.documentos>, selo Documento sintético com texto e ícone, corpo carregado sob demanda só no clique por carregarDocumento[<ID>]() de src/gerado/documentos/index.ts e renderizado por DocumentoMarkdown, estado de carregamento role=status Carregando o documento…, erro role=alert Não foi possível carregar o documento. Feche e tente novamente., botão Fechar documento, Escape e retorno do foco ao botão que abriu; (4) em src/telas/Jornada.tsx e src/telas/useJornada.ts, qualquer troca de passo fecha o visor (como já acontece com o diálogo do D01), ele não reabre sozinho, e com o visor aberto as teclas da jornada não navegam; (5) nenhum documento fora de available_documents aparece no DOM, em atributos ou na região viva, e nenhum módulo de documento é importado antes do clique; (6) sem rolagem do documento em 1280×720, 1440×900 e 1920×1080, com a lista de oito documentos de E00 visível; alvos de 44 px; foco visível; prefers-reduced-motion; tokens do kit; font-family sem espaço depois dos dois-pontos (falso positivo da varredura); (7) todos os textos novos em src/textos/pt-BR.ts; nenhuma dependência nova, nenhum HTML bruto. Você não tem acesso aos e2e e não deve tentar acessá-los. TypeScript estrito, sem any.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com os e2e do T-017 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "lista por passo e visor cumprem a Parte B: ordem, filtro, textos, cabeçalho, selo, corpo canônico, estados, fechamento e foco"
+    },
+    {
+      "id": "C3",
+      "esperado": "sem vazamento no DOM nem carregamento antecipado de documentos; visor fecha em qualquer troca de passo; teclado bloqueado com o visor aberto"
+    },
+    {
+      "id": "C4",
+      "esperado": "jornada sem regressão e sem rolagem do documento; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo, pode fazer o commit numa branch e disparar o T-016.' (T-016, T-017 e T-018; API-EVIDENCIAS v2.3)."
+  },
+  "cadeia": {
+    "ordem": "T-016 (documentos gerados) → T-017 (e2e em vermelho) → T-018, na branch tarefa/T-018 que parte de tarefa/T-017",
+    "implementacao": "interface via executar.mjs",
+    "revisao": "revisor-claude, contrato T-018-R",
+    "julgamento": "juiz-gemini, contrato T-018-J, em conjunto com o T-017",
+    "aprovacaoR3": "Lucas, em conjunto com o T-017 (o T-016, R2, integra junto)",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-EVIDENCIAS v2.3 (Parte B)"
+}
