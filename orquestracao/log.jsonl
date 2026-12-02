@@ -235,3 +235,10 @@
 {"origem":"native","evento":"delegacao_aberta","papel":"dominio","tarefa":"BOOT-claude-escrita","modelo":"claude-sonnet-5-5","esforco":"high","predefinicao":"claude"}
 {"origem":"native","evento":"delegacao_encerrada","runId":"BOOT-claude-escrita-nativo-20261202T222741Z","papel":"dominio","tarefa":"BOOT-claude-escrita","status":"sem_alteracao","modelosObservados":[]}
 {"origem":"setup","id":"BOOT-completo-4ccc134e-91ab-4406-8ec4-5c1b1bd2291f","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"native","evento":"delegacao_aberta","papel":"interface","tarefa":"T-031","modelo":"claude-sonnet-5-5","esforco":"medium","predefinicao":"claude"}
+{"origem":"setup","id":"BOOT-rapido-b3203f66-fe42-45d8-ad30-b793b764f97b","evento":"pipeline","modo":"rapido","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-02T23:18:05.140Z","papel":"interface","agentId":"a3926d75745742706","modelosObservados":["claude-sonnet-5-5"],"transcricaoLida":true}
+{"origem":"native","evento":"delegacao_encerrada","runId":"T-031-nativo-20261202T231809Z","papel":"interface","tarefa":"T-031","status":"concluido","modelosObservados":["claude-sonnet-5-5"]}
+{"origem":"setup","id":"BOOT-completo-5e92b222-e738-43f6-a7b3-75ae6994137e","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-02T23:18:35.034Z","papel":"revisor-claude","agentId":"abacc86cac250f87e","modelosObservados":["claude-sonnet-5-5"],"transcricaoLida":true}
+{"origem":"setup","id":"BOOT-completo-0fb36047-6154-44f8-9538-13aa6f0c7622","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}

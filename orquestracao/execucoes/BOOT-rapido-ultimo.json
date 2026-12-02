@@ -1,13 +1,13 @@
 {
-  "id": "BOOT-rapido-6052f428-0525-4cbc-b7ae-7d1469573a85",
+  "id": "BOOT-rapido-b3203f66-fe42-45d8-ad30-b793b764f97b",
   "origem": "setup",
   "modo": "rapido",
-  "codigo": 0,
-  "node": "24.21.0",
+  "codigo": 1,
+  "node": "26.13.1",
   "npm": "11.19.0",
-  "runtimeAprovado": false,
-  "commit": "bacea4df613425f62887f1e7e1234bf0cdfc35bb",
-  "duracaoMs": 4274,
+  "runtimeAprovado": true,
+  "commit": "a3f27174e73ff9b7fda287c7ef8def054f36817b",
+  "duracaoMs": 6148,
   "passos": [
     {
       "passo": "tokens",
@@ -17,7 +17,8 @@
       "stderr": "",
       "erro": null,
       "timeout": false,
-      "duracaoMs": 558
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1471
     },
     {
       "passo": "dados",
@@ -27,7 +28,8 @@
       "stderr": "",
       "erro": null,
       "timeout": false,
-      "duracaoMs": 587
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 926
     },
     {
       "passo": "typecheck",
@@ -37,27 +39,30 @@
       "stderr": "",
       "erro": null,
       "timeout": false,
-      "duracaoMs": 306
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1037
     },
     {
       "passo": "lint",
       "codigo": 0,
       "sinal": null,
-      "stdout": "",
+      "stdout": "testes/executores.node.test.mjs:224:20: warning eslint(no-unused-vars): Variable 'p' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.\ne2e/jornada.spec.ts:9:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/evidencias.spec.ts:9:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/economia.spec.ts:9:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/bootstrap.spec.ts:7:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/aceitacao.spec.ts:8:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\n",
       "stderr": "",
       "erro": null,
       "timeout": false,
-      "duracaoMs": 95
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 610
     },
     {
       "passo": "test",
-      "codigo": 0,
+      "codigo": 1,
       "sinal": null,
-      "stdout": "\n RUN  v5.1.2 <repo>\n\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  14:14:19\n   Duration  2.16s (tests 94%, import 4%, transform 2%)\n\n",
-      "stderr": "",
+      "stdout": "\n RUN  v5.1.2 <perfil>/Desktop/PactumMVP/pactum\n\n ❯ testes/economia.oraculo.test.ts (0 test)\n ❯ testes/replay.oraculo.test.ts (0 test)\n ❯ testes/projecao.oraculo.test.ts (0 test)\n ❯ testes/pacote.test.ts (0 test)\n\n Test Files  4 failed (4)\n      Tests  no tests\n   Start at  20:17:56\n   Duration  413ms (worker 96%, environment 4%)\n\n",
+      "stderr": "\n⎯⎯⎯⎯⎯⎯ Failed Suites 4 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  testes/economia.oraculo.test.ts [ testes/economia.oraculo.test.ts ]\nTypeError: Cannot read properties of undefined (reading 'config')\n ❯ testes/economia.oraculo.test.ts:329:1\n    327| }\n    328|\n    329| describe('Oráculo da economia — cenário base (roteiro §11, §18.2 e sta…\n       | ^\n    330|   it('economiaDoCaso().base reproduz anos 1 a 3, totais 570 vs 750 mil…\n    331|     const { base } = economiaDoCaso();\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯\n\n FAIL  testes/pacote.test.ts [ testes/pacote.test.ts ]\nTypeError: Cannot read properties of undefined (reading 'config')\n ❯ testes/pacote.test.ts:8:1\n      6| import { temporario } from './apoio/temporario.mjs';\n      7|\n      8| describe('importação do pacote entregue, sem motor fictício',()=>{\n       | ^\n      9|   it('valida fontes reais e preserva ordem, unidades, disponibilidade …\n     10|     const {pacote}=compilar(raiz,true);\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯\n\n FAIL  testes/projecao.oraculo.test.ts [ testes/projecao.oraculo.test.ts ]\nTypeError: Cannot read properties of undefined (reading 'config')\n ❯ testes/projecao.oraculo.test.ts:177:1\n    175| }\n    176|\n    177| describe('Oráculo da projeção — 16 estados esperados campo a campo (AP…\n       | ^\n    178|   it('contém exatamente 16 eventos em dados/canonico/estados_esperados…\n    179|     expect(estadosEsperados).toHaveLength(16);\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯\n\n FAIL  testes/replay.oraculo.test.ts [ testes/replay.oraculo.test.ts ]\nTypeError: Cannot read properties of undefined (reading 'config')\n ❯ testes/replay.oraculo.test.ts:77:1\n     75| }\n     76|\n     77| describe('Oráculo do replay — constantes (API-REPLAY §Exportações)', (…\n       | ^\n     78|   it('API-REPLAY §Exportações: estadoInicial é { evento: \"E00\", foco: …\n     79|     const esperado: EstadoNavegacao = { evento: 'E00', foco: null };\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯\n\n",
       "erro": null,
       "timeout": false,
-      "duracaoMs": 2497
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1312
     }
   ],
   "produto": "nao_implementado"

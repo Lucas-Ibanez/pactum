@@ -143,6 +143,11 @@ function CartaoAgua({ projecao }: { readonly projecao: ProjecaoCaso }) {
     <section className="cartao-assunto" aria-labelledby="titulo-agua">
       <div className="cartao-cabecalho">
         <h2 id="titulo-agua">{textos.cartoes.agua.titulo}</h2>
+        <p className="linha-dado">
+          {projecao.routine_finding_issued
+            ? textos.cartoes.agua.fichaTecnicaEmitida
+            : textos.cartoes.agua.fichaTecnicaAindaNaoEmitida}
+        </p>
       </div>
 
       <div className="blocos-agua">
@@ -182,11 +187,6 @@ function CartaoAgua({ projecao }: { readonly projecao: ProjecaoCaso }) {
             visual={visualProcedimentoAgua[projecao.water_procedure]}
           />
         </div>
-        <p className="linha-dado">
-          {projecao.routine_finding_issued
-            ? textos.cartoes.agua.fichaTecnicaEmitida
-            : textos.cartoes.agua.fichaTecnicaAindaNaoEmitida}
-        </p>
       </div>
     </section>
   );

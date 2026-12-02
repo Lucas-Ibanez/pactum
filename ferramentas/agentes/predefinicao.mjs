@@ -25,11 +25,11 @@ export function ajustarSettings(settings,m){
   return {...settings,permissions:{...settings.permissions,deny}};
 }
 function fotografar(base){
-  const arquivos=[arquivoPredefinicao,'.claude/settings.json','orquestracao/roteamento.json',...pastas.flatMap(d=>fs.readdirSync(seguro(base,d)).map(f=>`${d}/${f}`))];
+  const arquivos=[arquivoPredefinicao,'.claude/settings.json','orquestracao/roteamento.json',...pastas.flatMap(d=>(fs.existsSync(seguro(base,d))?fs.readdirSync(seguro(base,d)):[]).map(f=>`${d}/${f}`))];
   return new Map(arquivos.map(f=>[f,fs.readFileSync(seguro(base,f))]));
 }
 function restaurar(base,foto){
-  for(const d of pastas)for(const f of fs.readdirSync(seguro(base,d)))if(!foto.has(`${d}/${f}`))fs.rmSync(seguro(base,`${d}/${f}`));
+  for(const d of pastas)for(const f of (fs.existsSync(seguro(base,d))?fs.readdirSync(seguro(base,d)):[]))if(!foto.has(`${d}/${f}`))fs.rmSync(seguro(base,`${d}/${f}`));
   for(const [f,b] of foto)fs.writeFileSync(seguro(base,f),b);
 }
 export function ativar(valor,{base=raiz,autorizacao='Pedido do Lucas ao orquestrador no chat VS Code',agora=new Date()}={}){

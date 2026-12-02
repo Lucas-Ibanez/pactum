@@ -1,0 +1,47 @@
+{
+  "id": "BOOT-completo-5e92b222-e738-43f6-a7b3-75ae6994137e",
+  "origem": "setup",
+  "modo": "completo",
+  "codigo": 1,
+  "node": "26.13.1",
+  "npm": "11.19.0",
+  "runtimeAprovado": true,
+  "commit": "a3f27174e73ff9b7fda287c7ef8def054f36817b",
+  "duracaoMs": 3296,
+  "passos": [
+    {
+      "passo": "integridade",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "{\n  \"schema\": 1,\n  \"fontes\": {\n    \"mvp\": {\n      \"raiz\": \"pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"3690d2633311b95310f7e06c8b428fb9d935298e2d52647c8cc6c192b721837a\",\n      \"versao\": \"3.0\",\n      \"arquivos\": 68,\n      \"entradas\": 67,\n      \"manifesto\": \"04_conferencia_e_rastreabilidade/manifesto_sha256.json\",\n      \"sha256\": \"dd203959a0f0fc2a9ea52244b4e10ecc2edc7226515997e9fbb468c7185ed957\",\n      \"extras\": []\n    },\n    \"branding\": {\n      \"raiz\": \"pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"456e44b23648ca85bd8647011075b06cbd2a8faab772fcd89752dedc6f0e91c6\",\n      \"versao\": \"1.1.0\",\n      \"arquivos\": 93,\n      \"entradas\": 92,\n      \"manifesto\": \"MANIFEST.json\",\n      \"sha256\": \"a7e90cd93bd9205d0267afc7eb3df7ca1b2bcc943919b83d49ba691eba5afa9a\",\n      \"extras\": []\n    }\n  },\n  \"versoes\": {\n    \"pacote\": \"3.0\",\n    \"cenario\": \"2.0\",\n    \"roteiro\": \"2.1\",\n    \"branding\": \"1.1.0\"\n  },\n  \"anexos\": [\n    {\n      \"id\": \"arquitetura-agentica-v3\",\n      \"destino\": \"docs/arquitetura-agentica-v3.md\",\n      \"sha256\": \"ff9dee0ba6836dab5d0758b65dd9ac58bc61e5080b114a692444ef2c3ae266c5\"\n    },\n    {\n      \"id\": \"stack-v2\",\n      \"destino\": \"docs/stack-v2.md\",\n      \"sha256\": \"a185e67895bb808c99c4e535d965b03dd2425d0a1999a86f32e0691ddcdca155\"\n    },\n    {\n      \"id\": \"guia-pacote-mvp-v3\",\n      \"destino\": \"docs/guias/guia-pacote-mvp-v3.md\",\n      \"sha256\": \"9cc9fd4c5703a112fc159d62a8bed0717514d443fbc51e13dfe8dd5b72a354a5\"\n    },\n    {\n      \"id\": \"guia-branding-v1.1\",\n      \"destino\": \"docs/guias/guia-branding-v1.1.md\",\n      \"sha256\": \"1d594c461fce3f94212fe1b7cd02f8b3c37421526205cc4e5b737328f38d1e53\"\n    }\n  ]\n}\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1357
+    },
+    {
+      "passo": "skills",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "11 arquivos de skills próprias e 7 skills externas aprovadas conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 705
+    },
+    {
+      "passo": "agentes",
+      "codigo": 1,
+      "sinal": null,
+      "stdout": "",
+      "stderr": "node:fs:1956\r\n  const result = binding.readdir(\r\n                         ^\r\n\r\nError: ENOENT: no such file or directory, scandir '<repo>\\orquestracao\\perfis'\r\n    at Object.readdirSync (node:fs:1956:26)\r\n    at verificar (file:///<repo>/ferramentas/agentes/verificar.mjs:10:21)\r\n    at file:///<repo>/ferramentas/agentes/verificar.mjs:43:52\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\r\n    at async node:internal/modules/esm/loader:650:26\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'scandir',\r\n  path: '<repo>\\\\orquestracao\\\\perfis'\r\n}\r\n\r\nNode.js v26.13.1\r\n",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 457
+    }
+  ],
+  "produto": "nao_implementado"
+}

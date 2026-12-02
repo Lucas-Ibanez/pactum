@@ -21,6 +21,7 @@ const textoNativo='Subagente nativo da predefinição 3 (ARQ-05): roda no Claude
 
 export function materializar(base=raiz,{matriz=matrizAtiva,atualizar=false}={}){
   const conflito=!atualizar;
+  for(const d of ['.claude/agents','orquestracao/perfis'])fs.mkdirSync(seguro(base,d),{recursive:true});
   const locais=Object.entries(matriz).filter(([,p])=>p.executor==='claude').map(([n])=>n);
   const modoClaude=Object.entries(matriz).some(([n,p])=>n!=='orquestrador'&&p.executor==='claude'&&p.escrita.length);
   for(const[papel,p]of Object.entries(matriz)){

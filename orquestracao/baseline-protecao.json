@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "ARQ-06 (documentação e estado da predefinição 4) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ARQ-06/baseline-docs.json",
+  "origem": "ARQ-06 (pasta de perfis agy ausente na predefinição 4) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ARQ-06/baseline-perfis-vazios.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -2124,8 +2124,8 @@
     },
     "ferramentas/agentes/configurar.mjs": {
       "tipo": "arquivo",
-      "bytes": 7455,
-      "sha256": "0a6fc508700f70c995e002b6833aa1fc7bc3f412a6456da956be30c69d6a1487"
+      "bytes": 7560,
+      "sha256": "95aa2f3fba5fb77152bdb84657f7db3f26fd39d2c68d8c035756d3ad12e0b55f"
     },
     "ferramentas/agentes/contexto_isolado.mjs": {
       "tipo": "arquivo",
@@ -2169,8 +2169,8 @@
     },
     "ferramentas/agentes/predefinicao.mjs": {
       "tipo": "arquivo",
-      "bytes": 4888,
-      "sha256": "b9da528439fe6b5a7900cdaebbc1f470ccefc7636db2aee7d53bf6ab853b33a7"
+      "bytes": 4958,
+      "sha256": "80ee24e9c3e9b4a1efe619c5be27b266dc90236965733c1782f6ccf9f44c0804"
     },
     "ferramentas/agentes/preparar_skills.mjs": {
       "tipo": "arquivo",
@@ -2189,8 +2189,8 @@
     },
     "ferramentas/agentes/verificar.mjs": {
       "tipo": "arquivo",
-      "bytes": 6164,
-      "sha256": "6e9c0316efa81e262dd078feecf146a117646e881821532fa9f4899a9ace0520"
+      "bytes": 6309,
+      "sha256": "9f938d7ebd203c21f98830b8885a35d668e19c33d83227704f8327487b13f48c"
     },
     "ferramentas/agentes/wsl_isolado.mjs": {
       "tipo": "arquivo",

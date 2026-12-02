@@ -1,0 +1,49 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-06",
+  "etapa": "pasta de perfis agy ausente na predefinição 4",
+  "autorizacao": "Lucas no chat VS Code (02/12/2026): delegar o T-030/T-031 aos agentes Claude",
+  "antes": "68404cbee5caf3f7ada7bee2023d53a64aeb18ca0a3b3c3ffe461ff9166732ca",
+  "alteracoes": [
+    {
+      "path": "ferramentas/agentes/configurar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 7455,
+        "sha256": "0a6fc508700f70c995e002b6833aa1fc7bc3f412a6456da956be30c69d6a1487"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7560,
+        "sha256": "95aa2f3fba5fb77152bdb84657f7db3f26fd39d2c68d8c035756d3ad12e0b55f"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/predefinicao.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4888,
+        "sha256": "b9da528439fe6b5a7900cdaebbc1f470ccefc7636db2aee7d53bf6ab853b33a7"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4958,
+        "sha256": "80ee24e9c3e9b4a1efe619c5be27b266dc90236965733c1782f6ccf9f44c0804"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/verificar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 6164,
+        "sha256": "6e9c0316efa81e262dd078feecf146a117646e881821532fa9f4899a9ace0520"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 6309,
+        "sha256": "9f938d7ebd203c21f98830b8885a35d668e19c33d83227704f8327487b13f48c"
+      }
+    }
+  ],
+  "depois": "f24213c1d519c9252603d532168bdef60d34efbd615fd839e97b375c8fd6a59c"
+}
