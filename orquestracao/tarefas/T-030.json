@@ -1,0 +1,66 @@
+{
+  "id": "T-030",
+  "papel": "usabilidade",
+  "risco": "R3",
+  "estado": "autorizada",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "comandos": [],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o R3. Arrume a linha cortada. Posteriormente vemos a aceitação do produto.'"
+  },
+  "decisao": "FICHA-01",
+  "escrita": [
+    "e2e/aceitacao.spec.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/ACEITACAO-01.md",
+    "orquestracao/tarefas/ACABAMENTO-01.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/eventos.json",
+    "design/branding/ACCESSIBILITY.md",
+    "e2e/"
+  ],
+  "instrucoes": "Leia o complemento v2.5 da API-JORNADA (no fim de orquestracao/tarefas/API-JORNADA.md), que muda só a posição da linha \"Ficha técnica\" definida no v2.4. Em e2e/aceitacao.spec.ts, sem ver a implementação: (1) Ajuste o auxiliar conferirLinhaFichaTecnicaNoCartao à nova posição: a linha esperada aparece exatamente uma vez no texto do cartão \"Água da rede\", depois do título \"Água da rede\" e antes de \"Período normal\"; a linha proibida não aparece. Remova a exigência de vir depois de \"Procedimento:\", que o v2.5 substitui, e não afrouxe nenhuma outra asserção. (2) Acrescente o teste \"FICHA-01 — linha Ficha técnica inteira na área visível, sem rolar, de E00 a E07 e na Conclusão (API-JORNADA v2.5)\". Ele abre ?v=2.0&evento=E00 e avança por clique em \"Avançar história\" até E07, esperando cada passo com os auxiliares já existentes no arquivo; depois abre ?v=2.0&tela=conclusao. Em cada um dos nove passos, sem rolar nada: localize, dentro da região \"Água da rede\", o elemento cujo texto normalizado é exatamente a linha esperada para o estado do passo (a partir de estados_esperados.json); exija que ele esteja visível; leia no navegador o retângulo do elemento, o retângulo da área visível (clientTop/clientLeft mais clientWidth/clientHeight) do ancestral rolável mais próximo (o primeiro com overflow-y auto ou scroll no estilo computado) e o tamanho da janela; e exija, com tolerância de 1 px, que o retângulo do elemento caiba inteiro nos dois. Exija também que o documento não role (scrollHeight do documento menor ou igual a innerHeight mais 1) e que o scrollTop do ancestral rolável seja 0. Use expect.poll para a medição depois de trocar de passo. O teste roda nos três projetos do Playwright (1280 × 720, 1440 × 900 e 1920 × 1080). Com a interface atual, o teste novo e o auxiliar ajustado devem falhar (vermelho): a linha está no fim do resumo, abaixo da área visível em 1280 e 1440. TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries nem esperas fixas, sem ler src/.",
+  "artefatos": [
+    "e2e/aceitacao.spec.ts"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: o portão falha só no passo e2e, na Aceitação 4 (posição da linha) e no teste FICHA-01; fica verde junto com a interface T-031"
+    },
+    {
+      "id": "C2",
+      "esperado": "teste FICHA-01 mede a linha contra a área visível do ancestral rolável e contra a janela nos nove passos, sem rolar e sem supor o layout"
+    },
+    {
+      "id": "C3",
+      "esperado": "auxiliar da Aceitação 4 segue o v2.5: uma ocorrência, depois do título e antes de \"Período normal\"; nenhuma outra asserção removida ou afrouxada"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem esperas fixas, retries, testes pulados, any implícito ou leitura de src/"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/aceitacao.spec.ts alterado"
+    }
+  ],
+  "cadeia": {
+    "implementacao": "usabilidade via executar.mjs, na branch tarefa/T-030 a partir da main",
+    "vermelho": "orquestrador registra a falha esperada",
+    "revisao": "revisor-claude, contrato T-030-R",
+    "julgamento": "juiz-gemini junto com a interface T-031 (T-031-J)",
+    "aprovacaoR3": "Lucas, em conjunto com o T-031",
+    "integracao": "Lucas"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "runId": "T-031-nativo-20261202T231809Z",
+  "origem": "native",
+  "executor": "claude",
+  "predefinicao": "claude",
+  "tarefa": "T-031",
+  "papel": "interface",
+  "status": "concluido",
+  "modeloPedido": "claude-sonnet-5-5",
+  "modelosObservados": [
+    "claude-sonnet-5-5"
+  ],
+  "modeloConfere": true,
+  "esforcoPedido": "medium",
+  "esforcoObservado": "nao_exposto",
+  "baseCommit": "a3f27174e73ff9b7fda287c7ef8def054f36817b",
+  "abertaEm": "2026-12-02T23:17:19.225Z",
+  "encerradaEm": "2026-12-02T23:18:09.344Z",
+  "arquivosDoContrato": [
+    "src/ui/CartoesAssunto.tsx"
+  ],
+  "foraDoContrato": []
+}

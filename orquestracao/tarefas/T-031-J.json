@@ -1,0 +1,22 @@
+{
+  "id": "T-031-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "claude-opus-5-5",
+  "esforco": "medium",
+  "escrita": [],
+  "leitura": ["e2e/aceitacao.spec.ts", "src/ui/CartoesAssunto.tsx", "orquestracao/tarefas/API-JORNADA.md", "orquestracao/tarefas/T-030.json", "orquestracao/tarefas/T-031.json"],
+  "comandos": [],
+  "artefatos": [],
+  "anexos": ["orquestracao/execucoes/T-030/diff-completo.patch", "orquestracao/execucoes/T-031/diff.patch", "orquestracao/execucoes/BOOT-completo-0fb36047-6154-44f8-9538-13aa6f0c7622.json", "orquestracao/execucoes/T-030-R-nativo/parecer.md"],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Julgue em conjunto o teste T-030 (e2e, autor Gemini 4 Neon) e a implementação T-031 (interface, autor Claude Sonnet 5.5) contra o complemento v2.5 da API-JORNADA (fim do arquivo) e os contratos. Trabalhe sobre os dois diffs anexos; abra os arquivos só se precisar de contexto. Confira: (1) o T-031 move só a linha Ficha técnica para o cabeçalho do cartão de água, depois do título, com os mesmos textos e a mesma origem (routine_finding_issued), sem outra mudança; (2) o teste FICHA-01 e o auxiliar da Aceitação 4 medem a posição sem afrouxar asserções; (3) o portão anexo comprova e2e 144/144 com a Aceitação 4 e o FICHA-01 nos três tamanhos e Vitest 79/79 (o passo guardas falha por 7 testes do caminho agy, pendência de infraestrutura fora desta tarefa); (4) os achados do revisor procedem. Veredito: APROVADO só sem achado bloqueante nem importante pendente. Seja breve.",
+  "criterios": [
+    { "id": "C1", "comando": "npm run portao", "esperado": "e2e e Vitest verdes no candidato; falha só nos testes de guarda do caminho agy, conhecida e fora do escopo" },
+    { "id": "C2", "esperado": "linha no cabeçalho do cartão de água, uma vez, mesmos textos e origem, sem outra mudança" },
+    { "id": "C3", "esperado": "testes do T-030 medem a posição e a visibilidade sem afrouxar nada" }
+  ],
+  "aprovacaoPlano": { "responsavel": "Lucas", "data": "2026-12-02", "referencia": "Mensagem do Lucas no chat VS Code: rodar T-030/T-031 de onde parou, delegando aos agentes Claude." }
+}

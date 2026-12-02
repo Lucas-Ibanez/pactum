@@ -1,0 +1,77 @@
+{
+  "id": "T-031",
+  "papel": "interface",
+  "risco": "R3",
+  "estado": "autorizada",
+  "modelo": "claude-sonnet-5-5",
+  "esforco": "medium",
+  "comandos": [],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o R3. Arrume a linha cortada. Posteriormente vemos a aceitação do produto.'"
+  },
+  "decisao": "FICHA-01",
+  "escrita": [
+    "src/ui/CartoesAssunto.tsx",
+    "src/estilos/app.css"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/ACEITACAO-01.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/dominio/projecao.ts",
+    "design/branding/"
+  ],
+  "instrucoes": "Leia os complementos v2.4 e v2.5 da API-JORNADA (no fim de orquestracao/tarefas/API-JORNADA.md). Em src/ui/CartoesAssunto.tsx, no cartão \"Água da rede\", mova o parágrafo da linha \"Ficha técnica\" (que hoje fecha o div resumo-cartao, depois de \"Procedimento\") para dentro do div cartao-cabecalho, logo depois do h2 titulo-agua. Mantenha a mesma expressão a partir de projecao.routine_finding_issued, as mesmas chaves de textos.cartoes.agua e a classe linha-dado; não crie texto novo nem cite a D19. O cabeçalho já usa flex com space-between e quebra de linha, como no cartão \"Aporte comunitário\": a linha fica à direita do título quando couber e quebra para baixo quando não couber. Se for preciso, ajuste em src/estilos/app.css só o necessário para a linha alinhar com o título (por exemplo, alinhamento na linha de base ou margem zerada), com os tokens do kit e sem mudar outros cartões. A linha deve ficar inteira na área visível da região \"Assuntos em destaque\" e da janela, sem rolar, em 1280 × 720, 1440 × 900 e 1920 × 1080, de E00 a E07 e na Conclusão. Não mude nenhum outro texto, ordem, número, cartão ou estilo. TypeScript estrito, sem any, sem dependências novas. Você não roda testes: o orquestrador roda o portão, com os e2e do T-030 como oráculo.",
+  "artefatos": [
+    "src/ui/CartoesAssunto.tsx",
+    "src/estilos/app.css"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 com os e2e do T-030 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "linha \"Ficha técnica\" no cabeçalho do cartão de água, logo depois do título, uma única vez, com os mesmos textos e a mesma origem"
+    },
+    {
+      "id": "C3",
+      "esperado": "linha inteira na área visível sem rolar nos três tamanhos, de E00 a E07 e na Conclusão"
+    },
+    {
+      "id": "C4",
+      "esperado": "nenhuma outra mudança de texto, ordem, número ou estilo; sem regressão na jornada, no visor e na etapa \"A conta\"; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "cadeia": {
+    "ordem": "T-030 (e2e) → T-031, na mesma branch tarefa/T-030",
+    "revisao": "revisor-claude, contrato T-031-R",
+    "julgamento": "juiz-gemini, contrato T-031-J, em conjunto com o T-030",
+    "aprovacaoR3": "Lucas, em conjunto com o T-030",
+    "integracao": "Lucas"
+  },
+  "historicoModelo": [
+    {
+      "de": "gemini-4-neon-high/high",
+      "para": "claude-sonnet-5-5/medium",
+      "motivo": "ARQ-06: predefinição 4 (assinatura do Claude Code); cota Gemini esgotada (429)",
+      "data": "2026-12-02"
+    }
+  ]
+}

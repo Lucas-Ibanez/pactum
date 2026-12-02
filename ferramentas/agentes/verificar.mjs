@@ -7,7 +7,8 @@ export function verificar(base=raiz){
   // ARQ-05: a matriz vem da predefinição ativa; o arquivo é lido de novo para pegar divergência.
   if(lerPredefinicao(base)!==predefinicaoAtiva)throw new Error('Predefinição ativa mudou depois do carregamento da política');
   const predef=predefinicoes[predefinicaoAtiva];
-  const externos=fs.readdirSync(seguro(base,'orquestracao/perfis')).filter(p=>p.endsWith('.json')).sort();
+  // ARQ-06: na predefinição 4 não há perfil agy e o Git não versiona a pasta vazia.
+  const externos=(fs.existsSync(seguro(base,'orquestracao/perfis'))?fs.readdirSync(seguro(base,'orquestracao/perfis')):[]).filter(p=>p.endsWith('.json')).sort();
   const nativos=fs.readdirSync(seguro(base,'.claude/agents')).filter(p=>p.endsWith('.md')).sort();
   const esperadosNativos=Object.entries(matriz).filter(([,p])=>p.executor==='claude').map(([n])=>`${n}.md`).sort(),esperadosExternos=Object.entries(matriz).filter(([,p])=>p.executor!=='claude').map(([n])=>`${n}.json`).sort();
   if(JSON.stringify(nativos)!==JSON.stringify(esperadosNativos)||JSON.stringify(externos)!==JSON.stringify(esperadosExternos))throw new Error(`Perfis materializados divergem da predefinição ${predefinicaoAtiva}; rode predefinicao.mjs --ativar`);
