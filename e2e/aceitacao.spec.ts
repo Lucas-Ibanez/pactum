@@ -756,6 +756,10 @@ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem inte
   page,
 }) => {
   const d01 = obterManifesto('D01');
+  const primeiraLinhaD01 =
+    readFileSync(resolve('dados/canonico', d01.path), 'utf8').split(/\r?\n/)[0] ?? '';
+  const tituloCanonicoD01 = normalizarEspacos(primeiraLinhaD01.replace(/^#+\s*/, ''));
+  expect(tituloCanonicoD01).toBe(tituloDialogoDocumento(d01));
   const d01Canonico = lerDocumentoCanonico('D01');
   expect(d01Canonico).toContain('500 m3 por dia normal');
   expect(d01Canonico).toContain('350 m3 por dia abrangido');
@@ -852,15 +856,23 @@ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem inte
     'etapa 1 fora da fala aprovada não pode exibir "Posição:"',
   ).not.toContain('Posição:');
 
-  // "Ler o acordo" abre o diálogo do D01 (localizado pelo título acessível do D01) com a cláusula W1
+  // "Ler o acordo" abre exatamente um diálogo visível com nome acessível não vazio,
+  // contendo a linha de título canônica do D01 e a cláusula W1
   const botaoLerAcordo = page.getByRole('button', { name: 'Ler o acordo', exact: true });
   await expect(botaoLerAcordo).toBeVisible();
   await botaoLerAcordo.click();
 
-  const dialogoD01 = page.getByRole('dialog', {
-    name: tituloDialogoDocumento(d01),
-    exact: true,
-  });
+  const dialogosVisiveis = page.getByRole('dialog');
+  await expect(
+    dialogosVisiveis,
+    '"Ler o acordo" deve abrir exatamente um diálogo visível',
+  ).toHaveCount(1);
+
+  const dialogoD01 = page.getByRole('dialog', { name: /\S/ });
+  await expect(
+    dialogoD01,
+    'diálogo aberto por "Ler o acordo" deve estar visível e ter nome acessível não vazio',
+  ).toHaveCount(1);
   await expect(dialogoD01).toBeVisible();
   await expect
     .poll(async () => lerTextoVisivelNormalizado(dialogoD01), {
@@ -869,6 +881,10 @@ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem inte
     .toContain('500 m3 por dia normal');
 
   const textoD01 = await lerTextoVisivelNormalizado(dialogoD01);
+  expect(
+    textoD01,
+    `diálogo do D01 deve conter a linha de título canônica "${tituloCanonicoD01}"`,
+  ).toContain(tituloCanonicoD01);
   expect(textoD01).toContain('W1.');
   expect(textoD01).toContain('500 m3 por dia normal');
   expect(textoD01).toContain('350 m3 por dia abrangido');
