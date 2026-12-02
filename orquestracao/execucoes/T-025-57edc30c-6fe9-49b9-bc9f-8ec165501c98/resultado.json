@@ -1,0 +1,264 @@
+{
+  "runId": "T-025-57edc30c-6fe9-49b9-bc9f-8ec165501c98",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-025",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 373226,
+    "output_tokens": 53107,
+    "thinking_tokens": 32906,
+    "cache_read_tokens": 1882807,
+    "total_tokens": 426333
+  },
+  "turnos": 4,
+  "duracaoMs": 551288,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 75,
+  "ferramentasNegadas": [],
+  "invocacoes": 17,
+  "diff": [
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "e07b34b5d8c9c6da085dd9c7662e315e3a826eff1f5a8074a261a253f58c9bc3",
+      "depois": "52870a0cd8a10e3d1b037bf62fb9f03ffb1a4399a6204754358a23ef7429efcd"
+    },
+    {
+      "path": "src/telas/Jornada.tsx",
+      "tipo": "alterado",
+      "antes": "b582ce9adaf0c19617ac17f8d8b29af9a4e7f97c9fddb387bbbed0f403bcb4e0",
+      "depois": "0d02faed0d090627df43b6ecca19217707e7b5718cc53aceb98bc9d25f60e30b"
+    },
+    {
+      "path": "src/textos/pt-BR.ts",
+      "tipo": "alterado",
+      "antes": "ed7e58546da7afefc9bc1a643205188e4bd9c361e39ed69297759bc9d4f81739",
+      "depois": "17ca5f8f194b304e738c9e6315bd4a265c8e27badbf2b2c14a1b1a7d584b702c"
+    },
+    {
+      "path": "src/ui/ContaProprietario.tsx",
+      "tipo": "alterado",
+      "antes": "5925b0e2c671f2f77cf4b864bc318a0231fde11a4c0db750752561754f8a7289",
+      "depois": "93862f279fe8ab1c48733e78ea28656551b7432917134489d2e58f7d39bfe5ed"
+    },
+    {
+      "path": "src/ui/DocumentoAbertura.tsx",
+      "tipo": "alterado",
+      "antes": "79aa97b327a16213f288c56bc39913b315f6864c190ae5b39aea0ddab42c3a01",
+      "depois": "6b9c1c90ebe8615779f2fe2a0b712f6eb80da423333f9b89c086505a153ebb0b"
+    },
+    {
+      "path": "src/ui/DocumentoMarkdown.tsx",
+      "tipo": "alterado",
+      "antes": "f396b81df1ba76de01626a822b66a0680f36cc52e23a3681084d45541df9541e",
+      "depois": "f8e35b889cc2f2b0c3d024215aee8fb2699aeae1465789530b832f84f84345bb"
+    },
+    {
+      "path": "src/ui/EvidenciasPasso.tsx",
+      "tipo": "alterado",
+      "antes": "47dc5b47bfa6e608808e09dd3c74e6acf6f70442e65d4aac217c47181c24eac1",
+      "depois": "88ac4ab893b7cba91215bb237ca50dfc0915241274922e210b77cd309d4dc316"
+    },
+    {
+      "path": "src/ui/SensibilidadesDialogo.tsx",
+      "tipo": "alterado",
+      "antes": "0f7da1f720466478524476ade8b57714133ba6520f03ae201a1fad946e39c5bc",
+      "depois": "c84bc049f306f3c16e24e36f479a5668888e52f2ccc3f8d0b98a8132552a6d66"
+    },
+    {
+      "path": "src/ui/useRegiaoRolavel.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "263e8b9454b102d19a6a886b1edec07c730c5bc68a34f67749216c684bcacc95"
+    }
+  ],
+  "escritaAntes": {
+    "src/ui/useRegiaoRolavel.ts": null,
+    "src/telas/Jornada.tsx": {
+      "tipo": "arquivo",
+      "bytes": 10589,
+      "sha256": "b582ce9adaf0c19617ac17f8d8b29af9a4e7f97c9fddb387bbbed0f403bcb4e0"
+    },
+    "src/ui/EvidenciasPasso.tsx": {
+      "tipo": "arquivo",
+      "bytes": 2895,
+      "sha256": "47dc5b47bfa6e608808e09dd3c74e6acf6f70442e65d4aac217c47181c24eac1"
+    },
+    "src/ui/ContaProprietario.tsx": {
+      "tipo": "arquivo",
+      "bytes": 7949,
+      "sha256": "5925b0e2c671f2f77cf4b864bc318a0231fde11a4c0db750752561754f8a7289"
+    },
+    "src/ui/SensibilidadesDialogo.tsx": {
+      "tipo": "arquivo",
+      "bytes": 4593,
+      "sha256": "0f7da1f720466478524476ade8b57714133ba6520f03ae201a1fad946e39c5bc"
+    },
+    "src/ui/DocumentoMarkdown.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1381,
+      "sha256": "f396b81df1ba76de01626a822b66a0680f36cc52e23a3681084d45541df9541e"
+    },
+    "src/ui/DocumentoAbertura.tsx": {
+      "tipo": "arquivo",
+      "bytes": 840,
+      "sha256": "79aa97b327a16213f288c56bc39913b315f6864c190ae5b39aea0ddab42c3a01"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 16600,
+      "sha256": "ed7e58546da7afefc9bc1a643205188e4bd9c361e39ed69297759bc9d4f81739"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 35718,
+      "sha256": "e07b34b5d8c9c6da085dd9c7662e315e3a826eff1f5a8074a261a253f58c9bc3"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-025-57edc30c-6fe9-49b9-bc9f-8ec165501c98/candidato.patch",
+    "sha256": "45e32d352ea3b5a2681449bf2d1df903916fadf52f9c89090488a57f09c0b810"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Implementados A1, A2 e A4 de ACABAMENTO-01.md: criado o gancho único src/ui/useRegiaoRolavel.ts para detectar excesso > 1 px (vertical ou horizontal) ao montar, em resize, mudança de conteúdo (ResizeObserver no contêiner e nos filhos + MutationObserver de filhos + document.fonts.ready) e troca de passo, aplicado nos seis contêineres roláveis (Jornada.tsx, EvidenciasPasso.tsx, ContaProprietario.tsx, SensibilidadesDialogo.tsx, DocumentoMarkdown.tsx e DocumentoAbertura.tsx) para definir tabIndex={0} apenas com excesso; ajustado o espaçamento interno (>= 6 px) e scroll-padding (8 px) das regiões roláveis em src/estilos/app.css para preservar integralmente o contorno de foco (2 px + 3 px de afastamento); e removidas as duas chaves sem uso de src/textos/pt-BR.ts.",
+    "arquivos": [
+      "src/ui/useRegiaoRolavel.ts",
+      "src/telas/Jornada.tsx",
+      "src/ui/EvidenciasPasso.tsx",
+      "src/ui/ContaProprietario.tsx",
+      "src/ui/SensibilidadesDialogo.tsx",
+      "src/ui/DocumentoMarkdown.tsx",
+      "src/ui/DocumentoAbertura.tsx",
+      "src/textos/pt-BR.ts",
+      "src/estilos/app.css"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Não há terminal neste papel; a execução de npm run portao com os e2e do T-024 inalterados fica a cargo do orquestrador."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "Gancho único em src/ui/useRegiaoRolavel.ts (linhas 4–109, LIMIAR_EXCESSO_PX = 1, useLayoutEffect com ResizeObserver no contêiner e filhos, MutationObserver childList, window resize, fonts.ready e dependência de passo) aplicado em: src/telas/Jornada.tsx (linhas 72 e 268–274, .assuntos-regiao com passoChave), src/ui/EvidenciasPasso.tsx (linhas 33–36 e 49–54, .evidencias-passo com passoId e evidencias.length), src/ui/ContaProprietario.tsx (linhas 40 e 55–61, .conta-regiao com evidencias.length), src/ui/SensibilidadesDialogo.tsx (linhas 23–37 e 124, subcomponente TabelaSensibilidades dentro de Dialog.Portal para .sensibilidades-tabela-regiao), src/ui/DocumentoMarkdown.tsx (linhas 22–45 e 65–73, componente TabelaRolavel para .tabela-scroll) e src/ui/DocumentoAbertura.tsx (linhas 8–26 e 40, componente TabelaAbertura para .tabela-scroll). Orientado pelas skills interface-pactum, vercel-composition-patterns e apple-design (acessibilidade de teclado e foco)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "A2 em src/estilos/app.css: .conta-regiao alterada de padding: 3px para padding: 6px e scroll-padding: 8px (linhas 1421–1431); .assuntos-regiao recebeu padding: 6px e scroll-padding: 8px (linhas 863–873); .tabela-scroll recebeu padding: 6px e scroll-padding: 8px (linhas 1211–1215); .evidencias-passo (linhas 1218–1233 e 1742, padding 12 px / 8 px 12 px) e .sensibilidades-tabela-regiao (linhas 1654–1664, padding 8 px 12 px) receberam scroll-padding: 8px, comportando integralmente outline: 2px + outline-offset: 3px (5 px). A4 em src/textos/pt-BR.ts: removidas textos.jornada.colunaNarrativaRegiao (antes linha 33) e textos.evidencias.abrirDocumento (antes linhas 255–256), após conferência de todos os arquivos de src/App.tsx, src/telas/ e src/ui/. Orientado pelas skills marca-pactum, interface-pactum e frontend-design."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Papéis, nomes acessíveis, refs, classes, tokens do kit, filtro temporal de evidências (skill vazamento-temporal) e comportamento de jornada, visor e etapa 7 preservados integralmente; .pactum-ui (100dvh, overflow: clip) e .coluna-narrativa (overflow: hidden) mantêm ausência de rolagem do documento nos três tamanhos, sem animações novas (skill motion-design) e mantendo primitivos Base UI existentes (skill shadcn/ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente os nove arquivos exatos listados na cláusula Escrita do contrato foram criados/modificados; nenhuma dependência nova nem uso de any em TypeScript estrito."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste papel, build, typecheck, lint, marca:verificar e os e2e do T-024 ainda não foram executados; o orquestrador precisa validar com npm run portao.",
+      "Em src/estilos/app.css, o acréscimo de padding: 6px em .assuntos-regiao adiciona 12 px à altura natural do grupo; no cálculo estático para 1280x720 na etapa 1 (Início) a folga restante na coluna narrativa fica justa (~8–27 px conforme quebra de linha da fonte local), devendo ser confirmada nos e2e do portão para assegurar que .assuntos-regiao continue sem excesso na etapa 1.",
+      "Não foi possível inspecionar src/cena/, src/dominio/ ou testes/ (fora da lista de leitura disponível) para confirmar mecanicamente ausência de referência às duas chaves removidas em A4; a conferência cobriu todos os arquivos em src/App.tsx, src/telas/ e src/ui/, e o tsc do portão confirmará globalmente."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-025",
+  "risco": "R3",
+  "candidatoBase": "0ee40e133932803c733f72f34d0f4ce1684bca74e52127ff98eaa74b98e086bf",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

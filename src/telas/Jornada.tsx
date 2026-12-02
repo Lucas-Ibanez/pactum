@@ -13,6 +13,7 @@ import { formatarInstante } from '../ui/formatos';
 import GuiaAnalista from '../ui/GuiaAnalista';
 import ProgressoJornada from '../ui/ProgressoJornada';
 import SensibilidadesDialogo from '../ui/SensibilidadesDialogo';
+import { useRegiaoRolavel } from '../ui/useRegiaoRolavel';
 import VisorDocumento from '../ui/VisorDocumento';
 import { useJornada } from './useJornada';
 import type { AssuntoId } from './useJornada';
@@ -68,6 +69,7 @@ export default function Jornada() {
   const acionadorSensibilidadesRef = useRef<HTMLButtonElement | null>(null);
   const visitaSensibilidadesAbertoRef = useRef<number | null>(null);
   const assuntosRegiaoRef = useRef<HTMLDivElement | null>(null);
+  const assuntosRolavel = useRegiaoRolavel(assuntosRegiaoRef, passoChave);
 
   const economia = useMemo(
     () => (tela === 'conta' ? economiaDoCaso() : null),
@@ -268,7 +270,7 @@ export default function Jornada() {
                   className="assuntos-regiao"
                   role="group"
                   aria-labelledby={idsTitulosAssuntos}
-                  tabIndex={0}
+                  tabIndex={assuntosRolavel ? 0 : undefined}
                 >
                   <CartoesAssunto
                     assuntos={assuntosVisiveis}

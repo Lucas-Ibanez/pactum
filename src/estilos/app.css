@@ -867,8 +867,9 @@ p {
   min-width: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-padding-block: 8px;
+  scroll-padding: 8px;
   border-radius: var(--p-radius-md);
+  padding: 6px;
 }
 
 /* Grade e cartões de assunto */
@@ -1209,6 +1210,8 @@ p {
 
 .tabela-scroll {
   overflow: auto;
+  scroll-padding: 8px;
+  padding: 6px;
 }
 
 /* Evidências deste passo (etapas 2 a 6): ocupa a altura restante com rolagem interna */
@@ -1218,7 +1221,7 @@ p {
   min-height: 132px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-padding-block: 8px;
+  scroll-padding: 8px;
   background: var(--p-surface);
   border: 1px solid var(--p-border);
   border-radius: var(--p-radius-md);
@@ -1422,9 +1425,9 @@ p {
   min-width: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-padding-block: 8px;
+  scroll-padding: 8px;
   border-radius: var(--p-radius-md);
-  padding: 3px;
+  padding: 6px;
 }
 
 .conta-conteudo {
@@ -1653,7 +1656,7 @@ p {
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  scroll-padding-block: 8px;
+  scroll-padding: 8px;
   border: 1px solid var(--p-border);
   border-radius: var(--p-radius-sm);
   padding: var(--p-space-2) var(--p-space-3);
