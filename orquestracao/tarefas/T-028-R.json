@@ -1,0 +1,70 @@
+{
+  "id": "T-028-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "e2e/aceitacao.spec.ts",
+    "orquestracao/tarefas/T-028.json",
+    "orquestracao/tarefas/ACEITACAO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/documentos/",
+    "testes/projecao.oraculo.test.ts"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado só no trecho da ficha técnica do critério 4 (opção A); fica verde junto com a interface T-029"
+    },
+    {
+      "id": "C2",
+      "esperado": "doze testes \"Aceitação 1\" a \"Aceitação 12\", cada um cobrindo todos os pontos do seu item no ACEITACAO-01, com valores das expectativas, do manifesto, dos documentos e dos contratos"
+    },
+    {
+      "id": "C3",
+      "esperado": "critérios 6 e 12 percorrem Início, E00 a E14, A conta e Conclusão; o 12 confere que nenhuma requisição sai da origem local; o 6 só admite as três frases aprovadas"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem esperas fixas, retries, testes pulados, any implícito ou dependências novas; e2e total perto do tempo atual"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/aceitacao.spec.ts criado; nenhum outro arquivo alterado"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo a ACEITACAO-01. Fico com a opção A no critério 4.'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-028/diff-completo.patch",
+    "orquestracao/execucoes/T-028/vermelho.md",
+    "orquestracao/execucoes/T-028/retorno-ciclo1.md",
+    "orquestracao/execucoes/T-028-72be0d5f-6966-41f2-8e7a-3c7ea2f3ca97/resposta.md",
+    "orquestracao/execucoes/T-028-e5d112f9-e6af-4add-affc-769f9e6b9178/resposta.md"
+  ],
+  "instrucoes": "Revise de forma independente os e2e de aceitação do T-028 (ACEITACAO-01, roteiro §20.1). Candidato: commit 4aa29d0 da branch tarefa/T-028, que parte da main 8e09ae0; o arquivo novo e2e/aceitacao.spec.ts está inteiro no anexo diff-completo.patch. Vermelho documentado no anexo vermelho.md (ciclo 1: só a Aceitação 4 falha, pelo motivo esperado da opção A; as outras onze passam nos três projetos). O ciclo 1 refez só a Aceitação 9, depois de o orquestrador corrigir o item 9 do contrato (anexo retorno-ciclo1.md). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Esta revisão sustenta a demonstração do MVP, então seja exigente. Confira, teste a teste: (1) cada \"Aceitação <n>\" cobre todos os pontos do item <n> do ACEITACAO-01 (versão corrigida), com valores derivados das expectativas, do manifesto, dos documentos e dos contratos, e não de suposições; (2) nenhum teste fica verde por condição sempre verdadeira, laço vazio, seletor que não encontra nada, exceção ampla demais ou busca em texto que não inclui o que deveria (por exemplo, o critério 6 e o 12 precisam de fato ler texto visível, atributos acessíveis e região viva fora do corpo do visor; o 12 precisa de fato registrar as requisições de todo o percurso); (3) as exceções do critério 6 são exatamente as três frases aprovadas, exigidas no passo delas; (4) a Aceitação 4 exige as duas formas da linha nos passos certos (E00–E01; E02–E07 e Conclusão) e a ausência na etapa 1, e falha pelo motivo esperado; (5) a Aceitação 9 corrigida cumpre o item 9 corrigido; (6) sem esperas fixas, retries, test.skip/fixme, any implícito, dependências novas nem dependência da implementação (src/); expect.poll depois de troca de passo; (7) o tempo: as Aceitações 6 e 12 percorrem a jornada por contrato; aponte custo evitável. Compare também com os testes do oráculo em testes/projecao.oraculo.test.ts, que formam a outra metade da demonstração, e diga se algum critério fica sem prova de motor quando deveria tê-la. Avalie C1 a C5 do T-028. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "4aa29d0 (tarefa/T-028)",
+    "implementacao": "T-029 na branch tarefa/T-029 a partir de tarefa/T-028",
+    "julgamento": "juiz-gemini, contrato T-029-J, em conjunto com o T-029"
+  }
+}

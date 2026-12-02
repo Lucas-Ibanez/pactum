@@ -1,0 +1,77 @@
+{
+  "id": "T-029-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "src/",
+    "e2e/aceitacao.spec.ts",
+    "testes/projecao.oraculo.test.ts",
+    "testes/economia.oraculo.test.ts",
+    "orquestracao/tarefas/T-028.json",
+    "orquestracao/tarefas/T-029.json",
+    "orquestracao/tarefas/ACEITACAO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/documentos/",
+    "design/branding/"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com os e2e do T-028 presentes e inalterados; no T-028, vermelho só na Aceitação 4"
+    },
+    {
+      "id": "C2",
+      "esperado": "e2e do T-028: doze testes \"Aceitação 1\" a \"Aceitação 12\" que cobrem todos os pontos dos itens do ACEITACAO-01 corrigido, com valores das fontes canônicas, sem condição sempre verdadeira nem conferência vazia"
+    },
+    {
+      "id": "C3",
+      "esperado": "interface do T-029: linha \"Ficha técnica\" a partir de routine_finding_issued, com os dois textos exatos, só onde o cartão de água aparece, sem citar a D19"
+    },
+    {
+      "id": "C4",
+      "esperado": "jornada, visor e etapa \"A conta\" sem regressão e sem rolagem do documento; verde por cumprir o roteiro, não por contornar teste; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita de cada contrato alterados (e2e/aceitacao.spec.ts no T-028; CartoesAssunto.tsx e pt-BR.ts no T-029); nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo a ACEITACAO-01. Fico com a opção A no critério 4.'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-029/diff-conjunto-T028-T029.patch",
+    "orquestracao/execucoes/T-028/vermelho.md",
+    "orquestracao/execucoes/T-029/portao.md",
+    "orquestracao/execucoes/T-028-R-c4a974bf-f950-4427-9060-805eae4fb01c/resposta.md",
+    "orquestracao/execucoes/T-028-R2-9e9ab772-01aa-42a9-a8be-1fa603ff1ae4/resposta.md",
+    "orquestracao/execucoes/T-029-R-6e0037ba-284b-4125-9eb0-00dae1754216/resposta.md",
+    "orquestracao/execucoes/T-029-97b69c0b-75b1-4e7d-9027-cebf344f08a8/resposta.md"
+  ],
+  "instrucoes": "Julgue de forma independente, em conjunto, os e2e de aceitação do T-028 e a interface do T-029 (ACEITACAO-01: demonstração das 12 aceitações do roteiro §20.1), com as revisões T-028-R (PRONTO_FRACO), T-028-R2 (APROVADO) e T-029-R (APROVADO) como anexos; não aceite os pareceres sem verificação, e confira também se procedem. Candidato: commit b2e49cc da branch tarefa/T-029, que parte de tarefa/T-028 (e2e no commit 216bbbd), sobre a main 8e09ae0; o diff conjunto de src/ e e2e/ está no anexo diff-conjunto-T028-T029.patch. Histórico do vermelho no anexo vermelho.md (ciclos 0 a 3) e portão do conjunto no anexo portao.md (BOOT-completo-11935d62 com código 0, e2e 141/141). Predefinição de cotas 1 (ARQ-05): mesmo modelo dos autores; confira por conta própria. Este julgamento sustenta a decisão do Lucas de dar a aceitação do MVP por demonstrada, então seja exigente. Confira: (1) para cada critério de 1 a 12, se o teste \"Aceitação <n>\" prova de fato o que o roteiro §20.1 pede na interface, e não só algo próximo; aponte o critério cuja prova seja fraca; (2) para os critérios de regra (2, 3, 4, 5, 7, 8, 9, 10 e 11), se o oráculo de motor correspondente em testes/projecao.oraculo.test.ts ou testes/economia.oraculo.test.ts existe e prova a regra; (3) se algum teste fica verde por condição sempre verdadeira, laço vazio, exceção ampla ou leitura que não inclui o que deveria; (4) se a linha \"Ficha técnica\" cumpre o v2.4 sem vazamento temporal; (5) se nada além dos arquivos da escrita mudou e nada regrediu; (6) os limites declarados no ACEITACAO-01 (compreensão por leitor, validação comercial, poderes jurídicos) continuam fora do que se afirma. Avalie C1 a C5 deste contrato. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "b2e49cc (tarefa/T-029, sobre tarefa/T-028)",
+    "revisoes": "T-028-R-c4a974bf (PRONTO_FRACO), T-028-R2-9e9ab772 (APROVADO), T-029-R-6e0037ba (APROVADO)",
+    "matriz": "orquestrador, depois do julgamento",
+    "aprovacaoR3": "Lucas, sobre o diff conjunto e a matriz",
+    "integracao": "Lucas"
+  }
+}

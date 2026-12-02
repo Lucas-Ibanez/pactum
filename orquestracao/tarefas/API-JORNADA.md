@@ -145,6 +145,6 @@ Decisão do Lucas em 02/12/2026 (ACEITACAO-01, D1, opção A), para o critério 
 
 - No cartão "Água da rede", logo depois de "Procedimento: <rótulo>", aparece **"Ficha técnica: ainda não emitida"** quando `routine_finding_issued` é falso e **"Ficha técnica: emitida"** quando é verdadeiro. O valor vem só da projeção do passo.
 - A linha não cita a D19 nem outro documento, para não revelar evidência futura.
-- Aparece onde o cartão de água já aparece: etapas 2 a 6 e o resumo da Conclusão. Nunca na etapa 1 (Início), que continua sem valor, status nem data.
-- Esperado pelas expectativas: "ainda não emitida" em E00 e E01; "emitida" de E02 a E14 e na Conclusão.
+- Aparece onde o cartão de água já aparece: etapas 2 a 4 (E00 a E07) e o resumo da Conclusão. As etapas 5 e 6 não mostram o cartão de água e não mudam. Nunca na etapa 1 (Início).
+- Esperado pelas expectativas: "ainda não emitida" em E00 e E01; "emitida" de E02 a E07 e na Conclusão (estado de E14).
 - As falas aprovadas não mudam. Mesmo padrão visual das linhas vizinhas do cartão, sem rolagem do documento nos três tamanhos.

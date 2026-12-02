@@ -176,6 +176,8 @@ export const textos = {
         `Total completo do mês: ${volumeOuDesconhecido}`,
       desconhecido: 'desconhecido',
       procedimentoPrefixo: 'Procedimento:',
+      fichaTecnicaAindaNaoEmitida: 'Ficha técnica: ainda não emitida',
+      fichaTecnicaEmitida: 'Ficha técnica: emitida',
     },
     aporte: {
       titulo: 'Aporte comunitário',

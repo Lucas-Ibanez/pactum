@@ -1,0 +1,65 @@
+{
+  "id": "T-029-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "src/",
+    "e2e/aceitacao.spec.ts",
+    "orquestracao/tarefas/T-029.json",
+    "orquestracao/tarefas/T-028.json",
+    "orquestracao/tarefas/ACEITACAO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "dados/canonico/estados_esperados.json",
+    "design/branding/"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 com os e2e do T-028 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "linha \"Ficha técnica\" no cartão de água a partir de routine_finding_issued, com os dois textos exatos, sem citar a D19 e fora da etapa 1"
+    },
+    {
+      "id": "C3",
+      "esperado": "nenhuma outra mudança de texto, ordem, número ou estilo; sem rolagem do documento nos três tamanhos; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem regressão na jornada, no visor e na etapa \"A conta\" (e2e existentes verdes)"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo a ACEITACAO-01. Fico com a opção A no critério 4.'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-029/diff-completo.patch",
+    "orquestracao/execucoes/T-029/portao.md",
+    "orquestracao/execucoes/T-028/vermelho.md",
+    "orquestracao/execucoes/T-029-97b69c0b-75b1-4e7d-9027-cebf344f08a8/resposta.md"
+  ],
+  "instrucoes": "Revise de forma independente a interface do T-029 (ACEITACAO-01, decisão D1 opção A; complemento v2.4 da API-JORNADA). Candidato: commit b2e49cc da branch tarefa/T-029, que parte de tarefa/T-028 (e2e de aceitação revisados em T-028-R2 com APROVADO); o diff está no anexo diff-completo.patch. Portão no anexo portao.md (BOOT-completo-11935d62 com código 0, e2e 141/141; no T-028 só a Aceitação 4 falhava). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Confira: (1) a linha vem só de projecao.routine_finding_issued, com os dois textos exatos do v2.4, logo depois de \"Procedimento\", sem cálculo nem citação da D19; (2) aparece só onde o cartão de água aparece (etapas 2 a 4 e resumo da Conclusão) e nunca na etapa 1; confirme pelo código que a etapa 1 não usa esse cartão; (3) o elemento e a classe seguem o padrão das linhas vizinhas do cartão, com a mesma semântica e acessibilidade (o texto é lido por leitores de tela, sem ícone só de cor); (4) nenhuma outra mudança de texto, ordem, número, cartão ou estilo; somente os arquivos da escrita; sem any e sem dependências novas; (5) a linha não cria vazamento temporal (nada antecipa o estado de um passo futuro) e não cria rolagem do documento. Avalie C1 a C5 do T-029. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "b2e49cc (tarefa/T-029, sobre tarefa/T-028)",
+    "julgamento": "juiz-gemini, contrato T-029-J, em conjunto com o T-028",
+    "aprovacaoR3": "Lucas, com a matriz de aceitação",
+    "integracao": "Lucas"
+  }
+}

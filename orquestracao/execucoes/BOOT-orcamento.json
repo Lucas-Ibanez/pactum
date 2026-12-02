@@ -5,12 +5,12 @@
   ],
   "chunks": [
     {
-      "arquivo": "assets/index-CuH4Hm7E.js",
-      "bytes": 378789,
-      "gzip": 116904
+      "arquivo": "assets/index-D4LOYogE.js",
+      "bytes": 379052,
+      "gzip": 116980
     }
   ],
-  "gzip": 116904,
+  "gzip": 116980,
   "alerta": false,
   "falha": false
 }

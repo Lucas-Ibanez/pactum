@@ -182,6 +182,11 @@ function CartaoAgua({ projecao }: { readonly projecao: ProjecaoCaso }) {
             visual={visualProcedimentoAgua[projecao.water_procedure]}
           />
         </div>
+        <p className="linha-dado">
+          {projecao.routine_finding_issued
+            ? textos.cartoes.agua.fichaTecnicaEmitida
+            : textos.cartoes.agua.fichaTecnicaAindaNaoEmitida}
+        </p>
       </div>
     </section>
   );

@@ -1,0 +1,74 @@
+{
+  "id": "T-028-R2",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "e2e/aceitacao.spec.ts",
+    "orquestracao/tarefas/T-028.json",
+    "orquestracao/tarefas/ACEITACAO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/documentos/",
+    "testes/projecao.oraculo.test.ts"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado só no trecho da ficha técnica do critério 4 (opção A); fica verde junto com a interface T-029"
+    },
+    {
+      "id": "C2",
+      "esperado": "doze testes \"Aceitação 1\" a \"Aceitação 12\", cada um cobrindo todos os pontos do seu item no ACEITACAO-01, com valores das expectativas, do manifesto, dos documentos e dos contratos"
+    },
+    {
+      "id": "C3",
+      "esperado": "critérios 6 e 12 percorrem Início, E00 a E14, A conta e Conclusão; o 12 confere que nenhuma requisição sai da origem local; o 6 só admite as três frases aprovadas"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem esperas fixas, retries, testes pulados, any implícito ou dependências novas; e2e total perto do tempo atual"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/aceitacao.spec.ts criado; nenhum outro arquivo alterado"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo a ACEITACAO-01. Fico com a opção A no critério 4.'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-028/diff-ciclos-2-3.patch",
+    "orquestracao/execucoes/T-028/diff-completo.patch",
+    "orquestracao/execucoes/T-028/vermelho.md",
+    "orquestracao/execucoes/T-028-R-c4a974bf-f950-4427-9060-805eae4fb01c/resposta.md",
+    "orquestracao/execucoes/T-028/retorno-ciclo2.md",
+    "orquestracao/execucoes/T-028/retorno-ciclo3.md",
+    "orquestracao/execucoes/T-028-51a2ef3d-a5fb-4ba1-9ef4-57fa9d478890/resposta.md",
+    "orquestracao/execucoes/T-028-e25e772e-9191-403d-9419-0ee7ae23b1c1/resposta.md"
+  ],
+  "instrucoes": "Revise de forma independente os ciclos 2 e 3 do T-028, depois da revisão T-028-R (PRONTO_FRACO, anexa). Candidato: commit 216bbbd da branch tarefa/T-028; o diff dos dois ciclos está em diff-ciclos-2-3.patch e o arquivo inteiro em diff-completo.patch. Portão do ciclo 3 em vermelho.md (só a Aceitação 4 falha, pelo motivo esperado da opção A). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Confira: (1) as duas lacunas importantes da T-028-R estão fechadas: na Aceitação 1, ausência de data na etapa 1 inteira fora da fala aprovada, \"Campus Horizonte LLC\" dentro da seção \"Aporte comunitário\" e o diálogo do \"Ler o acordo\" identificado por ser o único diálogo visível, com nome não vazio e a linha de título canônica do D01 (o nome do diálogo não é fixado por nenhum contrato; não exija nome específico); nas Aceitações 4 e 11, a região viva só é conferida depois de troca de passo por clique ou tecla e com anúncio não vazio, e a amostra da 11 cobre o Início e um evento de cada etapa 2 a 6; (2) os menores tratados (requisição local mínima na 12; esperas consolidadas sem enfraquecer conferências; Aceitação 3 por cliques) e se a consolidação de esperas em esperarPassoSincronizado ainda garante título, posição, fala e região viva de cada passo; (3) nada mais mudou além do pedido nos retornos, e nenhum teste ficou mais fraco que no ciclo 1; (4) sem esperas fixas, retries, test.skip/fixme, any implícito, dependências novas nem leitura de src/. Os pontos da T-028-R sobre o oráculo de motor (critérios 6, 8, 9 e 11) serão tratados na matriz pelo orquestrador; não os conte como pendência deste arquivo. Avalie C1 a C5 do T-028. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "216bbbd (tarefa/T-028)",
+    "revisaoAnterior": "T-028-R-c4a974bf (PRONTO_FRACO)",
+    "implementacao": "T-029 na branch tarefa/T-029 a partir de tarefa/T-028",
+    "julgamento": "juiz-gemini, contrato T-029-J, em conjunto com o T-029"
+  }
+}

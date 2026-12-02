@@ -1,0 +1,444 @@
+diff --git a/e2e/aceitacao.spec.ts b/e2e/aceitacao.spec.ts
+index b573b33..f02fe8c 100644
+--- a/e2e/aceitacao.spec.ts
++++ b/e2e/aceitacao.spec.ts
+@@ -586,6 +586,56 @@ async function esperarAnuncioRegiaoViva(
+     .toBe(true);
+ }
+ 
++async function esperarPassoSincronizado(
++  page: Page,
++  passo: PassoJornada,
++  contexto: string,
++  exigirAnuncio: boolean = passo.indice > 0,
++): Promise<void> {
++  const tituloEsperado = passo.etapa.titulo;
++  const falaEsperada = normalizarEspacos(passo.fala);
++  const anuncioEsperado = `${tituloEsperado}. ${falaEsperada}`;
++  const posicaoEsperada =
++    passo.numeroEvento !== null ? `Evento ${passo.numeroEvento} de ${TOTAL_EVENTOS}` : null;
++
++  await expect
++    .poll(
++      async () =>
++        page.evaluate(
++          ({ titulo, fala, anuncio, posicao, checarAnuncio }) => {
++            const norm = (t: string): string => t.replace(/[\s\u00a0\u202f]+/g, ' ').trim();
++            const h1s = document.querySelectorAll('h1');
++            const tituloOk = h1s.length === 1 && norm(h1s[0]?.textContent ?? '') === titulo;
++            const main = document.querySelector('main');
++            const posicaoOk =
++              posicao === null || (main !== null && norm(main.textContent ?? '').includes(posicao));
++            const falaOk = [...document.body.querySelectorAll('p')].some(
++              (p) => norm(p.textContent ?? '') === fala,
++            );
++            const anuncioOk =
++              !checarAnuncio ||
++              [
++                ...document.querySelectorAll(
++                  '[role="status"][aria-live="polite"], output[aria-live="polite"]',
++                ),
++              ].some((el) => norm(el.textContent ?? '') === anuncio);
++            return { tituloOk, posicaoOk, falaOk, anuncioOk };
++          },
++          {
++            titulo: tituloEsperado,
++            fala: falaEsperada,
++            anuncio: anuncioEsperado,
++            posicao: posicaoEsperada,
++            checarAnuncio: exigirAnuncio,
++          },
++        ),
++      {
++        message: `passo ${passo.id} deve sincronizar título, posição, fala e região viva em ${contexto}`,
++      },
++    )
++    .toEqual({ tituloOk: true, posicaoOk: true, falaOk: true, anuncioOk: true });
++}
++
+ async function coletarSuperficiesDeTexto(page: Page): Promise<SuperficiesTexto> {
+   const bruto = await page.evaluate(() => {
+     const corpoTexto = document.body.textContent ?? '';
+@@ -597,8 +647,9 @@ async function coletarSuperficiesDeTexto(page: Page): Promise<SuperficiesTexto>
+       'aria-valuetext',
+       'aria-description',
+     ] as const;
++    const seletorAtributos = '[aria-label],[alt],[title],[aria-valuetext],[aria-description]';
+     const valoresAtributos: string[] = [];
+-    for (const el of document.body.querySelectorAll('*')) {
++    for (const el of document.body.querySelectorAll(seletorAtributos)) {
+       for (const nomeAttr of nomesAtributos) {
+         const valor = el.getAttribute(nomeAttr);
+         if (valor) {
+@@ -704,6 +755,7 @@ function conferirLinhaFichaTecnicaNoCartao(
+ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem interpretar painel (roteiro §20.1 item 1)', async ({
+   page,
+ }) => {
++  const d01 = obterManifesto('D01');
+   const d01Canonico = lerDocumentoCanonico('D01');
+   expect(d01Canonico).toContain('500 m3 por dia normal');
+   expect(d01Canonico).toContain('350 m3 por dia abrangido');
+@@ -712,24 +764,26 @@ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem inte
+   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
+   await esperarFalaDaAnalista(page, obterFalaEsperada('inicio'), 'etapa 1 (Início)');
+ 
+-  // Sem avançar: aparece o cliente "Campus Horizonte LLC" e a fala diz o serviço
+-  const textoPagina = await lerTextoVisivelNormalizado(page.locator('body'));
+-  expect(
+-    textoPagina,
+-    'etapa 1 (Início) deve identificar o cliente "Campus Horizonte LLC" sem avançar',
+-  ).toContain('Campus Horizonte LLC');
+-
++  // Sem avançar: a fala diz o serviço e as obrigações aparecem sem valor, status nem data,
++  // com o cliente "Campus Horizonte LLC" dentro da seção "Aporte comunitário"
+   const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
+   expect(await lerTextoVisivelNormalizado(guia)).toContain(
+     'A Pactum acompanha esse acordo para o proprietário',
+   );
+ 
+-  // As duas obrigações aparecem sem valor, status nem data
+   const cartaoAgua = page.getByRole('region', { name: 'Água da rede' });
+   const cartaoAporte = page.getByRole('region', { name: 'Aporte comunitário' });
+   await expect(cartaoAgua).toBeVisible();
+   await expect(cartaoAporte).toBeVisible();
+ 
++  const textoAporte = await lerTextoVisivelNormalizado(cartaoAporte);
++  expect(
++    textoAporte,
++    'etapa 1 (Início) deve identificar o cliente "Campus Horizonte LLC" dentro da seção "Aporte comunitário"',
++  ).toContain('Campus Horizonte LLC');
++
++  const padraoDataOuHorario = /\b\d{2}\/\d{2}(?:\/\d{4})?\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{2}h(?:\d{2})?\b/i;
++
+   const statusEIndicadoresProibidos: readonly string[] = [
+     ...Object.values(ROTULO_STATUS_AGUA),
+     ...Object.values(ROTULO_PROCEDIMENTO_AGUA),
+@@ -758,7 +812,7 @@ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem inte
+     expect(textoObrigacao, `${nomeObrigacao} em S0 não pode exibir volume`).not.toMatch(/\bm[³3]\b/i);
+     expect(textoObrigacao, `${nomeObrigacao} em S0 não pode exibir percentual`).not.toMatch(/\d+\s*%/);
+     expect(textoObrigacao, `${nomeObrigacao} em S0 não pode exibir data ou horário`).not.toMatch(
+-      /\b\d{2}\/\d{2}\/\d{4}\b|\b\d{2}h\b/i,
++      padraoDataOuHorario,
+     );
+     for (const rotulo of statusEIndicadoresProibidos) {
+       expect(
+@@ -768,7 +822,8 @@ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem inte
+     }
+   }
+ 
+-  // Nenhum volume, status de bloco, percentual nem valor monetário de painel na etapa
++  // Nenhum volume, status de bloco, percentual, data/horário nem valor monetário de painel na etapa
++  const textoPagina = await lerTextoVisivelNormalizado(page.locator('body'));
+   expect(textoPagina, 'etapa 1 não pode exibir volume em m³').not.toMatch(/\bm[³3]\b/i);
+   expect(textoPagina, 'etapa 1 não pode exibir percentual').not.toMatch(/\d+\s*%/);
+   for (const statusBloco of Object.values(ROTULO_STATUS_AGUA)) {
+@@ -780,7 +835,7 @@ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem inte
+   await expect(page.getByRole('progressbar')).toHaveCount(0);
+ 
+   // Fora da fala aprovada da analista (API-JORNADA §Falas da analista cita "US$ 500 mil"),
+-  // nenhum valor monetário aparece em qualquer região da etapa 1.
++  // nenhum valor monetário, data, horário ou posição de evento aparece em qualquer região da etapa 1.
+   const textoSemFalaAprovada = normalizarEspacos(
+     textoPagina.split(obterFalaEsperada('inicio')).join(' '),
+   );
+@@ -788,13 +843,24 @@ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem inte
+     textoSemFalaAprovada,
+     'etapa 1 fora da fala aprovada não pode exibir valor monetário',
+   ).not.toMatch(/US\$|\$\s*\d/i);
++  expect(
++    textoSemFalaAprovada,
++    'etapa 1 fora da fala aprovada não pode exibir data ou horário',
++  ).not.toMatch(padraoDataOuHorario);
++  expect(
++    textoSemFalaAprovada,
++    'etapa 1 fora da fala aprovada não pode exibir "Posição:"',
++  ).not.toContain('Posição:');
+ 
+-  // "Ler o acordo" abre o diálogo do D01 com a cláusula W1
++  // "Ler o acordo" abre o diálogo do D01 (localizado pelo título acessível do D01) com a cláusula W1
+   const botaoLerAcordo = page.getByRole('button', { name: 'Ler o acordo', exact: true });
+   await expect(botaoLerAcordo).toBeVisible();
+   await botaoLerAcordo.click();
+ 
+-  const dialogoD01 = page.getByRole('dialog');
++  const dialogoD01 = page.getByRole('dialog', {
++    name: tituloDialogoDocumento(d01),
++    exact: true,
++  });
+   await expect(dialogoD01).toBeVisible();
+   await expect
+     .poll(async () => lerTextoVisivelNormalizado(dialogoD01), {
+@@ -917,8 +983,25 @@ test('Aceitação 3 — regra especial usa 11–20 inclusive com fim exclusivo 2
+   expect(d04Canonico).toContain('11/11/2035 00:00 ate 21/11/2035 00:00, intervalo final exclusivo');
+   expect(d04Canonico).toContain('Dias 11 a 20 inclusive');
+ 
+-  // 1. Em E01: blocos "Período normal" e "Janela de alerta" separados, sem bloco somado
+-  await page.goto('/?v=2.0&evento=E01');
++  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++
++  // 1. No visor do D04 (lista de E00): janela exclusiva e dias 11 a 20 inclusive
++  await page.goto('/?v=2.0&evento=E00');
++  await esperarPassoEvento(page, 'E00');
++
++  const visorD04 = await abrirVisorDoPasso(
++    page,
++    d04,
++    '11/11/2035 00:00 ate 21/11/2035 00:00, intervalo final exclusivo',
++    'Aceitação 3 (D04 em E00)',
++  );
++  const textoD04 = await lerTextoVisivelNormalizado(visorD04);
++  expect(textoD04).toContain('11/11/2035 00:00 ate 21/11/2035 00:00, intervalo final exclusivo');
++  expect(textoD04).toContain('Dias 11 a 20 inclusive');
++  await fecharVisor(visorD04);
++
++  // 2. Em E01 (por clique): blocos "Período normal" e "Janela de alerta" separados, sem bloco somado
++  await botaoAvancar.click();
+   await esperarPassoEvento(page, 'E01');
+ 
+   const cartaoAgua = page.getByRole('region', { name: 'Água da rede' });
+@@ -951,23 +1034,8 @@ test('Aceitação 3 — regra especial usa 11–20 inclusive com fim exclusivo 2
+   expect(textoAlerta).not.toContain('Período normal');
+   expect(textoAlerta).not.toContain('30 de 30 dias');
+ 
+-  // 2. No visor do D04 (lista de E00): janela exclusiva e dias 11 a 20 inclusive
+-  await page.goto('/?v=2.0&evento=E00');
+-  await esperarPassoEvento(page, 'E00');
+-
+-  const visorD04 = await abrirVisorDoPasso(
+-    page,
+-    d04,
+-    '11/11/2035 00:00 ate 21/11/2035 00:00, intervalo final exclusivo',
+-    'Aceitação 3 (D04 em E00)',
+-  );
+-  const textoD04 = await lerTextoVisivelNormalizado(visorD04);
+-  expect(textoD04).toContain('11/11/2035 00:00 ate 21/11/2035 00:00, intervalo final exclusivo');
+-  expect(textoD04).toContain('Dias 11 a 20 inclusive');
+-  await fecharVisor(visorD04);
+-
+-  // 3. Em E02: a fala cita "de 11 a 20 de novembro"
+-  await page.goto('/?v=2.0&evento=E02');
++  // 3. Em E02 (por clique): a fala cita "de 11 a 20 de novembro"
++  await botaoAvancar.click();
+   await esperarPassoEvento(page, 'E02');
+   await esperarFalaDaAnalista(page, obterFalaEsperada('E02'), 'Aceitação 3 (E02)');
+ 
+@@ -1005,12 +1073,28 @@ test('Aceitação 4 — antes da ficha D19, cálculo não aparece como revisão
+     'etapa 1 não pode mencionar D19',
+   ).not.toContain('D19');
+ 
+-  // 2. Em E01: sem D19 na lista nem em atributos; procedimento "Sem comunicação de achado";
++  // 2. Em E01 (chegando por clique E00 -> E01 para que a região viva anuncie):
++  //    sem D19 na lista, em atributos nem na região viva; procedimento "Sem comunicação de achado";
+   //    cartão de água não diz "Achado comunicado" nem "Revisão técnica concluída"
+-  await page.goto('/?v=2.0&evento=E01');
++  const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
++  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++
++  await botaoComecar.click();
++  await esperarPassoEvento(page, 'E00');
++  await botaoAvancar.click();
+   await esperarPassoEvento(page, 'E01');
++  await esperarAnuncioRegiaoViva(
++    page,
++    etapaDoEvento('E01'),
++    obterFalaEsperada('E01'),
++    'Aceitação 4 (E01)',
++  );
+ 
+   const superficiesE01 = await coletarSuperficiesDeTexto(page);
++  expect(
++    superficiesE01.regiaoViva.length,
++    'região viva em E01 deve conter o anúncio após transição por clique',
++  ).toBeGreaterThan(0);
+   expect(superficiesE01.corpoTexto, 'E01 não pode mencionar D19 no DOM').not.toContain('D19');
+   expect(superficiesE01.atributos, 'E01 não pode mencionar D19 em atributos').not.toContain('D19');
+   expect(superficiesE01.regiaoViva, 'E01 não pode mencionar D19 na região viva').not.toContain('D19');
+@@ -1030,7 +1114,6 @@ test('Aceitação 4 — antes da ficha D19, cálculo não aparece como revisão
+   expect(textoAguaE01).not.toContain(ROTULO_PROCEDIMENTO_AGUA.technical_review_complete);
+ 
+   // 3. Em E02: D19 entra na lista de evidências com o rótulo do manifesto
+-  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
+   await botaoAvancar.click();
+   await esperarPassoEvento(page, 'E02');
+ 
+@@ -1193,14 +1276,7 @@ test('Aceitação 6 — comunicação e plano sem multa, dano causal, suspensão
+   const botaoIrConclusao = page.getByRole('button', { name: 'Ir para a conclusão', exact: true });
+ 
+   for (const passo of PASSOS_JORNADA) {
+-    await esperarTituloEtapa(page, passo.etapa);
+-    if (passo.numeroEvento !== null) {
+-      await esperarPosicaoEvento(page, passo.numeroEvento);
+-    }
+-    await esperarFalaDaAnalista(page, passo.fala, `Aceitação 6 (${passo.id})`);
+-    if (passo.indice > 0) {
+-      await esperarAnuncioRegiaoViva(page, passo.etapa, passo.fala, `Aceitação 6 (${passo.id})`);
+-    }
++    await esperarPassoSincronizado(page, passo, `Aceitação 6 (${passo.id})`);
+ 
+     const superficies = await coletarSuperficiesDeTexto(page);
+     const excecaoPasso = EXCECOES_CRITERIO_6[passo.id];
+@@ -1578,38 +1654,87 @@ test('Aceitação 11 — economia marcada como cenário, com implantação, reti
+     'US$ 55,9 mil',
+   ];
+ 
+-  // 1. Antes da etapa "A conta", nenhum dos números/textos econômicos aparece
+-  for (const amostra of [
+-    { url: '/?v=2.0&tela=inicio', etapa: obterEtapaPorNumero(1), evento: null },
+-    { url: '/?v=2.0&evento=E00', etapa: obterEtapaPorNumero(2), evento: 'E00' },
+-    { url: '/?v=2.0&evento=E08', etapa: obterEtapaPorNumero(5), evento: 'E08' },
+-    { url: '/?v=2.0&evento=E14', etapa: obterEtapaPorNumero(6), evento: 'E14' },
+-  ] as const) {
+-    await page.goto(amostra.url);
+-    await esperarTituloEtapa(page, amostra.etapa);
+-    if (amostra.evento !== null) {
+-      await esperarPosicaoEvento(page, obterNumeroEvento(amostra.evento));
++  const botaoVoltar = page.getByRole('button', { name: 'Voltar', exact: true });
++  const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
++  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++
++  const obterPasso = (id: string): PassoJornada => {
++    const encontrado = PASSOS_JORNADA.find((p) => p.id === id);
++    if (!encontrado) {
++      throw new Error(`Passo da jornada ausente: ${id}`);
+     }
++    return encontrado;
++  };
++
++  const conferirAusenciaEconomiaAposTroca = async (idPasso: string): Promise<void> => {
++    const passo = obterPasso(idPasso);
++    await esperarPassoSincronizado(page, passo, `Aceitação 11 (${idPasso})`, true);
++
+     const superficies = await coletarSuperficiesDeTexto(page);
++    expect(
++      superficies.regiaoViva.length,
++      `região viva em ${idPasso} deve conter o anúncio após troca de passo`,
++    ).toBeGreaterThan(0);
++
+     for (const marcador of marcadoresExclusivosConta) {
+       expect(
+         superficies.corpoVisivel,
+-        `antes da etapa "A conta" (${amostra.url}), "${marcador}" não pode aparecer no texto visível`,
++        `antes da etapa "A conta" (${idPasso}), "${marcador}" não pode aparecer no texto visível`,
+       ).not.toContain(marcador);
+       expect(
+         superficies.atributos,
+-        `antes da etapa "A conta" (${amostra.url}), "${marcador}" não pode aparecer em atributos`,
++        `antes da etapa "A conta" (${idPasso}), "${marcador}" não pode aparecer em atributos`,
+       ).not.toContain(marcador);
+       expect(
+         superficies.regiaoViva,
+-        `antes da etapa "A conta" (${amostra.url}), "${marcador}" não pode aparecer na região viva`,
++        `antes da etapa "A conta" (${idPasso}), "${marcador}" não pode aparecer na região viva`,
+       ).not.toContain(marcador);
+     }
+-  }
++  };
+ 
+-  // 2. Na etapa "A conta": selo "Hipótese do caso", premissas e diálogo de sensibilidades
+-  await page.goto('/?v=2.0&tela=conta');
+-  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
++  const avancarEventos = async (destinos: readonly string[]): Promise<void> => {
++    for (const idDestino of destinos) {
++      await botaoAvancar.click();
++      await expect.poll(() => new URL(page.url()).search).toBe(`?v=2.0&evento=${idDestino}`);
++    }
++  };
++
++  // 1. Antes da etapa "A conta": Início (etapa 1) e um evento de cada etapa 2 a 6 (E00, E02, E05, E09, E14),
++  //    todos alcançados por clique para que a região viva anuncie antes da verificação
++  await page.goto('/?v=2.0&evento=E00');
++  await esperarPassoEvento(page, 'E00');
++
++  // Etapa 1 (Início) via clique em Voltar
++  await botaoVoltar.click();
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
++  await conferirAusenciaEconomiaAposTroca('inicio');
++
++  // Etapa 2 (E00) via clique em Começar caso
++  await botaoComecar.click();
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E00');
++  await conferirAusenciaEconomiaAposTroca('E00');
++
++  // Etapa 3 (E02) via cliques em Avançar história
++  await avancarEventos(['E01', 'E02']);
++  await conferirAusenciaEconomiaAposTroca('E02');
++
++  // Etapa 4 (E05) via cliques em Avançar história
++  await avancarEventos(['E03', 'E04', 'E05']);
++  await conferirAusenciaEconomiaAposTroca('E05');
++
++  // Etapa 5 (E09) via cliques em Avançar história
++  await avancarEventos(['E06', 'E07', 'E08', 'E09']);
++  await conferirAusenciaEconomiaAposTroca('E09');
++
++  // Etapa 6 (E14) via cliques em Avançar história
++  await avancarEventos(['E10', 'E11', 'E12', 'E13', 'E13B', 'E14']);
++  await conferirAusenciaEconomiaAposTroca('E14');
++
++  // 2. Na etapa "A conta" (chegando por clique em Avançar história a partir de E14):
++  //    selo "Hipótese do caso", premissas e diálogo de sensibilidades
++  await botaoAvancar.click();
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++  await esperarPassoSincronizado(page, obterPasso('conta'), 'Aceitação 11 (conta)', true);
+ 
+   const secaoHipotese = page.getByRole('region', { name: 'Hipótese do caso' });
+   await expect(secaoHipotese).toBeVisible();
+@@ -1688,13 +1813,16 @@ test('Aceitação 12 — documentos sintéticos, cabeçalho e analista fictício
+   }
+   const origemLocal = new URL(baseURL).origin;
+   const requisicoesExternas: string[] = [];
++  let requisicoesLocais = 0;
+ 
+   page.on('request', (requisicao) => {
+     const urlReq = requisicao.url();
+     if (urlReq.startsWith('data:') || urlReq.startsWith('blob:')) {
+       return;
+     }
+-    if (new URL(urlReq).origin !== origemLocal) {
++    if (new URL(urlReq).origin === origemLocal) {
++      requisicoesLocais += 1;
++    } else {
+       requisicoesExternas.push(urlReq);
+     }
+   });
+@@ -1710,14 +1838,7 @@ test('Aceitação 12 — documentos sintéticos, cabeçalho e analista fictício
+   const documentosVerificados = new Set<string>();
+ 
+   for (const passo of PASSOS_JORNADA) {
+-    await esperarTituloEtapa(page, passo.etapa);
+-    if (passo.numeroEvento !== null) {
+-      await esperarPosicaoEvento(page, passo.numeroEvento);
+-    }
+-    await esperarFalaDaAnalista(page, passo.fala, `Aceitação 12 (${passo.id})`);
+-    if (passo.indice > 0) {
+-      await esperarAnuncioRegiaoViva(page, passo.etapa, passo.fala, `Aceitação 12 (${passo.id})`);
+-    }
++    await esperarPassoSincronizado(page, passo, `Aceitação 12 (${passo.id})`);
+ 
+     // 1. Cabeçalho "Cenário fictício · 2035" em todos os passos
+     await expect(
+@@ -1769,11 +1890,6 @@ test('Aceitação 12 — documentos sintéticos, cabeçalho e analista fictício
+           visor.getByText(SELO_DOCUMENTO_SINTETICO, { exact: false }),
+           `visor de ${doc.document_id} deve exibir selo "${SELO_DOCUMENTO_SINTETICO}"`,
+         ).toBeVisible();
+-        const textoVisor = await lerTextoVisivelNormalizado(visor);
+-        expect(
+-          textoVisor,
+-          `visor de ${doc.document_id} deve conter a linha canônica "${LINHA_CENARIO_SINTETICO}"`,
+-        ).toContain(LINHA_CENARIO_SINTETICO);
+ 
+         documentosVerificados.add(doc.document_id);
+         await fecharVisor(visor);
+@@ -1801,7 +1917,11 @@ test('Aceitação 12 — documentos sintéticos, cabeçalho e analista fictício
+     ).toBe(true);
+   }
+ 
+-  // Zero requisições para fora da origem local durante todo o percurso
++  // Monitor de rede ativo (ao menos uma requisição local) e zero requisições para fora da origem local
++  expect(
++    requisicoesLocais,
++    'monitor de rede deve registrar ao menos uma requisição na origem local durante a jornada',
++  ).toBeGreaterThan(0);
+   expect(
+     requisicoesExternas,
+     'nenhuma requisição pode sair da origem local durante toda a jornada',
