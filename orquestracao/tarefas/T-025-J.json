@@ -1,0 +1,70 @@
+{
+  "id": "T-025-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "src/",
+    "e2e/jornada.spec.ts",
+    "e2e/evidencias.spec.ts",
+    "e2e/economia.spec.ts",
+    "orquestracao/tarefas/T-024.json",
+    "orquestracao/tarefas/T-025.json",
+    "orquestracao/tarefas/ACABAMENTO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "design/branding/"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com os e2e do T-024 presentes e inalterados; no vermelho do T-024, falhas só em A1 e A2"
+    },
+    {
+      "id": "C2",
+      "esperado": "e2e do T-024: A1 nos dois sentidos com a situação descoberta por medição; A2 pelo estilo computado; A3; caso de layout fechado; sem asserção removida ou afrouxada, esperas fixas, retries ou testes pulados"
+    },
+    {
+      "id": "C3",
+      "esperado": "interface do T-025: A1 por um gancho único nos seis contêineres, reavaliado em resize, troca de passo e mudança de conteúdo; A2 com o contorno de foco inteiro; A4 sem uso remanescente"
+    },
+    {
+      "id": "C4",
+      "esperado": "jornada, visor e etapa 7 sem regressão e sem rolagem do documento; identidade e acessibilidade do kit; verde por cumprir a regra, não por contornar o teste"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita de cada contrato alterados (três e2e no T-024, nove de interface no T-025); nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo o ACABAMENTO-01, pode rodar T-026 e T-027'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-025/diff-conjunto-T024-T025.patch",
+    "orquestracao/execucoes/T-024/vermelho.md",
+    "orquestracao/execucoes/T-025/portao.md",
+    "orquestracao/execucoes/T-024-f6d656b1-9ed4-45a6-8c78-470141200c7d/resposta.md",
+    "orquestracao/execucoes/T-025-57edc30c-6fe9-49b9-bc9f-8ec165501c98/resposta.md",
+    "orquestracao/execucoes/T-024-R-47f2f4ee-1214-49c5-b11d-392680ca637a/resposta.md",
+    "orquestracao/execucoes/T-025-R-ce6f16b0-494d-4d65-99dd-cb62466756f9/resposta.md"
+  ],
+  "instrucoes": "Julgue de forma independente, em conjunto, os e2e do T-024 e a interface do T-025 (regras A1 a A4 e caso de layout do ACABAMENTO-01), com as revisões T-024-R (APROVADO, dois menores) e T-025-R (APROVADO, dois menores) como anexos; não aceite os pareceres sem verificação, e confira também se procedem. Candidato: commit 0e02ea7 da branch tarefa/T-025, que parte de tarefa/T-024 (e2e no commit 90dc6b7), sobre a main 5b945d2; o diff conjunto de src/ e e2e/ está no anexo diff-conjunto-T024-T025.patch. Vermelho do T-024 no anexo vermelho.md (12 falhas, só A1 e A2, pelo motivo esperado) e portão do conjunto no anexo portao.md (BOOT-completo-cd1639bd com código 0, e2e 105/105). Predefinição de cotas 1 (ARQ-05): mesmo modelo dos autores; confira por conta própria. Confira: (1) os e2e são oráculo honesto: medem a situação no navegador, cobrem A1 nos dois sentidos, A2 pelo estilo computado e A3, sem condição sempre verdadeira, sem afrouxar nada existente, sem esperas fixas, retries ou testes pulados; (2) a interface cumpre A1 com um gancho único correto (sem vazamento, laço de renderização ou estado obsoleto) nos seis contêineres, A2 só com espaçamento e scroll-padding, e A4; (3) a interface não ficou verde por ajuste ao teste em vez de cumprir a regra (por exemplo, esconder excesso para escapar do Tab, cortar conteúdo, overflow hidden); (4) nenhuma outra mudança de comportamento, texto, número, ordem de foco ou marca; sem rolagem do documento; somente os arquivos de escrita de cada contrato; (5) os achados menores das duas revisões são de fato menores. Avalie C1 a C5 deste contrato, que juntam os critérios do T-024 e do T-025. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "0e02ea7 (tarefa/T-025, sobre tarefa/T-024)",
+    "revisoes": "T-024-R-47f2f4ee (APROVADO), T-025-R-ce6f16b0 (APROVADO)",
+    "aprovacaoR3": "Lucas, sobre o diff conjunto exato",
+    "integracao": "Lucas"
+  }
+}

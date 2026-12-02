@@ -10,6 +10,7 @@ import {
   formatarDinheiro,
   formatarPercentualFracao,
 } from './formatos';
+import { useRegiaoRolavel } from './useRegiaoRolavel';
 
 const cenarioBaseGerado = cenariosEconomia.find(
   (cenario) => cenario.id === 'base',
@@ -36,6 +37,7 @@ export default function ContaProprietario({
   onAbrirDocumento,
 }: ContaProprietarioProps) {
   const regiaoRef = useRef<HTMLDivElement | null>(null);
+  const regiaoRolavel = useRegiaoRolavel(regiaoRef, evidencias.length);
 
   useEffect(() => {
     if (regiaoRef.current !== null) {
@@ -55,7 +57,7 @@ export default function ContaProprietario({
       className="conta-regiao"
       role="region"
       aria-label={textos.conta.regiao}
-      tabIndex={0}
+      tabIndex={regiaoRolavel ? 0 : undefined}
     >
       <div className="conta-conteudo">
         <section

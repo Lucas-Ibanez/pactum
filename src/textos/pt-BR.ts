@@ -30,7 +30,6 @@ export const textos = {
 
   jornada: {
     progressoRegiao: 'Etapas da jornada',
-    colunaNarrativaRegiao: 'Narrativa e assuntos da etapa',
     posicaoEvento: (atual: number, total: number): string =>
       `Evento ${atual} de ${total}`,
     acontecimentoAtual: 'Acontecimento atual',
@@ -252,8 +251,6 @@ export const textos = {
   evidencias: {
     tituloSecao: 'Evidências deste passo',
     abrirPrefixo: 'Abrir',
-    abrirDocumento: (id: string, titulo: string): string =>
-      `Abrir ${id} — ${titulo}`,
     disponivelDesde: (instante: string): string =>
       `Disponível desde ${instante}`,
     tituloVisor: (id: string, titulo: string): string => `${id} — ${titulo}`,

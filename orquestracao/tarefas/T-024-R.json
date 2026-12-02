@@ -1,0 +1,64 @@
+{
+  "id": "T-024-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "e2e/jornada.spec.ts",
+    "e2e/evidencias.spec.ts",
+    "e2e/economia.spec.ts",
+    "orquestracao/tarefas/T-024.json",
+    "orquestracao/tarefas/ACABAMENTO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "design/branding/ACCESSIBILITY.md",
+    "design/branding/COMPONENTS.md"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: o portão falha só no passo e2e, nos testes de A1 e A2; A3 e o caso de layout passam; fica verde junto com a interface T-025"
+    },
+    {
+      "id": "C2",
+      "esperado": "A1 coberta nos dois sentidos (sem excesso fora do Tab; com excesso focável), com a situação descoberta por medição"
+    },
+    {
+      "id": "C3",
+      "esperado": "A2 e A3 cobertas; caso teórico de layout fechado"
+    },
+    {
+      "id": "C4",
+      "esperado": "nenhuma asserção existente removida ou afrouxada; sem esperas fixas, retries ou testes pulados"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os três arquivos de e2e alterados"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo o ACABAMENTO-01, pode rodar T-026 e T-027'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-024/diff-completo.patch",
+    "orquestracao/execucoes/T-024/vermelho.md",
+    "orquestracao/execucoes/T-024-f6d656b1-9ed4-45a6-8c78-470141200c7d/resposta.md"
+  ],
+  "instrucoes": "Revise de forma independente os e2e do T-024 (regras A1, A2 e A3 e caso de layout do ACABAMENTO-01). Candidato: commit 90dc6b7 da branch tarefa/T-024, que parte da main 5b945d2; o diff completo está no anexo diff-completo.patch. Vermelho documentado no anexo vermelho.md (BOOT-completo-0c5ac2bd: 12 falhas, só os testes de A1 e A2 nos três projetos, pelo motivo esperado; A3 e layout verdes). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Confira: (1) A1 coberta nos dois sentidos com a situação descoberta por medição (scrollHeight/clientHeight e scrollWidth/clientWidth, limite de 1 px), sem suposição fixa sobre o layout, nos contêineres da regra, incluindo troca de passo e redimensionamento; diga quais contêineres ficam cobertos de forma obrigatória e quais de forma condicional (o autor declara que nenhum documento tem tabela Markdown no corpo do visor) e se isso é aceitável diante da regra; (2) o teste \"sem excesso\" prova de fato que o Tab passa do controle anterior ao seguinte sem parar no contêiner, e o \"com excesso\" exige tabindex=0 e foco visível; (3) A2 calcula o retângulo do contorno a partir do estilo computado (outline-width + outline-offset) e o compara ao retângulo visível da região; não exige mais do que a regra (por exemplo, folga vertical que dependa da rolagem automática do navegador) de um jeito que a interface não consiga cumprir; (4) A3 exige ícone gráfico visível e oculto para leitores de tela nos dois selos e text-align right/end com tabular-nums nas células numéricas das duas tabelas; (5) o caso de layout exige o último botão dentro da seção; (6) nenhuma asserção existente foi removida ou afrouxada, sem esperas fixas, retries, test.skip/fixme, any implícito ou dependências novas; expect.poll onde há medição depois de redimensionar, trocar de passo ou apertar tecla; (7) os testes não dependem da implementação (classes ou detalhes internos além dos já citados nos contratos de API) e não ficam verdes por uma condição sempre verdadeira; (8) o custo de tempo do e2e é razoável. Avalie C1 a C5 do T-024. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "90dc6b7 (tarefa/T-024)",
+    "implementacao": "T-025 na branch tarefa/T-025 a partir de tarefa/T-024",
+    "julgamento": "juiz-gemini, contrato T-025-J, em conjunto com o T-025"
+  }
+}

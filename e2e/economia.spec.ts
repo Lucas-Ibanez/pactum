@@ -1498,3 +1498,779 @@ test('sem rolagem do documento, axe sem violação séria/crítica na etapa 7 e 
     expect(superficiesAposVoltar.regiaoViva).not.toContain(proibido);
   }
 });
+
+interface MedicaoRolagemEconomia {
+  readonly scrollHeight: number;
+  readonly clientHeight: number;
+  readonly scrollWidth: number;
+  readonly clientWidth: number;
+  readonly excede: boolean;
+  readonly tabindex: string | null;
+}
+
+type PosicaoFocoRelativaEconomia = 'antes' | 'proprio' | 'dentro' | 'depois' | 'fora';
+
+async function medirConteinerRolavelEconomia(alvo: Locator): Promise<MedicaoRolagemEconomia> {
+  return alvo.evaluate((el) => {
+    const excedeVertical = el.scrollHeight - el.clientHeight > 1;
+    const excedeHorizontal = el.scrollWidth - el.clientWidth > 1;
+    return {
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+      excede: excedeVertical || excedeHorizontal,
+      tabindex: el.getAttribute('tabindex'),
+    };
+  });
+}
+
+async function escolherConteinerRolavelEconomia(
+  candidatos: Locator,
+  contexto: string,
+): Promise<Locator> {
+  await expect
+    .poll(async () => candidatos.count(), {
+      message: `${contexto}: contêiner rolável deve existir`,
+    })
+    .toBeGreaterThanOrEqual(1);
+
+  const total = await candidatos.count();
+  if (total === 1) {
+    const unico = candidatos.first();
+    await expect(unico, `${contexto}: contêiner rolável deve estar visível`).toBeVisible();
+    return unico;
+  }
+
+  for (let i = 0; i < total; i += 1) {
+    const candidato = candidatos.nth(i);
+    const permiteRolagem = await candidato.evaluate((el) => {
+      const estilo = getComputedStyle(el);
+      return (
+        estilo.overflowY === 'auto' ||
+        estilo.overflowY === 'scroll' ||
+        estilo.overflowY === 'overlay' ||
+        estilo.overflowX === 'auto' ||
+        estilo.overflowX === 'scroll' ||
+        estilo.overflowX === 'overlay'
+      );
+    });
+    if (permiteRolagem) {
+      await expect(candidato, `${contexto}: contêiner rolável deve estar visível`).toBeVisible();
+      return candidato;
+    }
+  }
+
+  const primeiro = candidatos.first();
+  await expect(primeiro, `${contexto}: contêiner rolável deve estar visível`).toBeVisible();
+  return primeiro;
+}
+
+async function lerPosicaoFocoRelativaEconomia(
+  conteiner: Locator,
+): Promise<PosicaoFocoRelativaEconomia> {
+  return conteiner.evaluate((el): PosicaoFocoRelativaEconomia => {
+    const ativo = document.activeElement;
+    if (!ativo || ativo === document.body || ativo === document.documentElement) {
+      return 'fora';
+    }
+    if (ativo === el) {
+      return 'proprio';
+    }
+    if (el.contains(ativo)) {
+      return 'dentro';
+    }
+    const rel = el.compareDocumentPosition(ativo);
+    if ((rel & Node.DOCUMENT_POSITION_PRECEDING) !== 0) {
+      return 'antes';
+    }
+    if ((rel & Node.DOCUMENT_POSITION_FOLLOWING) !== 0) {
+      return 'depois';
+    }
+    return 'fora';
+  });
+}
+
+async function posicionarFocoNoInicioDaPaginaEconomia(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const linkPular = [...document.querySelectorAll('a')].find((a) =>
+      (a.textContent ?? '').includes('Pular para o conteúdo'),
+    );
+    if (linkPular instanceof HTMLElement) {
+      linkPular.focus();
+      return;
+    }
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  });
+}
+
+async function focarControlePorTabEconomia(
+  page: Page,
+  alvo: Locator,
+  maxPassos: number,
+  descricao: string,
+): Promise<void> {
+  await posicionarFocoNoInicioDaPaginaEconomia(page);
+  let encontrou = false;
+  for (let passo = 0; passo < maxPassos; passo += 1) {
+    await page.keyboard.press('Tab');
+    const estaFocado = await alvo.evaluate((el) => el === document.activeElement);
+    if (estaFocado) {
+      encontrou = true;
+      break;
+    }
+  }
+  expect(encontrou, `${descricao} deve ser alcançável por teclado (Tab)`).toBe(true);
+  await expect
+    .poll(async () => alvo.evaluate((el) => el === document.activeElement), {
+      message: `${descricao} deve permanecer focado após Tab`,
+    })
+    .toBe(true);
+}
+
+async function conferirRegiaoRolavelA1NaPaginaEconomia(
+  page: Page,
+  conteiner: Locator,
+  contexto: string,
+): Promise<boolean> {
+  await expect(conteiner, `${contexto}: contêiner rolável deve estar visível`).toBeVisible();
+
+  await expect
+    .poll(
+      async () => {
+        const m = await medirConteinerRolavelEconomia(conteiner);
+        return {
+          scrollHeight: m.scrollHeight,
+          clientHeight: m.clientHeight,
+          scrollWidth: m.scrollWidth,
+          clientWidth: m.clientWidth,
+          excede: m.excede,
+          tabindex: m.tabindex,
+          valido: m.excede ? m.tabindex === '0' : m.tabindex === null,
+        };
+      },
+      {
+        message: `${contexto}: tabindex deve ser "0" somente quando o conteúdo exceder a área visível (> 1 px)`,
+      },
+    )
+    .toMatchObject({ valido: true });
+
+  const medicao = await medirConteinerRolavelEconomia(conteiner);
+  await posicionarFocoNoInicioDaPaginaEconomia(page);
+
+  let viuAntes = (await lerPosicaoFocoRelativaEconomia(conteiner)) === 'antes';
+
+  if (!medicao.excede) {
+    await expect(
+      conteiner,
+      `${contexto}: contêiner sem excesso não pode ter atributo tabindex`,
+    ).not.toHaveAttribute('tabindex');
+
+    let atravessouDireto = false;
+    for (let passo = 0; passo < 60; passo += 1) {
+      await page.keyboard.press('Tab');
+      await expect
+        .poll(async () => lerPosicaoFocoRelativaEconomia(conteiner), {
+          message: `${contexto}: foco após Tab #${passo + 1} deve permanecer em controle da página`,
+        })
+        .not.toBe('fora');
+
+      const pos = await lerPosicaoFocoRelativaEconomia(conteiner);
+      expect(
+        pos,
+        `${contexto}: contêiner sem excesso não pode receber foco por Tab (passo #${passo + 1})`,
+      ).not.toBe('proprio');
+
+      if (pos === 'antes') {
+        viuAntes = true;
+      } else if (pos === 'dentro' || pos === 'depois') {
+        expect(
+          viuAntes,
+          `${contexto}: deve existir controle focável anterior ao contêiner na sequência de Tab`,
+        ).toBe(true);
+        atravessouDireto = true;
+        break;
+      }
+    }
+
+    expect(
+      atravessouDireto,
+      `${contexto}: sequência de Tab deve passar do controle anterior ao seguinte sem parar no contêiner`,
+    ).toBe(true);
+
+    return false;
+  }
+
+  await expect(
+    conteiner,
+    `${contexto}: contêiner com excesso deve ter tabindex="0"`,
+  ).toHaveAttribute('tabindex', '0');
+
+  let alcancouPorTab = false;
+  for (let passo = 0; passo < 60; passo += 1) {
+    await page.keyboard.press('Tab');
+    await expect
+      .poll(async () => lerPosicaoFocoRelativaEconomia(conteiner), {
+        message: `${contexto}: foco após Tab #${passo + 1} deve permanecer em controle da página`,
+      })
+      .not.toBe('fora');
+
+    const pos = await lerPosicaoFocoRelativaEconomia(conteiner);
+    if (pos === 'proprio') {
+      alcancouPorTab = true;
+      break;
+    }
+    if (pos === 'dentro' || pos === 'depois') {
+      break;
+    }
+  }
+
+  expect(
+    alcancouPorTab,
+    `${contexto}: contêiner com excesso deve receber foco por Tab`,
+  ).toBe(true);
+
+  await expect
+    .poll(async () => temFocoVisivel(conteiner), {
+      message: `${contexto}: contêiner com excesso deve exibir foco visível quando alcançado por Tab`,
+    })
+    .toBe(true);
+
+  return true;
+}
+
+async function conferirRegiaoRolavelA1NoDialogoEconomia(
+  page: Page,
+  dialogo: Locator,
+  conteiner: Locator,
+  contexto: string,
+): Promise<boolean> {
+  await expect(dialogo, `${contexto}: diálogo deve estar visível`).toBeVisible();
+  await expect(conteiner, `${contexto}: contêiner rolável deve estar visível`).toBeVisible();
+
+  await expect
+    .poll(
+      async () => {
+        const m = await medirConteinerRolavelEconomia(conteiner);
+        return {
+          scrollHeight: m.scrollHeight,
+          clientHeight: m.clientHeight,
+          scrollWidth: m.scrollWidth,
+          clientWidth: m.clientWidth,
+          excede: m.excede,
+          tabindex: m.tabindex,
+          valido: m.excede ? m.tabindex === '0' : m.tabindex === null,
+        };
+      },
+      {
+        message: `${contexto}: tabindex deve ser "0" somente quando o conteúdo exceder a área visível (> 1 px)`,
+      },
+    )
+    .toMatchObject({ valido: true });
+
+  const medicao = await medirConteinerRolavelEconomia(conteiner);
+
+  await expect
+    .poll(async () => dialogo.evaluate((el) => el.contains(document.activeElement)), {
+      message: `${contexto}: foco deve estar contido no diálogo`,
+    })
+    .toBe(true);
+
+  if (!medicao.excede) {
+    await expect(
+      conteiner,
+      `${contexto}: contêiner sem excesso não pode ter atributo tabindex`,
+    ).not.toHaveAttribute('tabindex');
+
+    const totalFocaveisDialogo = await dialogo.evaluate(
+      (el) =>
+        el.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ).length,
+    );
+    const passosTab = Math.max(6, totalFocaveisDialogo + 3);
+
+    for (let passo = 0; passo < passosTab; passo += 1) {
+      await page.keyboard.press('Tab');
+      await expect
+        .poll(async () => dialogo.evaluate((el) => el.contains(document.activeElement)), {
+          message: `${contexto}: foco deve permanecer dentro do diálogo após Tab #${passo + 1}`,
+        })
+        .toBe(true);
+
+      const parouNoConteiner = await conteiner.evaluate((el) => el === document.activeElement);
+      expect(
+        parouNoConteiner,
+        `${contexto}: contêiner sem excesso não pode receber foco por Tab (passo #${passo + 1})`,
+      ).toBe(false);
+    }
+
+    return false;
+  }
+
+  await expect(
+    conteiner,
+    `${contexto}: contêiner com excesso deve ter tabindex="0"`,
+  ).toHaveAttribute('tabindex', '0');
+
+  let alcancouPorTab = false;
+  for (let passo = 0; passo < 25; passo += 1) {
+    await page.keyboard.press('Tab');
+    await expect
+      .poll(async () => dialogo.evaluate((el) => el.contains(document.activeElement)), {
+        message: `${contexto}: foco deve permanecer dentro do diálogo após Tab #${passo + 1}`,
+      })
+      .toBe(true);
+
+    if (await conteiner.evaluate((el) => el === document.activeElement)) {
+      alcancouPorTab = true;
+      break;
+    }
+  }
+
+  expect(
+    alcancouPorTab,
+    `${contexto}: contêiner com excesso deve ser alcançável por Tab dentro do diálogo`,
+  ).toBe(true);
+
+  await expect
+    .poll(async () => temFocoVisivel(conteiner), {
+      message: `${contexto}: contêiner com excesso deve exibir foco visível quando alcançado por Tab`,
+    })
+    .toBe(true);
+
+  return true;
+}
+
+async function conferirSeloComIconeDecorativoEconomia(
+  escopo: Locator,
+  textoSelo: string,
+  contexto: string,
+): Promise<void> {
+  const candidatos = escopo.getByText(textoSelo, { exact: true });
+  await expect(
+    candidatos.first(),
+    `${contexto}: selo "${textoSelo}" deve estar visível`,
+  ).toBeVisible();
+
+  const resultado = await escopo.evaluate((raiz, textoEsperado) => {
+    const normalizar = (t: string): string => t.replace(/[\s\u00a0\u202f]+/g, ' ').trim();
+    const lerTexto = (el: Element): string =>
+      normalizar(el instanceof HTMLElement ? el.innerText : (el.textContent ?? ''));
+    const estaVisivel = (el: Element): boolean => {
+      const estilo = getComputedStyle(el);
+      if (
+        estilo.display === 'none' ||
+        estilo.visibility === 'hidden' ||
+        estilo.visibility === 'collapse' ||
+        Number.parseFloat(estilo.opacity) === 0
+      ) {
+        return false;
+      }
+      const rect = el.getBoundingClientRect();
+      return rect.width > 1 && rect.height > 1;
+    };
+
+    const estaOcultoParaLeitorDeTela = (grafico: Element, limite: Element): boolean => {
+      if (
+        grafico.tagName.toLowerCase() === 'img' &&
+        grafico.hasAttribute('alt') &&
+        grafico.getAttribute('alt') === ''
+      ) {
+        return true;
+      }
+      let atual: Element | null = grafico;
+      while (atual) {
+        if (atual.getAttribute('aria-hidden') === 'true') {
+          return true;
+        }
+        if (atual === limite) {
+          break;
+        }
+        atual = atual.parentElement;
+      }
+      return false;
+    };
+
+    const todos = [raiz, ...raiz.querySelectorAll('*')];
+    const elementosComTextoExato = todos.filter(
+      (el) => lerTexto(el) === textoEsperado && estaVisivel(el),
+    );
+
+    for (const candidato of elementosComTextoExato) {
+      let containerSelo: Element = candidato;
+      while (
+        containerSelo !== raiz &&
+        containerSelo.parentElement &&
+        lerTexto(containerSelo.parentElement) === textoEsperado
+      ) {
+        containerSelo = containerSelo.parentElement;
+      }
+
+      const graficos = [...containerSelo.querySelectorAll('svg, img')];
+      for (const grafico of graficos) {
+        const estiloGrafico = getComputedStyle(grafico);
+        const rectGrafico = grafico.getBoundingClientRect();
+        const graficoVisivel =
+          estiloGrafico.display !== 'none' &&
+          estiloGrafico.visibility !== 'hidden' &&
+          estiloGrafico.visibility !== 'collapse' &&
+          Number.parseFloat(estiloGrafico.opacity) > 0 &&
+          rectGrafico.width > 0 &&
+          rectGrafico.height > 0 &&
+          (!(grafico instanceof HTMLImageElement) ||
+            (grafico.complete && grafico.naturalWidth > 0));
+
+        if (graficoVisivel && estaOcultoParaLeitorDeTela(grafico, containerSelo)) {
+          return {
+            encontrouSelo: true,
+            encontrouGraficoVisivelDecorativo: true,
+          };
+        }
+      }
+    }
+
+    return {
+      encontrouSelo: elementosComTextoExato.length > 0,
+      encontrouGraficoVisivelDecorativo: false,
+    };
+  }, textoSelo);
+
+  expect(
+    resultado.encontrouSelo,
+    `${contexto}: selo visível com texto "${textoSelo}" deve existir`,
+  ).toBe(true);
+  expect(
+    resultado.encontrouGraficoVisivelDecorativo,
+    `${contexto}: selo "${textoSelo}" deve conter elemento gráfico visível (svg ou img) oculto para leitores de tela (aria-hidden="true" ou alt vazio)`,
+  ).toBe(true);
+}
+
+async function conferirCelulasNumericasTabelaEconomia(
+  tabela: Locator,
+  quantidadeEsperada: number,
+  contexto: string,
+): Promise<void> {
+  const celulas = tabela.locator('tbody td');
+  await expect(
+    celulas,
+    `${contexto}: tabela deve conter ${quantidadeEsperada} células numéricas em tbody td`,
+  ).toHaveCount(quantidadeEsperada);
+
+  const estilos = await celulas.evaluateAll((tds) =>
+    tds.map((td, indice) => {
+      const estilo = getComputedStyle(td);
+      return {
+        indice,
+        texto: (td.textContent ?? '').replace(/[\s\u00a0\u202f]+/g, ' ').trim(),
+        textAlign: estilo.textAlign.toLowerCase(),
+        fontVariantNumeric: estilo.fontVariantNumeric.toLowerCase(),
+      };
+    }),
+  );
+
+  for (const item of estilos) {
+    expect(
+      ['right', 'end'].includes(item.textAlign),
+      `${contexto}: célula #${item.indice + 1} ("${item.texto}") deve ter text-align right ou end (atual: "${item.textAlign}")`,
+    ).toBe(true);
+    expect(
+      item.fontVariantNumeric.split(/\s+/).includes('tabular-nums'),
+      `${contexto}: célula #${item.indice + 1} ("${item.texto}") deve ter font-variant-numeric com tabular-nums (atual: "${item.fontVariantNumeric}")`,
+    ).toBe(true);
+  }
+}
+
+test('ACABAMENTO-01 A1 — regiões roláveis da etapa 7 (Conta do cenário, Evidências deste passo e Tabela de sensibilidades) só entram na ordem de Tab quando o conteúdo excede a área visível, inclusive ao redimensionar (ACABAMENTO-01 §A1; ACCESSIBILITY §Teclado e foco)', async ({
+  page,
+}) => {
+  const viewportInicial = page.viewportSize();
+  if (!viewportInicial) {
+    throw new Error('Viewport atual do projeto Playwright não definido');
+  }
+  const rotuloInicial = `${viewportInicial.width}×${viewportInicial.height}`;
+
+  await page.goto('/?v=2.0&tela=conta');
+  await esperarH1(page, TITULO_CONTA);
+
+  const conferirEtapa7NoViewportAtual = async (rotulo: string): Promise<void> => {
+    const regiaoConta = await escolherConteinerRolavelEconomia(
+      page.getByRole('region', { name: NOME_REGIAO_CONTA, exact: true }),
+      `etapa 7 "${NOME_REGIAO_CONTA}" em ${rotulo}`,
+    );
+    await conferirRegiaoRolavelA1NaPaginaEconomia(
+      page,
+      regiaoConta,
+      `etapa 7 "${NOME_REGIAO_CONTA}" em ${rotulo}`,
+    );
+
+    const regiaoEvidencias = await escolherConteinerRolavelEconomia(
+      page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS }),
+      `etapa 7 "${NOME_SECAO_EVIDENCIAS}" em ${rotulo}`,
+    );
+    await conferirRegiaoRolavelA1NaPaginaEconomia(
+      page,
+      regiaoEvidencias,
+      `etapa 7 "${NOME_SECAO_EVIDENCIAS}" em ${rotulo}`,
+    );
+
+    const botaoSensibilidades = page.getByRole('button', {
+      name: ROTULO_VER_SENSIBILIDADES,
+      exact: true,
+    });
+    await botaoSensibilidades.scrollIntoViewIfNeeded();
+    await botaoSensibilidades.click();
+
+    const dialogo = page.getByRole('dialog', {
+      name: TITULO_DIALOGO_SENSIBILIDADES,
+      exact: true,
+    });
+    await expect(dialogo).toBeVisible();
+
+    const regiaoTabela = await escolherConteinerRolavelEconomia(
+      dialogo.getByRole('region', { name: NOME_REGIAO_TABELA_SENSIBILIDADES, exact: true }),
+      `diálogo sensibilidades "${NOME_REGIAO_TABELA_SENSIBILIDADES}" em ${rotulo}`,
+    );
+    await conferirRegiaoRolavelA1NoDialogoEconomia(
+      page,
+      dialogo,
+      regiaoTabela,
+      `diálogo sensibilidades "${NOME_REGIAO_TABELA_SENSIBILIDADES}" em ${rotulo}`,
+    );
+
+    await dialogo.getByRole('button', { name: ROTULO_FECHAR_SENSIBILIDADES, exact: true }).click();
+    await expect(dialogo).toBeHidden();
+  };
+
+  // 1. Viewport atual do projeto
+  await conferirEtapa7NoViewportAtual(rotuloInicial);
+
+  // 2. Redimensionamento para 1280 × 720 (onde Conta do cenário tende a ter excesso)
+  const vpAntes1280 = page.viewportSize();
+  if (!vpAntes1280 || vpAntes1280.width !== 1280 || vpAntes1280.height !== 720) {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await conferirEtapa7NoViewportAtual('1280×720 após redimensionar');
+  }
+
+  // 3. Redimensionamento para 1920 × 1080 (reavaliação ao ampliar)
+  const vpAntes1920 = page.viewportSize();
+  if (!vpAntes1920 || vpAntes1920.width !== 1920 || vpAntes1920.height !== 1080) {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await conferirEtapa7NoViewportAtual('1920×1080 após redimensionar');
+  }
+});
+
+test('ACABAMENTO-01 A2 — contorno de foco do botão Ver sensibilidades focado por teclado cabe inteiro dentro do retângulo visível da região rolável que o contém (ACABAMENTO-01 §A2; COMPONENTS §Estados de interação; ACCESSIBILITY §Teclado e foco)', async ({
+  page,
+}) => {
+  const viewport = page.viewportSize();
+  if (!viewport) {
+    throw new Error('Viewport atual do projeto Playwright não definido');
+  }
+  const rotuloViewport = `${viewport.width}×${viewport.height}`;
+
+  await page.goto('/?v=2.0&tela=conta');
+  await esperarH1(page, TITULO_CONTA);
+
+  const botaoSensibilidades = page.getByRole('button', {
+    name: ROTULO_VER_SENSIBILIDADES,
+    exact: true,
+  });
+  await expect(botaoSensibilidades).toBeVisible();
+
+  await focarControlePorTabEconomia(
+    page,
+    botaoSensibilidades,
+    50,
+    `botão "${ROTULO_VER_SENSIBILIDADES}" em ${rotuloViewport}`,
+  );
+
+  await expect
+    .poll(
+      async () =>
+        botaoSensibilidades.evaluate((botao, nomeRegiao) => {
+          const focado = document.activeElement === botao;
+          const estiloBotao = getComputedStyle(botao);
+          const outlineStyle = estiloBotao.outlineStyle;
+          const outlineWidth = Number.parseFloat(estiloBotao.outlineWidth) || 0;
+          const outlineOffset = Number.parseFloat(estiloBotao.outlineOffset) || 0;
+          const temOutline = outlineStyle !== 'none' && outlineWidth > 0;
+          const expansao = temOutline ? outlineWidth + outlineOffset : 0;
+
+          const rectBotao = botao.getBoundingClientRect();
+          const foco = {
+            left: rectBotao.left - expansao,
+            right: rectBotao.right + expansao,
+            top: rectBotao.top - expansao,
+            bottom: rectBotao.bottom + expansao,
+          };
+
+          let clipLeft = 0;
+          let clipTop = 0;
+          let clipRight = window.innerWidth;
+          let clipBottom = window.innerHeight;
+          let encontrouRegiao = false;
+
+          let atual: HTMLElement | null = botao.parentElement;
+          while (atual && atual !== document.body && atual !== document.documentElement) {
+            const estilo = getComputedStyle(atual);
+            const recortaX = estilo.overflowX !== 'visible';
+            const recortaY = estilo.overflowY !== 'visible';
+
+            const ariaLabel = (atual.getAttribute('aria-label') ?? '')
+              .replace(/[\s\u00a0\u202f]+/g, ' ')
+              .trim();
+            const labelId = atual.getAttribute('aria-labelledby');
+            const textoLabelledBy = labelId
+              ? labelId
+                  .trim()
+                  .split(/\s+/)
+                  .map((id) => document.getElementById(id)?.textContent ?? '')
+                  .join(' ')
+                  .replace(/[\s\u00a0\u202f]+/g, ' ')
+                  .trim()
+              : '';
+            const temPapelRegiao =
+              atual.getAttribute('role') === 'region' || atual.tagName === 'SECTION';
+            const ehRegiaoConta =
+              temPapelRegiao && (ariaLabel === nomeRegiao || textoLabelledBy === nomeRegiao);
+
+            if (ehRegiaoConta) {
+              encontrouRegiao = true;
+            }
+
+            if (recortaX || recortaY || ehRegiaoConta) {
+              const rect = atual.getBoundingClientRect();
+              const borderLeft = Number.parseFloat(estilo.borderLeftWidth) || 0;
+              const borderTop = Number.parseFloat(estilo.borderTopWidth) || 0;
+              const visLeft = rect.left + borderLeft;
+              const visTop = rect.top + borderTop;
+              const visRight = visLeft + atual.clientWidth;
+              const visBottom = visTop + atual.clientHeight;
+
+              if (recortaX || ehRegiaoConta) {
+                clipLeft = Math.max(clipLeft, visLeft);
+                clipRight = Math.min(clipRight, visRight);
+              }
+              if (recortaY || ehRegiaoConta) {
+                clipTop = Math.max(clipTop, visTop);
+                clipBottom = Math.min(clipBottom, visBottom);
+              }
+            }
+            atual = atual.parentElement;
+          }
+
+          const tolerancia = 0.5;
+          const cabeInteiro =
+            focado &&
+            temOutline &&
+            encontrouRegiao &&
+            foco.left >= clipLeft - tolerancia &&
+            foco.right <= clipRight + tolerancia &&
+            foco.top >= clipTop - tolerancia &&
+            foco.bottom <= clipBottom + tolerancia;
+
+          return {
+            focado,
+            encontrouRegiao,
+            temOutline,
+            outlineStyle,
+            outlineWidth,
+            outlineOffset,
+            expansao,
+            foco,
+            clip: { left: clipLeft, right: clipRight, top: clipTop, bottom: clipBottom },
+            cabeInteiro,
+          };
+        }, NOME_REGIAO_CONTA),
+      {
+        message: `etapa 7 em ${rotuloViewport}: retângulo do contorno de foco de "${ROTULO_VER_SENSIBILIDADES}" deve caber inteiro dentro do retângulo visível de "${NOME_REGIAO_CONTA}"`,
+      },
+    )
+    .toMatchObject({
+      focado: true,
+      encontrouRegiao: true,
+      temOutline: true,
+      cabeInteiro: true,
+    });
+});
+
+test('ACABAMENTO-01 A3 — selos Hipótese do caso e Documento sintético contêm elemento gráfico visível oculto para leitores de tela; células numéricas de Comparação em três anos e Dez cenários usam text-align right/end e tabular-nums (ACABAMENTO-01 §A3; API-ECONOMIA Parte B; API-EVIDENCIAS §Acessibilidade e visual; COMPONENTS)', async ({
+  page,
+}) => {
+  await page.goto('/?v=2.0&tela=conta');
+  await esperarH1(page, TITULO_CONTA);
+
+  // 1. Selo "Hipótese do caso" na etapa 7
+  const secaoHipotese = page.getByRole('region', { name: NOME_SECAO_HIPOTESE });
+  await expect(secaoHipotese).toBeVisible();
+  await conferirSeloComIconeDecorativoEconomia(
+    secaoHipotese,
+    NOME_SECAO_HIPOTESE,
+    'etapa 7 selo Hipótese do caso',
+  );
+
+  // 2. Células numéricas da tabela "Comparação em três anos" (3 linhas × 4 colunas = 12 células)
+  const tabelaTresAnos = page.getByRole('table', { name: CAPTION_TRES_ANOS });
+  await tabelaTresAnos.scrollIntoViewIfNeeded();
+  await expect(tabelaTresAnos).toBeVisible();
+  await conferirCelulasNumericasTabelaEconomia(
+    tabelaTresAnos,
+    12,
+    `tabela "${CAPTION_TRES_ANOS}"`,
+  );
+
+  // 3. Células numéricas da tabela "Dez cenários" no diálogo de sensibilidades (10 linhas × 3 colunas = 30 células)
+  const botaoSensibilidades = page.getByRole('button', {
+    name: ROTULO_VER_SENSIBILIDADES,
+    exact: true,
+  });
+  await botaoSensibilidades.scrollIntoViewIfNeeded();
+  await botaoSensibilidades.click();
+
+  const dialogoSensibilidades = page.getByRole('dialog', {
+    name: TITULO_DIALOGO_SENSIBILIDADES,
+    exact: true,
+  });
+  await expect(dialogoSensibilidades).toBeVisible();
+
+  const tabelaDezCenarios = dialogoSensibilidades.getByRole('table', {
+    name: CAPTION_DEZ_CENARIOS,
+  });
+  await expect(tabelaDezCenarios).toBeVisible();
+  await conferirCelulasNumericasTabelaEconomia(
+    tabelaDezCenarios,
+    30,
+    `tabela "${CAPTION_DEZ_CENARIOS}"`,
+  );
+
+  await dialogoSensibilidades
+    .getByRole('button', { name: ROTULO_FECHAR_SENSIBILIDADES, exact: true })
+    .click();
+  await expect(dialogoSensibilidades).toBeHidden();
+
+  // 4. Selo "Documento sintético" no visor do D18
+  const botaoD18 = page
+    .getByRole('region', { name: NOME_SECAO_EVIDENCIAS })
+    .first()
+    .getByRole('button', { name: BOTAO_ABRIR_D18, exact: true });
+  await botaoD18.scrollIntoViewIfNeeded();
+  await botaoD18.click();
+
+  const visorD18 = page.getByRole('dialog', { name: TITULO_VISOR_D18, exact: true });
+  await expect(visorD18).toBeVisible();
+  await expect
+    .poll(async () => lerTextoVisivelNormalizado(visorD18))
+    .toContain(trechosD18.primeiroParagrafo);
+
+  await conferirSeloComIconeDecorativoEconomia(
+    visorD18,
+    SELO_DOCUMENTO_SINTETICO,
+    'etapa 7 visor D18 selo Documento sintético',
+  );
+
+  await visorD18.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
+  await expect(visorD18).toBeHidden();
+});

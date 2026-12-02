@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { FileText } from 'lucide-react';
 import { textos } from '../textos/pt-BR';
 import { formatarInstante } from './formatos';
+import { useRegiaoRolavel } from './useRegiaoRolavel';
 
 export interface EvidenciaPassoItem {
   readonly id: string;
@@ -29,6 +30,10 @@ export default function EvidenciasPasso({
   onAbrirDocumento,
 }: EvidenciasPassoProps) {
   const secaoRef = useRef<HTMLElement | null>(null);
+  const secaoRolavel = useRegiaoRolavel(
+    secaoRef,
+    `${passoId}:${evidencias.length}`,
+  );
 
   useEffect(() => {
     if (secaoRef.current !== null) {
@@ -45,7 +50,7 @@ export default function EvidenciasPasso({
       ref={secaoRef}
       className="evidencias-passo"
       aria-labelledby="titulo-evidencias-passo"
-      tabIndex={0}
+      tabIndex={secaoRolavel ? 0 : undefined}
     >
       <h2 id="titulo-evidencias-passo">{textos.evidencias.tituloSecao}</h2>
 

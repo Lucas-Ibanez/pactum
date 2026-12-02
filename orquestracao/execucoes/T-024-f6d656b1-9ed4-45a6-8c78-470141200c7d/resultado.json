@@ -1,0 +1,196 @@
+{
+  "runId": "T-024-f6d656b1-9ed4-45a6-8c78-470141200c7d",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-024",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 285153,
+    "output_tokens": 78379,
+    "thinking_tokens": 45885,
+    "cache_read_tokens": 2904234,
+    "total_tokens": 363532
+  },
+  "turnos": 4,
+  "duracaoMs": 743544,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 64,
+  "ferramentasNegadas": [],
+  "invocacoes": 17,
+  "diff": [
+    {
+      "path": "e2e/economia.spec.ts",
+      "tipo": "alterado",
+      "antes": "44c5b5f214f9e058f83139f6b0093228dc63ab9783227fe7e64fe2443b9d0782",
+      "depois": "018d191d6da763cda8c41f3dd269c2d8912dc373911f0b8b1d1c07060c08c876"
+    },
+    {
+      "path": "e2e/evidencias.spec.ts",
+      "tipo": "alterado",
+      "antes": "2e86e81e910c59ed40505ae029f5528000d2a01abd2b2040f3fe890d081d44f0",
+      "depois": "960ac40d67adf514ad53d048f791a1e9b7f9d8ce4d6a7920e25485289408dd98"
+    },
+    {
+      "path": "e2e/jornada.spec.ts",
+      "tipo": "alterado",
+      "antes": "120ebd086a8ca36611ebb1bf901d112511509dcecd1ea9af7565b351d714ed4a",
+      "depois": "2d81dc5b0673b7d0464c290f205d0f4915bac88d46e05359729a6433db2dfb48"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/jornada.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 102379,
+      "sha256": "120ebd086a8ca36611ebb1bf901d112511509dcecd1ea9af7565b351d714ed4a"
+    },
+    "e2e/evidencias.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 66228,
+      "sha256": "2e86e81e910c59ed40505ae029f5528000d2a01abd2b2040f3fe890d081d44f0"
+    },
+    "e2e/economia.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 59318,
+      "sha256": "44c5b5f214f9e058f83139f6b0093228dc63ab9783227fe7e64fe2443b9d0782"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-024-f6d656b1-9ed4-45a6-8c78-470141200c7d/candidato.patch",
+    "sha256": "008299118aa37f515f1b94b7fd77cd67cea5313c5d52a8e09a752cb1efde6240"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Acrescentados os testes e2e de ACABAMENTO-01 (A1, A2 e A3) e fechado o caso teórico de layout em e2e/evidencias.spec.ts, sem remover nem afrouxar nenhuma asserção existente, sem esperas fixas, retries ou testes pulados, seguindo as skills acessibilidade-e2e, marca-pactum, vazamento-temporal, web-design-guidelines, apple-design e motion-design (com suas adaptações Pactum). Em e2e/jornada.spec.ts, foi incluído o teste de A1 para .assuntos-regiao e Metadados do documento (diálogo do D01), cobrindo montagem, troca de passo (Início → E00 → E01 e Conclusão) e redimensionamento (1920×1080 e 1280×720). Em e2e/evidencias.spec.ts, foi fechado o atalho listaInteiraNaJanela em E00 (exigindo rectUltimoInicial.bottom <= rectSecao.bottom + 1), adicionada a conferência A3 do selo Documento sintético em abrirEConferirVisorDocumento e incluído o teste de A1 para Evidências deste passo (E00 ↔ E01, redimensionamento e verificação de eventual tabela em região rolável no visor). Em e2e/economia.spec.ts, foram incluídos os testes dedicados de A1 (Conta do cenário, Evidências deste passo e Tabela de sensibilidades no viewport atual e após redimensionar para 1280×720 e 1920×1080), A2 (contorno de foco por Tab do botão Ver sensibilidades inteiro dentro do retângulo visível de Conta do cenário) e A3 (ícone gráfico visível decorativo nos selos Hipótese do caso e Documento sintético; text-align right/end e font-variant-numeric tabular-nums nas 12 células numéricas de Comparação em três anos e nas 30 células numéricas de Dez cenários).",
+    "arquivos": [
+      "e2e/jornada.spec.ts",
+      "e2e/evidencias.spec.ts",
+      "e2e/economia.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "Separação em testes dedicados ACABAMENTO-01 A1 e ACABAMENTO-01 A2 (e2e/jornada.spec.ts:2908-3005, e2e/evidencias.spec.ts:2200-2292, e2e/economia.spec.ts:1986-2198) independentes dos testes existentes, de A3 (e2e/economia.spec.ts:2200-2276 e e2e/evidencias.spec.ts:1108) e do caso de layout (e2e/evidencias.spec.ts:1953-1967), de modo que apenas A1 e A2 falhem contra a interface atual (tabindex fixo sem excesso e recorte de 2 px no contorno esquerdo de Ver sensibilidades) e fiquem verdes com T-025; execução real do npm run portao pendente do orquestrador (ambiente sem terminal). Orientado pela skill acessibilidade-e2e e web-design-guidelines (Focus States)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "Medição dinâmica no navegador (scrollHeight - clientHeight > 1 || scrollWidth - clientWidth > 1) com expect.poll e exigência dos dois sentidos (sem excesso: sem tabindex e Tab atravessa diretamente do controle anterior ao seguinte sem parar no contêiner; com excesso: tabindex=\"0\", alcançável por Tab e foco visível) implementada em e2e/jornada.spec.ts:2600-3005 (.assuntos-regiao e Metadados do documento no diálogo D01), e2e/evidencias.spec.ts:435-738 e 2200-2292 (Evidências deste passo em E00/E01 e eventual tabela rolável no visor) e e2e/economia.spec.ts:1513-1845 e 1986-2063 (Conta do cenário, Evidências deste passo e Tabela de sensibilidades), descobrindo a situação por medição e sem pular nenhum projeto. Orientado pelas skills acessibilidade-e2e, web-design-guidelines (Accessibility/Focus States) e apple-design (accessibility.md)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "A2 coberta em e2e/economia.spec.ts:2065-2198 (foco por Tab em Ver sensibilidades e expect.poll verificando o retângulo do botão expandido por outlineWidth + outlineOffset inteiro dentro da área visível de Conta do cenário e ancestrais que recortam overflow); A3 coberta em e2e/evidencias.spec.ts:740-842 e 1108 (selo Documento sintético no visor) e e2e/economia.spec.ts:1847-1984 e 2200-2276 (selos Hipótese do caso e Documento sintético com svg/img visível e aria-hidden=\"true\" ou alt=\"\", e células numéricas tbody td de Comparação em três anos e Dez cenários com text-align right/end e tabular-nums); caso teórico de layout fechado em e2e/evidencias.spec.ts:1953-1967 (listaInteiraNaJanela exige também rectUltimoInicial.bottom <= rectSecao.bottom + 1). Orientado pelas skills marca-pactum, acessibilidade-e2e, web-design-guidelines (Accessibility/Typography) e apple-design (accessibility.md)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Nenhuma asserção existente foi removida ou afrouxada nos três arquivos; nenhuma espera fixa (waitForTimeout), test.skip, test.fixme ou retry foi adicionada nos trechos novos, usando expect.poll para medições pós-redimensionamento, troca de passo e foco pós-tecla (e2e/jornada.spec.ts:2701-2905, e2e/evidencias.spec.ts:533-738, e2e/economia.spec.ts:1626-1845 e 2090-2197)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente e2e/jornada.spec.ts, e2e/evidencias.spec.ts e e2e/economia.spec.ts foram editados; nenhum outro arquivo do workspace foi modificado."
+      }
+    ],
+    "riscos": [
+      "Ambiente sem terminal: a compilação TypeScript, o lint e a execução real de `npm run portao` (confirmando vermelho só em A1 e A2 e verde em A3 e layout) dependem da execução pelo orquestrador.",
+      "Tabela de documento no visor (A1): inspeção direta dos 23 documentos canônicos em dados/canonico/documentos/D01.md..D22.md mostrou que nenhum deles contém tabela Markdown GFM atualmente; por isso, e2e/evidencias.spec.ts:2279-2288 verifica condicionalmente qualquer região com tabela presente no visor sem pular o teste, deixando a cobertura de tabela no corpo do visor dependente de um documento futuro que contenha tabela (enquanto os outros cinco contêineres listados em ACABAMENTO-01 §A1 são todos localizados e verificados obrigatoriamente).",
+      "No teste A2 (e2e/economia.spec.ts:2065-2198), ao focar Ver sensibilidades por Tab em 1280×720, se o navegador rolar o botão encostado na borda superior ou inferior da scrollport sem scroll-padding/padding vertical suficiente para outlineWidth + outlineOffset, A2 também acusará recorte vertical até que T-025 garanta folga nos quatro lados do contorno dentro de Conta do cenário."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-024",
+  "risco": "R3",
+  "candidatoBase": "a95fe34ec9d00368f8c948d0361fe43af385ca3f1149deb8a4847a5156bbd8d1",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
