@@ -3,8 +3,8 @@
   "papel": "interface",
   "risco": "R3",
   "estado": "autorizada",
-  "modelo": "gemini-4-neon-high",
-  "esforco": "high",
+  "modelo": "claude-sonnet-5-5",
+  "esforco": "medium",
   "comandos": [],
   "anexos": [],
   "ciclos": 0,
@@ -65,5 +65,13 @@
     "julgamento": "juiz-gemini, contrato T-031-J, em conjunto com o T-030",
     "aprovacaoR3": "Lucas, em conjunto com o T-030",
     "integracao": "Lucas"
-  }
+  },
+  "historicoModelo": [
+    {
+      "de": "gemini-4-neon-high/high",
+      "para": "claude-sonnet-5-5/medium",
+      "motivo": "ARQ-06: predefinição 4 (assinatura do Claude Code); cota Gemini esgotada (429)",
+      "data": "2026-12-02"
+    }
+  ]
 }
