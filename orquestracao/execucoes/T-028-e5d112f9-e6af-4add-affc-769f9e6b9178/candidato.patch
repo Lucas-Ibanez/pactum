@@ -1,0 +1,178 @@
+diff --git a/e2e/aceitacao.spec.ts b/e2e/aceitacao.spec.ts
+index b01b521..b573b33 100644
+--- a/e2e/aceitacao.spec.ts
++++ b/e2e/aceitacao.spec.ts
+@@ -1394,66 +1394,132 @@ test('Aceitação 9 — plano recebido não encerra o achado de novembro nem com
+   page,
+ }) => {
+   const e11 = obterEstado('E11');
++  const e12 = obterEstado('E12');
+   const e14 = obterEstado('E14');
++  const d12 = obterManifesto('D12');
++  const d13 = obterManifesto('D13');
++
+   expect(e11.water_procedure).toBe('plan_submitted');
+   expect(e11.water.alert.status).toBe('above_rule');
++  expect(e11.available_documents).toContain('D12');
++  expect(e11.available_documents).not.toContain('D13');
++  expect(e12.available_documents).toContain('D13');
+   for (const idEvento of ['E12', 'E13', 'E13B', 'E14'] as const) {
+     const estado = obterEstado(idEvento);
+     expect(estado.water_procedure).toBe('implementation_pending');
+     expect(estado.water.alert.status).toBe('above_rule');
+   }
+ 
+-  // 1. Fala de E11 contém "não prova que ele funciona"
+-  await page.goto('/?v=2.0&evento=E11');
+-  await esperarPassoEvento(page, 'E11');
+-  await esperarFalaDaAnalista(page, obterFalaEsperada('E11'), 'Aceitação 9 (E11)');
+-  expect(
+-    await lerTextoVisivelNormalizado(page.getByRole('region', { name: NOME_REGIAO_GUIA })),
+-  ).toContain('não prova que ele funciona');
++  const padraoProibidoCriterio9 =
++    /(?<![\p{L}\p{N}_])(?:encerrado|encerrada|resolvido|resolvida|superado|superada|eficaz|eficácia comprovada)(?![\p{L}\p{N}_])/iu;
+ 
+-  // 2. Resumo da Conclusão mantém "Implementação em acompanhamento" e janela de alerta "Acima da regra"
+-  await page.goto('/?v=2.0&tela=conclusao');
+-  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
+-  const cartaoAguaConclusao = page.getByRole('region', { name: 'Água da rede' });
+-  await expect(cartaoAguaConclusao).toBeVisible();
+-  expect(await lerTextoVisivelNormalizado(cartaoAguaConclusao)).toContain(
+-    `Procedimento: ${ROTULO_PROCEDIMENTO_AGUA[e14.water_procedure]}`,
+-  );
+-  expect(
+-    await lerTextoVisivelNormalizado(
+-      cartaoAguaConclusao.getByRole('group', { name: 'Janela de alerta' }),
+-    ),
+-  ).toContain(ROTULO_STATUS_AGUA[e14.water.alert.status]);
+-
+-  // 3. Em E11 ("Plano apresentado") e em E12, E13, E13B e E14 ("Implementação em acompanhamento"),
+-  //    a janela de alerta continua "Acima da regra" na interface (ACEITACAO-01 item 9)
++  const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
+   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
+-  await page.goto('/?v=2.0&evento=E11');
+ 
+-  const eventosPlano = ['E11', 'E12', 'E13', 'E13B', 'E14'] as const;
+-  for (const [indice, idEvento] of eventosPlano.entries()) {
++  // 1. De E08 a E14 (etapas 5 e 6): cartão "Água da rede" não aparece; cada etapa exibe só os seus cartões;
++  //    E11 traz a fala e a D12; E12 traz a fala e a D13; de E11 a E14 nenhum texto visível fora do visor
++  //    dá o achado por encerrado nem o plano por eficaz (ACEITACAO-01 item 9)
++  await page.goto('/?v=2.0&evento=E08');
++
++  const eventosEtapas5e6 = ['E08', 'E09', 'E10', 'E11', 'E12', 'E13', 'E13B', 'E14'] as const;
++  const eventosAposPlano: ReadonlySet<string> = new Set(['E11', 'E12', 'E13', 'E13B', 'E14']);
++
++  for (const [indice, idEvento] of eventosEtapas5e6.entries()) {
+     if (indice > 0) {
+       await botaoAvancar.click();
+     }
+     await esperarPassoEvento(page, idEvento);
+-    const estado = obterEstado(idEvento);
+-    const cartaoAgua = page.getByRole('region', { name: 'Água da rede' });
++    await esperarFalaDaAnalista(page, obterFalaEsperada(idEvento), `Aceitação 9 (${idEvento})`);
++    if (indice > 0) {
++      await esperarAnuncioRegiaoViva(
++        page,
++        etapaDoEvento(idEvento),
++        obterFalaEsperada(idEvento),
++        `Aceitação 9 (${idEvento})`,
++      );
++    }
++
+     await expect(
+-      cartaoAgua,
+-      `em ${idEvento}, o cartão "Água da rede" deve exibir o procedimento e a janela de alerta`,
+-    ).toBeVisible();
++      page.getByRole('region', { name: 'Água da rede' }),
++      `em ${idEvento}, o cartão "Água da rede" não deve aparecer`,
++    ).toHaveCount(0);
++
++    if (idEvento === 'E14') {
++      await expect(page.getByRole('region', { name: 'Continuidade' })).toBeVisible();
++      await expect(page.getByRole('region', { name: 'Garantia' })).toBeVisible();
++      await expect(page.getByRole('region', { name: 'Aporte comunitário' })).toHaveCount(0);
++    } else {
++      await expect(page.getByRole('region', { name: 'Aporte comunitário' })).toBeVisible();
++      await expect(page.getByRole('region', { name: 'Garantia' })).toBeVisible();
++      await expect(page.getByRole('region', { name: 'Continuidade' })).toHaveCount(0);
++    }
+ 
+-    const textoAgua = await lerTextoVisivelNormalizado(cartaoAgua);
+-    expect(textoAgua, `em ${idEvento}, procedimento deve corresponder às expectativas`).toContain(
+-      ROTULO_PROCEDIMENTO_AGUA[estado.water_procedure],
+-    );
+-    const grupoAlerta = cartaoAgua.getByRole('group', { name: 'Janela de alerta' });
+-    await expect(grupoAlerta).toBeVisible();
+-    expect(
+-      await lerTextoVisivelNormalizado(grupoAlerta),
+-      `em ${idEvento}, janela de alerta deve permanecer "${ROTULO_STATUS_AGUA[estado.water.alert.status]}"`,
+-    ).toContain(ROTULO_STATUS_AGUA[estado.water.alert.status]);
++    if (idEvento === 'E11') {
++      await expect
++        .poll(async () => lerTextoVisivelNormalizado(guia), {
++          message: 'em E11, a fala deve conter "não prova que ele funciona"',
++        })
++        .toContain('não prova que ele funciona');
++
++      const secaoEvidencias = page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS }).first();
++      await expect(secaoEvidencias).toBeVisible();
++      await expect(
++        secaoEvidencias.getByRole('button', { name: nomeBotaoAbrir(d12), exact: true }),
++        `em E11, "Evidências deste passo" deve listar "${nomeBotaoAbrir(d12)}"`,
++      ).toBeVisible();
++    }
++
++    if (idEvento === 'E12') {
++      await expect
++        .poll(async () => lerTextoVisivelNormalizado(guia), {
++          message: 'em E12, a fala deve conter "O achado continua acima da regra"',
++        })
++        .toContain('O achado continua acima da regra');
++      await expect
++        .poll(async () => lerTextoVisivelNormalizado(guia), {
++          message: 'em E12, a fala deve conter "acompanhamos a implementação"',
++        })
++        .toContain('acompanhamos a implementação');
++
++      const secaoEvidencias = page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS }).first();
++      await expect(secaoEvidencias).toBeVisible();
++      await expect(
++        secaoEvidencias.getByRole('button', { name: nomeBotaoAbrir(d13), exact: true }),
++        `em E12, "Evidências deste passo" deve listar "${nomeBotaoAbrir(d13)}"`,
++      ).toBeVisible();
++    }
++
++    if (eventosAposPlano.has(idEvento)) {
++      await expect(page.getByRole('dialog')).toHaveCount(0);
++      await expect
++        .poll(async () => lerTextoVisivelNormalizado(page.locator('body')), {
++          message: `em ${idEvento}, o texto visível fora do visor não pode dar o achado por encerrado nem o plano por eficaz`,
++        })
++        .not.toMatch(padraoProibidoCriterio9);
++    }
+   }
++
++  // 2. Resumo da Conclusão mantém "Procedimento: Implementação em acompanhamento" e janela de alerta "Acima da regra"
++  await page.goto('/?v=2.0&tela=conclusao');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
++  const cartaoAguaConclusao = page.getByRole('region', { name: 'Água da rede' });
++  await expect(cartaoAguaConclusao).toBeVisible();
++  await expect
++    .poll(async () => lerTextoVisivelNormalizado(cartaoAguaConclusao), {
++      message: `resumo da Conclusão deve manter "Procedimento: ${ROTULO_PROCEDIMENTO_AGUA[e14.water_procedure]}"`,
++    })
++    .toContain(`Procedimento: ${ROTULO_PROCEDIMENTO_AGUA[e14.water_procedure]}`);
++  await expect
++    .poll(
++      async () =>
++        lerTextoVisivelNormalizado(
++          cartaoAguaConclusao.getByRole('group', { name: 'Janela de alerta' }),
++        ),
++      {
++        message: `resumo da Conclusão deve manter a janela de alerta "${ROTULO_STATUS_AGUA[e14.water.alert.status]}"`,
++      },
++    )
++    .toContain(ROTULO_STATUS_AGUA[e14.water.alert.status]);
+ });
+ 
+ test('Aceitação 10 — em 17/12, recomposição até 21/12 está no prazo, transição pendente e antiga devedora mantida (roteiro §20.1 item 10)', async ({
