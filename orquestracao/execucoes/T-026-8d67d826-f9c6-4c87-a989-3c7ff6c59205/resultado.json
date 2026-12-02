@@ -1,0 +1,156 @@
+{
+  "runId": "T-026-8d67d826-f9c6-4c87-a989-3c7ff6c59205",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-026",
+  "papel": "oraculo",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 44841,
+    "output_tokens": 7395,
+    "thinking_tokens": 3968,
+    "cache_read_tokens": 201471,
+    "total_tokens": 52236
+  },
+  "turnos": 4,
+  "duracaoMs": 114123,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 10,
+  "ferramentasNegadas": [],
+  "invocacoes": 9,
+  "diff": [
+    {
+      "path": "testes/economia.oraculo.test.ts",
+      "tipo": "alterado",
+      "antes": "acbed75ae0be0d040bbc9327b5271e3e0ae06d62d169d9e225f6c854f7996fd4",
+      "depois": "ab2731a72f82af13d867118319989c4c603f84ffc879d9b4bbf6cb00060503d0"
+    }
+  ],
+  "escritaAntes": {
+    "testes/economia.oraculo.test.ts": {
+      "tipo": "arquivo",
+      "bytes": 24684,
+      "sha256": "acbed75ae0be0d040bbc9327b5271e3e0ae06d62d169d9e225f6c854f7996fd4"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-026-8d67d826-f9c6-4c87-a989-3c7ff6c59205/candidato.patch",
+    "sha256": "0d2877e2442cad8c5825c12e5be23dfc2b977bef16e923b93096e5e39792b129"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Aplicada a regra A5 de orquestracao/tarefas/ACABAMENTO-01.md em testes/economia.oraculo.test.ts, alterando exclusivamente as duas conferências de percentualEquivalente (linhas 345 e 427) de toBe(BASE_ESPERADA.percentualEquivalente) para toBeCloseTo(BASE_ESPERADA.percentualEquivalente, 12). Nenhum outro valor, constante, tolerância ou teste foi modificado.",
+    "arquivos": [
+      "testes/economia.oraculo.test.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "Conforme regra A5 (orquestracao/tarefas/ACABAMENTO-01.md L33-35), alteradas apenas duas linhas em testes/economia.oraculo.test.ts: linha 345 para `expect(base.percentualEquivalente).toBeCloseTo(BASE_ESPERADA.percentualEquivalente, 12);` e linha 427 para `expect(resultado.percentualEquivalente).toBeCloseTo(BASE_ESPERADA.percentualEquivalente, 12);`. Preservados BASE_ESPERADA.percentualEquivalente = 0.24 (L45), TOLERANCIA_DESCONTO10_CENTAVOS = 5 (L50), invariantes (L265-266) e todos os demais testes e centavos inteiros. Decisão orientada pelas skills oraculo-independente (sem leitura de src/dominio/economia.ts) e regras-do-dominio (centavos inteiros intocados; exceção estritamente limitada ao contrato T-026)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "Somente testes/economia.oraculo.test.ts foi editado (+1/-1 na linha 345 e +1/-1 na linha 427; total mantido em 596 linhas). Testes de determinismo e independência de replay/relógio mantidos intactos conforme a skill vazamento-temporal."
+      }
+    ],
+    "riscos": [
+      "C1 (npm run portao com código 0) não pôde ser executado localmente por ausência de terminal e depende da verificação posterior pelo orquestrador.",
+      "Por isolamento da skill oraculo-independente, src/dominio/economia.ts não foi inspecionado; assume-se que a assinatura e o retorno de percentualEquivalente seguem orquestracao/tarefas/API-ECONOMIA.md (L48)."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-026",
+  "risco": "R2",
+  "candidatoBase": "a95fe34ec9d00368f8c948d0361fe43af385ca3f1149deb8a4847a5156bbd8d1",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
