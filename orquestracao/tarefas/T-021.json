@@ -6,9 +6,7 @@
   "modelo": "gemini-4-neon-high",
   "esforco": "high",
   "escrita": [
-    "e2e/economia.spec.ts",
-    "e2e/jornada.spec.ts",
-    "e2e/evidencias.spec.ts"
+    "e2e/economia.spec.ts"
   ],
   "leitura": [
     "orquestracao/tarefas/API-ECONOMIA.md",
@@ -31,19 +29,20 @@
   ],
   "comandos": [],
   "artefatos": [
-    "e2e/economia.spec.ts",
-    "e2e/jornada.spec.ts",
-    "e2e/evidencias.spec.ts"
+    "e2e/economia.spec.ts"
   ],
-  "anexos": [],
-  "ciclos": 0,
+  "anexos": [
+    "orquestracao/execucoes/T-021/retorno-ciclo1.md",
+    "orquestracao/execucoes/T-021-R-fcff9876-5837-4a65-8df8-673d8a49f855/resposta.md"
+  ],
+  "ciclos": 1,
   "replanejamentos": 0,
-  "instrucoes": "Você escreve os e2e da Parte B de orquestracao/tarefas/API-ECONOMIA.md (leia-a inteira, junto com a API-JORNADA com o complemento v2.3 e a API-EVIDENCIAS com o complemento da etapa A conta, que continuam valendo), sem ver a implementação. Os testes novos e ajustados devem falhar agora (vermelho) porque a etapa 7 ainda não existe, e passar quando a interface T-022 cumprir o contrato; os demais testes devem continuar passando. (1) Crie e2e/economia.spec.ts cobrindo a etapa 7 nos três projetos: chegada por \"Avançar história\" em E14 e por URL ?v=2.0&tela=conta; h1 \"A conta para o proprietário\"; cabeçalho sem \"Posição\"; progresso com oito itens na ordem, o novo \"A conta\" com aria-current=\"step\"; fala exata da analista e anúncio \"A conta para o proprietário. <fala>\" na região viva depois do passo; data-pose analisando; controles \"Ir para a conclusão\", \"Voltar\" e \"Reiniciar caso\" com os destinos do contrato, pushState e popstate; ArrowRight leva à conclusão, ArrowLeft a E14, Home à etapa 1; selo \"Hipótese do caso\" com o texto; destaque e linha do percentual; tabela com caption \"Comparação em três anos\", cabeçalhos de linha e coluna e os doze valores; lista \"Premissas do cenário\"; frase da economia recorrente; botão \"Ver sensibilidades\" abrindo o diálogo \"Sensibilidades do cenário\" com o texto, a tabela \"Dez cenários\" com os dez rótulos e valores da tabela do contrato, na ordem, e as duas notas; fechamento por \"Fechar sensibilidades\" e Escape com retorno de foco ao botão, foco contido (espere o foco com expect.poll, nunca leitura síncrona de document.activeElement logo depois de uma tecla), teclas da jornada bloqueadas com o diálogo aberto e fechamento na troca de passo pelo histórico; seção \"Evidências deste passo\" com só o D18 e o visor abrindo o texto canônico; sem rolagem do documento; axe sem violação séria ou crítica na etapa e com o diálogo aberto; alvos de 44 px; a fala, o destaque e os rótulos da etapa 7 ausentes do corpo, dos atributos aria-label/alt/title e da região viva em E00 e E14. Valores esperados: derive os números das colunas de resultado de dados/canonico/dados/sensibilidades.csv e economia_tres_anos.csv (e do roteiro §11 e §18.2) com o formato do contrato (Intl.NumberFormat pt-BR, USD, compact, maximumFractionDigits 1; signDisplay exceptZero nas diferenças), e escreva os textos fixos do contrato como constantes; não importe nada de src/. Mantenha a suíte enxuta: o e2e inteiro do portão hoje leva cerca de 2,5 min nos três projetos e o limite por teste é 90 s; agrupe verificações num mesmo teste quando partilham a navegação, sem esperas fixas. (2) Em e2e/jornada.spec.ts, atualize só o que a etapa nova muda: oito etapas no progresso, E14 avançando para a etapa 7, a etapa 8 (Conclusão) voltando para a 7 com ArrowLeft, a tabela de poses e de falas com a etapa 7, o percurso completo passando por ela e o teste de vazamento incluindo a fala dela entre os passos; não afrouxe nem remova nenhuma outra asserção. (3) Em e2e/evidencias.spec.ts, ajuste só o que muda: a etapa 7 tem a lista com o D18 e a etapa 8 (Conclusão) não tem lista; preserve a correção de foco do T-023 (expect.poll no passo 2 do teste da linha 876). Reaproveite os ajudantes já existentes em cada arquivo; em economia.spec.ts, copie o que precisar, sem importar de outro spec. TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries nem esperas fixas.",
+  "instrucoes": "CICLO 1 (correção): leia o anexo retorno-ciclo1.md e corrija só e2e/economia.spec.ts: o laço das teclas bloqueadas com o diálogo modal aberto confere o h1 por getByRole, que não enxerga a página atrás do modal (aria-hidden), e por isso o teste falha com a interface correta; corrija isso e as outras conferências do mesmo tipo, e os três achados menores da revisão T-021-R descritos no anexo. Não altere e2e/jornada.spec.ts nem e2e/evidencias.spec.ts, não afrouxe nenhuma outra asserção, sem esperas fixas, retries, test.skip nem test.fixme. Na resposta, liste cada trecho mudado e por quê. As instruções originais da tarefa seguem abaixo e continuam valendo. ORIGINAL: Você escreve os e2e da Parte B de orquestracao/tarefas/API-ECONOMIA.md (leia-a inteira, junto com a API-JORNADA com o complemento v2.3 e a API-EVIDENCIAS com o complemento da etapa A conta, que continuam valendo), sem ver a implementação. Os testes novos e ajustados devem falhar agora (vermelho) porque a etapa 7 ainda não existe, e passar quando a interface T-022 cumprir o contrato; os demais testes devem continuar passando. (1) Crie e2e/economia.spec.ts cobrindo a etapa 7 nos três projetos: chegada por \"Avançar história\" em E14 e por URL ?v=2.0&tela=conta; h1 \"A conta para o proprietário\"; cabeçalho sem \"Posição\"; progresso com oito itens na ordem, o novo \"A conta\" com aria-current=\"step\"; fala exata da analista e anúncio \"A conta para o proprietário. <fala>\" na região viva depois do passo; data-pose analisando; controles \"Ir para a conclusão\", \"Voltar\" e \"Reiniciar caso\" com os destinos do contrato, pushState e popstate; ArrowRight leva à conclusão, ArrowLeft a E14, Home à etapa 1; selo \"Hipótese do caso\" com o texto; destaque e linha do percentual; tabela com caption \"Comparação em três anos\", cabeçalhos de linha e coluna e os doze valores; lista \"Premissas do cenário\"; frase da economia recorrente; botão \"Ver sensibilidades\" abrindo o diálogo \"Sensibilidades do cenário\" com o texto, a tabela \"Dez cenários\" com os dez rótulos e valores da tabela do contrato, na ordem, e as duas notas; fechamento por \"Fechar sensibilidades\" e Escape com retorno de foco ao botão, foco contido (espere o foco com expect.poll, nunca leitura síncrona de document.activeElement logo depois de uma tecla), teclas da jornada bloqueadas com o diálogo aberto e fechamento na troca de passo pelo histórico; seção \"Evidências deste passo\" com só o D18 e o visor abrindo o texto canônico; sem rolagem do documento; axe sem violação séria ou crítica na etapa e com o diálogo aberto; alvos de 44 px; a fala, o destaque e os rótulos da etapa 7 ausentes do corpo, dos atributos aria-label/alt/title e da região viva em E00 e E14. Valores esperados: derive os números das colunas de resultado de dados/canonico/dados/sensibilidades.csv e economia_tres_anos.csv (e do roteiro §11 e §18.2) com o formato do contrato (Intl.NumberFormat pt-BR, USD, compact, maximumFractionDigits 1; signDisplay exceptZero nas diferenças), e escreva os textos fixos do contrato como constantes; não importe nada de src/. Mantenha a suíte enxuta: o e2e inteiro do portão hoje leva cerca de 2,5 min nos três projetos e o limite por teste é 90 s; agrupe verificações num mesmo teste quando partilham a navegação, sem esperas fixas. (2) Em e2e/jornada.spec.ts, atualize só o que a etapa nova muda: oito etapas no progresso, E14 avançando para a etapa 7, a etapa 8 (Conclusão) voltando para a 7 com ArrowLeft, a tabela de poses e de falas com a etapa 7, o percurso completo passando por ela e o teste de vazamento incluindo a fala dela entre os passos; não afrouxe nem remova nenhuma outra asserção. (3) Em e2e/evidencias.spec.ts, ajuste só o que muda: a etapa 7 tem a lista com o D18 e a etapa 8 (Conclusão) não tem lista; preserve a correção de foco do T-023 (expect.poll no passo 2 do teste da linha 876). Reaproveite os ajudantes já existentes em cada arquivo; em economia.spec.ts, copie o que precisar, sem importar de outro spec. TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries nem esperas fixas.",
   "criterios": [
     {
       "id": "C1",
       "comando": "npm run portao",
-      "esperado": "vermelho documentado: o portão falha só no passo e2e, nos testes da etapa 7 (novos e ajustados); fica verde junto com a interface T-022"
+      "esperado": "código 0 junto com a interface T-022 (candidato 08ed51b); o teste do diálogo de sensibilidades passa nos três projetos"
     },
     {
       "id": "C2",
@@ -59,7 +58,7 @@
     },
     {
       "id": "C5",
-      "esperado": "somente e2e/economia.spec.ts, e2e/jornada.spec.ts e e2e/evidencias.spec.ts alterados"
+      "esperado": "neste ciclo, somente e2e/economia.spec.ts alterado"
     }
   ],
   "aprovacaoPlano": {
