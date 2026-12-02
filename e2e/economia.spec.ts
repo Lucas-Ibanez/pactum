@@ -89,6 +89,7 @@ const NOME_SECAO_HIPOTESE = 'Hipótese do caso';
 const NOME_LISTA_PREMISSAS = 'Premissas do cenário';
 const NOME_SECAO_EVIDENCIAS = 'Evidências deste passo';
 const NOME_REGIAO_CONTA = 'Conta do cenário';
+const NOME_REGIAO_TABELA_SENSIBILIDADES = 'Tabela de sensibilidades';
 
 const TEXTO_HIPOTESE =
   'Custos ilustrativos de escopo equivalente, em USD constantes de 2026. Sem cotação, estudo de tempos nem ganho medido.';
@@ -369,8 +370,14 @@ async function lerTextoVisivelNormalizado(alvo: Locator): Promise<string> {
   return normalizarEspacos(await alvo.innerText());
 }
 
-async function esperarH1(page: Page, titulo: string): Promise<void> {
-  const h1 = page.getByRole('heading', { level: 1 });
+async function esperarH1(
+  page: Page,
+  titulo: string,
+  opcoes?: { readonly incluirOcultos?: boolean },
+): Promise<void> {
+  const h1 = opcoes?.incluirOcultos
+    ? page.getByRole('heading', { level: 1, includeHidden: true })
+    : page.getByRole('heading', { level: 1 });
   await expect(h1).toHaveCount(1);
   await expect(h1).toHaveText(titulo);
 }
@@ -474,6 +481,118 @@ async function conferirSemRolagemDoDocumento(page: Page, contexto: string): Prom
   ).toBeLessThanOrEqual(medidas.innerWidth);
   expect(medidas.scrollY, `${contexto}: documento não pode rolar verticalmente`).toBe(0);
   expect(medidas.scrollX, `${contexto}: documento não pode rolar horizontalmente`).toBe(0);
+}
+
+async function conferirRolagemInternaEmRegiaoRotulada(
+  page: Page,
+  escopo: Page | Locator,
+  elementoInterno: Locator,
+  nomeRegiao: string,
+  contexto: string,
+  pararNoElemento?: Locator,
+): Promise<void> {
+  const handleInterno = await elementoInterno.elementHandle();
+  if (!handleInterno) {
+    throw new Error(`${contexto}: elemento interno ausente ao verificar rolagem`);
+  }
+  const handleLimite = pararNoElemento ? await pararNoElemento.elementHandle() : null;
+
+  try {
+    const handleRolavel = await handleInterno.evaluateHandle(
+      (interno, { limite }): { readonly el: HTMLElement | null } => {
+        let atual: HTMLElement | null = interno.parentElement;
+        while (atual && atual !== document.body && atual !== document.documentElement) {
+          const estilo = getComputedStyle(atual);
+          const rolaVertical =
+            (estilo.overflowY === 'auto' ||
+              estilo.overflowY === 'scroll' ||
+              estilo.overflowY === 'overlay') &&
+            atual.scrollHeight > atual.clientHeight + 1;
+          const rolaHorizontal =
+            (estilo.overflowX === 'auto' ||
+              estilo.overflowX === 'scroll' ||
+              estilo.overflowX === 'overlay') &&
+            atual.scrollWidth > atual.clientWidth + 1;
+          if (rolaVertical || rolaHorizontal) {
+            return { el: atual };
+          }
+          if (limite && atual === limite) {
+            break;
+          }
+          atual = atual.parentElement;
+        }
+        return { el: null };
+      },
+      { limite: handleLimite },
+    );
+
+    try {
+      const temRolagemInterna = await handleRolavel.evaluate((estado) => estado.el !== null);
+      if (!temRolagemInterna) {
+        return;
+      }
+
+      const regioes = escopo.getByRole('region', { name: nomeRegiao, exact: true });
+      const totalRegioes = await regioes.count();
+      expect(
+        totalRegioes,
+        `${contexto}: com rolagem interna, deve existir a região rotulada "${nomeRegiao}"`,
+      ).toBeGreaterThanOrEqual(1);
+
+      let correspondeARegiao = false;
+      for (let i = 0; i < totalRegioes; i += 1) {
+        const handleRegiao = await regioes.nth(i).elementHandle();
+        if (handleRegiao) {
+          try {
+            const mesmoNo = await handleRolavel.evaluate(
+              (estado, regiao) => estado.el === regiao,
+              handleRegiao,
+            );
+            if (mesmoNo) {
+              correspondeARegiao = true;
+              break;
+            }
+          } finally {
+            await handleRegiao.dispose();
+          }
+        }
+      }
+
+      expect(
+        correspondeARegiao,
+        `${contexto}: o contêiner que rola internamente deve ser a região rotulada "${nomeRegiao}"`,
+      ).toBe(true);
+
+      await handleRolavel.evaluate((estado) => {
+        const el = estado.el;
+        if (!el) {
+          return;
+        }
+        if (el.scrollHeight > el.clientHeight + 1) {
+          el.scrollTop = el.scrollHeight;
+        }
+        if (el.scrollWidth > el.clientWidth + 1) {
+          el.scrollLeft = el.scrollWidth;
+        }
+      });
+      await conferirSemRolagemDoDocumento(page, `${contexto} após rolar "${nomeRegiao}"`);
+      await handleRolavel.evaluate((estado) => {
+        const el = estado.el;
+        if (!el) {
+          return;
+        }
+        el.scrollTop = 0;
+        el.scrollLeft = 0;
+      });
+    } finally {
+      await handleRolavel.dispose();
+    }
+  } finally {
+    await handleInterno.dispose();
+    if (handleLimite) {
+      await handleLimite.dispose();
+    }
+  }
 }
 
 async function obterRetanguloViewport(alvo: Locator, descricao: string): Promise<RetanguloViewport> {
@@ -884,6 +1003,10 @@ test('etapa 7 (A conta): chegada por Avançar história em E14 e por URL direta,
   const textosStatusIniciais = await regioesPolite.evaluateAll((els) =>
     els.map((el) => el.textContent ?? ''),
   );
+  expect(
+    textosStatusIniciais.length,
+    'deve existir ao menos uma região viva polite montada em ?v=2.0&tela=conta',
+  ).toBeGreaterThanOrEqual(1);
   for (const texto of textosStatusIniciais) {
     expect(normalizarEspacos(texto), 'região viva deve iniciar silenciosa em ?v=2.0&tela=conta').toBe(
       '',
@@ -955,13 +1078,13 @@ test('diálogo Sensibilidades do cenário: texto, tabela Dez cenários na ordem 
 
   for (const [idx, linhaCsv] of linhasSensibilidades.entries()) {
     const tr = linhasTabela.nth(idx);
-    const thLinha = tr.locator('th[scope="row"]');
+    const cabecalhoLinha = tr.getByRole('rowheader');
     await expect(
-      thLinha,
-      `cenário "${linhaCsv.scenario}" deve usar th[scope="row"]`,
+      cabecalhoLinha,
+      `cenário "${linhaCsv.scenario}" deve usar cabeçalho de linha (rowheader)`,
     ).toHaveCount(1);
     expect(
-      await lerTextoVisivelNormalizado(thLinha),
+      await lerTextoVisivelNormalizado(cabecalhoLinha),
       `rótulo do cenário #${idx + 1} (${linhaCsv.scenario})`,
     ).toBe(obterRotuloSensibilidade(linhaCsv.scenario));
 
@@ -1016,7 +1139,7 @@ test('diálogo Sensibilidades do cenário: texto, tabela Dez cenários na ordem 
       new URL(page.url()).search,
       `tecla ${tecla} não pode navegar enquanto o diálogo de sensibilidades está aberto`,
     ).toBe('?v=2.0&tela=conta');
-    await esperarH1(page, TITULO_CONTA);
+    await esperarH1(page, TITULO_CONTA, { incluirOcultos: true });
   }
 
   // Fechamento por "Fechar sensibilidades" devolve foco ao botão "Ver sensibilidades"
@@ -1052,13 +1175,13 @@ test('diálogo Sensibilidades do cenário: texto, tabela Dez cenários na ordem 
   await expect(dialogo).toBeVisible();
 
   await page.goBack();
-  await esperarH1(page, TITULO_CONTINUIDADE);
-  await esperarPosicaoEvento(page, 16);
-  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E14');
   await expect(
     page.getByRole('dialog'),
     'diálogo de sensibilidades deve fechar ao voltar para E14 pelo histórico',
   ).toBeHidden();
+  await esperarH1(page, TITULO_CONTINUIDADE);
+  await esperarPosicaoEvento(page, 16);
+  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E14');
 
   await page.goForward();
   await esperarH1(page, TITULO_CONTA);
@@ -1180,25 +1303,21 @@ test('sem rolagem do documento, axe sem violação séria/crítica na etapa 7 e 
   await esperarH1(page, TITULO_CONTA);
   await conferirSemRolagemDoDocumento(page, `etapa 7 em ${rotuloViewport}`);
 
-  // Se houver região rolável "Conta do cenário", rolar até o fim mantém o documento sem rolagem
-  const regioesConta = page.getByRole('region', { name: NOME_REGIAO_CONTA });
-  const totalRegioesConta = await regioesConta.count();
-  for (let i = 0; i < totalRegioesConta; i += 1) {
-    const candidata = regioesConta.nth(i);
-    const temOverflow = await candidata.evaluate((el) => el.scrollHeight > el.clientHeight + 1);
-    if (temOverflow) {
-      await candidata.evaluate((el) => {
-        el.scrollTop = el.scrollHeight;
-      });
-      await conferirSemRolagemDoDocumento(
-        page,
-        `etapa 7 após rolar "${NOME_REGIAO_CONTA}" em ${rotuloViewport}`,
-      );
-      await candidata.evaluate((el) => {
-        el.scrollTop = 0;
-      });
-    }
-  }
+  // Se a coluna da direita tiver rolagem interna, o contêiner que rola deve ser a região rotulada "Conta do cenário"
+  await conferirRolagemInternaEmRegiaoRotulada(
+    page,
+    page,
+    page.getByRole('region', { name: NOME_SECAO_HIPOTESE }),
+    NOME_REGIAO_CONTA,
+    `etapa 7 (hipótese) em ${rotuloViewport}`,
+  );
+  await conferirRolagemInternaEmRegiaoRotulada(
+    page,
+    page,
+    page.getByRole('list', { name: NOME_LISTA_PREMISSAS }),
+    NOME_REGIAO_CONTA,
+    `etapa 7 (premissas) em ${rotuloViewport}`,
+  );
 
   const axeEtapa = await new AxeBuilder({ page }).analyze();
   expect(
@@ -1239,6 +1358,18 @@ test('sem rolagem do documento, axe sem violação séria/crítica na etapa 7 e 
   });
   await expect(dialogo).toBeVisible();
   await conferirSemRolagemDoDocumento(page, `diálogo de sensibilidades em ${rotuloViewport}`);
+
+  // Se a tabela de sensibilidades tiver rolagem interna, o contêiner que rola deve ser a região rotulada "Tabela de sensibilidades"
+  const tabelaSensibilidades = dialogo.getByRole('table', { name: CAPTION_DEZ_CENARIOS });
+  await expect(tabelaSensibilidades).toBeVisible();
+  await conferirRolagemInternaEmRegiaoRotulada(
+    page,
+    dialogo,
+    tabelaSensibilidades,
+    NOME_REGIAO_TABELA_SENSIBILIDADES,
+    `diálogo de sensibilidades em ${rotuloViewport}`,
+    dialogo,
+  );
 
   const axeDialogo = await new AxeBuilder({ page }).analyze();
   expect(
