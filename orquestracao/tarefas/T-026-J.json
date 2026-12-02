@@ -1,0 +1,51 @@
+{
+  "id": "T-026-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R2",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "testes/economia.oraculo.test.ts",
+    "orquestracao/tarefas/T-026.json",
+    "orquestracao/tarefas/ACABAMENTO-01.md",
+    "orquestracao/tarefas/API-ECONOMIA.md"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0"
+    },
+    {
+      "id": "C2",
+      "esperado": "as duas conferências do percentual com toBeCloseTo(…, 12) e nada mais alterado"
+    },
+    {
+      "id": "C3",
+      "esperado": "somente testes/economia.oraculo.test.ts alterado"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo o ACABAMENTO-01, pode rodar T-026 e T-027'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-026/diff-completo.patch",
+    "orquestracao/execucoes/T-026/portao.md",
+    "orquestracao/execucoes/T-026-8d67d826-f9c6-4c87-a989-3c7ff6c59205/resposta.md",
+    "orquestracao/execucoes/T-026-R-11ffe685-9779-4286-a86a-00d6175af8e2/resposta.md"
+  ],
+  "instrucoes": "Julgue de forma independente a tarefa T-026 (regra A5 do ACABAMENTO-01), com a revisão T-026-R (APROVADO, sem achados) como anexo; não aceite o parecer sem verificação, e confira também se ele procede. Candidato: commit 800a0b2 da branch tarefa/T-026, que parte da main 5b945d2; o diff completo está no anexo diff-completo.patch. Portão no anexo portao.md (BOOT-completo-e9442d41 com código 0, Vitest 79/79, e2e 90/90). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Confira: (1) só as duas conferências de percentualEquivalente (linhas 345 e 427 de testes/economia.oraculo.test.ts) mudaram de toBe para toBeCloseTo(BASE_ESPERADA.percentualEquivalente, 12); (2) a precisão 12 continua capaz de acusar um percentual errado (por exemplo 0,25 ou 0,2401) e não é um afrouxamento além do arredondamento de ponto flutuante; (3) nenhum outro valor, constante, tolerância ou teste do arquivo mudou, e BASE_ESPERADA.percentualEquivalente continua 0,24; (4) não sobrou outra conferência exata de percentualEquivalente no arquivo. Avalie C1 a C3 do T-026. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "800a0b2 (tarefa/T-026)",
+    "revisao": "T-026-R-11ffe685 (APROVADO)",
+    "integracao": "Lucas, junto com o pacote ACABAMENTO-01"
+  }
+}

@@ -342,7 +342,7 @@ describe('Oráculo da economia — cenário base (roteiro §11, §18.2 e stack �
     expect(base.diferencaEquivalenteAnualCentavos).toBe(
       BASE_ESPERADA.diferencaEquivalenteAnualCentavos,
     );
-    expect(base.percentualEquivalente).toBe(BASE_ESPERADA.percentualEquivalente);
+    expect(base.percentualEquivalente).toBeCloseTo(BASE_ESPERADA.percentualEquivalente, 12);
     expect(base.economiaRecorrenteAnualCentavos).toBe(
       BASE_ESPERADA.economiaRecorrenteAnualCentavos,
     );
@@ -424,7 +424,7 @@ describe('Oráculo da economia — calcularEconomia com parâmetros explícitos 
     expect(resultado.diferencaEquivalenteAnualCentavos).toBe(
       BASE_ESPERADA.diferencaEquivalenteAnualCentavos,
     );
-    expect(resultado.percentualEquivalente).toBe(BASE_ESPERADA.percentualEquivalente);
+    expect(resultado.percentualEquivalente).toBeCloseTo(BASE_ESPERADA.percentualEquivalente, 12);
     expect(resultado.economiaRecorrenteAnualCentavos).toBe(
       BASE_ESPERADA.economiaRecorrenteAnualCentavos,
     );
