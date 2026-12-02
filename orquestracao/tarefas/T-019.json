@@ -1,0 +1,62 @@
+{
+  "id": "T-019",
+  "papel": "oraculo",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "testes/economia.oraculo.test.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "orquestracao/tarefas/T-020.md",
+    "src/dominio/tipos.ts",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "testes/economia.oraculo.test.ts"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Você é o oráculo independente da economia. Escreva testes Vitest em testes/economia.oraculo.test.ts contra a interface de orquestracao/tarefas/API-ECONOMIA.md (leia a Parte A inteira: calcularEconomia, economiaDoCaso, tipos, regras e arredondamento). O módulo src/dominio/economia.ts ainda não existe: os testes devem falhar agora (vermelho) só por isso, e passar quando o motor cumprir a API. Os valores esperados vêm só de docs/roteiro-v2.md §11 e §18.2 (reproduzidos na seção Valores de referência da API); não reimplemente as fórmulas do motor nos testes, escreva os números esperados como constantes citando a linha do roteiro. Cubra, com nomes que citam a fonte (roteiro §11, §18.2 e stack §13.1 item 11): (1) economiaDoCaso().base: anos 1 a 3 com Pactum 23.000.000, 17.000.000 e 17.000.000 centavos, alternativa 25.000.000 por ano, diferenças 2.000.000, 8.000.000 e 8.000.000, totais 57.000.000 contra 75.000.000 e diferença total 18.000.000, equivalente anual com Pactum 19.000.000, diferença equivalente 6.000.000, percentual 0.24 e economia recorrente 8.000.000; (2) economiaDoCaso().sensibilidades: exatamente os dez ids na ordem base, alternativa190, alternativa130, retidos80, implantacao120, dois_anos, desconto10, extra30, preco150_retidos70, conjunto_desfavoravel, com o equivalente anual com Pactum, a alternativa anual e a diferença equivalente de cada linha de §18.2 em centavos, comparação exata, salvo desconto10, que aceita ±5 centavos em torno de 19.412.690 (e o espelho de 5.587.310 na diferença); conjunto_desfavoravel e alternativa130 com diferença negativa (−2.000.000 e −6.000.000) e alternativa190 com zero; (3) calcularEconomia com parâmetros escritos no teste (por exemplo a base) devolve anos de 1 a anos, totais iguais à soma dos anos, todos os valores em centavos inteiros e sem NaN; com anos = 2, devolve dois anos; extraordinários somam ao custo recorrente com Pactum; (4) determinismo e pureza: duas chamadas iguais dão resultados iguais, também com relógio falso (vi.useFakeTimers e vi.setSystemTime); (5) independência da conta de quem paga: nenhum resultado depende de dados de estados_esperados nem do replay. Importe por import { calcularEconomia, economiaDoCaso } from '../src/dominio/economia'. Um único arquivo, TypeScript estrito, sem any implícito, sem dependências novas.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: no candidato só com este arquivo, o portão falha apenas em typecheck/test por ausência de src/dominio/economia.ts; fica verde junto com o motor T-020"
+    },
+    {
+      "id": "C2",
+      "esperado": "base do §11 (anos, totais, equivalente, percentual e economia recorrente) verificada em centavos"
+    },
+    {
+      "id": "C3",
+      "esperado": "as dez sensibilidades do §18.2 verificadas na ordem, com a tolerância só no cenário com desconto"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: números do roteiro como constantes, sem reimplementar as fórmulas; só a interface pública"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente testes/economia.oraculo.test.ts alterado"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo a Parte A.' (API-ECONOMIA v1, Parte A; T-019 e T-020, R3 conjunto)."
+  },
+  "cadeia": {
+    "vermelho": "orquestrador registra a falha esperada na branch tarefa/T-019",
+    "revisao": "revisor-claude, contrato T-019-R",
+    "julgamento": "juiz-gemini junto com o motor T-020",
+    "aprovacaoR3": "Lucas, em conjunto com o T-020",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-ECONOMIA v1 (Parte A)"
+}

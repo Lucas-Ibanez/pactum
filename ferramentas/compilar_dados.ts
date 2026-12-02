@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { z } from 'zod';
 import type { Pacote, Evento, ParametrosCenario } from '../src/dominio/tipos.ts';
+import type { ParametrosEconomia } from '../src/dominio/economia.ts';
 import { raiz, seguro, json, sha256, serializar, gravar, entrada } from './lib/arquivos.mjs';
 import { sincronizar } from './insumos.mjs';
 
@@ -13,6 +14,7 @@ const instante = z.iso.datetime({ offset: true }).refine(v => {
 }, 'Offset incompatível com America/New_York');
 const inteiro = z.number().int().safe();
 const positivo = inteiro.nonnegative();
+const inteiroPositivo = inteiro.positive();
 const monetario = z.number().finite().refine(v=>{try{centavos(v);return true;}catch{return false;}},'USD fora da precisão inteira de centavos');
 const obrigacoesSchema = z.object({
   synthetic:z.literal(true),base:texto,timezone:z.literal('America/New_York'),moeda:texto,
@@ -34,6 +36,12 @@ const eventoSchema = z.object({event_id:texto,recorded_at:instante,actor:texto,a
 const documentoSchema = z.object({document_id:texto,title:texto,issuer:texto,available_at:instante,path:texto,sha256:z.string().regex(/^[a-f0-9]{64}$/),synthetic:z.literal(true)}).strict();
 const leituraSchema = z.object({record_id:texto,date_local:z.string().regex(/^2035-11-(0[1-9]|[12]\d|30)$/),meter_id:z.literal('UM-01'),volume_m3:z.string().regex(/^\d+$/).transform(Number).pipe(positivo),unit:z.literal('m3'),source_id:z.literal('SAVH-DEMO'),evidence_id:texto,available_at:instante,synthetic:z.literal('True')}).strict();
 const usdCSV = z.string().regex(/^-?\d+(?:\.\d{1,2})?$/).transform(v=>centavos(v));
+const usdInteiroCSV = z.string().regex(/^\d+$/).transform(v=>centavos(v)).pipe(positivo);
+const usdInteiroPositivoCSV = z.string().regex(/^\d+$/).transform(v=>centavos(v)).pipe(inteiroPositivo);
+const anoPositivoCSV = z.string().regex(/^\d+$/).transform(Number).pipe(inteiroPositivo);
+const taxaDescontoCSV = z.string().regex(/^\d+(?:\.\d+)?$/).transform(Number).pipe(z.number().finite().min(0).max(1));
+const sensibilidadeSchema = z.object({scenario:texto,setup_usd:usdInteiroCSV,annual_fee_usd:usdInteiroCSV,retained_usd:usdInteiroCSV,alternative_annual_usd:usdInteiroPositivoCSV,years:anoPositivoCSV,discount_rate:taxaDescontoCSV,extra_annual_usd:usdInteiroCSV,synthetic:z.literal('True')});
+const economiaTresAnosSchema = z.object({year:anoPositivoCSV,alternative_usd:usdInteiroPositivoCSV,pacto_recurring_usd:usdInteiroCSV,retained_usd:usdInteiroCSV,setup_usd:usdInteiroCSV,money_basis:z.literal('constant_2026'),synthetic:z.literal('True')});
 const lancamentoSchema = z.object({registro_id:texto,event_id:texto,recorded_at:instante,actor:texto,tipo:texto,valor_referencia_usd:usdCSV,transaction_id:z.string(),request_id:z.string(),evidence_id:texto,delta_recebido_confirmado_usd:usdCSV,delta_saldo_garantia_usd:usdCSV,delta_pedido_em_curso_usd:usdCSV,delta_em_conciliacao_usd:usdCSV,synthetic:z.literal('True')}).strict();
 const blocoSchema = z.object({expected_days:positivo,observed_days:positivo,observed_m3:positivo,budget_m3:positivo,interval_low_m3:z.number().nonnegative(),interval_high_m3:z.number().nonnegative(),evidence:z.enum(['partial','complete_for_synthetic_test']),status:z.enum(['within_rule','above_rule','insufficient_evidence','inconclusive'])}).strict();
 const estadoSchema = z.object({
@@ -226,8 +234,39 @@ export function compilar(base=raiz, verificar=false) {
       .sort(compararTexto);
     exigir(sobrando.length===0,`Arquivo(s) sobrando em src/gerado/documentos/: ${sobrando.join(', ')}`);
   }
+  const sensibilidades=z.array(sensibilidadeSchema).min(1).parse(csv(ler('dados/sensibilidades.csv')));
+  const economiaTresAnos=z.array(economiaTresAnosSchema).min(1).parse(csv(ler('dados/economia_tres_anos.csv')));
+  unicos(sensibilidades.map(s=>s.scenario),'Sensibilidades');
+  const cenarioBase=sensibilidades.find(s=>s.scenario==='base');
+  exigir(cenarioBase,'Cenário base ausente em sensibilidades.csv');
+  exigir(cenarioBase.extra_annual_usd===0,'Cenário base possui extraordinários incompatíveis com economia_tres_anos.csv');
+  exigir(cenarioBase.discount_rate===0,'Cenário base possui taxa de desconto incompatível com economia_tres_anos.csv');
+  exigir(economiaTresAnos.length===cenarioBase.years,'Número de anos de economia_tres_anos.csv diverge do cenário base');
+  for(const [i,linha] of economiaTresAnos.entries()) {
+    const anoEsperado=i+1;
+    exigir(linha.year===anoEsperado,`Ano inesperado em economia_tres_anos.csv: esperado ${anoEsperado}, obtido ${linha.year}`);
+    exigir(linha.alternative_usd===cenarioBase.alternative_annual_usd,`Alternativa anual do ano ${anoEsperado} diverge do cenário base`);
+    exigir(linha.pacto_recurring_usd===cenarioBase.annual_fee_usd,`Assinatura recorrente do ano ${anoEsperado} diverge do cenário base`);
+    exigir(linha.retained_usd===cenarioBase.retained_usd,`Custos retidos do ano ${anoEsperado} divergem do cenário base`);
+    const implantacaoEsperada=anoEsperado===1?cenarioBase.setup_usd:0;
+    exigir(linha.setup_usd===implantacaoEsperada,`Implantação do ano ${anoEsperado} diverge do cenário base`);
+  }
+  const cenariosEconomia: readonly { readonly id: string; readonly parametros: ParametrosEconomia }[] = sensibilidades.map(s=>({
+    id:s.scenario,
+    parametros:{
+      implantacaoCentavos:s.setup_usd,
+      assinaturaAnualCentavos:s.annual_fee_usd,
+      retidosAnualCentavos:s.retained_usd,
+      alternativaAnualCentavos:s.alternative_annual_usd,
+      anos:s.years,
+      taxaDesconto:s.discount_rate,
+      extraordinariosAnualCentavos:s.extra_annual_usd,
+    },
+  }));
+  const saidaEconomia=`// Gerado por ferramentas/compilar_dados.ts. Não editar.\nexport interface CenarioEconomiaGerado {\n  readonly id: string;\n  readonly parametros: {\n    readonly implantacaoCentavos: number;\n    readonly assinaturaAnualCentavos: number;\n    readonly retidosAnualCentavos: number;\n    readonly alternativaAnualCentavos: number;\n    readonly anos: number;\n    readonly taxaDesconto: number;\n    readonly extraordinariosAnualCentavos: number;\n  };\n}\nexport const cenariosEconomia: readonly CenarioEconomiaGerado[] = ${JSON.stringify(cenariosEconomia,null,2)};\n`;
+  gravar(seguro(base,'src/gerado/economia.ts'),saidaEconomia,{verificar});
   const manifesto={schema:1,cenario:cenario.agreement_id,versao:cenario.version,hashConteudo,entradas,versoesFerramentas:json(seguro(base,'package.json')).devDependencies,capitulos:{origem:'cenario.json scenes S1–S5; roteiro §4; design/branding/DESIGN.md §5',ordem:'índice zero do array canônico'},oraculo:{origem:'estados_esperados.json',uso:'verificação de pacote; ausente da saída de runtime'},selecoes:{leituras:'leituras_completas.csv; disponibilidade por registro; parciais/tardia são exportações redundantes e não são somadas'}};
   gravar(seguro(base,'src/gerado/manifesto-build.json'),serializar(manifesto),{verificar});
-  return {pacote,hashConteudo,manifesto,parametros};
+  return {pacote,hashConteudo,manifesto,parametros,cenariosEconomia};
 }
 if(entrada(import.meta.url)){const r=compilar(raiz,process.argv.includes('--verificar'));console.log(`Pacote ${r.pacote.id} validado: 16 eventos, 16 referências de estado, 23 documentos; hash ${r.hashConteudo}`);}

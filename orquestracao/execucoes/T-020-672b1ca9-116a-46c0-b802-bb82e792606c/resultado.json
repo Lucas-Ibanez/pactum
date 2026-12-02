@@ -1,0 +1,180 @@
+{
+  "runId": "T-020-672b1ca9-116a-46c0-b802-bb82e792606c",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-020",
+  "papel": "dominio",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 128532,
+    "output_tokens": 37540,
+    "thinking_tokens": 26356,
+    "cache_read_tokens": 1051525,
+    "total_tokens": 166072
+  },
+  "turnos": 4,
+  "duracaoMs": 331266,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 30,
+  "ferramentasNegadas": [],
+  "invocacoes": 15,
+  "diff": [
+    {
+      "path": "ferramentas/compilar_dados.ts",
+      "tipo": "alterado",
+      "antes": "f94927d9078ec715cb02cd4bd8326a62cbf0de3130d380aedfc46c7c4eccada7",
+      "depois": "be3731e14339bba434c87e09703fbf802d9216d67ce591531cbcff5faa828dd9"
+    },
+    {
+      "path": "src/dominio/economia.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "c8f82847dc93fee788a6f7bc40043c6b79f4873a557aab290109b792bdb25721"
+    }
+  ],
+  "escritaAntes": {
+    "src/dominio/economia.ts": null,
+    "ferramentas/compilar_dados.ts": {
+      "tipo": "arquivo",
+      "bytes": 23012,
+      "sha256": "f94927d9078ec715cb02cd4bd8326a62cbf0de3130d380aedfc46c7c4eccada7"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-020-672b1ca9-116a-46c0-b802-bb82e792606c/candidato.patch",
+    "sha256": "95b2ae36ec7fabff3e67c4a179fba2663eea8beba9a2ecb22e9a2744e77ccaa0"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Implementada a Parte A de orquestracao/tarefas/API-ECONOMIA.md: (1) ferramentas/compilar_dados.ts agora lê dados/canonico/dados/sensibilidades.csv e dados/canonico/dados/economia_tres_anos.csv via csv() e ler() (registrando ambas as entradas no manifesto), valida apenas as colunas de entrada com Zod (USD inteiros convertidos com centavos(), anos inteiros positivos, taxa entre 0 e 1, synthetic === 'True', falhando em parâmetro ausente e sem ler nem exportar colunas de resultado), verifica a consistência de entrada entre economia_tres_anos.csv e o cenário base e grava src/gerado/economia.ts via gravar(..., { verificar }) sem alterar as demais saídas geradas; (2) src/dominio/economia.ts implementa os tipos da API, calcularEconomia e economiaDoCaso como domínio puro em centavos inteiros, importando cenariosEconomia de ../gerado/economia.",
+    "arquivos": [
+      "ferramentas/compilar_dados.ts",
+      "src/dominio/economia.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": false,
+        "evidencia": "Sem terminal neste papel; cabe ao orquestrador executar ferramentas/compilar_dados.ts para gerar src/gerado/economia.ts (e atualizar as entradas em src/gerado/manifesto-build.json) e validar com npm run portao contra o oráculo T-019."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/dominio/economia.ts:3-29 (interfaces ParametrosEconomia, AnoEconomia, ResultadoEconomia), 92-176 (calcularEconomia com cálculo por ano, totais simples, equivalente anual sem desconto via BigInt e com desconto por somatório de (1+taxa)^(-t), arredondamento meio centavo para cima só no equivalente/diferença equivalente, economia recorrente anual e percentual como número) e 181-199 (economiaDoCaso retornando base e todas as sensibilidades na ordem de cenariosEconomia). Orientado pela skill regras-do-dominio."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "ferramentas/compilar_dados.ts:39-44 (schemas Zod sensibilidadeSchema e economiaTresAnosSchema somente com colunas de entrada, usando centavos() e rejeitando ausência/invalidez sem ler colunas de resultado) e 237-267 (leitura via csv(ler(...)), conferência de consistência entre economia_tres_anos.csv e o cenário base e gravação de src/gerado/economia.ts com gravar(..., { verificar }))."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/dominio/economia.ts:1-199 (módulo puro em TypeScript estrito, sem React, relógio, rede, I/O ou any; todos os valores monetários em centavos inteiros seguros e validação rígida que rejeita ausência sem completar com zero). Orientado pelas skills regras-do-dominio e vazamento-temporal (sem uso de relógio real e sem alterar o filtro temporal existente)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Apenas ferramentas/compilar_dados.ts e src/dominio/economia.ts foram criados/alterados neste workspace; nenhum arquivo em src/gerado/ ou fora da lista de escrita foi modificado."
+      }
+    ],
+    "riscos": [
+      "Como não há terminal disponível neste papel, a execução de ferramentas/compilar_dados.ts, a geração de src/gerado/economia.ts (bem como a inclusão das duas novas entradas em src/gerado/manifesto-build.json pelo uso de ler()) e a execução de tsc/oxlint/vitest via npm run portao ainda dependem do orquestrador.",
+      "Em src/gerado/economia.ts, cenariosEconomia foi tipado com interface local CenarioEconomiaGerado estruturalmente idêntica a ParametrosEconomia para evitar dependência circular de módulos entre src/dominio/economia.ts e src/gerado/economia.ts; a aderência estrutural a ParametrosEconomia é verificada no próprio compilador (ferramentas/compilar_dados.ts:4,254) e na chamada calcularEconomia(cenario.parametros) (src/dominio/economia.ts:187).",
+      "Skills aplicadas: regras-do-dominio (centavos inteiros, fonte única em dados/canonico/, ausência não é zero, sem alterar oráculo) e vazamento-temporal (sem relógio real nem alterações no filtro temporal do domínio)."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-020",
+  "risco": "R3",
+  "candidatoBase": "b32a9117e2a85e830a34e85c6a2730fb4e78ad49b89f9451de80e1a132aeb19a",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

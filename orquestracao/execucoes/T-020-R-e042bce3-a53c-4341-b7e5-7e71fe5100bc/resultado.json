@@ -1,0 +1,152 @@
+{
+  "runId": "T-020-R-e042bce3-a53c-4341-b7e5-7e71fe5100bc",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-020-R",
+  "papel": "revisor-claude",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 121178,
+    "output_tokens": 32472,
+    "thinking_tokens": 20767,
+    "cache_read_tokens": 508637,
+    "total_tokens": 153650
+  },
+  "turnos": 4,
+  "duracaoMs": 269772,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 23,
+  "ferramentasNegadas": [],
+  "invocacoes": 9,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Revisão independente do candidato T-020 (commit 1f19ff9 na branch tarefa/T-020, partindo de tarefa/T-019 em 319b71c; execução do autor T-020-672b1ca9-116a-46c0-b802-bb82e792606c; portão BOOT-completo-2b9568f9-553c-4460-8e1e-0d1291e850b5). Modelo pedido/observado: Gemini 4 Neon (gemini-4-neon-high, esforço high no contrato T-020.json:6-7; esforço do autor não comprovado independentemente nos anexos; ARQ-05 predefinição de cotas 1: revisão conferida diretamente contra API-ECONOMIA.md e CSVs canônicos). Todos os critérios C1–C5 foram atendidos sem achado bloqueante nem importante: o compilador valida apenas colunas de entrada, confere consistência entre economia_tres_anos.csv e o cenário base e gera src/gerado/economia.ts com --verificar; o motor src/dominio/economia.ts implementa a Parte A da API com domínio puro em centavos inteiros e recálculos manuais conferidos (base, desconto10 = 19.412.689 dentro de 19.412.690 ±5 e conjunto_desfavoravel = −2.000.000). Resta apenas um achado menor sobre precisão de Math.floor(x + 0.5) acima de 2^52 centavos com desconto. Skills que orientaram a revisão: veredito e regras-do-dominio (marca-pactum e web-design-guidelines lidas e sem superfície de UI neste contrato).",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/T-020/portao.md:3,7-9 registra npm run portao em BOOT-completo-2b9568f9-553c-4460-8e1e-0d1291e850b5 com código 0 (14 passos verdes: integridade, skills, agentes, tokens, dados, typecheck, lint, test, varredura, vite, orcamento, marca, e2e, guardas), compilar_dados.ts --verificar verde, Vitest 79/79 com testes/economia.oraculo.test.ts do T-019 presente e inalterado (confirmado ausente de diff-completo.patch) e e2e 78/78 em 2,4 min. Rodadas anteriores (portao.md:13-15) falharam por fragilidade intermitente do teste de foco do T-017 em e2e/evidencias.spec.ts:925-931 e timeouts sob carga, sem relação com T-020. Orientado pela skill veredito."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "src/dominio/economia.ts:3-29 define ParametrosEconomia, AnoEconomia e ResultadoEconomia exatamente conforme orquestracao/tarefas/API-ECONOMIA.md:25-49; calcularEconomia (src/dominio/economia.ts:92-176) implementa custo por ano com implantação só no ano 1 (L104-120), totais simples sem desconto (L122-135), equivalente anual sem desconto via divisão inteira exata com BigInt meio-para-cima (L70-75,138-142), equivalente anual com desconto via Σ(1+taxa)^(-t) e arredondamento meio-para-cima (L81-86,143-152), diferença equivalente preservando espelho (L154-157), economia recorrente anual (L158-161) e percentual equivalente como número (L162-164); economiaDoCaso (L181-199) devolve base e os dez cenários na ordem de cenariosEconomia. Recálculo manual a partir de dados/canonico/dados/sensibilidades.csv conferido: base (L2: anos 23M/17M/17M vs 25M, totais 57M vs 75M, diff 18M, equiv 19M, diff equiv 6M, recorrente 8M, 0.24), desconto10 (L8: fator 3310/1331 ≈ 2,48685199, 17M + 798.600.000/331 = 19.412.688,8218 → 19.412.689 dentro de 19.412.690 ±5, diff equiv 5.587.311, espelho 25.000.000, recorrente 8M, totais simples 57M vs 75M) e conjunto_desfavoravel (L11: anos 32M/20M/20M vs 22M, totais 72M vs 66M, diff −6M, equiv 24M, diff equiv −2M, recorrente +2M, −1/11). Orientado pela skill regras-do-dominio."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/T-020/diff-completo.patch:17,25-30,38-68 mostra ferramentas/compilar_dados.ts lendo dados/sensibilidades.csv e dados/economia_tres_anos.csv via csv(ler(...)) (patch L38-39, registrando ambas em src/gerado/manifesto-build.json:128-134), validando com Zod USD inteiros via centavos(), alternativa positiva, anos inteiros positivos, taxa em [0,1] e synthetic === 'True' (patch L25-30), falhando em parâmetro ausente e sem ler, validar ou exportar annual_equivalent_usd, difference_annual_equivalent_usd, total_with_pacto_usd ou difference_usd; confere consistência de economia_tres_anos.csv com o cenário base (anos 1..N, alternativa, recorrente, retidos, implantação só no ano 1, extra === 0 e taxa === 0; patch L40-54) e grava src/gerado/economia.ts com gravar(..., {verificar}) (patch L67-68). src/gerado/economia.ts:1-135 traz o cabeçalho de gerado e os 10 cenários na ordem exata de dados/canonico/dados/sensibilidades.csv:2-11, só com os 7 parâmetros de entrada convertidos corretamente para centavos inteiros. Nenhuma outra saída gerada muda (diff-completo.patch:280-439). Orientado pela skill regras-do-dominio."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "src/dominio/economia.ts:1-199 importa exclusivamente cenariosEconomia de ../gerado/economia (L1), sem React, relógio, rede, I/O, any ou dependência nova; não usa valores de resultado nem depende de testes/economia.oraculo.test.ts; valida entradas rejeitando ausências e não inteiros sem completar com zero (L35-64); verifica Number.isSafeInteger em todas as contas monetárias (L41-46) e normaliza −0 (L31-33); casos de borda conferidos (anos = 1, taxaDesconto = 1 com fatorAnuidade = 0.5, taxaDesconto = 0 e valores grandes até MAX_SAFE_INTEGER) não produzem NaN nem valores não inteiros, lançando erro explícito em overflow acima de inteiro seguro. Orientado pela skill regras-do-dominio."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": "Anexos .pactum/anexos/orquestracao/execucoes/T-020/diff-completo.patch:1-439, portao.md:3 e revisao-baseline.json:1-32 comprovam que o papel alterou apenas ferramentas/compilar_dados.ts (patch L1-74) e src/dominio/economia.ts (patch L75-279), enquanto src/gerado/economia.ts (patch L280-420) e as duas novas entradas em src/gerado/manifesto-build.json (patch L421-439) foram produzidos pelo orquestrador ao executar o compilador revisado com revisão autorizada da baseline (decisão ECONOMIA-01)."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "src/dominio/economia.ts:81-86,149-151",
+        "descricao": "No ramo com taxaDesconto > 0, arredondarCentavoMeioParaCima aplica Math.floor(valor + 0.5) sobre a soma recorrenteAnualCentavos + p.implantacaoCentavos / fatorAnuidade. Embora não afete nenhum cenário do caso nem valores até dezenas de trilhões de dólares (e nunca gere NaN ou não inteiro), para valores extremos com resultado >= 2^52 centavos (~US$ 45 trilhões/ano, abaixo de MAX_SAFE_INTEGER) o somatório prévio com recorrenteAnualCentavos reduz a precisão fracionária e Math.floor(valor + 0.5) sofre arredondamento para par em inteiros ímpares (+1 centavo). Somar recorrenteAnualCentavos após Math.round(p.implantacaoCentavos / fatorAnuidade) (que em JS arredonda meio-para-cima para não negativos e preserva inteiros >= 2^52) evitaria essa perda nesse extremo."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-020-R",
+  "risco": "R3",
+  "candidatoBase": "b8a46b9a30a25b47704b2d18cf046aad6966b8f307e35c7d03253ccb362fabcd",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

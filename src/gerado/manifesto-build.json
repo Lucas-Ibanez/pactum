@@ -123,6 +123,14 @@
     {
       "path": "dados/canonico/documentos/D21.md",
       "sha256": "96f79bd8453155696d3951085c984f7f28742befad97ba577f02b535365bd3a7"
+    },
+    {
+      "path": "dados/canonico/dados/sensibilidades.csv",
+      "sha256": "cbc129675c5e7cb290378bca357591f509ce6e95970f0ea6886d461f62157d8e"
+    },
+    {
+      "path": "dados/canonico/dados/economia_tres_anos.csv",
+      "sha256": "25cde750fccbbbee996f93d3a9a62a56690471ac0f96edbda1f95fa31f577b00"
     }
   ],
   "versoesFerramentas": {

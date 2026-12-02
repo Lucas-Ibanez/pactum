@@ -1,0 +1,152 @@
+{
+  "runId": "T-019-R-9d927c27-7d3c-4c50-980b-aa8e759fc9ff",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-019-R",
+  "papel": "revisor-claude",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 75717,
+    "output_tokens": 32675,
+    "thinking_tokens": 22523,
+    "cache_read_tokens": 323595,
+    "total_tokens": 108392
+  },
+  "turnos": 4,
+  "duracaoMs": 282310,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 20,
+  "ferramentasNegadas": [],
+  "invocacoes": 9,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Revisão independente do oráculo da economia T-019 (commit 0002740 da branch tarefa/T-019, execução T-019-c87ba73b-85ed-4f30-aa2c-5cc8297c72d7; modelo pedido/observado gemini-4-neon-high em predefinição de cotas 1 / ARQ-05, esforço pedido high não comprovado pela CLI conforme .pactum/anexos/orquestracao/execucoes/T-019/vermelho.md:4). Todos os critérios C1–C5 foram atendidos: cada valor esperado em centavos inteiros em testes/economia.oraculo.test.ts coincide com docs/roteiro-v2.md (§11 e §18.2), docs/stack-v2.md (§13.1 item 11) e concorda com as três fontes canônicas (dados/canonico/dados/economia_tres_anos.csv, dados/canonico/dados/sensibilidades.csv e dados/canonico/documentos/D18.md); os dez ids estão na ordem canônica da Parte A de orquestracao/tarefas/API-ECONOMIA.md; a tolerância de ±5 centavos existe exclusivamente em desconto10 em torno de 19.412.690 e 5.587.310 e aceita o valor exato 19.412.689 e o espelho 5.587.311 (soma 25.000.000); não há reimplementação de fórmulas, laços vazios, tautologias, dependências novas ou alterações fora do arquivo autorizado. Restou apenas um achado de severidade menor sobre igualdade estrita de ponto flutuante no percentual da base (0.24), sem impacto sobre implementações diretas da fórmula da API. Orientado pelas skills veredito e regras-do-dominio.",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-019/vermelho.md:1-14 comprova o vermelho documentado do candidato testes/economia.oraculo.test.ts (596 linhas, run T-019-c87ba73b-85ed-4f30-aa2c-5cc8297c72d7): `tsc --noEmit` falha (código 1) apenas por ausência de ../src/dominio/economia (2× TS2307 e 3× TS7006 derivados); `tsc --noEmit` com declaração temporária da API retorna código 0; `vitest run testes/economia.oraculo.test.ts` falha só na importação do módulo ausente; `oxlint testes/economia.oraculo.test.ts` retorna código 0 sem avisos (skill veredito)."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "testes/economia.oraculo.test.ts:18-47, :329-350 e :411-431 conferem integralmente a base em centavos inteiros: anos 1–3 alternativa 25_000_000, com Pactum 23_000_000/17_000_000/17_000_000, diferenças 2_000_000/8_000_000/8_000_000; totais 75_000_000, 57_000_000 e 18_000_000; equivalente anual 19_000_000; diferença equivalente 6_000_000; percentual 0.24; economia recorrente 8_000_000. Conferido contra docs/roteiro-v2.md:309-321, dados/canonico/dados/economia_tres_anos.csv:2-4, dados/canonico/dados/sensibilidades.csv:2 e dados/canonico/documentos/D18.md:11-12, com plena concordância entre as fontes (skill regras-do-dominio)."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "testes/economia.oraculo.test.ts:50-183, :279-327, :352-409 e :502-517 verificam os dez ids na ordem exata de orquestracao/tarefas/API-ECONOMIA.md:69 e dados/canonico/dados/sensibilidades.csv:2-11 (base, alternativa190, alternativa130, retidos80, implantacao120, dois_anos, desconto10, extra30, preco150_retidos70, conjunto_desfavoravel), comparam valores exatos em centavos nos nove cenários sem desconto (incluindo -2_000_000 em conjunto_desfavoravel, -6_000_000 em alternativa130 e 0 em alternativa190) e aplicam tolerância ±5 centavos somente em desconto10 (19_412_690 ± 5 e 5_587_310 ± 5, aceitando 19_412_689 e 5_587_311, com espelho somando 25_000_000), concordando com docs/roteiro-v2.md:516-529 e sensibilidades.csv:8 (194126.89 e 55873.11)."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "testes/economia.oraculo.test.ts:1-7 importa exclusivamente vitest e a interface pública de ../src/dominio/economia (calcularEconomia, economiaDoCaso, AnoEconomia, ParametrosEconomia, ResultadoEconomia), em TypeScript estrito sem any nem dependência nova; todos os valores esperados (linhas 18-47, 78-183, 438-451, 469-488) são constantes literais em centavos inteiros citando linhas exatas de docs/roteiro-v2.md e docs/stack-v2.md sem reimplementar fórmulas de anuidade/equivalência; inclui invariantes estruturais (linhas 219-277), pureza e determinismo sob vi.useFakeTimers/vi.setSystemTime (linhas 520-557) e independência de estados_esperados/replay (linhas 559-596), alinhado às skills regras-do-dominio e veredito."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-019/diff-completo.patch:1-602 contém exclusivamente a adição do arquivo novo testes/economia.oraculo.test.ts (6 linhas de cabeçalho de diff + 596 linhas adicionadas = 602 linhas), sem alteração em nenhum outro arquivo."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "testes/economia.oraculo.test.ts:345",
+        "descricao": "As linhas 345 e 427 usam igualdade estrita em ponto flutuante (`expect(...percentualEquivalente).toBe(0.24)`) sem tolerância numérica. Na fórmula direta da API (`6_000_000 / 25_000_000`, bem como `18_000_000 / 75_000_000` e `1 - 19_000_000 / 25_000_000`), o quociente em IEEE-754 double resulta exatamente em `0.24`, portanto não bloqueia nem deve falhar com uma implementação idiomática do motor T-020; porém, uma formulação matematicamente equivalente via inverso multiplicativo ou média de percentuais anuais pode divergir em 1 ULP (`0.24000000000000002`) e falhar desnecessariamente. Usar tolerância estreita (por exemplo `toBeCloseTo(0.24, 12)`) tornaria a asserção mais resiliente sem enfraquecer o oráculo."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-019-R",
+  "risco": "R3",
+  "candidatoBase": "b32a9117e2a85e830a34e85c6a2730fb4e78ad49b89f9451de80e1a132aeb19a",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

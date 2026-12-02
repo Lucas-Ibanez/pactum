@@ -1,0 +1,157 @@
+{
+  "runId": "T-020-J-81662da6-30d3-45f8-8a4c-a619171f9c7b",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-020-J",
+  "papel": "juiz-gemini",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 107787,
+    "output_tokens": 32179,
+    "thinking_tokens": 17174,
+    "cache_read_tokens": 380797,
+    "total_tokens": 139966
+  },
+  "turnos": 4,
+  "duracaoMs": 287505,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 19,
+  "ferramentasNegadas": [],
+  "invocacoes": 8,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Julgamento independente conjunto do oráculo T-019 (testes/economia.oraculo.test.ts, commit 0002740, execução T-019-c87ba73b-85ed-4f30-aa2c-5cc8297c72d7) e do motor/compilador T-020 (src/dominio/economia.ts e ferramentas/compilar_dados.ts, commit 1f19ff9 na branch tarefa/T-020 a partir de tarefa/T-019, execução T-020-672b1ca9; portão BOOT-completo-2b9568f9-553c-4460-8e1e-0d1291e850b5). Modelo pedido/observado: Gemini 4 Neon (gemini-4-neon-high) em predefinição de cotas 1 (ARQ-05, por decisão do Lucas sem verificador de outro provedor); esforço pedido high nos contratos T-019.json:7, T-020.json:7 e T-020-J, não comprovado independentemente pela CLI nos anexos (.pactum/anexos/orquestracao/execucoes/T-019/vermelho.md:4). Todos os critérios C1–C5 do T-020 foram atendidos e a validade integral do T-019 (C1–C5) foi confirmada independentemente: T-019/C1 atendido pelo vermelho documentado em vermelho.md:1-14 (falha exclusiva por ausência do módulo, typecheck código 0 com stub da API, oxlint código 0) seguido de verde completo em portao.md:7-8 (Vitest 79/79); T-019/C2 atendido (base §11 conferida em centavos em testes/economia.oraculo.test.ts:18-47,329-350,411-431 contra docs/roteiro-v2.md:309-321, economia_tres_anos.csv:2-4, sensibilidades.csv:2 e D18.md:11-12); T-019/C3 atendido (10 sensibilidades §18.2 na ordem canônica em testes/economia.oraculo.test.ts:50-183,279-327,352-409,502-517 contra roteiro-v2.md:516-529, stack-v2.md:565 e sensibilidades.csv:2-11, com tolerância ±5 centavos somente em desconto10); T-019/C4 atendido (constantes literais com citações exatas de linha, sem reimplementar fórmulas, importando só a interface pública, com invariantes, pureza/determinismo sob vi.useFakeTimers e independência de replay); T-019/C5 atendido (apenas testes/economia.oraculo.test.ts de 596 linhas, ausente de diff-completo.patch do T-020 e intacto desde o vermelho). O verde resulta do motor cumprindo a Parte A de API-ECONOMIA.md, validado por recálculo manual de base, desconto10 e conjunto_desfavoravel. Os dois achados menores dos pareceres T-019-R e T-020-R procedem tecnicamente e não são bloqueantes nem importantes. Decisão orientada pela skill veredito (.agents/skills/veredito/SKILL.md).",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/T-020/portao.md:3,7-9 comprova npm run portao em BOOT-completo-2b9568f9-553c-4460-8e1e-0d1291e850b5 sobre o commit 1f19ff9 com código 0 nos 14 passos (integridade, skills, agentes, tokens, dados, typecheck, lint, test, varredura, vite, orcamento, marca, e2e, guardas), compilar_dados.ts --verificar verde, Vitest 79/79 com testes/economia.oraculo.test.ts presente e inalterado (ausente de .pactum/anexos/orquestracao/execucoes/T-020/diff-completo.patch:1-439 e mantido com 596 linhas conforme .pactum/anexos/orquestracao/execucoes/T-019/vermelho.md:3) e e2e 78/78 em 2,4 min. Rodadas anteriores (portao.md:11-15) decorreram de teste de foco instável do T-017 (e2e/evidencias.spec.ts:925-931, escalada E2E-FOCO), timeouts sob carga e execuções sobrepostas descartadas, sem relação com T-019/T-020. Orientado pela skill veredito."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "src/dominio/economia.ts:3-29,92,181-184 cumpre à letra os tipos e assinaturas da Parte A de orquestracao/tarefas/API-ECONOMIA.md:25-54 (ParametrosEconomia, AnoEconomia, ResultadoEconomia, calcularEconomia, economiaDoCaso). As regras da Parte A (API-ECONOMIA.md:59-64) são implementadas em src/dominio/economia.ts:70-86,95-198: custo anual com implantação só no ano 1 (L104-120), totais simples sem desconto (L122-135), equivalente anual sem desconto via divisão exata em BigInt com meio centavo para cima (L70-75,138-142), equivalente anual com desconto via Σ(1+taxa)^(-t) e arredondamento meio-para-cima (L81-86,143-152), diferença equivalente preservando espelho (L154-157), economia recorrente anual (L158-161), percentual equivalente (L162-164) e economiaDoCaso com base e os 10 cenários na ordem (L181-199). Recálculo manual conferido a partir das colunas de entrada de dados/canonico/dados/sensibilidades.csv: base (L2: anos 23M/17M/17M vs 25M, diff 2M/8M/8M, totais 57M vs 75M, diff 18M, equiv 19M, diff equiv 6M, recorrente 8M, percentual 0.24), desconto10 (L8: fator 3310/1331 ≈ 2,48685199, 17M + 798.600.000/331 = 19.412.688,8218 → 19.412.689 centavos, diff equiv 5.587.311, espelho 25.000.000, coincidindo exatamente com sensibilidades.csv:8 e dentro de 19.412.690 ±5 de roteiro-v2.md:524,529, com totais simples 57M vs 75M e recorrente 8M) e conjunto_desfavoravel (L11: anos 32M/20M/20M vs 22M, totais 72M vs 66M, diff -6M, equiv 24M, diff equiv -2M, recorrente +2M, percentual -1/11). O oráculo testes/economia.oraculo.test.ts:18-596 exige todas essas propriedades com constantes literais e sem asserções fracas ou tautológicas."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/T-020/diff-completo.patch:17,25-30,38-68 mostra ferramentas/compilar_dados.ts lendo dados/sensibilidades.csv e dados/economia_tres_anos.csv via csv(ler(...)) (L38-39), validando com Zod somente as colunas de entrada (USD inteiros via centavos(), alternativa positiva, anos inteiros positivos, taxa em [0,1], synthetic === 'True' e money_basis === 'constant_2026'; qualquer parâmetro ausente falha a compilação), sem ler nem exportar annual_equivalent_usd, difference_annual_equivalent_usd, total_with_pacto_usd ou difference_usd; confere ids únicos e consistência completa de economia_tres_anos.csv com o cenário base (anos 1..N, alternativa, recorrente, retidos, implantação só no ano 1, extra === 0 e taxa === 0; patch L40-54) e grava src/gerado/economia.ts com gravar(..., {verificar}) (patch L67-68; --verificar verde em portao.md:3). src/gerado/economia.ts:1-135 traz o cabeçalho de gerado e os 10 cenários na ordem exata de dados/canonico/dados/sensibilidades.csv:2-11 contendo exclusivamente os 7 parâmetros de entrada em centavos inteiros. Nenhuma outra saída gerada muda além do registro das duas entradas novas em src/gerado/manifesto-build.json:128-134 (diff-completo.patch:280-439)."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "src/dominio/economia.ts:1-199 importa exclusivamente cenariosEconomia de ../gerado/economia (L1), sem React, relógio, aleatoriedade, rede, leitura de arquivo, D18.md, any ou dependência nova. Todas as contas monetárias usam centavos inteiros validados por Number.isSafeInteger (L35-46,95-161), com normalização de -0 (L31-33) e validação explícita de entrada (L48-64) que rejeita ausências e valores inválidos sem completar com zero. Determinismo, pureza e independência de relógio e de estados_esperados/replay também são verificados por testes/economia.oraculo.test.ts:520-596."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": "Anexos .pactum/anexos/orquestracao/execucoes/T-020/diff-completo.patch:1-439 e portao.md:3 comprovam que o papel T-020 alterou somente ferramentas/compilar_dados.ts (patch L1-74) e src/dominio/economia.ts (patch L75-279), enquanto src/gerado/economia.ts (patch L280-420) e o acréscimo das duas entradas em src/gerado/manifesto-build.json (patch L421-439) foram produzidos pelo orquestrador rodando o compilador revisado. testes/economia.oraculo.test.ts não aparece no diff e permanece intacto (596 linhas) desde o vermelho documentado (vermelho.md:3). Independência preservada: orquestracao/tarefas/T-020.json:12-22 não incluiu docs/roteiro-v2.md nem testes/economia.oraculo.test.ts na leitura do motor, e testes/economia.oraculo.test.ts:1-7 consome apenas a interface pública de ../src/dominio/economia. Orientado pela skill veredito."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "testes/economia.oraculo.test.ts:345,427",
+        "descricao": "Confirmado o achado menor de T-019-R: as asserções de percentualEquivalente da base usam igualdade estrita de ponto flutuante (toBe(0.24)). Na divisão direta da API (6_000_000 / 25_000_000), o resultado em IEEE-754 double é exatamente 0.24 e passa sem problema com o motor T-020, não sendo bloqueante nem importante; ainda assim, uma tolerância estreita (ex.: toBeCloseTo(0.24, 12)) evitaria fragilidade de 1 ULP frente a formulações matematicamente equivalentes."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/dominio/economia.ts:81-86,149-151",
+        "descricao": "Confirmado o achado menor de T-020-R: no ramo taxaDesconto > 0, arredondarCentavoMeioParaCima aplica Math.floor(valor + 0.5) após somar recorrenteAnualCentavos a p.implantacaoCentavos / fatorAnuidade. Para valores extremos >= 2^52 centavos (~US$ 45 trilhões/ano, ainda abaixo de MAX_SAFE_INTEGER), somar 0.5 a inteiros ímpares sofre arredondamento IEEE-754 para par (+1 centavo) e a soma prévia reduz bits de fração. Não afeta nenhum cenário do caso (8 ordens de grandeza abaixo) nem viola o contrato; somar recorrenteAnualCentavos depois de Math.round(p.implantacaoCentavos / fatorAnuidade) eliminaria esse caso extremo."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-020-J",
+  "risco": "R3",
+  "candidatoBase": "d763707016411274257d9ccdb61c1b593b216c8619c6b40a6ce90643effea0fc",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
