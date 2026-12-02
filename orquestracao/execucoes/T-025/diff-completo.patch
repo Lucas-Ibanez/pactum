@@ -1,0 +1,624 @@
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index 7098375..b1aeb09 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -867,8 +867,9 @@ p {
+   min-width: 0;
+   overflow-y: auto;
+   overscroll-behavior: contain;
+-  scroll-padding-block: 8px;
++  scroll-padding: 8px;
+   border-radius: var(--p-radius-md);
++  padding: 6px;
+ }
+ 
+ /* Grade e cartões de assunto */
+@@ -1209,6 +1210,8 @@ p {
+ 
+ .tabela-scroll {
+   overflow: auto;
++  scroll-padding: 8px;
++  padding: 6px;
+ }
+ 
+ /* Evidências deste passo (etapas 2 a 6): ocupa a altura restante com rolagem interna */
+@@ -1218,7 +1221,7 @@ p {
+   min-height: 132px;
+   overflow-y: auto;
+   overscroll-behavior: contain;
+-  scroll-padding-block: 8px;
++  scroll-padding: 8px;
+   background: var(--p-surface);
+   border: 1px solid var(--p-border);
+   border-radius: var(--p-radius-md);
+@@ -1422,9 +1425,9 @@ p {
+   min-width: 0;
+   overflow-y: auto;
+   overscroll-behavior: contain;
+-  scroll-padding-block: 8px;
++  scroll-padding: 8px;
+   border-radius: var(--p-radius-md);
+-  padding: 3px;
++  padding: 6px;
+ }
+ 
+ .conta-conteudo {
+@@ -1653,7 +1656,7 @@ p {
+   min-height: 0;
+   overflow: auto;
+   overscroll-behavior: contain;
+-  scroll-padding-block: 8px;
++  scroll-padding: 8px;
+   border: 1px solid var(--p-border);
+   border-radius: var(--p-radius-sm);
+   padding: var(--p-space-2) var(--p-space-3);
+diff --git a/src/telas/Jornada.tsx b/src/telas/Jornada.tsx
+index b57d35e..c723059 100644
+--- a/src/telas/Jornada.tsx
++++ b/src/telas/Jornada.tsx
+@@ -13,6 +13,7 @@ import { formatarInstante } from '../ui/formatos';
+ import GuiaAnalista from '../ui/GuiaAnalista';
+ import ProgressoJornada from '../ui/ProgressoJornada';
+ import SensibilidadesDialogo from '../ui/SensibilidadesDialogo';
++import { useRegiaoRolavel } from '../ui/useRegiaoRolavel';
+ import VisorDocumento from '../ui/VisorDocumento';
+ import { useJornada } from './useJornada';
+ import type { AssuntoId } from './useJornada';
+@@ -68,6 +69,7 @@ export default function Jornada() {
+   const acionadorSensibilidadesRef = useRef<HTMLButtonElement | null>(null);
+   const visitaSensibilidadesAbertoRef = useRef<number | null>(null);
+   const assuntosRegiaoRef = useRef<HTMLDivElement | null>(null);
++  const assuntosRolavel = useRegiaoRolavel(assuntosRegiaoRef, passoChave);
+ 
+   const economia = useMemo(
+     () => (tela === 'conta' ? economiaDoCaso() : null),
+@@ -268,7 +270,7 @@ export default function Jornada() {
+                   className="assuntos-regiao"
+                   role="group"
+                   aria-labelledby={idsTitulosAssuntos}
+-                  tabIndex={0}
++                  tabIndex={assuntosRolavel ? 0 : undefined}
+                 >
+                   <CartoesAssunto
+                     assuntos={assuntosVisiveis}
+diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
+index 510dcf1..d842604 100644
+--- a/src/textos/pt-BR.ts
++++ b/src/textos/pt-BR.ts
+@@ -30,7 +30,6 @@ export const textos = {
+ 
+   jornada: {
+     progressoRegiao: 'Etapas da jornada',
+-    colunaNarrativaRegiao: 'Narrativa e assuntos da etapa',
+     posicaoEvento: (atual: number, total: number): string =>
+       `Evento ${atual} de ${total}`,
+     acontecimentoAtual: 'Acontecimento atual',
+@@ -252,8 +251,6 @@ export const textos = {
+   evidencias: {
+     tituloSecao: 'Evidências deste passo',
+     abrirPrefixo: 'Abrir',
+-    abrirDocumento: (id: string, titulo: string): string =>
+-      `Abrir ${id} — ${titulo}`,
+     disponivelDesde: (instante: string): string =>
+       `Disponível desde ${instante}`,
+     tituloVisor: (id: string, titulo: string): string => `${id} — ${titulo}`,
+diff --git a/src/ui/ContaProprietario.tsx b/src/ui/ContaProprietario.tsx
+index 002f3ce..66742d3 100644
+--- a/src/ui/ContaProprietario.tsx
++++ b/src/ui/ContaProprietario.tsx
+@@ -10,6 +10,7 @@ import {
+   formatarDinheiro,
+   formatarPercentualFracao,
+ } from './formatos';
++import { useRegiaoRolavel } from './useRegiaoRolavel';
+ 
+ const cenarioBaseGerado = cenariosEconomia.find(
+   (cenario) => cenario.id === 'base',
+@@ -36,6 +37,7 @@ export default function ContaProprietario({
+   onAbrirDocumento,
+ }: ContaProprietarioProps) {
+   const regiaoRef = useRef<HTMLDivElement | null>(null);
++  const regiaoRolavel = useRegiaoRolavel(regiaoRef, evidencias.length);
+ 
+   useEffect(() => {
+     if (regiaoRef.current !== null) {
+@@ -55,7 +57,7 @@ export default function ContaProprietario({
+       className="conta-regiao"
+       role="region"
+       aria-label={textos.conta.regiao}
+-      tabIndex={0}
++      tabIndex={regiaoRolavel ? 0 : undefined}
+     >
+       <div className="conta-conteudo">
+         <section
+diff --git a/src/ui/DocumentoAbertura.tsx b/src/ui/DocumentoAbertura.tsx
+index 1f43f1d..4ac6b98 100644
+--- a/src/ui/DocumentoAbertura.tsx
++++ b/src/ui/DocumentoAbertura.tsx
+@@ -1,18 +1,48 @@
++import { useRef } from 'react';
++import type { ReactNode } from 'react';
+ import Markdown from 'react-markdown';
+ import remarkGfm from 'remark-gfm';
+ import conteudo from '../gerado/documento-abertura';
++import { useRegiaoRolavel } from './useRegiaoRolavel';
+ 
+-export default function DocumentoAbertura(){
+-  return <article className="documento" aria-label="D01 — documento sintético">
+-    <Markdown remarkPlugins={[remarkGfm]} skipHtml
+-      urlTransform={()=>''}
+-      components={{
+-        h1:({children})=><h3>{children}</h3>,
+-        h2:({children})=><h3>{children}</h3>,
+-        a:({children})=><span>{children}</span>,
+-        img:()=>null,
+-        table:({children})=><div className="tabela-scroll" role="region" aria-label="Metadados do documento" tabIndex={0}><table><caption>Metadados derivados do manifesto canônico</caption>{children}</table></div>,
+-        th:({children})=><th scope="col">{children}</th>,
+-      }}>{conteudo}</Markdown>
+-  </article>;
++function TabelaAbertura({ children }: { readonly children?: ReactNode }) {
++  const regiaoRef = useRef<HTMLDivElement | null>(null);
++  const rolavel = useRegiaoRolavel(regiaoRef, conteudo);
++
++  return (
++    <div
++      ref={regiaoRef}
++      className="tabela-scroll"
++      role="region"
++      aria-label="Metadados do documento"
++      tabIndex={rolavel ? 0 : undefined}
++    >
++      <table>
++        <caption>Metadados derivados do manifesto canônico</caption>
++        {children}
++      </table>
++    </div>
++  );
++}
++
++export default function DocumentoAbertura() {
++  return (
++    <article className="documento" aria-label="D01 — documento sintético">
++      <Markdown
++        remarkPlugins={[remarkGfm]}
++        skipHtml
++        urlTransform={() => ''}
++        components={{
++          h1: ({ children }) => <h3>{children}</h3>,
++          h2: ({ children }) => <h3>{children}</h3>,
++          a: ({ children }) => <span>{children}</span>,
++          img: () => null,
++          table: TabelaAbertura,
++          th: ({ children }) => <th scope="col">{children}</th>,
++        }}
++      >
++        {conteudo}
++      </Markdown>
++    </article>
++  );
+ }
+diff --git a/src/ui/DocumentoMarkdown.tsx b/src/ui/DocumentoMarkdown.tsx
+index cb4a607..ccb9ec2 100644
+--- a/src/ui/DocumentoMarkdown.tsx
++++ b/src/ui/DocumentoMarkdown.tsx
+@@ -1,6 +1,9 @@
++import { useMemo, useRef } from 'react';
++import type { ReactNode } from 'react';
+ import Markdown from 'react-markdown';
+ import remarkGfm from 'remark-gfm';
+ import { textos } from '../textos/pt-BR';
++import { useRegiaoRolavel } from './useRegiaoRolavel';
+ 
+ export interface DocumentoMarkdownProps {
+   readonly conteudo: string;
+@@ -9,38 +12,79 @@ export interface DocumentoMarkdownProps {
+   readonly legendaTabela?: string;
+ }
+ 
++interface TabelaRolavelProps {
++  readonly rotulo: string;
++  readonly legenda: string;
++  readonly chaveConteudo: string;
++  readonly children?: ReactNode;
++}
++
++function TabelaRolavel({
++  rotulo,
++  legenda,
++  chaveConteudo,
++  children,
++}: TabelaRolavelProps) {
++  const regiaoRef = useRef<HTMLDivElement | null>(null);
++  const rolavel = useRegiaoRolavel(regiaoRef, chaveConteudo);
++
++  return (
++    <div
++      ref={regiaoRef}
++      className="tabela-scroll"
++      role="region"
++      aria-label={rotulo}
++      tabIndex={rolavel ? 0 : undefined}
++    >
++      <table>
++        <caption>{legenda}</caption>
++        {children}
++      </table>
++    </div>
++  );
++}
++
+ export default function DocumentoMarkdown({
+   conteudo,
+   rotuloArtigo,
+   rotuloTabela = textos.evidencias.tabelaRegiao,
+   legendaTabela = textos.evidencias.tabelaLegenda,
+ }: DocumentoMarkdownProps) {
++  const componentes = useMemo(
++    () => ({
++      h1: ({ children }: { readonly children?: ReactNode }) => (
++        <h3>{children}</h3>
++      ),
++      h2: ({ children }: { readonly children?: ReactNode }) => (
++        <h3>{children}</h3>
++      ),
++      a: ({ children }: { readonly children?: ReactNode }) => (
++        <span>{children}</span>
++      ),
++      img: () => null,
++      table: ({ children }: { readonly children?: ReactNode }) => (
++        <TabelaRolavel
++          rotulo={rotuloTabela}
++          legenda={legendaTabela}
++          chaveConteudo={conteudo}
++        >
++          {children}
++        </TabelaRolavel>
++      ),
++      th: ({ children }: { readonly children?: ReactNode }) => (
++        <th scope="col">{children}</th>
++      ),
++    }),
++    [rotuloTabela, legendaTabela, conteudo],
++  );
++
+   return (
+     <article className="documento" aria-label={rotuloArtigo}>
+       <Markdown
+         remarkPlugins={[remarkGfm]}
+         skipHtml
+         urlTransform={() => ''}
+-        components={{
+-          h1: ({ children }) => <h3>{children}</h3>,
+-          h2: ({ children }) => <h3>{children}</h3>,
+-          a: ({ children }) => <span>{children}</span>,
+-          img: () => null,
+-          table: ({ children }) => (
+-            <div
+-              className="tabela-scroll"
+-              role="region"
+-              aria-label={rotuloTabela}
+-              tabIndex={0}
+-            >
+-              <table>
+-                <caption>{legendaTabela}</caption>
+-                {children}
+-              </table>
+-            </div>
+-          ),
+-          th: ({ children }) => <th scope="col">{children}</th>,
+-        }}
++        components={componentes}
+       >
+         {conteudo}
+       </Markdown>
+diff --git a/src/ui/EvidenciasPasso.tsx b/src/ui/EvidenciasPasso.tsx
+index 907dbda..2941f15 100644
+--- a/src/ui/EvidenciasPasso.tsx
++++ b/src/ui/EvidenciasPasso.tsx
+@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
+ import { FileText } from 'lucide-react';
+ import { textos } from '../textos/pt-BR';
+ import { formatarInstante } from './formatos';
++import { useRegiaoRolavel } from './useRegiaoRolavel';
+ 
+ export interface EvidenciaPassoItem {
+   readonly id: string;
+@@ -29,6 +30,10 @@ export default function EvidenciasPasso({
+   onAbrirDocumento,
+ }: EvidenciasPassoProps) {
+   const secaoRef = useRef<HTMLElement | null>(null);
++  const secaoRolavel = useRegiaoRolavel(
++    secaoRef,
++    `${passoId}:${evidencias.length}`,
++  );
+ 
+   useEffect(() => {
+     if (secaoRef.current !== null) {
+@@ -45,7 +50,7 @@ export default function EvidenciasPasso({
+       ref={secaoRef}
+       className="evidencias-passo"
+       aria-labelledby="titulo-evidencias-passo"
+-      tabIndex={0}
++      tabIndex={secaoRolavel ? 0 : undefined}
+     >
+       <h2 id="titulo-evidencias-passo">{textos.evidencias.tituloSecao}</h2>
+ 
+diff --git a/src/ui/SensibilidadesDialogo.tsx b/src/ui/SensibilidadesDialogo.tsx
+index 1d26f83..d29340a 100644
+--- a/src/ui/SensibilidadesDialogo.tsx
++++ b/src/ui/SensibilidadesDialogo.tsx
+@@ -1,7 +1,9 @@
++import { useRef } from 'react';
+ import { Dialog } from '@base-ui/react/dialog';
+ import type { ResultadoEconomia } from '../dominio/economia';
+ import { textos } from '../textos/pt-BR';
+ import { formatarDiferencaDinheiro, formatarDinheiro } from './formatos';
++import { useRegiaoRolavel } from './useRegiaoRolavel';
+ 
+ export interface SensibilidadeItem {
+   readonly id: string;
+@@ -14,6 +16,79 @@ export interface SensibilidadesDialogoProps {
+   readonly onFechar: () => void;
+ }
+ 
++interface TabelaSensibilidadesProps {
++  readonly sensibilidades: readonly SensibilidadeItem[];
++}
++
++function TabelaSensibilidades({ sensibilidades }: TabelaSensibilidadesProps) {
++  const tabelaRegiaoRef = useRef<HTMLDivElement | null>(null);
++  const tabelaRolavel = useRegiaoRolavel(
++    tabelaRegiaoRef,
++    sensibilidades.length,
++  );
++
++  return (
++    <div
++      ref={tabelaRegiaoRef}
++      className="sensibilidades-tabela-regiao"
++      role="region"
++      aria-label={textos.conta.sensibilidades.regiaoTabela}
++      tabIndex={tabelaRolavel ? 0 : undefined}
++    >
++      <table className="tabela-economia tabela-sensibilidades">
++        <caption>{textos.conta.sensibilidades.legendaTabela}</caption>
++        <thead>
++          <tr>
++            <th scope="col">{textos.conta.sensibilidades.colunaCenario}</th>
++            <th scope="col" className="coluna-numerica">
++              {textos.conta.sensibilidades.colunaComPactum}
++            </th>
++            <th scope="col" className="coluna-numerica">
++              {textos.conta.sensibilidades.colunaAlternativa}
++            </th>
++            <th scope="col" className="coluna-numerica">
++              {textos.conta.sensibilidades.colunaDiferenca}
++            </th>
++          </tr>
++        </thead>
++        <tbody>
++          {sensibilidades.map(({ id, resultado }) => {
++            const primeiroAno = resultado.anos[0];
++            if (primeiroAno === undefined) {
++              throw new Error(
++                `Cenário de sensibilidade sem anos calculados: ${id}`,
++              );
++            }
++            const rotulo = textos.conta.sensibilidades.rotulosPorId[id] ?? id;
++
++            return (
++              <tr
++                key={id}
++                className={id === 'base' ? 'linha-cenario-base' : undefined}
++              >
++                <th scope="row">{rotulo}</th>
++                <td className="coluna-numerica valor-numerico">
++                  {formatarDinheiro(
++                    resultado.equivalenteAnualComPactumCentavos,
++                  )}
++                </td>
++                <td className="coluna-numerica valor-numerico">
++                  {formatarDinheiro(primeiroAno.alternativaCentavos)}
++                </td>
++                <td className="coluna-numerica valor-numerico">
++                  {formatarDiferencaDinheiro(
++                    resultado.diferencaEquivalenteAnualCentavos,
++                  )}
++                </td>
++              </tr>
++            );
++          })}
++        </tbody>
++      </table>
++    </div>
++  );
++}
++
+ export default function SensibilidadesDialogo({
+   aberto,
+   sensibilidades,
+@@ -46,68 +121,7 @@ export default function SensibilidadesDialogo({
+                 {textos.conta.sensibilidades.descricao}
+               </Dialog.Description>
+ 
+-              <div
+-                className="sensibilidades-tabela-regiao"
+-                role="region"
+-                aria-label={textos.conta.sensibilidades.regiaoTabela}
+-                tabIndex={0}
+-              >
+-                <table className="tabela-economia tabela-sensibilidades">
+-                  <caption>{textos.conta.sensibilidades.legendaTabela}</caption>
+-                  <thead>
+-                    <tr>
+-                      <th scope="col">
+-                        {textos.conta.sensibilidades.colunaCenario}
+-                      </th>
+-                      <th scope="col" className="coluna-numerica">
+-                        {textos.conta.sensibilidades.colunaComPactum}
+-                      </th>
+-                      <th scope="col" className="coluna-numerica">
+-                        {textos.conta.sensibilidades.colunaAlternativa}
+-                      </th>
+-                      <th scope="col" className="coluna-numerica">
+-                        {textos.conta.sensibilidades.colunaDiferenca}
+-                      </th>
+-                    </tr>
+-                  </thead>
+-                  <tbody>
+-                    {sensibilidades.map(({ id, resultado }) => {
+-                      const primeiroAno = resultado.anos[0];
+-                      if (primeiroAno === undefined) {
+-                        throw new Error(
+-                          `Cenário de sensibilidade sem anos calculados: ${id}`,
+-                        );
+-                      }
+-                      const rotulo =
+-                        textos.conta.sensibilidades.rotulosPorId[id] ?? id;
+-
+-                      return (
+-                        <tr
+-                          key={id}
+-                          className={
+-                            id === 'base' ? 'linha-cenario-base' : undefined
+-                          }
+-                        >
+-                          <th scope="row">{rotulo}</th>
+-                          <td className="coluna-numerica valor-numerico">
+-                            {formatarDinheiro(
+-                              resultado.equivalenteAnualComPactumCentavos,
+-                            )}
+-                          </td>
+-                          <td className="coluna-numerica valor-numerico">
+-                            {formatarDinheiro(primeiroAno.alternativaCentavos)}
+-                          </td>
+-                          <td className="coluna-numerica valor-numerico">
+-                            {formatarDiferencaDinheiro(
+-                              resultado.diferencaEquivalenteAnualCentavos,
+-                            )}
+-                          </td>
+-                        </tr>
+-                      );
+-                    })}
+-                  </tbody>
+-                </table>
+-              </div>
++              <TabelaSensibilidades sensibilidades={sensibilidades} />
+ 
+               <div className="sensibilidades-notas">
+                 <p>{textos.conta.sensibilidades.notaDesconto}</p>
+diff --git a/src/ui/useRegiaoRolavel.ts b/src/ui/useRegiaoRolavel.ts
+new file mode 100644
+index 0000000..bea2f7b
+--- /dev/null
++++ b/src/ui/useRegiaoRolavel.ts
+@@ -0,0 +1,109 @@
++import { useLayoutEffect, useState } from 'react';
++import type { RefObject } from 'react';
++
++const LIMIAR_EXCESSO_PX = 1;
++
++function excedeAreaVisivel(elemento: HTMLElement): boolean {
++  const excessoVertical =
++    elemento.scrollHeight - elemento.clientHeight > LIMIAR_EXCESSO_PX;
++  const excessoHorizontal =
++    elemento.scrollWidth - elemento.clientWidth > LIMIAR_EXCESSO_PX;
++  return excessoVertical || excessoHorizontal;
++}
++
++/**
++ * Informa se o contêiner referenciado excede a área visível na vertical ou na
++ * horizontal (diferença maior que 1 px), para aplicar `tabIndex={0}` somente
++ * quando houver rolagem efetiva.
++ */
++export function useRegiaoRolavel<T extends HTMLElement>(
++  ref: RefObject<T | null>,
++  dependencia?: unknown,
++): boolean {
++  const [rolavel, setRolavel] = useState(false);
++
++  useLayoutEffect(() => {
++    let ativo = true;
++    const elemento = ref.current;
++
++    if (elemento === null) {
++      queueMicrotask(() => {
++        if (ativo) {
++          setRolavel((anterior) => (anterior ? false : anterior));
++        }
++      });
++      return () => {
++        ativo = false;
++      };
++    }
++
++    const avaliar = (): void => {
++      if (!ativo) {
++        return;
++      }
++      const proximo = excedeAreaVisivel(elemento);
++      setRolavel((anterior) => (anterior === proximo ? anterior : proximo));
++    };
++
++    const observados = new Set<Element>();
++    const resizeObserver =
++      typeof ResizeObserver !== 'undefined'
++        ? new ResizeObserver(avaliar)
++        : null;
++
++    const sincronizarFilhos = (): void => {
++      if (resizeObserver === null) {
++        return;
++      }
++      const atuais = new Set<Element>(Array.from(elemento.children));
++      for (const antigo of observados) {
++        if (!atuais.has(antigo)) {
++          resizeObserver.unobserve(antigo);
++          observados.delete(antigo);
++        }
++      }
++      for (const filho of atuais) {
++        if (!observados.has(filho)) {
++          observados.add(filho);
++          resizeObserver.observe(filho);
++        }
++      }
++    };
++
++    if (resizeObserver !== null) {
++      resizeObserver.observe(elemento);
++      sincronizarFilhos();
++    }
++
++    const mutationObserver =
++      typeof MutationObserver !== 'undefined'
++        ? new MutationObserver(() => {
++            sincronizarFilhos();
++            avaliar();
++          })
++        : null;
++
++    if (mutationObserver !== null) {
++      mutationObserver.observe(elemento, { childList: true });
++    }
++
++    window.addEventListener('resize', avaliar);
++    queueMicrotask(avaliar);
++    const idQuadro = window.requestAnimationFrame(avaliar);
++
++    if (typeof document !== 'undefined' && document.fonts !== undefined) {
++      void document.fonts.ready.then(avaliar);
++    }
++
++    return () => {
++      ativo = false;
++      window.cancelAnimationFrame(idQuadro);
++      window.removeEventListener('resize', avaliar);
++      mutationObserver?.disconnect();
++      resizeObserver?.disconnect();
++      observados.clear();
++    };
++  }, [ref, dependencia]);
++
++  return rolavel;
++}

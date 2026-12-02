@@ -1,0 +1,68 @@
+{
+  "id": "T-025-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "src/",
+    "e2e/jornada.spec.ts",
+    "e2e/evidencias.spec.ts",
+    "e2e/economia.spec.ts",
+    "orquestracao/tarefas/T-025.json",
+    "orquestracao/tarefas/T-024.json",
+    "orquestracao/tarefas/ACABAMENTO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "design/branding/"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 com os e2e do T-024 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "A1 nos seis contêineres por um gancho único, reavaliado em resize, troca de passo e mudança de conteúdo"
+    },
+    {
+      "id": "C3",
+      "esperado": "A2: contorno de foco inteiro nas regiões roláveis; A4: duas chaves removidas sem uso remanescente"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem regressão na jornada, no visor e na etapa 7; sem rolagem do documento; acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo o ACABAMENTO-01, pode rodar T-026 e T-027'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-025/diff-completo.patch",
+    "orquestracao/execucoes/T-025/portao.md",
+    "orquestracao/execucoes/T-024/vermelho.md",
+    "orquestracao/execucoes/T-025-57edc30c-6fe9-49b9-bc9f-8ec165501c98/resposta.md",
+    "orquestracao/execucoes/T-024-R-47f2f4ee-1214-49c5-b11d-392680ca637a/resposta.md"
+  ],
+  "instrucoes": "Revise de forma independente a interface do T-025 (regras A1, A2 e A4 do ACABAMENTO-01). Candidato: commit 0e02ea7 da branch tarefa/T-025, que parte de tarefa/T-024 (e2e do T-024, revisados em T-024-R com APROVADO); o diff do T-025 está no anexo diff-completo.patch. Portão no anexo portao.md (BOOT-completo-cd1639bd com código 0, e2e 105/105; no vermelho do T-024, anexo vermelho.md, eram 12 falhas de A1 e A2). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Confira: (1) A1 por um gancho único src/ui/useRegiaoRolavel.ts, que mede excesso maior que 1 px nas duas direções e reavalia ao montar, em resize, na troca de passo e quando o conteúdo muda; avalie se ele tem vazamento de observadores, laço de renderização, estado obsoleto quando a ref troca de elemento, ou falha com conteúdo que cresce depois (fontes, imagens, documentos carregados sob demanda); (2) os seis contêineres usam o gancho, põem tabIndex={0} só com excesso e nenhum tabIndex sem excesso, e mantêm papel, nome acessível, refs e classes; nas tabelas da DocumentoAbertura e da DocumentoMarkdown, o componente extraído preserva caption, rótulos e comportamento (a tabela do DocumentoMarkdown não é exercitada pelos e2e, porque nenhum documento tem tabela Markdown: revise-a pelo código); no SensibilidadesDialogo, a reestruturação não muda conteúdo, ordem, foco inicial, fechamento nem números; (3) A2 no app.css: o contorno de foco cabe inteiro nas regiões roláveis sem mudar o layout visível além do espaçamento, sem rolagem do documento nos três tamanhos e com os tokens do kit; (4) A4: as duas chaves saíram de src/textos/pt-BR.ts sem uso remanescente; (5) nenhuma outra mudança de comportamento, texto, número ou estilo; nada fora dos nove arquivos da escrita; sem any, sem dependências novas; (6) consistência com o kit de marca e com ACCESSIBILITY.md. Avalie C1 a C5 do T-025. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "0e02ea7 (tarefa/T-025, sobre tarefa/T-024)",
+    "julgamento": "juiz-gemini, contrato T-025-J, em conjunto com o T-024",
+    "aprovacaoR3": "Lucas, em conjunto com o T-024",
+    "integracao": "Lucas"
+  }
+}
