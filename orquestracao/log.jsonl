@@ -229,3 +229,9 @@
 {"origem":"setup","id":"BOOT-completo-ad72a86e-8401-458d-92f1-2ef7948a3eed","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"adapter","runId":"T-030-R-33b18c35-ada1-4788-b3eb-67ce19c6fd17","tarefa":"T-030-R","papel":"revisor-claude","executor":"agy","status":"rejeitado","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":0}
 {"origem":"adapter","runId":"T-031-a55bbaa0-5751-46f3-a59f-7d7946ab86e1","tarefa":"T-031","papel":"interface","executor":"agy","status":"rejeitado","modeloPedido":"gemini-4-neon-high","esforcoPedido":"high","uso":165017}
+{"origem":"setup","evento":"predefinicao","de":"gemini","para":"claude","evidencia":"orquestracao/execucoes/ARQ-05/predefinicoes/20261202T222647Z-gemini-para-claude.json"}
+{"origem":"native","evento":"delegacao_aberta","papel":"dominio","tarefa":"BOOT-claude-escrita","modelo":"claude-sonnet-5-5","esforco":"high","predefinicao":"claude"}
+{"origem":"native","evento":"delegacao_encerrada","runId":"BOOT-claude-escrita-nativo-20261202T222725Z","papel":"dominio","tarefa":"BOOT-claude-escrita","status":"sem_alteracao","modelosObservados":[]}
+{"origem":"native","evento":"delegacao_aberta","papel":"dominio","tarefa":"BOOT-claude-escrita","modelo":"claude-sonnet-5-5","esforco":"high","predefinicao":"claude"}
+{"origem":"native","evento":"delegacao_encerrada","runId":"BOOT-claude-escrita-nativo-20261202T222741Z","papel":"dominio","tarefa":"BOOT-claude-escrita","status":"sem_alteracao","modelosObservados":[]}
+{"origem":"setup","id":"BOOT-completo-4ccc134e-91ab-4406-8ec4-5c1b1bd2291f","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}

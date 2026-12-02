@@ -47,13 +47,13 @@ try{
       const pd=predefinicoes[predefinicaoAtiva];
       const papeis=Object.entries(matriz).filter(([n])=>n!=='orquestrador').map(([n,x])=>`${n} ${x.executor==='claude'?'nativo ':''}${x.modeloPrincipal.idCli}`).join(', ');
       const nativos=papeisNativos.filter(n=>n!=='orquestrador');
-      console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:`Lucas autorizou acesso operacional completo ao projeto pelo painel VSCode: ler, editar, executar comandos e usar ferramentas pelo fluxo nativo de permissões do Claude Code. Este chat é o orquestrador do MVP (ARQ-02), sempre na assinatura Claude. Predefinição de cotas ativa (ARQ-05): ${pd.numero} ${predefinicaoAtiva} — ${pd.titulo}. Papéis: ${papeis}. Papéis agy rodam por node ferramentas/agentes/executar.mjs; ${nativos.length?`subagente Claude nativo (ferramenta Agent) só para: ${nativos.join(', ')}`:'subagentes Claude nativos (ferramenta Agent) ficam negados'}. Para trocar: node ferramentas/agentes/predefinicao.mjs --ativar <1|2|3>. Leia AGENTS.md e docs/agentes-e-guardas.md e siga a tarefa atual do Lucas. Acesso a ferramentas não inicia tarefa de MVP por si só. Preserve evidências, segredos e decisões de stack/marca/dados; ações externas ou destrutivas seguem a autorização aplicável.`}}));
-    }else if(p.hook_event_name==='PreToolUse'&&p.tool_name==='Agent'){
-      // ARQ-05: subagente Claude nativo consome a assinatura Claude; só o papel somente leitura que a
-      // predefinição ativa declara nativo passa (o host decide). Os demais vão ao agy.
-      const {matriz,predefinicaoAtiva,subagenteNativoPermitido}=await import('../agentes/politica.mjs');
-      if(subagenteNativoPermitido(matriz,p.tool_input?.subagent_type))console.log('{}');
-      else console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'PreToolUse',permissionDecision:'deny',permissionDecisionReason:`Pactum ARQ-05 (predefinição ${predefinicaoAtiva}): este papel não roda como subagente Claude nativo. Delegue pelo adaptador: node ferramentas/agentes/executar.mjs --papel <papel> --tarefa <id>.`}}));
+      console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:`Lucas autorizou acesso operacional completo ao projeto pelo painel VSCode: ler, editar, executar comandos e usar ferramentas pelo fluxo nativo de permissões do Claude Code. Este chat é o orquestrador do MVP (ARQ-02), sempre na assinatura Claude. Predefinição de cotas ativa (ARQ-05): ${pd.numero} ${predefinicaoAtiva} — ${pd.titulo}. Papéis: ${papeis}. Papéis agy rodam por node ferramentas/agentes/executar.mjs; ${nativos.length?`subagente Claude nativo (ferramenta Agent) para: ${nativos.join(', ')}; papéis com escrita só depois de node ferramentas/agentes/delegar.mjs --papel <papel> --tarefa <id>, que abre a delegação (e --encerrar fecha e confere o diff)`:'subagentes Claude nativos (ferramenta Agent) ficam negados'}. Para trocar: node ferramentas/agentes/predefinicao.mjs --ativar <1|2|3|4>. Leia AGENTS.md e docs/agentes-e-guardas.md e siga a tarefa atual do Lucas. Acesso a ferramentas não inicia tarefa de MVP por si só. Preserve evidências, segredos e decisões de stack/marca/dados; ações externas ou destrutivas seguem a autorização aplicável.`}}));
+    }else if(p.hook_event_name==='PreToolUse'){
+      // ARQ-05/ARQ-06: subagente nativo só do papel que a predefinição declara (com escrita, só sob
+      // delegação ativa); durante a delegação, escrita, terminal e leitura do oráculo ficam restritos.
+      const {decidirPainel}=await import('./painel.mjs');
+      const motivo=await decidirPainel(p,raiz);
+      console.log(motivo?JSON.stringify({hookSpecificOutput:{hookEventName:'PreToolUse',permissionDecision:'deny',permissionDecisionReason:motivo}}):'{}');
     }else{
       if(alvo==='registrar')registrarSubagente(p); // melhor esforço: registro nunca bloqueia o host
       console.log('{}'); // Sem allow/deny/ask: o host decide pelas permissões nativas.

@@ -6,6 +6,7 @@ const modelo=(nome,provedor,idCli)=>({nome,provedor,idCli,status:'a_validar'});
 // IDs do Claude Code (assinatura Claude): o orquestrador e, só na predefinição 3, o revisor nativo.
 const opus=modelo('Claude Opus 5.5','anthropic','claude-opus-5-5');
 const sonnet=modelo('Claude Sonnet 5.5','anthropic','claude-sonnet-5-5');
+const haiku=modelo('Claude Haiku 5.5','anthropic','claude-haiku-5-5');
 // IDs do catálogo agy (`agy models`): Claude servido pela assinatura Google (ARQ-04).
 const opusAgy=modelo('Claude Opus 5.5','anthropic','claude-opus-5-5-high');
 const sonnetAgy=modelo('Claude Sonnet 5.5','anthropic','claude-sonnet-5-5-high');
@@ -33,6 +34,7 @@ const papeisBase={
   'juiz-gemini':{esforco:'high',escrita:[],skills:['veredito']}
 };
 const agy=(modeloPrincipal,reservas)=>({executor:'agy',modeloPrincipal,reservas});
+const nativo=(modeloPrincipal,reservas,esforco)=>({executor:'claude',modeloPrincipal,reservas,esforco});
 const geminiComum={batedor:agy(hydrogen,[neon]),dominio:agy(neon,[carbon,argon]),oraculo:agy(neon,[carbon,argon]),plataforma:agy(neon,[carbon]),'juiz-gemini':agy(neon,[carbon])};
 export const predefinicoes=Object.freeze({
   gemini:{numero:1,titulo:'Todos os agentes com Gemini pelas cotas da assinatura Google; orquestrador na assinatura Claude',
@@ -43,12 +45,19 @@ export const predefinicoes=Object.freeze({
     papeis:{...geminiComum,interface:agy(sonnetAgy,[opusAgy]),usabilidade:agy(sonnetAgy,[opusAgy]),'revisor-claude':agy(opusAgy,[sonnetAgy])}},
   ambas:{numero:3,titulo:'Agentes com Gemini e Claude nas duas assinaturas: interface e usabilidade com Claude pela Google (agy), revisor Claude nativo pela assinatura Claude',
     verificadorDeOutroProvedor:true,
-    papeis:{...geminiComum,interface:agy(sonnetAgy,[opusAgy]),usabilidade:agy(sonnetAgy,[opusAgy]),'revisor-claude':{executor:'claude',modeloPrincipal:opus,reservas:[sonnet]}}}
+    papeis:{...geminiComum,interface:agy(sonnetAgy,[opusAgy]),usabilidade:agy(sonnetAgy,[opusAgy]),'revisor-claude':{executor:'claude',modeloPrincipal:opus,reservas:[sonnet]}}},
+  // ARQ-06 (02/12/2026, Lucas): tudo na assinatura do Claude Code, com subagentes nativos. Para
+  // poupar a cota semanal: Opus só no orquestrador e no juiz (esforço medium); implementadores e
+  // revisor em Sonnet; batedor em Haiku; esforço calibrado por papel. Papéis com escrita só rodam
+  // com delegação ativa (delegar.mjs), e o hook do painel restringe a escrita aos arquivos exatos.
+  claude:{numero:4,titulo:'Todos os agentes com Claude na assinatura do Claude Code (subagentes nativos)',
+    verificadorDeOutroProvedor:false,subagentesComEscrita:true,
+    papeis:{batedor:nativo(haiku,[sonnet],'low'),dominio:nativo(sonnet,[opus],'high'),oraculo:nativo(sonnet,[opus],'high'),interface:nativo(sonnet,[opus],'medium'),usabilidade:nativo(sonnet,[opus],'medium'),plataforma:nativo(sonnet,[opus],'medium'),'revisor-claude':nativo(sonnet,[opus],'high'),'juiz-gemini':nativo(opus,[sonnet],'medium')}}
 });
 export const arquivoPredefinicao='orquestracao/predefinicao.json';
 export function resolverPredefinicao(valor){
   const nome=Object.keys(predefinicoes).find(n=>n===String(valor)||String(predefinicoes[n].numero)===String(valor));
-  if(!nome)throw new Error(`Predefinição desconhecida: ${valor}. Use 1 (gemini), 2 (google) ou 3 (ambas)`);
+  if(!nome)throw new Error(`Predefinição desconhecida: ${valor}. Use 1 (gemini), 2 (google), 3 (ambas) ou 4 (claude)`);
   return nome;
 }
 export function lerPredefinicao(base=raiz){
@@ -61,7 +70,7 @@ export function montarMatriz(nome){
   if(!p)throw new Error(`Predefinição desconhecida: ${nome}`);
   return {
     orquestrador:{executor:'claude',modeloPrincipal:opus,reservas:[sonnet],esforco:'high',escrita:['orquestracao/','processo/registro-ia.md'],skills:['contrato-de-tarefa','registro-ia']},
-    ...Object.fromEntries(Object.entries(papeisBase).map(([papel,b])=>[papel,{...p.papeis[papel],...b}]))
+    ...Object.fromEntries(Object.entries(papeisBase).map(([papel,b])=>[papel,{...b,...p.papeis[papel]}]))
   };
 }
 export const predefinicaoAtiva=lerPredefinicao();
@@ -71,7 +80,8 @@ export const matriz=montarMatriz(predefinicaoAtiva);
 export const papeisNativosDe=m=>Object.entries(m).filter(([,p])=>p.executor==='claude').map(([n])=>n);
 export const papeisNativos=papeisNativosDe(matriz);
 // Decisão do hook do painel para a ferramenta Agent: só subagente nativo da predefinição ativa.
-export function subagenteNativoPermitido(m,tipo){return tipo!=='orquestrador'&&papeisNativosDe(m).includes(tipo)&&m[tipo].escrita.length===0;}
+// Papel com escrita (só na predefinição 4) exige delegação ativa daquele papel (delegar.mjs).
+export function subagenteNativoPermitido(m,tipo,delegacao=null){return tipo!=='orquestrador'&&papeisNativosDe(m).includes(tipo)&&(m[tipo].escrita.length===0||delegacao?.papel===tipo);}
 // Toda trilha: executor → revisor → juiz. Nas predefinições 2 e 3 há ao menos um verificador
 // de provedor diferente do executor; na 1, todos são Gemini por decisão do Lucas (ARQ-05),
 // e a independência fica só na separação de papéis e contextos.

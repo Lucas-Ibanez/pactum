@@ -148,7 +148,7 @@ test('ARQ-05: matriz ativa segue a predefinição, com perfis materializados e o
     if(papel==='orquestrador'){assert.equal(p.executor,'claude');assert.equal(p.modeloPrincipal.idCli,'claude-opus-5-5');continue;}
     assert.equal(p.executor,pd.papeis[papel].executor,papel);assert.ok(tipoPorPapel[papel],`${papel} sem tipo de saída`);
     if(p.executor==='agy'){const perfil=json(seguro(raiz,`orquestracao/perfis/${papel}.json`));assert.equal(perfil.executor,'agy');assert.equal(perfil.modeloPrincipal.idCli,p.modeloPrincipal.idCli);}
-    else{assert.equal(p.escrita.length,0,`${papel} nativo precisa ser somente leitura`);assert.ok(fs.existsSync(seguro(raiz,`.claude/agents/${papel}.md`)));}
+    else{if(!pd.subagentesComEscrita)assert.equal(p.escrita.length,0,`${papel} nativo precisa ser somente leitura`);assert.ok(fs.existsSync(seguro(raiz,`.claude/agents/${papel}.md`)));}
   }
   assert.deepEqual(fs.readdirSync(seguro(raiz,'.claude/agents')).filter(f=>f.endsWith('.md')).sort(),papeisNativos.map(n=>`${n}.md`).sort());
   const v=verificar();assert.equal(v.nativos,papeisNativos.length);assert.equal(v.predefinicao.ativa,predefinicaoAtiva);
@@ -156,13 +156,15 @@ test('ARQ-05: matriz ativa segue a predefinição, com perfis materializados e o
 test('ARQ-05: as três predefinições mudam só executor e modelo, com modelos homologados e trilhas válidas',()=>{
   const homologados=json(seguro(raiz,'orquestracao/execucoes/BOOT-agy-escrita-resultado.json')).modelosHomologados;
   const base=montarMatriz('google');
-  assert.deepEqual(Object.keys(predefinicoes),['gemini','google','ambas']);assert.deepEqual(Object.values(predefinicoes).map(p=>p.numero),[1,2,3]);
+  assert.deepEqual(Object.keys(predefinicoes),['gemini','google','ambas','claude']);assert.deepEqual(Object.values(predefinicoes).map(p=>p.numero),[1,2,3,4]);
   for(const nome of Object.keys(predefinicoes)){
     const m=montarMatriz(nome);
     assert.deepEqual(Object.keys(m),Object.keys(base));assert.deepEqual(m.orquestrador,base.orquestrador);
     for(const [papel,p] of Object.entries(m)){
-      assert.deepEqual([p.esforco,p.escrita,p.skills],[base[papel].esforco,base[papel].escrita,base[papel].skills],`${nome}/${papel}`);
-      if(papel!=='orquestrador'&&p.executor==='claude')assert.equal(p.escrita.length,0,`${nome}/${papel}: nativo com escrita`);
+      // ARQ-06: a predefinição 4 calibra o esforço por papel para poupar cota; escopo e skills não mudam.
+      assert.deepEqual([p.escrita,p.skills],[base[papel].escrita,base[papel].skills],`${nome}/${papel}`);
+      if(!predefinicoes[nome].subagentesComEscrita)assert.equal(p.esforco,base[papel].esforco,`${nome}/${papel}`);
+      if(papel!=='orquestrador'&&p.executor==='claude'&&!predefinicoes[nome].subagentesComEscrita)assert.equal(p.escrita.length,0,`${nome}/${papel}: nativo com escrita`);
       if(p.executor==='agy')assert.ok(homologados.includes(p.modeloPrincipal.idCli),`${nome}/${papel}: ${p.modeloPrincipal.idCli} não homologado`);
       assert.ok(p.reservas.every(r=>r.provedor===p.modeloPrincipal.provedor));
     }
@@ -178,7 +180,7 @@ test('ARQ-05: as três predefinições mudam só executor e modelo, com modelos 
 });
 test('ARQ-05: predefinição por número ou nome; hook só libera subagente nativo somente leitura da predefinição',()=>{
   assert.equal(resolverPredefinicao('1'),'gemini');assert.equal(resolverPredefinicao(2),'google');assert.equal(resolverPredefinicao('ambas'),'ambas');
-  assert.throws(()=>resolverPredefinicao('4'),/desconhecida/);assert.throws(()=>montarMatriz('openai'),/desconhecida/);
+  assert.equal(resolverPredefinicao('4'),'claude');assert.throws(()=>resolverPredefinicao('5'),/desconhecida/);assert.throws(()=>montarMatriz('openai'),/desconhecida/);
   const a=montarMatriz('ambas');
   assert.equal(subagenteNativoPermitido(a,'revisor-claude'),true);
   for(const t of ['interface','orquestrador','dominio','general-purpose',undefined])assert.equal(subagenteNativoPermitido(a,t),false,String(t));
@@ -221,6 +223,14 @@ test('ARQ-05: materialização das predefinições em fixture; a 3 gera revisor 
   assert.deepEqual(nomes('.claude/agents'),['orquestrador.md']);
   for(const [papel,p] of Object.entries(montarMatriz('gemini')))if(papel!=='orquestrador')assert.equal(json(path.join(dir,`orquestracao/perfis/${papel}.json`)).modeloPrincipal.provedor,'google',papel);
   assert.ok(fs.readFileSync(path.join(dir,'.claude/agents/orquestrador.md')).equals(fs.readFileSync(seguro(raiz,'.claude/agents/orquestrador.md'))),'texto do orquestrador não depende da predefinição');
+  // ARQ-06: a predefinição 4 gera só perfis nativos enxutos, sem Agent, com escrita só nos executores.
+  assert.deepEqual(materializar(dir,{matriz:montarMatriz('claude'),atualizar:true}),{nativos:9,externos:0});
+  assert.deepEqual(nomes('orquestracao/perfis'),[]);
+  const dom=fs.readFileSync(path.join(dir,'.claude/agents/dominio.md'),'utf8'),bat=fs.readFileSync(path.join(dir,'.claude/agents/batedor.md'),'utf8');
+  assert.match(dom,/^model: claude-sonnet-5-5$/m);assert.match(dom,/^tools: Read, Glob, Grep, Edit, Write, Bash$/m);assert.match(dom,/Economia de tokens/);
+  assert.match(bat,/^model: claude-haiku-5-5$/m);assert.match(bat,/^tools: Read, Glob, Grep$/m);
+  for(const f of nomes('.claude/agents'))assert.doesNotMatch(fs.readFileSync(path.join(dir,'.claude/agents',f),'utf8'),/^tools:.*Agent/m,f);
+  assert.ok(fs.readFileSync(path.join(dir,'.claude/agents/orquestrador.md')).equals(fs.readFileSync(seguro(raiz,'.claude/agents/orquestrador.md'))),'orquestrador igual também na 4');
 });
 test('ARQ-04: adaptador desliga a autoatualização do agy em toda execução',()=>{
   assert.equal(ambienteBroker().AGY_CLI_DISABLE_AUTO_UPDATE,'true');
@@ -238,4 +248,31 @@ test('SKILL-01: prompt exige ler as skills do papel, com a adaptação antes da 
   const p=montarPrompt(c,{modeloPrincipal:matriz.interface.modeloPrincipal,esforco:'high',skills:['marca-pactum','shadcn']},'interface',['shadcn']);
   assert.match(p,/leia antes de começar/);assert.match(p,/\.agents\/skills\/marca-pactum\/SKILL\.md/);
   assert.ok(p.indexOf('shadcn/ADAPTACAO-PACTUM.md')<p.indexOf('shadcn/SKILL.md'));assert.ok(p.indexOf('## Skills')<p.indexOf('## Escrita'));
+});
+
+// ARQ-06: predefinição 4 (assinatura do Claude Code) e guarda do painel para subagentes nativos.
+import { decidirPainel } from '../ferramentas/guardas/painel.mjs';
+test('predefinição 4 usa só Claude: Opus no juiz, Sonnet nos demais com escrita/revisão, Haiku no batedor',()=>{
+  const m=montarMatriz('claude');
+  for(const [n,p] of Object.entries(m)){assert.equal(p.executor,'claude',n);assert.equal(p.modeloPrincipal.provedor,'anthropic',n);}
+  assert.equal(m.batedor.modeloPrincipal.idCli,'claude-haiku-5-5');assert.equal(m['juiz-gemini'].modeloPrincipal.idCli,'claude-opus-5-5');
+  for(const n of ['dominio','oraculo','interface','usabilidade','plataforma','revisor-claude'])assert.equal(m[n].modeloPrincipal.idCli,'claude-sonnet-5-5',n);
+  assert.deepEqual(m.interface.escrita,montarMatriz('gemini').interface.escrita,'escopo igual entre predefinições');
+  assert.equal(subagenteNativoPermitido(m,'dominio'),false);assert.equal(subagenteNativoPermitido(m,'dominio',{papel:'dominio'}),true);
+  assert.equal(subagenteNativoPermitido(m,'dominio',{papel:'interface'}),false);assert.equal(subagenteNativoPermitido(m,'revisor-claude'),true);assert.equal(subagenteNativoPermitido(m,'orquestrador'),false);
+});
+test('guarda do painel: sem delegação não interfere; com delegação restringe escrita, terminal e leitura do oráculo',async()=>{
+  const base=temporario('.cache/painel-');fs.mkdirSync(path.join(base,'orquestracao'),{recursive:true});
+  const pre=(tool_name,tool_input)=>decidirPainel({tool_name,tool_input},base);
+  assert.equal(await pre('Write',{file_path:'src/ui/X.tsx'}),null);assert.equal(await pre('Bash',{command:'npm install'}),null);
+  const d={papel:'oraculo',tarefa:'T-900',escrita:['testes/x.test.ts'],leitura:['docs/','src/dominio/tipos.ts'],restringeLeitura:true};
+  fs.writeFileSync(path.join(base,'orquestracao','delegacao-ativa.json'),JSON.stringify(d));
+  assert.equal(await pre('Write',{file_path:path.join(base,'testes','x.test.ts')}),null);
+  for(const f of ['testes/y.test.ts','src/dominio/agua.ts','orquestracao/delegacao-ativa.json','../fora.txt'])assert.match(await pre('Edit',{file_path:f}),/ARQ-06/,f);
+  for(const c of ['./.cache/ferramentas/node/node-v26.13.1-win-x64/node.exe ferramentas/pipeline.mjs rapido','git status','git diff -- src/dominio','node ferramentas/agentes/delegar.mjs --encerrar'])assert.equal(await pre('Bash',{command:c}),null,c);
+  for(const c of ['npm install x','git diff; rm -rf src','git diff $(echo x)','node -e "1"','git push'])assert.match(await pre('Bash',{command:c}),/terminal/,c);
+  assert.equal(await pre('Read',{file_path:'docs/stack-v2.md'}),null);assert.equal(await pre('Read',{file_path:'src/dominio/tipos.ts'}),null);
+  assert.match(await pre('Read',{file_path:'src/dominio/agua.ts'}),/oráculo/);assert.match(await pre('Grep',{pattern:'x'}),/oráculo/);
+  fs.writeFileSync(path.join(base,'orquestracao','delegacao-ativa.json'),'{corrompido');
+  assert.match(await pre('Write',{file_path:'testes/x.test.ts'}),/ilegível/);assert.match(await pre('Bash',{command:'git status'}),/ilegível/);
 });

@@ -1,0 +1,19 @@
+{
+  "runId": "BOOT-claude-escrita-nativo-20261202T222741Z",
+  "origem": "native",
+  "executor": "claude",
+  "predefinicao": "claude",
+  "tarefa": "BOOT-claude-escrita",
+  "papel": "dominio",
+  "status": "sem_alteracao",
+  "modeloPedido": "claude-sonnet-5-5",
+  "modelosObservados": [],
+  "modeloConfere": false,
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto",
+  "baseCommit": "c728b9d8be00a7300d8c52191a932de03325390f",
+  "abertaEm": "2026-12-02T22:27:40.714Z",
+  "encerradaEm": "2026-12-02T22:27:41.276Z",
+  "arquivosDoContrato": [],
+  "foraDoContrato": []
+}

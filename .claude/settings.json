@@ -23,8 +23,7 @@
       "Bash(git push *)",
       "Bash(git tag *)",
       "Bash(wrangler deploy*)",
-      "Bash(wrangler login*)",
-      "Agent"
+      "Bash(wrangler login*)"
     ],
     "defaultMode": "acceptEdits"
   },

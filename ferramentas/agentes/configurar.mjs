@@ -7,14 +7,26 @@ import { raiz, seguro, gravar, serializar, entrada } from '../lib/arquivos.mjs';
 import { matriz as matrizAtiva, trilhas, leituraDoPapel, comandosAgente } from './politica.mjs';
 
 const proprias=['regras-do-dominio','vazamento-temporal','oraculo-independente','interface-pactum','cena-isometrica','acessibilidade-e2e','seguranca-e-deploy','contrato-de-tarefa','veredito','registro-ia','marca-pactum'];
-const textoOrquestrador='Este papel é exercido pela sessão PRINCIPAL INTERATIVA do Lucas no chat do Claude Code no VS Code, sempre na assinatura Claude. Coordene os demais papéis conforme a predefinição ativa (orquestracao/predefinicao.json, ARQ-05): papéis agy pelo adaptador (node ferramentas/agentes/executar.mjs); subagente Claude nativo (ferramenta Agent) só para papel somente leitura que a predefinição ativa declara nativo, e nas demais a ferramenta Agent fica negada. Não use OpenAI/Codex nem claude -p. Máximo 3 ciclos, 1 replanejamento; R3 requer aprovação do diff pelo Lucas.';
+const textoOrquestrador='Este papel é exercido pela sessão PRINCIPAL INTERATIVA do Lucas no chat do Claude Code no VS Code, sempre na assinatura Claude. Coordene os demais papéis conforme a predefinição ativa (orquestracao/predefinicao.json, ARQ-05/ARQ-06): papéis agy pelo adaptador (node ferramentas/agentes/executar.mjs); papéis nativos pela ferramenta Agent, e os com escrita só depois de node ferramentas/agentes/delegar.mjs --papel <papel> --tarefa <id> (predefinição 4). Não use OpenAI/Codex nem claude -p. Máximo 3 ciclos, 1 replanejamento; R3 requer aprovação do diff pelo Lucas.';
+// ARQ-06: na predefinição 4 o perfil é enxuto. O contrato chega no prompt (delegar.mjs) e o perfil
+// só fixa modelo, esforço, ferramentas e as regras de economia de tokens.
+const economia='Economia de tokens (ARQ-06): AGENTS.md já está no seu contexto, não o releia. Leia só os arquivos da leitura do contrato e só os trechos necessários (Grep para achar, Read com offset/limit; de docs/stack-v2.md e docs/roteiro-v2.md, só as seções citadas). Não abra skills externas inteiras: se precisar de uma, leia primeiro .agents/skills/<skill>/ADAPTACAO-PACTUM.md e depois só a seção útil. Não repita o contrato nem cole arquivos na resposta. Termine só com o JSON pedido, curto.';
+const textoNativoEscrita='Subagente nativo da predefinição 4 (ARQ-06), assinatura Claude. Só trabalhe com o contrato entregue no prompt. O hook do painel nega escrita fora dos arquivos exatos do contrato ativo e terminal fora de `./.cache/ferramentas/node/node-v26.13.1-win-x64/node.exe ferramentas/pipeline.mjs rapido` e de git status/diff. Rode esse portão rápido antes de terminar e corrija o que ele apontar; o orquestrador roda o portão completo depois. '+economia;
+const textoNativoLeitura='Subagente nativo da predefinição 4 (ARQ-06), assinatura Claude, somente leitura. Só trabalhe com o contrato entregue no prompt; o diff e as evidências chegam como arquivos citados nele. '+economia;
+function perfilClaudeEnxuto(papel,p,skillList){
+  const leitura=p.escrita.length===0;
+  return `---\nname: ${papel}\ndescription: Papel ${papel} da Pactum (${leitura?'somente leitura':'escrita restrita ao contrato ativo'}); só com contrato entregue pelo orquestrador.\nmodel: ${p.modeloPrincipal.idCli}\neffort: ${p.esforco}\ntools: ${leitura?'Read, Glob, Grep':'Read, Glob, Grep, Edit, Write, Bash'}\n${skillList.length?'skills:\n'+skillList.map(s=>'  - '+s).join('\n')+'\n':''}---\n${leitura?'Somente leitura. Devolva achados por critério, arquivo e linha.':'Escreva apenas os arquivos exatos do contrato ativo, dentro de: '+p.escrita.join(', ')+'.'}\nModelo: ${p.modeloPrincipal.nome}; esforço ${p.esforco}. Reservas: ${p.reservas.map(r=>r.nome).join(' → ')}; nunca ativar automaticamente.\n${leitura?textoNativoLeitura:textoNativoEscrita}\n`;
+}
 const textoNativo='Subagente nativo da predefinição 3 (ARQ-05): roda no Claude Code e consome a assinatura Claude. Responda com o mesmo objeto JSON de veredito do adaptador (veredito, resumo, criterios, achados), citando arquivo e trecho; o orquestrador grava o parecer em orquestracao/execucoes/.';
 
 export function materializar(base=raiz,{matriz=matrizAtiva,atualizar=false}={}){
   const conflito=!atualizar;
   const locais=Object.entries(matriz).filter(([,p])=>p.executor==='claude').map(([n])=>n);
+  const modoClaude=Object.entries(matriz).some(([n,p])=>n!=='orquestrador'&&p.executor==='claude'&&p.escrita.length);
   for(const[papel,p]of Object.entries(matriz)){
-    if(locais.includes(papel)){
+    if(locais.includes(papel)&&modoClaude&&papel!=='orquestrador'){
+      gravar(seguro(base,`.claude/agents/${papel}.md`),perfilClaudeEnxuto(papel,p,p.skills.filter(s=>proprias.includes(s))),{conflito});
+    }else if(locais.includes(papel)){
       const leitura=p.escrita.length===0;
       const tools=leitura?'Read, Glob, Grep':'Read, Glob, Grep, Edit, Write, Bash, Skill';
       const skillList=p.skills.filter(s=>proprias.includes(s));
