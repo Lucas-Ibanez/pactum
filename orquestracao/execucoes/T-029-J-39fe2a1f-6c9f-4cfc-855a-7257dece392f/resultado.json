@@ -1,0 +1,157 @@
+{
+  "runId": "T-029-J-39fe2a1f-6c9f-4cfc-855a-7257dece392f",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-029-J",
+  "papel": "juiz-gemini",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 273962,
+    "output_tokens": 43105,
+    "thinking_tokens": 23497,
+    "cache_read_tokens": 1806965,
+    "total_tokens": 317067
+  },
+  "turnos": 4,
+  "duracaoMs": 469893,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 44,
+  "ferramentasNegadas": [],
+  "invocacoes": 13,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Julgamento conjunto independente T-029-J (papel juiz-gemini, modelo pedido/observado Gemini 4 Neon / gemini-4-neon-high sob predefinição de cotas 1 / ARQ-05, mesmo modelo dos autores; esforço pedido high, não comprovado por telemetria local; risco R3; orientado pela skill .agents/skills/veredito/SKILL.md) dos e2e de aceitação T-028 (commit 216bbbd, ciclos 0–3) e da interface T-029 (execução T-029-97b69c0b-75b1-4e7d-9027-cebf344f08a8, candidato b2e49cc na branch tarefa/T-029 sobre main 8e09ae0). Portão independente BOOT-completo-11935d62-8203-4025-bdbb-2c459974a497 com código 0 (14/14 passos verdes, Vitest 79/79, e2e 141/141 em 2,9 min, guardas 50/50). Conferência independente confirmou que os pareceres anexos T-028-R (PRONTO_FRACO no ciclo 1), T-028-R2 (APROVADO no ciclo 3) e T-029-R (APROVADO) procedem integralmente: (1) os 12 testes 'Aceitação 1' a 'Aceitação 12' em e2e/aceitacao.spec.ts:755-1945 provam na interface cada item do roteiro docs/roteiro-v2.md:548-559 (§20.1) e de orquestracao/tarefas/ACEITACAO-01.md:46-57 com valores derivados das fontes canônicas; (2) os oráculos de motor correspondentes existem e provam as regras de negócio dos critérios 2, 3, 4, 5, 7, 8, 9 e 10 em testes/projecao.oraculo.test.ts:177-467 e do critério 11 em testes/economia.oraculo.test.ts:329-596; (3) não há condições sempre verdadeiras, laços vazios, exceções amplas, leitura de src/, any, test.skip/fixme, retries ou esperas fixas (as regiões vivas nas Aceitações 4 e 11 são verificadas após transição por clique com regiaoViva.length > 0 e a Aceitação 12 valida requisicoesLocais > 0 e requisicoesExternas vazia); (4) a linha 'Ficha técnica' em src/ui/CartoesAssunto.tsx:185-189 e src/textos/pt-BR.ts:179-180 cumpre integralmente API-JORNADA v2.4 (linhas 142-150) a partir apenas de projecao.routine_finding_issued, sem citar D19, sem vazamento temporal e apenas onde o cartão de água aparece (etapas 2–4 e Conclusão, nunca na etapa 1); (5) somente os arquivos autorizados mudaram e nada regrediu. Sem achados bloqueantes ou importantes pendentes (apenas dois achados menores de documentação/cobertura fina). Limite mantido fora do que se afirma (ACEITACAO-01.md:15, docs/roteiro-v2.md:567, docs/stack-v2.md:587): esta aprovação demonstra conformidade técnica da interface e dos motores ao roteiro §20.1 e não prova compreensão por leitor (ensaio de narração/observação de leitura seguem pendentes), validação comercial/economia real nem poderes jurídicos.",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-029/portao.md:3-6 comprova `npm run portao` BOOT-completo-11935d62-8203-4025-bdbb-2c459974a497 no commit b2e49cc com código 0 (14 passos verdes, Vitest 79/79, e2e 141/141 em 2,9 min nos projetos 1280, 1440 e 1920, guardas 50/50) e e2e/ inalterado (`git diff 216bbbd b2e49cc -- e2e/` vazio). .pactum/anexos/orquestracao/execucoes/T-028/vermelho.md:25-27 comprova que no ciclo 3 do T-028 (commit 216bbbd, portão BOOT-completo-a5970caf-6215-43e6-bbb1-495792b9b599, código 1, 3 falhas e 138 aprovados) apenas a Aceitação 4 falhava nos três projetos, pela ausência esperada de 'Ficha técnica: ainda não emitida' em E00. Orientado por .agents/skills/veredito/SKILL.md."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "e2e/aceitacao.spec.ts:755-1945 implementa os 12 testes 'Aceitação 1' a 'Aceitação 12' na ordem de docs/roteiro-v2.md:548-559 e orquestracao/tarefas/ACEITACAO-01.md:46-57, carregando dados apenas de dados/canonico/estados_esperados.json, eventos.json, documentos_manifesto.json e documentos/{D01,D04,D08A,D10}.md (:131-141,471-474). Conferido que as lacunas da T-028-R foram fechadas: Aceitação 1 (:755-894) valida 'Campus Horizonte LLC' em 'Aporte comunitário', proíbe valor monetário, volume, percentual, status, data/horário e 'Posição:' fora da fala aprovada e valida o diálogo único visível com nome acessível não vazio e título canônico + W1 do D01; Aceitação 2 (:896-991) confere E00 inicial e pós-reinício sem 13.000/13000/580/D07; Aceitação 3 (:993-1060) confere D04, blocos separados em E01 e fala em E02; Aceitação 4 (:1062-1183) confere etapa 1, E01 por clique com regiaoViva.length > 0 sem D19, entrada de D19 em E02 e linha 'Ficha técnica' em E00–E07 e Conclusão; Aceitação 5 (:1185-1276) exige identidade exata do cartão de água entre E04 e E05 exceto Procedimento e entrada de D09; Aceitação 6 (:1278-1367) percorre os 19 passos com as 12 palavras e 2 expressões proibidas, exigindo e removendo apenas as 3 frases aprovadas em E03/E04/E07, mais D08A e D10; Aceitação 7 (:1369-1447) confere E09, E10, E13 e E13B; Aceitação 8 (:1449-1483) confere exposição positiva em E08 e US$ 0 de E09 a E13B; Aceitação 9 (:1485-1615) confere ausência do cartão de água de E08 a E14, falas e D12/D13 em E11/E12, ausência de termos de encerramento/eficácia em E11–E14 e resumo da Conclusão; Aceitação 10 (:1617-1652) confere E14 completo; Aceitação 11 (:1654-1821) confere etapas 1–6 por clique com regiaoViva.length > 0 e etapa 'A conta' com selo, premissas e 10 sensibilidades em ordem; Aceitação 12 (:1823-1945) confere cabeçalho fictício, retrato, ausência de simulação de ato real, todos os 23 documentos abertos com 'Documento sintético' e 'CENÁRIO SINTÉTICO' e rede estritamente local (requisicoesLocais > 0, requisicoesExternas === []). Oráculos de motor conferidos em testes/projecao.oraculo.test.ts:177-467 (critérios 2, 3, 4, 5, 7, 8, 9 e 10) e testes/economia.oraculo.test.ts:329-596 (critério 11)."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "src/textos/pt-BR.ts:179-180 define os textos exatos 'Ficha técnica: ainda não emitida' e 'Ficha técnica: emitida' sem citar D19, cumprindo orquestracao/tarefas/API-JORNADA.md:142-150 (v2.4) e ACEITACAO-01.md:38,65. src/ui/CartoesAssunto.tsx:185-189 renderiza `<p className=\"linha-dado\">` imediatamente após a linha 'Procedimento:' (:176-184) lendo apenas `projecao.routine_finding_issued`, derivado no motor puro em src/dominio/projetar.ts:94-97,106-108,125 somente sobre `eventosAte` (false em E00–E01, true em E02–E14 conforme dados/canonico/estados_esperados.json:40,96,153,985), sem cálculo na UI nem vazamento temporal. src/telas/useJornada.ts:87-98,683-686 e src/ui/CartoesAssunto.tsx:360-400 garantem que CartaoAgua só é montado nas etapas 2–4 (E00–E07) e Conclusão (etapa 8), nunca na etapa 1 (projecao === null) nem nas etapas 5–7."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-029/diff-conjunto-T028-T029.patch:1952-1980 mostra alteração mínima restrita ao fim de `.resumo-cartao` em CartaoAgua sem tocar na jornada, visor, etapa 'A conta', falas ou demais cartões. A linha reutiliza `.linha-dado` (src/estilos/app.css:941-946, mesmo padrão de CartaoAgua e CartaoContinuidade:343-345) com IBM Plex Sans local, tokens `--p-text`/`--p-surface`, texto plano acessível sem dependência de cor; `.pactum-ui` (app.css:39-46, `100dvh` com `overflow: clip`) e `.assuntos-regiao` (app.css:863-873 + `useRegiaoRolavel` em src/telas/Jornada.tsx:71-72,268-274) impedem rolagem do documento nos três tamanhos. O portão BOOT-completo-11935d62-8203-4025-bdbb-2c459974a497 (.pactum/anexos/orquestracao/execucoes/T-029/portao.md:5-6) ficou verde (141/141 e2e, 79/79 Vitest, 50/50 guardas, `marca:verificar`) sem nenhuma alteração nos e2e do T-028."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-029/diff-conjunto-T028-T029.patch:1-6,1952-1980 e .pactum/anexos/orquestracao/execucoes/T-029/portao.md:3,6-7 comprovam que apenas e2e/aceitacao.spec.ts (escrita do T-028 em orquestracao/tarefas/T-028.json:20-22), src/textos/pt-BR.ts (+2) e src/ui/CartoesAssunto.tsx (+5) (escrita do T-029 em orquestracao/tarefas/T-029.json:18-22; src/estilos/app.css permaneceu inalterado) foram criados/modificados, sem nenhuma dependência nova nem alteração em package.json ou em outros arquivos."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/aceitacao.spec.ts",
+        "descricao": "Na Aceitação 11 (e2e/aceitacao.spec.ts:1711-1748), o teste já navega por clique através de todos os 16 eventos de E00 a E14, mas aplica `conferirAusenciaEconomiaAposTroca` apenas em 6 passos representativos (um por etapa anterior a 'A conta': inicio, E00, E02, E05, E09 e E14), deixando 11 eventos intermediários sem essa varredura explícita de `marcadoresExclusivosConta`. O risco residual é muito baixo porque todas as seis etapas anteriores são cobertas, `ContaProprietario` só é montado quando `tela === 'conta'` (src/telas/Jornada.tsx:74-77,228) e todas as 19 falas são verificadas por igualdade exata nas Aceitações 6 e 12; ainda assim, registrar essa amostragem é útil para transparência na matriz."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "testes/projecao.oraculo.test.ts",
+        "descricao": "Para a montagem da matriz de aceitação (`orquestracao/execucoes/ACEITACAO-01/matriz.md`, etapa pós-julgamento), convém complementar o mapeamento de orquestracao/tarefas/ACEITACAO-01.md:10 vinculando: (1) testes/economia.oraculo.test.ts:329-596 como oráculo independente do Critério 11; (2) a varredura estática de textos do portão no Critério 6; (3) no Critério 8, o registro de que testes/projecao.oraculo.test.ts:393-405 prova exposição 0 de E09 a E13B (roteiro §20.1 item 8), enquanto a idempotência de 'marco repetido sem efeito' citada em docs/stack-v2.md:562 é regra de `consolidarLancamentosDisponiveis` (src/dominio/financeiro.ts:59-89) fora do arquivo de oráculo de `projetar(ate)`; e (4) no Critério 9, o registro de que o bloco dedicado (:407-414) cobre E12–E14 (recebimento do plano) enquanto E11 (`plan_submitted`) é coberto no loop dos 16 estados (:182-232)."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-029-J",
+  "risco": "R3",
+  "candidatoBase": "b6909c02c05a7942eae36e3d09de2531ce2f6fafbdec6329e8c9f9215190807f",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
