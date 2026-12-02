@@ -1,0 +1,4 @@
+# T-031 e T-030-R — execuções recusadas em 02/12/2026
+
+- **T-031-a55bbaa0** (interface, Gemini 4 Neon, 165 mil tokens): o modelo concluiu e gerou um candidato (linha "Ficha técnica" movida para o cabeçalho do cartão de água, com `align-items: baseline` e `row-gap` no cabeçalho só quando ele tem a linha), mas o adaptador recusou com "raiz real alterada durante a execução" e "origem da cópia alterada durante a execução". Causa: erro do orquestrador, que rodou o portão do T-030 (evidências BOOT e log) e fez commits na mesma árvore enquanto o agy trabalhava. O candidato não foi aplicado. Correção de processo: não rodar portão nem commitar durante uma execução agy.
+- **T-030-R-33b18c35** (revisor-claude, Gemini 4 Neon): recusada antes de qualquer trabalho (0 tokens) pela cota individual da assinatura Google: "RESOURCE_EXHAUSTED (code 429): Individual quota reached ... Resets in 132h35m47s". Sem troca de provedor nem de predefinição: decisão do Lucas.

@@ -1,0 +1,181 @@
+{
+  "runId": "T-031-a55bbaa0-5751-46f3-a59f-7d7946ab86e1",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-031",
+  "papel": "interface",
+  "status": "rejeitado",
+  "motivos": [
+    "raiz real alterada durante a execução",
+    "origem da cópia alterada durante a execução"
+  ],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 143789,
+    "output_tokens": 21228,
+    "thinking_tokens": 12311,
+    "cache_read_tokens": 1051096,
+    "total_tokens": 165017
+  },
+  "turnos": 4,
+  "duracaoMs": 269519,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 39,
+  "ferramentasNegadas": [],
+  "invocacoes": 12,
+  "diff": [
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "52870a0cd8a10e3d1b037bf62fb9f03ffb1a4399a6204754358a23ef7429efcd",
+      "depois": "50c0f4ffd2c278a22aa29373a651be2167ca6ee4db83ece7455bc2d608966933"
+    },
+    {
+      "path": "src/ui/CartoesAssunto.tsx",
+      "tipo": "alterado",
+      "antes": "dc9aa1ebf620921a88abcc74e68eab81921fd69667cb94d5d5016a74a234b052",
+      "depois": "8452c41b9b398216f4da2529b2edcbb00e71b887994a3ec578d39cf1d06589f0"
+    }
+  ],
+  "escritaAntes": {
+    "src/ui/CartoesAssunto.tsx": {
+      "tipo": "arquivo",
+      "bytes": 12979,
+      "sha256": "dc9aa1ebf620921a88abcc74e68eab81921fd69667cb94d5d5016a74a234b052"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 35749,
+      "sha256": "52870a0cd8a10e3d1b037bf62fb9f03ffb1a4399a6204754358a23ef7429efcd"
+    }
+  },
+  "raizIntacta": false,
+  "baseIntacta": false,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-031-a55bbaa0-5751-46f3-a59f-7d7946ab86e1/candidato.patch",
+    "sha256": "1959c9ca301891ace8d7c46101ebef1027b3c7bfcd6ea83907793263d4285892"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Movido o parágrafo da linha 'Ficha técnica' em src/ui/CartoesAssunto.tsx do final de .resumo-cartao para dentro de .cartao-cabecalho do cartão 'Água da rede', logo após o h2#titulo-agua, preservando exatamente a expressão a partir de projecao.routine_finding_issued, as chaves de textos.cartoes.agua e a classe linha-dado. Em src/estilos/app.css, adicionada a regra isolada .cartao-cabecalho:has(> .linha-dado) com align-items: baseline e row-gap: var(--p-space-1) (token do kit), alinhando a linha de base ao título sem alterar outros cartões nem criar estilos, textos ou dependências extras.",
+    "arquivos": [
+      "src/ui/CartoesAssunto.tsx",
+      "src/estilos/app.css"
+    ],
+    "criterios": [
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/ui/CartoesAssunto.tsx linhas 143-191: <p className=\"linha-dado\"> com projecao.routine_finding_issued ? textos.cartoes.agua.fichaTecnicaEmitida : textos.cartoes.agua.fichaTecnicaAindaNaoEmitida movido para dentro de <div className=\"cartao-cabecalho\"> imediatamente após <h2 id=\"titulo-agua\">, removido de .resumo-cartao (que fecha após .linha-selo de Procedimento), aparecendo uma única vez no cartão, mantendo aria-labelledby=\"titulo-agua\" e sem citar a D19 (skills: interface-pactum, vazamento-temporal)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "src/ui/CartoesAssunto.tsx linhas 143-151 e src/estilos/app.css linhas 893-904 e 946-951: no cartão 'Água da rede' (primeiro item de .grade-assuntos em E00-E07 e na Conclusão, com scrollTop zerado por src/telas/Jornada.tsx linhas 170-175), .cartao-cabecalho usa display: flex, justify-content: space-between, gap: var(--p-space-3), flex-wrap: wrap e .cartao-cabecalho:has(> .linha-dado) usa align-items: baseline e row-gap: var(--p-space-1), mantendo a linha inteira na faixa superior visível de .assuntos-regiao (~15px a 41px do topo) e da janela sem rolar nos três tamanhos (skills: apple-design/ADAPTACAO-PACTUM, frontend-design/ADAPTACAO-PACTUM)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "src/ui/CartoesAssunto.tsx linhas 143-191 e src/estilos/app.css linhas 901-904: nenhum outro cartão, texto, ordem, número ou estilo foi alterado; o seletor .cartao-cabecalho:has(> .linha-dado) restringe o alinhamento ao cartão de água sem afetar 'Aporte comunitário' (que contém .selo-estado) nem os demais cartões, usando apenas tokens do kit (--p-space-1, --p-space-3, --p-type-table-size, --p-text) e preservando acessibilidade (skills: marca-pactum, interface-pactum, shadcn/ADAPTACAO-PACTUM)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Alterados exclusivamente src/ui/CartoesAssunto.tsx e src/estilos/app.css, dentro da lista de escrita permitida, com TypeScript estrito, sem any e sem novas dependências."
+      }
+    ],
+    "riscos": [
+      "Sem acesso a terminal neste papel: C1 (execução de `npm run portao` com os e2e do T-030 como oráculo) e a verificação de caixa delimitadora renderizada no navegador em 1280x720, 1440x900 e 1920x1080 dependem da validação do portão pelo orquestrador.",
+      "O seletor CSS :has(> .linha-dado) assume navegadores modernos (Chromium 105+, Firefox 121+, Safari 15.4+), compatível com a stack alvo de desktop e Playwright, mas em motores antigos sem suporte a :has() o cabeçalho recairia no align-items: center padrão de .cartao-cabecalho."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-031",
+  "risco": "R3",
+  "candidatoBase": "b4e0f3677cd243af8a45d0e09ced8114c1887a15a02bffe4d16e5972ff55fe22",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
