@@ -1,0 +1,171 @@
+{
+  "runId": "T-030-a71163a2-6397-496e-b483-81084c99f11c",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-030",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 168869,
+    "output_tokens": 45277,
+    "thinking_tokens": 33448,
+    "cache_read_tokens": 1067326,
+    "total_tokens": 214146
+  },
+  "turnos": 4,
+  "duracaoMs": 493214,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 31,
+  "ferramentasNegadas": [],
+  "invocacoes": 11,
+  "diff": [
+    {
+      "path": "e2e/aceitacao.spec.ts",
+      "tipo": "alterado",
+      "antes": "8fbfc5e9a20bd086665eff55511966a0692b980b0d3422a930d11115a42744bb",
+      "depois": "516c7a0647c0bdf152e3d75833d1835f9594892b2db207e302d0bec8b2982f42"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/aceitacao.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 78278,
+      "sha256": "8fbfc5e9a20bd086665eff55511966a0692b980b0d3422a930d11115a42744bb"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-030-a71163a2-6397-496e-b483-81084c99f11c/candidato.patch",
+    "sha256": "0ade37f6b119b1d61b4819f87c7149a1be927b9032b7a4321cb60001b872163a"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Ajustado o auxiliar conferirLinhaFichaTecnicaNoCartao em e2e/aceitacao.spec.ts para o complemento v2.5 da API-JORNADA (uma ocorrência exata da linha e do rótulo no cartão \"Água da rede\", depois do título \"Água da rede\" e antes de \"Período normal\", sem a linha proibida e sem exigir posição posterior a \"Procedimento:\") e acrescentado o teste \"FICHA-01 — linha Ficha técnica inteira na área visível, sem rolar, de E00 a E07 e na Conclusão (API-JORNADA v2.5)\", que percorre E00 a E07 por clique em \"Avançar história\" e depois abre a Conclusão, medindo via expect.poll o elemento exato da linha (derivada de dados/canonico/estados_esperados.json) contra a área visível do ancestral rolável mais próximo e contra a janela (tolerância de 1 px), além de exigir ausência de rolagem do documento e scrollTop igual a 0. Decisões orientadas pelas skills acessibilidade-e2e, vazamento-temporal, motion-design (ADAPTACAO-PACTUM), marca-pactum, web-design-guidelines (ADAPTACAO-PACTUM) e apple-design (ADAPTACAO-PACTUM).",
+    "arquivos": [
+      "e2e/aceitacao.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "e2e/aceitacao.spec.ts linhas 754-809 (conferirLinhaFichaTecnicaNoCartao exige posFicha < posPeriodoNormal, falhando na posição v2.4 da Aceitação 4) e linhas 811-978, 2172-2219 (FICHA-01 exige cabeNoAncestral e cabeNaJanela sem rolar, falhando em 1280×720 e 1440×900 na interface atual); verificação efetiva de npm run portao reservada ao orquestrador (ambiente sem terminal)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "e2e/aceitacao.spec.ts linhas 125-147, 811-978 e 2172-2219: navega de ?v=2.0&evento=E00 até E07 clicando em \"Avançar história\" (esperando passo, fala e região viva com auxiliares existentes) e depois ?v=2.0&tela=conclusao; localiza dentro da região \"Água da rede\" o elemento mais interno cujo texto normalizado é exatamente a linha de estados_esperados.json, verifica visibilidade, mede getBoundingClientRect() contra clientLeft/clientTop + clientWidth/clientHeight do primeiro ancestral com overflow-y auto ou scroll e contra window.innerWidth/innerHeight (tolerância de 1 px), exige scrollHeight <= innerHeight + 1, scrollY === 0 e scrollTop === 0 via expect.poll, sem rolar e sem supor tag ou classe de layout (skills acessibilidade-e2e, vazamento-temporal e motion-design/ADAPTACAO-PACTUM)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "e2e/aceitacao.spec.ts linhas 750-809 e 1368-1408: conferirLinhaFichaTecnicaNoCartao exige toContain(linhaEsperada), not.toContain(linhaProibida), exatamente 1 ocorrência da linha e 1 do rótulo \"Ficha técnica:\", posFicha >= posTitulo + tituloCartao.length e posFicha < posPeriodoNormal, removendo a exigência de vir depois de \"Procedimento:\" e mantendo todas as demais asserções intactas (inclusive presença de \"Procedimento:\" e todas as conferências da Aceitação 4)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "e2e/aceitacao.spec.ts linhas 125-147, 750-978 e 2172-2219: TypeScript estrito com interfaces readonly e type guard (no): no is HTMLElement sem any implícito, uso exclusivo de expect.poll e auto-wait do Playwright (sem waitForTimeout/esperas fixas, retries, test.skip ou test.fixme), sem dependências novas e sem leitura de src/."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente e2e/aceitacao.spec.ts foi modificado neste workspace."
+      }
+    ],
+    "riscos": [
+      "Sem terminal disponível neste workspace, não foi possível executar tsc, lint ou npm run portao localmente; a validação de compilação TypeScript, ESLint e do vermelho documentado (Aceitação 4 e FICHA-01) depende da execução do portão pelo orquestrador.",
+      "Caso uma implementação futura remova overflow-y auto/scroll de todos os ancestrais intermediários da região \"Água da rede\" em 1920 × 1080 (em vez de manter overflow-y: auto conforme ACABAMENTO-01 §A1), ancestralEncontrado retornará false em FICHA-01, o que está alinhado ao contrato que exige a medição contra o ancestral rolável mais próximo com overflow-y auto ou scroll."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-030",
+  "risco": "R3",
+  "candidatoBase": "da297f5a1fde5b9b352d9d7593497c6b4365add12fb059ae52b4f85be04d5817",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
