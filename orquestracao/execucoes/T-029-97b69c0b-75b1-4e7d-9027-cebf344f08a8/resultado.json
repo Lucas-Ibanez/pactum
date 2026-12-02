@@ -1,0 +1,187 @@
+{
+  "runId": "T-029-97b69c0b-75b1-4e7d-9027-cebf344f08a8",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-029",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 139069,
+    "output_tokens": 18790,
+    "thinking_tokens": 10312,
+    "cache_read_tokens": 1018570,
+    "total_tokens": 157859
+  },
+  "turnos": 4,
+  "duracaoMs": 222043,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 37,
+  "ferramentasNegadas": [],
+  "invocacoes": 11,
+  "diff": [
+    {
+      "path": "src/textos/pt-BR.ts",
+      "tipo": "alterado",
+      "antes": "17ca5f8f194b304e738c9e6315bd4a265c8e27badbf2b2c14a1b1a7d584b702c",
+      "depois": "4975d549cefadfbb076d93dd3bf26870d103dd04962d848b6f6ae0f5a2ca55e1"
+    },
+    {
+      "path": "src/ui/CartoesAssunto.tsx",
+      "tipo": "alterado",
+      "antes": "047c961750c111242bbb6897c564f32a71afa46d464b546ce43a9c87bc59db6e",
+      "depois": "dc9aa1ebf620921a88abcc74e68eab81921fd69667cb94d5d5016a74a234b052"
+    }
+  ],
+  "escritaAntes": {
+    "src/ui/CartoesAssunto.tsx": {
+      "tipo": "arquivo",
+      "bytes": 12771,
+      "sha256": "047c961750c111242bbb6897c564f32a71afa46d464b546ce43a9c87bc59db6e"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 16445,
+      "sha256": "17ca5f8f194b304e738c9e6315bd4a265c8e27badbf2b2c14a1b1a7d584b702c"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 35749,
+      "sha256": "52870a0cd8a10e3d1b037bf62fb9f03ffb1a4399a6204754358a23ef7429efcd"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-029-97b69c0b-75b1-4e7d-9027-cebf344f08a8/candidato.patch",
+    "sha256": "231f4e06e2391b11cd3d787dd649130d64b1c610f507d712fc035e5a930bdef2"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Adicionada no cartão \"Água da rede\" (src/ui/CartoesAssunto.tsx), logo após a linha \"Procedimento\", a linha de situação da ficha técnica lida diretamente de projecao.routine_finding_issued, com os textos centralizados em src/textos/pt-BR.ts (\"Ficha técnica: ainda não emitida\" quando falso e \"Ficha técnica: emitida\" quando verdadeiro), sem citar a D19, sem cálculo no componente, sem aparecer na etapa 1 e sem alterar nenhum outro texto, ordem, número, cartão ou estilo.",
+    "arquivos": [
+      "src/textos/pt-BR.ts",
+      "src/ui/CartoesAssunto.tsx"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "Implementação em TypeScript estrito sem any nem dependências novas em src/textos/pt-BR.ts (linhas 179-180) e src/ui/CartoesAssunto.tsx (linhas 185-189), alinhada à decisão D1 (opção A) de orquestracao/tarefas/ACEITACAO-01.md e ao complemento v2.4 de orquestracao/tarefas/API-JORNADA.md; a execução de npm run portao com os e2e do T-028 fica a cargo do orquestrador."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "src/textos/pt-BR.ts linhas 179-180 definem fichaTecnicaAindaNaoEmitida: 'Ficha técnica: ainda não emitida' e fichaTecnicaEmitida: 'Ficha técnica: emitida' sem citar D19. src/ui/CartoesAssunto.tsx linhas 185-189 renderizam <p className=\"linha-dado\"> logo após a linha Procedimento em CartaoAgua usando apenas projecao.routine_finding_issued (tipado em src/dominio/projecao.ts linha 58). Como CartaoAgua só é montado quando projecao !== null (src/ui/CartoesAssunto.tsx linhas 360-407) e ASSUNTOS_POR_ETAPA em src/telas/useJornada.ts linhas 87-98 não foi alterado, a linha aparece apenas nas etapas 2 a 4 (E00-E07) e na Conclusão, e nunca na etapa 1. Orientado pelas skills interface-pactum e vazamento-temporal."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "A nova linha reutiliza exatamente a classe .linha-dado de src/estilos/app.css linhas 941-946 (mesmo padrão das linhas vizinhas de .resumo-cartao em CartaoAgua e da linha seguinte a .linha-selo em CartaoContinuidade, linhas 329-340), preservando fonte local IBM Plex Sans, caixa de frase em PT-BR e contraste (--p-text sobre --p-surface). Não foi preciso editar src/estilos/app.css porque .pactum-ui (linhas 39-46) limita a altura a 100dvh com overflow: clip e .assuntos-regiao (linhas 863-873, com useRegiaoRolavel) absorve a altura extra com rolagem interna acessível nos três tamanhos (1280x720, 1440x900 e 1920x1080). Orientado pelas skills marca-pactum, interface-pactum, frontend-design (ADAPTACAO-PACTUM.md) e apple-design (ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Nenhum outro cartão, tela, fala da analista, lista de evidências, visor, controle de navegação ou etapa \"A conta\" foi modificado; apenas o final de .resumo-cartao em CartaoAgua (src/ui/CartoesAssunto.tsx linhas 185-189) e duas chaves novas em textos.cartoes.agua (src/textos/pt-BR.ts linhas 179-180) foram acrescentados."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente src/textos/pt-BR.ts e src/ui/CartoesAssunto.tsx foram alterados (ambos autorizados na cláusula de escrita); src/estilos/app.css permaneceu intacto por não exigir ajuste de espaçamento; nenhuma dependência nova foi adicionada."
+      }
+    ],
+    "riscos": [
+      "Ambiente sem terminal: compilação TypeScript, lint, marca:verificar e os testes e2e (incluindo e2e/aceitacao.spec.ts do T-028 e verificação visual/sem rolagem do documento em 1280x720, 1440x900 e 1920x1080) não foram executados aqui e dependem da execução de npm run portao pelo orquestrador."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-029",
+  "risco": "R3",
+  "candidatoBase": "f0f1dc7a314fe82ecac88b8d15357855e022c1003bcf7e49a0a94a1793d9e14f",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
