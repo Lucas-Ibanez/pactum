@@ -1,0 +1,73 @@
+{
+  "id": "T-021-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "e2e/economia.spec.ts",
+    "e2e/jornada.spec.ts",
+    "e2e/evidencias.spec.ts",
+    "orquestracao/tarefas/T-021.json",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-021.md",
+    "dados/canonico/dados/sensibilidades.csv",
+    "dados/canonico/dados/economia_tres_anos.csv",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/documentos/",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/CONTENT.md",
+    "design/branding/ACCESSIBILITY.md"
+  ],
+  "anexos": [
+    "orquestracao/execucoes/T-021/vermelho.md",
+    "orquestracao/execucoes/T-021/diff-ajustes.patch",
+    "orquestracao/execucoes/T-021-7fe45f23-17f0-4dfa-aa7a-a5535f19a820/resposta.md"
+  ],
+  "instrucoes": "Revise de forma independente os e2e T-021 da etapa 7 \"A conta para o proprietário\", no commit f3f1ea2 da branch tarefa/T-021 (parte de tarefa/T-023 em ae23fa6): e2e/economia.spec.ts (novo, leia-o inteiro) e os ajustes em e2e/jornada.spec.ts e e2e/evidencias.spec.ts (diff no anexo diff-ajustes.patch). Contrato: orquestracao/tarefas/T-021.json; interface sob teste: Parte B de orquestracao/tarefas/API-ECONOMIA.md, com o complemento v2.3 da API-JORNADA e o complemento da API-EVIDENCIAS. A interface ainda não existe: o C1 é o vermelho documentado no anexo vermelho.md (só o passo e2e falha, 57 falhas em 19 testes, todas por falta da etapa 7). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Confira: (1) cobertura da Parte B inteira, item por item: navegação por botão e URL, pushState/popstate, teclado e exclusões, progresso com oito itens, cabeçalho sem Posição, fala exata e região viva, data-pose analisando, selo, destaque, tabela dos três anos com caption e cabeçalhos, premissas, economia recorrente, diálogo de sensibilidades (texto, dez rótulos e valores na ordem, notas, fechamento, foco contido com expect.poll, retorno de foco, teclas bloqueadas, fechamento na troca de passo), D18 com visor, sem rolagem, axe com e sem diálogo, alvos de 44 px e vazamento em E00 e E14; (2) os valores esperados vêm das colunas de resultado dos CSV e do roteiro, com o formato do contrato, e coincidem com a tabela da Parte B (inclusive US$ 194,1 mil, +US$ 55,9 mil, -US$ 60 mil, -US$ 20 mil e US$ 0); nada importado de src/; (3) os ajustes em jornada.spec.ts e evidencias.spec.ts mudam só o que a etapa nova exige (oito etapas, E14 para a etapa 7, Conclusão como etapa 8 voltando para a 7, poses, falas, percurso, vazamento, lista do D18 na etapa 7 e ausência na 8), sem remover ou afrouxar nenhuma asserção anterior; a correção do T-023 (expect.poll no passo 2 do teste de fechamento) está intacta; (4) nenhum teste passaria com uma interface errada (asserções fracas, laços vazios, condições sempre verdadeiras) nem falharia com uma interface correta (exigências fora do contrato, dependência de detalhe de implementação, seletores frágeis, leitura síncrona de foco depois de tecla); (5) tempo: sem esperas fixas, retries, test.skip ou test.fixme; a suíte deve caber no limite de 90 s por teste e no passo e2e de 600 s com folga. Avalie C1 a C5 do T-021. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: o portão falha só no passo e2e, nos testes da etapa 7 (novos e ajustados); fica verde junto com a interface T-022"
+    },
+    {
+      "id": "C2",
+      "esperado": "etapa 7 coberta por inteiro: navegação, URL, teclado, progresso, fala, pose, selo, destaque, tabela, premissas, recorrente, sensibilidades, D18, rolagem, axe, alvos e vazamento"
+    },
+    {
+      "id": "C3",
+      "esperado": "jornada.spec.ts e evidencias.spec.ts ajustados só no que a etapa nova muda, sem afrouxar asserções; correção do T-023 preservada"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato; valores derivados dos dados canônicos e do roteiro; nada importado de src/"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/economia.spec.ts, e2e/jornada.spec.ts e e2e/evidencias.spec.ts alterados"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o contrato.' (Parte B da API-ECONOMIA, etapa A conta para o proprietário; decisão ECONOMIA-02: 'Vamos seguir com a opção (a) uma etapa nova')."
+  },
+  "cadeia": {
+    "candidato": "f3f1ea2 (tarefa/T-021)",
+    "julgamento": "juiz-gemini junto com a interface T-022"
+  }
+}
