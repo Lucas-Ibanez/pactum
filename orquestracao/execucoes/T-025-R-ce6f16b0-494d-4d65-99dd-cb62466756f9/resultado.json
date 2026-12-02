@@ -1,0 +1,157 @@
+{
+  "runId": "T-025-R-ce6f16b0-494d-4d65-99dd-cb62466756f9",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-025-R",
+  "papel": "revisor-claude",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 136956,
+    "output_tokens": 31566,
+    "thinking_tokens": 17292,
+    "cache_read_tokens": 716672,
+    "total_tokens": 168522
+  },
+  "turnos": 4,
+  "duracaoMs": 326855,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 33,
+  "ferramentasNegadas": [],
+  "invocacoes": 11,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Revisão independente do T-025 (contrato T-025-R; execução T-025-57edc30c-6fe9-49b9-bc9f-8ec165501c98; candidato commit 0e02ea7 da branch tarefa/T-025, partindo de tarefa/T-024/28c16df com os e2e do T-024 no commit 90dc6b7; portão independente BOOT-completo-cd1639bd-3af3-4f58-96f1-a173e321bf7b com código 0 e 105/105 e2e verdes ante 12 falhas no vermelho do T-024; modelo pedido gemini-4-neon-high e esforço high em orquestracao/tarefas/T-025.json:6-7, não comprováveis de forma independente sem terminal). Os cinco critérios C1–C5 estão atendidos, sem achado bloqueante nem importante. (1) src/ui/useRegiaoRolavel.ts mede excesso > 1 px nos dois eixos (scrollHeight - clientHeight > 1 || scrollWidth - clientWidth > 1), reavalia ao montar, em window resize, na troca de dependencia, por ResizeObserver no contêiner e nos filhos diretos, MutationObserver childList e document.fonts.ready; desconecta observadores, cancela rAF/listener e guarda atualizações com flag ativo, sem vazamento nem laço de renderização (setState com bailout por igualdade). Nos seis chamadores, não há estado obsoleto de ref nem falha com fontes, imagens ou carregamento sob demanda (lazy/Suspense). (2) Os seis contêineres (Jornada.tsx .assuntos-regiao, EvidenciasPasso.tsx .evidencias-passo, ContaProprietario.tsx .conta-regiao, SensibilidadesDialogo.tsx .sensibilidades-tabela-regiao, DocumentoAbertura.tsx .tabela-scroll e DocumentoMarkdown.tsx .tabela-scroll) usam o gancho único, aplicam tabIndex={0} somente com excesso e undefined sem excesso, e preservam papéis, nomes acessíveis, refs, classes e comportamento; na revisão de código de DocumentoMarkdown.tsx (não exercitada pelos e2e por ausência de tabelas nos documentos atuais), TabelaRolavel preserva caption, role=\"region\", aria-label e recálculo por tabela; em SensibilidadesDialogo.tsx, TabelaSensibilidades preserva integralmente conteúdo, ordem, foco inicial, fechamento e números. (3) Em src/estilos/app.css, padding: 6px (.conta-regiao, .assuntos-regiao, .tabela-scroll), paddings >= 8px preservados (.evidencias-passo, .sensibilidades-tabela-regiao) e scroll-padding: 8px nos quatro lados comportam o contorno de foco do kit (2 px + 3 px = 5 px) sem alterar o layout além do espaçamento e sem rolagem do documento nos três viewports. (4) textos.jornada.colunaNarrativaRegiao e textos.evidencias.abrirDocumento foram removidas de src/textos/pt-BR.ts sem uso remanescente. (5) Somente os nove arquivos da escrita foram alterados, sem e2e modificados, sem any e sem dependências novas. (6) Consistente com o kit de marca e design/branding/ACCESSIBILITY.md. Revisão orientada pelas skills veredito, marca-pactum, web-design-guidelines (com ADAPTACAO-PACTUM.md) e regras-do-dominio (confirmando ausência de alteração no domínio).",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-025/portao.md:3-6 e .pactum/anexos/orquestracao/execucoes/T-024/vermelho.md:5-16 — portão independente BOOT-completo-cd1639bd-3af3-4f58-96f1-a173e321bf7b no commit 0e02ea7 com código 0 nos 14 passos (typecheck, lint, Vitest 79/79, varredura, Vite, orçamento, marca, e2e 105/105 em 1,8 min superando as 12 falhas de A1/A2 do vermelho T-024, e guardas 50/50); git diff 90dc6b7 0e02ea7 -- e2e/ vazio confirma e2e do T-024 presentes e inalterados. Orientado pela skill veredito."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "Gancho único src/ui/useRegiaoRolavel.ts:4-109 (LIMIAR_EXCESSO_PX = 1, excedeAreaVisivel vertical e horizontal, useLayoutEffect com ResizeObserver no contêiner e filhos diretos via sincronizarFilhos, MutationObserver childList, window resize, microtask + requestAnimationFrame, document.fonts.ready e limpeza completa nas linhas 98-105) aplicado nos seis contêineres: src/telas/Jornada.tsx:71-72,268-274 (.assuntos-regiao com passoChave, role=\"group\", aria-labelledby e ref preservados); src/ui/EvidenciasPasso.tsx:32-36,49-54 (.evidencias-passo com passoId e evidencias.length); src/ui/ContaProprietario.tsx:39-40,55-61 (.conta-regiao com evidencias.length); src/ui/SensibilidadesDialogo.tsx:23-90,124 (TabelaSensibilidades montada dentro de {aberto && ...} para .sensibilidades-tabela-regiao, preservando tabela, foco inicial e fechamento); src/ui/DocumentoAbertura.tsx:8-26,40 (TabelaAbertura para .tabela-scroll preservando aria-label e caption); src/ui/DocumentoMarkdown.tsx:22-79 (TabelaRolavel via components memoizado para .tabela-scroll preservando rotuloTabela, legendaTabela, caption e reavaliação por tabela). Orientado pelas skills veredito e web-design-guidelines (Accessibility/Focus States/Performance, via ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "A2 em src/estilos/app.css:34-37 (foco do kit: outline 2px solid var(--p-focus) + outline-offset 3px = 5 px), 863-873 (.assuntos-regiao: padding 6px, scroll-padding 8px), 1211-1215 (.tabela-scroll: padding 6px, scroll-padding 8px), 1218-1233 e 1742-1746 (.evidencias-passo: padding 12 px / 8 px 12 px preservado, scroll-padding 8px), 1421-1431 (.conta-regiao: padding elevado de 3px para 6px, scroll-padding 8px) e 1654-1664 (.sensibilidades-tabela-regiao: padding 8 px 12 px preservado, scroll-padding 8px), validado também pelos e2e de A2 em e2e/economia.spec.ts:2065-2198 (105/105 verdes em portao.md:5). A4 em .pactum/anexos/orquestracao/execucoes/T-025/diff-completo.patch:84-105 e src/textos/pt-BR.ts:31-38,251-265: removidas textos.jornada.colunaNarrativaRegiao e textos.evidencias.abrirDocumento, com grep sem resultados em src, testes e e2e (portao.md:8). Orientado pelas skills marca-pactum e web-design-guidelines (Focus States, via ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-025/diff-completo.patch:1-624 e .pactum/anexos/orquestracao/execucoes/T-025/portao.md:5 — nenhuma alteração em narrativa, números, filtro temporal, foco inicial/retorno de diálogos ou estrutura de .pactum-ui (src/estilos/app.css:39-46, 100dvh, overflow: clip) e .coluna-narrativa (src/estilos/app.css:721-731, padding: 6px, overflow: hidden); tokens --p-* preservados sem cor literal nem fonte fora da camada gerada (src/estilos/tokens.css:1-185, marca:verificar verde); conformidade com design/branding/ACCESSIBILITY.md:13-35 (sem tabindex positivo, foco visível e inteiro, overscroll-behavior: contain, semântica de tabelas e regiões); domínio intocado (Vitest 79/79, guardas 50/50, e2e 105/105). Orientado pelas skills marca-pactum, regras-do-dominio e web-design-guidelines (via ADAPTACAO-PACTUM.md)."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-025/diff-completo.patch:1,55,84,105,134,200,314,346,510 e .pactum/anexos/orquestracao/execucoes/T-025/portao.md:3,6-7 — apenas os nove arquivos exatos de orquestracao/tarefas/T-025.json:18-28 foram criados/modificados (204 inserções, 106 remoções); e2e/, package.json, lockfile e arquivos de domínio/configuração inalterados; TypeScript estrito sem any (usa unknown em src/ui/useRegiaoRolavel.ts:21) e lint/typecheck verdes."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "src/ui/useRegiaoRolavel.ts:25-38",
+        "descricao": "O efeito depende de [ref, dependencia] (linha 106), assumindo que toda montagem condicional ou troca do elemento DOM em ref.current altera dependencia. Os seis chamadores atuais do T-025 cumprem essa pré-condição (Jornada.tsx varia passoChave, EvidenciasPasso.tsx varia passoId e evidencias.length, e os demais mantêm o contêiner montado durante todo o ciclo de vida do componente/subcomponente), mas um chamador futuro que monte o contêiner condicionalmente sem refletir a condição em dependencia manteria o gancho preso em false sem observadores."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/ui/DocumentoMarkdown.tsx:53-79",
+        "descricao": "components.table é uma função wrapper recriada no useMemo quando rotuloTabela, legendaTabela ou conteudo mudam (linha 78). No uso atual em VisorDocumento.tsx:179-182 os rótulos são constantes e a troca de conteudo já representa outro documento, sem impacto funcional; caso rotuloTabela ou legendaTabela passem a variar dinamicamente para o mesmo documento no futuro, React remontaria TabelaRolavel e perderia a posição de rolagem."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-025-R",
+  "risco": "R3",
+  "candidatoBase": "de74ef9fa084778cd835cbd14856cd6184e99e2b3b6ec42bf169789471eeda7f",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
