@@ -6,7 +6,9 @@
   "modelo": "gemini-4-neon-high",
   "esforco": "high",
   "comandos": [],
-  "anexos": [],
+  "anexos": [
+    "orquestracao/escaladas.md"
+  ],
   "ciclos": 0,
   "replanejamentos": 0,
   "aprovacaoPlano": {
@@ -20,10 +22,9 @@
   ],
   "leitura": [
     "orquestracao/tarefas/ACABAMENTO-01.md",
-    "orquestracao/escaladas.md",
     "src/estilos/"
   ],
-  "instrucoes": "Leia a regra A6 de orquestracao/tarefas/ACABAMENTO-01.md e a linha VARREDURA-FONTE de orquestracao/escaladas.md. Em ferramentas/varredura.ts: (1) extraia a conferência de fontes para uma função pura exportada fonteForaDaCamada(texto: string): boolean, que devolve verdadeiro quando o texto tem font-family que não começa por var(--p-font- (com ou sem espaços depois dos dois-pontos) ou tem @font-face, usando /font-family\\s*:(?!\\s*var\\(--p-font-)/ e /@font-face/; (2) faça o laço da varredura usar essa função, com a mesma mensagem de erro; (3) envolva a execução da varredura (leitura do package.json, laços e saída) numa função e só a execute quando o arquivo for a entrada do processo, com o ajudante entrada(import.meta.url) de ./lib/arquivos.mjs, como o compilador de dados faz, para que importar a função não rode a varredura. Não mude nenhuma outra regra, mensagem ou código de saída. TypeScript estrito, sem dependências novas.",
+  "instrucoes": "Leia a regra A6 de orquestracao/tarefas/ACABAMENTO-01.md e a linha VARREDURA-FONTE do anexo escaladas.md. Em ferramentas/varredura.ts: (1) extraia a conferência de fontes para uma função pura exportada fonteForaDaCamada(texto: string): boolean, que devolve verdadeiro quando o texto tem font-family que não começa por var(--p-font- (com ou sem espaços depois dos dois-pontos) ou tem @font-face, usando /font-family\\s*:(?!\\s*var\\(--p-font-)/ e /@font-face/; (2) faça o laço da varredura usar essa função, com a mesma mensagem de erro; (3) envolva a execução da varredura (leitura do package.json, laços e saída) numa função e só a execute quando o arquivo for a entrada do processo, com o ajudante entrada(import.meta.url) de ./lib/arquivos.mjs, como o compilador de dados faz, para que importar a função não rode a varredura. Não mude nenhuma outra regra, mensagem ou código de saída. TypeScript estrito, sem dependências novas.",
   "artefatos": [
     "ferramentas/varredura.ts"
   ],
