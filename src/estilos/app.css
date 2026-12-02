@@ -189,7 +189,7 @@ button {
   flex-shrink: 0;
 }
 
-/* Progresso da jornada (7 etapas) */
+/* Progresso da jornada (8 etapas) */
 .progresso-jornada {
   flex-shrink: 0;
   overflow: visible;
@@ -215,7 +215,7 @@ button {
   width: 100%;
   min-height: 44px;
   min-width: 44px;
-  padding: var(--p-space-2) var(--p-space-3);
+  padding: var(--p-space-2);
   border-radius: var(--p-radius-sm);
   display: inline-flex;
   align-items: center;
@@ -1414,6 +1414,279 @@ p {
   margin: var(--p-space-5) 0;
 }
 
+/* Etapa 7: A conta para o proprietário */
+.conta-regiao {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 8px;
+  border-radius: var(--p-radius-md);
+  padding: 3px;
+}
+
+.conta-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-2);
+  min-width: 0;
+}
+
+.conta-hipotese {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  padding: var(--p-space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--p-space-2);
+  min-width: 0;
+}
+
+.conta-selo-hipotese {
+  font-size: var(--p-type-label-size);
+  line-height: var(--p-type-label-line);
+  font-weight: 500;
+  margin: 0;
+  border: 1px solid var(--p-border);
+}
+
+.conta-hipotese-texto {
+  font-size: var(--p-type-table-size);
+  line-height: 1.4;
+  color: var(--p-text-muted);
+}
+
+.conta-destaque {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-left: 4px solid var(--p-primary);
+  border-radius: var(--p-radius-md);
+  padding: var(--p-space-3) var(--p-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-1);
+  min-width: 0;
+}
+
+.conta-destaque-principal {
+  font-size: var(--p-type-body-size);
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--p-text);
+}
+
+.conta-destaque-valor {
+  font-size: var(--p-type-h2-size);
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--p-text);
+}
+
+.conta-destaque-subtitulo {
+  font-size: var(--p-type-table-size);
+  line-height: var(--p-type-table-line);
+  color: var(--p-text-muted);
+}
+
+.conta-bloco {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  padding: var(--p-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-2);
+  min-width: 0;
+}
+
+.conta-subtitulo {
+  font-size: var(--p-type-body-size);
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--p-text);
+  margin: 0;
+}
+
+.conta-tabela-envoltoria {
+  width: 100%;
+  min-width: 0;
+}
+
+.tabela-economia {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--p-type-table-size);
+  line-height: var(--p-type-table-line);
+  color: var(--p-text);
+}
+
+.tabela-economia caption {
+  text-align: left;
+  font-size: var(--p-type-body-size);
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--p-text);
+  padding: 0 0 var(--p-space-2) 0;
+}
+
+.tabela-economia th,
+.tabela-economia td {
+  padding: var(--p-space-2);
+  border-bottom: 1px solid var(--p-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela-tres-anos th,
+.tabela-tres-anos td {
+  padding: var(--p-space-2) 5px;
+}
+
+.tabela-tres-anos th:first-child,
+.tabela-tres-anos td:first-child {
+  padding-left: 0;
+}
+
+.tabela-tres-anos th:last-child,
+.tabela-tres-anos td:last-child {
+  padding-right: 0;
+}
+
+.tabela-economia thead th {
+  font-size: var(--p-type-label-size);
+  line-height: var(--p-type-label-line);
+  font-weight: 600;
+  color: var(--p-text-muted);
+  border-bottom: 1px solid var(--p-control-border);
+  white-space: nowrap;
+}
+
+.tabela-economia thead td {
+  border-bottom: 1px solid var(--p-control-border);
+}
+
+.tabela-economia tbody th {
+  font-weight: 500;
+  color: var(--p-text);
+}
+
+.tabela-economia .coluna-numerica {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabela-tres-anos .linha-diferenca th,
+.tabela-tres-anos .linha-diferenca td {
+  font-weight: 600;
+  background: var(--p-canvas);
+  border-bottom: 0;
+}
+
+.conta-premissas-lista {
+  margin: 0;
+  padding-left: var(--p-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-1);
+  font-size: var(--p-type-table-size);
+  line-height: 1.4;
+  color: var(--p-text);
+}
+
+.conta-recorrente {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  padding: var(--p-space-3);
+  font-size: var(--p-type-table-size);
+  line-height: 1.4;
+  color: var(--p-text);
+}
+
+.conta-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--p-space-3);
+}
+
+.conta-regiao .evidencias-passo {
+  flex: 0 0 auto;
+  min-height: auto;
+  overflow-y: visible;
+}
+
+/* Diálogo de sensibilidades do cenário */
+.sensibilidades-dialogo {
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--p-space-6);
+}
+
+.sensibilidades-cabecalho {
+  flex-shrink: 0;
+  align-items: center;
+  margin-bottom: var(--p-space-2);
+}
+
+.sensibilidades-cabecalho h2 {
+  margin-top: 0;
+}
+
+.sensibilidades-descricao {
+  flex-shrink: 0;
+  margin-bottom: var(--p-space-3);
+  font-size: var(--p-type-table-size);
+  line-height: 1.4;
+  color: var(--p-text-muted);
+}
+
+.sensibilidades-tabela-regiao {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 8px;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-sm);
+  padding: var(--p-space-2) var(--p-space-3);
+  background: var(--p-surface);
+}
+
+.tabela-sensibilidades caption {
+  font-size: var(--p-type-label-size);
+  padding-bottom: var(--p-space-2);
+}
+
+.tabela-sensibilidades .linha-cenario-base th,
+.tabela-sensibilidades .linha-cenario-base td {
+  background: var(--p-canvas);
+  font-weight: 600;
+}
+
+.tabela-sensibilidades tbody tr:last-child th,
+.tabela-sensibilidades tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sensibilidades-notas {
+  flex-shrink: 0;
+  margin-top: var(--p-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-1);
+  font-size: var(--p-type-meta-size);
+  line-height: var(--p-type-meta-line);
+  color: var(--p-text-muted);
+}
+
 /* Adaptação vertical para janelas 1440x900 e 1280x720 sem rolagem do documento */
 @media (max-height: 920px) {
   .jornada-principal {
@@ -1472,6 +1745,26 @@ p {
   .evidencias-passo h2 {
     font-size: var(--p-type-table-size);
     line-height: 1.3;
+  }
+
+  .conta-hipotese,
+  .conta-destaque,
+  .conta-bloco,
+  .conta-recorrente {
+    padding: var(--p-space-2) var(--p-space-3);
+  }
+
+  .conta-destaque-valor {
+    font-size: var(--p-type-h3-size);
+  }
+
+  .sensibilidades-dialogo {
+    padding: var(--p-space-5);
+  }
+
+  .tabela-sensibilidades th,
+  .tabela-sensibilidades td {
+    padding: 6px var(--p-space-2);
   }
 }
 

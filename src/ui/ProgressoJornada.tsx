@@ -1,7 +1,7 @@
 import { textos } from '../textos/pt-BR';
 import type { EtapaJornada } from '../textos/pt-BR';
 
-const ETAPAS: readonly EtapaJornada[] = [1, 2, 3, 4, 5, 6, 7];
+const ETAPAS: readonly EtapaJornada[] = [1, 2, 3, 4, 5, 6, 7, 8];
 
 export interface ProgressoJornadaProps {
   readonly etapaAtual: EtapaJornada;

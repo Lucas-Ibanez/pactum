@@ -13,7 +13,7 @@ export interface EvidenciaPassoItem {
 }
 
 export interface EvidenciasPassoProps {
-  readonly eventoId: string;
+  readonly passoId: string;
   readonly evidencias: readonly EvidenciaPassoItem[];
   readonly documentoAbertoId: string | null;
   readonly onAbrirDocumento: (
@@ -23,7 +23,7 @@ export interface EvidenciasPassoProps {
 }
 
 export default function EvidenciasPasso({
-  eventoId,
+  passoId,
   evidencias,
   documentoAbertoId,
   onAbrirDocumento,
@@ -34,7 +34,7 @@ export default function EvidenciasPasso({
     if (secaoRef.current !== null) {
       secaoRef.current.scrollTop = 0;
     }
-  }, [eventoId]);
+  }, [passoId]);
 
   if (evidencias.length === 0) {
     return null;

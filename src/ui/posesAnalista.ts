@@ -97,6 +97,7 @@ export const POSE_POR_PASSO: Readonly<Record<PassoAnalista, PoseAnalista>> =
     E13: 'atencao',
     E13B: 'confirmacao',
     E14: 'atencao',
+    conta: 'analisando',
     conclusao: 'apresentando',
   });
 

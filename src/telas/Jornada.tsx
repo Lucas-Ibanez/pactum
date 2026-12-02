@@ -1,15 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FileWarning } from 'lucide-react';
 import Palco from '../cena/Palco';
+import { economiaDoCaso } from '../dominio/economia';
 import { textos } from '../textos/pt-BR';
 import Cabecalho from '../ui/Cabecalho';
 import CartaoAcordo from '../ui/CartaoAcordo';
 import CartoesAssunto from '../ui/CartoesAssunto';
+import ContaProprietario from '../ui/ContaProprietario';
 import ControlesHistoria from '../ui/ControlesHistoria';
 import EvidenciasPasso from '../ui/EvidenciasPasso';
 import { formatarInstante } from '../ui/formatos';
 import GuiaAnalista from '../ui/GuiaAnalista';
 import ProgressoJornada from '../ui/ProgressoJornada';
+import SensibilidadesDialogo from '../ui/SensibilidadesDialogo';
 import VisorDocumento from '../ui/VisorDocumento';
 import { useJornada } from './useJornada';
 import type { AssuntoId } from './useJornada';
@@ -44,12 +47,15 @@ export default function Jornada() {
     evidenciasPasso,
     documentoVisor,
     chaveVisor,
+    sensibilidadesAberto,
     avancar,
     voltar,
     reiniciar,
     irParaEtapa,
     abrirDocumentoVisor,
     fecharDocumentoVisor,
+    abrirSensibilidades,
+    fecharSensibilidades,
   } = useJornada();
 
   const [acordoAbertoNaVisita, setAcordoAbertoNaVisita] = useState<
@@ -59,7 +65,14 @@ export default function Jornada() {
   const acordoEstavaAbertoRef = useRef(false);
   const acionadorVisorRef = useRef<HTMLButtonElement | null>(null);
   const visitaVisorAbertoRef = useRef<number | null>(null);
+  const acionadorSensibilidadesRef = useRef<HTMLButtonElement | null>(null);
+  const visitaSensibilidadesAbertoRef = useRef<number | null>(null);
   const assuntosRegiaoRef = useRef<HTMLDivElement | null>(null);
+
+  const economia = useMemo(
+    () => (tela === 'conta' ? economiaDoCaso() : null),
+    [tela],
+  );
 
   const abrirAcordo = useCallback(
     (acionador: HTMLButtonElement) => {
@@ -82,6 +95,14 @@ export default function Jornada() {
       abrirDocumentoVisor(documentoId);
     },
     [abrirDocumentoVisor],
+  );
+
+  const aoAbrirSensibilidades = useCallback(
+    (acionador: HTMLButtonElement) => {
+      acionadorSensibilidadesRef.current = acionador;
+      abrirSensibilidades();
+    },
+    [abrirSensibilidades],
   );
 
   const dialogoAcordoAberto =
@@ -124,6 +145,26 @@ export default function Jornada() {
     }
   }, [dialogoVisorAberto, idVisita]);
 
+  // Garante retorno do foco ao botão "Ver sensibilidades" ao fechar o diálogo na etapa 7.
+  useEffect(() => {
+    const visitaAnterior = visitaSensibilidadesAbertoRef.current;
+    visitaSensibilidadesAbertoRef.current = sensibilidadesAberto
+      ? idVisita
+      : null;
+
+    if (visitaAnterior === idVisita && !sensibilidadesAberto && tela === 'conta') {
+      const alvo = acionadorSensibilidadesRef.current;
+      if (alvo !== null && alvo.isConnected) {
+        alvo.focus();
+        queueMicrotask(() => {
+          if (alvo.isConnected && document.activeElement !== alvo) {
+            alvo.focus();
+          }
+        });
+      }
+    }
+  }, [sensibilidadesAberto, idVisita, tela]);
+
   // Volta a rolagem interna dos cartões ao topo a cada mudança de passo.
   useEffect(() => {
     if (assuntosRegiaoRef.current !== null) {
@@ -136,7 +177,9 @@ export default function Jornada() {
     .join(' ');
 
   const instanteCabecalho =
-    eventoAtual !== null && projecao !== null ? projecao.as_of : null;
+    tela === 'evento' && eventoAtual !== null && projecao !== null
+      ? projecao.as_of
+      : null;
   const instanteEvento =
     eventoAtual !== null ? formatarInstante(eventoAtual.conhecidoEm) : null;
 
@@ -180,55 +223,71 @@ export default function Jornada() {
           <div className="coluna-narrativa">
             <GuiaAnalista passo={passoChave} fala={falaAtual} />
 
-            {eventoAtual !== null && instanteEvento !== null && (
-              <section
-                className="acontecimento-jornada"
-                aria-labelledby="titulo-acontecimento"
-              >
-                <div className="acontecimento-topo">
-                  <h2 id="titulo-acontecimento">
-                    {textos.jornada.acontecimentoAtual}
-                  </h2>
-                  <p className="posicao-evento valor-numerico">
-                    <span className="referencia">{eventoAtual.id}</span>
-                    <span aria-hidden="true"> · </span>
-                    <span>
-                      {textos.jornada.posicaoEvento(
-                        indiceEvento + 1,
-                        totalEventos,
-                      )}
-                    </span>
-                  </p>
+            {tela === 'conta' && economia !== null ? (
+              <ContaProprietario
+                resultado={economia.base}
+                evidencias={evidenciasPasso}
+                documentoAbertoId={documentoVisor?.id ?? null}
+                sensibilidadesAberto={sensibilidadesAberto}
+                onAbrirSensibilidades={aoAbrirSensibilidades}
+                onAbrirDocumento={abrirEvidencia}
+              />
+            ) : (
+              <>
+                {eventoAtual !== null && instanteEvento !== null && (
+                  <section
+                    className="acontecimento-jornada"
+                    aria-labelledby="titulo-acontecimento"
+                  >
+                    <div className="acontecimento-topo">
+                      <h2 id="titulo-acontecimento">
+                        {textos.jornada.acontecimentoAtual}
+                      </h2>
+                      <p className="posicao-evento valor-numerico">
+                        <span className="referencia">{eventoAtual.id}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span>
+                          {textos.jornada.posicaoEvento(
+                            indiceEvento + 1,
+                            totalEventos,
+                          )}
+                        </span>
+                      </p>
+                    </div>
+                    <p className="meta-acontecimento">
+                      <span className="valor-numerico">{instanteEvento}</span>
+                      <span aria-hidden="true"> · </span>
+                      <span className="ator-acontecimento">{atorEvento}</span>
+                    </p>
+                    <p className="descricao-acontecimento">{descricaoEvento}</p>
+                  </section>
+                )}
+
+                <div
+                  ref={assuntosRegiaoRef}
+                  className="assuntos-regiao"
+                  role="group"
+                  aria-labelledby={idsTitulosAssuntos}
+                  tabIndex={0}
+                >
+                  <CartoesAssunto
+                    assuntos={assuntosVisiveis}
+                    projecao={projecao}
+                  />
                 </div>
-                <p className="meta-acontecimento">
-                  <span className="valor-numerico">{instanteEvento}</span>
-                  <span aria-hidden="true"> · </span>
-                  <span className="ator-acontecimento">{atorEvento}</span>
-                </p>
-                <p className="descricao-acontecimento">{descricaoEvento}</p>
-              </section>
+
+                {tela === 'evento' &&
+                  eventoAtual !== null &&
+                  evidenciasPasso.length > 0 && (
+                    <EvidenciasPasso
+                      passoId={eventoAtual.id}
+                      evidencias={evidenciasPasso}
+                      documentoAbertoId={documentoVisor?.id ?? null}
+                      onAbrirDocumento={abrirEvidencia}
+                    />
+                  )}
+              </>
             )}
-
-            <div
-              ref={assuntosRegiaoRef}
-              className="assuntos-regiao"
-              role="group"
-              aria-labelledby={idsTitulosAssuntos}
-              tabIndex={0}
-            >
-              <CartoesAssunto assuntos={assuntosVisiveis} projecao={projecao} />
-            </div>
-
-            {tela === 'evento' &&
-              eventoAtual !== null &&
-              evidenciasPasso.length > 0 && (
-                <EvidenciasPasso
-                  eventoId={eventoAtual.id}
-                  evidencias={evidenciasPasso}
-                  documentoAbertoId={documentoVisor?.id ?? null}
-                  onAbrirDocumento={abrirEvidencia}
-                />
-              )}
           </div>
         </div>
 
@@ -248,7 +307,15 @@ export default function Jornada() {
           />
         )}
 
-        {tela === 'evento' && (
+        {tela === 'conta' && economia !== null && (
+          <SensibilidadesDialogo
+            aberto={sensibilidadesAberto}
+            sensibilidades={economia.sensibilidades}
+            onFechar={fecharSensibilidades}
+          />
+        )}
+
+        {(tela === 'evento' || tela === 'conta') && (
           <VisorDocumento
             documento={documentoVisor}
             chaveAbertura={chaveVisor}
