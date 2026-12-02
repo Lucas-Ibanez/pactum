@@ -1,0 +1,162 @@
+{
+  "runId": "T-022-J-11988459-a1d4-4668-938a-055adc0fd007",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-022-J",
+  "papel": "juiz-gemini",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 206243,
+    "output_tokens": 33965,
+    "thinking_tokens": 15778,
+    "cache_read_tokens": 1358928,
+    "total_tokens": 240208
+  },
+  "turnos": 4,
+  "duracaoMs": 355021,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 39,
+  "ferramentasNegadas": [],
+  "invocacoes": 13,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "APROVADO",
+    "resumo": "Julgamento conjunto independente T-022-J (skill veredito) sobre os e2e T-021 (execução inicial T-021-7fe45f23 / f3f1ea2 e ciclo 1 T-021-639c4a80 / 826bc63) e a interface T-022 (execução T-022-b2683596 / 08ed51b em src/), integrados no commit 57efa82 da branch tarefa/T-022 (diff de src/ vazio entre 08ed51b e 57efa82). Papel juiz-gemini, modelo pedido Gemini 4 Neon com esforço high (predefinição de cotas 1 / ARQ-05; esforço não comprovável diretamente nos anexos deste workspace sem terminal; todas as conferências foram feitas por conta própria sem aceitar pareceres sem prova). Todos os critérios C1 a C5 do T-022 e C1 a C5 do T-021 estão atendidos: (1) o verde no portão BOOT-completo-7dfefef6-ac5a-4113-baee-9ca49d721f6a (código 0, Vitest 79/79, e2e 90/90) decorre do cumprimento literal da Parte B da API-ECONOMIA, e não de testes fracos — o vermelho documentado (.pactum/anexos/orquestracao/execucoes/T-021/vermelho.md) registrou 57 falhas exatas pela ausência da etapa 7, a primeira rodada com T-022 falhou por defeito real do teste atrás de diálogo modal (aria-hidden), e o ciclo 1 corrigiu esse ponto com includeHidden: true apenas no laço de teclas bloqueadas (e2e/economia.spec.ts:373-383,1135-1143) enquanto fortaleceu região viva (1006-1009) e rolagem interna em regiões rotuladas (486-596,1307-1320,1365-1372); (2) a Parte B, o complemento v2.3 da API-JORNADA e o complemento da API-EVIDENCIAS são cumpridos e exigidos à letra; (3) os números vêm exclusivamente de economiaDoCaso() e cenariosEconomia, sem conta na interface, batem 100% com sensibilidades.csv, economia_tres_anos.csv e docs/roteiro-v2.md §11 e §18.2, e os 10 rótulos fixos coincidem com os parametros de cada cenário em src/gerado/economia.ts:14-135; (4) etapas 1 a 6, Conclusão (etapa 8) e correção de foco do T-023 (e2e/evidencias.spec.ts:946-981) seguem intactas e os ajustes em e2e/jornada.spec.ts e e2e/evidencias.spec.ts (.pactum/anexos/orquestracao/execucoes/T-022/diff-e2e-ajustes.patch) não afrouxam nenhuma asserção; (5) sem conta interna da própria Pactum fora do D18, sem vazamento antes da etapa 7, sem rolagem do documento e acessibilidade/tokens do kit respeitados; (6) independência comprovada (T-021 sem src/ na leitura nem imports de src/, escrito antes do T-022; T-022 sem e2e/ na leitura nem alteração em testes); (7) validade do T-021: C1 atendido (portao.md:3-6), C2 atendido (e2e/economia.spec.ts:695-1500), C3 atendido (diff-e2e-ajustes.patch:1-502 e evidencias.spec.ts:946-981), C4 atendido (independência e derivação dos CSVs em economia.spec.ts:258-367), C5 atendido (ciclo 1 restrito a e2e/economia.spec.ts em 826bc63). Os dois achados menores de T-022-R procedem e não são bloqueantes nem importantes; acrescenta-se uma observação menor sobre cobertura visual em e2e/economia.spec.ts.",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/T-022/portao.md:3-6 comprova que o comando npm run portao (BOOT-completo-7dfefef6-ac5a-4113-baee-9ca49d721f6a) sobre o commit 57efa82 (src/ idêntico a 08ed51b, com os e2e do T-021 corrigidos no ciclo 1 em 826bc63 presentes e inalterados pelo T-022) terminou com código 0, 14/14 passos verdes, Vitest 79/79 e Playwright e2e 90/90 em 2,0 min (skill veredito)."
+      },
+      {
+        "id": "C2",
+        "resultado": "atendido",
+        "evidencia": "Parte B de orquestracao/tarefas/API-ECONOMIA.md (linhas 72-135), complemento v2.3 de API-JORNADA.md (138-140) e complemento de API-EVIDENCIAS.md (43-45) verificados linha a linha: 8 etapas e 'A conta' em src/ui/ProgressoJornada.tsx:4, src/textos/pt-BR.ts:13,65-72 e src/telas/useJornada.ts:76-112; cabeçalho sem Posição na etapa 7 em src/telas/Jornada.tsx:179-182 e src/ui/Cabecalho.tsx:29-35; controles e destinos (E14->etapa 7, etapa 7 'Ir para a conclusão'/'Voltar'/'Reiniciar caso', etapa 8 'Reiniciar caso') em src/ui/ControlesHistoria.tsx (diff-completo.patch:1323-1365) e src/telas/useJornada.ts:492-579; URL ?v=2.0&tela=conta, pushState/popstate, teclado (ArrowRight/ArrowLeft/Home) com exclusões e região viva em src/telas/useJornada.ts:196-318,405-438,582-673; fala exata caractere a caractere em src/textos/pt-BR.ts:101-102; pose 'analisando' em src/ui/posesAnalista.ts:100 e src/ui/GuiaAnalista.tsx:13,27; ordem do DOM na etapa 7 (selo 'Hipótese do caso' com ícone Info e texto, destaque e percentual, tabela 'Comparação em três anos' com caption, célula vazia e th scope, lista 'Premissas do cenário', economia recorrente, botão 'Ver sensibilidades' e D18 único) em src/ui/ContaProprietario.tsx (diff-completo.patch:1128-1313); diálogo modal Base UI 'Sensibilidades do cenário' com texto, tabela 'Dez cenários', 10 rótulos por id, duas notas, 'Fechar sensibilidades', Escape, contenção/retorno de foco, fechamento em troca de passo e região 'Tabela de sensibilidades' em src/ui/SensibilidadesDialogo.tsx (diff-completo.patch:1434-1539), src/telas/Jornada.tsx:148-166,310-316 e src/textos/pt-BR.ts:301-329; D18 único na etapa 7 e sem lista nas etapas 1 e 8 em src/telas/useJornada.ts:25,137-180,440-463,700-710 e src/telas/Jornada.tsx:279-288,318-325."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "Números consumidos exclusivamente de economiaDoCaso() (src/telas/Jornada.tsx:72-75; motor em src/dominio/economia.ts:92-199) e dos parametros do cenário 'base' de cenariosEconomia (src/ui/ContaProprietario.tsx, diff-completo.patch:1090-1092,1122-1126,1256-1275), apenas formatados via Intl.NumberFormat (divisão por 100 para centavos, signDisplay 'exceptZero' nas diferenças e style 'percent' com maximumFractionDigits 1) em src/ui/formatos.ts:15-33,80-89,108-111, sem aritmética nem arredondamento de domínio na interface. Conferidos os 10 cenários de src/gerado/economia.ts:14-135 contra dados/canonico/dados/sensibilidades.csv:1-11, dados/canonico/dados/economia_tres_anos.csv:1-4, docs/roteiro-v2.md:313-321,516-529 e src/textos/pt-BR.ts:312-324: todos os resultados e rótulos coincidem 100%. Sem exibição da conta interna da própria Pactum (custo direto/contribuição/US$ 90 mil) fora do D18. Sem vazamento antes da etapa 7: economiaDoCaso(), ContaProprietario e SensibilidadesDialogo só executam/montam em tela === 'conta' (src/telas/Jornada.tsx:72-75,226-235,310-316) e eventoAtual/projecao são null na etapa 7 (src/telas/useJornada.ts:681-686), validado em e2e/economia.spec.ts:1423-1500."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "Etapas 1 a 6 e Conclusão (etapa 8, ?v=2.0&tela=conclusao, projeção de E14, pose apresentando, sem Posição e sem lista de evidências) preservadas sem regressão em src/telas/useJornada.ts:71-112,213-285,681-686, src/telas/Jornada.tsx:179-290 e src/cena/Palco.tsx:16, com 90/90 testes e2e passando nos três viewports (1280x720, 1440x900, 1920x1080) e sem rolagem do documento (.pactum/anexos/orquestracao/execucoes/T-022/portao.md:6; e2e/economia.spec.ts:1302-1372). Rolagem interna contida nas regiões rotuladas 'Conta do cenário' e 'Tabela de sensibilidades' (src/estilos/app.css:1418-1428,1651-1661). Identidade e acessibilidade do kit atendidas: exclusivamente tokens --p-* existentes em src/estilos/tokens.css:2-105, selo com ícone Info e texto, tabelas com caption, th scope, alinhamento à direita e algarismos tabulares (src/estilos/app.css:48-50,1577-1580), alvos >= 44 px, foco visível, sem animação contínua e prefers-reduced-motion em src/estilos/app.css:34-37,1771-1780."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": "Anexo .pactum/anexos/orquestracao/execucoes/T-022/diff-completo.patch:1-1601 altera/cria exatamente 11 arquivos (src/estilos/app.css, src/telas/Jornada.tsx, src/telas/useJornada.ts, src/textos/pt-BR.ts, src/ui/ContaProprietario.tsx, src/ui/ControlesHistoria.tsx, src/ui/EvidenciasPasso.tsx, src/ui/ProgressoJornada.tsx, src/ui/SensibilidadesDialogo.tsx, src/ui/formatos.ts, src/ui/posesAnalista.ts), todos pertencentes à lista 'escrita' de orquestracao/tarefas/T-022.json:8-22, sem dependências novas, sem any e sem alteração em arquivos de teste."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "menor",
+        "arquivo": "src/estilos/app.css:1418-1428",
+        "descricao": "Confirmado o achado menor de T-022-R: .conta-regiao usa overflow-y: auto com padding: 3px, enquanto :focus-visible (src/estilos/app.css:34-37) aplica outline: 2px com outline-offset: 3px (5px externos). No botão 'Ver sensibilidades' encostado à borda esquerda em .conta-acoes, os 2px mais externos do contorno de foco à esquerda sofrem leve recorte pelo clipping box da rolagem (o anel segue visível nos demais lados); padding: 6px eliminaria o aparo."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "src/ui/EvidenciasPasso.tsx:44-49",
+        "descricao": "Confirmado o achado menor de T-022-R: quando reutilizado dentro de ContaProprietario, onde .conta-regiao .evidencias-passo define overflow-y: visible (src/estilos/app.css:1617-1621), o elemento <section> mantém tabIndex={0}, introduzindo uma parada de Tab extra sobre um contêiner não rolável antes do botão D18. Não viola axe nem o contrato."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/economia.spec.ts:799-805",
+        "descricao": "O teste confere o texto visível e a tag <section> do selo 'Hipótese do caso' (linhas 799-805), mas não verifica explicitamente a presença de ícone junto ao texto nem o alinhamento à direita / tabular-nums das células numéricas (API-ECONOMIA.md:108,142). A interface cumpre ambos integralmente (ContaProprietario.tsx com ícone Info e app.css:48-50,1577-1580), de modo que não compromete o aceite."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-022-J",
+  "risco": "R3",
+  "candidatoBase": "27b201597a3fb4633ceb5760f1169dba085f7183f473c7708561f62c28f60e6b",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
