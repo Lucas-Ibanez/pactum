@@ -1,0 +1,71 @@
+{
+  "id": "T-029",
+  "papel": "interface",
+  "risco": "R3",
+  "estado": "autorizada",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "comandos": [],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo a ACEITACAO-01. Fico com a opção A no critério 4.'"
+  },
+  "decisao": "ACEITACAO-01 (opção A da decisão D1)",
+  "escrita": [
+    "src/ui/CartoesAssunto.tsx",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/ACEITACAO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/dominio/projecao.ts",
+    "design/branding/"
+  ],
+  "instrucoes": "Leia orquestracao/tarefas/ACEITACAO-01.md inteiro, em especial a decisão D1 (opção A) e a seção \"Interface (T-029)\", e o complemento v2.4 da API-JORNADA. No cartão \"Água da rede\" de src/ui/CartoesAssunto.tsx, logo depois da linha \"Procedimento\", acrescente a linha \"Ficha técnica: ainda não emitida\" quando projecao.routine_finding_issued for falso e \"Ficha técnica: emitida\" quando for verdadeiro, com os textos em src/textos/pt-BR.ts e o mesmo padrão visual das linhas vizinhas do cartão. Não cite a D19 nessa linha. A linha vem só da projeção, sem cálculo. Ela aparece onde o cartão de água já aparece (etapas 2 a 6 e resumo da Conclusão) e nunca na etapa 1. Não mude nenhum outro texto, ordem, número, rótulo ou estilo; se for preciso ajustar espaçamento em src/estilos/app.css para a linha caber sem rolagem do documento nos três tamanhos, limite-se a isso e use os tokens do kit. TypeScript estrito, sem any, sem dependências novas. Você não roda testes: o orquestrador roda o portão, com os e2e do T-028 como oráculo.",
+  "artefatos": [
+    "src/ui/CartoesAssunto.tsx",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 com os e2e do T-028 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "linha \"Ficha técnica\" no cartão de água a partir de routine_finding_issued, com os dois textos exatos, sem citar a D19 e fora da etapa 1"
+    },
+    {
+      "id": "C3",
+      "esperado": "nenhuma outra mudança de texto, ordem, número ou estilo; sem rolagem do documento nos três tamanhos; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem regressão na jornada, no visor e na etapa \"A conta\" (e2e existentes verdes)"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "cadeia": {
+    "ordem": "T-028 (e2e) → T-029, na branch tarefa/T-029 que parte de tarefa/T-028",
+    "revisao": "revisor-claude, contrato T-029-R",
+    "julgamento": "juiz-gemini, contrato T-029-J, em conjunto com o T-028",
+    "aprovacaoR3": "Lucas, em conjunto com o T-028 e a matriz de aceitação",
+    "integracao": "Lucas"
+  }
+}

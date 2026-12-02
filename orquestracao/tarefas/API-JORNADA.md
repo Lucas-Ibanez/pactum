@@ -138,3 +138,13 @@ Decisão do orquestrador em 01/12/2026, aprovada pelo Lucas. Substitui o retrato
 ## Complemento v2.3 — etapa "A conta para o proprietário" (ECONOMIA-02)
 
 A jornada passa a ter oito etapas: a etapa 7 é "A conta" (h1 "A conta para o proprietário", `?v=2.0&tela=conta`) e a Conclusão passa a ser a etapa 8. Progresso, controles, URL, teclado, região viva, evidências, pose e conteúdo dessa etapa estão na [Parte B da API-ECONOMIA](API-ECONOMIA.md), que prevalece sobre as menções a "sete etapas", "etapa 7 (Conclusão)" e "Em E14, 'Avançar história' leva à etapa 7" deste contrato. Todo o resto continua valendo.
+
+## Complemento v2.4 — ficha técnica no cartão de água (ACEITACAO-01)
+
+Decisão do Lucas em 02/12/2026 (ACEITACAO-01, D1, opção A), para o critério 4 do roteiro §20.1: um cálculo possível não pode aparecer como revisão humana concluída antes da ficha D19.
+
+- No cartão "Água da rede", logo depois de "Procedimento: <rótulo>", aparece **"Ficha técnica: ainda não emitida"** quando `routine_finding_issued` é falso e **"Ficha técnica: emitida"** quando é verdadeiro. O valor vem só da projeção do passo.
+- A linha não cita a D19 nem outro documento, para não revelar evidência futura.
+- Aparece onde o cartão de água já aparece: etapas 2 a 6 e o resumo da Conclusão. Nunca na etapa 1 (Início), que continua sem valor, status nem data.
+- Esperado pelas expectativas: "ainda não emitida" em E00 e E01; "emitida" de E02 a E14 e na Conclusão.
+- As falas aprovadas não mudam. Mesmo padrão visual das linhas vizinhas do cartão, sem rolagem do documento nos três tamanhos.

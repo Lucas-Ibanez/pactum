@@ -1,0 +1,72 @@
+{
+  "id": "T-028",
+  "papel": "usabilidade",
+  "risco": "R3",
+  "estado": "autorizada",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "comandos": [],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo a ACEITACAO-01. Fico com a opção A no critério 4.'"
+  },
+  "decisao": "ACEITACAO-01",
+  "escrita": [
+    "e2e/aceitacao.spec.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/ACEITACAO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "orquestracao/tarefas/API-REPLAY.md",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/documentos/",
+    "design/branding/ACCESSIBILITY.md",
+    "e2e/"
+  ],
+  "instrucoes": "Leia orquestracao/tarefas/ACEITACAO-01.md inteiro. Crie e2e/aceitacao.spec.ts com um test por critério do roteiro §20.1, na ordem de 1 a 12, cada nome começando por \"Aceitação <n> — \" e citando o roteiro §20.1, exatamente como a seção \"Regras dos testes de aceitação\" descreve, sem ver a implementação (não leia src/). Os valores esperados vêm das expectativas, do manifesto, dos documentos e dos contratos de API, nunca de código da interface. A decisão D1 do Lucas foi a opção A (registrada no ACEITACAO-01.md e no complemento v2.4 da API-JORNADA): no critério 4, exija \"Ficha técnica: ainda não emitida\" em E00 e E01 e \"Ficha técnica: emitida\" de E02 em diante e no resumo da Conclusão, e a ausência da linha na etapa 1; esse trecho fica vermelho até a interface T-029. Pode ler os e2e existentes para reaproveitar o estilo dos auxiliares, mas não os altere nem os importe; o arquivo novo é autocontido. TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries, waitForTimeout nem esperas fixas; expect.poll para leituras depois de tecla, troca de passo ou carregamento do visor. Prefira URL direta; só os critérios 6 e 12 percorrem a jornada inteira, uma vez por projeto. Mantenha o e2e total perto de 2 min nos três projetos. Se um critério falhar contra a interface atual por motivo diferente do previsto, mantenha o teste estrito e relate a falha nos riscos.",
+  "artefatos": [
+    "e2e/aceitacao.spec.ts"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado só no trecho da ficha técnica do critério 4 (opção A); fica verde junto com a interface T-029"
+    },
+    {
+      "id": "C2",
+      "esperado": "doze testes \"Aceitação 1\" a \"Aceitação 12\", cada um cobrindo todos os pontos do seu item no ACEITACAO-01, com valores das expectativas, do manifesto, dos documentos e dos contratos"
+    },
+    {
+      "id": "C3",
+      "esperado": "critérios 6 e 12 percorrem Início, E00 a E14, A conta e Conclusão; o 12 confere que nenhuma requisição sai da origem local; o 6 só admite as três frases aprovadas"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem esperas fixas, retries, testes pulados, any implícito ou dependências novas; e2e total perto do tempo atual"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/aceitacao.spec.ts criado; nenhum outro arquivo alterado"
+    }
+  ],
+  "cadeia": {
+    "implementacao": "usabilidade via executar.mjs, na branch tarefa/T-028 a partir da main",
+    "vermelho": "orquestrador registra a falha esperada",
+    "revisao": "revisor-claude, contrato T-028-R",
+    "julgamento": "juiz-gemini junto com a T-029 (T-029-J)",
+    "aprovacaoR3": "Lucas, com a matriz de aceitação",
+    "integracao": "Lucas"
+  }
+}
