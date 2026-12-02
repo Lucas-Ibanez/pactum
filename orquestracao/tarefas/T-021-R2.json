@@ -1,0 +1,75 @@
+{
+  "id": "T-021-R2",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 1,
+  "replanejamentos": 0,
+  "leitura": [
+    "e2e/economia.spec.ts",
+    "e2e/jornada.spec.ts",
+    "e2e/evidencias.spec.ts",
+    "orquestracao/tarefas/T-021.json",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-021.md",
+    "dados/canonico/dados/sensibilidades.csv",
+    "dados/canonico/dados/economia_tres_anos.csv",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/estados_esperados.json",
+    "dados/canonico/documentos/",
+    "docs/roteiro-v2.md",
+    "docs/stack-v2.md",
+    "design/branding/COMPONENTS.md",
+    "design/branding/CONTENT.md",
+    "design/branding/ACCESSIBILITY.md"
+  ],
+  "anexos": [
+    "orquestracao/execucoes/T-021/retorno-ciclo1.md",
+    "orquestracao/execucoes/T-021/diff-ciclo1.patch",
+    "orquestracao/execucoes/T-022/portao.md",
+    "orquestracao/execucoes/T-021-R-fcff9876-5837-4a65-8df8-673d8a49f855/resposta.md",
+    "orquestracao/execucoes/T-021-639c4a80-2286-42cf-b0bb-660967e4aba3/resposta.md"
+  ],
+  "instrucoes": "Revise de forma independente o ciclo 1 do T-021 (commit 826bc63 da branch tarefa/T-021, só e2e/economia.spec.ts; diff no anexo diff-ciclo1.patch), feito a partir do retorno-ciclo1.md: o laço das teclas bloqueadas conferia o h1 por getByRole com o diálogo modal aberto, o que falha com uma interface correta, e três achados menores da sua revisão anterior (anexa). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Com a interface T-022, o portão ficou verde (anexo portao.md: BOOT-completo-7dfefef6, e2e 90/90). Confira: (1) a correção do h1 (includeHidden só com o diálogo aberto) mantém a exigência de que a etapa não muda, e não há outra conferência por papel de elemento atrás de um modal aberto; (2) os três menores foram corrigidos como pedido, sem tornar o teste mais frouxo nem exigir detalhe fora do contrato (rowheader na tabela Dez cenários; ao menos uma região viva antes do laço; contêiner que rola tem de ser a região rotulada); (3) nada mais do arquivo foi afrouxado ou removido, e jornada.spec.ts e evidencias.spec.ts não mudaram no ciclo; (4) as mudanças extras que o autor relata (por exemplo a conferência do diálogo fechado logo depois de goBack) procedem; (5) sem esperas fixas, retries, test.skip ou test.fixme. Avalie C1 a C5 do T-021 (C1 e C5 conforme o contrato do ciclo). Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 junto com a interface T-022 (candidato 08ed51b); o teste do diálogo de sensibilidades passa nos três projetos"
+    },
+    {
+      "id": "C2",
+      "esperado": "etapa 7 coberta por inteiro: navegação, URL, teclado, progresso, fala, pose, selo, destaque, tabela, premissas, recorrente, sensibilidades, D18, rolagem, axe, alvos e vazamento"
+    },
+    {
+      "id": "C3",
+      "esperado": "jornada.spec.ts e evidencias.spec.ts ajustados só no que a etapa nova muda, sem afrouxar asserções; correção do T-023 preservada"
+    },
+    {
+      "id": "C4",
+      "esperado": "independência: só papéis, nomes, textos e atributos do contrato; valores derivados dos dados canônicos e do roteiro; nada importado de src/"
+    },
+    {
+      "id": "C5",
+      "esperado": "neste ciclo, somente e2e/economia.spec.ts alterado"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o contrato.' (Parte B da API-ECONOMIA, etapa A conta para o proprietário; decisão ECONOMIA-02: 'Vamos seguir com a opção (a) uma etapa nova')."
+  },
+  "cadeia": {
+    "candidato": "826bc63 (tarefa/T-021), verde com a interface em 57efa82 (tarefa/T-022)",
+    "julgamento": "juiz-gemini junto com a interface T-022"
+  }
+}
