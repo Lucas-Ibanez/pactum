@@ -1,0 +1,61 @@
+{
+  "id": "T-023-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "e2e/evidencias.spec.ts",
+    "orquestracao/tarefas/T-023.json",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "design/branding/ACCESSIBILITY.md"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0"
+    },
+    {
+      "id": "C2",
+      "esperado": "o teste da linha 876 passa em 20 repetições seguidas no chromium-1920 (orquestrador roda playwright test com --repeat-each=20)"
+    },
+    {
+      "id": "C3",
+      "esperado": "sem afrouxamento: cinco Tabs com conferência de contenção depois de cada um, foco inicial conferido, Escape e retorno de foco mantidos; sem retries, esperas fixas, timeouts maiores nem testes pulados"
+    },
+    {
+      "id": "C4",
+      "esperado": "diff restrito às leituras de foco do teste; o resto do arquivo intacto"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/evidencias.spec.ts alterado"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Correção do teste de foco (E2E-FOCO): eu autorizo uma tarefa só de testes, mexendo apenas em e2e/evidencias.spec.ts.'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-023/diff-completo.patch",
+    "orquestracao/execucoes/T-023/diagnostico.md",
+    "orquestracao/execucoes/T-023/portao.md",
+    "orquestracao/execucoes/T-023-106a3e94-3376-4d44-ab94-1f11a8d5e428/resposta.md",
+    "orquestracao/execucoes/T-023-R-10e2ca6c-2bf7-4839-89ff-5f0385c46399/resposta.md"
+  ],
+  "instrucoes": "Julgue de forma independente a correção de teste T-023 (E2E-FOCO), com a revisão T-023-R (APROVADO, sem achados) como anexo; não aceite o parecer sem verificação, e confira também se ele procede. Candidato: commit 7804757 da branch tarefa/T-023, que parte da main 786bd71; o diff completo está no anexo diff-completo.patch e o diagnóstico da intermitência em diagnostico.md. Portão e repetição no anexo portao.md (BOOT-completo-2ea2b3e3 com código 0 e e2e 78/78; o teste corrigido passou 20 de 20 vezes no chromium-1920). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Confira: (1) o diff toca só as leituras de foco do passo 2 do teste da linha 876 de e2e/evidencias.spec.ts; (2) a correção ataca as duas causas do diagnóstico (espera do foco inicial e conferência de cada Tab com expect.poll); (3) não há afrouxamento: as cinco teclas Tab continuam, a contenção é conferida depois de cada uma, o foco inicial é conferido, Escape e retorno de foco mantidos, sem retries, esperas fixas, timeouts maiores nem testes pulados; o expect.poll continua capaz de falhar se o foco sair do diálogo de verdade (sem toPass genérico nem condição sempre verdadeira); (4) não sobrou no arquivo outra leitura síncrona de document.activeElement logo depois de uma tecla com o mesmo problema. Avalie C1 a C5 do T-023. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "7804757 (tarefa/T-023)",
+    "revisao": "T-023-R-10e2ca6c (APROVADO)",
+    "aprovacaoR3": "Lucas, sobre o diff exato",
+    "integracao": "Lucas"
+  }
+}

@@ -97,6 +97,48 @@ export default function ControlesHistoria({
         </>
       )}
 
+      {tela === 'conta' && (
+        <>
+          <button type="button" className="botao" onClick={onAvancar}>
+            <span>{textos.controles.irParaConclusao}</span>
+            <ArrowRight
+              aria-hidden="true"
+              focusable="false"
+              size={18}
+              strokeWidth={1.75}
+            />
+          </button>
+
+          <button
+            type="button"
+            className="botao secundario"
+            onClick={onVoltar}
+          >
+            <ArrowLeft
+              aria-hidden="true"
+              focusable="false"
+              size={18}
+              strokeWidth={1.75}
+            />
+            <span>{textos.controles.voltar}</span>
+          </button>
+
+          <button
+            type="button"
+            className="botao secundario"
+            onClick={onReiniciar}
+          >
+            <RotateCcw
+              aria-hidden="true"
+              focusable="false"
+              size={18}
+              strokeWidth={1.75}
+            />
+            <span>{textos.controles.reiniciar}</span>
+          </button>
+        </>
+      )}
+
       {tela === 'conclusao' && (
         <button type="button" className="botao" onClick={onReiniciar}>
           <RotateCcw

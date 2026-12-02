@@ -18,9 +18,11 @@ import { textos } from '../textos/pt-BR';
 import type { AvisoUrlJornada, EtapaJornada, PassoFala } from '../textos/pt-BR';
 import type { EvidenciaPassoItem } from '../ui/EvidenciasPasso';
 
-export type TelaJornada = 'inicio' | 'evento' | 'conclusao';
+export type TelaJornada = 'inicio' | 'evento' | 'conta' | 'conclusao';
 export type DestaquePalco = 'campus' | 'um01' | 'acordo';
 export type AssuntoId = 'agua' | 'aporte' | 'garantia' | 'transicao';
+
+const ID_DOCUMENTO_CONTA = 'D18';
 
 interface PosicaoJornada {
   readonly tela: TelaJornada;
@@ -61,6 +63,11 @@ const POSICAO_INICIO: PosicaoJornada = {
   replay: estadoInicial,
 };
 
+const POSICAO_CONTA: PosicaoJornada = {
+  tela: 'conta',
+  replay: { evento: ultimoEvento, foco: null },
+};
+
 const POSICAO_CONCLUSAO: PosicaoJornada = {
   tela: 'conclusao',
   replay: { evento: ultimoEvento, foco: null },
@@ -74,6 +81,7 @@ const DESTAQUE_POR_ETAPA: Readonly<Record<EtapaJornada, DestaquePalco>> = {
   5: 'acordo',
   6: 'campus',
   7: 'campus',
+  8: 'campus',
 };
 
 const ASSUNTOS_POR_ETAPA: Readonly<
@@ -85,15 +93,19 @@ const ASSUNTOS_POR_ETAPA: Readonly<
   4: ['agua'],
   5: ['aporte', 'garantia'],
   6: ['transicao', 'garantia'],
-  7: ['agua', 'aporte', 'garantia', 'transicao'],
+  7: [],
+  8: ['agua', 'aporte', 'garantia', 'transicao'],
 };
 
 function etapaDe(posicao: PosicaoJornada): EtapaJornada {
   if (posicao.tela === 'inicio') {
     return 1;
   }
-  if (posicao.tela === 'conclusao') {
+  if (posicao.tela === 'conta') {
     return 7;
+  }
+  if (posicao.tela === 'conclusao') {
+    return 8;
   }
   const capitulo = capituloDe(posicao.replay.evento);
   return (capitulo + 1) as EtapaJornada;
@@ -122,11 +134,32 @@ function obterNomeAtor(ator: string): string {
   return atoresPacote[ator] ?? ator;
 }
 
+function montarEvidenciaPorId(docId: string): EvidenciaPassoItem | null {
+  const meta = documentosPorId.get(docId);
+  if (meta === undefined) {
+    return null;
+  }
+  return {
+    id: meta.id,
+    titulo: meta.titulo,
+    emissor: obterNomeAtor(meta.emissor),
+    disponivelEm: meta.disponivelEm,
+    sha256: meta.sha256,
+    sintetico: meta.sintetico,
+  };
+}
+
 function montarEvidenciasPasso(
+  tela: TelaJornada,
   evento: Evento | null,
   projecao: ProjecaoCaso | null,
 ): readonly EvidenciaPassoItem[] {
-  if (evento === null || projecao === null) {
+  if (tela === 'conta') {
+    const evidenciaConta = montarEvidenciaPorId(ID_DOCUMENTO_CONTA);
+    return evidenciaConta !== null ? [evidenciaConta] : [];
+  }
+
+  if (tela !== 'evento' || evento === null || projecao === null) {
     return [];
   }
 
@@ -137,18 +170,10 @@ function montarEvidenciasPasso(
     if (!disponiveis.has(docId)) {
       continue;
     }
-    const meta = documentosPorId.get(docId);
-    if (meta === undefined) {
-      continue;
+    const item = montarEvidenciaPorId(docId);
+    if (item !== null) {
+      lista.push(item);
     }
-    lista.push({
-      id: meta.id,
-      titulo: meta.titulo,
-      emissor: obterNomeAtor(meta.emissor),
-      disponivelEm: meta.disponivelEm,
-      sha256: meta.sha256,
-      sintetico: meta.sintetico,
-    });
   }
 
   return lista;
@@ -157,6 +182,9 @@ function montarEvidenciasPasso(
 function obterFala(posicao: PosicaoJornada): string {
   if (posicao.tela === 'inicio') {
     return textos.jornada.falas.inicio;
+  }
+  if (posicao.tela === 'conta') {
+    return textos.jornada.falas.conta;
   }
   if (posicao.tela === 'conclusao') {
     return textos.jornada.falas.conclusao;
@@ -189,6 +217,12 @@ function escreverUrlJornada(posicao: PosicaoJornada): string {
     params.set('tela', 'inicio');
     return `?${params.toString()}`;
   }
+  if (posicao.tela === 'conta') {
+    const params = new URLSearchParams();
+    params.set('v', versaoCenario);
+    params.set('tela', 'conta');
+    return `?${params.toString()}`;
+  }
   if (posicao.tela === 'conclusao') {
     const params = new URLSearchParams();
     params.set('v', versaoCenario);
@@ -218,6 +252,9 @@ function lerUrlJornada(busca: string): LeituraUrlJornada {
     const telaParam = params.get('tela');
     if (telaParam === 'inicio') {
       return { posicao: POSICAO_INICIO, aviso: null };
+    }
+    if (telaParam === 'conta') {
+      return { posicao: POSICAO_CONTA, aviso: null };
     }
     if (telaParam === 'conclusao') {
       return { posicao: POSICAO_CONCLUSAO, aviso: null };
@@ -302,12 +339,15 @@ export interface ResultadoJornada {
   readonly evidenciasPasso: readonly EvidenciaPassoItem[];
   readonly documentoVisor: EvidenciaPassoItem | null;
   readonly chaveVisor: number;
+  readonly sensibilidadesAberto: boolean;
   readonly avancar: () => void;
   readonly voltar: () => void;
   readonly reiniciar: () => void;
   readonly irParaEtapa: (destino: EtapaJornada) => void;
   readonly abrirDocumentoVisor: (documentoId: string) => void;
   readonly fecharDocumentoVisor: () => void;
+  readonly abrirSensibilidades: () => void;
+  readonly fecharSensibilidades: () => void;
 }
 
 export function useJornada(): ResultadoJornada {
@@ -325,12 +365,15 @@ export function useJornada(): ResultadoJornada {
   const [visorAberto, setVisorAberto] = useState<EstadoVisorAberto | null>(
     null,
   );
+  const [sensibilidadesAbertoNaVisita, setSensibilidadesAbertoNaVisita] =
+    useState<number | null>(null);
 
   const posicaoRef = useRef<PosicaoJornada>(posicao);
   const maiorEtapaRef = useRef<EtapaJornada>(maiorEtapaVisitada);
   const idVisitaRef = useRef<number>(idVisita);
   const chaveVisorRef = useRef<number>(0);
   const visorAbertoRef = useRef<boolean>(false);
+  const sensibilidadesAbertoRef = useRef<boolean>(false);
 
   useEffect(() => {
     posicaoRef.current = posicao;
@@ -378,6 +421,7 @@ export function useJornada(): ResultadoJornada {
       maiorEtapaRef.current = proximaMaior;
       idVisitaRef.current = proximaVisita;
       visorAbertoRef.current = false;
+      sensibilidadesAbertoRef.current = false;
 
       setPosicao(proxima);
       setMaiorEtapaVisitada(proximaMaior);
@@ -385,6 +429,7 @@ export function useJornada(): ResultadoJornada {
       setAnuncioPasso(montarAnuncioPasso(proxima));
       setIdVisita(proximaVisita);
       setVisorAberto(null);
+      setSensibilidadesAbertoNaVisita(null);
 
       const buscaCanonica = escreverUrlJornada(proxima);
       window.history.pushState(null, '', buscaCanonica);
@@ -394,18 +439,26 @@ export function useJornada(): ResultadoJornada {
 
   const abrirDocumentoVisor = useCallback((documentoId: string) => {
     const atual = posicaoRef.current;
-    if (atual.tela !== 'evento') {
-      return;
-    }
-    const evento = obterEvento(atual.replay.evento);
-    if (!evento.documentos.includes(documentoId)) {
-      return;
-    }
-    const projecaoAtual = projecaoDoCursor(atual.replay);
-    if (!projecaoAtual.available_documents.includes(documentoId)) {
-      return;
-    }
-    if (!documentosPorId.has(documentoId)) {
+    if (atual.tela === 'conta') {
+      if (
+        documentoId !== ID_DOCUMENTO_CONTA ||
+        !documentosPorId.has(documentoId)
+      ) {
+        return;
+      }
+    } else if (atual.tela === 'evento') {
+      const evento = obterEvento(atual.replay.evento);
+      if (!evento.documentos.includes(documentoId)) {
+        return;
+      }
+      const projecaoAtual = projecaoDoCursor(atual.replay);
+      if (!projecaoAtual.available_documents.includes(documentoId)) {
+        return;
+      }
+      if (!documentosPorId.has(documentoId)) {
+        return;
+      }
+    } else {
       return;
     }
 
@@ -423,6 +476,19 @@ export function useJornada(): ResultadoJornada {
     setVisorAberto(null);
   }, []);
 
+  const abrirSensibilidades = useCallback(() => {
+    if (posicaoRef.current.tela !== 'conta') {
+      return;
+    }
+    sensibilidadesAbertoRef.current = true;
+    setSensibilidadesAbertoNaVisita(idVisitaRef.current);
+  }, []);
+
+  const fecharSensibilidades = useCallback(() => {
+    sensibilidadesAbertoRef.current = false;
+    setSensibilidadesAbertoNaVisita(null);
+  }, []);
+
   const avancar = useCallback(() => {
     const atual = posicaoRef.current;
     if (atual.tela === 'conclusao') {
@@ -432,8 +498,12 @@ export function useJornada(): ResultadoJornada {
       navegarPara({ tela: 'evento', replay: estadoInicial });
       return;
     }
-    if (atual.replay.evento === ultimoEvento) {
+    if (atual.tela === 'conta') {
       navegarPara(POSICAO_CONCLUSAO);
+      return;
+    }
+    if (atual.replay.evento === ultimoEvento) {
+      navegarPara(POSICAO_CONTA);
       return;
     }
     const proximoReplay = reduzirNavegacao(atual.replay, { tipo: 'avancar' });
@@ -446,6 +516,10 @@ export function useJornada(): ResultadoJornada {
       return;
     }
     if (atual.tela === 'conclusao') {
+      navegarPara(POSICAO_CONTA);
+      return;
+    }
+    if (atual.tela === 'conta') {
       const replayUltimo = reduzirNavegacao(estadoInicial, {
         tipo: 'irPara',
         evento: ultimoEvento,
@@ -487,6 +561,10 @@ export function useJornada(): ResultadoJornada {
         return;
       }
       if (destino === 7) {
+        navegarPara(POSICAO_CONTA);
+        return;
+      }
+      if (destino === 8) {
         navegarPara(POSICAO_CONCLUSAO);
         return;
       }
@@ -522,8 +600,10 @@ export function useJornada(): ResultadoJornada {
         const proximaVisita = idVisitaRef.current + 1;
         idVisitaRef.current = proximaVisita;
         visorAbertoRef.current = false;
+        sensibilidadesAbertoRef.current = false;
         setIdVisita(proximaVisita);
         setVisorAberto(null);
+        setSensibilidadesAbertoNaVisita(null);
       }
 
       if (leitura.aviso !== null) {
@@ -553,7 +633,11 @@ export function useJornada(): ResultadoJornada {
   // Atalhos de teclado no documento com as exclusões do contrato.
   useEffect(() => {
     const aoKeyDown = (evento: KeyboardEvent): void => {
-      if (visorAbertoRef.current || alvoExcluidoDeAtalho(evento.target)) {
+      if (
+        visorAbertoRef.current ||
+        sensibilidadesAbertoRef.current ||
+        alvoExcluidoDeAtalho(evento.target)
+      ) {
         return;
       }
       const acao = acaoDaTecla(evento);
@@ -597,7 +681,9 @@ export function useJornada(): ResultadoJornada {
   const eventoAtual =
     posicao.tela === 'evento' ? obterEvento(posicao.replay.evento) : null;
   const projecao =
-    posicao.tela === 'inicio' ? null : projecaoDoCursor(posicao.replay);
+    posicao.tela === 'evento' || posicao.tela === 'conclusao'
+      ? projecaoDoCursor(posicao.replay)
+      : null;
   const indiceEvento =
     eventoAtual !== null ? (indicesPorEvento.get(eventoAtual.id) ?? 0) : 0;
   const totalEventos = ordemEventos.length;
@@ -606,21 +692,33 @@ export function useJornada(): ResultadoJornada {
       ? (posicao.replay.evento as EventoId)
       : posicao.tela;
 
-  const evidenciasPasso = montarEvidenciasPasso(eventoAtual, projecao);
+  const evidenciasPasso = montarEvidenciasPasso(
+    posicao.tela,
+    eventoAtual,
+    projecao,
+  );
   const documentoVisor =
-    posicao.tela === 'evento' &&
     visorAberto !== null &&
     visorAberto.visita === idVisita &&
-    projecao !== null &&
-    projecao.available_documents.includes(visorAberto.documentoId)
+    ((posicao.tela === 'evento' &&
+      projecao !== null &&
+      projecao.available_documents.includes(visorAberto.documentoId)) ||
+      (posicao.tela === 'conta' &&
+        visorAberto.documentoId === ID_DOCUMENTO_CONTA))
       ? (evidenciasPasso.find((doc) => doc.id === visorAberto.documentoId) ??
         null)
       : null;
   const chaveVisor = visorAberto?.chave ?? 0;
+  const sensibilidadesAberto =
+    posicao.tela === 'conta' && sensibilidadesAbertoNaVisita === idVisita;
 
   useEffect(() => {
     visorAbertoRef.current = documentoVisor !== null;
   }, [documentoVisor]);
+
+  useEffect(() => {
+    sensibilidadesAbertoRef.current = sensibilidadesAberto;
+  }, [sensibilidadesAberto]);
 
   return {
     tela: posicao.tela,
@@ -645,11 +743,14 @@ export function useJornada(): ResultadoJornada {
     evidenciasPasso,
     documentoVisor,
     chaveVisor,
+    sensibilidadesAberto,
     avancar,
     voltar,
     reiniciar,
     irParaEtapa,
     abrirDocumentoVisor,
     fecharDocumentoVisor,
+    abrirSensibilidades,
+    fecharSensibilidades,
   };
 }

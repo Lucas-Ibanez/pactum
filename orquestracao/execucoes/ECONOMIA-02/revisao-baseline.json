@@ -1,0 +1,23 @@
+{
+  "origem": "setup",
+  "decisao": "ECONOMIA-02",
+  "etapa": "pose da etapa A conta no guia das imagens da analista",
+  "autorizacao": "Lucas no chat VS Code: 'Eu aprovo o contrato.' (Parte B da API-ECONOMIA, que inclui a linha A conta -> analisando no guia)",
+  "antes": "691aba796e08be5f73e77d9daf7703edcaebb171289fb7deadf3a38fb10213c9",
+  "alteracoes": [
+    {
+      "path": "design/personagens/analista/README.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4391,
+        "sha256": "17e76ce55bce07eb62c1c68524497478fd04a68acf24511d4dee785d83ca65e7"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4418,
+        "sha256": "9df90044444a95935e316709479df3acd830c3e5a488daed525f22abcf09c474"
+      }
+    }
+  ],
+  "depois": "3978f1988dc4a3e09513944388d9fb614d59dd96f8c4c90e879ee996dcdac72f"
+}

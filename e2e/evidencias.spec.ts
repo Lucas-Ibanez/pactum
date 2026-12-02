@@ -15,7 +15,7 @@ const test = base.extend({
   },
 });
 
-type NumeroEtapa = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+type NumeroEtapa = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 interface EntradaManifesto {
   readonly document_id: string;
@@ -143,6 +143,12 @@ const ETAPAS: readonly DefinicaoEtapa[] = [
   },
   {
     numero: 7,
+    nome: 'A conta',
+    titulo: 'A conta para o proprietário',
+    eventos: [],
+  },
+  {
+    numero: 8,
     nome: 'Conclusão',
     titulo: 'O que a Pactum entrega',
     eventos: [],
@@ -791,7 +797,7 @@ function conferirNenhumDocumentoIndisponivelNaRede(
   }
 }
 
-test('lista Evidências deste passo (ausente nas etapas 1 e 7; ordem canônica de E00 a E14) e abertura de todos os 23 documentos com cabeçalho completo e texto integral do .md canônico, incluindo D07 com SIM-UM01-20351115 (API-EVIDENCIAS §Evidências do passo, §Visor, §Vazamento e integridade; API-JORNADA §Etapas; roteiro §4.2; stack §8.5)', async ({
+test('lista Evidências deste passo (ausente nas etapas 1 e 8; ordem canônica de E00 a E14; só D18 na etapa 7) e abertura de todos os 23 documentos com cabeçalho completo e texto integral do .md canônico, incluindo D07 com SIM-UM01-20351115 (API-EVIDENCIAS §Evidências do passo, §Visor, §Vazamento e integridade, §Complemento etapa A conta; API-JORNADA §Etapas, v2.3; API-ECONOMIA Parte B; roteiro §4.2; stack §8.5)', async ({
   page,
 }) => {
   expect(TOTAL_EVENTOS).toBe(16);
@@ -856,15 +862,46 @@ test('lista Evidências deste passo (ausente nas etapas 1 e 7; ordem canônica d
     await botaoAvancar.click();
   }
 
-  // Etapa 7 (Conclusão): sem seção "Evidências deste passo"
+  // Etapa 7 (A conta): seção "Evidências deste passo" com somente o D18
   await esperarTituloEtapa(page, obterEtapaPorNumero(7));
+  const docD18 = obterManifesto('D18');
+  const urlConta = new URL(page.url()).search;
+  const secaoConta = await obterSecaoEvidencias(page, 'etapa 7 (A conta)');
+  await expect(secaoConta.getByRole('list')).toHaveCount(1);
+  await expect(secaoConta.getByRole('listitem')).toHaveCount(1);
+  await expect(secaoConta.getByRole('button')).toHaveCount(1);
+
+  const itemD18 = secaoConta.getByRole('listitem').first();
+  const textoItemD18 = await lerTextoVisivelNormalizado(itemD18);
+  expect(textoItemD18).toContain(docD18.document_id);
+  expect(textoItemD18).toContain(docD18.title);
+  expect(textoItemD18).toContain(`Disponível desde ${formatarInstanteNy(docD18.available_at)}`);
+  await expect(itemD18.getByRole('button')).toHaveAccessibleName(nomeBotaoAbrir(docD18));
+
+  const { dialogo: dialogoD18 } = await abrirEConferirVisorDocumento(
+    page,
+    secaoConta,
+    docD18,
+    'etapa 7 (A conta) / D18',
+  );
+  await dialogoD18.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
+  await expect(dialogoD18).toBeHidden();
+  expect(
+    new URL(page.url()).search,
+    'etapa 7 / D18: URL não deve mudar ao abrir/fechar visor',
+  ).toBe(urlConta);
+
+  await page.getByRole('button', { name: 'Ir para a conclusão', exact: true }).click();
+
+  // Etapa 8 (Conclusão): sem seção "Evidências deste passo"
+  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   await expect(
     page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS }),
-    'etapa 7 não deve exibir a seção "Evidências deste passo"',
+    'etapa 8 não deve exibir a seção "Evidências deste passo"',
   ).toHaveCount(0);
   await expect(
     page.getByRole('button', { name: /^Abrir D\d/ }),
-    'etapa 7 não deve exibir botões de evidências do passo',
+    'etapa 8 não deve exibir botões de evidências do passo',
   ).toHaveCount(0);
 
   expect(
@@ -921,13 +958,19 @@ test('fechamento por botão e Escape com contenção e retorno de foco, bloqueio
   await expect
     .poll(async () => lerTextoVisivelNormalizado(dialogoD05))
     .toContain(obterTrechos('D05').primeiroParagrafo);
+  await expect
+    .poll(async () => dialogoD05.evaluate((el) => el.contains(document.activeElement)), {
+      message: 'foco inicial deve estar contido dentro do diálogo de D05',
+    })
+    .toBe(true);
 
   for (let passoTab = 0; passoTab < 5; passoTab += 1) {
     await page.keyboard.press('Tab');
-    expect(
-      await dialogoD05.evaluate((el) => el.contains(document.activeElement)),
-      `foco deve permanecer contido dentro do diálogo após Tab #${passoTab + 1}`,
-    ).toBe(true);
+    await expect
+      .poll(async () => dialogoD05.evaluate((el) => el.contains(document.activeElement)), {
+        message: `foco deve permanecer contido dentro do diálogo após Tab #${passoTab + 1}`,
+      })
+      .toBe(true);
   }
 
   await page.keyboard.press('Escape');

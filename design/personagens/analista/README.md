@@ -46,6 +46,7 @@ Cada pose existe em quatro arquivos: `analista_<pose>_512.webp`, `analista_<pose
 | E13 | `atencao` |
 | E13B | `confirmacao` |
 | E14 | `atencao` |
+| A conta | `analisando` |
 | Conclusão | `apresentando` |
 
 A conclusão usa `apresentando`, não `confirmacao`: o fim do caso não tem selo de "tudo certo" (roteiro §10).

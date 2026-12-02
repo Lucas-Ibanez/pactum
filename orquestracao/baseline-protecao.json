@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "ECONOMIA-01 (parâmetros da economia gerados pelo compilador do T-020 (candidato T-020-672b1ca9)) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/T-020/revisao-baseline.json",
+  "origem": "ECONOMIA-02 (pose da etapa A conta no guia das imagens da analista) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ECONOMIA-02/revisao-baseline.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -1829,8 +1829,8 @@
     },
     "design/personagens/analista/README.md": {
       "tipo": "arquivo",
-      "bytes": 4391,
-      "sha256": "17e76ce55bce07eb62c1c68524497478fd04a68acf24511d4dee785d83ca65e7"
+      "bytes": 4418,
+      "sha256": "9df90044444a95935e316709479df3acd830c3e5a488daed525f22abcf09c474"
     },
     "design/personagens/analista/analista_analisando_1024.png": {
       "tipo": "arquivo",

@@ -19,6 +19,19 @@ const formatadorDinheiro = new Intl.NumberFormat('pt-BR', {
   maximumFractionDigits: 1,
 });
 
+const formatadorDiferencaDinheiro = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'USD',
+  notation: 'compact',
+  maximumFractionDigits: 1,
+  signDisplay: 'exceptZero',
+});
+
+const formatadorPercentualFracao = new Intl.NumberFormat('pt-BR', {
+  style: 'percent',
+  maximumFractionDigits: 1,
+});
+
 /**
  * Formata um instante ISO 8601 no fuso America/New_York:
  * `DD/MM/AAAA, HHh` quando minutos são 00; caso contrário `DD/MM/AAAA, HHhMM`.
@@ -65,7 +78,14 @@ export function formatarVolume(m3: number): string {
 
 /** Formata valor monetário em centavos inteiros como USD compacto pt-BR. */
 export function formatarDinheiro(centavos: number): string {
-  return formatadorDinheiro.format(centavos / 100);
+  const valor = centavos === 0 ? 0 : centavos / 100;
+  return formatadorDinheiro.format(valor);
+}
+
+/** Formata diferença monetária em centavos inteiros como USD compacto pt-BR com sinal exceto zero. */
+export function formatarDiferencaDinheiro(centavos: number): string {
+  const valor = centavos === 0 ? 0 : centavos / 100;
+  return formatadorDiferencaDinheiro.format(valor);
 }
 
 /** Calcula o percentual inteiro recebido para exibição (formatação, sem regra de negócio). */
@@ -82,4 +102,10 @@ export function calcularPercentualRecebido(
 /** Formata percentual inteiro com sufixo %. */
 export function formatarPercentual(percentual: number): string {
   return `${percentual}%`;
+}
+
+/** Formata proporção (ex.: 0,24) como percentual pt-BR (ex.: "24%"). */
+export function formatarPercentualFracao(fracao: number): string {
+  const valor = fracao === 0 ? 0 : fracao;
+  return formatadorPercentualFracao.format(valor);
 }

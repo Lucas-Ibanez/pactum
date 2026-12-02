@@ -1,0 +1,293 @@
+{
+  "runId": "T-022-b2683596-5d5c-4efc-9db0-0b76a6a444d0",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-022",
+  "papel": "interface",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 256070,
+    "output_tokens": 75259,
+    "thinking_tokens": 37580,
+    "cache_read_tokens": 2869006,
+    "total_tokens": 331329
+  },
+  "turnos": 4,
+  "duracaoMs": 686272,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 88,
+  "ferramentasNegadas": [],
+  "invocacoes": 21,
+  "diff": [
+    {
+      "path": "src/estilos/app.css",
+      "tipo": "alterado",
+      "antes": "b23cc136e643611a6f61f851219c8ea03d2bd90fe7f017224603ba5ff66ab731",
+      "depois": "e07b34b5d8c9c6da085dd9c7662e315e3a826eff1f5a8074a261a253f58c9bc3"
+    },
+    {
+      "path": "src/telas/Jornada.tsx",
+      "tipo": "alterado",
+      "antes": "f0c00b26e92890da4166fd75b489968f1e89b1705815e31471c823eb72ec8ff5",
+      "depois": "b582ce9adaf0c19617ac17f8d8b29af9a4e7f97c9fddb387bbbed0f403bcb4e0"
+    },
+    {
+      "path": "src/telas/useJornada.ts",
+      "tipo": "alterado",
+      "antes": "6d6a577779121611034bf5cc24530d7176923bdea22cf01bc45fb11671f2be6f",
+      "depois": "3dcd823b7145b2aa7142c7fc2d1da5499c7b60e0f66c29e5af845e5b5bceb82b"
+    },
+    {
+      "path": "src/textos/pt-BR.ts",
+      "tipo": "alterado",
+      "antes": "8d5086bfbc6c49940f7c0604167a1b126381b645c0cd201545c6e68b6d7a25fd",
+      "depois": "ed7e58546da7afefc9bc1a643205188e4bd9c361e39ed69297759bc9d4f81739"
+    },
+    {
+      "path": "src/ui/ContaProprietario.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "5925b0e2c671f2f77cf4b864bc318a0231fde11a4c0db750752561754f8a7289"
+    },
+    {
+      "path": "src/ui/ControlesHistoria.tsx",
+      "tipo": "alterado",
+      "antes": "d0a053b2678f97775bc72f19d305d4f41f590b88e5f027e1a1ef738eb93fe16a",
+      "depois": "efa4c95d0df4a29601c9e9dac44f34f234973cb183817ee3e0d093588ead2e14"
+    },
+    {
+      "path": "src/ui/EvidenciasPasso.tsx",
+      "tipo": "alterado",
+      "antes": "8d7bc7c30164a011dbc2fb14651480a68af92182272ee88b7b212044efd7b052",
+      "depois": "47dc5b47bfa6e608808e09dd3c74e6acf6f70442e65d4aac217c47181c24eac1"
+    },
+    {
+      "path": "src/ui/ProgressoJornada.tsx",
+      "tipo": "alterado",
+      "antes": "4ebd33b90707788aac09017c4defdccde295ff0b71240ab520782a906fe2747d",
+      "depois": "d98932a64b151af8bf3d91639a617e45d4068fd64f13cdcff1db2661f7bf9bf4"
+    },
+    {
+      "path": "src/ui/SensibilidadesDialogo.tsx",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "0f7da1f720466478524476ade8b57714133ba6520f03ae201a1fad946e39c5bc"
+    },
+    {
+      "path": "src/ui/formatos.ts",
+      "tipo": "alterado",
+      "antes": "f1fa5f9df7c1060c5f597b6ae53bdd0b4de16547e222517dd1f80ba54ddec1a7",
+      "depois": "9df593c1352d8cb6d5078baf08cf0a6a0c910d5135b72aa8a8c6866c2f4bd059"
+    },
+    {
+      "path": "src/ui/posesAnalista.ts",
+      "tipo": "alterado",
+      "antes": "f23e36cbee7d1155cea21da662a13130d59005ce1fc7972830c00d219cb84d66",
+      "depois": "f631980e5a6a839b813dc034c5b82b293a12c2bf69795d11c165c59da95cfdea"
+    }
+  ],
+  "escritaAntes": {
+    "src/ui/ContaProprietario.tsx": null,
+    "src/ui/SensibilidadesDialogo.tsx": null,
+    "src/telas/Jornada.tsx": {
+      "tipo": "arquivo",
+      "bytes": 8132,
+      "sha256": "f0c00b26e92890da4166fd75b489968f1e89b1705815e31471c823eb72ec8ff5"
+    },
+    "src/telas/useJornada.ts": {
+      "tipo": "arquivo",
+      "bytes": 18893,
+      "sha256": "6d6a577779121611034bf5cc24530d7176923bdea22cf01bc45fb11671f2be6f"
+    },
+    "src/ui/ProgressoJornada.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1708,
+      "sha256": "4ebd33b90707788aac09017c4defdccde295ff0b71240ab520782a906fe2747d"
+    },
+    "src/ui/ControlesHistoria.tsx": {
+      "tipo": "arquivo",
+      "bytes": 3020,
+      "sha256": "d0a053b2678f97775bc72f19d305d4f41f590b88e5f027e1a1ef738eb93fe16a"
+    },
+    "src/ui/Cabecalho.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1214,
+      "sha256": "bbe46b9f9479cfdfa1cb913be98a3a33229c68ddaa0747583a32f8bb44d0b168"
+    },
+    "src/ui/GuiaAnalista.tsx": {
+      "tipo": "arquivo",
+      "bytes": 1205,
+      "sha256": "cff573a9903a24bab746ca01847e4807b7cc6598a74713297f83162150fe5e92"
+    },
+    "src/ui/posesAnalista.ts": {
+      "tipo": "arquivo",
+      "bytes": 4007,
+      "sha256": "f23e36cbee7d1155cea21da662a13130d59005ce1fc7972830c00d219cb84d66"
+    },
+    "src/ui/EvidenciasPasso.tsx": {
+      "tipo": "arquivo",
+      "bytes": 2898,
+      "sha256": "8d7bc7c30164a011dbc2fb14651480a68af92182272ee88b7b212044efd7b052"
+    },
+    "src/ui/formatos.ts": {
+      "tipo": "arquivo",
+      "bytes": 2225,
+      "sha256": "f1fa5f9df7c1060c5f597b6ae53bdd0b4de16547e222517dd1f80ba54ddec1a7"
+    },
+    "src/textos/pt-BR.ts": {
+      "tipo": "arquivo",
+      "bytes": 12885,
+      "sha256": "8d5086bfbc6c49940f7c0604167a1b126381b645c0cd201545c6e68b6d7a25fd"
+    },
+    "src/estilos/app.css": {
+      "tipo": "arquivo",
+      "bytes": 29710,
+      "sha256": "b23cc136e643611a6f61f851219c8ea03d2bd90fe7f017224603ba5ff66ab731"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-022-b2683596-5d5c-4efc-9db0-0b76a6a444d0/candidato.patch",
+    "sha256": "5a52f104e4ea95ce511f43563bbb621fa50a218e2f1dd3a6062d0c50cebf6130"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Implementada a Parte B de orquestracao/tarefas/API-ECONOMIA.md (etapa 7 'A conta para o proprietário' da jornada guiada, passando a Conclusão para a etapa 8). Criados os componentes ContaProprietario e SensibilidadesDialogo (Base UI Dialog) consumindo exclusivamente economiaDoCaso() de src/dominio/economia.ts e os parâmetros do cenário base de cenariosEconomia em src/gerado/economia.ts, sem cálculos na interface e sem exibir a conta da própria Pactum. Atualizados useJornada, Jornada, ProgressoJornada (8 etapas), ControlesHistoria, posesAnalista ('analisando'), EvidenciasPasso (somente D18 na etapa 7, com o mesmo visor), formatos.ts (formatarDiferencaDinheiro com signDisplay 'exceptZero' e formatarPercentualFracao), textos/pt-BR.ts e estilos/app.css com rolagem contida em 'Conta do cenário' e 'Tabela de sensibilidades', números tabulares alinhados à direita e tokens do kit.",
+    "arquivos": [
+      "src/ui/ContaProprietario.tsx",
+      "src/ui/SensibilidadesDialogo.tsx",
+      "src/telas/Jornada.tsx",
+      "src/telas/useJornada.ts",
+      "src/ui/ProgressoJornada.tsx",
+      "src/ui/ControlesHistoria.tsx",
+      "src/ui/posesAnalista.ts",
+      "src/ui/EvidenciasPasso.tsx",
+      "src/ui/formatos.ts",
+      "src/textos/pt-BR.ts",
+      "src/estilos/app.css"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "Implementação aderente a TypeScript estrito (sem any), contratos API-ECONOMIA, API-JORNADA e API-EVIDENCIAS, mantendo intactos os arquivos de teste e2e e demais camadas; a verificação de execução com `npm run portao` compete ao orquestrador por ausência de terminal neste papel."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "Navegação de 8 etapas, URL ?v=2.0&tela=conta, pushState/popstate, teclado bloqueado com diálogos abertos, região viva e D18 em src/telas/useJornada.ts (linhas 21-263, 405-755) e src/telas/Jornada.tsx (linhas 72-328); 8 itens com 'A conta' em src/ui/ProgressoJornada.tsx (linha 4); controles 'Ir para a conclusão', 'Voltar' e 'Reiniciar caso' em src/ui/ControlesHistoria.tsx (linhas 100-140); fala e textos exatos em src/textos/pt-BR.ts (linhas 65-73, 101-103, 119, 270-330); pose 'analisando' em src/ui/posesAnalista.ts (linha 100); selo 'Hipótese do caso', destaque, tabela 'Comparação em três anos', lista 'Premissas do cenário', economia recorrente, botão 'Ver sensibilidades' e D18 em src/ui/ContaProprietario.tsx (linhas 53-236); diálogo modal Base UI com tabela 'Dez cenários', rótulos por id, notas e região 'Tabela de sensibilidades' em src/ui/SensibilidadesDialogo.tsx (linhas 22-121). Cabecalho.tsx (linha 29) já omite 'Posição' quando instante é null (etapas 1, 7 e 8) e GuiaAnalista.tsx (linha 13) já resolve a pose via obterRetratoAnalista."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "Números obtidos apenas de economiaDoCaso() em src/telas/Jornada.tsx (linhas 72-75) e dos parâmetros do cenário base de cenariosEconomia em src/ui/ContaProprietario.tsx (linhas 14-16, 46-50), apenas formatados via formatarDinheiro, formatarDiferencaDinheiro (signDisplay: 'exceptZero') e formatarPercentualFracao (style: 'percent', maximumFractionDigits: 1) em src/ui/formatos.ts (linhas 15-33, 80-111). Sem exibição da conta da própria Pactum (custo direto/contribuição). Sem vazamento temporal ou antecipação: ContaProprietario e SensibilidadesDialogo só montam quando tela === 'conta' (src/telas/Jornada.tsx linhas 226, 310), e na etapa 7 projecao e eventoAtual são null (src/telas/useJornada.ts linhas 681-686), seguindo a skill vazamento-temporal."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Sem rolagem do documento: região rolável rotulada 'Conta do cenário' em src/ui/ContaProprietario.tsx (linhas 53-59) e src/estilos/app.css (linhas 1418-1428), e região rolável 'Tabela de sensibilidades' em src/ui/SensibilidadesDialogo.tsx (linhas 49-54) e src/estilos/app.css (linhas 1609-1646). Tabelas com caption e th scope='col'/'row', números alinhados à direita com algarismos tabulares (.coluna-numerica e .valor-numerico), somente tokens --p-*, selo com ícone e texto, foco visível sem recorte, alvos de 44 px, sem animações contínuas e prefers-reduced-motion preservado em src/estilos/app.css (linhas 1417-1765), orientados pelas skills marca-pactum, interface-pactum, shadcn (ADAPTACAO-PACTUM), frontend-design (ADAPTACAO-PACTUM), motion-design (ADAPTACAO-PACTUM), vercel-composition-patterns (ADAPTACAO-PACTUM) e apple-design (ADAPTACAO-PACTUM)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente 11 arquivos da lista exata de escrita foram criados ou editados (Cabecalho.tsx e GuiaAnalista.tsx não precisaram de mudança por já atenderem integralmente); nenhuma dependência nova nem alteração em testes ou arquivos fora do contrato."
+      }
+    ],
+    "riscos": [
+      "Sem acesso a terminal neste papel, não foi possível executar localmente `npm run portao` (typecheck, build, marca:verificar, testes unitários e e2e em 1280x720, 1440x900 e 1920x1080); o orquestrador deve confirmar os testes e2e do T-021, a ausência de overflow horizontal na tabela de três anos em 1280x720 e a auditoria axe-core.",
+      "Cabecalho.tsx e GuiaAnalista.tsx constam na escrita permitida mas não foram modificados porque já cumprem o contrato (omissão de 'Posição' quando instante === null e resolução automática da pose 'analisando' via posesAnalista.ts)."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-022",
+  "risco": "R3",
+  "candidatoBase": "c00d9536bc0808e02a084b233d50dc43ef71705a09f0a3ecc634a83fa27c30d5",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

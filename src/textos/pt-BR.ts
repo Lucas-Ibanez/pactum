@@ -10,8 +10,8 @@ import type {
 } from '../dominio/tipos';
 import type { AvisoUrl } from '../replay/navegacao';
 
-export type EtapaJornada = 1 | 2 | 3 | 4 | 5 | 6 | 7;
-export type PassoFala = 'inicio' | EventoId | 'conclusao';
+export type EtapaJornada = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type PassoFala = 'inicio' | EventoId | 'conta' | 'conclusao';
 export type AvisoUrlJornada = Exclude<AvisoUrl, 'foco_desconhecido'>;
 
 export interface DefinicaoEtapaTexto {
@@ -63,6 +63,10 @@ export const textos = {
         titulo: 'Mudança de proprietário',
       },
       7: {
+        nome: 'A conta',
+        titulo: 'A conta para o proprietário',
+      },
+      8: {
         nome: 'Conclusão',
         titulo: 'O que a Pactum entrega',
       },
@@ -94,6 +98,8 @@ export const textos = {
       E13: 'O banco honrou US$ 150 mil e a garantia baixou para US$ 350 mil, com recomposição devida até 21 de dezembro. O valor está em conciliação: até a Fundação confirmar o crédito, eu não conto como recebido.',
       E13B: 'A Fundação confirmou o crédito da mesma operação. O fundo chega a US$ 500 mil, sem contar o dinheiro duas vezes.',
       E14: 'O proprietário anunciou a venda do campus. A venda não transfere as obrigações sozinha: as condições de transição não foram atestadas, a recomposição da garantia segue no prazo e a dívida continua com a Campus Horizonte LLC.',
+      conta:
+        'Falta a pergunta de quem paga. Neste cenário hipotético, acompanhar o acordo sem a Pactum custa US$ 250 mil por ano. Com a Pactum, são US$ 120 mil de assinatura e US$ 50 mil de custos que o proprietário mantém, mais US$ 60 mil de implantação no primeiro ano. Em três anos, US$ 570 mil contra US$ 750 mil: US$ 60 mil por ano de economia equivalente, sem desconto financeiro. Se a alternativa custar US$ 190 mil, empata; a Pactum não faz sentido para todo acordo.',
       conclusao:
         'Ao fim, não há um selo de "tudo certo". Há um achado de água em acompanhamento, um aporte recebido sem contar duas vezes e uma venda com pendências identificadas. É isso que a Pactum entrega: clareza para acompanhar e evidência para agir. O proprietário contrata esse serviço se ele custar menos ou entregar a qualidade necessária frente à alternativa; economia real e aceitação pelas partes ainda precisam ser validadas.',
     } satisfies Record<PassoFala, string>,
@@ -110,6 +116,7 @@ export const textos = {
     comecarCaso: 'Começar caso',
     lerAcordo: 'Ler o acordo',
     avancar: 'Avançar história',
+    irParaConclusao: 'Ir para a conclusão',
     voltar: 'Voltar',
     reiniciar: 'Reiniciar caso',
   },
@@ -258,6 +265,68 @@ export const textos = {
     fechar: 'Fechar documento',
     tabelaRegiao: 'Tabela do documento',
     tabelaLegenda: 'Tabela do documento',
+  },
+
+  conta: {
+    regiao: 'Conta do cenário',
+    hipotese: {
+      selo: 'Hipótese do caso',
+      texto:
+        'Custos ilustrativos de escopo equivalente, em USD constantes de 2026. Sem cotação, estudo de tempos nem ganho medido.',
+    },
+    destaqueComplemento:
+      'por ano de economia equivalente neste cenário de três anos',
+    destaqueSubtitulo: (percentual: string): string =>
+      `${percentual} do custo alternativo · sem desconto financeiro`,
+    tabelaTresAnos: {
+      legenda: 'Comparação em três anos',
+      colunaAno: (ano: number): string => `Ano ${ano}`,
+      colunaTresAnos: 'Três anos',
+      linhaAlternativa: 'Alternativa equivalente',
+      linhaComPactum: 'Com Pactum, inclusive implantação',
+      linhaDiferenca: 'Diferença a favor da Pactum',
+    },
+    premissas: {
+      titulo: 'Premissas do cenário',
+      implantacao: (valor: string): string => `Implantação: ${valor}, uma vez`,
+      assinatura: (valor: string): string => `Assinatura: ${valor} por ano`,
+      retidos: (valor: string): string =>
+        `Custos que o proprietário mantém: ${valor} por ano, nos dois caminhos`,
+      alternativa: (valor: string): string =>
+        `Alternativa sem a Pactum: ${valor} por ano`,
+    },
+    recorrente: (valor: string): string =>
+      `Depois da implantação, a economia recorrente é de ${valor} por ano. É outra medida: não se soma ao equivalente.`,
+    verSensibilidades: 'Ver sensibilidades',
+    sensibilidades: {
+      titulo: 'Sensibilidades do cenário',
+      descricao:
+        'Valores anuais equivalentes, em USD constantes de 2026. Cada linha muda só o que está indicado em relação à base; a última combina mudanças.',
+      fechar: 'Fechar sensibilidades',
+      regiaoTabela: 'Tabela de sensibilidades',
+      legendaTabela: 'Dez cenários',
+      colunaCenario: 'Cenário',
+      colunaComPactum: 'Com Pactum',
+      colunaAlternativa: 'Alternativa',
+      colunaDiferenca: 'Diferença a favor da Pactum',
+      rotulosPorId: {
+        base: 'Base: implantação US$ 60 mil, assinatura US$ 120 mil, retidos US$ 50 mil, 3 anos',
+        alternativa190: 'Alternativa de US$ 190 mil',
+        alternativa130: 'Alternativa de US$ 130 mil',
+        retidos80: 'Retidos de US$ 80 mil',
+        implantacao120: 'Implantação de US$ 120 mil',
+        dois_anos: 'Horizonte de 2 anos',
+        desconto10: 'Desconto de 10% a.a.',
+        extra30: 'Extraordinários de US$ 30 mil por ano',
+        preco150_retidos70: 'Assinatura de US$ 150 mil e retidos de US$ 70 mil',
+        conjunto_desfavoravel:
+          'Conjunto: retidos US$ 80 mil, implantação US$ 120 mil, alternativa US$ 220 mil',
+      } as Readonly<Record<string, string>>,
+      notaDesconto:
+        'No desconto, a implantação entra no início e os custos no fim de cada ano, com taxa real ilustrativa de 10% a.a.; não é taxa validada de financiamento.',
+      notaEmpate:
+        'Com alternativa de US$ 190 mil há empate; abaixo disso, a Pactum custa mais. A Pactum não faz sentido para todo acordo.',
+    },
   },
 
   campusCena: {

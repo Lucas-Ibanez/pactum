@@ -1,0 +1,76 @@
+{
+  "id": "T-022-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-021.md",
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/cena/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "src/dominio/economia.ts",
+    "src/dominio/projecao.ts",
+    "src/gerado/economia.ts",
+    "src/gerado/pacote.ts",
+    "src/gerado/documentos/index.ts",
+    "docs/stack-v2.md",
+    "design/branding/",
+    "orquestracao/tarefas/T-022.json",
+    "e2e/economia.spec.ts",
+    "dados/canonico/dados/sensibilidades.csv",
+    "docs/roteiro-v2.md"
+  ],
+  "anexos": [
+    "orquestracao/execucoes/T-022/diff-completo.patch",
+    "orquestracao/execucoes/T-022/portao.md",
+    "orquestracao/execucoes/T-022-b2683596-5d5c-4efc-9db0-0b76a6a444d0/resposta.md"
+  ],
+  "instrucoes": "Revise de forma independente a interface T-022 (etapa 7 \"A conta para o proprietário\"): diff de src/ no anexo diff-completo.patch (candidato 08ed51b; idêntico em src/ no commit 57efa82 da branch tarefa/T-022, que inclui o ciclo 1 dos e2e do T-021). Contrato: orquestracao/tarefas/T-022.json; interface: Parte B de orquestracao/tarefas/API-ECONOMIA.md, com o complemento v2.3 da API-JORNADA e o complemento da API-EVIDENCIAS. C1 no anexo portao.md: BOOT-completo-7dfefef6, código 0, e2e 90/90 (a primeira rodada falhou por um defeito do teste, corrigido no T-021). Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria e não confie só no verde dos e2e. Confira: (1) a Parte B à letra: oito etapas, \"A conta\" no progresso, h1, cabeçalho sem Posição, controles e destinos, ?v=2.0&tela=conta, pushState/popstate, teclado e exclusões, região viva, fala exata, pose analisando, selo, destaque, tabela dos três anos com caption e th scope, premissas, economia recorrente, diálogo de sensibilidades (título, texto, rótulos por id, notas, fechamento, foco, teclas bloqueadas, fecha na troca de passo), D18 na etapa 7 e nenhuma lista nas etapas 1 e 8; (2) números só de economiaDoCaso() e, nas premissas, de cenariosEconomia; a interface só formata (dividir centavos por 100 para o Intl é o formato do contrato), sem somar, subtrair, arredondar nem escrever número da economia à mão no código ou nos textos, exceto onde o próprio contrato fixa o texto (fala e rótulos das sensibilidades); confira que os rótulos fixos coincidem com os parametros de cada cenário em src/gerado/economia.ts; (3) sem a conta da própria Pactum; nada da etapa 7 renderizado antes dela (economiaDoCaso só calculado na etapa 7 não é exigência, mas nada pode aparecer no DOM antes); (4) as etapas 1 a 6 e a Conclusão sem regressão (navegação, falas, poses, evidências, visor, URL antiga ?tela=conclusao), sem rolagem do documento nos três tamanhos, rolagem contida em \"Conta do cenário\" e \"Tabela de sensibilidades\" quando houver; (5) tokens e componentes do kit, foco visível, alvos de 44 px, sem animação contínua, prefers-reduced-motion; TypeScript estrito, sem any, sem dependência nova; só os arquivos da escrita. Avalie C1 a C5 do T-022. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com os e2e do T-021 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "etapa 7 cumpre a Parte B: navegação, URL, teclado, progresso, fala, pose, selo, destaque, tabela, premissas, recorrente, sensibilidades e D18"
+    },
+    {
+      "id": "C3",
+      "esperado": "números só de economiaDoCaso() e cenariosEconomia, sem conta na interface; sem a conta da própria Pactum; sem vazamento antes da etapa 7"
+    },
+    {
+      "id": "C4",
+      "esperado": "jornada sem regressão e sem rolagem do documento; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o contrato.' (Parte B da API-ECONOMIA, etapa A conta para o proprietário; decisão ECONOMIA-02: 'Vamos seguir com a opção (a) uma etapa nova')."
+  },
+  "cadeia": {
+    "candidato": "08ed51b (tarefa/T-022), verde em 57efa82",
+    "julgamento": "juiz-gemini, contrato T-022-J, em conjunto com o T-021"
+  }
+}

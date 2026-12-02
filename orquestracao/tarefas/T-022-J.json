@@ -1,0 +1,86 @@
+{
+  "id": "T-022-J",
+  "papel": "juiz-gemini",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-021.md",
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/cena/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "src/dominio/economia.ts",
+    "src/dominio/projecao.ts",
+    "src/gerado/economia.ts",
+    "src/gerado/pacote.ts",
+    "src/gerado/documentos/index.ts",
+    "docs/stack-v2.md",
+    "design/branding/",
+    "orquestracao/tarefas/T-022.json",
+    "e2e/economia.spec.ts",
+    "dados/canonico/dados/sensibilidades.csv",
+    "docs/roteiro-v2.md",
+    "orquestracao/tarefas/T-021.json",
+    "e2e/jornada.spec.ts",
+    "e2e/evidencias.spec.ts",
+    "dados/canonico/dados/economia_tres_anos.csv"
+  ],
+  "anexos": [
+    "orquestracao/execucoes/T-022/diff-completo.patch",
+    "orquestracao/execucoes/T-022/diff-e2e-ajustes.patch",
+    "orquestracao/execucoes/T-022/portao.md",
+    "orquestracao/execucoes/T-021/vermelho.md",
+    "orquestracao/execucoes/T-021/retorno-ciclo1.md",
+    "orquestracao/execucoes/T-021-R2-86175092-0628-417e-ac55-a564e51fbfec/resposta.md",
+    "orquestracao/execucoes/T-022-R-a6c0ee92-bd59-4540-9ba7-d8eaa252aada/resposta.md"
+  ],
+  "instrucoes": "Julgue de forma independente, em conjunto, os e2e T-021 (e2e/economia.spec.ts novo e os ajustes em e2e/jornada.spec.ts e e2e/evidencias.spec.ts, no anexo diff-e2e-ajustes.patch) e a interface T-022 (diff de src/ no anexo diff-completo.patch), no commit 57efa82 da branch tarefa/T-022, que parte da tarefa/T-021 (e esta da tarefa/T-023). Contratos: orquestracao/tarefas/T-021.json (com o ciclo 1) e T-022.json; interface: Parte B de orquestracao/tarefas/API-ECONOMIA.md, com o complemento v2.3 da API-JORNADA e o complemento da API-EVIDENCIAS. Predefinição de cotas 1 (ARQ-05): todos os papéis usam Gemini 4 Neon, sem verificador de outro provedor, por decisão do Lucas; confira por conta própria e não aceite os pareceres sem verificação. Anexos: portão C1 (portao.md: BOOT-completo-7dfefef6, código 0, e2e 90/90; a primeira rodada falhou por um defeito do teste, corrigido no ciclo 1 do T-021), vermelho documentado do T-021, retorno do ciclo 1, revisão do ciclo 1 (APROVADO) e revisão da interface (APROVADO, dois menores). A primeira revisão dos e2e (T-021-R-fcff9876, APROVADO com três menores, todos tratados no ciclo 1) está em orquestracao/execucoes. Questões centrais: (1) o verde vem da interface cumprindo a Parte B, e não de testes fracos ou ajustados à implementação: compare os e2e com o vermelho documentado e com o ciclo 1 e procure asserções que passariam com uma interface errada; (2) a Parte B é cumprida à letra pela interface e exigida à letra pelos testes: oito etapas, navegação, URL, teclado, região viva, fala, pose, selo, destaque, tabela, premissas, recorrente, diálogo de sensibilidades e D18; (3) números só de economiaDoCaso() e cenariosEconomia, sem conta na interface, e iguais às colunas de resultado de sensibilidades.csv e economia_tres_anos.csv e ao roteiro §11 e §18.2; os rótulos fixos das sensibilidades coincidem com os parametros de cada cenário; (4) nenhuma regressão nas etapas 1 a 6 e na Conclusão, inclusive a correção de foco do T-023, e os ajustes de jornada.spec.ts e evidencias.spec.ts não afrouxam nada; (5) sem a conta da própria Pactum, sem vazamento da etapa 7 antes dela, sem rolagem do documento, acessibilidade do kit; (6) independência: a usabilidade não viu a implementação e a interface não viu os testes; (7) os achados dos pareceres procedem e não são bloqueantes. Avalie C1 a C5 do T-022 e, no resumo, a validade do T-021 (C1 a C5 dele). Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e trecho.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com os e2e do T-021 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "etapa 7 cumpre a Parte B: navegação, URL, teclado, progresso, fala, pose, selo, destaque, tabela, premissas, recorrente, sensibilidades e D18"
+    },
+    {
+      "id": "C3",
+      "esperado": "números só de economiaDoCaso() e cenariosEconomia, sem conta na interface; sem a conta da própria Pactum; sem vazamento antes da etapa 7"
+    },
+    {
+      "id": "C4",
+      "esperado": "jornada sem regressão e sem rolagem do documento; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o contrato.' (Parte B da API-ECONOMIA, etapa A conta para o proprietário; decisão ECONOMIA-02: 'Vamos seguir com a opção (a) uma etapa nova')."
+  },
+  "cadeia": {
+    "candidato": "57efa82 (tarefa/T-022)",
+    "revisoes": "T-021-R-fcff9876 (APROVADO), T-021-R2-86175092 (APROVADO) e T-022-R-a6c0ee92 (APROVADO)",
+    "aprovacaoR3": "Lucas, em conjunto com o T-021, sobre o diff exato",
+    "integracao": "Lucas"
+  }
+}

@@ -1,0 +1,1877 @@
+diff --git b/e2e/economia.spec.ts b/e2e/economia.spec.ts
+new file mode 100644
+index 0000000..d2e8ae1
+--- /dev/null
++++ b/e2e/economia.spec.ts
+@@ -0,0 +1,1369 @@
++import { readFileSync } from 'node:fs';
++import { resolve } from 'node:path';
++import { test as base, expect, type Locator, type Page } from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++
++// Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
++// eslint-disable-next-line no-empty-pattern
++const test = base.extend({
++  baseURL: async ({}, use) => {
++    const url = process.env.PACTUM_E2E_BASE_URL;
++    if (!url || !/^http:\/\/127\.0\.0\.1:\d+$/.test(url)) {
++      throw new Error('URL local do runner não fornecida');
++    }
++    await use(url);
++  },
++});
++
++interface LinhaEconomiaTresAnos {
++  readonly year: number;
++  readonly alternative_usd: number;
++  readonly pacto_recurring_usd: number;
++  readonly retained_usd: number;
++  readonly setup_usd: number;
++  readonly total_with_pacto_usd: number;
++  readonly difference_usd: number;
++}
++
++interface LinhaSensibilidade {
++  readonly scenario: string;
++  readonly setup_usd: number;
++  readonly annual_fee_usd: number;
++  readonly retained_usd: number;
++  readonly alternative_annual_usd: number;
++  readonly years: number;
++  readonly discount_rate: number;
++  readonly extra_annual_usd: number;
++  readonly annual_equivalent_usd: number;
++  readonly difference_annual_equivalent_usd: number;
++}
++
++interface EntradaManifesto {
++  readonly document_id: string;
++  readonly title: string;
++  readonly issuer: string;
++  readonly available_at: string;
++  readonly path: string;
++  readonly sha256: string;
++  readonly synthetic: boolean;
++}
++
++interface TrechosDocumento {
++  readonly primeiroParagrafo: string;
++  readonly ultimaLinha: string;
++  readonly linhasCorpo: readonly string[];
++}
++
++interface RetanguloViewport {
++  readonly left: number;
++  readonly right: number;
++  readonly top: number;
++  readonly bottom: number;
++  readonly width: number;
++  readonly height: number;
++}
++
++const ETAPAS_PROGRESSO: readonly string[] = [
++  'Início',
++  'Evidência incompleta',
++  'Registro recebido',
++  'Revisão',
++  'Garantia',
++  'Continuidade',
++  'A conta',
++  'Conclusão',
++];
++
++const TITULO_INICIO = 'Um acordo que precisa ser acompanhado';
++const TITULO_EV_INCOMPLETA = 'Fechamento incompleto';
++const TITULO_CONTINUIDADE = 'Mudança de proprietário';
++const TITULO_CONTA = 'A conta para o proprietário';
++const TITULO_CONCLUSAO = 'O que a Pactum entrega';
++
++const NOME_NAV_PROGRESSO = 'Etapas da jornada';
++const NOME_REGIAO_PALCO = 'Mapa esquemático do campus';
++const NOME_REGIAO_GUIA = 'Analista da Pactum';
++const NOME_ACESSIVEL_RETRATO =
++  'Retrato ilustrado de Laura Narume, analista da Pactum (personagem fictícia)';
++const NOME_SECAO_HIPOTESE = 'Hipótese do caso';
++const NOME_LISTA_PREMISSAS = 'Premissas do cenário';
++const NOME_SECAO_EVIDENCIAS = 'Evidências deste passo';
++const NOME_REGIAO_CONTA = 'Conta do cenário';
++
++const TEXTO_HIPOTESE =
++  'Custos ilustrativos de escopo equivalente, em USD constantes de 2026. Sem cotação, estudo de tempos nem ganho medido.';
++const CAPTION_TRES_ANOS = 'Comparação em três anos';
++const ROTULO_VER_SENSIBILIDADES = 'Ver sensibilidades';
++const TITULO_DIALOGO_SENSIBILIDADES = 'Sensibilidades do cenário';
++const TEXTO_INTRO_SENSIBILIDADES =
++  'Valores anuais equivalentes, em USD constantes de 2026. Cada linha muda só o que está indicado em relação à base; a última combina mudanças.';
++const CAPTION_DEZ_CENARIOS = 'Dez cenários';
++const NOTA_DESCONTO_SENSIBILIDADES =
++  'No desconto, a implantação entra no início e os custos no fim de cada ano, com taxa real ilustrativa de 10% a.a.; não é taxa validada de financiamento.';
++const NOTA_EMPATE_SENSIBILIDADES =
++  'Com alternativa de US$ 190 mil há empate; abaixo disso, a Pactum custa mais. A Pactum não faz sentido para todo acordo.';
++const ROTULO_FECHAR_SENSIBILIDADES = 'Fechar sensibilidades';
++const ROTULO_FECHAR_DOCUMENTO = 'Fechar documento';
++const SELO_DOCUMENTO_SINTETICO = 'Documento sintético';
++const VERSAO_CENARIO = '2.0';
++
++// Fala exata da analista Laura Narume na etapa 7 (API-ECONOMIA Parte B §Fala da analista).
++const FALA_CONTA =
++  'Falta a pergunta de quem paga. Neste cenário hipotético, acompanhar o acordo sem a Pactum custa US$ 250 mil por ano. Com a Pactum, são US$ 120 mil de assinatura e US$ 50 mil de custos que o proprietário mantém, mais US$ 60 mil de implantação no primeiro ano. Em três anos, US$ 570 mil contra US$ 750 mil: US$ 60 mil por ano de economia equivalente, sem desconto financeiro. Se a alternativa custar US$ 190 mil, empata; a Pactum não faz sentido para todo acordo.';
++
++// Rótulos exatos da tabela de sensibilidades (API-ECONOMIA Parte B §Conteúdo da etapa 7).
++const ROTULOS_SENSIBILIDADES: Readonly<Record<string, string>> = {
++  base: 'Base: implantação US$ 60 mil, assinatura US$ 120 mil, retidos US$ 50 mil, 3 anos',
++  alternativa190: 'Alternativa de US$ 190 mil',
++  alternativa130: 'Alternativa de US$ 130 mil',
++  retidos80: 'Retidos de US$ 80 mil',
++  implantacao120: 'Implantação de US$ 120 mil',
++  dois_anos: 'Horizonte de 2 anos',
++  desconto10: 'Desconto de 10% a.a.',
++  extra30: 'Extraordinários de US$ 30 mil por ano',
++  preco150_retidos70: 'Assinatura de US$ 150 mil e retidos de US$ 70 mil',
++  conjunto_desfavoravel:
++    'Conjunto: retidos US$ 80 mil, implantação US$ 120 mil, alternativa US$ 220 mil',
++};
++
++const PADRAO_EMISSOR_OWNER =
++  /^(?:owner|campus horizonte llc|propriet[aá]rio(?:\s*\(campus horizonte llc\))?)$/i;
++
++const formatadorMoeda = new Intl.NumberFormat('pt-BR', {
++  style: 'currency',
++  currency: 'USD',
++  notation: 'compact',
++  maximumFractionDigits: 1,
++});
++
++const formatadorDiferenca = new Intl.NumberFormat('pt-BR', {
++  style: 'currency',
++  currency: 'USD',
++  notation: 'compact',
++  maximumFractionDigits: 1,
++  signDisplay: 'exceptZero',
++});
++
++const formatadorPercentual = new Intl.NumberFormat('pt-BR', {
++  style: 'percent',
++  maximumFractionDigits: 1,
++});
++
++const formatadorInstanteNy = new Intl.DateTimeFormat('pt-BR', {
++  timeZone: 'America/New_York',
++  day: '2-digit',
++  month: '2-digit',
++  year: 'numeric',
++  hour: '2-digit',
++  minute: '2-digit',
++  hour12: false,
++});
++
++function normalizarEspacos(texto: string): string {
++  return texto.replace(/[\s\u00a0\u202f]+/g, ' ').trim();
++}
++
++function escaparRegex(texto: string): string {
++  return texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
++}
++
++function formatarMoeda(dolares: number): string {
++  return normalizarEspacos(formatadorMoeda.format(dolares));
++}
++
++function formatarDiferenca(dolares: number): string {
++  return normalizarEspacos(formatadorDiferenca.format(dolares));
++}
++
++function formatarPercentual(proporcao: number): string {
++  return normalizarEspacos(formatadorPercentual.format(proporcao));
++}
++
++function formatarInstanteNy(iso: string): string {
++  const partes = formatadorInstanteNy.formatToParts(new Date(iso));
++  const parte = (tipo: Intl.DateTimeFormatPartTypes): string => {
++    const item = partes.find((p) => p.type === tipo);
++    if (!item) {
++      throw new Error(`Parte ${tipo} ausente ao formatar instante ${iso}`);
++    }
++    return item.value;
++  };
++  const horaBruta = parte('hour');
++  const hora = horaBruta === '24' ? '00' : horaBruta;
++  const minuto = parte('minute');
++  return `${parte('day')}/${parte('month')}/${parte('year')}, ${hora}h${minuto === '00' ? '' : minuto}`;
++}
++
++function extrairPrimeiraFrase(fala: string): string {
++  const normalizada = normalizarEspacos(fala);
++  const fimPrimeiraFrase = normalizada.indexOf('. ');
++  if (fimPrimeiraFrase === -1) {
++    return normalizada;
++  }
++  return normalizada.slice(0, fimPrimeiraFrase + 1);
++}
++
++function lerCsvSimples(caminhoRelativo: string): readonly Readonly<Record<string, string>>[] {
++  const bruto = readFileSync(resolve(caminhoRelativo), 'utf8');
++  const linhas = bruto
++    .replace(/\r\n/g, '\n')
++    .split('\n')
++    .map((l) => l.trim())
++    .filter((l) => l.length > 0);
++  const linhaCabecalho = linhas[0];
++  if (!linhaCabecalho) {
++    throw new Error(`CSV vazio: ${caminhoRelativo}`);
++  }
++  const cabecalhos = linhaCabecalho.split(',').map((c) => c.trim());
++  const registros: Readonly<Record<string, string>>[] = [];
++  for (const linha of linhas.slice(1)) {
++    const valores = linha.split(',').map((v) => v.trim());
++    if (valores.length !== cabecalhos.length) {
++      throw new Error(`Linha malformada em ${caminhoRelativo}: ${linha}`);
++    }
++    const registro: Record<string, string> = {};
++    for (let i = 0; i < cabecalhos.length; i += 1) {
++      const chave = cabecalhos[i];
++      const valor = valores[i];
++      if (chave !== undefined && valor !== undefined) {
++        registro[chave] = valor;
++      }
++    }
++    registros.push(registro);
++  }
++  return registros;
++}
++
++function numeroCsv(registro: Readonly<Record<string, string>>, campo: string): number {
++  const bruto = registro[campo];
++  if (bruto === undefined || bruto.length === 0) {
++    throw new Error(`Campo ausente no CSV: ${campo}`);
++  }
++  const valor = Number(bruto);
++  if (!Number.isFinite(valor)) {
++    throw new Error(`Valor numérico inválido em ${campo}: ${bruto}`);
++  }
++  return valor;
++}
++
++function textoCsv(registro: Readonly<Record<string, string>>, campo: string): string {
++  const bruto = registro[campo];
++  if (bruto === undefined || bruto.length === 0) {
++    throw new Error(`Campo de texto ausente no CSV: ${campo}`);
++  }
++  return bruto;
++}
++
++const linhasTresAnos: readonly LinhaEconomiaTresAnos[] = lerCsvSimples(
++  'dados/canonico/dados/economia_tres_anos.csv',
++).map((reg) => ({
++  year: numeroCsv(reg, 'year'),
++  alternative_usd: numeroCsv(reg, 'alternative_usd'),
++  pacto_recurring_usd: numeroCsv(reg, 'pacto_recurring_usd'),
++  retained_usd: numeroCsv(reg, 'retained_usd'),
++  setup_usd: numeroCsv(reg, 'setup_usd'),
++  total_with_pacto_usd: numeroCsv(reg, 'total_with_pacto_usd'),
++  difference_usd: numeroCsv(reg, 'difference_usd'),
++}));
++
++const linhasSensibilidades: readonly LinhaSensibilidade[] = lerCsvSimples(
++  'dados/canonico/dados/sensibilidades.csv',
++).map((reg) => ({
++  scenario: textoCsv(reg, 'scenario'),
++  setup_usd: numeroCsv(reg, 'setup_usd'),
++  annual_fee_usd: numeroCsv(reg, 'annual_fee_usd'),
++  retained_usd: numeroCsv(reg, 'retained_usd'),
++  alternative_annual_usd: numeroCsv(reg, 'alternative_annual_usd'),
++  years: numeroCsv(reg, 'years'),
++  discount_rate: numeroCsv(reg, 'discount_rate'),
++  extra_annual_usd: numeroCsv(reg, 'extra_annual_usd'),
++  annual_equivalent_usd: numeroCsv(reg, 'annual_equivalent_usd'),
++  difference_annual_equivalent_usd: numeroCsv(reg, 'difference_annual_equivalent_usd'),
++}));
++
++const cenarioBase = linhasSensibilidades.find((linha) => linha.scenario === 'base');
++if (!cenarioBase) {
++  throw new Error('Cenário "base" ausente em sensibilidades.csv');
++}
++
++const anoRecorrente = linhasTresAnos.find((linha) => linha.setup_usd === 0);
++if (!anoRecorrente) {
++  throw new Error('Ano recorrente (sem implantação) ausente em economia_tres_anos.csv');
++}
++
++const totalAlternativaTresAnos = linhasTresAnos.reduce(
++  (acum, linha) => acum + linha.alternative_usd,
++  0,
++);
++const totalComPactumTresAnos = linhasTresAnos.reduce(
++  (acum, linha) => acum + linha.total_with_pacto_usd,
++  0,
++);
++const diferencaTotalTresAnos = linhasTresAnos.reduce(
++  (acum, linha) => acum + linha.difference_usd,
++  0,
++);
++const percentualBase =
++  cenarioBase.difference_annual_equivalent_usd / cenarioBase.alternative_annual_usd;
++
++const TEXTO_DESTAQUE = `${formatarMoeda(cenarioBase.difference_annual_equivalent_usd)} por ano de economia equivalente neste cenário de três anos`;
++const TEXTO_PERCENTUAL = `${formatarPercentual(percentualBase)} do custo alternativo · sem desconto financeiro`;
++const TEXTO_RECORRENTE = `Depois da implantação, a economia recorrente é de ${formatarMoeda(anoRecorrente.difference_usd)} por ano. É outra medida: não se soma ao equivalente.`;
++
++const PREMISSAS_ESPERADAS: readonly string[] = [
++  `Implantação: ${formatarMoeda(cenarioBase.setup_usd)}, uma vez`,
++  `Assinatura: ${formatarMoeda(cenarioBase.annual_fee_usd)} por ano`,
++  `Custos que o proprietário mantém: ${formatarMoeda(cenarioBase.retained_usd)} por ano, nos dois caminhos`,
++  `Alternativa sem a Pactum: ${formatarMoeda(cenarioBase.alternative_annual_usd)} por ano`,
++];
++
++const manifesto: readonly EntradaManifesto[] = JSON.parse(
++  readFileSync(resolve('dados/canonico/documentos_manifesto.json'), 'utf8'),
++) as EntradaManifesto[];
++
++const docD18 = manifesto.find((entrada) => entrada.document_id === 'D18');
++if (!docD18) {
++  throw new Error('Documento D18 ausente em documentos_manifesto.json');
++}
++
++function extrairTrechosCanonicos(doc: EntradaManifesto): TrechosDocumento {
++  const bruto = readFileSync(resolve('dados/canonico', doc.path), 'utf8');
++  const linhas = bruto.replace(/\r\n/g, '\n').split('\n');
++  const indiceBaseMonetaria = linhas.findIndex((linha) => linha.includes('Base monetária:'));
++  const linhasAposCabecalho =
++    indiceBaseMonetaria !== -1
++      ? linhas
++          .slice(indiceBaseMonetaria + 1)
++          .map((linha) => normalizarEspacos(linha))
++          .filter((linha) => linha.length > 0)
++      : linhas
++          .map((linha) => normalizarEspacos(linha))
++          .filter((linha) => linha.length > 0 && !linha.startsWith('#') && !linha.startsWith('**'));
++
++  const primeiroParagrafo = linhasAposCabecalho[0];
++  const ultimaLinha = linhasAposCabecalho[linhasAposCabecalho.length - 1];
++  if (!primeiroParagrafo || !ultimaLinha) {
++    throw new Error(`Corpo canônico vazio em ${doc.document_id}`);
++  }
++  return {
++    primeiroParagrafo,
++    ultimaLinha,
++    linhasCorpo: linhasAposCabecalho,
++  };
++}
++
++const trechosD18 = extrairTrechosCanonicos(docD18);
++const BOTAO_ABRIR_D18 = `Abrir ${docD18.document_id} — ${docD18.title}`;
++const TITULO_VISOR_D18 = `${docD18.document_id} — ${docD18.title}`;
++const INSTANTE_D18 = formatarInstanteNy(docD18.available_at);
++
++function obterRotuloSensibilidade(id: string): string {
++  const rotulo = ROTULOS_SENSIBILIDADES[id];
++  if (!rotulo) {
++    throw new Error(`Rótulo de sensibilidade não mapeado para "${id}"`);
++  }
++  return rotulo;
++}
++
++async function lerTextoVisivelNormalizado(alvo: Locator): Promise<string> {
++  return normalizarEspacos(await alvo.innerText());
++}
++
++async function esperarH1(page: Page, titulo: string): Promise<void> {
++  const h1 = page.getByRole('heading', { level: 1 });
++  await expect(h1).toHaveCount(1);
++  await expect(h1).toHaveText(titulo);
++}
++
++async function esperarPosicaoEvento(page: Page, numeroEvento: number): Promise<void> {
++  await expect
++    .poll(async () => lerTextoVisivelNormalizado(page.getByRole('main')))
++    .toContain(`Evento ${numeroEvento} de 16`);
++}
++
++async function conferirProgressoOitoEtapas(page: Page, etapaAtual: string): Promise<void> {
++  const nav = page.getByRole('navigation', { name: NOME_NAV_PROGRESSO });
++  await expect(nav).toBeVisible();
++
++  const textoNav = await lerTextoVisivelNormalizado(nav);
++  let posicaoAnterior = -1;
++  for (const nomeEtapa of ETAPAS_PROGRESSO) {
++    const pos = textoNav.indexOf(nomeEtapa, posicaoAnterior + 1);
++    expect(
++      pos,
++      `navegação de progresso deve listar "${nomeEtapa}" na ordem canônica das oito etapas (atual: "${textoNav}")`,
++    ).toBeGreaterThan(posicaoAnterior);
++    posicaoAnterior = pos;
++  }
++
++  const itemAtual = nav.locator('[aria-current="step"]');
++  await expect(itemAtual).toHaveCount(1);
++  expect(await lerTextoVisivelNormalizado(itemAtual)).toBe(etapaAtual);
++}
++
++async function conferirEtapaFuturaNaoClicavel(
++  page: Page,
++  nav: Locator,
++  nomeEtapaFutura: string,
++  tituloAtual: string,
++): Promise<void> {
++  await expect(
++    nav.getByRole('link', { name: nomeEtapaFutura, exact: true }),
++    `etapa futura "${nomeEtapaFutura}" não pode ser link`,
++  ).toHaveCount(0);
++
++  const botaoFuturo = nav.getByRole('button', { name: nomeEtapaFutura, exact: true });
++  if ((await botaoFuturo.count()) > 0) {
++    await expect(
++      botaoFuturo,
++      `etapa futura "${nomeEtapaFutura}" não pode ser botão habilitado`,
++    ).toBeDisabled();
++  } else {
++    const itemTexto = nav.getByText(nomeEtapaFutura, { exact: true });
++    await expect(itemTexto).toBeVisible();
++    const temAncestralInterativo = await itemTexto.evaluate(
++      (el) => el.closest('a, button, [role="button"], [role="link"], [tabindex="0"]') !== null,
++    );
++    expect(
++      temAncestralInterativo,
++      `etapa futura "${nomeEtapaFutura}" não pode estar dentro de controle interativo`,
++    ).toBe(false);
++    await itemTexto.click({ force: true });
++    await esperarH1(page, tituloAtual);
++  }
++}
++
++async function conferirPrecedenciaDom(
++  anterior: Locator,
++  posterior: Locator,
++  descricao: string,
++): Promise<void> {
++  const handleAnterior = await anterior.elementHandle();
++  const handlePosterior = await posterior.elementHandle();
++  if (!handleAnterior || !handlePosterior) {
++    throw new Error(`Elemento ausente ao conferir ordem do DOM: ${descricao}`);
++  }
++  try {
++    const segue = await handleAnterior.evaluate((a, b) => {
++      const pos = a.compareDocumentPosition(b);
++      return (pos & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
++    }, handlePosterior);
++    expect(segue, `ordem do DOM deve respeitar ${descricao}`).toBe(true);
++  } finally {
++    await handleAnterior.dispose();
++    await handlePosterior.dispose();
++  }
++}
++
++async function conferirSemRolagemDoDocumento(page: Page, contexto: string): Promise<void> {
++  const medidas = await page.evaluate(() => ({
++    scrollHeight: document.documentElement.scrollHeight,
++    innerHeight: window.innerHeight,
++    scrollWidth: document.documentElement.scrollWidth,
++    innerWidth: window.innerWidth,
++    scrollY: window.scrollY,
++    scrollX: window.scrollX,
++  }));
++  expect(
++    Math.abs(medidas.scrollHeight - medidas.innerHeight),
++    `${contexto}: scrollHeight (${medidas.scrollHeight}) deve igualar innerHeight (${medidas.innerHeight}) com tolerância de 1 px`,
++  ).toBeLessThanOrEqual(1);
++  expect(
++    medidas.scrollWidth,
++    `${contexto}: scrollWidth (${medidas.scrollWidth}) não pode exceder innerWidth (${medidas.innerWidth})`,
++  ).toBeLessThanOrEqual(medidas.innerWidth);
++  expect(medidas.scrollY, `${contexto}: documento não pode rolar verticalmente`).toBe(0);
++  expect(medidas.scrollX, `${contexto}: documento não pode rolar horizontalmente`).toBe(0);
++}
++
++async function obterRetanguloViewport(alvo: Locator, descricao: string): Promise<RetanguloViewport> {
++  await expect(alvo, `${descricao} deve estar visível`).toBeVisible();
++  return alvo.evaluate((el) => {
++    const rect = el.getBoundingClientRect();
++    return {
++      left: rect.left,
++      right: rect.right,
++      top: rect.top,
++      bottom: rect.bottom,
++      width: rect.width,
++      height: rect.height,
++    };
++  });
++}
++
++async function conferirAlvo44px(alvo: Locator, descricao: string): Promise<void> {
++  await alvo.scrollIntoViewIfNeeded();
++  const rect = await obterRetanguloViewport(alvo, descricao);
++  expect(
++    rect.width,
++    `${descricao} deve ter largura >= 44 px (atual: ${rect.width})`,
++  ).toBeGreaterThanOrEqual(44);
++  expect(
++    rect.height,
++    `${descricao} deve ter altura >= 44 px (atual: ${rect.height})`,
++  ).toBeGreaterThanOrEqual(44);
++}
++
++async function temFocoVisivel(alvo: Locator): Promise<boolean> {
++  return alvo.evaluate((el) => {
++    const estilo = getComputedStyle(el);
++    const temOutline =
++      estilo.outlineStyle !== 'none' && Number.parseFloat(estilo.outlineWidth) > 0;
++    const temSombra = estilo.boxShadow !== 'none';
++    return temOutline || temSombra;
++  });
++}
++
++async function conferirMovimentoZerado(controle: Locator, rotulo: string): Promise<void> {
++  await controle.scrollIntoViewIfNeeded();
++  await expect(controle, `${rotulo} deve estar visível`).toBeVisible();
++  const duracoes = await controle.evaluate((el) => {
++    const estilo = getComputedStyle(el);
++    return {
++      transicao: estilo.transitionDuration,
++      animacao: estilo.animationDuration,
++    };
++  });
++  const transicaoZerada = duracoes.transicao
++    .split(',')
++    .every((parte) => Number.parseFloat(parte.trim()) === 0);
++  const animacaoZerada = duracoes.animacao
++    .split(',')
++    .every((parte) => Number.parseFloat(parte.trim()) === 0);
++
++  expect(
++    transicaoZerada,
++    `transitionDuration de ${rotulo} deve ser 0 em prefers-reduced-motion (atual: ${duracoes.transicao})`,
++  ).toBe(true);
++  expect(
++    animacaoZerada,
++    `animationDuration de ${rotulo} deve ser 0 em prefers-reduced-motion (atual: ${duracoes.animacao})`,
++  ).toBe(true);
++}
++
++async function coletarSuperficiesDeTexto(page: Page): Promise<{
++  readonly corpoTexto: string;
++  readonly corpoVisivel: string;
++  readonly atributos: string;
++  readonly regiaoViva: string;
++}> {
++  const bruto = await page.evaluate(() => {
++    const corpoTexto = document.body.textContent ?? '';
++    const corpoVisivel = document.body.innerText ?? '';
++    const atributos = [
++      ...document.querySelectorAll('[aria-label],[alt],[title],[aria-valuetext],[aria-description]'),
++    ]
++      .map((el) =>
++        ['aria-label', 'alt', 'title', 'aria-valuetext', 'aria-description']
++          .map((attr) => el.getAttribute(attr) ?? '')
++          .join(' '),
++      )
++      .join(' ');
++    const regiaoViva = [...document.querySelectorAll('[role="status"], output')]
++      .map((el) => el.textContent ?? '')
++      .join(' ');
++    return { corpoTexto, corpoVisivel, atributos, regiaoViva };
++  });
++
++  return {
++    corpoTexto: normalizarEspacos(bruto.corpoTexto),
++    corpoVisivel: normalizarEspacos(bruto.corpoVisivel),
++    atributos: normalizarEspacos(bruto.atributos),
++    regiaoViva: normalizarEspacos(bruto.regiaoViva),
++  };
++}
++
++test('etapa 7 (A conta): chegada por Avançar história em E14 e por URL direta, cabeçalho sem Posição, progresso de 8 itens, fala e região viva, pose analisando, selo, destaque, tabela de 3 anos, premissas, recorrente, ordem do DOM e visor D18 (API-ECONOMIA Parte B; API-JORNADA v2.3; API-EVIDENCIAS; roteiro §11 e §18)', async ({
++  page,
++}) => {
++  // Conferência de derivação dos CSVs contra os valores do roteiro §11 e §18.2
++  expect(linhasTresAnos).toHaveLength(3);
++  expect(linhasSensibilidades).toHaveLength(10);
++  expect(formatarMoeda(totalComPactumTresAnos)).toBe('US$ 570 mil');
++  expect(formatarMoeda(totalAlternativaTresAnos)).toBe('US$ 750 mil');
++  expect(formatarDiferenca(diferencaTotalTresAnos)).toBe('+US$ 180 mil');
++  expect(formatarPercentual(percentualBase)).toBe('24%');
++  expect(formatarMoeda(anoRecorrente.difference_usd)).toBe('US$ 80 mil');
++
++  // 1. Chegada por "Avançar história" em E14
++  await page.goto('/?v=2.0&evento=E14');
++  await esperarH1(page, TITULO_CONTINUIDADE);
++  await esperarPosicaoEvento(page, 16);
++
++  await page.getByRole('button', { name: 'Avançar história', exact: true }).click();
++  await esperarH1(page, TITULO_CONTA);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++
++  // Cabeçalho sem "Posição" e sem indicador "Evento n de 16"
++  const cabecalho = page.getByRole('banner');
++  await expect(cabecalho.getByRole('img', { name: 'Pactum', exact: true })).toBeVisible();
++  await expect(cabecalho.getByText('Cenário fictício · 2035', { exact: true })).toBeVisible();
++  expect(await lerTextoVisivelNormalizado(cabecalho)).not.toContain('Posição');
++
++  const main = page.getByRole('main');
++  const textoMain = await lerTextoVisivelNormalizado(main);
++  expect(textoMain).not.toMatch(/Evento \d+ de 16/);
++  expect(textoMain).not.toMatch(/\bPacto\b/);
++
++  // Não mostra cartões de evento/assuntos de E00..E14 nem rótulo de destaque no palco
++  for (const assunto of ['Água da rede', 'Aporte comunitário', 'Garantia', 'Continuidade']) {
++    await expect(
++      page.getByRole('region', { name: assunto }),
++      `etapa 7 não deve mostrar cartão "${assunto}"`,
++    ).toHaveCount(0);
++  }
++  const palco = page.getByRole('region', { name: NOME_REGIAO_PALCO });
++  await expect(palco).toBeVisible();
++  await expect(palco.getByText(/\bUM-01\b/)).toHaveCount(0);
++  await expect(palco.getByText(/\bAcordo\b/)).toHaveCount(0);
++
++  // Progresso com 8 itens na ordem, "A conta" com aria-current="step", "Conclusão" futura não clicável
++  await conferirProgressoOitoEtapas(page, 'A conta');
++  const navProgresso = page.getByRole('navigation', { name: NOME_NAV_PROGRESSO });
++  await conferirEtapaFuturaNaoClicavel(page, navProgresso, 'Conclusão', TITULO_CONTA);
++
++  // Guia: fala exata da analista e retrato com data-pose="analisando"
++  const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
++  await expect(guia).toBeVisible();
++  await expect
++    .poll(async () => {
++      const paragrafos = await guia
++        .locator('p')
++        .evaluateAll((ps) => ps.map((p) => p.textContent ?? ''));
++      return paragrafos.some((p) => normalizarEspacos(p) === FALA_CONTA);
++    })
++    .toBe(true);
++
++  const retrato = guia.getByRole('img', { name: NOME_ACESSIVEL_RETRATO, exact: true });
++  await expect(retrato).toBeVisible();
++  await expect(retrato).toHaveAttribute('data-pose', 'analisando');
++  await expect(retrato).toHaveAttribute('alt', NOME_ACESSIVEL_RETRATO);
++  await expect(retrato).not.toHaveAttribute('role');
++  await expect(retrato).not.toHaveAttribute('title');
++  await expect(page.locator('[data-pose]')).toHaveCount(1);
++  await expect
++    .poll(async () =>
++      retrato.evaluate(
++        (el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0,
++      ),
++    )
++    .toBe(true);
++
++  // Região viva anuncia "<título>. <fala>" depois do passo
++  const anuncioEsperado = `${TITULO_CONTA}. ${FALA_CONTA}`;
++  const regioesPolite = page.getByRole('status').and(page.locator('[aria-live="polite"]'));
++  await expect
++    .poll(
++      async () => {
++        const textos = await regioesPolite.evaluateAll((els) =>
++          els.map((el) => el.textContent ?? ''),
++        );
++        return textos.some((t) => normalizarEspacos(t) === anuncioEsperado);
++      },
++      { message: `região viva deve anunciar "${anuncioEsperado}" ao chegar na etapa 7` },
++    )
++    .toBe(true);
++
++  // Controles da etapa 7
++  const botaoConclusao = page.getByRole('button', { name: 'Ir para a conclusão', exact: true });
++  const botaoVoltar = page.getByRole('button', { name: 'Voltar', exact: true });
++  const botaoReiniciar = page.getByRole('button', { name: 'Reiniciar caso', exact: true });
++  await expect(botaoConclusao).toBeVisible();
++  await expect(botaoConclusao).toBeEnabled();
++  await expect(botaoVoltar).toBeVisible();
++  await expect(botaoVoltar).toBeEnabled();
++  await expect(botaoReiniciar).toBeVisible();
++  await expect(botaoReiniciar).toBeEnabled();
++  await expect(page.getByRole('button', { name: 'Avançar história', exact: true })).toHaveCount(0);
++  await expect(page.getByRole('button', { name: 'Começar caso', exact: true })).toHaveCount(0);
++
++  // 1. Selo de hipótese
++  const secaoHipotese = page.getByRole('region', { name: NOME_SECAO_HIPOTESE });
++  await expect(secaoHipotese).toBeVisible();
++  expect(await secaoHipotese.evaluate((el) => el.tagName)).toBe('SECTION');
++  await expect(secaoHipotese.getByText(NOME_SECAO_HIPOTESE, { exact: true }).first()).toBeVisible();
++  expect(await lerTextoVisivelNormalizado(secaoHipotese)).toContain(TEXTO_HIPOTESE);
++
++  // 2. Destaque e linha do percentual
++  expect(textoMain).toContain(TEXTO_DESTAQUE);
++  expect(textoMain).toContain(TEXTO_PERCENTUAL);
++  const elDestaque = main.getByText(/por ano de economia equivalente neste cenário de três anos/);
++  const elPercentual = main.getByText(/do custo alternativo · sem desconto financeiro/);
++  await elDestaque.scrollIntoViewIfNeeded();
++  await expect(elDestaque).toBeVisible();
++  await elPercentual.scrollIntoViewIfNeeded();
++  await expect(elPercentual).toBeVisible();
++
++  // 3. Tabela "Comparação em três anos" com caption, cabeçalhos de coluna e linha e 12 valores
++  const tabelaTresAnos = page.getByRole('table', { name: CAPTION_TRES_ANOS });
++  await tabelaTresAnos.scrollIntoViewIfNeeded();
++  await expect(tabelaTresAnos).toBeVisible();
++
++  const captionTresAnos = tabelaTresAnos.locator('caption');
++  await expect(captionTresAnos).toHaveCount(1);
++  expect(await lerTextoVisivelNormalizado(captionTresAnos)).toBe(CAPTION_TRES_ANOS);
++
++  const celulasCabecalho = tabelaTresAnos.locator('thead tr').first().locator('th, td');
++  await expect(celulasCabecalho).toHaveCount(5);
++  const textoVisivelPrimeiraCelula = await celulasCabecalho.nth(0).evaluate((el) => {
++    const filhosVisiveis = [...el.querySelectorAll('*')].filter((filho) => {
++      const rect = filho.getBoundingClientRect();
++      return rect.width > 1 && rect.height > 1;
++    });
++    if (filhosVisiveis.length === 0 && el.children.length > 0) {
++      return '';
++    }
++    return (el.textContent ?? '').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
++  });
++  expect(textoVisivelPrimeiraCelula).toBe('');
++
++  const colunasEsperadas = ['Ano 1', 'Ano 2', 'Ano 3', 'Três anos'] as const;
++  for (const [idx, nomeColuna] of colunasEsperadas.entries()) {
++    const celula = celulasCabecalho.nth(idx + 1);
++    expect(await celula.evaluate((el) => el.tagName)).toBe('TH');
++    expect(await lerTextoVisivelNormalizado(celula)).toBe(nomeColuna);
++  }
++
++  const linhasEsperadasTresAnos: readonly {
++    readonly cabecalho: string;
++    readonly valores: readonly string[];
++  }[] = [
++    {
++      cabecalho: 'Alternativa equivalente',
++      valores: [
++        ...linhasTresAnos.map((l) => formatarMoeda(l.alternative_usd)),
++        formatarMoeda(totalAlternativaTresAnos),
++      ],
++    },
++    {
++      cabecalho: 'Com Pactum, inclusive implantação',
++      valores: [
++        ...linhasTresAnos.map((l) => formatarMoeda(l.total_with_pacto_usd)),
++        formatarMoeda(totalComPactumTresAnos),
++      ],
++    },
++    {
++      cabecalho: 'Diferença a favor da Pactum',
++      valores: [
++        ...linhasTresAnos.map((l) => formatarDiferenca(l.difference_usd)),
++        formatarDiferenca(diferencaTotalTresAnos),
++      ],
++    },
++  ];
++
++  const linhasCorpoTresAnos = tabelaTresAnos.locator('tbody tr');
++  await expect(linhasCorpoTresAnos).toHaveCount(3);
++  for (const [idxLinha, esperada] of linhasEsperadasTresAnos.entries()) {
++    const linha = linhasCorpoTresAnos.nth(idxLinha);
++    const thLinha = linha.locator('th[scope="row"]');
++    await expect(
++      thLinha,
++      `linha "${esperada.cabecalho}" deve usar th[scope="row"]`,
++    ).toHaveCount(1);
++    expect(await lerTextoVisivelNormalizado(thLinha)).toBe(esperada.cabecalho);
++
++    const celulasDados = linha.locator('td');
++    await expect(celulasDados).toHaveCount(4);
++    for (const [idxCol, valorEsperado] of esperada.valores.entries()) {
++      expect(
++        await lerTextoVisivelNormalizado(celulasDados.nth(idxCol)),
++        `tabela 3 anos (${esperada.cabecalho}, coluna ${idxCol + 1})`,
++      ).toBe(valorEsperado);
++    }
++  }
++
++  // 4. Lista "Premissas do cenário"
++  const listaPremissas = page.getByRole('list', { name: NOME_LISTA_PREMISSAS });
++  await listaPremissas.scrollIntoViewIfNeeded();
++  await expect(listaPremissas).toBeVisible();
++  const itensPremissas = listaPremissas.getByRole('listitem');
++  await expect(itensPremissas).toHaveCount(PREMISSAS_ESPERADAS.length);
++  for (const [idx, textoPremissa] of PREMISSAS_ESPERADAS.entries()) {
++    expect(await lerTextoVisivelNormalizado(itensPremissas.nth(idx))).toBe(textoPremissa);
++  }
++
++  // 5. Frase da economia recorrente
++  expect(textoMain).toContain(TEXTO_RECORRENTE);
++  const elRecorrente = main.getByText(/Depois da implantação, a economia recorrente/);
++  await elRecorrente.scrollIntoViewIfNeeded();
++  await expect(elRecorrente).toBeVisible();
++
++  // 6. Botão "Ver sensibilidades"
++  const botaoSensibilidades = page.getByRole('button', {
++    name: ROTULO_VER_SENSIBILIDADES,
++    exact: true,
++  });
++  await botaoSensibilidades.scrollIntoViewIfNeeded();
++  await expect(botaoSensibilidades).toBeVisible();
++
++  // 7. Seção "Evidências deste passo" com somente o D18
++  const secaoEvidencias = page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS }).first();
++  await secaoEvidencias.scrollIntoViewIfNeeded();
++  await expect(secaoEvidencias).toBeVisible();
++  expect(await secaoEvidencias.evaluate((el) => el.tagName)).toBe('SECTION');
++  await expect(secaoEvidencias.getByRole('list')).toHaveCount(1);
++  await expect(secaoEvidencias.getByRole('listitem')).toHaveCount(1);
++  await expect(secaoEvidencias.getByRole('button')).toHaveCount(1);
++
++  const textoItemD18 = await lerTextoVisivelNormalizado(secaoEvidencias.getByRole('listitem'));
++  expect(textoItemD18).toContain(docD18.document_id);
++  expect(textoItemD18).toContain(docD18.title);
++  expect(textoItemD18).toContain(`Disponível desde ${INSTANTE_D18}`);
++
++  const botaoD18 = secaoEvidencias.getByRole('button', { name: BOTAO_ABRIR_D18, exact: true });
++  await expect(botaoD18).toBeVisible();
++
++  // Ordem do DOM na coluna direita, depois do guia (API-ECONOMIA Parte B §Conteúdo da etapa 7)
++  const ordemDom: readonly { readonly nome: string; readonly locator: Locator }[] = [
++    { nome: 'guia', locator: guia },
++    { nome: 'selo de hipótese', locator: secaoHipotese },
++    { nome: 'destaque', locator: elDestaque },
++    { nome: 'linha do percentual', locator: elPercentual },
++    { nome: 'tabela de três anos', locator: tabelaTresAnos },
++    { nome: 'lista de premissas', locator: listaPremissas },
++    { nome: 'economia recorrente', locator: elRecorrente },
++    { nome: 'botão Ver sensibilidades', locator: botaoSensibilidades },
++    { nome: 'evidências deste passo', locator: secaoEvidencias },
++  ];
++  for (let i = 0; i < ordemDom.length - 1; i += 1) {
++    const atual = ordemDom[i];
++    const proximo = ordemDom[i + 1];
++    if (atual && proximo) {
++      await conferirPrecedenciaDom(
++        atual.locator,
++        proximo.locator,
++        `etapa 7: ${atual.nome} → ${proximo.nome}`,
++      );
++    }
++  }
++
++  // Não anuncia conta interna da própria Pactum fora do D18 (roteiro §11)
++  expect(textoMain.toLowerCase()).not.toContain('custos diretos');
++  expect(textoMain.toLowerCase()).not.toContain('contribuição');
++  expect(textoMain).not.toContain('US$ 90 mil');
++
++  // Visor do D18 abre o texto canônico completo e devolve foco ao botão
++  await botaoD18.click();
++  const visorD18 = page.getByRole('dialog', { name: TITULO_VISOR_D18, exact: true });
++  await expect(visorD18).toBeVisible();
++  await expect
++    .poll(async () => lerTextoVisivelNormalizado(visorD18))
++    .toContain(trechosD18.primeiroParagrafo);
++
++  const textoVisorD18 = await lerTextoVisivelNormalizado(visorD18);
++  const capturaEmissor = textoVisorD18.match(
++    new RegExp(
++      `Emissor:?\\s+(?!fict[ií]cio)(.+?)(?=\\s+Dispon[ií]vel desde\\b|\\s+Vers[aã]o do cen[aá]rio\\b|\\s+${escaparRegex(SELO_DOCUMENTO_SINTETICO)}\\b|\\s+${escaparRegex(ROTULO_FECHAR_DOCUMENTO)}\\b|$)`,
++      'i',
++    ),
++  );
++  expect(capturaEmissor).not.toBeNull();
++  expect(capturaEmissor?.[1]?.trim() ?? '').toMatch(PADRAO_EMISSOR_OWNER);
++  expect(textoVisorD18).toMatch(new RegExp(`Disponível desde:?\\s+${escaparRegex(INSTANTE_D18)}`));
++  expect(textoVisorD18).toMatch(
++    new RegExp(
++      `Versão do cenário:?\\s+${escaparRegex(VERSAO_CENARIO)}\\s*·\\s*${escaparRegex(docD18.sha256.slice(0, 12))}`,
++    ),
++  );
++  await expect(visorD18.getByText(SELO_DOCUMENTO_SINTETICO, { exact: false })).toBeVisible();
++
++  for (const linhaCanonica of trechosD18.linhasCorpo) {
++    expect(textoVisorD18).toContain(linhaCanonica);
++  }
++
++  await visorD18.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
++  await expect(visorD18).toBeHidden();
++  await expect(botaoD18).toBeFocused();
++  expect(new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++
++  // 2. Chegada direta por URL ?v=2.0&tela=conta: região viva silenciosa no carregamento e reload mantém etapa 7
++  await page.goto('/?v=2.0&tela=conta');
++  await esperarH1(page, TITULO_CONTA);
++  await conferirProgressoOitoEtapas(page, 'A conta');
++
++  const textosStatusIniciais = await regioesPolite.evaluateAll((els) =>
++    els.map((el) => el.textContent ?? ''),
++  );
++  for (const texto of textosStatusIniciais) {
++    expect(normalizarEspacos(texto), 'região viva deve iniciar silenciosa em ?v=2.0&tela=conta').toBe(
++      '',
++    );
++  }
++
++  await page.reload();
++  await esperarH1(page, TITULO_CONTA);
++  expect(new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++});
++
++test('diálogo Sensibilidades do cenário: texto, tabela Dez cenários na ordem com dez rótulos e valores do CSV, duas notas, contenção e retorno de foco (expect.poll), fechamento por botão e Escape, bloqueio de teclado da jornada e fechamento no histórico (API-ECONOMIA Parte B §Sensibilidades sob demanda; ACCESSIBILITY §Teclado e foco)', async ({
++  page,
++}) => {
++  // Cria histórico E14 -> etapa 7 para testar fechamento pelo histórico
++  await page.goto('/?v=2.0&evento=E14');
++  await esperarH1(page, TITULO_CONTINUIDADE);
++  await esperarPosicaoEvento(page, 16);
++
++  await page.getByRole('button', { name: 'Avançar história', exact: true }).click();
++  await esperarH1(page, TITULO_CONTA);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++
++  const botaoSensibilidades = page.getByRole('button', {
++    name: ROTULO_VER_SENSIBILIDADES,
++    exact: true,
++  });
++  await botaoSensibilidades.scrollIntoViewIfNeeded();
++  await expect(botaoSensibilidades).toBeVisible();
++
++  // Abre por clique e valida todo o conteúdo do diálogo
++  await botaoSensibilidades.click();
++  const dialogo = page.getByRole('dialog', {
++    name: TITULO_DIALOGO_SENSIBILIDADES,
++    exact: true,
++  });
++  await expect(dialogo).toBeVisible();
++  await expect(
++    dialogo.getByRole('heading', { name: TITULO_DIALOGO_SENSIBILIDADES, exact: true }).first(),
++  ).toBeVisible();
++
++  const textoDialogo = await lerTextoVisivelNormalizado(dialogo);
++  expect(textoDialogo).toContain(TEXTO_INTRO_SENSIBILIDADES);
++  expect(textoDialogo).toContain(NOTA_DESCONTO_SENSIBILIDADES);
++  expect(textoDialogo).toContain(NOTA_EMPATE_SENSIBILIDADES);
++
++  // Tabela "Dez cenários" com caption, cabeçalhos de coluna e linha e 10 linhas na ordem do CSV
++  const tabelaSensibilidades = dialogo.getByRole('table', { name: CAPTION_DEZ_CENARIOS });
++  await expect(tabelaSensibilidades).toBeVisible();
++
++  const captionDez = tabelaSensibilidades.locator('caption');
++  await expect(captionDez).toHaveCount(1);
++  expect(await lerTextoVisivelNormalizado(captionDez)).toBe(CAPTION_DEZ_CENARIOS);
++
++  const cabecalhosColuna = tabelaSensibilidades.locator('thead tr').first().locator('th');
++  await expect(cabecalhosColuna).toHaveCount(4);
++  const colunasEsperadas = [
++    'Cenário',
++    'Com Pactum',
++    'Alternativa',
++    'Diferença a favor da Pactum',
++  ] as const;
++  for (const [idx, nomeColuna] of colunasEsperadas.entries()) {
++    expect(await lerTextoVisivelNormalizado(cabecalhosColuna.nth(idx))).toBe(nomeColuna);
++  }
++
++  const linhasTabela = tabelaSensibilidades.locator('tbody tr');
++  await expect(linhasTabela).toHaveCount(linhasSensibilidades.length);
++
++  for (const [idx, linhaCsv] of linhasSensibilidades.entries()) {
++    const tr = linhasTabela.nth(idx);
++    const thLinha = tr.locator('th[scope="row"]');
++    await expect(
++      thLinha,
++      `cenário "${linhaCsv.scenario}" deve usar th[scope="row"]`,
++    ).toHaveCount(1);
++    expect(
++      await lerTextoVisivelNormalizado(thLinha),
++      `rótulo do cenário #${idx + 1} (${linhaCsv.scenario})`,
++    ).toBe(obterRotuloSensibilidade(linhaCsv.scenario));
++
++    const celulas = tr.locator('td');
++    await expect(celulas).toHaveCount(3);
++    expect(
++      await lerTextoVisivelNormalizado(celulas.nth(0)),
++      `Com Pactum de ${linhaCsv.scenario}`,
++    ).toBe(formatarMoeda(linhaCsv.annual_equivalent_usd));
++    expect(
++      await lerTextoVisivelNormalizado(celulas.nth(1)),
++      `Alternativa de ${linhaCsv.scenario}`,
++    ).toBe(formatarMoeda(linhaCsv.alternative_annual_usd));
++    expect(
++      await lerTextoVisivelNormalizado(celulas.nth(2)),
++      `Diferença de ${linhaCsv.scenario}`,
++    ).toBe(formatarDiferenca(linhaCsv.difference_annual_equivalent_usd));
++  }
++
++  // Foco inicial contido e contenção de foco por Tab usando expect.poll
++  await expect
++    .poll(async () => dialogo.evaluate((el) => el.contains(document.activeElement)), {
++      message: 'foco inicial deve estar contido no diálogo de sensibilidades',
++    })
++    .toBe(true);
++
++  const botaoFechar = dialogo.getByRole('button', {
++    name: ROTULO_FECHAR_SENSIBILIDADES,
++    exact: true,
++  });
++  await expect(botaoFechar).toBeVisible();
++
++  let fechadorFocadoPorTab = false;
++  for (let passoTab = 0; passoTab < 6; passoTab += 1) {
++    await page.keyboard.press('Tab');
++    await expect
++      .poll(async () => dialogo.evaluate((el) => el.contains(document.activeElement)), {
++        message: `foco deve permanecer contido no diálogo após Tab #${passoTab + 1}`,
++      })
++      .toBe(true);
++    if (await botaoFechar.evaluate((el) => el === document.activeElement)) {
++      fechadorFocadoPorTab = true;
++    }
++  }
++  expect(fechadorFocadoPorTab, 'botão "Fechar sensibilidades" deve receber foco por Tab').toBe(true);
++
++  // Teclas da jornada bloqueadas com o diálogo aberto
++  for (const tecla of ['ArrowRight', 'ArrowLeft', 'Home'] as const) {
++    await page.keyboard.press(tecla);
++    await expect(dialogo, `tecla ${tecla} não pode fechar o diálogo`).toBeVisible();
++    expect(
++      new URL(page.url()).search,
++      `tecla ${tecla} não pode navegar enquanto o diálogo de sensibilidades está aberto`,
++    ).toBe('?v=2.0&tela=conta');
++    await esperarH1(page, TITULO_CONTA);
++  }
++
++  // Fechamento por "Fechar sensibilidades" devolve foco ao botão "Ver sensibilidades"
++  await botaoFechar.click();
++  await expect(dialogo).toBeHidden();
++  await expect(
++    botaoSensibilidades,
++    'foco deve retornar ao botão "Ver sensibilidades" após fechar pelo botão',
++  ).toBeFocused();
++
++  // Reabre por teclado (Enter com botão focado) e fecha por Escape com retorno de foco visível
++  await page.keyboard.press('Enter');
++  await expect(dialogo).toBeVisible();
++  await expect
++    .poll(async () => dialogo.evaluate((el) => el.contains(document.activeElement)), {
++      message: 'foco deve entrar no diálogo ao reabrir por teclado',
++    })
++    .toBe(true);
++
++  await page.keyboard.press('Escape');
++  await expect(dialogo).toBeHidden();
++  await expect(
++    botaoSensibilidades,
++    'foco deve retornar ao botão "Ver sensibilidades" após fechar por Escape',
++  ).toBeFocused();
++  expect(
++    await temFocoVisivel(botaoSensibilidades),
++    'botão "Ver sensibilidades" deve exibir foco visível ao retomar foco via teclado',
++  ).toBe(true);
++
++  // Fechamento automático na troca de passo pelo histórico (goBack -> E14, goForward -> etapa 7)
++  await botaoSensibilidades.click();
++  await expect(dialogo).toBeVisible();
++
++  await page.goBack();
++  await esperarH1(page, TITULO_CONTINUIDADE);
++  await esperarPosicaoEvento(page, 16);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E14');
++  await expect(
++    page.getByRole('dialog'),
++    'diálogo de sensibilidades deve fechar ao voltar para E14 pelo histórico',
++  ).toBeHidden();
++
++  await page.goForward();
++  await esperarH1(page, TITULO_CONTA);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++  await expect(
++    page.getByRole('dialog'),
++    'diálogo de sensibilidades não pode reabrir sozinho ao retornar à etapa 7 pelo histórico',
++  ).toBeHidden();
++});
++
++test('controles Ir para a conclusão, Voltar e Reiniciar caso com pushState/popstate no mesmo documento e teclado ArrowRight, ArrowLeft e Home na etapa 7 (API-ECONOMIA Parte B §Etapas; API-JORNADA v2.3)', async ({
++  page,
++}) => {
++  await page.goto('/?v=2.0&evento=E14');
++  await esperarH1(page, TITULO_CONTINUIDADE);
++  await esperarPosicaoEvento(page, 16);
++
++  // Instala sentinela para garantir pushState/popstate sem recarregar o documento
++  await page.evaluate(() => {
++    (window as Window & { __pactumEconomiaMesmoDoc?: string }).__pactumEconomiaMesmoDoc =
++      'sem-recarregar';
++  });
++
++  // E14 -> etapa 7 (pushState)
++  await page.getByRole('button', { name: 'Avançar história', exact: true }).click();
++  await esperarH1(page, TITULO_CONTA);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++
++  // Etapa 7 -> etapa 8 Conclusão via "Ir para a conclusão" (pushState)
++  await page.getByRole('button', { name: 'Ir para a conclusão', exact: true }).click();
++  await esperarH1(page, TITULO_CONCLUSAO);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conclusao');
++
++  // popstate: Conclusão -> etapa 7 -> E14 -> etapa 7 no mesmo documento
++  await page.goBack();
++  await esperarH1(page, TITULO_CONTA);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++  expect(
++    await page.evaluate(
++      () => (window as Window & { __pactumEconomiaMesmoDoc?: string }).__pactumEconomiaMesmoDoc,
++    ),
++  ).toBe('sem-recarregar');
++
++  await page.goBack();
++  await esperarH1(page, TITULO_CONTINUIDADE);
++  await esperarPosicaoEvento(page, 16);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E14');
++  expect(
++    await page.evaluate(
++      () => (window as Window & { __pactumEconomiaMesmoDoc?: string }).__pactumEconomiaMesmoDoc,
++    ),
++  ).toBe('sem-recarregar');
++
++  await page.goForward();
++  await esperarH1(page, TITULO_CONTA);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++
++  // Botão "Voltar" na etapa 7 leva a E14
++  await page.getByRole('button', { name: 'Voltar', exact: true }).click();
++  await esperarH1(page, TITULO_CONTINUIDADE);
++  await esperarPosicaoEvento(page, 16);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E14');
++
++  // Teclado: E14 -> etapa 7 -> Conclusão -> etapa 7 -> E14 -> etapa 7 -> etapa 1
++  await page.keyboard.press('ArrowRight');
++  await esperarH1(page, TITULO_CONTA);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++
++  // Modificadores não navegam
++  await page.keyboard.press('Alt+ArrowRight');
++  await esperarH1(page, TITULO_CONTA);
++  expect(new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++  await page.keyboard.press('Alt+ArrowLeft');
++  await esperarH1(page, TITULO_CONTA);
++  expect(new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++
++  // ArrowRight na etapa 7 leva à Conclusão
++  await page.keyboard.press('ArrowRight');
++  await esperarH1(page, TITULO_CONCLUSAO);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conclusao');
++
++  // ArrowLeft na Conclusão volta à etapa 7
++  await page.keyboard.press('ArrowLeft');
++  await esperarH1(page, TITULO_CONTA);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++
++  // ArrowLeft na etapa 7 volta a E14
++  await page.keyboard.press('ArrowLeft');
++  await esperarH1(page, TITULO_CONTINUIDADE);
++  await esperarPosicaoEvento(page, 16);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E14');
++
++  // Volta à etapa 7 e Home leva à etapa 1
++  await page.keyboard.press('ArrowRight');
++  await esperarH1(page, TITULO_CONTA);
++  await page.keyboard.press('Home');
++  await esperarH1(page, TITULO_INICIO);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
++
++  // Botão "Reiniciar caso" na etapa 7 leva à etapa 1
++  await page.goto('/?v=2.0&tela=conta');
++  await esperarH1(page, TITULO_CONTA);
++  await page.getByRole('button', { name: 'Reiniciar caso', exact: true }).click();
++  await esperarH1(page, TITULO_INICIO);
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
++});
++
++test('sem rolagem do documento, axe sem violação séria/crítica na etapa 7 e com diálogo aberto, alvos >= 44 px, movimento reduzido e ausência de vazamento da etapa 7 em E00 e E14 (API-ECONOMIA Parte B §Visual, acessibilidade e vazamento; ACCESSIBILITY; stack §6.3, §13.2)', async ({
++  page,
++}) => {
++  const viewport = page.viewportSize();
++  if (!viewport) {
++    throw new Error('Viewport atual do projeto Playwright não definido');
++  }
++  const rotuloViewport = `${viewport.width}×${viewport.height}`;
++
++  // 1. Rolagem, axe e alvos de 44 px na etapa 7 e no diálogo de sensibilidades
++  await page.goto('/?v=2.0&tela=conta');
++  await esperarH1(page, TITULO_CONTA);
++  await conferirSemRolagemDoDocumento(page, `etapa 7 em ${rotuloViewport}`);
++
++  // Se houver região rolável "Conta do cenário", rolar até o fim mantém o documento sem rolagem
++  const regioesConta = page.getByRole('region', { name: NOME_REGIAO_CONTA });
++  const totalRegioesConta = await regioesConta.count();
++  for (let i = 0; i < totalRegioesConta; i += 1) {
++    const candidata = regioesConta.nth(i);
++    const temOverflow = await candidata.evaluate((el) => el.scrollHeight > el.clientHeight + 1);
++    if (temOverflow) {
++      await candidata.evaluate((el) => {
++        el.scrollTop = el.scrollHeight;
++      });
++      await conferirSemRolagemDoDocumento(
++        page,
++        `etapa 7 após rolar "${NOME_REGIAO_CONTA}" em ${rotuloViewport}`,
++      );
++      await candidata.evaluate((el) => {
++        el.scrollTop = 0;
++      });
++    }
++  }
++
++  const axeEtapa = await new AxeBuilder({ page }).analyze();
++  expect(
++    axeEtapa.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
++    `violações axe sérias/críticas na etapa 7 em ${rotuloViewport}`,
++  ).toEqual([]);
++
++  await conferirAlvo44px(
++    page.getByRole('button', { name: 'Ir para a conclusão', exact: true }),
++    `botão "Ir para a conclusão" em ${rotuloViewport}`,
++  );
++  await conferirAlvo44px(
++    page.getByRole('button', { name: 'Voltar', exact: true }),
++    `botão "Voltar" em ${rotuloViewport}`,
++  );
++  await conferirAlvo44px(
++    page.getByRole('button', { name: 'Reiniciar caso', exact: true }),
++    `botão "Reiniciar caso" em ${rotuloViewport}`,
++  );
++
++  const botaoSensibilidades = page.getByRole('button', {
++    name: ROTULO_VER_SENSIBILIDADES,
++    exact: true,
++  });
++  await conferirAlvo44px(botaoSensibilidades, `botão "${ROTULO_VER_SENSIBILIDADES}" em ${rotuloViewport}`);
++
++  const botaoD18 = page
++    .getByRole('region', { name: NOME_SECAO_EVIDENCIAS })
++    .first()
++    .getByRole('button', { name: BOTAO_ABRIR_D18, exact: true });
++  await conferirAlvo44px(botaoD18, `botão "${BOTAO_ABRIR_D18}" em ${rotuloViewport}`);
++
++  // Abre diálogo de sensibilidades: sem rolagem do documento, axe limpo e alvo >= 44 px
++  await botaoSensibilidades.click();
++  const dialogo = page.getByRole('dialog', {
++    name: TITULO_DIALOGO_SENSIBILIDADES,
++    exact: true,
++  });
++  await expect(dialogo).toBeVisible();
++  await conferirSemRolagemDoDocumento(page, `diálogo de sensibilidades em ${rotuloViewport}`);
++
++  const axeDialogo = await new AxeBuilder({ page }).analyze();
++  expect(
++    axeDialogo.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
++    `violações axe sérias/críticas com diálogo de sensibilidades aberto em ${rotuloViewport}`,
++  ).toEqual([]);
++
++  const botaoFechar = dialogo.getByRole('button', {
++    name: ROTULO_FECHAR_SENSIBILIDADES,
++    exact: true,
++  });
++  await conferirAlvo44px(botaoFechar, `botão "${ROTULO_FECHAR_SENSIBILIDADES}" em ${rotuloViewport}`);
++
++  await botaoFechar.click();
++  await expect(dialogo).toBeHidden();
++
++  // 2. prefers-reduced-motion: sem transições nem animações contínuas
++  await page.emulateMedia({ reducedMotion: 'reduce' });
++  await page.goto('/?v=2.0&tela=conta');
++  await esperarH1(page, TITULO_CONTA);
++
++  await conferirMovimentoZerado(
++    page.getByRole('button', { name: 'Ir para a conclusão', exact: true }),
++    'Ir para a conclusão',
++  );
++  const botaoSensReduzido = page.getByRole('button', {
++    name: ROTULO_VER_SENSIBILIDADES,
++    exact: true,
++  });
++  await conferirMovimentoZerado(botaoSensReduzido, ROTULO_VER_SENSIBILIDADES);
++  await botaoSensReduzido.click();
++  const dialogoReduzido = page.getByRole('dialog', {
++    name: TITULO_DIALOGO_SENSIBILIDADES,
++    exact: true,
++  });
++  await expect(dialogoReduzido).toBeVisible();
++  await conferirMovimentoZerado(
++    dialogoReduzido.getByRole('button', { name: ROTULO_FECHAR_SENSIBILIDADES, exact: true }),
++    ROTULO_FECHAR_SENSIBILIDADES,
++  );
++  const animacoesAtivas = await dialogoReduzido.evaluate(
++    (el) =>
++      el
++        .getAnimations({ subtree: true })
++        .filter((anim) => anim.playState !== 'finished' && anim.playState !== 'idle').length,
++  );
++  expect(animacoesAtivas, 'diálogo de sensibilidades não deve ter animação contínua ativa').toBe(0);
++  await page.keyboard.press('Escape');
++  await expect(dialogoReduzido).toBeHidden();
++
++  // 3. Vazamento temporal: fala, destaque e rótulos da etapa 7 ausentes em E00 e E14
++  const proibidosAntesDaEtapa7: readonly string[] = [
++    FALA_CONTA,
++    extrairPrimeiraFrase(FALA_CONTA),
++    TITULO_CONTA,
++    NOME_SECAO_HIPOTESE,
++    TEXTO_HIPOTESE,
++    TEXTO_DESTAQUE,
++    TEXTO_PERCENTUAL,
++    CAPTION_TRES_ANOS,
++    'Alternativa equivalente',
++    'Com Pactum, inclusive implantação',
++    'Diferença a favor da Pactum',
++    NOME_LISTA_PREMISSAS,
++    ...PREMISSAS_ESPERADAS,
++    TEXTO_RECORRENTE,
++    ROTULO_VER_SENSIBILIDADES,
++    TITULO_DIALOGO_SENSIBILIDADES,
++    CAPTION_DEZ_CENARIOS,
++    ...Object.values(ROTULOS_SENSIBILIDADES),
++  ];
++
++  const passosAnteriores: readonly {
++    readonly url: string;
++    readonly titulo: string;
++    readonly numeroEvento: number;
++    readonly nome: string;
++  }[] = [
++    { url: '/?v=2.0&evento=E00', titulo: TITULO_EV_INCOMPLETA, numeroEvento: 1, nome: 'E00' },
++    { url: '/?v=2.0&evento=E14', titulo: TITULO_CONTINUIDADE, numeroEvento: 16, nome: 'E14' },
++  ];
++
++  for (const passo of passosAnteriores) {
++    await page.goto(passo.url);
++    await esperarH1(page, passo.titulo);
++    await esperarPosicaoEvento(page, passo.numeroEvento);
++
++    const superficies = await coletarSuperficiesDeTexto(page);
++    for (const proibido of proibidosAntesDaEtapa7) {
++      expect(
++        superficies.corpoTexto,
++        `vazamento de "${proibido}" no DOM em ${passo.nome}`,
++      ).not.toContain(proibido);
++      expect(
++        superficies.corpoVisivel,
++        `vazamento de "${proibido}" no texto visível em ${passo.nome}`,
++      ).not.toContain(proibido);
++      expect(
++        superficies.atributos,
++        `vazamento de "${proibido}" em atributos acessíveis em ${passo.nome}`,
++      ).not.toContain(proibido);
++      expect(
++        superficies.regiaoViva,
++        `vazamento de "${proibido}" na região viva em ${passo.nome}`,
++      ).not.toContain(proibido);
++    }
++  }
++
++  // Também garante que voltar da etapa 7 para E14 limpa qualquer vestígio da etapa 7 (inclusive região viva)
++  await page.getByRole('button', { name: 'Avançar história', exact: true }).click();
++  await esperarH1(page, TITULO_CONTA);
++  await page.getByRole('button', { name: 'Voltar', exact: true }).click();
++  await esperarH1(page, TITULO_CONTINUIDADE);
++  await esperarPosicaoEvento(page, 16);
++
++  const superficiesAposVoltar = await coletarSuperficiesDeTexto(page);
++  for (const proibido of [
++    extrairPrimeiraFrase(FALA_CONTA),
++    TITULO_CONTA,
++    TEXTO_DESTAQUE,
++    CAPTION_TRES_ANOS,
++    ROTULO_VER_SENSIBILIDADES,
++  ]) {
++    expect(superficiesAposVoltar.corpoTexto).not.toContain(proibido);
++    expect(superficiesAposVoltar.atributos).not.toContain(proibido);
++    expect(superficiesAposVoltar.regiaoViva).not.toContain(proibido);
++  }
++});
+diff --git a/e2e/evidencias.spec.ts b/e2e/evidencias.spec.ts
+index afc6118..0365147 100644
+--- a/e2e/evidencias.spec.ts
++++ b/e2e/evidencias.spec.ts
+@@ -15,7 +15,7 @@ const test = base.extend({
+   },
+ });
+ 
+-type NumeroEtapa = 1 | 2 | 3 | 4 | 5 | 6 | 7;
++type NumeroEtapa = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+ 
+ interface EntradaManifesto {
+   readonly document_id: string;
+@@ -143,6 +143,12 @@ const ETAPAS: readonly DefinicaoEtapa[] = [
+   },
+   {
+     numero: 7,
++    nome: 'A conta',
++    titulo: 'A conta para o proprietário',
++    eventos: [],
++  },
++  {
++    numero: 8,
+     nome: 'Conclusão',
+     titulo: 'O que a Pactum entrega',
+     eventos: [],
+@@ -791,7 +797,7 @@ function conferirNenhumDocumentoIndisponivelNaRede(
+   }
+ }
+ 
+-test('lista Evidências deste passo (ausente nas etapas 1 e 7; ordem canônica de E00 a E14) e abertura de todos os 23 documentos com cabeçalho completo e texto integral do .md canônico, incluindo D07 com SIM-UM01-20351115 (API-EVIDENCIAS §Evidências do passo, §Visor, §Vazamento e integridade; API-JORNADA §Etapas; roteiro §4.2; stack §8.5)', async ({
++test('lista Evidências deste passo (ausente nas etapas 1 e 8; ordem canônica de E00 a E14; só D18 na etapa 7) e abertura de todos os 23 documentos com cabeçalho completo e texto integral do .md canônico, incluindo D07 com SIM-UM01-20351115 (API-EVIDENCIAS §Evidências do passo, §Visor, §Vazamento e integridade, §Complemento etapa A conta; API-JORNADA §Etapas, v2.3; API-ECONOMIA Parte B; roteiro §4.2; stack §8.5)', async ({
+   page,
+ }) => {
+   expect(TOTAL_EVENTOS).toBe(16);
+@@ -856,15 +862,46 @@ test('lista Evidências deste passo (ausente nas etapas 1 e 7; ordem canônica d
+     await botaoAvancar.click();
+   }
+ 
+-  // Etapa 7 (Conclusão): sem seção "Evidências deste passo"
++  // Etapa 7 (A conta): seção "Evidências deste passo" com somente o D18
+   await esperarTituloEtapa(page, obterEtapaPorNumero(7));
++  const docD18 = obterManifesto('D18');
++  const urlConta = new URL(page.url()).search;
++  const secaoConta = await obterSecaoEvidencias(page, 'etapa 7 (A conta)');
++  await expect(secaoConta.getByRole('list')).toHaveCount(1);
++  await expect(secaoConta.getByRole('listitem')).toHaveCount(1);
++  await expect(secaoConta.getByRole('button')).toHaveCount(1);
++
++  const itemD18 = secaoConta.getByRole('listitem').first();
++  const textoItemD18 = await lerTextoVisivelNormalizado(itemD18);
++  expect(textoItemD18).toContain(docD18.document_id);
++  expect(textoItemD18).toContain(docD18.title);
++  expect(textoItemD18).toContain(`Disponível desde ${formatarInstanteNy(docD18.available_at)}`);
++  await expect(itemD18.getByRole('button')).toHaveAccessibleName(nomeBotaoAbrir(docD18));
++
++  const { dialogo: dialogoD18 } = await abrirEConferirVisorDocumento(
++    page,
++    secaoConta,
++    docD18,
++    'etapa 7 (A conta) / D18',
++  );
++  await dialogoD18.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
++  await expect(dialogoD18).toBeHidden();
++  expect(
++    new URL(page.url()).search,
++    'etapa 7 / D18: URL não deve mudar ao abrir/fechar visor',
++  ).toBe(urlConta);
++
++  await page.getByRole('button', { name: 'Ir para a conclusão', exact: true }).click();
++
++  // Etapa 8 (Conclusão): sem seção "Evidências deste passo"
++  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
+   await expect(
+     page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS }),
+-    'etapa 7 não deve exibir a seção "Evidências deste passo"',
++    'etapa 8 não deve exibir a seção "Evidências deste passo"',
+   ).toHaveCount(0);
+   await expect(
+     page.getByRole('button', { name: /^Abrir D\d/ }),
+-    'etapa 7 não deve exibir botões de evidências do passo',
++    'etapa 8 não deve exibir botões de evidências do passo',
+   ).toHaveCount(0);
+ 
+   expect(
+diff --git a/e2e/jornada.spec.ts b/e2e/jornada.spec.ts
+index 456e870..cb9f048 100644
+--- a/e2e/jornada.spec.ts
++++ b/e2e/jornada.spec.ts
+@@ -41,7 +41,7 @@ type AssuntoCartao = 'Água da rede' | 'Aporte comunitário' | 'Garantia' | 'Con
+ 
+ type DestaquePalco = 'campus' | 'UM-01' | 'Acordo';
+ 
+-type NumeroEtapa = 1 | 2 | 3 | 4 | 5 | 6 | 7;
++type NumeroEtapa = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+ 
+ type PoseAnalista =
+   | 'boas_vindas'
+@@ -219,6 +219,14 @@ const ETAPAS: readonly DefinicaoEtapa[] = [
+   },
+   {
+     numero: 7,
++    nome: 'A conta',
++    titulo: 'A conta para o proprietário',
++    eventos: [],
++    assuntos: [],
++    destaquePalco: 'campus',
++  },
++  {
++    numero: 8,
+     nome: 'Conclusão',
+     titulo: 'O que a Pactum entrega',
+     eventos: [],
+@@ -247,6 +255,8 @@ const FALAS_ANALISTA: Readonly<Record<string, string>> = {
+   E13: 'O banco honrou US$ 150 mil e a garantia baixou para US$ 350 mil, com recomposição devida até 21 de dezembro. O valor está em conciliação: até a Fundação confirmar o crédito, eu não conto como recebido.',
+   E13B: 'A Fundação confirmou o crédito da mesma operação. O fundo chega a US$ 500 mil, sem contar o dinheiro duas vezes.',
+   E14: 'O proprietário anunciou a venda do campus. A venda não transfere as obrigações sozinha: as condições de transição não foram atestadas, a recomposição da garantia segue no prazo e a dívida continua com a Campus Horizonte LLC.',
++  conta:
++    'Falta a pergunta de quem paga. Neste cenário hipotético, acompanhar o acordo sem a Pactum custa US$ 250 mil por ano. Com a Pactum, são US$ 120 mil de assinatura e US$ 50 mil de custos que o proprietário mantém, mais US$ 60 mil de implantação no primeiro ano. Em três anos, US$ 570 mil contra US$ 750 mil: US$ 60 mil por ano de economia equivalente, sem desconto financeiro. Se a alternativa custar US$ 190 mil, empata; a Pactum não faz sentido para todo acordo.',
+   conclusao:
+     'Ao fim, não há um selo de "tudo certo". Há um achado de água em acompanhamento, um aporte recebido sem contar duas vezes e uma venda com pendências identificadas. É isso que a Pactum entrega: clareza para acompanhar e evidência para agir. O proprietário contrata esse serviço se ele custar menos ou entregar a qualidade necessária frente à alternativa; economia real e aceitação pelas partes ainda precisam ser validadas.',
+ };
+@@ -362,6 +372,7 @@ const POSES_ANALISTA: Readonly<Record<string, PoseAnalista>> = {
+   E13: 'atencao',
+   E13B: 'confirmacao',
+   E14: 'atencao',
++  conta: 'analisando',
+   conclusao: 'apresentando',
+ };
+ 
+@@ -514,10 +525,19 @@ const PASSOS_JORNADA: readonly PassoJornada[] = [
+   })),
+   {
+     indice: estadosEsperados.length + 1,
+-    id: 'conclusao',
++    id: 'conta',
+     etapa: obterEtapaPorNumero(7),
+     evento: null,
+     numeroEvento: null,
++    fala: obterFalaEsperada('conta'),
++    pose: obterPoseEsperada('conta'),
++  },
++  {
++    indice: estadosEsperados.length + 2,
++    id: 'conclusao',
++    etapa: obterEtapaPorNumero(8),
++    evento: null,
++    numeroEvento: null,
+     fala: obterFalaEsperada('conclusao'),
+     pose: obterPoseEsperada('conclusao'),
+   },
+@@ -754,6 +774,11 @@ async function conferirCartoesDaEtapa(page: Page, passo: PassoJornada): Promise<
+     return;
+   }
+ 
++  if (passo.id === 'conta') {
++    await expect(page.getByRole('region', { name: 'Hipótese do caso' })).toBeVisible();
++    return;
++  }
++
+   if (passo.id === 'conclusao') {
+     const e14 = obterEstadoEsperado('E14');
+ 
+@@ -1165,17 +1190,18 @@ async function conferirRetratoSemAnimacaoAtiva(
+   ).toBe(true);
+ }
+ 
+-test('jornada inteira só com o botão primário (Início → E00..E14 → Conclusão), falas exatas, acontecimento, cartões derivados das expectativas e sem rolagem do documento (API-JORNADA §Princípios, §Etapas, §Estrutura de cada tela, §Falas da analista; roteiro §4.1, §14, §20.1)', async ({
++test('jornada inteira só com o botão primário (Início → E00..E14 → A conta → Conclusão), falas exatas, acontecimento, cartões derivados das expectativas e sem rolagem do documento (API-JORNADA §Princípios, §Etapas, §Estrutura de cada tela, §Falas da analista, v2.3; API-ECONOMIA Parte B; roteiro §4.1, §14, §20.1)', async ({
+   page,
+ }) => {
+   expect(TOTAL_EVENTOS).toBe(16);
+-  expect(PASSOS_JORNADA).toHaveLength(18);
++  expect(PASSOS_JORNADA).toHaveLength(19);
+ 
+   await page.goto('/');
+ 
+   const cabecalho = page.getByRole('banner');
+   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
+   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++  const botaoIrConclusao = page.getByRole('button', { name: 'Ir para a conclusão', exact: true });
+   const botaoReiniciar = page.getByRole('button', { name: 'Reiniciar caso', exact: true });
+ 
+   for (const passo of PASSOS_JORNADA) {
+@@ -1213,6 +1239,9 @@ test('jornada inteira só com o botão primário (Início → E00..E14 → Concl
+     if (passo.id === 'inicio') {
+       await expect(botaoComecar).toBeEnabled();
+       await botaoComecar.click();
++    } else if (passo.id === 'conta') {
++      await expect(botaoIrConclusao).toBeEnabled();
++      await botaoIrConclusao.click();
+     } else if (passo.id !== 'conclusao') {
+       await expect(botaoAvancar).toBeEnabled();
+       await botaoAvancar.click();
+@@ -1220,6 +1249,7 @@ test('jornada inteira só com o botão primário (Início → E00..E14 → Concl
+       await expect(botaoReiniciar).toBeVisible();
+       await expect(botaoReiniciar).toBeEnabled();
+       await expect(botaoAvancar).toHaveCount(0);
++      await expect(botaoIrConclusao).toHaveCount(0);
+       await expect(botaoComecar).toHaveCount(0);
+     }
+   }
+@@ -1231,12 +1261,14 @@ test('vazamento temporal em todos os passos e após reiniciar: corpo, atributos
+   const marcadoresFuturos = derivarMarcadoresFuturos();
+   expect(marcadoresFuturos.some((m) => m.texto === 'Aporte recebido')).toBe(true);
+   expect(marcadoresFuturos.some((m) => m.texto === '100%')).toBe(true);
++  expect(marcadoresFuturos.some((m) => m.texto === obterFalaEsperada('conta'))).toBe(true);
+   expect(marcadoresFuturos.some((m) => m.texto === obterFalaEsperada('conclusao'))).toBe(true);
+ 
+   await page.goto('/');
+ 
+   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
+   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++  const botaoIrConclusao = page.getByRole('button', { name: 'Ir para a conclusão', exact: true });
+   const botaoReiniciar = page.getByRole('button', { name: 'Reiniciar caso', exact: true });
+ 
+   for (const passo of PASSOS_JORNADA) {
+@@ -1291,6 +1323,8 @@ test('vazamento temporal em todos os passos e após reiniciar: corpo, atributos
+ 
+     if (passo.id === 'inicio') {
+       await botaoComecar.click();
++    } else if (passo.id === 'conta') {
++      await botaoIrConclusao.click();
+     } else if (passo.id !== 'conclusao') {
+       await botaoAvancar.click();
+     }
+@@ -1312,6 +1346,7 @@ test('vazamento temporal em todos os passos e após reiniciar: corpo, atributos
+     '100%',
+     'Condições de transição não atestadas',
+     extrairPrimeiraFrase(obterFalaEsperada('E00')),
++    extrairPrimeiraFrase(obterFalaEsperada('conta')),
+     extrairPrimeiraFrase(obterFalaEsperada('conclusao')),
+   ]) {
+     expect(superficiesInicioReiniciado.corpoTexto).not.toContain(proibido);
+@@ -1334,6 +1369,7 @@ test('vazamento temporal em todos os passos e após reiniciar: corpo, atributos
+     'Condições de transição não atestadas',
+     extrairPrimeiraFrase(obterFalaEsperada('E01')),
+     extrairPrimeiraFrase(obterFalaEsperada('E14')),
++    extrairPrimeiraFrase(obterFalaEsperada('conta')),
+   ]) {
+     expect(superficiesE00Reiniciado.corpoTexto).not.toContain(proibido);
+     expect(superficiesE00Reiniciado.atributos).not.toContain(proibido);
+@@ -1347,7 +1383,8 @@ test('retrato da analista como img com alt do contrato, sem role redundante, nom
+   const conferencias: readonly { readonly url: string; readonly etapa: DefinicaoEtapa }[] = [
+     { url: '/', etapa: obterEtapaPorNumero(1) },
+     { url: '/?v=2.0&evento=E00', etapa: obterEtapaPorNumero(2) },
+-    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(7) },
++    { url: '/?v=2.0&tela=conta', etapa: obterEtapaPorNumero(7) },
++    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(8) },
+   ];
+ 
+   for (const item of conferencias) {
+@@ -1446,7 +1483,11 @@ test('região viva silenciosa no carregamento e anuncia "<título>. <fala>" depo
+   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
+   await botaoAvancar.click();
+   await esperarTituloEtapa(page, obterEtapaPorNumero(7));
+-  await conferirAnuncio(obterEtapaPorNumero(7), 'conclusao');
++  await conferirAnuncio(obterEtapaPorNumero(7), 'conta');
++
++  await page.getByRole('button', { name: 'Ir para a conclusão', exact: true }).click();
++  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
++  await conferirAnuncio(obterEtapaPorNumero(8), 'conclusao');
+ 
+   await page.getByRole('button', { name: 'Reiniciar caso', exact: true }).click();
+   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
+@@ -1462,7 +1503,7 @@ test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapa
+   const nav = page.getByRole('navigation', { name: NOME_NAV_PROGRESSO });
+   await expect(nav).toBeVisible();
+ 
+-  // Na etapa 1, etapas 2 a 7 são futuras e não clicáveis
++  // Na etapa 1, etapas 2 a 8 são futuras e não clicáveis
+   for (const etapaFutura of ETAPAS.slice(1)) {
+     await conferirEtapaFuturaNaoClicavel(page, nav, etapaFutura, obterEtapaPorNumero(1).titulo);
+   }
+@@ -1476,7 +1517,7 @@ test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapa
+   await esperarPosicaoEvento(page, 1);
+   await conferirProgressoAtivo(page, obterEtapaPorNumero(2));
+ 
+-  // Na etapa 2, etapas 3 a 7 ainda não são clicáveis
++  // Na etapa 2, etapas 3 a 8 ainda não são clicáveis
+   for (const etapaFutura of ETAPAS.slice(2)) {
+     await conferirEtapaFuturaNaoClicavel(page, nav, etapaFutura, obterEtapaPorNumero(2).titulo);
+   }
+@@ -1495,13 +1536,15 @@ test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapa
+   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
+   await conferirProgressoAtivo(page, obterEtapaPorNumero(6));
+ 
+-  // Etapa 7 (Conclusão) ainda é futura e não clicável
+-  await conferirEtapaFuturaNaoClicavel(
+-    page,
+-    nav,
+-    obterEtapaPorNumero(7),
+-    obterEtapaPorNumero(6).titulo,
+-  );
++  // Etapas 7 (A conta) e 8 (Conclusão) ainda são futuras e não clicáveis
++  for (const etapaFutura of ETAPAS.slice(6)) {
++    await conferirEtapaFuturaNaoClicavel(
++      page,
++      nav,
++      etapaFutura,
++      obterEtapaPorNumero(6).titulo,
++    );
++  }
+ 
+   // Voltar em E14 recua para E13B (Evento 15 de 16)
+   await botaoVoltar.click();
+@@ -1547,13 +1590,13 @@ test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapa
+   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
+ 
+   await page.goto('/?v=2.0&tela=conclusao');
+-  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
++  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
+   await botaoReiniciar.click();
+   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
+   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
+ });
+ 
+-test('teclado ArrowRight, ArrowLeft, Home, exclusão de Alt+ArrowRight e diálogo aberto, e ArrowRight sem efeito na etapa 7 (API-JORNADA §Navegação, URL e teclado; stack §8.2)', async ({
++test('teclado ArrowRight, ArrowLeft, Home, exclusão de Alt+ArrowRight e diálogo aberto, e ArrowRight sem efeito na etapa 8 (API-JORNADA §Navegação, URL e teclado, v2.3; API-ECONOMIA Parte B; stack §8.2)', async ({
+   page,
+ }) => {
+   await page.goto('/');
+@@ -1605,24 +1648,34 @@ test('teclado ArrowRight, ArrowLeft, Home, exclusão de Alt+ArrowRight e diálog
+   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
+   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
+ 
+-  // Em E14, ArrowRight leva à etapa 7; na etapa 7, ArrowRight não tem efeito
++  // Em E14, ArrowRight leva à etapa 7 (A conta); na etapa 7, ArrowRight leva à etapa 8 (Conclusão); na etapa 8, ArrowRight não tem efeito
+   await page.goto('/?v=2.0&evento=E14');
+   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
+   await page.keyboard.press('ArrowRight');
+   await esperarTituloEtapa(page, obterEtapaPorNumero(7));
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++
++  await page.keyboard.press('ArrowRight');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
+   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conclusao');
+ 
+   await page.keyboard.press('ArrowRight');
+-  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
++  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
+   expect(new URL(page.url()).search).toBe('?v=2.0&tela=conclusao');
+ 
+-  // ArrowLeft na etapa 7 volta para E14; Home na etapa 7 volta à etapa 1
++  // ArrowLeft na etapa 8 volta para a etapa 7; ArrowLeft na etapa 7 volta para E14; Home na etapa 8 volta à etapa 1
++  await page.keyboard.press('ArrowLeft');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
++  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
++
+   await page.keyboard.press('ArrowLeft');
+   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
+   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E14');
+ 
+   await page.keyboard.press('ArrowRight');
+   await esperarTituloEtapa(page, obterEtapaPorNumero(7));
++  await page.keyboard.press('ArrowRight');
++  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
+   await page.keyboard.press('Home');
+   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
+   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
+@@ -1639,12 +1692,12 @@ test('URL direta (?v=2.0&tela=inicio, ?v=2.0&tela=conclusao, ?v=2.0&evento=E09),
+ 
+   // ?v=2.0&tela=conclusao + reload
+   await page.goto('/?v=2.0&tela=conclusao');
+-  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
+-  await conferirProgressoAtivo(page, obterEtapaPorNumero(7));
++  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
++  await conferirProgressoAtivo(page, obterEtapaPorNumero(8));
+   await conferirFalaDaAnalista(page, obterFalaEsperada('conclusao'), '?v=2.0&tela=conclusao');
+ 
+   await page.reload();
+-  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
++  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
+   expect(new URL(page.url()).search).toBe('?v=2.0&tela=conclusao');
+ 
+   // ?v=2.0&evento=E09 abre a etapa 5 em E09 + reload mantém o passo
+@@ -1757,7 +1810,8 @@ test('palco com legenda Representação esquemática, SVG decorativo sem texto,
+     { url: '/?v=2.0&evento=E05', etapa: obterEtapaPorNumero(4), rotuloDestaque: 'UM-01' },
+     { url: '/?v=2.0&evento=E08', etapa: obterEtapaPorNumero(5), rotuloDestaque: 'Acordo' },
+     { url: '/?v=2.0&evento=E14', etapa: obterEtapaPorNumero(6), rotuloDestaque: null },
+-    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(7), rotuloDestaque: null },
++    { url: '/?v=2.0&tela=conta', etapa: obterEtapaPorNumero(7), rotuloDestaque: null },
++    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(8), rotuloDestaque: null },
+   ];
+ 
+   for (const item of verificacoes) {
+@@ -1974,10 +2028,10 @@ test('ordem do DOM igual à ordem visual do contrato (cabeçalho → progresso 
+   });
+ });
+ 
+-test('acessibilidade axe sem violação séria ou crítica e sem rolagem do documento nas sete etapas (API-JORNADA §Princípios, §Etapas, §Visual e acessibilidade; ACCESSIBILITY; stack §13.2)', async ({
++test('acessibilidade axe sem violação séria ou crítica e sem rolagem do documento nas oito etapas (API-JORNADA §Princípios, §Etapas, §Visual e acessibilidade, v2.3; API-ECONOMIA Parte B; ACCESSIBILITY; stack §13.2)', async ({
+   page,
+ }) => {
+-  const seteEtapas: readonly {
++  const oitoEtapas: readonly {
+     readonly url: string;
+     readonly etapa: DefinicaoEtapa;
+     readonly numeroEvento: number | null;
+@@ -1988,10 +2042,11 @@ test('acessibilidade axe sem violação séria ou crítica e sem rolagem do docu
+     { url: '/?v=2.0&evento=E06', etapa: obterEtapaPorNumero(4), numeroEvento: 7 },
+     { url: '/?v=2.0&evento=E13', etapa: obterEtapaPorNumero(5), numeroEvento: 14 },
+     { url: '/?v=2.0&evento=E14', etapa: obterEtapaPorNumero(6), numeroEvento: 16 },
+-    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(7), numeroEvento: null },
++    { url: '/?v=2.0&tela=conta', etapa: obterEtapaPorNumero(7), numeroEvento: null },
++    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(8), numeroEvento: null },
+   ];
+ 
+-  for (const item of seteEtapas) {
++  for (const item of oitoEtapas) {
+     await page.goto(item.url);
+     await esperarTituloEtapa(page, item.etapa);
+     await conferirProgressoAtivo(page, item.etapa);
+@@ -2009,15 +2064,16 @@ test('acessibilidade axe sem violação séria ou crítica e sem rolagem do docu
+   }
+ });
+ 
+-test('Complemento v2.2 — retrato da analista nos 18 passos com alt exato, data-pose da tabela, carga completa, srcset 512w e 1024w, sizes, width e height explícitos, proporção 1:1, sem title e sem pose futura no DOM (API-JORNADA §Complemento v2.2)', async ({
++test('Complemento v2.2 — retrato da analista nos 19 passos com alt exato, data-pose da tabela, carga completa, srcset 512w e 1024w, sizes, width e height explícitos, proporção 1:1, sem title e sem pose futura no DOM (API-JORNADA §Complemento v2.2, v2.3; API-ECONOMIA Parte B)', async ({
+   page,
+ }) => {
+-  expect(PASSOS_JORNADA).toHaveLength(18);
++  expect(PASSOS_JORNADA).toHaveLength(19);
+ 
+   await page.goto('/');
+ 
+   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
+   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++  const botaoIrConclusao = page.getByRole('button', { name: 'Ir para a conclusão', exact: true });
+ 
+   for (const passo of PASSOS_JORNADA) {
+     await esperarTituloEtapa(page, passo.etapa);
+@@ -2103,13 +2159,15 @@ test('Complemento v2.2 — retrato da analista nos 18 passos com alt exato, data
+ 
+     if (passo.id === 'inicio') {
+       await botaoComecar.click();
++    } else if (passo.id === 'conta') {
++      await botaoIrConclusao.click();
+     } else if (passo.id !== 'conclusao') {
+       await botaoAvancar.click();
+     }
+   }
+ });
+ 
+-test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da página e não cria requisição a outra origem nos 18 passos (API-JORNADA §Complemento v2.2)', async ({
++test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da página e não cria requisição a outra origem nos 19 passos (API-JORNADA §Complemento v2.2, v2.3; API-ECONOMIA Parte B)', async ({
+   page,
+   baseURL,
+ }) => {
+@@ -2133,6 +2191,7 @@ test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da
+ 
+   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
+   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++  const botaoIrConclusao = page.getByRole('button', { name: 'Ir para a conclusão', exact: true });
+ 
+   for (const passo of PASSOS_JORNADA) {
+     await esperarTituloEtapa(page, passo.etapa);
+@@ -2171,6 +2230,8 @@ test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da
+ 
+     if (passo.id === 'inicio') {
+       await botaoComecar.click();
++    } else if (passo.id === 'conta') {
++      await botaoIrConclusao.click();
+     } else if (passo.id !== 'conclusao') {
+       await botaoAvancar.click();
+     }
+@@ -2286,7 +2347,7 @@ test('Complemento v2.2 — parâmetro foco na URL é ignorado sem aviso em ?v=2.
+   await conferirSemAvisoDeUrl(page, '/?v=2.0&evento=E05&foco=invalido');
+ });
+ 
+-test('Complemento v2.2 — palco omite o rótulo de destaque UM-01 ou Acordo nas etapas 1, 6 e 7 e exibe nas etapas 2 a 5 (API-JORNADA §Complemento v2.2)', async ({
++test('Complemento v2.2 — palco omite o rótulo de destaque UM-01 ou Acordo nas etapas 1, 6, 7 e 8 e exibe nas etapas 2 a 5 (API-JORNADA §Complemento v2.2, v2.3; API-ECONOMIA Parte B)', async ({
+   page,
+ }) => {
+   const etapasPalco: readonly {
+@@ -2300,7 +2361,8 @@ test('Complemento v2.2 — palco omite o rótulo de destaque UM-01 ou Acordo nas
+     { url: '/?v=2.0&evento=E05', etapa: obterEtapaPorNumero(4), rotuloEsperado: 'UM-01' },
+     { url: '/?v=2.0&evento=E08', etapa: obterEtapaPorNumero(5), rotuloEsperado: 'Acordo' },
+     { url: '/?v=2.0&evento=E14', etapa: obterEtapaPorNumero(6), rotuloEsperado: null },
+-    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(7), rotuloEsperado: null },
++    { url: '/?v=2.0&tela=conta', etapa: obterEtapaPorNumero(7), rotuloEsperado: null },
++    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(8), rotuloEsperado: null },
+   ];
+ 
+   for (const item of etapasPalco) {
+@@ -2396,9 +2458,15 @@ test('Complemento v2.2 — composição com cabeçalho terminando antes do progr
+       controles: ['Avançar história', 'Voltar', 'Reiniciar caso'],
+     },
+     {
+-      url: '/?v=2.0&tela=conclusao',
++      url: '/?v=2.0&tela=conta',
+       etapa: obterEtapaPorNumero(7),
+       numeroEvento: null,
++      controles: ['Ir para a conclusão', 'Voltar', 'Reiniciar caso'],
++    },
++    {
++      url: '/?v=2.0&tela=conclusao',
++      etapa: obterEtapaPorNumero(8),
++      numeroEvento: null,
+       controles: ['Reiniciar caso'],
+     },
+   ];

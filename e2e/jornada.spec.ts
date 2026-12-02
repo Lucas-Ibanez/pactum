@@ -41,7 +41,7 @@ type AssuntoCartao = 'Água da rede' | 'Aporte comunitário' | 'Garantia' | 'Con
 
 type DestaquePalco = 'campus' | 'UM-01' | 'Acordo';
 
-type NumeroEtapa = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+type NumeroEtapa = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 type PoseAnalista =
   | 'boas_vindas'
@@ -219,6 +219,14 @@ const ETAPAS: readonly DefinicaoEtapa[] = [
   },
   {
     numero: 7,
+    nome: 'A conta',
+    titulo: 'A conta para o proprietário',
+    eventos: [],
+    assuntos: [],
+    destaquePalco: 'campus',
+  },
+  {
+    numero: 8,
     nome: 'Conclusão',
     titulo: 'O que a Pactum entrega',
     eventos: [],
@@ -247,6 +255,8 @@ const FALAS_ANALISTA: Readonly<Record<string, string>> = {
   E13: 'O banco honrou US$ 150 mil e a garantia baixou para US$ 350 mil, com recomposição devida até 21 de dezembro. O valor está em conciliação: até a Fundação confirmar o crédito, eu não conto como recebido.',
   E13B: 'A Fundação confirmou o crédito da mesma operação. O fundo chega a US$ 500 mil, sem contar o dinheiro duas vezes.',
   E14: 'O proprietário anunciou a venda do campus. A venda não transfere as obrigações sozinha: as condições de transição não foram atestadas, a recomposição da garantia segue no prazo e a dívida continua com a Campus Horizonte LLC.',
+  conta:
+    'Falta a pergunta de quem paga. Neste cenário hipotético, acompanhar o acordo sem a Pactum custa US$ 250 mil por ano. Com a Pactum, são US$ 120 mil de assinatura e US$ 50 mil de custos que o proprietário mantém, mais US$ 60 mil de implantação no primeiro ano. Em três anos, US$ 570 mil contra US$ 750 mil: US$ 60 mil por ano de economia equivalente, sem desconto financeiro. Se a alternativa custar US$ 190 mil, empata; a Pactum não faz sentido para todo acordo.',
   conclusao:
     'Ao fim, não há um selo de "tudo certo". Há um achado de água em acompanhamento, um aporte recebido sem contar duas vezes e uma venda com pendências identificadas. É isso que a Pactum entrega: clareza para acompanhar e evidência para agir. O proprietário contrata esse serviço se ele custar menos ou entregar a qualidade necessária frente à alternativa; economia real e aceitação pelas partes ainda precisam ser validadas.',
 };
@@ -362,6 +372,7 @@ const POSES_ANALISTA: Readonly<Record<string, PoseAnalista>> = {
   E13: 'atencao',
   E13B: 'confirmacao',
   E14: 'atencao',
+  conta: 'analisando',
   conclusao: 'apresentando',
 };
 
@@ -514,8 +525,17 @@ const PASSOS_JORNADA: readonly PassoJornada[] = [
   })),
   {
     indice: estadosEsperados.length + 1,
-    id: 'conclusao',
+    id: 'conta',
     etapa: obterEtapaPorNumero(7),
+    evento: null,
+    numeroEvento: null,
+    fala: obterFalaEsperada('conta'),
+    pose: obterPoseEsperada('conta'),
+  },
+  {
+    indice: estadosEsperados.length + 2,
+    id: 'conclusao',
+    etapa: obterEtapaPorNumero(8),
     evento: null,
     numeroEvento: null,
     fala: obterFalaEsperada('conclusao'),
@@ -751,6 +771,11 @@ async function conferirCartoesDaEtapa(page: Page, passo: PassoJornada): Promise<
   if (passo.id === 'inicio') {
     await expect(page.getByRole('region', { name: 'Água da rede' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Aporte comunitário' })).toBeVisible();
+    return;
+  }
+
+  if (passo.id === 'conta') {
+    await expect(page.getByRole('region', { name: 'Hipótese do caso' })).toBeVisible();
     return;
   }
 
@@ -1165,17 +1190,18 @@ async function conferirRetratoSemAnimacaoAtiva(
   ).toBe(true);
 }
 
-test('jornada inteira só com o botão primário (Início → E00..E14 → Conclusão), falas exatas, acontecimento, cartões derivados das expectativas e sem rolagem do documento (API-JORNADA §Princípios, §Etapas, §Estrutura de cada tela, §Falas da analista; roteiro §4.1, §14, §20.1)', async ({
+test('jornada inteira só com o botão primário (Início → E00..E14 → A conta → Conclusão), falas exatas, acontecimento, cartões derivados das expectativas e sem rolagem do documento (API-JORNADA §Princípios, §Etapas, §Estrutura de cada tela, §Falas da analista, v2.3; API-ECONOMIA Parte B; roteiro §4.1, §14, §20.1)', async ({
   page,
 }) => {
   expect(TOTAL_EVENTOS).toBe(16);
-  expect(PASSOS_JORNADA).toHaveLength(18);
+  expect(PASSOS_JORNADA).toHaveLength(19);
 
   await page.goto('/');
 
   const cabecalho = page.getByRole('banner');
   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
+  const botaoIrConclusao = page.getByRole('button', { name: 'Ir para a conclusão', exact: true });
   const botaoReiniciar = page.getByRole('button', { name: 'Reiniciar caso', exact: true });
 
   for (const passo of PASSOS_JORNADA) {
@@ -1213,6 +1239,9 @@ test('jornada inteira só com o botão primário (Início → E00..E14 → Concl
     if (passo.id === 'inicio') {
       await expect(botaoComecar).toBeEnabled();
       await botaoComecar.click();
+    } else if (passo.id === 'conta') {
+      await expect(botaoIrConclusao).toBeEnabled();
+      await botaoIrConclusao.click();
     } else if (passo.id !== 'conclusao') {
       await expect(botaoAvancar).toBeEnabled();
       await botaoAvancar.click();
@@ -1220,6 +1249,7 @@ test('jornada inteira só com o botão primário (Início → E00..E14 → Concl
       await expect(botaoReiniciar).toBeVisible();
       await expect(botaoReiniciar).toBeEnabled();
       await expect(botaoAvancar).toHaveCount(0);
+      await expect(botaoIrConclusao).toHaveCount(0);
       await expect(botaoComecar).toHaveCount(0);
     }
   }
@@ -1231,12 +1261,14 @@ test('vazamento temporal em todos os passos e após reiniciar: corpo, atributos 
   const marcadoresFuturos = derivarMarcadoresFuturos();
   expect(marcadoresFuturos.some((m) => m.texto === 'Aporte recebido')).toBe(true);
   expect(marcadoresFuturos.some((m) => m.texto === '100%')).toBe(true);
+  expect(marcadoresFuturos.some((m) => m.texto === obterFalaEsperada('conta'))).toBe(true);
   expect(marcadoresFuturos.some((m) => m.texto === obterFalaEsperada('conclusao'))).toBe(true);
 
   await page.goto('/');
 
   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
+  const botaoIrConclusao = page.getByRole('button', { name: 'Ir para a conclusão', exact: true });
   const botaoReiniciar = page.getByRole('button', { name: 'Reiniciar caso', exact: true });
 
   for (const passo of PASSOS_JORNADA) {
@@ -1291,6 +1323,8 @@ test('vazamento temporal em todos os passos e após reiniciar: corpo, atributos 
 
     if (passo.id === 'inicio') {
       await botaoComecar.click();
+    } else if (passo.id === 'conta') {
+      await botaoIrConclusao.click();
     } else if (passo.id !== 'conclusao') {
       await botaoAvancar.click();
     }
@@ -1312,6 +1346,7 @@ test('vazamento temporal em todos os passos e após reiniciar: corpo, atributos 
     '100%',
     'Condições de transição não atestadas',
     extrairPrimeiraFrase(obterFalaEsperada('E00')),
+    extrairPrimeiraFrase(obterFalaEsperada('conta')),
     extrairPrimeiraFrase(obterFalaEsperada('conclusao')),
   ]) {
     expect(superficiesInicioReiniciado.corpoTexto).not.toContain(proibido);
@@ -1334,6 +1369,7 @@ test('vazamento temporal em todos os passos e após reiniciar: corpo, atributos 
     'Condições de transição não atestadas',
     extrairPrimeiraFrase(obterFalaEsperada('E01')),
     extrairPrimeiraFrase(obterFalaEsperada('E14')),
+    extrairPrimeiraFrase(obterFalaEsperada('conta')),
   ]) {
     expect(superficiesE00Reiniciado.corpoTexto).not.toContain(proibido);
     expect(superficiesE00Reiniciado.atributos).not.toContain(proibido);
@@ -1347,7 +1383,8 @@ test('retrato da analista como img com alt do contrato, sem role redundante, nom
   const conferencias: readonly { readonly url: string; readonly etapa: DefinicaoEtapa }[] = [
     { url: '/', etapa: obterEtapaPorNumero(1) },
     { url: '/?v=2.0&evento=E00', etapa: obterEtapaPorNumero(2) },
-    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(7) },
+    { url: '/?v=2.0&tela=conta', etapa: obterEtapaPorNumero(7) },
+    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(8) },
   ];
 
   for (const item of conferencias) {
@@ -1446,7 +1483,11 @@ test('região viva silenciosa no carregamento e anuncia "<título>. <fala>" depo
   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
   await botaoAvancar.click();
   await esperarTituloEtapa(page, obterEtapaPorNumero(7));
-  await conferirAnuncio(obterEtapaPorNumero(7), 'conclusao');
+  await conferirAnuncio(obterEtapaPorNumero(7), 'conta');
+
+  await page.getByRole('button', { name: 'Ir para a conclusão', exact: true }).click();
+  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
+  await conferirAnuncio(obterEtapaPorNumero(8), 'conclusao');
 
   await page.getByRole('button', { name: 'Reiniciar caso', exact: true }).click();
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
@@ -1462,7 +1503,7 @@ test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapa
   const nav = page.getByRole('navigation', { name: NOME_NAV_PROGRESSO });
   await expect(nav).toBeVisible();
 
-  // Na etapa 1, etapas 2 a 7 são futuras e não clicáveis
+  // Na etapa 1, etapas 2 a 8 são futuras e não clicáveis
   for (const etapaFutura of ETAPAS.slice(1)) {
     await conferirEtapaFuturaNaoClicavel(page, nav, etapaFutura, obterEtapaPorNumero(1).titulo);
   }
@@ -1476,7 +1517,7 @@ test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapa
   await esperarPosicaoEvento(page, 1);
   await conferirProgressoAtivo(page, obterEtapaPorNumero(2));
 
-  // Na etapa 2, etapas 3 a 7 ainda não são clicáveis
+  // Na etapa 2, etapas 3 a 8 ainda não são clicáveis
   for (const etapaFutura of ETAPAS.slice(2)) {
     await conferirEtapaFuturaNaoClicavel(page, nav, etapaFutura, obterEtapaPorNumero(2).titulo);
   }
@@ -1495,13 +1536,15 @@ test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapa
   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
   await conferirProgressoAtivo(page, obterEtapaPorNumero(6));
 
-  // Etapa 7 (Conclusão) ainda é futura e não clicável
-  await conferirEtapaFuturaNaoClicavel(
-    page,
-    nav,
-    obterEtapaPorNumero(7),
-    obterEtapaPorNumero(6).titulo,
-  );
+  // Etapas 7 (A conta) e 8 (Conclusão) ainda são futuras e não clicáveis
+  for (const etapaFutura of ETAPAS.slice(6)) {
+    await conferirEtapaFuturaNaoClicavel(
+      page,
+      nav,
+      etapaFutura,
+      obterEtapaPorNumero(6).titulo,
+    );
+  }
 
   // Voltar em E14 recua para E13B (Evento 15 de 16)
   await botaoVoltar.click();
@@ -1547,13 +1590,13 @@ test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapa
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
 
   await page.goto('/?v=2.0&tela=conclusao');
-  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
+  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   await botaoReiniciar.click();
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
 });
 
-test('teclado ArrowRight, ArrowLeft, Home, exclusão de Alt+ArrowRight e diálogo aberto, e ArrowRight sem efeito na etapa 7 (API-JORNADA §Navegação, URL e teclado; stack §8.2)', async ({
+test('teclado ArrowRight, ArrowLeft, Home, exclusão de Alt+ArrowRight e diálogo aberto, e ArrowRight sem efeito na etapa 8 (API-JORNADA §Navegação, URL e teclado, v2.3; API-ECONOMIA Parte B; stack §8.2)', async ({
   page,
 }) => {
   await page.goto('/');
@@ -1605,24 +1648,34 @@ test('teclado ArrowRight, ArrowLeft, Home, exclusão de Alt+ArrowRight e diálog
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
 
-  // Em E14, ArrowRight leva à etapa 7; na etapa 7, ArrowRight não tem efeito
+  // Em E14, ArrowRight leva à etapa 7 (A conta); na etapa 7, ArrowRight leva à etapa 8 (Conclusão); na etapa 8, ArrowRight não tem efeito
   await page.goto('/?v=2.0&evento=E14');
   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
   await page.keyboard.press('ArrowRight');
   await esperarTituloEtapa(page, obterEtapaPorNumero(7));
+  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
+
+  await page.keyboard.press('ArrowRight');
+  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conclusao');
 
   await page.keyboard.press('ArrowRight');
-  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
+  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   expect(new URL(page.url()).search).toBe('?v=2.0&tela=conclusao');
 
-  // ArrowLeft na etapa 7 volta para E14; Home na etapa 7 volta à etapa 1
+  // ArrowLeft na etapa 8 volta para a etapa 7; ArrowLeft na etapa 7 volta para E14; Home na etapa 8 volta à etapa 1
+  await page.keyboard.press('ArrowLeft');
+  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
+  await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=conta');
+
   await page.keyboard.press('ArrowLeft');
   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&evento=E14');
 
   await page.keyboard.press('ArrowRight');
   await esperarTituloEtapa(page, obterEtapaPorNumero(7));
+  await page.keyboard.press('ArrowRight');
+  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   await page.keyboard.press('Home');
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
@@ -1639,12 +1692,12 @@ test('URL direta (?v=2.0&tela=inicio, ?v=2.0&tela=conclusao, ?v=2.0&evento=E09),
 
   // ?v=2.0&tela=conclusao + reload
   await page.goto('/?v=2.0&tela=conclusao');
-  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
-  await conferirProgressoAtivo(page, obterEtapaPorNumero(7));
+  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
+  await conferirProgressoAtivo(page, obterEtapaPorNumero(8));
   await conferirFalaDaAnalista(page, obterFalaEsperada('conclusao'), '?v=2.0&tela=conclusao');
 
   await page.reload();
-  await esperarTituloEtapa(page, obterEtapaPorNumero(7));
+  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   expect(new URL(page.url()).search).toBe('?v=2.0&tela=conclusao');
 
   // ?v=2.0&evento=E09 abre a etapa 5 em E09 + reload mantém o passo
@@ -1757,7 +1810,8 @@ test('palco com legenda Representação esquemática, SVG decorativo sem texto, 
     { url: '/?v=2.0&evento=E05', etapa: obterEtapaPorNumero(4), rotuloDestaque: 'UM-01' },
     { url: '/?v=2.0&evento=E08', etapa: obterEtapaPorNumero(5), rotuloDestaque: 'Acordo' },
     { url: '/?v=2.0&evento=E14', etapa: obterEtapaPorNumero(6), rotuloDestaque: null },
-    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(7), rotuloDestaque: null },
+    { url: '/?v=2.0&tela=conta', etapa: obterEtapaPorNumero(7), rotuloDestaque: null },
+    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(8), rotuloDestaque: null },
   ];
 
   for (const item of verificacoes) {
@@ -1974,10 +2028,10 @@ test('ordem do DOM igual à ordem visual do contrato (cabeçalho → progresso �
   });
 });
 
-test('acessibilidade axe sem violação séria ou crítica e sem rolagem do documento nas sete etapas (API-JORNADA §Princípios, §Etapas, §Visual e acessibilidade; ACCESSIBILITY; stack §13.2)', async ({
+test('acessibilidade axe sem violação séria ou crítica e sem rolagem do documento nas oito etapas (API-JORNADA §Princípios, §Etapas, §Visual e acessibilidade, v2.3; API-ECONOMIA Parte B; ACCESSIBILITY; stack §13.2)', async ({
   page,
 }) => {
-  const seteEtapas: readonly {
+  const oitoEtapas: readonly {
     readonly url: string;
     readonly etapa: DefinicaoEtapa;
     readonly numeroEvento: number | null;
@@ -1988,10 +2042,11 @@ test('acessibilidade axe sem violação séria ou crítica e sem rolagem do docu
     { url: '/?v=2.0&evento=E06', etapa: obterEtapaPorNumero(4), numeroEvento: 7 },
     { url: '/?v=2.0&evento=E13', etapa: obterEtapaPorNumero(5), numeroEvento: 14 },
     { url: '/?v=2.0&evento=E14', etapa: obterEtapaPorNumero(6), numeroEvento: 16 },
-    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(7), numeroEvento: null },
+    { url: '/?v=2.0&tela=conta', etapa: obterEtapaPorNumero(7), numeroEvento: null },
+    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(8), numeroEvento: null },
   ];
 
-  for (const item of seteEtapas) {
+  for (const item of oitoEtapas) {
     await page.goto(item.url);
     await esperarTituloEtapa(page, item.etapa);
     await conferirProgressoAtivo(page, item.etapa);
@@ -2009,15 +2064,16 @@ test('acessibilidade axe sem violação séria ou crítica e sem rolagem do docu
   }
 });
 
-test('Complemento v2.2 — retrato da analista nos 18 passos com alt exato, data-pose da tabela, carga completa, srcset 512w e 1024w, sizes, width e height explícitos, proporção 1:1, sem title e sem pose futura no DOM (API-JORNADA §Complemento v2.2)', async ({
+test('Complemento v2.2 — retrato da analista nos 19 passos com alt exato, data-pose da tabela, carga completa, srcset 512w e 1024w, sizes, width e height explícitos, proporção 1:1, sem title e sem pose futura no DOM (API-JORNADA §Complemento v2.2, v2.3; API-ECONOMIA Parte B)', async ({
   page,
 }) => {
-  expect(PASSOS_JORNADA).toHaveLength(18);
+  expect(PASSOS_JORNADA).toHaveLength(19);
 
   await page.goto('/');
 
   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
+  const botaoIrConclusao = page.getByRole('button', { name: 'Ir para a conclusão', exact: true });
 
   for (const passo of PASSOS_JORNADA) {
     await esperarTituloEtapa(page, passo.etapa);
@@ -2103,13 +2159,15 @@ test('Complemento v2.2 — retrato da analista nos 18 passos com alt exato, data
 
     if (passo.id === 'inicio') {
       await botaoComecar.click();
+    } else if (passo.id === 'conta') {
+      await botaoIrConclusao.click();
     } else if (passo.id !== 'conclusao') {
       await botaoAvancar.click();
     }
   }
 });
 
-test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da página e não cria requisição a outra origem nos 18 passos (API-JORNADA §Complemento v2.2)', async ({
+test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da página e não cria requisição a outra origem nos 19 passos (API-JORNADA §Complemento v2.2, v2.3; API-ECONOMIA Parte B)', async ({
   page,
   baseURL,
 }) => {
@@ -2133,6 +2191,7 @@ test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da 
 
   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
+  const botaoIrConclusao = page.getByRole('button', { name: 'Ir para a conclusão', exact: true });
 
   for (const passo of PASSOS_JORNADA) {
     await esperarTituloEtapa(page, passo.etapa);
@@ -2171,6 +2230,8 @@ test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da 
 
     if (passo.id === 'inicio') {
       await botaoComecar.click();
+    } else if (passo.id === 'conta') {
+      await botaoIrConclusao.click();
     } else if (passo.id !== 'conclusao') {
       await botaoAvancar.click();
     }
@@ -2286,7 +2347,7 @@ test('Complemento v2.2 — parâmetro foco na URL é ignorado sem aviso em ?v=2.
   await conferirSemAvisoDeUrl(page, '/?v=2.0&evento=E05&foco=invalido');
 });
 
-test('Complemento v2.2 — palco omite o rótulo de destaque UM-01 ou Acordo nas etapas 1, 6 e 7 e exibe nas etapas 2 a 5 (API-JORNADA §Complemento v2.2)', async ({
+test('Complemento v2.2 — palco omite o rótulo de destaque UM-01 ou Acordo nas etapas 1, 6, 7 e 8 e exibe nas etapas 2 a 5 (API-JORNADA §Complemento v2.2, v2.3; API-ECONOMIA Parte B)', async ({
   page,
 }) => {
   const etapasPalco: readonly {
@@ -2300,7 +2361,8 @@ test('Complemento v2.2 — palco omite o rótulo de destaque UM-01 ou Acordo nas
     { url: '/?v=2.0&evento=E05', etapa: obterEtapaPorNumero(4), rotuloEsperado: 'UM-01' },
     { url: '/?v=2.0&evento=E08', etapa: obterEtapaPorNumero(5), rotuloEsperado: 'Acordo' },
     { url: '/?v=2.0&evento=E14', etapa: obterEtapaPorNumero(6), rotuloEsperado: null },
-    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(7), rotuloEsperado: null },
+    { url: '/?v=2.0&tela=conta', etapa: obterEtapaPorNumero(7), rotuloEsperado: null },
+    { url: '/?v=2.0&tela=conclusao', etapa: obterEtapaPorNumero(8), rotuloEsperado: null },
   ];
 
   for (const item of etapasPalco) {
@@ -2396,8 +2458,14 @@ test('Complemento v2.2 — composição com cabeçalho terminando antes do progr
       controles: ['Avançar história', 'Voltar', 'Reiniciar caso'],
     },
     {
-      url: '/?v=2.0&tela=conclusao',
+      url: '/?v=2.0&tela=conta',
       etapa: obterEtapaPorNumero(7),
+      numeroEvento: null,
+      controles: ['Ir para a conclusão', 'Voltar', 'Reiniciar caso'],
+    },
+    {
+      url: '/?v=2.0&tela=conclusao',
+      etapa: obterEtapaPorNumero(8),
       numeroEvento: null,
       controles: ['Reiniciar caso'],
     },

@@ -1,0 +1,192 @@
+{
+  "runId": "T-021-7fe45f23-17f0-4dfa-aa7a-a5535f19a820",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-021",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 459134,
+    "output_tokens": 75972,
+    "thinking_tokens": 33843,
+    "cache_read_tokens": 3317426,
+    "total_tokens": 535106
+  },
+  "turnos": 4,
+  "duracaoMs": 747644,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 68,
+  "ferramentasNegadas": [],
+  "invocacoes": 21,
+  "diff": [
+    {
+      "path": "e2e/economia.spec.ts",
+      "tipo": "adicionado",
+      "antes": null,
+      "depois": "9ba4f36dea42dd91017358d551a93a96434479251bd8e801a3bc8c4231120d19"
+    },
+    {
+      "path": "e2e/evidencias.spec.ts",
+      "tipo": "alterado",
+      "antes": "22d8fe0a6e5a099a68a8c55ebb5077cc982ce5be04cc787e9993d201788724e2",
+      "depois": "2e86e81e910c59ed40505ae029f5528000d2a01abd2b2040f3fe890d081d44f0"
+    },
+    {
+      "path": "e2e/jornada.spec.ts",
+      "tipo": "alterado",
+      "antes": "199adb99ee8ea274cfbf2490124a272132a90c35cdbe386db414920a1927fff7",
+      "depois": "120ebd086a8ca36611ebb1bf901d112511509dcecd1ea9af7565b351d714ed4a"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/economia.spec.ts": null,
+    "e2e/jornada.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 98803,
+      "sha256": "199adb99ee8ea274cfbf2490124a272132a90c35cdbe386db414920a1927fff7"
+    },
+    "e2e/evidencias.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 64639,
+      "sha256": "22d8fe0a6e5a099a68a8c55ebb5077cc982ce5be04cc787e9993d201788724e2"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-021-7fe45f23-17f0-4dfa-aa7a-a5535f19a820/candidato.patch",
+    "sha256": "83b9bddbc1733a19850da51bad6ff62b24d42d1bf5d396f25fec5ee3b5d17ee6"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Criada a suíte e2e/economia.spec.ts para a etapa 7 (A conta para o proprietário) conforme Parte B da API-ECONOMIA, complemento v2.3 da API-JORNADA e complemento da API-EVIDENCIAS, em 4 testes agrupados sem esperas fixas e sem imports de src/ ou de outros specs, derivando todos os números das colunas de resultado de dados/canonico/dados/economia_tres_anos.csv e sensibilidades.csv (e D18 do manifesto/documento canônico). Atualizados e2e/jornada.spec.ts (8 etapas no progresso, 19 passos, falas e poses incluindo conta/analisando, E14 avançando para etapa 7, Conclusão como etapa 8 voltando para etapa 7 com ArrowLeft, percurso completo, axe/palco/alvos e vazamento temporal com a fala da etapa 7) e e2e/evidencias.spec.ts (etapa 7 com lista de evidências contendo somente D18 e visor completo, etapa 8 Conclusão sem lista, preservando intacta a correção de foco com expect.poll do T-023). Decisões orientadas pelas skills acessibilidade-e2e (teclado, foco contido via expect.poll, retorno de foco, foco visível após Escape, alvos >= 44 px, axe e prefers-reduced-motion), vazamento-temporal (ausência de fala, destaque e rótulos da etapa 7 em E00, E14 e ao voltar para E14, preservando D18 listado legitimamente em E00), marca-pactum (sem termo isolado Pacto, cabeçalho com logo Pactum e sem Posição), motion-design (transições/animações zeradas em prefers-reduced-motion e sem animação contínua no diálogo), web-design-guidelines e apple-design (ADAPTACAO-PACTUM.md: tabelas com caption e cabeçalhos de linha/coluna, semântica modal e alvos acessíveis).",
+    "arquivos": [
+      "e2e/economia.spec.ts",
+      "e2e/jornada.spec.ts",
+      "e2e/evidencias.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "Testes novos em e2e/economia.spec.ts (linhas 576-1359) e ajustes em e2e/jornada.spec.ts (linhas 1193-2465) e e2e/evidencias.spec.ts (linhas 800-911) cobrem a etapa 7 (?v=2.0&tela=conta, h1 'A conta para o proprietário', 8 etapas) para falhar em vermelho antes de T-022 e ficar verde com T-022; execução de npm run portao pendente do orquestrador (ambiente sem terminal)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "e2e/economia.spec.ts cobre integralmente a etapa 7: chegada via E14 e ?v=2.0&tela=conta, h1, cabeçalho sem Posição, progresso de 8 itens na ordem com aria-current='step', fala exata e região viva, data-pose='analisando', selo 'Hipótese do caso', destaque e percentual, tabela 'Comparação em três anos' com 12 valores, lista 'Premissas do cenário', economia recorrente, ordem do DOM e visor do D18 (linhas 576-886); diálogo 'Sensibilidades do cenário' com tabela 'Dez cenários', 10 rótulos e valores na ordem do CSV, duas notas, foco contido por expect.poll, retorno de foco por botão/Escape, bloqueio de teclado da jornada e fechamento pelo histórico (linhas 888-1060); controles Ir para a conclusão/Voltar/Reiniciar caso, pushState/popstate e teclado ArrowRight/ArrowLeft/Home (linhas 1062-1157); sem rolagem do documento, axe sem violação séria/crítica na etapa e no diálogo, alvos >= 44 px, prefers-reduced-motion e vazamento em E00/E14 (linhas 1159-1359)."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "e2e/jornada.spec.ts atualizado apenas nos pontos alterados pela etapa 7 (NumeroEtapa, ETAPAS, FALAS_ANALISTA, POSES_ANALISTA, PASSOS_JORNADA, conferirCartoesDaEtapa e testes de percurso, vazamento, retrato, região viva, progresso, teclado, URL, palco, axe e alvos nas linhas 44, 220-235, 257-260, 374-376, 526-544, 771-781, 1193-2465) sem afrouxar asserções; e2e/evidencias.spec.ts atualizado apenas para 8 etapas, etapa 7 com somente D18 e etapa 8 sem lista (linhas 18, 144-156, 800-911), mantendo intacto o passo 2 com expect.poll do T-023 (linhas 946-981)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Nenhum import de src/ ou de outros specs em e2e/economia.spec.ts (linhas 1-4), e2e/jornada.spec.ts (linhas 1-4) e e2e/evidencias.spec.ts (linhas 1-4); valores esperados derivados de dados/canonico/dados/economia_tres_anos.csv, dados/canonico/dados/sensibilidades.csv, dados/canonico/documentos_manifesto.json e dados/canonico/documentos/D18.md com Intl.NumberFormat pt-BR do contrato (e2e/economia.spec.ts linhas 132-358)."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente os arquivos exatos permitidos pelo contrato foram criados ou editados: e2e/economia.spec.ts, e2e/jornada.spec.ts e e2e/evidencias.spec.ts."
+      }
+    ],
+    "riscos": [
+      "Ambiente sem terminal: compilação TypeScript, ESLint e execução de npm run portao (vermelho antes de T-022 e verde junto com T-022) não puderam ser rodados localmente e precisam ser confirmados pelo orquestrador.",
+      "Em e2e/economia.spec.ts linha 708, a verificação da célula vazia inicial da tabela 'Comparação em três anos' espera texto visível vazio ('') conforme API-ECONOMIA ('Colunas: célula vazia, Ano 1, Ano 2, Ano 3, Três anos'); se T-022 inserir texto oculto sr-only dentro dessa célula, innerText no Chromium pode retornar esse texto em vez de string vazia.",
+      "Em e2e/economia.spec.ts linhas 748 e 948, exige-se th[scope='row'] nas duas tabelas ('Comparação em três anos' e 'Dez cenários') conforme API-ECONOMIA linhas 110 e 142 ('Tabelas com caption e cabeçalhos de linha e coluna')."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-021",
+  "risco": "R3",
+  "candidatoBase": "34d0b05f775239f4373b50729a3a744e8c7d715ff0dc2f62f53b31c506dc1fa2",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}

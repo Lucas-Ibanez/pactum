@@ -1,0 +1,1601 @@
+diff --git a/src/estilos/app.css b/src/estilos/app.css
+index 086ea7e..7098375 100644
+--- a/src/estilos/app.css
++++ b/src/estilos/app.css
+@@ -189,7 +189,7 @@ button {
+   flex-shrink: 0;
+ }
+ 
+-/* Progresso da jornada (7 etapas) */
++/* Progresso da jornada (8 etapas) */
+ .progresso-jornada {
+   flex-shrink: 0;
+   overflow: visible;
+@@ -215,7 +215,7 @@ button {
+   width: 100%;
+   min-height: 44px;
+   min-width: 44px;
+-  padding: var(--p-space-2) var(--p-space-3);
++  padding: var(--p-space-2);
+   border-radius: var(--p-radius-sm);
+   display: inline-flex;
+   align-items: center;
+@@ -1414,6 +1414,279 @@ p {
+   margin: var(--p-space-5) 0;
+ }
+ 
++/* Etapa 7: A conta para o proprietário */
++.conta-regiao {
++  position: relative;
++  flex: 1 1 0;
++  min-height: 0;
++  min-width: 0;
++  overflow-y: auto;
++  overscroll-behavior: contain;
++  scroll-padding-block: 8px;
++  border-radius: var(--p-radius-md);
++  padding: 3px;
++}
++
++.conta-conteudo {
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-2);
++  min-width: 0;
++}
++
++.conta-hipotese {
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-3);
++  display: flex;
++  flex-direction: column;
++  align-items: flex-start;
++  gap: var(--p-space-2);
++  min-width: 0;
++}
++
++.conta-selo-hipotese {
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 500;
++  margin: 0;
++  border: 1px solid var(--p-border);
++}
++
++.conta-hipotese-texto {
++  font-size: var(--p-type-table-size);
++  line-height: 1.4;
++  color: var(--p-text-muted);
++}
++
++.conta-destaque {
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-left: 4px solid var(--p-primary);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-3) var(--p-space-4);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-1);
++  min-width: 0;
++}
++
++.conta-destaque-principal {
++  font-size: var(--p-type-body-size);
++  line-height: 1.4;
++  font-weight: 500;
++  color: var(--p-text);
++}
++
++.conta-destaque-valor {
++  font-size: var(--p-type-h2-size);
++  line-height: 1.25;
++  font-weight: 600;
++  color: var(--p-text);
++}
++
++.conta-destaque-subtitulo {
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  color: var(--p-text-muted);
++}
++
++.conta-bloco {
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-3);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-2);
++  min-width: 0;
++}
++
++.conta-subtitulo {
++  font-size: var(--p-type-body-size);
++  line-height: 1.35;
++  font-weight: 600;
++  color: var(--p-text);
++  margin: 0;
++}
++
++.conta-tabela-envoltoria {
++  width: 100%;
++  min-width: 0;
++}
++
++.tabela-economia {
++  width: 100%;
++  border-collapse: collapse;
++  font-size: var(--p-type-table-size);
++  line-height: var(--p-type-table-line);
++  color: var(--p-text);
++}
++
++.tabela-economia caption {
++  text-align: left;
++  font-size: var(--p-type-body-size);
++  line-height: 1.35;
++  font-weight: 600;
++  color: var(--p-text);
++  padding: 0 0 var(--p-space-2) 0;
++}
++
++.tabela-economia th,
++.tabela-economia td {
++  padding: var(--p-space-2);
++  border-bottom: 1px solid var(--p-border);
++  text-align: left;
++  vertical-align: top;
++}
++
++.tabela-tres-anos th,
++.tabela-tres-anos td {
++  padding: var(--p-space-2) 5px;
++}
++
++.tabela-tres-anos th:first-child,
++.tabela-tres-anos td:first-child {
++  padding-left: 0;
++}
++
++.tabela-tres-anos th:last-child,
++.tabela-tres-anos td:last-child {
++  padding-right: 0;
++}
++
++.tabela-economia thead th {
++  font-size: var(--p-type-label-size);
++  line-height: var(--p-type-label-line);
++  font-weight: 600;
++  color: var(--p-text-muted);
++  border-bottom: 1px solid var(--p-control-border);
++  white-space: nowrap;
++}
++
++.tabela-economia thead td {
++  border-bottom: 1px solid var(--p-control-border);
++}
++
++.tabela-economia tbody th {
++  font-weight: 500;
++  color: var(--p-text);
++}
++
++.tabela-economia .coluna-numerica {
++  text-align: right;
++  white-space: nowrap;
++}
++
++.tabela-tres-anos .linha-diferenca th,
++.tabela-tres-anos .linha-diferenca td {
++  font-weight: 600;
++  background: var(--p-canvas);
++  border-bottom: 0;
++}
++
++.conta-premissas-lista {
++  margin: 0;
++  padding-left: var(--p-space-5);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-1);
++  font-size: var(--p-type-table-size);
++  line-height: 1.4;
++  color: var(--p-text);
++}
++
++.conta-recorrente {
++  background: var(--p-surface);
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-md);
++  padding: var(--p-space-3);
++  font-size: var(--p-type-table-size);
++  line-height: 1.4;
++  color: var(--p-text);
++}
++
++.conta-acoes {
++  display: flex;
++  align-items: center;
++  justify-content: flex-start;
++  gap: var(--p-space-3);
++}
++
++.conta-regiao .evidencias-passo {
++  flex: 0 0 auto;
++  min-height: auto;
++  overflow-y: visible;
++}
++
++/* Diálogo de sensibilidades do cenário */
++.sensibilidades-dialogo {
++  width: min(920px, calc(100% - 32px));
++  max-height: calc(100dvh - 32px);
++  display: flex;
++  flex-direction: column;
++  overflow: hidden;
++  padding: var(--p-space-6);
++}
++
++.sensibilidades-cabecalho {
++  flex-shrink: 0;
++  align-items: center;
++  margin-bottom: var(--p-space-2);
++}
++
++.sensibilidades-cabecalho h2 {
++  margin-top: 0;
++}
++
++.sensibilidades-descricao {
++  flex-shrink: 0;
++  margin-bottom: var(--p-space-3);
++  font-size: var(--p-type-table-size);
++  line-height: 1.4;
++  color: var(--p-text-muted);
++}
++
++.sensibilidades-tabela-regiao {
++  flex: 1 1 auto;
++  min-height: 0;
++  overflow: auto;
++  overscroll-behavior: contain;
++  scroll-padding-block: 8px;
++  border: 1px solid var(--p-border);
++  border-radius: var(--p-radius-sm);
++  padding: var(--p-space-2) var(--p-space-3);
++  background: var(--p-surface);
++}
++
++.tabela-sensibilidades caption {
++  font-size: var(--p-type-label-size);
++  padding-bottom: var(--p-space-2);
++}
++
++.tabela-sensibilidades .linha-cenario-base th,
++.tabela-sensibilidades .linha-cenario-base td {
++  background: var(--p-canvas);
++  font-weight: 600;
++}
++
++.tabela-sensibilidades tbody tr:last-child th,
++.tabela-sensibilidades tbody tr:last-child td {
++  border-bottom: 0;
++}
++
++.sensibilidades-notas {
++  flex-shrink: 0;
++  margin-top: var(--p-space-3);
++  display: flex;
++  flex-direction: column;
++  gap: var(--p-space-1);
++  font-size: var(--p-type-meta-size);
++  line-height: var(--p-type-meta-line);
++  color: var(--p-text-muted);
++}
++
+ /* Adaptação vertical para janelas 1440x900 e 1280x720 sem rolagem do documento */
+ @media (max-height: 920px) {
+   .jornada-principal {
+@@ -1473,6 +1746,26 @@ p {
+     font-size: var(--p-type-table-size);
+     line-height: 1.3;
+   }
++
++  .conta-hipotese,
++  .conta-destaque,
++  .conta-bloco,
++  .conta-recorrente {
++    padding: var(--p-space-2) var(--p-space-3);
++  }
++
++  .conta-destaque-valor {
++    font-size: var(--p-type-h3-size);
++  }
++
++  .sensibilidades-dialogo {
++    padding: var(--p-space-5);
++  }
++
++  .tabela-sensibilidades th,
++  .tabela-sensibilidades td {
++    padding: 6px var(--p-space-2);
++  }
+ }
+ 
+ @media (prefers-reduced-motion: reduce) {
+diff --git a/src/telas/Jornada.tsx b/src/telas/Jornada.tsx
+index 33ea07e..b57d35e 100644
+--- a/src/telas/Jornada.tsx
++++ b/src/telas/Jornada.tsx
+@@ -1,15 +1,18 @@
+-import { useCallback, useEffect, useRef, useState } from 'react';
++import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+ import { FileWarning } from 'lucide-react';
+ import Palco from '../cena/Palco';
++import { economiaDoCaso } from '../dominio/economia';
+ import { textos } from '../textos/pt-BR';
+ import Cabecalho from '../ui/Cabecalho';
+ import CartaoAcordo from '../ui/CartaoAcordo';
+ import CartoesAssunto from '../ui/CartoesAssunto';
++import ContaProprietario from '../ui/ContaProprietario';
+ import ControlesHistoria from '../ui/ControlesHistoria';
+ import EvidenciasPasso from '../ui/EvidenciasPasso';
+ import { formatarInstante } from '../ui/formatos';
+ import GuiaAnalista from '../ui/GuiaAnalista';
+ import ProgressoJornada from '../ui/ProgressoJornada';
++import SensibilidadesDialogo from '../ui/SensibilidadesDialogo';
+ import VisorDocumento from '../ui/VisorDocumento';
+ import { useJornada } from './useJornada';
+ import type { AssuntoId } from './useJornada';
+@@ -44,12 +47,15 @@ export default function Jornada() {
+     evidenciasPasso,
+     documentoVisor,
+     chaveVisor,
++    sensibilidadesAberto,
+     avancar,
+     voltar,
+     reiniciar,
+     irParaEtapa,
+     abrirDocumentoVisor,
+     fecharDocumentoVisor,
++    abrirSensibilidades,
++    fecharSensibilidades,
+   } = useJornada();
+ 
+   const [acordoAbertoNaVisita, setAcordoAbertoNaVisita] = useState<
+@@ -59,8 +65,15 @@ export default function Jornada() {
+   const acordoEstavaAbertoRef = useRef(false);
+   const acionadorVisorRef = useRef<HTMLButtonElement | null>(null);
+   const visitaVisorAbertoRef = useRef<number | null>(null);
++  const acionadorSensibilidadesRef = useRef<HTMLButtonElement | null>(null);
++  const visitaSensibilidadesAbertoRef = useRef<number | null>(null);
+   const assuntosRegiaoRef = useRef<HTMLDivElement | null>(null);
+ 
++  const economia = useMemo(
++    () => (tela === 'conta' ? economiaDoCaso() : null),
++    [tela],
++  );
++
+   const abrirAcordo = useCallback(
+     (acionador: HTMLButtonElement) => {
+       acionadorAcordoRef.current = acionador;
+@@ -84,6 +97,14 @@ export default function Jornada() {
+     [abrirDocumentoVisor],
+   );
+ 
++  const aoAbrirSensibilidades = useCallback(
++    (acionador: HTMLButtonElement) => {
++      acionadorSensibilidadesRef.current = acionador;
++      abrirSensibilidades();
++    },
++    [abrirSensibilidades],
++  );
++
+   const dialogoAcordoAberto =
+     tela === 'inicio' && acordoAbertoNaVisita === idVisita;
+   const dialogoVisorAberto = documentoVisor !== null;
+@@ -124,6 +145,26 @@ export default function Jornada() {
+     }
+   }, [dialogoVisorAberto, idVisita]);
+ 
++  // Garante retorno do foco ao botão "Ver sensibilidades" ao fechar o diálogo na etapa 7.
++  useEffect(() => {
++    const visitaAnterior = visitaSensibilidadesAbertoRef.current;
++    visitaSensibilidadesAbertoRef.current = sensibilidadesAberto
++      ? idVisita
++      : null;
++
++    if (visitaAnterior === idVisita && !sensibilidadesAberto && tela === 'conta') {
++      const alvo = acionadorSensibilidadesRef.current;
++      if (alvo !== null && alvo.isConnected) {
++        alvo.focus();
++        queueMicrotask(() => {
++          if (alvo.isConnected && document.activeElement !== alvo) {
++            alvo.focus();
++          }
++        });
++      }
++    }
++  }, [sensibilidadesAberto, idVisita, tela]);
++
+   // Volta a rolagem interna dos cartões ao topo a cada mudança de passo.
+   useEffect(() => {
+     if (assuntosRegiaoRef.current !== null) {
+@@ -136,7 +177,9 @@ export default function Jornada() {
+     .join(' ');
+ 
+   const instanteCabecalho =
+-    eventoAtual !== null && projecao !== null ? projecao.as_of : null;
++    tela === 'evento' && eventoAtual !== null && projecao !== null
++      ? projecao.as_of
++      : null;
+   const instanteEvento =
+     eventoAtual !== null ? formatarInstante(eventoAtual.conhecidoEm) : null;
+ 
+@@ -180,55 +223,71 @@ export default function Jornada() {
+           <div className="coluna-narrativa">
+             <GuiaAnalista passo={passoChave} fala={falaAtual} />
+ 
+-            {eventoAtual !== null && instanteEvento !== null && (
+-              <section
+-                className="acontecimento-jornada"
+-                aria-labelledby="titulo-acontecimento"
+-              >
+-                <div className="acontecimento-topo">
+-                  <h2 id="titulo-acontecimento">
+-                    {textos.jornada.acontecimentoAtual}
+-                  </h2>
+-                  <p className="posicao-evento valor-numerico">
+-                    <span className="referencia">{eventoAtual.id}</span>
+-                    <span aria-hidden="true"> · </span>
+-                    <span>
+-                      {textos.jornada.posicaoEvento(
+-                        indiceEvento + 1,
+-                        totalEventos,
+-                      )}
+-                    </span>
+-                  </p>
+-                </div>
+-                <p className="meta-acontecimento">
+-                  <span className="valor-numerico">{instanteEvento}</span>
+-                  <span aria-hidden="true"> · </span>
+-                  <span className="ator-acontecimento">{atorEvento}</span>
+-                </p>
+-                <p className="descricao-acontecimento">{descricaoEvento}</p>
+-              </section>
+-            )}
++            {tela === 'conta' && economia !== null ? (
++              <ContaProprietario
++                resultado={economia.base}
++                evidencias={evidenciasPasso}
++                documentoAbertoId={documentoVisor?.id ?? null}
++                sensibilidadesAberto={sensibilidadesAberto}
++                onAbrirSensibilidades={aoAbrirSensibilidades}
++                onAbrirDocumento={abrirEvidencia}
++              />
++            ) : (
++              <>
++                {eventoAtual !== null && instanteEvento !== null && (
++                  <section
++                    className="acontecimento-jornada"
++                    aria-labelledby="titulo-acontecimento"
++                  >
++                    <div className="acontecimento-topo">
++                      <h2 id="titulo-acontecimento">
++                        {textos.jornada.acontecimentoAtual}
++                      </h2>
++                      <p className="posicao-evento valor-numerico">
++                        <span className="referencia">{eventoAtual.id}</span>
++                        <span aria-hidden="true"> · </span>
++                        <span>
++                          {textos.jornada.posicaoEvento(
++                            indiceEvento + 1,
++                            totalEventos,
++                          )}
++                        </span>
++                      </p>
++                    </div>
++                    <p className="meta-acontecimento">
++                      <span className="valor-numerico">{instanteEvento}</span>
++                      <span aria-hidden="true"> · </span>
++                      <span className="ator-acontecimento">{atorEvento}</span>
++                    </p>
++                    <p className="descricao-acontecimento">{descricaoEvento}</p>
++                  </section>
++                )}
+ 
+-            <div
+-              ref={assuntosRegiaoRef}
+-              className="assuntos-regiao"
+-              role="group"
+-              aria-labelledby={idsTitulosAssuntos}
+-              tabIndex={0}
+-            >
+-              <CartoesAssunto assuntos={assuntosVisiveis} projecao={projecao} />
+-            </div>
++                <div
++                  ref={assuntosRegiaoRef}
++                  className="assuntos-regiao"
++                  role="group"
++                  aria-labelledby={idsTitulosAssuntos}
++                  tabIndex={0}
++                >
++                  <CartoesAssunto
++                    assuntos={assuntosVisiveis}
++                    projecao={projecao}
++                  />
++                </div>
+ 
+-            {tela === 'evento' &&
+-              eventoAtual !== null &&
+-              evidenciasPasso.length > 0 && (
+-                <EvidenciasPasso
+-                  eventoId={eventoAtual.id}
+-                  evidencias={evidenciasPasso}
+-                  documentoAbertoId={documentoVisor?.id ?? null}
+-                  onAbrirDocumento={abrirEvidencia}
+-                />
+-              )}
++                {tela === 'evento' &&
++                  eventoAtual !== null &&
++                  evidenciasPasso.length > 0 && (
++                    <EvidenciasPasso
++                      passoId={eventoAtual.id}
++                      evidencias={evidenciasPasso}
++                      documentoAbertoId={documentoVisor?.id ?? null}
++                      onAbrirDocumento={abrirEvidencia}
++                    />
++                  )}
++              </>
++            )}
+           </div>
+         </div>
+ 
+@@ -248,7 +307,15 @@ export default function Jornada() {
+           />
+         )}
+ 
+-        {tela === 'evento' && (
++        {tela === 'conta' && economia !== null && (
++          <SensibilidadesDialogo
++            aberto={sensibilidadesAberto}
++            sensibilidades={economia.sensibilidades}
++            onFechar={fecharSensibilidades}
++          />
++        )}
++
++        {(tela === 'evento' || tela === 'conta') && (
+           <VisorDocumento
+             documento={documentoVisor}
+             chaveAbertura={chaveVisor}
+diff --git a/src/telas/useJornada.ts b/src/telas/useJornada.ts
+index 29b6455..e9ded49 100644
+--- a/src/telas/useJornada.ts
++++ b/src/telas/useJornada.ts
+@@ -18,10 +18,12 @@ import { textos } from '../textos/pt-BR';
+ import type { AvisoUrlJornada, EtapaJornada, PassoFala } from '../textos/pt-BR';
+ import type { EvidenciaPassoItem } from '../ui/EvidenciasPasso';
+ 
+-export type TelaJornada = 'inicio' | 'evento' | 'conclusao';
++export type TelaJornada = 'inicio' | 'evento' | 'conta' | 'conclusao';
+ export type DestaquePalco = 'campus' | 'um01' | 'acordo';
+ export type AssuntoId = 'agua' | 'aporte' | 'garantia' | 'transicao';
+ 
++const ID_DOCUMENTO_CONTA = 'D18';
++
+ interface PosicaoJornada {
+   readonly tela: TelaJornada;
+   readonly replay: EstadoNavegacao;
+@@ -61,6 +63,11 @@ const POSICAO_INICIO: PosicaoJornada = {
+   replay: estadoInicial,
+ };
+ 
++const POSICAO_CONTA: PosicaoJornada = {
++  tela: 'conta',
++  replay: { evento: ultimoEvento, foco: null },
++};
++
+ const POSICAO_CONCLUSAO: PosicaoJornada = {
+   tela: 'conclusao',
+   replay: { evento: ultimoEvento, foco: null },
+@@ -74,6 +81,7 @@ const DESTAQUE_POR_ETAPA: Readonly<Record<EtapaJornada, DestaquePalco>> = {
+   5: 'acordo',
+   6: 'campus',
+   7: 'campus',
++  8: 'campus',
+ };
+ 
+ const ASSUNTOS_POR_ETAPA: Readonly<
+@@ -85,16 +93,20 @@ const ASSUNTOS_POR_ETAPA: Readonly<
+   4: ['agua'],
+   5: ['aporte', 'garantia'],
+   6: ['transicao', 'garantia'],
+-  7: ['agua', 'aporte', 'garantia', 'transicao'],
++  7: [],
++  8: ['agua', 'aporte', 'garantia', 'transicao'],
+ };
+ 
+ function etapaDe(posicao: PosicaoJornada): EtapaJornada {
+   if (posicao.tela === 'inicio') {
+     return 1;
+   }
+-  if (posicao.tela === 'conclusao') {
++  if (posicao.tela === 'conta') {
+     return 7;
+   }
++  if (posicao.tela === 'conclusao') {
++    return 8;
++  }
+   const capitulo = capituloDe(posicao.replay.evento);
+   return (capitulo + 1) as EtapaJornada;
+ }
+@@ -122,11 +134,32 @@ function obterNomeAtor(ator: string): string {
+   return atoresPacote[ator] ?? ator;
+ }
+ 
++function montarEvidenciaPorId(docId: string): EvidenciaPassoItem | null {
++  const meta = documentosPorId.get(docId);
++  if (meta === undefined) {
++    return null;
++  }
++  return {
++    id: meta.id,
++    titulo: meta.titulo,
++    emissor: obterNomeAtor(meta.emissor),
++    disponivelEm: meta.disponivelEm,
++    sha256: meta.sha256,
++    sintetico: meta.sintetico,
++  };
++}
++
+ function montarEvidenciasPasso(
++  tela: TelaJornada,
+   evento: Evento | null,
+   projecao: ProjecaoCaso | null,
+ ): readonly EvidenciaPassoItem[] {
+-  if (evento === null || projecao === null) {
++  if (tela === 'conta') {
++    const evidenciaConta = montarEvidenciaPorId(ID_DOCUMENTO_CONTA);
++    return evidenciaConta !== null ? [evidenciaConta] : [];
++  }
++
++  if (tela !== 'evento' || evento === null || projecao === null) {
+     return [];
+   }
+ 
+@@ -137,18 +170,10 @@ function montarEvidenciasPasso(
+     if (!disponiveis.has(docId)) {
+       continue;
+     }
+-    const meta = documentosPorId.get(docId);
+-    if (meta === undefined) {
+-      continue;
++    const item = montarEvidenciaPorId(docId);
++    if (item !== null) {
++      lista.push(item);
+     }
+-    lista.push({
+-      id: meta.id,
+-      titulo: meta.titulo,
+-      emissor: obterNomeAtor(meta.emissor),
+-      disponivelEm: meta.disponivelEm,
+-      sha256: meta.sha256,
+-      sintetico: meta.sintetico,
+-    });
+   }
+ 
+   return lista;
+@@ -158,6 +183,9 @@ function obterFala(posicao: PosicaoJornada): string {
+   if (posicao.tela === 'inicio') {
+     return textos.jornada.falas.inicio;
+   }
++  if (posicao.tela === 'conta') {
++    return textos.jornada.falas.conta;
++  }
+   if (posicao.tela === 'conclusao') {
+     return textos.jornada.falas.conclusao;
+   }
+@@ -189,6 +217,12 @@ function escreverUrlJornada(posicao: PosicaoJornada): string {
+     params.set('tela', 'inicio');
+     return `?${params.toString()}`;
+   }
++  if (posicao.tela === 'conta') {
++    const params = new URLSearchParams();
++    params.set('v', versaoCenario);
++    params.set('tela', 'conta');
++    return `?${params.toString()}`;
++  }
+   if (posicao.tela === 'conclusao') {
+     const params = new URLSearchParams();
+     params.set('v', versaoCenario);
+@@ -219,6 +253,9 @@ function lerUrlJornada(busca: string): LeituraUrlJornada {
+     if (telaParam === 'inicio') {
+       return { posicao: POSICAO_INICIO, aviso: null };
+     }
++    if (telaParam === 'conta') {
++      return { posicao: POSICAO_CONTA, aviso: null };
++    }
+     if (telaParam === 'conclusao') {
+       return { posicao: POSICAO_CONCLUSAO, aviso: null };
+     }
+@@ -302,12 +339,15 @@ export interface ResultadoJornada {
+   readonly evidenciasPasso: readonly EvidenciaPassoItem[];
+   readonly documentoVisor: EvidenciaPassoItem | null;
+   readonly chaveVisor: number;
++  readonly sensibilidadesAberto: boolean;
+   readonly avancar: () => void;
+   readonly voltar: () => void;
+   readonly reiniciar: () => void;
+   readonly irParaEtapa: (destino: EtapaJornada) => void;
+   readonly abrirDocumentoVisor: (documentoId: string) => void;
+   readonly fecharDocumentoVisor: () => void;
++  readonly abrirSensibilidades: () => void;
++  readonly fecharSensibilidades: () => void;
+ }
+ 
+ export function useJornada(): ResultadoJornada {
+@@ -325,12 +365,15 @@ export function useJornada(): ResultadoJornada {
+   const [visorAberto, setVisorAberto] = useState<EstadoVisorAberto | null>(
+     null,
+   );
++  const [sensibilidadesAbertoNaVisita, setSensibilidadesAbertoNaVisita] =
++    useState<number | null>(null);
+ 
+   const posicaoRef = useRef<PosicaoJornada>(posicao);
+   const maiorEtapaRef = useRef<EtapaJornada>(maiorEtapaVisitada);
+   const idVisitaRef = useRef<number>(idVisita);
+   const chaveVisorRef = useRef<number>(0);
+   const visorAbertoRef = useRef<boolean>(false);
++  const sensibilidadesAbertoRef = useRef<boolean>(false);
+ 
+   useEffect(() => {
+     posicaoRef.current = posicao;
+@@ -378,6 +421,7 @@ export function useJornada(): ResultadoJornada {
+       maiorEtapaRef.current = proximaMaior;
+       idVisitaRef.current = proximaVisita;
+       visorAbertoRef.current = false;
++      sensibilidadesAbertoRef.current = false;
+ 
+       setPosicao(proxima);
+       setMaiorEtapaVisitada(proximaMaior);
+@@ -385,6 +429,7 @@ export function useJornada(): ResultadoJornada {
+       setAnuncioPasso(montarAnuncioPasso(proxima));
+       setIdVisita(proximaVisita);
+       setVisorAberto(null);
++      setSensibilidadesAbertoNaVisita(null);
+ 
+       const buscaCanonica = escreverUrlJornada(proxima);
+       window.history.pushState(null, '', buscaCanonica);
+@@ -394,18 +439,26 @@ export function useJornada(): ResultadoJornada {
+ 
+   const abrirDocumentoVisor = useCallback((documentoId: string) => {
+     const atual = posicaoRef.current;
+-    if (atual.tela !== 'evento') {
+-      return;
+-    }
+-    const evento = obterEvento(atual.replay.evento);
+-    if (!evento.documentos.includes(documentoId)) {
+-      return;
+-    }
+-    const projecaoAtual = projecaoDoCursor(atual.replay);
+-    if (!projecaoAtual.available_documents.includes(documentoId)) {
+-      return;
+-    }
+-    if (!documentosPorId.has(documentoId)) {
++    if (atual.tela === 'conta') {
++      if (
++        documentoId !== ID_DOCUMENTO_CONTA ||
++        !documentosPorId.has(documentoId)
++      ) {
++        return;
++      }
++    } else if (atual.tela === 'evento') {
++      const evento = obterEvento(atual.replay.evento);
++      if (!evento.documentos.includes(documentoId)) {
++        return;
++      }
++      const projecaoAtual = projecaoDoCursor(atual.replay);
++      if (!projecaoAtual.available_documents.includes(documentoId)) {
++        return;
++      }
++      if (!documentosPorId.has(documentoId)) {
++        return;
++      }
++    } else {
+       return;
+     }
+ 
+@@ -423,6 +476,19 @@ export function useJornada(): ResultadoJornada {
+     setVisorAberto(null);
+   }, []);
+ 
++  const abrirSensibilidades = useCallback(() => {
++    if (posicaoRef.current.tela !== 'conta') {
++      return;
++    }
++    sensibilidadesAbertoRef.current = true;
++    setSensibilidadesAbertoNaVisita(idVisitaRef.current);
++  }, []);
++
++  const fecharSensibilidades = useCallback(() => {
++    sensibilidadesAbertoRef.current = false;
++    setSensibilidadesAbertoNaVisita(null);
++  }, []);
++
+   const avancar = useCallback(() => {
+     const atual = posicaoRef.current;
+     if (atual.tela === 'conclusao') {
+@@ -432,10 +498,14 @@ export function useJornada(): ResultadoJornada {
+       navegarPara({ tela: 'evento', replay: estadoInicial });
+       return;
+     }
+-    if (atual.replay.evento === ultimoEvento) {
++    if (atual.tela === 'conta') {
+       navegarPara(POSICAO_CONCLUSAO);
+       return;
+     }
++    if (atual.replay.evento === ultimoEvento) {
++      navegarPara(POSICAO_CONTA);
++      return;
++    }
+     const proximoReplay = reduzirNavegacao(atual.replay, { tipo: 'avancar' });
+     navegarPara({ tela: 'evento', replay: proximoReplay });
+   }, [navegarPara]);
+@@ -446,6 +516,10 @@ export function useJornada(): ResultadoJornada {
+       return;
+     }
+     if (atual.tela === 'conclusao') {
++      navegarPara(POSICAO_CONTA);
++      return;
++    }
++    if (atual.tela === 'conta') {
+       const replayUltimo = reduzirNavegacao(estadoInicial, {
+         tipo: 'irPara',
+         evento: ultimoEvento,
+@@ -487,6 +561,10 @@ export function useJornada(): ResultadoJornada {
+         return;
+       }
+       if (destino === 7) {
++        navegarPara(POSICAO_CONTA);
++        return;
++      }
++      if (destino === 8) {
+         navegarPara(POSICAO_CONCLUSAO);
+         return;
+       }
+@@ -522,8 +600,10 @@ export function useJornada(): ResultadoJornada {
+         const proximaVisita = idVisitaRef.current + 1;
+         idVisitaRef.current = proximaVisita;
+         visorAbertoRef.current = false;
++        sensibilidadesAbertoRef.current = false;
+         setIdVisita(proximaVisita);
+         setVisorAberto(null);
++        setSensibilidadesAbertoNaVisita(null);
+       }
+ 
+       if (leitura.aviso !== null) {
+@@ -553,7 +633,11 @@ export function useJornada(): ResultadoJornada {
+   // Atalhos de teclado no documento com as exclusões do contrato.
+   useEffect(() => {
+     const aoKeyDown = (evento: KeyboardEvent): void => {
+-      if (visorAbertoRef.current || alvoExcluidoDeAtalho(evento.target)) {
++      if (
++        visorAbertoRef.current ||
++        sensibilidadesAbertoRef.current ||
++        alvoExcluidoDeAtalho(evento.target)
++      ) {
+         return;
+       }
+       const acao = acaoDaTecla(evento);
+@@ -597,7 +681,9 @@ export function useJornada(): ResultadoJornada {
+   const eventoAtual =
+     posicao.tela === 'evento' ? obterEvento(posicao.replay.evento) : null;
+   const projecao =
+-    posicao.tela === 'inicio' ? null : projecaoDoCursor(posicao.replay);
++    posicao.tela === 'evento' || posicao.tela === 'conclusao'
++      ? projecaoDoCursor(posicao.replay)
++      : null;
+   const indiceEvento =
+     eventoAtual !== null ? (indicesPorEvento.get(eventoAtual.id) ?? 0) : 0;
+   const totalEventos = ordemEventos.length;
+@@ -606,22 +692,34 @@ export function useJornada(): ResultadoJornada {
+       ? (posicao.replay.evento as EventoId)
+       : posicao.tela;
+ 
+-  const evidenciasPasso = montarEvidenciasPasso(eventoAtual, projecao);
++  const evidenciasPasso = montarEvidenciasPasso(
++    posicao.tela,
++    eventoAtual,
++    projecao,
++  );
+   const documentoVisor =
+-    posicao.tela === 'evento' &&
+     visorAberto !== null &&
+     visorAberto.visita === idVisita &&
+-    projecao !== null &&
+-    projecao.available_documents.includes(visorAberto.documentoId)
++    ((posicao.tela === 'evento' &&
++      projecao !== null &&
++      projecao.available_documents.includes(visorAberto.documentoId)) ||
++      (posicao.tela === 'conta' &&
++        visorAberto.documentoId === ID_DOCUMENTO_CONTA))
+       ? (evidenciasPasso.find((doc) => doc.id === visorAberto.documentoId) ??
+         null)
+       : null;
+   const chaveVisor = visorAberto?.chave ?? 0;
++  const sensibilidadesAberto =
++    posicao.tela === 'conta' && sensibilidadesAbertoNaVisita === idVisita;
+ 
+   useEffect(() => {
+     visorAbertoRef.current = documentoVisor !== null;
+   }, [documentoVisor]);
+ 
++  useEffect(() => {
++    sensibilidadesAbertoRef.current = sensibilidadesAberto;
++  }, [sensibilidadesAberto]);
++
+   return {
+     tela: posicao.tela,
+     etapa,
+@@ -645,11 +743,14 @@ export function useJornada(): ResultadoJornada {
+     evidenciasPasso,
+     documentoVisor,
+     chaveVisor,
++    sensibilidadesAberto,
+     avancar,
+     voltar,
+     reiniciar,
+     irParaEtapa,
+     abrirDocumentoVisor,
+     fecharDocumentoVisor,
++    abrirSensibilidades,
++    fecharSensibilidades,
+   };
+ }
+diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
+index ea3726b..510dcf1 100644
+--- a/src/textos/pt-BR.ts
++++ b/src/textos/pt-BR.ts
+@@ -10,8 +10,8 @@ import type {
+ } from '../dominio/tipos';
+ import type { AvisoUrl } from '../replay/navegacao';
+ 
+-export type EtapaJornada = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+-export type PassoFala = 'inicio' | EventoId | 'conclusao';
++export type EtapaJornada = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
++export type PassoFala = 'inicio' | EventoId | 'conta' | 'conclusao';
+ export type AvisoUrlJornada = Exclude<AvisoUrl, 'foco_desconhecido'>;
+ 
+ export interface DefinicaoEtapaTexto {
+@@ -63,6 +63,10 @@ export const textos = {
+         titulo: 'Mudança de proprietário',
+       },
+       7: {
++        nome: 'A conta',
++        titulo: 'A conta para o proprietário',
++      },
++      8: {
+         nome: 'Conclusão',
+         titulo: 'O que a Pactum entrega',
+       },
+@@ -94,6 +98,8 @@ export const textos = {
+       E13: 'O banco honrou US$ 150 mil e a garantia baixou para US$ 350 mil, com recomposição devida até 21 de dezembro. O valor está em conciliação: até a Fundação confirmar o crédito, eu não conto como recebido.',
+       E13B: 'A Fundação confirmou o crédito da mesma operação. O fundo chega a US$ 500 mil, sem contar o dinheiro duas vezes.',
+       E14: 'O proprietário anunciou a venda do campus. A venda não transfere as obrigações sozinha: as condições de transição não foram atestadas, a recomposição da garantia segue no prazo e a dívida continua com a Campus Horizonte LLC.',
++      conta:
++        'Falta a pergunta de quem paga. Neste cenário hipotético, acompanhar o acordo sem a Pactum custa US$ 250 mil por ano. Com a Pactum, são US$ 120 mil de assinatura e US$ 50 mil de custos que o proprietário mantém, mais US$ 60 mil de implantação no primeiro ano. Em três anos, US$ 570 mil contra US$ 750 mil: US$ 60 mil por ano de economia equivalente, sem desconto financeiro. Se a alternativa custar US$ 190 mil, empata; a Pactum não faz sentido para todo acordo.',
+       conclusao:
+         'Ao fim, não há um selo de "tudo certo". Há um achado de água em acompanhamento, um aporte recebido sem contar duas vezes e uma venda com pendências identificadas. É isso que a Pactum entrega: clareza para acompanhar e evidência para agir. O proprietário contrata esse serviço se ele custar menos ou entregar a qualidade necessária frente à alternativa; economia real e aceitação pelas partes ainda precisam ser validadas.',
+     } satisfies Record<PassoFala, string>,
+@@ -110,6 +116,7 @@ export const textos = {
+     comecarCaso: 'Começar caso',
+     lerAcordo: 'Ler o acordo',
+     avancar: 'Avançar história',
++    irParaConclusao: 'Ir para a conclusão',
+     voltar: 'Voltar',
+     reiniciar: 'Reiniciar caso',
+   },
+@@ -260,6 +267,68 @@ export const textos = {
+     tabelaLegenda: 'Tabela do documento',
+   },
+ 
++  conta: {
++    regiao: 'Conta do cenário',
++    hipotese: {
++      selo: 'Hipótese do caso',
++      texto:
++        'Custos ilustrativos de escopo equivalente, em USD constantes de 2026. Sem cotação, estudo de tempos nem ganho medido.',
++    },
++    destaqueComplemento:
++      'por ano de economia equivalente neste cenário de três anos',
++    destaqueSubtitulo: (percentual: string): string =>
++      `${percentual} do custo alternativo · sem desconto financeiro`,
++    tabelaTresAnos: {
++      legenda: 'Comparação em três anos',
++      colunaAno: (ano: number): string => `Ano ${ano}`,
++      colunaTresAnos: 'Três anos',
++      linhaAlternativa: 'Alternativa equivalente',
++      linhaComPactum: 'Com Pactum, inclusive implantação',
++      linhaDiferenca: 'Diferença a favor da Pactum',
++    },
++    premissas: {
++      titulo: 'Premissas do cenário',
++      implantacao: (valor: string): string => `Implantação: ${valor}, uma vez`,
++      assinatura: (valor: string): string => `Assinatura: ${valor} por ano`,
++      retidos: (valor: string): string =>
++        `Custos que o proprietário mantém: ${valor} por ano, nos dois caminhos`,
++      alternativa: (valor: string): string =>
++        `Alternativa sem a Pactum: ${valor} por ano`,
++    },
++    recorrente: (valor: string): string =>
++      `Depois da implantação, a economia recorrente é de ${valor} por ano. É outra medida: não se soma ao equivalente.`,
++    verSensibilidades: 'Ver sensibilidades',
++    sensibilidades: {
++      titulo: 'Sensibilidades do cenário',
++      descricao:
++        'Valores anuais equivalentes, em USD constantes de 2026. Cada linha muda só o que está indicado em relação à base; a última combina mudanças.',
++      fechar: 'Fechar sensibilidades',
++      regiaoTabela: 'Tabela de sensibilidades',
++      legendaTabela: 'Dez cenários',
++      colunaCenario: 'Cenário',
++      colunaComPactum: 'Com Pactum',
++      colunaAlternativa: 'Alternativa',
++      colunaDiferenca: 'Diferença a favor da Pactum',
++      rotulosPorId: {
++        base: 'Base: implantação US$ 60 mil, assinatura US$ 120 mil, retidos US$ 50 mil, 3 anos',
++        alternativa190: 'Alternativa de US$ 190 mil',
++        alternativa130: 'Alternativa de US$ 130 mil',
++        retidos80: 'Retidos de US$ 80 mil',
++        implantacao120: 'Implantação de US$ 120 mil',
++        dois_anos: 'Horizonte de 2 anos',
++        desconto10: 'Desconto de 10% a.a.',
++        extra30: 'Extraordinários de US$ 30 mil por ano',
++        preco150_retidos70: 'Assinatura de US$ 150 mil e retidos de US$ 70 mil',
++        conjunto_desfavoravel:
++          'Conjunto: retidos US$ 80 mil, implantação US$ 120 mil, alternativa US$ 220 mil',
++      } as Readonly<Record<string, string>>,
++      notaDesconto:
++        'No desconto, a implantação entra no início e os custos no fim de cada ano, com taxa real ilustrativa de 10% a.a.; não é taxa validada de financiamento.',
++      notaEmpate:
++        'Com alternativa de US$ 190 mil há empate; abaixo disso, a Pactum custa mais. A Pactum não faz sentido para todo acordo.',
++    },
++  },
++
+   campusCena: {
+     titulo: 'Mapa esquemático do campus',
+     legenda: 'Representação esquemática',
+diff --git b/src/ui/ContaProprietario.tsx b/src/ui/ContaProprietario.tsx
+new file mode 100644
+index 0000000..002f3ce
+--- /dev/null
++++ b/src/ui/ContaProprietario.tsx
+@@ -0,0 +1,238 @@
++import { useEffect, useRef } from 'react';
++import { Info, SlidersHorizontal } from 'lucide-react';
++import type { ResultadoEconomia } from '../dominio/economia';
++import { cenariosEconomia } from '../gerado/economia';
++import { textos } from '../textos/pt-BR';
++import EvidenciasPasso from './EvidenciasPasso';
++import type { EvidenciaPassoItem } from './EvidenciasPasso';
++import {
++  formatarDiferencaDinheiro,
++  formatarDinheiro,
++  formatarPercentualFracao,
++} from './formatos';
++
++const cenarioBaseGerado = cenariosEconomia.find(
++  (cenario) => cenario.id === 'base',
++);
++
++export interface ContaProprietarioProps {
++  readonly resultado: ResultadoEconomia;
++  readonly evidencias: readonly EvidenciaPassoItem[];
++  readonly documentoAbertoId: string | null;
++  readonly sensibilidadesAberto: boolean;
++  readonly onAbrirSensibilidades: (acionador: HTMLButtonElement) => void;
++  readonly onAbrirDocumento: (
++    documentoId: string,
++    acionador: HTMLButtonElement,
++  ) => void;
++}
++
++export default function ContaProprietario({
++  resultado,
++  evidencias,
++  documentoAbertoId,
++  sensibilidadesAberto,
++  onAbrirSensibilidades,
++  onAbrirDocumento,
++}: ContaProprietarioProps) {
++  const regiaoRef = useRef<HTMLDivElement | null>(null);
++
++  useEffect(() => {
++    if (regiaoRef.current !== null) {
++      regiaoRef.current.scrollTop = 0;
++    }
++  }, []);
++
++  if (cenarioBaseGerado === undefined) {
++    throw new Error('Cenário base ausente em cenariosEconomia');
++  }
++
++  const { parametros } = cenarioBaseGerado;
++
++  return (
++    <div
++      ref={regiaoRef}
++      className="conta-regiao"
++      role="region"
++      aria-label={textos.conta.regiao}
++      tabIndex={0}
++    >
++      <div className="conta-conteudo">
++        <section
++          className="conta-hipotese"
++          aria-labelledby="titulo-hipotese-caso"
++        >
++          <h2
++            id="titulo-hipotese-caso"
++            className="selo-estado selo-warning conta-selo-hipotese"
++          >
++            <Info
++              aria-hidden="true"
++              focusable="false"
++              size={15}
++              strokeWidth={1.75}
++              className="selo-icone"
++            />
++            <span>{textos.conta.hipotese.selo}</span>
++          </h2>
++          <p className="conta-hipotese-texto">{textos.conta.hipotese.texto}</p>
++        </section>
++
++        <div className="conta-destaque">
++          <p className="conta-destaque-principal">
++            <strong className="conta-destaque-valor valor-numerico">
++              {formatarDinheiro(resultado.diferencaEquivalenteAnualCentavos)}
++            </strong>{' '}
++            {textos.conta.destaqueComplemento}
++          </p>
++          <p className="conta-destaque-subtitulo valor-numerico">
++            {textos.conta.destaqueSubtitulo(
++              formatarPercentualFracao(resultado.percentualEquivalente),
++            )}
++          </p>
++        </div>
++
++        <div className="conta-bloco">
++          <div className="conta-tabela-envoltoria">
++            <table className="tabela-economia tabela-tres-anos">
++              <caption>{textos.conta.tabelaTresAnos.legenda}</caption>
++              <thead>
++                <tr>
++                  <td />
++                  {resultado.anos.map((item) => (
++                    <th
++                      key={item.ano}
++                      scope="col"
++                      className="coluna-numerica"
++                    >
++                      {textos.conta.tabelaTresAnos.colunaAno(item.ano)}
++                    </th>
++                  ))}
++                  <th scope="col" className="coluna-numerica">
++                    {textos.conta.tabelaTresAnos.colunaTresAnos}
++                  </th>
++                </tr>
++              </thead>
++              <tbody>
++                <tr>
++                  <th scope="row">
++                    {textos.conta.tabelaTresAnos.linhaAlternativa}
++                  </th>
++                  {resultado.anos.map((item) => (
++                    <td
++                      key={item.ano}
++                      className="coluna-numerica valor-numerico"
++                    >
++                      {formatarDinheiro(item.alternativaCentavos)}
++                    </td>
++                  ))}
++                  <td className="coluna-numerica valor-numerico">
++                    {formatarDinheiro(resultado.totalAlternativaCentavos)}
++                  </td>
++                </tr>
++                <tr>
++                  <th scope="row">
++                    {textos.conta.tabelaTresAnos.linhaComPactum}
++                  </th>
++                  {resultado.anos.map((item) => (
++                    <td
++                      key={item.ano}
++                      className="coluna-numerica valor-numerico"
++                    >
++                      {formatarDinheiro(item.comPactumCentavos)}
++                    </td>
++                  ))}
++                  <td className="coluna-numerica valor-numerico">
++                    {formatarDinheiro(resultado.totalComPactumCentavos)}
++                  </td>
++                </tr>
++                <tr className="linha-diferenca">
++                  <th scope="row">
++                    {textos.conta.tabelaTresAnos.linhaDiferenca}
++                  </th>
++                  {resultado.anos.map((item) => (
++                    <td
++                      key={item.ano}
++                      className="coluna-numerica valor-numerico"
++                    >
++                      {formatarDiferencaDinheiro(item.diferencaCentavos)}
++                    </td>
++                  ))}
++                  <td className="coluna-numerica valor-numerico">
++                    {formatarDiferencaDinheiro(
++                      resultado.diferencaTotalCentavos,
++                    )}
++                  </td>
++                </tr>
++              </tbody>
++            </table>
++          </div>
++        </div>
++
++        <div className="conta-bloco">
++          <h2 id="titulo-premissas-cenario" className="conta-subtitulo">
++            {textos.conta.premissas.titulo}
++          </h2>
++          <ul
++            className="conta-premissas-lista"
++            aria-labelledby="titulo-premissas-cenario"
++          >
++            <li className="valor-numerico">
++              {textos.conta.premissas.implantacao(
++                formatarDinheiro(parametros.implantacaoCentavos),
++              )}
++            </li>
++            <li className="valor-numerico">
++              {textos.conta.premissas.assinatura(
++                formatarDinheiro(parametros.assinaturaAnualCentavos),
++              )}
++            </li>
++            <li className="valor-numerico">
++              {textos.conta.premissas.retidos(
++                formatarDinheiro(parametros.retidosAnualCentavos),
++              )}
++            </li>
++            <li className="valor-numerico">
++              {textos.conta.premissas.alternativa(
++                formatarDinheiro(parametros.alternativaAnualCentavos),
++              )}
++            </li>
++          </ul>
++        </div>
++
++        <p className="conta-recorrente valor-numerico">
++          {textos.conta.recorrente(
++            formatarDinheiro(resultado.economiaRecorrenteAnualCentavos),
++          )}
++        </p>
++
++        <div className="conta-acoes">
++          <button
++            type="button"
++            className="botao secundario"
++            aria-haspopup="dialog"
++            aria-expanded={sensibilidadesAberto}
++            onClick={(evento) => onAbrirSensibilidades(evento.currentTarget)}
++          >
++            <SlidersHorizontal
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++            <span>{textos.conta.verSensibilidades}</span>
++          </button>
++        </div>
++
++        {evidencias.length > 0 && (
++          <EvidenciasPasso
++            passoId="conta"
++            evidencias={evidencias}
++            documentoAbertoId={documentoAbertoId}
++            onAbrirDocumento={onAbrirDocumento}
++          />
++        )}
++      </div>
++    </div>
++  );
++}
+diff --git a/src/ui/ControlesHistoria.tsx b/src/ui/ControlesHistoria.tsx
+index 206cd76..d6a93bd 100644
+--- a/src/ui/ControlesHistoria.tsx
++++ b/src/ui/ControlesHistoria.tsx
+@@ -97,6 +97,48 @@ export default function ControlesHistoria({
+         </>
+       )}
+ 
++      {tela === 'conta' && (
++        <>
++          <button type="button" className="botao" onClick={onAvancar}>
++            <span>{textos.controles.irParaConclusao}</span>
++            <ArrowRight
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++          </button>
++
++          <button
++            type="button"
++            className="botao secundario"
++            onClick={onVoltar}
++          >
++            <ArrowLeft
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++            <span>{textos.controles.voltar}</span>
++          </button>
++
++          <button
++            type="button"
++            className="botao secundario"
++            onClick={onReiniciar}
++          >
++            <RotateCcw
++              aria-hidden="true"
++              focusable="false"
++              size={18}
++              strokeWidth={1.75}
++            />
++            <span>{textos.controles.reiniciar}</span>
++          </button>
++        </>
++      )}
++
+       {tela === 'conclusao' && (
+         <button type="button" className="botao" onClick={onReiniciar}>
+           <RotateCcw
+diff --git a/src/ui/EvidenciasPasso.tsx b/src/ui/EvidenciasPasso.tsx
+index d1c4dda..907dbda 100644
+--- a/src/ui/EvidenciasPasso.tsx
++++ b/src/ui/EvidenciasPasso.tsx
+@@ -13,7 +13,7 @@ export interface EvidenciaPassoItem {
+ }
+ 
+ export interface EvidenciasPassoProps {
+-  readonly eventoId: string;
++  readonly passoId: string;
+   readonly evidencias: readonly EvidenciaPassoItem[];
+   readonly documentoAbertoId: string | null;
+   readonly onAbrirDocumento: (
+@@ -23,7 +23,7 @@ export interface EvidenciasPassoProps {
+ }
+ 
+ export default function EvidenciasPasso({
+-  eventoId,
++  passoId,
+   evidencias,
+   documentoAbertoId,
+   onAbrirDocumento,
+@@ -34,7 +34,7 @@ export default function EvidenciasPasso({
+     if (secaoRef.current !== null) {
+       secaoRef.current.scrollTop = 0;
+     }
+-  }, [eventoId]);
++  }, [passoId]);
+ 
+   if (evidencias.length === 0) {
+     return null;
+diff --git a/src/ui/ProgressoJornada.tsx b/src/ui/ProgressoJornada.tsx
+index 664bbd4..32b451c 100644
+--- a/src/ui/ProgressoJornada.tsx
++++ b/src/ui/ProgressoJornada.tsx
+@@ -1,7 +1,7 @@
+ import { textos } from '../textos/pt-BR';
+ import type { EtapaJornada } from '../textos/pt-BR';
+ 
+-const ETAPAS: readonly EtapaJornada[] = [1, 2, 3, 4, 5, 6, 7];
++const ETAPAS: readonly EtapaJornada[] = [1, 2, 3, 4, 5, 6, 7, 8];
+ 
+ export interface ProgressoJornadaProps {
+   readonly etapaAtual: EtapaJornada;
+diff --git b/src/ui/SensibilidadesDialogo.tsx b/src/ui/SensibilidadesDialogo.tsx
+new file mode 100644
+index 0000000..1d26f83
+--- /dev/null
++++ b/src/ui/SensibilidadesDialogo.tsx
+@@ -0,0 +1,122 @@
++import { Dialog } from '@base-ui/react/dialog';
++import type { ResultadoEconomia } from '../dominio/economia';
++import { textos } from '../textos/pt-BR';
++import { formatarDiferencaDinheiro, formatarDinheiro } from './formatos';
++
++export interface SensibilidadeItem {
++  readonly id: string;
++  readonly resultado: ResultadoEconomia;
++}
++
++export interface SensibilidadesDialogoProps {
++  readonly aberto: boolean;
++  readonly sensibilidades: readonly SensibilidadeItem[];
++  readonly onFechar: () => void;
++}
++
++export default function SensibilidadesDialogo({
++  aberto,
++  sensibilidades,
++  onFechar,
++}: SensibilidadesDialogoProps) {
++  return (
++    <Dialog.Root
++      open={aberto}
++      onOpenChange={(proximoAberto) => {
++        if (!proximoAberto) {
++          onFechar();
++        }
++      }}
++    >
++      <Dialog.Portal>
++        <Dialog.Backdrop className="fundo-detalhe" />
++        <Dialog.Popup className="detalhe sensibilidades-dialogo">
++          {aberto && (
++            <>
++              <header className="titulo-detalhe sensibilidades-cabecalho">
++                <Dialog.Title>
++                  {textos.conta.sensibilidades.titulo}
++                </Dialog.Title>
++                <Dialog.Close className="botao secundario">
++                  {textos.conta.sensibilidades.fechar}
++                </Dialog.Close>
++              </header>
++
++              <Dialog.Description className="sensibilidades-descricao">
++                {textos.conta.sensibilidades.descricao}
++              </Dialog.Description>
++
++              <div
++                className="sensibilidades-tabela-regiao"
++                role="region"
++                aria-label={textos.conta.sensibilidades.regiaoTabela}
++                tabIndex={0}
++              >
++                <table className="tabela-economia tabela-sensibilidades">
++                  <caption>{textos.conta.sensibilidades.legendaTabela}</caption>
++                  <thead>
++                    <tr>
++                      <th scope="col">
++                        {textos.conta.sensibilidades.colunaCenario}
++                      </th>
++                      <th scope="col" className="coluna-numerica">
++                        {textos.conta.sensibilidades.colunaComPactum}
++                      </th>
++                      <th scope="col" className="coluna-numerica">
++                        {textos.conta.sensibilidades.colunaAlternativa}
++                      </th>
++                      <th scope="col" className="coluna-numerica">
++                        {textos.conta.sensibilidades.colunaDiferenca}
++                      </th>
++                    </tr>
++                  </thead>
++                  <tbody>
++                    {sensibilidades.map(({ id, resultado }) => {
++                      const primeiroAno = resultado.anos[0];
++                      if (primeiroAno === undefined) {
++                        throw new Error(
++                          `Cenário de sensibilidade sem anos calculados: ${id}`,
++                        );
++                      }
++                      const rotulo =
++                        textos.conta.sensibilidades.rotulosPorId[id] ?? id;
++
++                      return (
++                        <tr
++                          key={id}
++                          className={
++                            id === 'base' ? 'linha-cenario-base' : undefined
++                          }
++                        >
++                          <th scope="row">{rotulo}</th>
++                          <td className="coluna-numerica valor-numerico">
++                            {formatarDinheiro(
++                              resultado.equivalenteAnualComPactumCentavos,
++                            )}
++                          </td>
++                          <td className="coluna-numerica valor-numerico">
++                            {formatarDinheiro(primeiroAno.alternativaCentavos)}
++                          </td>
++                          <td className="coluna-numerica valor-numerico">
++                            {formatarDiferencaDinheiro(
++                              resultado.diferencaEquivalenteAnualCentavos,
++                            )}
++                          </td>
++                        </tr>
++                      );
++                    })}
++                  </tbody>
++                </table>
++              </div>
++
++              <div className="sensibilidades-notas">
++                <p>{textos.conta.sensibilidades.notaDesconto}</p>
++                <p>{textos.conta.sensibilidades.notaEmpate}</p>
++              </div>
++            </>
++          )}
++        </Dialog.Popup>
++      </Dialog.Portal>
++    </Dialog.Root>
++  );
++}
+diff --git a/src/ui/formatos.ts b/src/ui/formatos.ts
+index ce71cc4..acdac7e 100644
+--- a/src/ui/formatos.ts
++++ b/src/ui/formatos.ts
+@@ -19,6 +19,19 @@ const formatadorDinheiro = new Intl.NumberFormat('pt-BR', {
+   maximumFractionDigits: 1,
+ });
+ 
++const formatadorDiferencaDinheiro = new Intl.NumberFormat('pt-BR', {
++  style: 'currency',
++  currency: 'USD',
++  notation: 'compact',
++  maximumFractionDigits: 1,
++  signDisplay: 'exceptZero',
++});
++
++const formatadorPercentualFracao = new Intl.NumberFormat('pt-BR', {
++  style: 'percent',
++  maximumFractionDigits: 1,
++});
++
+ /**
+  * Formata um instante ISO 8601 no fuso America/New_York:
+  * `DD/MM/AAAA, HHh` quando minutos são 00; caso contrário `DD/MM/AAAA, HHhMM`.
+@@ -65,7 +78,14 @@ export function formatarVolume(m3: number): string {
+ 
+ /** Formata valor monetário em centavos inteiros como USD compacto pt-BR. */
+ export function formatarDinheiro(centavos: number): string {
+-  return formatadorDinheiro.format(centavos / 100);
++  const valor = centavos === 0 ? 0 : centavos / 100;
++  return formatadorDinheiro.format(valor);
++}
++
++/** Formata diferença monetária em centavos inteiros como USD compacto pt-BR com sinal exceto zero. */
++export function formatarDiferencaDinheiro(centavos: number): string {
++  const valor = centavos === 0 ? 0 : centavos / 100;
++  return formatadorDiferencaDinheiro.format(valor);
+ }
+ 
+ /** Calcula o percentual inteiro recebido para exibição (formatação, sem regra de negócio). */
+@@ -83,3 +103,9 @@ export function calcularPercentualRecebido(
+ export function formatarPercentual(percentual: number): string {
+   return `${percentual}%`;
+ }
++
++/** Formata proporção (ex.: 0,24) como percentual pt-BR (ex.: "24%"). */
++export function formatarPercentualFracao(fracao: number): string {
++  const valor = fracao === 0 ? 0 : fracao;
++  return formatadorPercentualFracao.format(valor);
++}
+diff --git a/src/ui/posesAnalista.ts b/src/ui/posesAnalista.ts
+index 00acb0f..e87d480 100644
+--- a/src/ui/posesAnalista.ts
++++ b/src/ui/posesAnalista.ts
+@@ -97,6 +97,7 @@ export const POSE_POR_PASSO: Readonly<Record<PassoAnalista, PoseAnalista>> =
+     E13: 'atencao',
+     E13B: 'confirmacao',
+     E14: 'atencao',
++    conta: 'analisando',
+     conclusao: 'apresentando',
+   });
+ 

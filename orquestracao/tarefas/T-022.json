@@ -1,0 +1,101 @@
+{
+  "id": "T-022",
+  "papel": "interface",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "src/ui/ContaProprietario.tsx",
+    "src/ui/SensibilidadesDialogo.tsx",
+    "src/telas/Jornada.tsx",
+    "src/telas/useJornada.ts",
+    "src/ui/ProgressoJornada.tsx",
+    "src/ui/ControlesHistoria.tsx",
+    "src/ui/Cabecalho.tsx",
+    "src/ui/GuiaAnalista.tsx",
+    "src/ui/posesAnalista.ts",
+    "src/ui/EvidenciasPasso.tsx",
+    "src/ui/formatos.ts",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "orquestracao/tarefas/T-021.md",
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/cena/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "src/replay/navegacao.ts",
+    "src/dominio/economia.ts",
+    "src/dominio/projecao.ts",
+    "src/gerado/economia.ts",
+    "src/gerado/pacote.ts",
+    "src/gerado/documentos/index.ts",
+    "docs/stack-v2.md",
+    "design/branding/"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "src/ui/ContaProprietario.tsx",
+    "src/ui/SensibilidadesDialogo.tsx",
+    "src/telas/Jornada.tsx",
+    "src/telas/useJornada.ts",
+    "src/ui/ProgressoJornada.tsx",
+    "src/ui/ControlesHistoria.tsx",
+    "src/ui/Cabecalho.tsx",
+    "src/ui/GuiaAnalista.tsx",
+    "src/ui/posesAnalista.ts",
+    "src/ui/EvidenciasPasso.tsx",
+    "src/ui/formatos.ts",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Implemente a Parte B de orquestracao/tarefas/API-ECONOMIA.md (leia-a inteira, com a API-JORNADA, complemento v2.3, e a API-EVIDENCIAS, que continuam valendo): a etapa 7 \"A conta para o proprietário\" na jornada guiada, entre a Continuidade e a Conclusão, que passa a ser a etapa 8. Ajuste useJornada e Jornada (etapas, ?v=2.0&tela=conta, pushState/popstate, teclado com as mesmas exclusões, região viva), ProgressoJornada (oito itens, \"A conta\"), ControlesHistoria (\"Ir para a conclusão\", \"Voltar\", \"Reiniciar caso\"), Cabecalho (sem \"Posição\" na etapa 7), GuiaAnalista e posesAnalista (fala do contrato e pose analisando), EvidenciasPasso (só o D18 na etapa 7, mesmo visor) e textos. Crie ContaProprietario (selo, destaque, tabela dos três anos, premissas, economia recorrente, botão \"Ver sensibilidades\" e a lista de evidências) e SensibilidadesDialogo (Base UI Dialog, como o visor: título, texto, tabela \"Dez cenários\" com os rótulos do contrato por id, notas, \"Fechar sensibilidades\", Escape, retorno de foco, foco contido, teclas da jornada bloqueadas, fecha em qualquer troca de passo, região rolável rotulada \"Tabela de sensibilidades\" se não couber). Os números vêm só de economiaDoCaso() de src/dominio/economia.ts e, nas premissas, dos parametros do cenário base de cenariosEconomia de src/gerado/economia.ts; a interface não soma, divide nem arredonda, só formata com o formato do contrato (acrescente em formatos.ts o formatador de diferença com signDisplay exceptZero e o de percentual). Não mostre a conta da própria Pactum. Sem rolagem do documento em 1280 × 720, 1440 × 900 e 1920 × 1080: se a coluna da direita não couber, rolagem contida na região rotulada \"Conta do cenário\". Tabelas com caption e th scope; números alinhados à direita com algarismos tabulares; tokens e componentes do kit; foco visível, alvos de 44 px, nada de animação contínua, prefers-reduced-motion respeitado; nada da etapa 7 renderizado antes dela. Não altere testes nem arquivos fora da escrita, sem dependências novas, TypeScript estrito, sem any. Você não roda testes: o orquestrador roda o portão, com os e2e do T-021 como oráculo.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 no candidato com os e2e do T-021 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "etapa 7 cumpre a Parte B: navegação, URL, teclado, progresso, fala, pose, selo, destaque, tabela, premissas, recorrente, sensibilidades e D18"
+    },
+    {
+      "id": "C3",
+      "esperado": "números só de economiaDoCaso() e cenariosEconomia, sem conta na interface; sem a conta da própria Pactum; sem vazamento antes da etapa 7"
+    },
+    {
+      "id": "C4",
+      "esperado": "jornada sem regressão e sem rolagem do documento; identidade e acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o contrato.' (Parte B da API-ECONOMIA, etapa A conta para o proprietário; decisão ECONOMIA-02: 'Vamos seguir com a opção (a) uma etapa nova')."
+  },
+  "cadeia": {
+    "ordem": "T-021 (e2e em vermelho) → T-022, na branch tarefa/T-022 que parte de tarefa/T-021",
+    "implementacao": "interface via executar.mjs",
+    "revisao": "revisor-claude, contrato T-022-R",
+    "julgamento": "juiz-gemini, contrato T-022-J, em conjunto com o T-021",
+    "aprovacaoR3": "Lucas, em conjunto com o T-021",
+    "integracao": "Lucas"
+  },
+  "apiVersao": "API-ECONOMIA v1.1 (Parte B)"
+}

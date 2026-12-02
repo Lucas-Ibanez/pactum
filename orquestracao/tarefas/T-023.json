@@ -1,0 +1,62 @@
+{
+  "id": "T-023",
+  "papel": "usabilidade",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [
+    "e2e/evidencias.spec.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "design/branding/ACCESSIBILITY.md"
+  ],
+  "comandos": [],
+  "artefatos": [
+    "e2e/evidencias.spec.ts"
+  ],
+  "anexos": [
+    "orquestracao/execucoes/T-023/diagnostico.md"
+  ],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "instrucoes": "Corrija a intermitência descrita no anexo diagnostico.md, só em e2e/evidencias.spec.ts, no teste \"fechamento por botão e Escape com contenção e retorno de foco…\" (linha 876), passo 2. (1) Depois de apertar Enter e de o visor de D05 aparecer, espere o foco inicial entrar no diálogo com expect.poll, do mesmo jeito que o passo 1 já faz (linhas 896-900), antes de apertar Tab. (2) Troque cada conferência síncrona de contenção depois de Tab (linhas 925-931) por expect.poll sobre dialogoD05.evaluate((el) => el.contains(document.activeElement)), com a mesma mensagem e toBe(true). Não afrouxe o teste: mantenha as cinco teclas Tab, a conferência depois de cada uma (não só no fim), o Escape, o retorno de foco ao botão de D05 e todo o resto do teste e do arquivo exatamente como estão; não aumente timeouts globais, não acrescente retries, test.slow, esperas fixas (waitForTimeout) nem pule o teste em algum viewport. Procure no mesmo arquivo outras leituras síncronas de document.activeElement logo depois de uma tecla que tenham o mesmo problema e aplique a mesma correção só se houver; registre na resposta quais trechos mudou e por quê. Não altere nenhum outro arquivo. Você não roda testes: o orquestrador roda o portão e a repetição do teste.",
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0"
+    },
+    {
+      "id": "C2",
+      "esperado": "o teste da linha 876 passa em 20 repetições seguidas no chromium-1920 (orquestrador roda playwright test com --repeat-each=20)"
+    },
+    {
+      "id": "C3",
+      "esperado": "sem afrouxamento: cinco Tabs com conferência de contenção depois de cada um, foco inicial conferido, Escape e retorno de foco mantidos; sem retries, esperas fixas, timeouts maiores nem testes pulados"
+    },
+    {
+      "id": "C4",
+      "esperado": "diff restrito às leituras de foco do teste; o resto do arquivo intacto"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/evidencias.spec.ts alterado"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-01",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Correção do teste de foco (E2E-FOCO): eu autorizo uma tarefa só de testes, mexendo apenas em e2e/evidencias.spec.ts.'"
+  },
+  "cadeia": {
+    "implementacao": "usabilidade via executar.mjs, na branch tarefa/T-023 a partir da main 786bd71",
+    "revisao": "revisor-claude, contrato T-023-R",
+    "julgamento": "juiz-gemini, contrato T-023-J",
+    "aprovacaoR3": "Lucas, sobre o diff exato",
+    "integracao": "Lucas"
+  },
+  "decisao": "E2E-FOCO"
+}
