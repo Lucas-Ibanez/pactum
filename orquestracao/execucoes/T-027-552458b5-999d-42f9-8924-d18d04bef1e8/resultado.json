@@ -1,0 +1,166 @@
+{
+  "runId": "T-027-552458b5-999d-42f9-8924-d18d04bef1e8",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-027",
+  "papel": "plataforma",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 49342,
+    "output_tokens": 16068,
+    "thinking_tokens": 9857,
+    "cache_read_tokens": 200825,
+    "total_tokens": 65410
+  },
+  "turnos": 4,
+  "duracaoMs": 181759,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 10,
+  "ferramentasNegadas": [],
+  "invocacoes": 10,
+  "diff": [
+    {
+      "path": "ferramentas/varredura.ts",
+      "tipo": "alterado",
+      "antes": "a41638231cc5ebfa36c032c4bebebaba277a640405c1cf3fdc0091bd0b531435",
+      "depois": "7d9a1db9938f7b0de45544bea7065097103cd7f8f0c263da9e0044f1896aa5a0"
+    }
+  ],
+  "escritaAntes": {
+    "ferramentas/varredura.ts": {
+      "tipo": "arquivo",
+      "bytes": 2565,
+      "sha256": "a41638231cc5ebfa36c032c4bebebaba277a640405c1cf3fdc0091bd0b531435"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-027-552458b5-999d-42f9-8924-d18d04bef1e8/candidato.patch",
+    "sha256": "572577025245728f8d9d83841749639223e3c3611db759624ed0c42e843f103d"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Extraída a regra de fontes de ferramentas/varredura.ts para a função pura exportada fonteForaDaCamada(texto: string): boolean usando /font-family\\s*:(?!\\s*var\\(--p-font-)/ e /@font-face/ (regra A6 de orquestracao/tarefas/ACABAMENTO-01.md e VARREDURA-FONTE), atualizada a chamada no laço preservando a mensagem de erro e encapsulada a execução da varredura na função varrer() acionada apenas quando entrada(import.meta.url) (de ./lib/arquivos.mjs) é verdadeiro. Orientado pela skill .agents/skills/seguranca-e-deploy/SKILL.md (sem dependências novas, sem remoção de guardas e sem leitura de valores de credenciais).",
+    "arquivos": [
+      "ferramentas/varredura.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "ferramentas/varredura.ts:2,9-33 — execução CLI preservada via if (entrada(import.meta.url)) varrer(), com saída e process.exitCode=1 inalterados; em src/estilos/app.css:5,329,715 os usos de font-family:var(--p-font-...) continuam aceitos. Validação de execução de `npm run portao` pendente do orquestrador (sem terminal no workspace)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "ferramentas/varredura.ts:5-7 — `export function fonteForaDaCamada(texto: string): boolean { return /font-family\\s*:(?!\\s*var\\(--p-font-)/.test(texto) || /@font-face/.test(texto); }`: retorna false para 'font-family: var(--p-font-x)' e 'font-family:var(--p-font-x)' (sem recuo de \\s* antes do lookahead) e true para 'font-family: Arial', 'font-family:Arial' e '@font-face'. Baseado em orquestracao/tarefas/ACABAMENTO-01.md:37-39 e .pactum/anexos/orquestracao/execucoes/T-027/varredura-fonte.md:7."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "ferramentas/varredura.ts:9-33 — todas as demais regras, mensagens (incluindo 'Fonte fora da camada gerada: ${p}' na linha 22), leitura de nomes VITE_* sem valores (.agents/skills/seguranca-e-deploy/SKILL.md) e process.exitCode=1 permanecem idênticos; leitura do package.json, laços e saída ficam dentro de varrer(), chamada apenas quando entrada(import.meta.url) é verdadeiro (linha 33), de modo que importar o módulo não dispara a varredura."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Apenas ferramentas/varredura.ts foi editado no workspace."
+      }
+    ],
+    "riscos": [
+      "Sem terminal neste workspace: a compilação TypeScript estrito, `npm run portao` (C1) e o script descartável de prova de fonteForaDaCamada (C2) serão confirmados pelo orquestrador.",
+      "ferramentas/lib/arquivos.mjs não estava presente neste workspace descartável para inspeção direta da assinatura de entrada(import.meta.url); o import foi escrito exatamente conforme especificado no contrato T-027 (seguindo a precedência contrato > AGENTS.md > .agents/skills/seguranca-e-deploy/SKILL.md)."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-027",
+  "risco": "R2",
+  "candidatoBase": "a367315af61338f44ddee3de31b87abdc73c5c76dfe9e8e459d86adb76dc11b1",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
