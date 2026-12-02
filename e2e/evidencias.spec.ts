@@ -921,13 +921,19 @@ test('fechamento por botão e Escape com contenção e retorno de foco, bloqueio
   await expect
     .poll(async () => lerTextoVisivelNormalizado(dialogoD05))
     .toContain(obterTrechos('D05').primeiroParagrafo);
+  await expect
+    .poll(async () => dialogoD05.evaluate((el) => el.contains(document.activeElement)), {
+      message: 'foco inicial deve estar contido dentro do diálogo de D05',
+    })
+    .toBe(true);
 
   for (let passoTab = 0; passoTab < 5; passoTab += 1) {
     await page.keyboard.press('Tab');
-    expect(
-      await dialogoD05.evaluate((el) => el.contains(document.activeElement)),
-      `foco deve permanecer contido dentro do diálogo após Tab #${passoTab + 1}`,
-    ).toBe(true);
+    await expect
+      .poll(async () => dialogoD05.evaluate((el) => el.contains(document.activeElement)), {
+        message: `foco deve permanecer contido dentro do diálogo após Tab #${passoTab + 1}`,
+      })
+      .toBe(true);
   }
 
   await page.keyboard.press('Escape');

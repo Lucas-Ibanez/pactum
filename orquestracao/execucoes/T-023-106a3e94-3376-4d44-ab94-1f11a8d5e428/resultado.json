@@ -1,0 +1,171 @@
+{
+  "runId": "T-023-106a3e94-3376-4d44-ab94-1f11a8d5e428",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-023",
+  "papel": "usabilidade",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 86173,
+    "output_tokens": 15752,
+    "thinking_tokens": 9205,
+    "cache_read_tokens": 596997,
+    "total_tokens": 101925
+  },
+  "turnos": 4,
+  "duracaoMs": 170129,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search",
+    "write_to_file",
+    "replace_file_content",
+    "multi_replace_file_content"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 19,
+  "ferramentasNegadas": [],
+  "invocacoes": 11,
+  "diff": [
+    {
+      "path": "e2e/evidencias.spec.ts",
+      "tipo": "alterado",
+      "antes": "0f19352b4af8efb23d6a1adc07ceb23415b59fe1c3ff36c57f4e826fd7ec5451",
+      "depois": "22d8fe0a6e5a099a68a8c55ebb5077cc982ce5be04cc787e9993d201788724e2"
+    }
+  ],
+  "escritaAntes": {
+    "e2e/evidencias.spec.ts": {
+      "tipo": "arquivo",
+      "bytes": 64394,
+      "sha256": "0f19352b4af8efb23d6a1adc07ceb23415b59fe1c3ff36c57f4e826fd7ec5451"
+    }
+  },
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": {
+    "arquivo": "orquestracao/execucoes/T-023-106a3e94-3376-4d44-ab94-1f11a8d5e428/candidato.patch",
+    "sha256": "c91c39be70ebee162c6e400e01ff55108a9d7ab94d312e67b7090c7461536400"
+  },
+  "saida": {
+    "status": "concluido",
+    "resumo": "Corrigida a intermitência de leitura assíncrona de foco no passo 2 do teste \"fechamento por botão e Escape com contenção e retorno de foco…\" em e2e/evidencias.spec.ts (linhas 924-937), preservando integralmente o restante do arquivo e sem afrouxar asserções. Trechos alterados e justificativa: (1) e2e/evidencias.spec.ts:924-928 — após abrir o visor de D05 via Enter e aguardar visibilidade e primeiro parágrafo, adicionada espera com expect.poll sobre dialogoD05.evaluate((el) => el.contains(document.activeElement)) (espelhando o passo 1 nas linhas 896-900) para garantir que o foco inicial entrou no diálogo antes da sequência de Tabs; (2) e2e/evidencias.spec.ts:930-937 — substituída a asserção síncrona após cada uma das cinco teclas Tab por expect.poll sobre dialogoD05.evaluate((el) => el.contains(document.activeElement)) com a mesma mensagem (`foco deve permanecer contido dentro do diálogo após Tab #${passoTab + 1}`) e .toBe(true), acomodando o redirecionamento assíncrono dos elementos-guarda da armadilha de foco do Base UI conforme .pactum/anexos/orquestracao/execucoes/T-023/diagnostico.md. Auditoria do restante do arquivo: as únicas outras ocorrências de document.activeElement em e2e/evidencias.spec.ts são a linha 897 (passo 1 de D21, que já usa expect.poll) e a linha 429 (auxiliar focarElementoPorTab, que executa busca iterativa em laço com múltiplas teclas Tab seguida de await expect(alvo).toBeFocused(), não sendo uma asserção síncrona imediata após tecla); portanto, nenhum outro trecho exigiu alteração. Decisão orientada por acessibilidade-e2e e design/branding/ACCESSIBILITY.md (§Teclado e foco), mantendo foco inicial pertinente, contenção de foco por teclado, fechamento por Escape e retorno ao acionador sem afrouxamento.",
+    "arquivos": [
+      "e2e/evidencias.spec.ts"
+    ],
+    "criterios": [
+      {
+        "id": "C1",
+        "atendido": true,
+        "evidencia": "e2e/evidencias.spec.ts:924-937 usa sintaxe, tipagem e formatação idênticas ao expect.poll existente em e2e/evidencias.spec.ts:896-900; execução de `npm run portao` pendente do orquestrador (sem terminal neste workspace)."
+      },
+      {
+        "id": "C2",
+        "atendido": true,
+        "evidencia": "e2e/evidencias.spec.ts:924-937 elimina ambas as causas descritas em .pactum/anexos/orquestracao/execucoes/T-023/diagnostico.md (espera do foco inicial em dialogoD05 após Enter e expect.poll em cada Tab); validação com `--repeat-each=20` no projeto chromium-1920 pendente do orquestrador."
+      },
+      {
+        "id": "C3",
+        "atendido": true,
+        "evidencia": "e2e/evidencias.spec.ts:924-944 mantém conferência do foco inicial (924-928), laço com 5 teclas Tab conferindo contenção após cada Tab (930-937), Escape e retorno de foco ao botaoD05 (939-944), sem retries, waitForTimeout, test.slow, aumento de timeout ou skip por viewport (conforme skill acessibilidade-e2e e design/branding/ACCESSIBILITY.md §Teclado e foco)."
+      },
+      {
+        "id": "C4",
+        "atendido": true,
+        "evidencia": "Diff restrito a e2e/evidencias.spec.ts:924-937 (+10/-4 linhas) exclusivamente nas leituras de foco do passo 2; demais ocorrências de document.activeElement auditadas (linha 429 em focarElementoPorTab e linha 897 já com expect.poll) e restante do arquivo preservado intacto."
+      },
+      {
+        "id": "C5",
+        "atendido": true,
+        "evidencia": "Somente e2e/evidencias.spec.ts foi modificado neste workspace; nenhum outro arquivo foi alterado."
+      }
+    ],
+    "riscos": [
+      "Ambiente sem terminal: a execução efetiva de `npm run portao` (C1) e de 20 repetições no chromium-1920 (C2) precisa ser confirmada pelo orquestrador.",
+      "Em e2e/evidencias.spec.ts:1644-1650 (teste de acessibilidade de E00/D05), focarElementoPorTab(page, botaoFecharE00, 20, ..., true) usa leitura de document.activeElement em laço de busca (linha 429) seguido de await expect(alvo).toBeFocused() (linha 437); não foi alterado por ser busca iterativa (não asserção síncrona única) e para respeitar C4, mantendo risco residual baixo já que há até 20 passos e execução prévia do AxeBuilder."
+    ]
+  },
+  "tipoSaida": "implementacao",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-023",
+  "risco": "R3",
+  "candidatoBase": "1a15e050594aaf6b29ff0f0648127a5b215d003d958728644eeb93d83a68da8f",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
