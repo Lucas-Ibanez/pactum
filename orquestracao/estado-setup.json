@@ -196,6 +196,15 @@
       "skillsExternasPendentes": "não bloqueiam nem entram no workspace",
       "r3": "aprovado_pelo_Lucas_2026-12-01",
       "integracao": "integrado_em_main_9dfb25b (candidato da81b58)"
+    },
+    "predefinicao": {
+      "ativa": "claude (4)",
+      "decisao": "ARQ-06",
+      "data": "2026-12-02",
+      "delegacao": "node ferramentas/agentes/delegar.mjs --papel <papel> --tarefa <id> | --encerrar | --estado",
+      "guarda": "ferramentas/guardas/painel.mjs",
+      "homologacaoViva": "pendente: recarregar a janela e rodar BOOT-claude-escrita com subagente real",
+      "provaHook": "11/11 casos pelo entrada.mjs real"
     }
   },
   "planoDiario": {

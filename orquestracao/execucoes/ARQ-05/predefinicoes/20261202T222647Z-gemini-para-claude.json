@@ -1,0 +1,193 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-05",
+  "etapa": "troca de predefinição gemini → claude",
+  "autorizacao": "Lucas no chat VS Code (02/12/2026): reestruturar para todos os agentes com modelos Claude na assinatura do Claude Code (ARQ-06)",
+  "antes": "f33b06d015ce80b490dbc6cd30000a7822c4b967c6a26740cf67719aa3766893",
+  "alteracoes": [
+    {
+      "path": ".claude/agents/batedor.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1036,
+        "sha256": "5aa0ad0f09852f53af7b51322a744ad54f27d66c5a794f10b131852fab142d54"
+      }
+    },
+    {
+      "path": ".claude/agents/dominio.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1467,
+        "sha256": "2fa1343d7ed0f5df5911ea370c7f22ca367f28084aa208a17daf3ddd131a0e8e"
+      }
+    },
+    {
+      "path": ".claude/agents/interface.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1500,
+        "sha256": "b2ab12b41032947e797401d46b607c406115ed65bebc71d1d971286af7a940de"
+      }
+    },
+    {
+      "path": ".claude/agents/juiz-gemini.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1069,
+        "sha256": "6b195750610af766da141e54c20f01c6f0449b24a0ae22726c234db7b1c64c51"
+      }
+    },
+    {
+      "path": ".claude/agents/oraculo.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1411,
+        "sha256": "36448709fadf72fa215196643796be2c916b19e21b6633377fbcba3515085da0"
+      }
+    },
+    {
+      "path": ".claude/agents/orquestrador.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1474,
+        "sha256": "2db17e576898c7e7fa9e84603c52d3bc0e9b60a480eb0af8229771609438f849"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1476,
+        "sha256": "5334634e1765a77aff46f6065c62999a9c0a525f766a3f00112dd356b8934000"
+      }
+    },
+    {
+      "path": ".claude/agents/plataforma.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1505,
+        "sha256": "7e17b0a8218abe832f2958a2b48c9397bb808cb7a961c4e50aeb8006ee5ceb1f"
+      }
+    },
+    {
+      "path": ".claude/agents/revisor-claude.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1112,
+        "sha256": "762e7f7d33702ab550f5ae86cd480240da5ab7e179778f608f262d29903eeb1b"
+      }
+    },
+    {
+      "path": ".claude/agents/usabilidade.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1413,
+        "sha256": "07883cdafe800d446b3508e35c330112dab6044820952a6c2febdb2f1bcbffbc"
+      }
+    },
+    {
+      "path": ".claude/settings.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3412,
+        "sha256": "e1dfe91fb0be082b814357b41aa5829c5d32897463e8aa3056ebb7f0a3d9bca0"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3397,
+        "sha256": "e58df5c64a774948f1f086a01626b3d9fbd339f2ddf76c405c92b9dae0e17ad4"
+      }
+    },
+    {
+      "path": "orquestracao/perfis/batedor.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 844,
+        "sha256": "f5c1a2f3a749d195399c4f9c933c0f624068857249f49c85a631a003c20d0e2d"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/perfis/dominio.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1180,
+        "sha256": "624aeae86218197e9ce9bcc8a9d09ecd44c1ba19638ad08379ab1881bd4ddaef"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/perfis/interface.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1236,
+        "sha256": "e9cdb228b9551ab41c87e63b4b8b1a1b43f8fc4be273327d996c5d3d90ca27af"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/perfis/juiz-gemini.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 863,
+        "sha256": "37176578a5c2ab70b9bcb473f557b4594076ef01e932cac28f46546e6994ec44"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/perfis/oraculo.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1060,
+        "sha256": "f05feb1e3236d7bb189ec2f1299b6d90ae32c9303d198d06887a5a653b685d2b"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/perfis/plataforma.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1087,
+        "sha256": "5e25fea14553b1e265938a5f0d247d40bcd1842ce8a85bc8b8c02970be6b56d4"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/perfis/revisor-claude.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 941,
+        "sha256": "1a8c6c3ec916480f470a1eea6db568f6e645f843bce975bb69cd9451aedc8833"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/perfis/usabilidade.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1034,
+        "sha256": "d2c259793da7f47725bdaf498755d4b28d527281fb7d748d18568287009254bd"
+      },
+      "depois": null
+    },
+    {
+      "path": "orquestracao/predefinicao.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 225,
+        "sha256": "447008dbca7e3313bceb6261704749dfc89c20971f3ca09913f91623b9813f0c"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 225,
+        "sha256": "b4782db6c70879ae8e9fed6e4516aa62a697e5d9005ca9c9782bab7770ae6f4c"
+      }
+    }
+  ],
+  "depois": "2c7b9143b333361b8a527ced69cd76f0f7dfb5227dd0d365b896c2efbd9045c7"
+}

@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "ECONOMIA-02 (pose da etapa A conta no guia das imagens da analista) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ECONOMIA-02/revisao-baseline.json",
+  "origem": "ARQ-06 (documentação e estado da predefinição 4) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ARQ-06/baseline-docs.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -1042,15 +1042,55 @@
       "bytes": 8055,
       "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234"
     },
+    ".claude/agents/batedor.md": {
+      "tipo": "arquivo",
+      "bytes": 1036,
+      "sha256": "5aa0ad0f09852f53af7b51322a744ad54f27d66c5a794f10b131852fab142d54"
+    },
+    ".claude/agents/dominio.md": {
+      "tipo": "arquivo",
+      "bytes": 1467,
+      "sha256": "2fa1343d7ed0f5df5911ea370c7f22ca367f28084aa208a17daf3ddd131a0e8e"
+    },
+    ".claude/agents/interface.md": {
+      "tipo": "arquivo",
+      "bytes": 1500,
+      "sha256": "b2ab12b41032947e797401d46b607c406115ed65bebc71d1d971286af7a940de"
+    },
+    ".claude/agents/juiz-gemini.md": {
+      "tipo": "arquivo",
+      "bytes": 1069,
+      "sha256": "6b195750610af766da141e54c20f01c6f0449b24a0ae22726c234db7b1c64c51"
+    },
+    ".claude/agents/oraculo.md": {
+      "tipo": "arquivo",
+      "bytes": 1411,
+      "sha256": "36448709fadf72fa215196643796be2c916b19e21b6633377fbcba3515085da0"
+    },
     ".claude/agents/orquestrador.md": {
       "tipo": "arquivo",
-      "bytes": 1474,
-      "sha256": "2db17e576898c7e7fa9e84603c52d3bc0e9b60a480eb0af8229771609438f849"
+      "bytes": 1476,
+      "sha256": "5334634e1765a77aff46f6065c62999a9c0a525f766a3f00112dd356b8934000"
+    },
+    ".claude/agents/plataforma.md": {
+      "tipo": "arquivo",
+      "bytes": 1505,
+      "sha256": "7e17b0a8218abe832f2958a2b48c9397bb808cb7a961c4e50aeb8006ee5ceb1f"
+    },
+    ".claude/agents/revisor-claude.md": {
+      "tipo": "arquivo",
+      "bytes": 1112,
+      "sha256": "762e7f7d33702ab550f5ae86cd480240da5ab7e179778f608f262d29903eeb1b"
+    },
+    ".claude/agents/usabilidade.md": {
+      "tipo": "arquivo",
+      "bytes": 1413,
+      "sha256": "07883cdafe800d446b3508e35c330112dab6044820952a6c2febdb2f1bcbffbc"
     },
     ".claude/settings.json": {
       "tipo": "arquivo",
-      "bytes": 3412,
-      "sha256": "e1dfe91fb0be082b814357b41aa5829c5d32897463e8aa3056ebb7f0a3d9bca0"
+      "bytes": 3397,
+      "sha256": "e58df5c64a774948f1f086a01626b3d9fbd339f2ddf76c405c92b9dae0e17ad4"
     },
     ".claude/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -1134,8 +1174,8 @@
     },
     "AGENTS.md": {
       "tipo": "arquivo",
-      "bytes": 11884,
-      "sha256": "1973f390a29a5dc66c98bd290cd2a35b7ede9c6a3cb923fa9f57e9a1e090c714"
+      "bytes": 13848,
+      "sha256": "5fefd0bbea0e56eef0f03806cc017ecc4152c2892c96828716c2bf10eef7b65d"
     },
     "CLAUDE.md": {
       "tipo": "arquivo",
@@ -2084,13 +2124,18 @@
     },
     "ferramentas/agentes/configurar.mjs": {
       "tipo": "arquivo",
-      "bytes": 4868,
-      "sha256": "731f76a360d67715f271f00e1d96f6f7689ea21e537d61e04de53a22b0233c45"
+      "bytes": 7455,
+      "sha256": "0a6fc508700f70c995e002b6833aa1fc7bc3f412a6456da956be30c69d6a1487"
     },
     "ferramentas/agentes/contexto_isolado.mjs": {
       "tipo": "arquivo",
       "bytes": 2665,
       "sha256": "9056393634a92873d30224f3636c35c9fadfa066e32a470b4047cf903f1afc3b"
+    },
+    "ferramentas/agentes/delegar.mjs": {
+      "tipo": "arquivo",
+      "bytes": 7631,
+      "sha256": "42f0eb6e5a09490ab46859b6e0c150c5c3931d70796108d537aad0deebdcbd68"
     },
     "ferramentas/agentes/executar.mjs": {
       "tipo": "arquivo",
@@ -2119,13 +2164,13 @@
     },
     "ferramentas/agentes/politica.mjs": {
       "tipo": "arquivo",
-      "bytes": 11942,
-      "sha256": "93e12368c34772c0407c5c3ad482b93de5c743d7f85af29c2b11a1e667ce2eb0"
+      "bytes": 13187,
+      "sha256": "2650974c1074c6a76406e3a34d0f80164f0b874a2dc7c0e35a9575b10ad3b2f9"
     },
     "ferramentas/agentes/predefinicao.mjs": {
       "tipo": "arquivo",
-      "bytes": 4886,
-      "sha256": "8d4caf5fe214b0626be1562171f5015e61af0bbb6a339dc9d527d6e90db58982"
+      "bytes": 4888,
+      "sha256": "b9da528439fe6b5a7900cdaebbc1f470ccefc7636db2aee7d53bf6ab853b33a7"
     },
     "ferramentas/agentes/preparar_skills.mjs": {
       "tipo": "arquivo",
@@ -2144,8 +2189,8 @@
     },
     "ferramentas/agentes/verificar.mjs": {
       "tipo": "arquivo",
-      "bytes": 6094,
-      "sha256": "21525778fa8c28e086b74b56bf144e74c9dce538ff47ff75495fc198df265f44"
+      "bytes": 6164,
+      "sha256": "6e9c0316efa81e262dd078feecf146a117646e881821532fa9f4899a9ace0520"
     },
     "ferramentas/agentes/wsl_isolado.mjs": {
       "tipo": "arquivo",
@@ -2164,8 +2209,8 @@
     },
     "ferramentas/guardas/entrada.mjs": {
       "tipo": "arquivo",
-      "bytes": 5539,
-      "sha256": "a073b99cb11b074607666fd8fea5a17ea185220718bebe3ff2679b1f123436fb"
+      "bytes": 5424,
+      "sha256": "db63b8bd2b68a7f8f79384049024cb56f402ea0970651958b4d00237d08501b7"
     },
     "ferramentas/guardas/inicio.mjs": {
       "tipo": "arquivo",
@@ -2176,6 +2221,11 @@
       "tipo": "arquivo",
       "bytes": 489,
       "sha256": "c61af952f8e1755dfbf76a3f4f0266b5d7ab098a10beb362ab7135a2bdc2cf1a"
+    },
+    "ferramentas/guardas/painel.mjs": {
+      "tipo": "arquivo",
+      "bytes": 4390,
+      "sha256": "979ed27b5c99a2db74ce42e12ac0c191d1425da52c3b9e3b4a48e0ad6969b76c"
     },
     "ferramentas/guardas/politica-hook.mjs": {
       "tipo": "arquivo",
@@ -2279,58 +2329,18 @@
     },
     "orquestracao/estado-setup.json": {
       "tipo": "arquivo",
-      "bytes": 13639,
-      "sha256": "d1f0099324e86494fc40ecc48f902046f75d62b4c33db32607443aaf5b90478c"
+      "bytes": 14075,
+      "sha256": "e987560d8e814cd2d85f56f697fdd48fc45748f79a103a028ce8cecd6a976b98"
     },
     "orquestracao/insumos.json": {
       "tipo": "arquivo",
       "bytes": 1742,
       "sha256": "c2c86d94eaddd5179ad3a6c714f8db8467fcadf2007b582d2f01ce1c1833e522"
     },
-    "orquestracao/perfis/batedor.json": {
-      "tipo": "arquivo",
-      "bytes": 844,
-      "sha256": "f5c1a2f3a749d195399c4f9c933c0f624068857249f49c85a631a003c20d0e2d"
-    },
-    "orquestracao/perfis/dominio.json": {
-      "tipo": "arquivo",
-      "bytes": 1180,
-      "sha256": "624aeae86218197e9ce9bcc8a9d09ecd44c1ba19638ad08379ab1881bd4ddaef"
-    },
-    "orquestracao/perfis/interface.json": {
-      "tipo": "arquivo",
-      "bytes": 1236,
-      "sha256": "e9cdb228b9551ab41c87e63b4b8b1a1b43f8fc4be273327d996c5d3d90ca27af"
-    },
-    "orquestracao/perfis/juiz-gemini.json": {
-      "tipo": "arquivo",
-      "bytes": 863,
-      "sha256": "37176578a5c2ab70b9bcb473f557b4594076ef01e932cac28f46546e6994ec44"
-    },
-    "orquestracao/perfis/oraculo.json": {
-      "tipo": "arquivo",
-      "bytes": 1060,
-      "sha256": "f05feb1e3236d7bb189ec2f1299b6d90ae32c9303d198d06887a5a653b685d2b"
-    },
-    "orquestracao/perfis/plataforma.json": {
-      "tipo": "arquivo",
-      "bytes": 1087,
-      "sha256": "5e25fea14553b1e265938a5f0d247d40bcd1842ce8a85bc8b8c02970be6b56d4"
-    },
-    "orquestracao/perfis/revisor-claude.json": {
-      "tipo": "arquivo",
-      "bytes": 941,
-      "sha256": "1a8c6c3ec916480f470a1eea6db568f6e645f843bce975bb69cd9451aedc8833"
-    },
-    "orquestracao/perfis/usabilidade.json": {
-      "tipo": "arquivo",
-      "bytes": 1034,
-      "sha256": "d2c259793da7f47725bdaf498755d4b28d527281fb7d748d18568287009254bd"
-    },
     "orquestracao/predefinicao.json": {
       "tipo": "arquivo",
       "bytes": 225,
-      "sha256": "447008dbca7e3313bceb6261704749dfc89c20971f3ca09913f91623b9813f0c"
+      "sha256": "b4782db6c70879ae8e9fed6e4516aa62a697e5d9005ca9c9782bab7770ae6f4c"
     },
     "orquestracao/preparacao-skills/README.md": {
       "tipo": "arquivo",

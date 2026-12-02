@@ -17,7 +17,7 @@ export function verificar(base=raiz){
     if((p.executor==='claude'&&p.modeloPrincipal.provedor!=='anthropic')||p.reservas.some(r=>r.provedor!==p.modeloPrincipal.provedor))throw new Error(`Modelo incompatível com o executor em ${nome}`);
     // Assinatura Claude: o orquestrador sempre; outro papel só como subagente nativo somente leitura.
     if(nome==='orquestrador'&&p.executor!=='claude')throw new Error('O orquestrador fica sempre na assinatura Claude');
-    if(nome!=='orquestrador'&&p.executor==='claude'&&p.escrita.length)throw new Error(`Papel nativo ${nome} com escrita: só papéis somente leitura podem rodar fora do agy`);
+    if(nome!=='orquestrador'&&p.executor==='claude'&&p.escrita.length&&!predef.subagentesComEscrita)throw new Error(`Papel nativo ${nome} com escrita: só a predefinição 4 (ARQ-06) permite subagente nativo com escrita, sob delegação ativa`);
     // agy: só modelos homologados pela BOOT-agy-modelos; trocar de predefinição não homologa modelo novo.
     if(p.executor==='agy'&&!homologados.includes(p.modeloPrincipal.idCli))throw new Error(`Modelo ${p.modeloPrincipal.idCli} de ${nome} não homologado no agy`);
   }

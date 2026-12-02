@@ -1,0 +1,93 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-06",
+  "etapa": "código da predefinição 4 (assinatura do Claude Code) e guarda de delegação nativa",
+  "autorizacao": "Lucas no chat VS Code (02/12/2026): todos os agentes com modelos Claude na assinatura do Claude Code, com economia de tokens",
+  "antes": "3978f1988dc4a3e09513944388d9fb614d59dd96f8c4c90e879ee996dcdac72f",
+  "alteracoes": [
+    {
+      "path": "ferramentas/agentes/configurar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4868,
+        "sha256": "731f76a360d67715f271f00e1d96f6f7689ea21e537d61e04de53a22b0233c45"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7455,
+        "sha256": "0a6fc508700f70c995e002b6833aa1fc7bc3f412a6456da956be30c69d6a1487"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/delegar.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7631,
+        "sha256": "42f0eb6e5a09490ab46859b6e0c150c5c3931d70796108d537aad0deebdcbd68"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/politica.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 11942,
+        "sha256": "93e12368c34772c0407c5c3ad482b93de5c743d7f85af29c2b11a1e667ce2eb0"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 13187,
+        "sha256": "2650974c1074c6a76406e3a34d0f80164f0b874a2dc7c0e35a9575b10ad3b2f9"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/predefinicao.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4886,
+        "sha256": "8d4caf5fe214b0626be1562171f5015e61af0bbb6a339dc9d527d6e90db58982"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4888,
+        "sha256": "b9da528439fe6b5a7900cdaebbc1f470ccefc7636db2aee7d53bf6ab853b33a7"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/verificar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 6094,
+        "sha256": "21525778fa8c28e086b74b56bf144e74c9dce538ff47ff75495fc198df265f44"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 6164,
+        "sha256": "6e9c0316efa81e262dd078feecf146a117646e881821532fa9f4899a9ace0520"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/entrada.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 5539,
+        "sha256": "a073b99cb11b074607666fd8fea5a17ea185220718bebe3ff2679b1f123436fb"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5424,
+        "sha256": "db63b8bd2b68a7f8f79384049024cb56f402ea0970651958b4d00237d08501b7"
+      }
+    },
+    {
+      "path": "ferramentas/guardas/painel.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4390,
+        "sha256": "979ed27b5c99a2db74ce42e12ac0c191d1425da52c3b9e3b4a48e0ad6969b76c"
+      }
+    }
+  ],
+  "depois": "f33b06d015ce80b490dbc6cd30000a7822c4b967c6a26740cf67719aa3766893"
+}

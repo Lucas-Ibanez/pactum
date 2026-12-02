@@ -1,6 +1,6 @@
 /** ARQ-05 (01/12/2026, decisão do Lucas): troca a predefinição de cotas dos agentes.
  *   node ferramentas/agentes/predefinicao.mjs                       → mostra a ativa e as opções
- *   node ferramentas/agentes/predefinicao.mjs --ativar <1|2|3> [--autorizacao "texto"]
+ *   node ferramentas/agentes/predefinicao.mjs --ativar <1|2|3|4> [--autorizacao "texto"]
  * 1 gemini: todos os agentes com Gemini (cotas Google); 2 google: Gemini ou Claude pelo agy
  * (cotas Google); 3 ambas: como a 2, mas o revisor roda como subagente Claude nativo (assinatura
  * Claude). O orquestrador fica sempre na assinatura Claude.

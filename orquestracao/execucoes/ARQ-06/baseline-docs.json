@@ -1,0 +1,36 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-06",
+  "etapa": "documentação e estado da predefinição 4",
+  "autorizacao": "Lucas no chat VS Code (02/12/2026)",
+  "antes": "2c7b9143b333361b8a527ced69cd76f0f7dfb5227dd0d365b896c2efbd9045c7",
+  "alteracoes": [
+    {
+      "path": "AGENTS.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 11884,
+        "sha256": "1973f390a29a5dc66c98bd290cd2a35b7ede9c6a3cb923fa9f57e9a1e090c714"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 13848,
+        "sha256": "5fefd0bbea0e56eef0f03806cc017ecc4152c2892c96828716c2bf10eef7b65d"
+      }
+    },
+    {
+      "path": "orquestracao/estado-setup.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 13639,
+        "sha256": "d1f0099324e86494fc40ecc48f902046f75d62b4c33db32607443aaf5b90478c"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 14075,
+        "sha256": "e987560d8e814cd2d85f56f697fdd48fc45748f79a103a028ce8cecd6a976b98"
+      }
+    }
+  ],
+  "depois": "68404cbee5caf3f7ada7bee2023d53a64aeb18ca0a3b3c3ffe461ff9166732ca"
+}
