@@ -7,9 +7,10 @@
   "esforco": "high",
   "comandos": [],
   "anexos": [
-    "orquestracao/execucoes/T-028/retorno-ciclo1.md"
+    "orquestracao/execucoes/T-028/retorno-ciclo2.md",
+    "orquestracao/execucoes/T-028-R-c4a974bf-f950-4427-9060-805eae4fb01c/resposta.md"
   ],
-  "ciclos": 1,
+  "ciclos": 2,
   "replanejamentos": 0,
   "aprovacaoPlano": {
     "responsavel": "Lucas",
@@ -36,7 +37,7 @@
     "design/branding/ACCESSIBILITY.md",
     "e2e/"
   ],
-  "instrucoes": "CICLO 1 (correção): leia o anexo retorno-ciclo1.md e o item 9 corrigido de orquestracao/tarefas/ACEITACAO-01.md e corrija só o teste \"Aceitação 9\" de e2e/aceitacao.spec.ts, como o anexo descreve: o cartão \"Água da rede\" não aparece de E08 a E14, então o critério 9 passa a ser conferido pelas falas de E11 e E12, pelas evidências D12 e D13, pela ausência de texto que dê o achado por encerrado ou o plano por eficaz de E11 a E14 e pelo resumo da Conclusão. Não altere nenhum outro teste, em especial o \"Aceitação 4\", cujo vermelho é esperado até a T-029. Mesmas regras gerais: TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries, waitForTimeout nem esperas fixas; expect.poll depois de trocar de passo; não leia src/.",
+  "instrucoes": "CICLO 2 (correção): leia o anexo retorno-ciclo2.md e a revisão anexa e corrija só e2e/aceitacao.spec.ts nos pontos 1 a 4 do anexo: na Aceitação 1, ausência de data na etapa inteira fora da fala aprovada, \"Campus Horizonte LLC\" dentro da seção \"Aporte comunitário\" e diálogo do D01 pelo nome acessível; nas Aceitações 11 e 4, conferências da região viva só depois de troca de passo por clique ou tecla, e amostra da Aceitação 11 com um evento de cada etapa 2 a 6 e o Início; na Aceitação 12, exigir ao menos uma requisição local registrada; e reduzir esperas redundantes nas Aceitações 6, 12 e 3 sem enfraquecer nenhuma conferência. Não altere a Aceitação 4 além do ponto da região viva (o vermelho da ficha técnica continua esperado até a T-029) nem os demais testes. Mesmas regras gerais: TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries, waitForTimeout nem esperas fixas; expect.poll depois de trocar de passo; não leia src/.",
   "artefatos": [
     "e2e/aceitacao.spec.ts"
   ],
@@ -77,6 +78,13 @@
       "run": "T-028-72be0d5f-6966-41f2-8e7a-3c7ea2f3ca97",
       "candidato": "5528c23",
       "portao": "BOOT-completo-ce157b84 (6 falhas: Aceitação 4 esperada; Aceitação 9 por erro do contrato, corrigido em 0cf3819)"
+    },
+    {
+      "ciclo": 1,
+      "run": "T-028-e5d112f9-e6af-4add-affc-769f9e6b9178",
+      "candidato": "4aa29d0",
+      "portao": "BOOT-completo-2de3f11a (só a Aceitação 4, esperada)",
+      "revisao": "T-028-R-c4a974bf PRONTO_FRACO (dois importantes, três menores)"
     }
   ],
   "instrucoesCiclo0": "Leia orquestracao/tarefas/ACEITACAO-01.md inteiro. Crie e2e/aceitacao.spec.ts com um test por critério do roteiro §20.1, na ordem de 1 a 12, cada nome começando por \"Aceitação <n> — \" e citando o roteiro §20.1, exatamente como a seção \"Regras dos testes de aceitação\" descreve, sem ver a implementação (não leia src/). Os valores esperados vêm das expectativas, do manifesto, dos documentos e dos contratos de API, nunca de código da interface. A decisão D1 do Lucas foi a opção A (registrada no ACEITACAO-01.md e no complemento v2.4 da API-JORNADA): no critério 4, exija \"Ficha técnica: ainda não emitida\" em E00 e E01 e \"Ficha técnica: emitida\" de E02 a E07 e no resumo da Conclusão (o cartão de água só aparece nas etapas 2 a 4 e na Conclusão), e a ausência da linha na etapa 1; esse trecho fica vermelho até a interface T-029. Pode ler os e2e existentes para reaproveitar o estilo dos auxiliares, mas não os altere nem os importe; o arquivo novo é autocontido. TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries, waitForTimeout nem esperas fixas; expect.poll para leituras depois de tecla, troca de passo ou carregamento do visor. Prefira URL direta; só os critérios 6 e 12 percorrem a jornada inteira, uma vez por projeto. Mantenha o e2e total perto de 2 min nos três projetos. Se um critério falhar contra a interface atual por motivo diferente do previsto, mantenha o teste estrito e relate a falha nos riscos."

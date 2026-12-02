@@ -1,0 +1,172 @@
+{
+  "runId": "T-028-R-c4a974bf-f950-4427-9060-805eae4fb01c",
+  "origem": "adapter",
+  "executor": "agy",
+  "tarefa": "T-028-R",
+  "papel": "revisor-claude",
+  "status": "concluido",
+  "motivos": [],
+  "modeloPedido": "gemini-4-neon-high",
+  "modeloNoInit": "gemini-4-neon-high",
+  "modelosNosHooks": [
+    "gemini-4-neon-high"
+  ],
+  "esforcoPedido": "high",
+  "esforcoObservado": "nao_exposto_pela_CLI",
+  "codigo": 0,
+  "timeout": false,
+  "statusExterno": "SUCCESS",
+  "erroExterno": null,
+  "uso": {
+    "input_tokens": 180194,
+    "output_tokens": 51017,
+    "thinking_tokens": 34444,
+    "cache_read_tokens": 830924,
+    "total_tokens": 231211
+  },
+  "turnos": 4,
+  "duracaoMs": 462937,
+  "ferramentasOferecidas": [
+    "view_file",
+    "list_dir",
+    "find_by_name",
+    "grep_search"
+  ],
+  "ferramentasNoInit": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "ferramentasPermitidas": 33,
+  "ferramentasNegadas": [],
+  "invocacoes": 10,
+  "diff": [],
+  "escritaAntes": {},
+  "raizIntacta": true,
+  "baseIntacta": true,
+  "candidatoPatch": null,
+  "saida": {
+    "veredito": "PRONTO_FRACO",
+    "resumo": "Revisão independente T-028-R (papel revisor-claude, Gemini 4 Neon, esforço high pedido no contrato e não comprovado por telemetria local; risco R3) do candidato 4aa29d0 na branch tarefa/T-028 (base main 8e09ae0), contendo apenas e2e/aceitacao.spec.ts (1809 linhas). Orientado pelas skills veredito, regras-do-dominio, marca-pactum e web-design-guidelines/ADAPTACAO-PACTUM.md. Não há achados bloqueantes: o vermelho documentado no ciclo 1 ocorre exclusivamente no trecho da opção A da Aceitação 4 (vermelho.md:11-17), a Aceitação 9 corrigida cumpre integralmente o item 9 revisado e retorno-ciclo1.md, as Aceitações 6 e 12 percorrem os 19 passos com texto visível, atributos acessíveis, região viva e monitoramento de origem local (exigindo exatamente as três frases aprovadas no critério 6 e todos os 23 documentos no critério 12), e o código segue TypeScript estrito sem src/, esperas fixas, skip/fixme, retries ou dependências novas. Ficam pendentes duas lacunas importantes de cobertura/asserção (ausência da checagem de data na etapa inteira na Aceitação 1; asserção sempre verdadeira sobre região viva vazia após page.goto na Aceitação 11 e na Aceitação 4 em E01, somada à omissão das etapas 3 e 4 na amostra da Aceitação 11), além de pontos menores de custo evitável de tempo e de vínculo com a prova de motor na matriz (testes/projecao.oraculo.test.ts não contém o critério 11 de economia — cujo oráculo é separado da T-019 — nem marco repetido no bloco do critério 8, e o bloco dedicado do critério 9 inicia em E12).",
+    "criterios": [
+      {
+        "id": "C1",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-028/vermelho.md:11-17 comprova portão BOOT-completo-2de3f11a-cdb1-4bbb-966a-7b29732a4120 (commit 4aa29d0, código 1) com 3 falhas e 138 aprovados: falha apenas e2e/aceitacao.spec.ts:978 (Aceitação 4) nos projetos 1280, 1440 e 1920 por ausência de 'Ficha técnica: ainda não emitida' em E00 (opção A). e2e/aceitacao.spec.ts:675-702,978-1084 exige ausência da linha na etapa 1, 'Ficha técnica: ainda não emitida' em E00–E01 (sem citar D19) e 'Ficha técnica: emitida' em E02–E07 e no resumo da Conclusão, após 'Procedimento:', aderente à API-JORNADA v2.4 e às skills veredito e regras-do-dominio."
+      },
+      {
+        "id": "C2",
+        "resultado": "parcial",
+        "evidencia": "e2e/aceitacao.spec.ts:704-1809 traz exatamente 12 testes na ordem 1 a 12 ('Aceitação <n> — ... (roteiro §20.1 item <n>)') com valores derivados de dados/canonico/estados_esperados.json, eventos.json, documentos_manifesto.json, documentos/{D01,D04,D08A,D10}.md e dos contratos API-JORNADA, API-INTERFACE-REPLAY, API-EVIDENCIAS e API-ECONOMIA (orientado por marca-pactum e regras-do-dominio). Aceitações 2, 3, 4, 5, 6, 7, 8, 9 (corrigida no ciclo 1 em :1393-1523 conforme ACEITACAO-01.md:54 e retorno-ciclo1.md:10-20), 10 e 12 cobrem seus itens; porém a Aceitação 1 (:716-720,760-790) omite a proibição de data fora dos dois cartões de obrigação (exigida em ACEITACAO-01.md:46) e checa 'Campus Horizonte LLC' no body em vez de no cartão de aporte, e a Aceitação 11 (:1581-1608) checa região viva sempre vazia após page.goto e omite etapas 3 e 4 da amostra anterior à etapa 'A conta'."
+      },
+      {
+        "id": "C3",
+        "resultado": "atendido",
+        "evidencia": "PASSOS_JORNADA (e2e/aceitacao.spec.ts:486-521) percorre os 19 passos (Início, E00 a E14, A conta e Conclusão). Aceitação 6 (:345-353,1179-1275) sincroniza a região viva após cada troca de passo (:1201-1203), valida texto visível, atributos acessíveis e região viva fora do visor contra as 12 palavras e 2 expressões proibidas de ACEITACAO-01.md:51, exigindo e removendo exclusivamente as 3 frases aprovadas nos seus passos (E03, E04, E07), além dos rótulos em E03/E07 e dos visores D08A/D10. Aceitação 12 (:356-357,1682-1809) registra page.on('request') antes de page.goto('/') (:1692-1702) e exige zero requisições fora de origemLocal (:1805-1808), conferindo 'Cenário fictício · 2035', '(personagem fictícia)', os 6 termos proibidos fora do visor e os 23 documentos do manifesto abertos no passo de disponibilidade (:1753-1802) com 'Documento sintético' e 'CENÁRIO SINTÉTICO'."
+      },
+      {
+        "id": "C4",
+        "resultado": "atendido",
+        "evidencia": "e2e/aceitacao.spec.ts:1-1809 importa apenas node:fs, node:path e @playwright/test, sem src/, sem dependências novas, sem any implícito ou explícito, sem test.skip, test.fixme, retries, waitForTimeout ou esperas fixas, usando expect.poll após trocas de passo e carregamento de visor (:533-587,654-658,799-803,1458-1522; orientado por web-design-guidelines/ADAPTACAO-PACTUM.md). No ciclo 0 (.pactum/anexos/orquestracao/execucoes/T-028/vermelho.md:7), o e2e total executou em 2,0 min nos três projetos; os 5,4 min do ciclo 1 (vermelho.md:19) refletem lentidão geral do ambiente, havendo custos evitáveis apontados nos achados menores."
+      },
+      {
+        "id": "C5",
+        "resultado": "atendido",
+        "evidencia": ".pactum/anexos/orquestracao/execucoes/T-028/diff-completo.patch:1-6,1790-1815 contém exclusivamente a criação de e2e/aceitacao.spec.ts (1809 linhas adicionadas, 1815 linhas totais no patch); nenhum outro arquivo foi criado ou alterado."
+      }
+    ],
+    "achados": [
+      {
+        "severidade": "importante",
+        "arquivo": "e2e/aceitacao.spec.ts",
+        "descricao": "Aceitação 1 (e2e/aceitacao.spec.ts:716-720, 760-762, 771-790, 797): orquestracao/tarefas/ACEITACAO-01.md:46 exige que, fora da fala aprovada, não haja 'valor monetário, volume, status de bloco, percentual ou data na etapa' e que o cliente 'Campus Horizonte LLC' apareça no texto da obrigação de aporte. O teste verifica ausência de data/horário apenas dentro dos dois cartões de obrigação (:760-762), mas omite a checagem de data em textoPagina/textoSemFalaAprovada (:771-790), permitindo falso verde se uma data (por exemplo, 'Posição: 03/12/2035, 09h') vazar no cabeçalho ou fora das obrigações na etapa 1. Além disso, verifica 'Campus Horizonte LLC' no body inteiro (:716-720) em vez de em cartaoAporte, e abre page.getByRole('dialog') (:797) sem exigir o título acessível do D01 (orientado pela skill veredito)."
+      },
+      {
+        "severidade": "importante",
+        "arquivo": "e2e/aceitacao.spec.ts",
+        "descricao": "Aceitação 11 (e2e/aceitacao.spec.ts:1581-1608) e Aceitação 4 (e2e/aceitacao.spec.ts:1010-1016): asserção sempre verdadeira em superficies.regiaoViva após page.goto(...) e amostra incompleta antes de 'A conta'. Segundo orquestracao/tarefas/API-JORNADA.md:41, a região viva só anuncia após troca de passo, nunca no carregamento inicial. Na Aceitação 11 (:1582-1607), todos os quatro passos anteriores (inicio, E00, E08, E14) são abertos por page.goto, deixando regiaoViva sempre vazia e tornando expect(superficies.regiaoViva).not.toContain(marcador) trivialmente verdadeira; além disso, a amostra omite integralmente as etapas 3 (E01–E04) e 4 (E05–E07), não cobrindo metade das etapas anteriores a 'A conta'. O mesmo ocorre em E01 na Aceitação 4 (:1010-1016), onde regiaoViva é checada logo após page.goto('/?v=2.0&evento=E01') em vez de após a transição por clique E00 -> E01 (:1056-1062)."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/aceitacao.spec.ts",
+        "descricao": "Custo evitável de tempo nas Aceitações 6 e 12 (e2e/aceitacao.spec.ts:527-626, 1195-1274, 1712-1790) e recargas evitáveis nas Aceitações 3 e 11 (:921-976, 1582-1611): a cada um dos 19 passos, as Aceitações 6 e 12 executam quatro esperas/polls sequenciais (esperarTituloEtapa, esperarPosicaoEvento, esperarFalaDaAnalista e esperarAnuncioRegiaoViva) mais coletarSuperficiesDeTexto com dois innerText síncronos (forçando layout/reflow) e varredura completa de querySelectorAll('*'). Nos passos 1..18, esperarAnuncioRegiaoViva já valida título da etapa e fala da analista, permitindo consolidar a sincronização e reduzir drasticamente os roundtrips IPC. Na Aceitação 3, três page.goto (E01, E00, E02) podem ser substituídos por um goto em E00 seguido de dois cliques em 'Avançar história'; na Aceitação 11, inicio -> E00 e E14 -> conta também podem usar clique (o que ainda exercitaria a região viva)."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "e2e/aceitacao.spec.ts",
+        "descricao": "Aceitação 12 (e2e/aceitacao.spec.ts:1690-1702, 1805-1808): o listener page.on('request') é instalado antes de page.goto('/'), mas o teste afirma apenas expect(requisicoesExternas).toEqual([]) sem contabilizar e exigir ao menos uma requisição na origem local (requisicoesLocais > 0). Adicionar essa asserção tornaria a prova de monitoramento ativo do tráfego imune a falha silenciosa do listener."
+      },
+      {
+        "severidade": "menor",
+        "arquivo": "testes/projecao.oraculo.test.ts",
+        "descricao": "Comparação com a outra metade da demonstração (testes/projecao.oraculo.test.ts:177-438 e orquestracao/tarefas/ACEITACAO-01.md:10,26,31, orientado pela skill regras-do-dominio): o oráculo de projetar cobre os critérios 2, 3, 4, 5, 7, 8, 9 e 10, porém (1) o critério 11 exige Vitest + Playwright em docs/stack-v2.md:565 e não está em projecao.oraculo.test.ts (vive no oráculo separado de src/dominio/economia.ts, T-019), devendo ser explicitamente vinculado na matriz ACEITACAO-01/matriz.md; (2) o critério 8 em projecao.oraculo.test.ts:393-405 prova exposição 0 de E09 a E13B, mas não exercita 'marco repetido sem efeito' (docs/stack-v2.md:562) nesse arquivo; (3) o bloco dedicado do critério 9 (:407-414) testa E12–E14, deixando E11 ('plan_submitted') coberto apenas pelo loop geral dos 16 estados (:182-232); e (4) o critério 6 (docs/stack-v2.md:560) depende da varredura estática em src/textos/, também a ser referenciada na matriz."
+      }
+    ]
+  },
+  "tipoSaida": "veredito",
+  "stderr": "",
+  "credenciaisCopiadas": false,
+  "aplicadoAutomaticamente": false,
+  "contrato": "T-028-R",
+  "risco": "R3",
+  "candidatoBase": "8e6566271a9c10d441f86e3b2d235a6a639358553363f53fdab24023e3a86715",
+  "capacidade": "AGY_ESCRITA_ISOLADA_HOMOLOGADA",
+  "cliVersao": "1.5.20"
+}
