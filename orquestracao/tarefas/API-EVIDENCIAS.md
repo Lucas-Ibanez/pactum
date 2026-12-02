@@ -39,3 +39,7 @@ Fontes: docs/roteiro-v2.md §4.1 e §4.2 ("as evidências aparecem em contexto, 
 
 - Botões com alvo de 44 px e foco visível; diálogo com título acessível, foco contido, Escape e retorno ao acionador; axe sem violação séria ou crítica com o visor aberto.
 - Tokens do kit; o selo "Documento sintético" com texto e ícone, nunca só cor; nada de animação contínua; `prefers-reduced-motion` respeitado.
+
+## Complemento — etapa "A conta" (ECONOMIA-02)
+
+Com a etapa nova da [Parte B da API-ECONOMIA](API-ECONOMIA.md), a seção "Evidências deste passo" também aparece na etapa 7 ("A conta"), com um só item, o D18, e o mesmo botão, texto e visor. As etapas 1 e 8 (Início e Conclusão) continuam sem a lista.

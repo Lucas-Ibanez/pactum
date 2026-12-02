@@ -134,3 +134,7 @@ Decisão do orquestrador em 01/12/2026, aprovada pelo Lucas. Substitui o retrato
 - **Parâmetro `foco` na jornada:** o `foco` do contrato v1 não tem efeito na jornada e é ignorado, sem aviso. Sem `evento` nem `tela`, abre a etapa 1; com `evento` válido, abre o passo do evento. O aviso `foco_desconhecido` deixa de existir na jornada.
 - **Palco:** o rótulo de destaque ("UM-01" ou "Acordo") só aparece nas etapas 2 a 5; nas etapas 1, 6 e 7 não há rótulo de destaque.
 - **Composição e alvos:** o cabeçalho termina antes do início do progresso; os controles da etapa têm alvo de pelo menos 44 × 44 px.
+
+## Complemento v2.3 — etapa "A conta para o proprietário" (ECONOMIA-02)
+
+A jornada passa a ter oito etapas: a etapa 7 é "A conta" (h1 "A conta para o proprietário", `?v=2.0&tela=conta`) e a Conclusão passa a ser a etapa 8. Progresso, controles, URL, teclado, região viva, evidências, pose e conteúdo dessa etapa estão na [Parte B da API-ECONOMIA](API-ECONOMIA.md), que prevalece sobre as menções a "sete etapas", "etapa 7 (Conclusão)" e "Em E14, 'Avançar história' leva à etapa 7" deste contrato. Todo o resto continua valendo.
