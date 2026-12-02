@@ -1,0 +1,61 @@
+{
+  "id": "T-030-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R3",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "e2e/aceitacao.spec.ts",
+    "orquestracao/tarefas/T-030.json",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/ACEITACAO-01.md",
+    "orquestracao/tarefas/ACABAMENTO-01.md",
+    "dados/canonico/estados_esperados.json",
+    "design/branding/ACCESSIBILITY.md"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: o portão falha só no passo e2e, na Aceitação 4 (posição da linha) e no teste FICHA-01; fica verde junto com a interface T-031"
+    },
+    {
+      "id": "C2",
+      "esperado": "teste FICHA-01 mede a linha contra a área visível do ancestral rolável e contra a janela nos nove passos, sem rolar e sem supor o layout"
+    },
+    {
+      "id": "C3",
+      "esperado": "auxiliar da Aceitação 4 segue o v2.5: uma ocorrência, depois do título e antes de \"Período normal\"; nenhuma outra asserção removida ou afrouxada"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem esperas fixas, retries, testes pulados, any implícito ou leitura de src/"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente e2e/aceitacao.spec.ts alterado"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Eu aprovo o R3. Arrume a linha cortada. Posteriormente vemos a aceitação do produto.'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-030/diff-completo.patch",
+    "orquestracao/execucoes/T-030/vermelho.md",
+    "orquestracao/execucoes/T-030-a71163a2-6397-496e-b483-81084c99f11c/resposta.md"
+  ],
+  "instrucoes": "Revise de forma independente o candidato T-030 (commit f9f0f98 da branch tarefa/T-030; diff em diff-completo.patch) contra o contrato T-030 e o complemento v2.5 da API-JORNADA (fim de orquestracao/tarefas/API-JORNADA.md). O portão está em vermelho.md: falham só a Aceitação 4, nos três tamanhos, e o FICHA-01, em 1280 e 1440, pelos motivos esperados. Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Confira: (1) o auxiliar conferirLinhaFichaTecnicaNoCartao trocou só a exigência de vir depois de \"Procedimento:\" pela posição do v2.5 (uma ocorrência, depois do título, antes de \"Período normal\") e não afrouxou outra asserção; (2) o FICHA-01 percorre E00 a E07 por clique e a Conclusão, deriva a linha esperada de estados_esperados.json, localiza um único elemento com o texto exato, mede contra a área visível do primeiro ancestral com overflow-y auto ou scroll e contra a janela com tolerância de 1 px, e exige documento sem rolagem e scrollTop 0, sem condição sempre verdadeira; (3) o teste passaria com uma implementação correta do v2.5 em que a linha fica no cabeçalho do cartão, inclusive quando quebra para baixo do título, e não depende de classe ou tag; (4) sem esperas fixas, retries, test.skip/fixme, any implícito, dependências novas nem leitura de src/; (5) somente e2e/aceitacao.spec.ts mudou. Avalie C1 a C5. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "f9f0f98 (tarefa/T-030)",
+    "implementacao": "T-031 na mesma branch",
+    "julgamento": "juiz-gemini, contrato T-031-J, em conjunto com o T-031"
+  }
+}

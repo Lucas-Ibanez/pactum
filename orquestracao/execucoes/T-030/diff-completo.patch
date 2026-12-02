@@ -1,0 +1,338 @@
+diff --git a/e2e/aceitacao.spec.ts b/e2e/aceitacao.spec.ts
+index 8d3ee05..e5d50ec 100644
+--- a/e2e/aceitacao.spec.ts
++++ b/e2e/aceitacao.spec.ts
+@@ -122,6 +122,30 @@ interface LinhaSensibilidadeContrato {
+   readonly diferencaUsd: number;
+ }
+ 
++interface RetanguloMedido {
++  readonly left: number;
++  readonly right: number;
++  readonly top: number;
++  readonly bottom: number;
++  readonly width: number;
++  readonly height: number;
++}
++
++interface MedicaoLinhaFichaTecnica {
++  readonly totalElementos: number;
++  readonly visivel: boolean;
++  readonly ancestralEncontrado: boolean;
++  readonly cabeNoAncestral: boolean;
++  readonly cabeNaJanela: boolean;
++  readonly documentoNaoRola: boolean;
++  readonly scrollTopAncestral: number | null;
++  readonly scrollYDocumento: number;
++  readonly scrollHeightDocumento: number;
++  readonly janela: { readonly width: number; readonly height: number };
++  readonly retanguloElemento: RetanguloMedido | null;
++  readonly areaVisivelAncestral: RetanguloMedido | null;
++}
++
+ const estadosEsperados: readonly EstadoEsperado[] = JSON.parse(
+   readFileSync(resolve('dados/canonico/estados_esperados.json'), 'utf8'),
+ ) as EstadoEsperado[];
+@@ -723,13 +747,17 @@ async function fecharVisor(dialogo: Locator): Promise<void> {
+   await expect(dialogo).toBeHidden();
+ }
+ 
++function linhaFichaTecnicaEsperada(emitida: boolean): string {
++  return emitida ? 'Ficha técnica: emitida' : 'Ficha técnica: ainda não emitida';
++}
++
+ function conferirLinhaFichaTecnicaNoCartao(
+   textoCartaoAgua: string,
+   emitida: boolean,
+   contexto: string,
+ ): void {
+-  const linhaEsperada = emitida ? 'Ficha técnica: emitida' : 'Ficha técnica: ainda não emitida';
+-  const linhaProibida = emitida ? 'Ficha técnica: ainda não emitida' : 'Ficha técnica: emitida';
++  const linhaEsperada = linhaFichaTecnicaEsperada(emitida);
++  const linhaProibida = linhaFichaTecnicaEsperada(!emitida);
+ 
+   expect(
+     textoCartaoAgua,
+@@ -740,16 +768,213 @@ function conferirLinhaFichaTecnicaNoCartao(
+     `${contexto}: cartão "Água da rede" não pode exibir "${linhaProibida}"`,
+   ).not.toContain(linhaProibida);
+ 
+-  const posProcedimento = textoCartaoAgua.indexOf('Procedimento:');
++  const ocorrenciasLinha = textoCartaoAgua.split(linhaEsperada).length - 1;
++  expect(
++    ocorrenciasLinha,
++    `${contexto}: "${linhaEsperada}" deve aparecer exatamente uma vez no cartão "Água da rede"`,
++  ).toBe(1);
++
++  const ocorrenciasRotulo = textoCartaoAgua.split('Ficha técnica:').length - 1;
++  expect(
++    ocorrenciasRotulo,
++    `${contexto}: o rótulo "Ficha técnica:" deve aparecer exatamente uma vez no cartão "Água da rede"`,
++  ).toBe(1);
++
++  const tituloCartao = 'Água da rede';
++  const posTitulo = textoCartaoAgua.indexOf(tituloCartao);
+   const posFicha = textoCartaoAgua.indexOf(linhaEsperada);
++  const posPeriodoNormal = textoCartaoAgua.indexOf('Período normal');
++
++  expect(
++    posTitulo,
++    `${contexto}: cartão "Água da rede" deve exibir o título "${tituloCartao}"`,
++  ).toBeGreaterThanOrEqual(0);
+   expect(
+-    posProcedimento,
+-    `${contexto}: cartão "Água da rede" deve exibir "Procedimento:" antes da ficha técnica`,
++    posPeriodoNormal,
++    `${contexto}: cartão "Água da rede" deve exibir "Período normal"`,
+   ).toBeGreaterThanOrEqual(0);
+   expect(
+     posFicha,
+-    `${contexto}: "${linhaEsperada}" deve aparecer depois de "Procedimento:"`,
+-  ).toBeGreaterThan(posProcedimento);
++    `${contexto}: "${linhaEsperada}" deve aparecer depois do título "${tituloCartao}"`,
++  ).toBeGreaterThanOrEqual(posTitulo + tituloCartao.length);
++  expect(
++    posFicha,
++    `${contexto}: "${linhaEsperada}" deve aparecer antes de "Período normal"`,
++  ).toBeLessThan(posPeriodoNormal);
++
++  expect(
++    textoCartaoAgua,
++    `${contexto}: cartão "Água da rede" deve continuar exibindo "Procedimento:"`,
++  ).toContain('Procedimento:');
++}
++
++async function conferirLinhaFichaTecnicaVisivelSemRolar(
++  page: Page,
++  emitida: boolean,
++  contexto: string,
++): Promise<void> {
++  const linhaEsperada = linhaFichaTecnicaEsperada(emitida);
++  const cartaoAgua = page.getByRole('region', { name: 'Água da rede' });
++  await expect(
++    cartaoAgua,
++    `${contexto}: região "Água da rede" deve existir uma única vez`,
++  ).toHaveCount(1);
++  await expect(
++    cartaoAgua,
++    `${contexto}: região "Água da rede" deve estar visível`,
++  ).toBeVisible();
++
++  await expect
++    .poll(
++      async (): Promise<MedicaoLinhaFichaTecnica> =>
++        cartaoAgua.evaluate((regiao, textoEsperado): MedicaoLinhaFichaTecnica => {
++          const norm = (texto: string): string => texto.replace(/[\s\u00a0\u202f]+/g, ' ').trim();
++          const janela = { width: window.innerWidth, height: window.innerHeight };
++          const scrollHeightDocumento = document.documentElement.scrollHeight;
++          const scrollYDocumento = window.scrollY;
++          const documentoNaoRola = scrollHeightDocumento <= janela.height + 1;
++
++          const candidatos = [...regiao.querySelectorAll('*')].filter(
++            (no): no is HTMLElement =>
++              no instanceof HTMLElement && norm(no.innerText) === textoEsperado,
++          );
++          const folhas = candidatos.filter(
++            (el) => !candidatos.some((outro) => outro !== el && el.contains(outro)),
++          );
++
++          const alvo = folhas[0];
++          if (folhas.length !== 1 || !alvo) {
++            return {
++              totalElementos: folhas.length,
++              visivel: false,
++              ancestralEncontrado: false,
++              cabeNoAncestral: false,
++              cabeNaJanela: false,
++              documentoNaoRola,
++              scrollTopAncestral: null,
++              scrollYDocumento,
++              scrollHeightDocumento,
++              janela,
++              retanguloElemento: null,
++              areaVisivelAncestral: null,
++            };
++          }
++
++          const rectEl = alvo.getBoundingClientRect();
++          const retanguloElemento: RetanguloMedido = {
++            left: rectEl.left,
++            right: rectEl.right,
++            top: rectEl.top,
++            bottom: rectEl.bottom,
++            width: rectEl.width,
++            height: rectEl.height,
++          };
++
++          let visivelNaArvore = true;
++          let noVis: HTMLElement | null = alvo;
++          while (noVis) {
++            const est = getComputedStyle(noVis);
++            if (
++              est.display === 'none' ||
++              est.visibility === 'hidden' ||
++              est.visibility === 'collapse' ||
++              Number.parseFloat(est.opacity) <= 0
++            ) {
++              visivelNaArvore = false;
++              break;
++            }
++            noVis = noVis.parentElement;
++          }
++          const visivel =
++            visivelNaArvore &&
++            rectEl.width > 0 &&
++            rectEl.height > 0 &&
++            alvo.getClientRects().length > 0;
++
++          let ancestralRolavel: HTMLElement | null = null;
++          let atual: HTMLElement | null = alvo.parentElement;
++          while (atual && atual !== document.body && atual !== document.documentElement) {
++            const overflowY = getComputedStyle(atual).overflowY;
++            if (overflowY === 'auto' || overflowY === 'scroll') {
++              ancestralRolavel = atual;
++              break;
++            }
++            atual = atual.parentElement;
++          }
++
++          const toleranciaPx = 1;
++          const cabeNaJanela =
++            rectEl.left >= -toleranciaPx &&
++            rectEl.right <= janela.width + toleranciaPx &&
++            rectEl.top >= -toleranciaPx &&
++            rectEl.bottom <= janela.height + toleranciaPx;
++
++          if (!ancestralRolavel) {
++            return {
++              totalElementos: folhas.length,
++              visivel,
++              ancestralEncontrado: false,
++              cabeNoAncestral: false,
++              cabeNaJanela,
++              documentoNaoRola,
++              scrollTopAncestral: null,
++              scrollYDocumento,
++              scrollHeightDocumento,
++              janela,
++              retanguloElemento,
++              areaVisivelAncestral: null,
++            };
++          }
++
++          const rectAnc = ancestralRolavel.getBoundingClientRect();
++          const visLeft = rectAnc.left + ancestralRolavel.clientLeft;
++          const visTop = rectAnc.top + ancestralRolavel.clientTop;
++          const visWidth = ancestralRolavel.clientWidth;
++          const visHeight = ancestralRolavel.clientHeight;
++          const areaVisivelAncestral: RetanguloMedido = {
++            left: visLeft,
++            right: visLeft + visWidth,
++            top: visTop,
++            bottom: visTop + visHeight,
++            width: visWidth,
++            height: visHeight,
++          };
++
++          const cabeNoAncestral =
++            rectEl.left >= areaVisivelAncestral.left - toleranciaPx &&
++            rectEl.right <= areaVisivelAncestral.right + toleranciaPx &&
++            rectEl.top >= areaVisivelAncestral.top - toleranciaPx &&
++            rectEl.bottom <= areaVisivelAncestral.bottom + toleranciaPx;
++
++          return {
++            totalElementos: folhas.length,
++            visivel,
++            ancestralEncontrado: true,
++            cabeNoAncestral,
++            cabeNaJanela,
++            documentoNaoRola,
++            scrollTopAncestral: ancestralRolavel.scrollTop,
++            scrollYDocumento,
++            scrollHeightDocumento,
++            janela,
++            retanguloElemento,
++            areaVisivelAncestral,
++          };
++        }, linhaEsperada),
++      {
++        message: `${contexto}: "${linhaEsperada}" deve estar visível e inteira na área visível do ancestral rolável e da janela, sem rolar`,
++      },
++    )
++    .toMatchObject({
++      totalElementos: 1,
++      visivel: true,
++      ancestralEncontrado: true,
++      cabeNoAncestral: true,
++      cabeNaJanela: true,
++      documentoNaoRola: true,
++      scrollTopAncestral: 0,
++      scrollYDocumento: 0,
++    });
+ }
+ 
+ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem interpretar painel (roteiro §20.1 item 1)', async ({
+@@ -1140,8 +1365,8 @@ test('Aceitação 4 — antes da ficha D19, cálculo não aparece como revisão
+     `E02 deve listar "${nomeBotaoAbrir(d19)}"`,
+   ).toBeVisible();
+ 
+-  // 4. Decisão D1 (opção A, API-JORNADA v2.4): linha "Ficha técnica" no cartão de água
+-  //    (vermelho documentado até T-029):
++  // 4. Decisão D1 (opção A, API-JORNADA v2.4 e v2.5): linha "Ficha técnica" no cabeçalho do cartão de água
++  //    (vermelho documentado até T-031):
+   //    - E00 e E01: "Ficha técnica: ainda não emitida" (sem citar D19)
+   //    - E02 em diante (onde o cartão de água aparece: E02..E07) e resumo da Conclusão: "Ficha técnica: emitida"
+   await page.goto('/?v=2.0&evento=E00');
+@@ -1943,3 +2168,52 @@ test('Aceitação 12 — documentos sintéticos, cabeçalho e analista fictício
+     'nenhuma requisição pode sair da origem local durante toda a jornada',
+   ).toEqual([]);
+ });
++
++test('FICHA-01 — linha Ficha técnica inteira na área visível, sem rolar, de E00 a E07 e na Conclusão (API-JORNADA v2.5)', async ({
++  page,
++}) => {
++  const viewport = page.viewportSize();
++  const rotuloViewport = viewport ? `${viewport.width}×${viewport.height}` : 'viewport';
++  const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
++  const eventosComCartaoAgua = ['E00', 'E01', 'E02', 'E03', 'E04', 'E05', 'E06', 'E07'] as const;
++
++  await page.goto('/?v=2.0&evento=E00');
++
++  for (const [indice, idEvento] of eventosComCartaoAgua.entries()) {
++    if (indice > 0) {
++      await expect(botaoAvancar).toBeVisible();
++      await botaoAvancar.click();
++      await expect.poll(() => new URL(page.url()).search).toBe(`?v=2.0&evento=${idEvento}`);
++    }
++
++    const contexto = `FICHA-01 (${idEvento}, ${rotuloViewport})`;
++    await esperarPassoEvento(page, idEvento);
++    await esperarFalaDaAnalista(page, obterFalaEsperada(idEvento), contexto);
++    if (indice > 0) {
++      await esperarAnuncioRegiaoViva(
++        page,
++        etapaDoEvento(idEvento),
++        obterFalaEsperada(idEvento),
++        contexto,
++      );
++    }
++
++    const estado = obterEstado(idEvento);
++    await conferirLinhaFichaTecnicaVisivelSemRolar(
++      page,
++      estado.routine_finding_issued,
++      contexto,
++    );
++  }
++
++  await page.goto('/?v=2.0&tela=conclusao');
++  const contextoConclusao = `FICHA-01 (Conclusão, ${rotuloViewport})`;
++  await esperarTituloEtapa(page, obterEtapaPorNumero(8));
++  await esperarFalaDaAnalista(page, obterFalaEsperada('conclusao'), contextoConclusao);
++  const estadoConclusao = obterEstado('E14');
++  await conferirLinhaFichaTecnicaVisivelSemRolar(
++    page,
++    estadoConclusao.routine_finding_issued,
++    contextoConclusao,
++  );
++});
