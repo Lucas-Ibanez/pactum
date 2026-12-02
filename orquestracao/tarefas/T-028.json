@@ -6,8 +6,10 @@
   "modelo": "gemini-4-neon-high",
   "esforco": "high",
   "comandos": [],
-  "anexos": [],
-  "ciclos": 0,
+  "anexos": [
+    "orquestracao/execucoes/T-028/retorno-ciclo1.md"
+  ],
+  "ciclos": 1,
   "replanejamentos": 0,
   "aprovacaoPlano": {
     "responsavel": "Lucas",
@@ -34,7 +36,7 @@
     "design/branding/ACCESSIBILITY.md",
     "e2e/"
   ],
-  "instrucoes": "Leia orquestracao/tarefas/ACEITACAO-01.md inteiro. Crie e2e/aceitacao.spec.ts com um test por critério do roteiro §20.1, na ordem de 1 a 12, cada nome começando por \"Aceitação <n> — \" e citando o roteiro §20.1, exatamente como a seção \"Regras dos testes de aceitação\" descreve, sem ver a implementação (não leia src/). Os valores esperados vêm das expectativas, do manifesto, dos documentos e dos contratos de API, nunca de código da interface. A decisão D1 do Lucas foi a opção A (registrada no ACEITACAO-01.md e no complemento v2.4 da API-JORNADA): no critério 4, exija \"Ficha técnica: ainda não emitida\" em E00 e E01 e \"Ficha técnica: emitida\" de E02 a E07 e no resumo da Conclusão (o cartão de água só aparece nas etapas 2 a 4 e na Conclusão), e a ausência da linha na etapa 1; esse trecho fica vermelho até a interface T-029. Pode ler os e2e existentes para reaproveitar o estilo dos auxiliares, mas não os altere nem os importe; o arquivo novo é autocontido. TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries, waitForTimeout nem esperas fixas; expect.poll para leituras depois de tecla, troca de passo ou carregamento do visor. Prefira URL direta; só os critérios 6 e 12 percorrem a jornada inteira, uma vez por projeto. Mantenha o e2e total perto de 2 min nos três projetos. Se um critério falhar contra a interface atual por motivo diferente do previsto, mantenha o teste estrito e relate a falha nos riscos.",
+  "instrucoes": "CICLO 1 (correção): leia o anexo retorno-ciclo1.md e o item 9 corrigido de orquestracao/tarefas/ACEITACAO-01.md e corrija só o teste \"Aceitação 9\" de e2e/aceitacao.spec.ts, como o anexo descreve: o cartão \"Água da rede\" não aparece de E08 a E14, então o critério 9 passa a ser conferido pelas falas de E11 e E12, pelas evidências D12 e D13, pela ausência de texto que dê o achado por encerrado ou o plano por eficaz de E11 a E14 e pelo resumo da Conclusão. Não altere nenhum outro teste, em especial o \"Aceitação 4\", cujo vermelho é esperado até a T-029. Mesmas regras gerais: TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries, waitForTimeout nem esperas fixas; expect.poll depois de trocar de passo; não leia src/.",
   "artefatos": [
     "e2e/aceitacao.spec.ts"
   ],
@@ -68,5 +70,14 @@
     "julgamento": "juiz-gemini junto com a T-029 (T-029-J)",
     "aprovacaoR3": "Lucas, com a matriz de aceitação",
     "integracao": "Lucas"
-  }
+  },
+  "historicoCiclos": [
+    {
+      "ciclo": 0,
+      "run": "T-028-72be0d5f-6966-41f2-8e7a-3c7ea2f3ca97",
+      "candidato": "5528c23",
+      "portao": "BOOT-completo-ce157b84 (6 falhas: Aceitação 4 esperada; Aceitação 9 por erro do contrato, corrigido em 0cf3819)"
+    }
+  ],
+  "instrucoesCiclo0": "Leia orquestracao/tarefas/ACEITACAO-01.md inteiro. Crie e2e/aceitacao.spec.ts com um test por critério do roteiro §20.1, na ordem de 1 a 12, cada nome começando por \"Aceitação <n> — \" e citando o roteiro §20.1, exatamente como a seção \"Regras dos testes de aceitação\" descreve, sem ver a implementação (não leia src/). Os valores esperados vêm das expectativas, do manifesto, dos documentos e dos contratos de API, nunca de código da interface. A decisão D1 do Lucas foi a opção A (registrada no ACEITACAO-01.md e no complemento v2.4 da API-JORNADA): no critério 4, exija \"Ficha técnica: ainda não emitida\" em E00 e E01 e \"Ficha técnica: emitida\" de E02 a E07 e no resumo da Conclusão (o cartão de água só aparece nas etapas 2 a 4 e na Conclusão), e a ausência da linha na etapa 1; esse trecho fica vermelho até a interface T-029. Pode ler os e2e existentes para reaproveitar o estilo dos auxiliares, mas não os altere nem os importe; o arquivo novo é autocontido. TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries, waitForTimeout nem esperas fixas; expect.poll para leituras depois de tecla, troca de passo ou carregamento do visor. Prefira URL direta; só os critérios 6 e 12 percorrem a jornada inteira, uma vez por projeto. Mantenha o e2e total perto de 2 min nos três projetos. Se um critério falhar contra a interface atual por motivo diferente do previsto, mantenha o teste estrito e relate a falha nos riscos."
 }
