@@ -1,0 +1,54 @@
+{
+  "id": "T-027-R",
+  "papel": "revisor-claude",
+  "estado": "autorizada",
+  "risco": "R2",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "escrita": [],
+  "comandos": [],
+  "artefatos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "leitura": [
+    "orquestracao/tarefas/T-027.json",
+    "orquestracao/tarefas/ACABAMENTO-01.md",
+    "src/estilos/"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0; o passo varredura continua verde"
+    },
+    {
+      "id": "C2",
+      "esperado": "fonteForaDaCamada aceita \"font-family: var(--p-font-x)\" e \"font-family:var(--p-font-x)\" e acusa \"font-family: Arial\", \"font-family:Arial\" e \"@font-face\" (prova do orquestrador por script descartável)"
+    },
+    {
+      "id": "C3",
+      "esperado": "demais regras, mensagens e código de saída inalterados; importar o módulo não executa a varredura"
+    },
+    {
+      "id": "C4",
+      "esperado": "somente ferramentas/varredura.ts alterado"
+    }
+  ],
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo o ACABAMENTO-01, pode rodar T-026 e T-027'"
+  },
+  "anexos": [
+    "orquestracao/execucoes/T-027/diff-completo.patch",
+    "orquestracao/execucoes/T-027/portao.md",
+    "orquestracao/execucoes/T-027/prova.md",
+    "orquestracao/execucoes/T-027/varredura-fonte.md",
+    "orquestracao/execucoes/T-027-552458b5-999d-42f9-8924-d18d04bef1e8/resposta.md"
+  ],
+  "instrucoes": "Revise de forma independente a tarefa T-027 (regra A6 do ACABAMENTO-01, escalada VARREDURA-FONTE). Candidato: commit cc35f5c da branch tarefa/T-027, que parte da main 5b945d2; o diff completo de ferramentas/varredura.ts está no anexo diff-completo.patch (você não lê ferramentas/: julgue pelo diff, que contém o arquivo inteiro antes e depois). Portão no anexo portao.md (rodada 1 com uma falha de rede ERR_NETWORK_CHANGED num e2e; repetição BOOT-completo-638040ad com código 0, e2e 90/90). Prova do orquestrador no anexo prova.md. Predefinição de cotas 1 (ARQ-05): mesmo modelo do autor; confira por conta própria. Confira: (1) fonteForaDaCamada é pura, exportada, usa exatamente /font-familys*:(?!s*var(--p-font-)/ e /@font-face/, e aceita var(--p-font-…) com e sem espaço; (2) o laço chama a função com a mesma mensagem \"Fonte fora da camada gerada\"; (3) todas as demais regras, expressões, mensagens, a ordem das conferências e o process.exitCode=1 ficaram idênticos (compare linha a linha no diff); (4) a execução (package.json, laços, saída) só roda com entrada(import.meta.url), e importar o módulo não tem efeito colateral; (5) a mudança não afrouxa a varredura além do caso do espaço (por exemplo, font-family: Arial continua acusado); (6) a falha da rodada 1 é de fato alheia ao candidato. Avalie C1 a C4 do T-027. Veredito: APROVADO só sem achado bloqueante nem importante pendente; PRONTO_FRACO se restarem só lacunas importantes; REPROVADO se houver achado bloqueante. Cite arquivo e linha.",
+  "cadeia": {
+    "candidato": "cc35f5c (tarefa/T-027)",
+    "julgamento": "juiz-gemini, contrato T-027-J"
+  }
+}
