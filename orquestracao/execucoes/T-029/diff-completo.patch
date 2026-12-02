@@ -1,0 +1,29 @@
+diff --git a/src/textos/pt-BR.ts b/src/textos/pt-BR.ts
+index d842604..13f6671 100644
+--- a/src/textos/pt-BR.ts
++++ b/src/textos/pt-BR.ts
+@@ -176,6 +176,8 @@ export const textos = {
+         `Total completo do mês: ${volumeOuDesconhecido}`,
+       desconhecido: 'desconhecido',
+       procedimentoPrefixo: 'Procedimento:',
++      fichaTecnicaAindaNaoEmitida: 'Ficha técnica: ainda não emitida',
++      fichaTecnicaEmitida: 'Ficha técnica: emitida',
+     },
+     aporte: {
+       titulo: 'Aporte comunitário',
+diff --git a/src/ui/CartoesAssunto.tsx b/src/ui/CartoesAssunto.tsx
+index b7d7306..6dc4647 100644
+--- a/src/ui/CartoesAssunto.tsx
++++ b/src/ui/CartoesAssunto.tsx
+@@ -182,6 +182,11 @@ function CartaoAgua({ projecao }: { readonly projecao: ProjecaoCaso }) {
+             visual={visualProcedimentoAgua[projecao.water_procedure]}
+           />
+         </div>
++        <p className="linha-dado">
++          {projecao.routine_finding_issued
++            ? textos.cartoes.agua.fichaTecnicaEmitida
++            : textos.cartoes.agua.fichaTecnicaAindaNaoEmitida}
++        </p>
+       </div>
+     </section>
+   );
