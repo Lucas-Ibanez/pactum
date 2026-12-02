@@ -1,0 +1,84 @@
+{
+  "id": "T-025",
+  "papel": "interface",
+  "risco": "R3",
+  "estado": "autorizada",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "comandos": [],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo o ACABAMENTO-01, pode rodar T-026 e T-027'"
+  },
+  "decisao": "ACABAMENTO-01",
+  "escrita": [
+    "src/ui/useRegiaoRolavel.ts",
+    "src/telas/Jornada.tsx",
+    "src/ui/EvidenciasPasso.tsx",
+    "src/ui/ContaProprietario.tsx",
+    "src/ui/SensibilidadesDialogo.tsx",
+    "src/ui/DocumentoMarkdown.tsx",
+    "src/ui/DocumentoAbertura.tsx",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/ACABAMENTO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "src/App.tsx",
+    "src/telas/",
+    "src/ui/",
+    "src/textos/pt-BR.ts",
+    "src/estilos/",
+    "docs/stack-v2.md",
+    "design/branding/"
+  ],
+  "instrucoes": "Leia orquestracao/tarefas/ACABAMENTO-01.md inteiro e implemente A1, A2 e A4, sem mudar mais nada do comportamento. (A1) Crie src/ui/useRegiaoRolavel.ts, um gancho React que recebe a ref de um contêiner e devolve se ele excede a área visível (diferença maior que 1 px na vertical ou na horizontal), reavaliado ao montar, com ResizeObserver no contêiner e no conteúdo, em resize da janela e quando a dependência de passo mudar; use-o nos seis contêineres da regra (Jornada.tsx .assuntos-regiao, EvidenciasPasso, ContaProprietario .conta-regiao, SensibilidadesDialogo .sensibilidades-tabela-regiao, DocumentoMarkdown .tabela-scroll e DocumentoAbertura .tabela-scroll) para pôr tabIndex={0} só quando houver excesso e nenhum tabIndex sem excesso, mantendo papel, nome acessível, refs e classes existentes. Na DocumentoAbertura e na DocumentoMarkdown, a tabela é renderizada por um componente do react-markdown: extraia um pequeno componente de tabela rolável para poder usar o gancho. (A2) Em src/estilos/app.css, garanta que o contorno de foco (2 px com outline-offset de 3 px, já definido no kit) de qualquer controle dentro de .conta-regiao e das demais regiões roláveis caiba inteiro na área visível, por exemplo com padding interno de pelo menos 6 px nessas regiões, sem mudar o layout visível além disso e sem rolagem do documento nos três tamanhos. (A4) Remova de src/textos/pt-BR.ts as chaves textos.jornada.colunaNarrativaRegiao e textos.evidencias.abrirDocumento, que não têm uso; confira que nenhum arquivo as usa. Não altere testes nem arquivos fora da escrita, sem dependências novas, TypeScript estrito, sem any. Você não roda testes: o orquestrador roda o portão, com os e2e do T-024 como oráculo.",
+  "artefatos": [
+    "src/ui/useRegiaoRolavel.ts",
+    "src/telas/Jornada.tsx",
+    "src/ui/EvidenciasPasso.tsx",
+    "src/ui/ContaProprietario.tsx",
+    "src/ui/SensibilidadesDialogo.tsx",
+    "src/ui/DocumentoMarkdown.tsx",
+    "src/ui/DocumentoAbertura.tsx",
+    "src/textos/pt-BR.ts",
+    "src/estilos/app.css"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0 com os e2e do T-024 presentes e inalterados"
+    },
+    {
+      "id": "C2",
+      "esperado": "A1 nos seis contêineres por um gancho único, reavaliado em resize, troca de passo e mudança de conteúdo"
+    },
+    {
+      "id": "C3",
+      "esperado": "A2: contorno de foco inteiro nas regiões roláveis; A4: duas chaves removidas sem uso remanescente"
+    },
+    {
+      "id": "C4",
+      "esperado": "sem regressão na jornada, no visor e na etapa 7; sem rolagem do documento; acessibilidade do kit"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os arquivos da escrita alterados; nenhuma dependência nova"
+    }
+  ],
+  "cadeia": {
+    "ordem": "T-024 (e2e em vermelho) → T-025, na branch tarefa/T-025 que parte de tarefa/T-024",
+    "revisao": "revisor-claude, contrato T-025-R",
+    "julgamento": "juiz-gemini, contrato T-025-J, em conjunto com o T-024",
+    "aprovacaoR3": "Lucas, em conjunto com o T-024",
+    "integracao": "Lucas"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "T-024",
+  "papel": "usabilidade",
+  "risco": "R3",
+  "estado": "autorizada",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "comandos": [],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo o ACABAMENTO-01, pode rodar T-026 e T-027'"
+  },
+  "decisao": "ACABAMENTO-01",
+  "escrita": [
+    "e2e/jornada.spec.ts",
+    "e2e/evidencias.spec.ts",
+    "e2e/economia.spec.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/ACABAMENTO-01.md",
+    "orquestracao/tarefas/API-JORNADA.md",
+    "orquestracao/tarefas/API-EVIDENCIAS.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "orquestracao/tarefas/API-INTERFACE-REPLAY.md",
+    "dados/canonico/documentos_manifesto.json",
+    "dados/canonico/eventos.json",
+    "dados/canonico/documentos/",
+    "design/branding/COMPONENTS.md",
+    "design/branding/ACCESSIBILITY.md"
+  ],
+  "instrucoes": "Leia orquestracao/tarefas/ACABAMENTO-01.md inteiro. Acrescente e2e para as regras A1, A2 e A3, sem ver a implementação, e corrija o caso teórico de layout; não remova nem afrouxe nenhuma asserção existente. (A1) Em cada contêiner listado na regra (assuntos, \"Evidências deste passo\", \"Conta do cenário\", \"Tabela de sensibilidades\", tabela de documento no visor, \"Metadados do documento\" no diálogo do D01), meça no navegador se o conteúdo excede a área visível (diferença maior que 1 px entre scrollHeight e clientHeight ou entre scrollWidth e clientWidth) e exija: sem excesso, o contêiner não tem tabindex e não recebe foco por Tab (a sequência de Tab passa do controle anterior ao seguinte sem parar nele); com excesso, tabindex=\"0\" e foco visível quando alcançado por Tab. Cubra pelo menos um caso sem excesso (por exemplo assuntos e evidências em E01 a 1920 × 1080, onde o conteúdo cabe) e um com excesso (por exemplo \"Conta do cenário\" a 1280 × 720), descobrindo a situação pela medição, não por suposição sobre o layout; se num projeto um caso não ocorrer, o teste confere a regra para o que ocorreu, sem pular. Ponha os casos de assuntos e evidências em e2e/jornada.spec.ts ou e2e/evidencias.spec.ts e os da etapa 7 em e2e/economia.spec.ts. (A2) Na etapa 7, foque \"Ver sensibilidades\" por teclado e exija que o retângulo do contorno de foco (retângulo do botão expandido por largura do outline mais outline-offset, lidos do estilo computado) caiba inteiro dentro do retângulo visível da região rolável que o contém. (A3) Exija que os selos \"Documento sintético\" (visor) e \"Hipótese do caso\" (etapa 7) contenham, além do texto, um elemento gráfico visível (svg ou img) oculto para leitores de tela (aria-hidden=\"true\" ou alt vazio); e que as células numéricas das tabelas \"Comparação em três anos\" e \"Dez cenários\" tenham text-align right ou end e font-variant-numeric com tabular-nums no estilo computado. (Layout) Em e2e/evidencias.spec.ts, no atalho listaInteiraNaJanela do teste de lista de E00, exija também que o último botão termine dentro da seção (bottom do último botão menor ou igual ao bottom da seção mais 1). Use expect.poll para estados que dependem de medição depois de redimensionar ou trocar de passo e para leituras de foco depois de tecla. Os testes de A1 e A2 devem falhar agora (vermelho) com a interface atual, que mantém tabindex fixo e corta 2 px do contorno; os de A3 e o de layout devem passar já. TypeScript estrito, sem any implícito, sem dependências novas, sem test.skip, test.fixme, retries nem esperas fixas; mantenha o tempo do e2e perto do atual (cerca de 2 min nos três projetos).",
+  "artefatos": [
+    "e2e/jornada.spec.ts",
+    "e2e/evidencias.spec.ts",
+    "e2e/economia.spec.ts"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "vermelho documentado: o portão falha só no passo e2e, nos testes de A1 e A2; A3 e o caso de layout passam; fica verde junto com a interface T-025"
+    },
+    {
+      "id": "C2",
+      "esperado": "A1 coberta nos dois sentidos (sem excesso fora do Tab; com excesso focável), com a situação descoberta por medição"
+    },
+    {
+      "id": "C3",
+      "esperado": "A2 e A3 cobertas; caso teórico de layout fechado"
+    },
+    {
+      "id": "C4",
+      "esperado": "nenhuma asserção existente removida ou afrouxada; sem esperas fixas, retries ou testes pulados"
+    },
+    {
+      "id": "C5",
+      "esperado": "somente os três arquivos de e2e alterados"
+    }
+  ],
+  "cadeia": {
+    "implementacao": "usabilidade via executar.mjs, na branch tarefa/T-024 a partir da main",
+    "vermelho": "orquestrador registra a falha esperada",
+    "revisao": "revisor-claude, contrato T-024-R",
+    "julgamento": "juiz-gemini junto com a interface T-025",
+    "aprovacaoR3": "Lucas, em conjunto com o T-025",
+    "integracao": "Lucas"
+  }
+}

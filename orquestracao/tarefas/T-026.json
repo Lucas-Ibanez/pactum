@@ -1,0 +1,51 @@
+{
+  "id": "T-026",
+  "papel": "oraculo",
+  "risco": "R2",
+  "estado": "autorizada",
+  "modelo": "gemini-4-neon-high",
+  "esforco": "high",
+  "comandos": [],
+  "anexos": [],
+  "ciclos": 0,
+  "replanejamentos": 0,
+  "aprovacaoPlano": {
+    "responsavel": "Lucas",
+    "data": "2026-12-02",
+    "referencia": "Mensagem do Lucas no chat VS Code: 'Aprovo o ACABAMENTO-01, pode rodar T-026 e T-027'"
+  },
+  "decisao": "ACABAMENTO-01",
+  "escrita": [
+    "testes/economia.oraculo.test.ts"
+  ],
+  "leitura": [
+    "orquestracao/tarefas/ACABAMENTO-01.md",
+    "orquestracao/tarefas/API-ECONOMIA.md",
+    "docs/roteiro-v2.md"
+  ],
+  "instrucoes": "Leia a regra A5 de orquestracao/tarefas/ACABAMENTO-01.md. Em testes/economia.oraculo.test.ts, troque só as duas conferências de percentualEquivalente igual a 0,24 (hoje expect(...).toBe(BASE_ESPERADA.percentualEquivalente), por volta das linhas 345 e 427) por expect(...).toBeCloseTo(BASE_ESPERADA.percentualEquivalente, 12). Não mude nenhum outro valor, constante, tolerância ou teste do arquivo. Liste na resposta as linhas mudadas.",
+  "artefatos": [
+    "testes/economia.oraculo.test.ts"
+  ],
+  "criterios": [
+    {
+      "id": "C1",
+      "comando": "npm run portao",
+      "esperado": "código 0"
+    },
+    {
+      "id": "C2",
+      "esperado": "as duas conferências do percentual com toBeCloseTo(…, 12) e nada mais alterado"
+    },
+    {
+      "id": "C3",
+      "esperado": "somente testes/economia.oraculo.test.ts alterado"
+    }
+  ],
+  "cadeia": {
+    "implementacao": "oraculo via executar.mjs, na branch tarefa/T-026 a partir da main",
+    "revisao": "revisor-claude, contrato T-026-R",
+    "julgamento": "juiz-gemini, contrato T-026-J",
+    "integracao": "Lucas, junto com o pacote ACABAMENTO-01"
+  }
+}
