@@ -37,12 +37,15 @@ test('revisor/juiz não recebe escrita; evidência de runner é separada e vincu
   const runner=path.join(dir,'runner');fs.mkdirSync(runner);
   const r=await fixture('require("node:fs").writeFileSync("evidencia.json",JSON.stringify({codigo:0,fixture:true}));console.log("runner da fixture")',{cwd:runner});
   assert.equal(r.codigo,0);assert.equal(capturar(candidato).hash,hash);assert.equal(fs.existsSync(path.join(candidato,'evidencia.json')),false);
-  for(const papel of ['juiz-gemini','batedor'])assert.deepEqual(json(seguro(raiz,`orquestracao/perfis/${papel}.json`)).escopoEscrita,[]);
+  // ARQ-06: perfis agy gerados da predefinição 1, independentemente da predefinição ativa.
+  const { perfilAgy:perfilAgyJ }=await import('../ferramentas/agentes/configurar.mjs');const { montarMatriz:mm }=await import('../ferramentas/agentes/politica.mjs');
+  for(const papel of ['juiz-gemini','batedor'])assert.deepEqual(perfilAgyJ(papel,mm('gemini')[papel]).escopoEscrita,[]);
   const antes=capturar(candidato);fs.writeFileSync(path.join(candidato,'fonte.ts'),'tentativa');assert.throws(()=>validarDiff(antes,capturar(candidato),[]),/rejeitada/);
 });
 test('execução real sem homologação falha antes de chamar modelo; dry-run não autoriza produto',async()=>{
   assert.throws(()=>exigirIsolamento(temporario('.cache/sem-homologacao-')),/ISOLAMENTO_NAO_COMPROVADO/);
-  const r=await executar({papel:'dominio',tarefa:'BOOT-diagnostico',dryRun:true});assert.equal(r.status,'validado_offline');assert.equal(r.contratoAutorizado,false);assert.equal(r.modo,'dry-run');
+  const r=await executar({papel:'dominio',tarefa:'BOOT-diagnostico',dryRun:true,predefinicao:'gemini'});assert.equal(r.status,'validado_offline');
+  await assert.rejects(()=>executar({papel:'dominio',tarefa:'BOOT-diagnostico',dryRun:false,predefinicao:'gemini'}),/só é aceita em dry-run/);assert.equal(r.contratoAutorizado,false);assert.equal(r.modo,'dry-run');
 });
 test('sanitiza credenciais de saídas sem ler armazenamento de autenticação',()=>{
   const s=sanitizar('Bearer fixture-token API_KEY=fixture-secret sk-1234567890abc');
@@ -212,7 +215,7 @@ test('ARQ-05: materialização das predefinições em fixture; a 3 gera revisor 
   const { materializar }=await import('../ferramentas/agentes/configurar.mjs');
   const dir=temporario('.cache/arq05-perfis-');
   fs.mkdirSync(path.join(dir,'.claude/agents'),{recursive:true});fs.mkdirSync(path.join(dir,'orquestracao/perfis'),{recursive:true});
-  for(const f of fs.readdirSync(seguro(raiz,'orquestracao/perfis')))fs.copyFileSync(seguro(raiz,`orquestracao/perfis/${f}`),path.join(dir,'orquestracao/perfis',f));
+  if(fs.existsSync(seguro(raiz,'orquestracao/perfis')))for(const f of fs.readdirSync(seguro(raiz,'orquestracao/perfis')))fs.copyFileSync(seguro(raiz,`orquestracao/perfis/${f}`),path.join(dir,'orquestracao/perfis',f));
   fs.copyFileSync(seguro(raiz,'.claude/agents/orquestrador.md'),path.join(dir,'.claude/agents/orquestrador.md'));
   const nomes=d=>fs.readdirSync(path.join(dir,d)).sort();
   assert.deepEqual(materializar(dir,{matriz:montarMatriz('ambas'),atualizar:true}),{nativos:2,externos:7});
@@ -237,7 +240,7 @@ test('ARQ-04: adaptador desliga a autoatualização do agy em toda execução',(
 });
 test('ARQ-04/05: papel agy é validado offline sem cair na trava antiga de executor',async()=>{
   // interface roda pelo agy nas três predefinições.
-  const r=await executar({papel:'interface',tarefa:'BOOT-diagnostico',dryRun:true}).catch(e=>e);
+  const r=await executar({papel:'interface',tarefa:'BOOT-diagnostico',dryRun:true,predefinicao:'gemini'}).catch(e=>e);
   // BOOT-diagnostico é do papel dominio: a recusa precisa vir do contrato, não do executor.
   assert.ok(r instanceof Error);assert.doesNotMatch(r.message,/Executor/);assert.match(r.message,/Contrato inválido/);
 });

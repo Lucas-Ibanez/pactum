@@ -19,6 +19,8 @@ function perfilClaudeEnxuto(papel,p,skillList){
 }
 const textoNativo='Subagente nativo da predefinição 3 (ARQ-05): roda no Claude Code e consome a assinatura Claude. Responda com o mesmo objeto JSON de veredito do adaptador (veredito, resumo, criterios, achados), citando arquivo e trecho; o orquestrador grava o parecer em orquestracao/execucoes/.';
 
+// Perfil agy materializado a partir da matriz; exportado para os testes do caminho agy (ARQ-06).
+export function perfilAgy(papel,p){return {schema:1,papel,executor:p.executor,provedor:p.modeloPrincipal.provedor,modeloPrincipal:p.modeloPrincipal,reservas:p.reservas,esforco:p.esforco,skills:p.skills,leitura:leituraDoPapel(papel),podeEditarFontes:p.escrita.length>0,escopoEscrita:p.escrita,comandosAutorizados:p.escrita.length?comandosAgente:[],portaoIndependente:papel.startsWith('juiz-'),relatorioGravadoPor:'adaptador',reservasAutomaticas:false,status:'configurado'};}
 export function materializar(base=raiz,{matriz=matrizAtiva,atualizar=false}={}){
   const conflito=!atualizar;
   for(const d of ['.claude/agents','orquestracao/perfis'])fs.mkdirSync(seguro(base,d),{recursive:true});
@@ -34,7 +36,7 @@ export function materializar(base=raiz,{matriz=matrizAtiva,atualizar=false}={}){
       const texto=`---\nname: ${papel}\ndescription: Papel ${papel} da Pactum; escopo e contrato conforme arquitetura v3.\nmodel: ${p.modeloPrincipal.idCli}\neffort: ${p.esforco}\ntools: ${tools}\n${skillList.length?'skills:\n'+skillList.map(s=>'  - '+s).join('\n')+'\n':''}---\nLeia AGENTS.md e docs/arquitetura-agentica-v3.md (Agentes, modelos e escopo).\n${leitura?'Somente leitura. Devolva achados por critério, arquivo e linha; não edite fontes nem rode terminal.':'Escreva apenas os arquivos exatos do contrato autorizado dentro de: '+p.escrita.join(', ')+'.'}\nModelo principal: ${p.modeloPrincipal.nome}; esforço ${p.esforco}. Reservas ordenadas: ${p.reservas.map(r=>r.nome).join(' → ')}; nunca ativar automaticamente.\n${papel==='orquestrador'?textoOrquestrador:textoNativo}\nSkills externas aprovadas (SKILL-01) servem aos papéis via agy, publicadas em .agents/skills/ com ADAPTACAO-PACTUM.md; não instalar no Claude Code.\nConsulte orquestracao/estado-setup.json. A guarda deve negar qualquer ação sem capacidade/contrato comprovados. O perfil configurado não comprova autenticação, esforço efetivo ou isolamento.\n`;
       gravar(seguro(base,`.claude/agents/${papel}.md`),texto,{conflito});
     }else{
-      const perfil={schema:1,papel,executor:p.executor,provedor:p.modeloPrincipal.provedor,modeloPrincipal:p.modeloPrincipal,reservas:p.reservas,esforco:p.esforco,skills:p.skills,leitura:leituraDoPapel(papel),podeEditarFontes:p.escrita.length>0,escopoEscrita:p.escrita,comandosAutorizados:p.escrita.length?comandosAgente:[],portaoIndependente:papel.startsWith('juiz-'),relatorioGravadoPor:'adaptador',reservasAutomaticas:false,status:'configurado'};
+      const perfil=perfilAgy(papel,p);
       gravar(seguro(base,`orquestracao/perfis/${papel}.json`),serializar(perfil),{conflito});
     }
   }

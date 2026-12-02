@@ -93,8 +93,8 @@ const exatos=['PACTUM_PROMPT_SETUP_INICIAL_CODEX.md','AGENT.md','AGENTS.md','CLA
 export function segredo(p){return p.split('/').some(s=>/^\.env(?:\.|$)|^\.dev\.vars(?:\.|$)|^(?:auth|credentials|secrets?)(?:\.|$)|^(?:tokens?|cookies?)\.(?:json|txt)$|\.(?:pem|key|pfx|p12)$/i.test(s)) || /(?:^|\/)(?:\.aws|\.ssh|\.codex|\.git)(?:\/|$)/.test(p);}
 export function protegido(p){return exatos.includes(p)||prefixes.some(prefix=>p.startsWith(prefix))||/(?:^|\/)(?:AGENTS?|CLAUDE|GEMINI)\.md$/i.test(p)||segredo(p);}
 export function dentro(p,escopos){return escopos.some(s=>s.endsWith('/')?p.startsWith(s):p===s);}
-export function validarPerfil(perfil){
-  const spec=matriz[perfil.papel];
+export function validarPerfil(perfil,m=matriz){
+  const spec=m[perfil.papel];
   if(!spec || perfil.executor!==spec.executor || perfil.esforco!==spec.esforco || JSON.stringify(perfil.modeloPrincipal)!==JSON.stringify(spec.modeloPrincipal) || JSON.stringify(perfil.reservas)!==JSON.stringify(spec.reservas) || JSON.stringify(perfil.skills)!==JSON.stringify(spec.skills) || JSON.stringify(perfil.escopoEscrita)!==JSON.stringify(spec.escrita))throw new Error('Perfil/modelo/esforço/escopo não permitido');
   if(perfil.podeEditarFontes!==(spec.escrita.length>0) || perfil.comandosAutorizados.some(c=>!comandosAgente.includes(c)))throw new Error('Permissão ampliada no perfil');
   if(JSON.stringify(perfil.leitura)!==JSON.stringify(leituraDoPapel(perfil.papel)))throw new Error('Escopo de leitura ampliado');

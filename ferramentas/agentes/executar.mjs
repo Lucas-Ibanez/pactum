@@ -6,7 +6,8 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { raiz, seguro, json, serializar, gravar, entrada } from '../lib/arquivos.mjs';
-import { validarPerfil, validarContrato } from './politica.mjs';
+import { validarPerfil, validarContrato, montarMatriz, resolverPredefinicao } from './politica.mjs';
+import { perfilAgy } from './configurar.mjs';
 import { baseline } from './integridade.mjs';
 import { capacidadeIsolamento } from './isolamento.mjs';
 import { rodar } from '../lib/processos.mjs';
@@ -44,9 +45,14 @@ export function montarPrompt(c,perfil,papel,externas=[]){
     `## Regras\n- Não há terminal: o orquestrador roda o portão depois. Não tente comandos, rede, MCP ou subagentes.\n- Siga as skills listadas acima, na precedência indicada.\n- Negativas da guarda são finais; não contorne.\n- Termine respondendo somente com um objeto JSON com EXATAMENTE estas chaves (sem renomear nem trocar por outras; detalhes extras vão dentro de resumo, evidencia ou riscos/achados):\n${modelosSaida[tipo]}`].filter(Boolean).join('\n\n');
 }
 
-export async function executar({papel,tarefa,dryRun=false},base=raiz){
+export async function executar({papel,tarefa,dryRun=false,predefinicao=null},base=raiz){
   if(!/^[a-z][a-z-]+$/.test(papel??'')||!/^(?:T|BOOT)-[A-Za-z0-9-]+$/.test(tarefa??''))throw new Error('Papel/tarefa inválidos');
-  const perfil=validarPerfil(json(seguro(base,`orquestracao/perfis/${papel}.json`)));
+  // ARQ-06: ensaio seco contra outra predefinição (perfil gerado em memória), para testar o caminho
+  // agy quando a ativa não tem papel agy. Execução real só com a predefinição ativa e perfil em disco.
+  if(predefinicao!==null&&!dryRun)throw new Error('Predefinição explícita só é aceita em dry-run');
+  const mPredef=predefinicao===null?null:montarMatriz(resolverPredefinicao(predefinicao));
+  if(mPredef&&!mPredef[papel])throw new Error('Papel desconhecido na predefinição');
+  const perfil=mPredef?validarPerfil(perfilAgy(papel,mPredef[papel]),mPredef):validarPerfil(json(seguro(base,`orquestracao/perfis/${papel}.json`)));
   if(perfil.executor!=='agy')throw new Error('Executor não permitido: só o orquestrador fica no Claude Code; os demais papéis rodam via agy (ARQ-04)');
   const contrato=validarContrato(json(seguro(base,`orquestracao/tarefas/${tarefa}.json`)),perfil);
   if(contrato.id!==tarefa)throw new Error('ID do contrato diverge do solicitado');

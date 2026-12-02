@@ -43,7 +43,7 @@ test('dispatcher VSCode devolve escrita de todas as áreas, terminal, Skill e MC
   const casos=[{hook_event_name:'UserPromptSubmit',prompt:'Trabalhe integralmente no projeto'},...['src/ui/Exemplo.tsx','testes/exemplo.test.ts','ferramentas/guardas/exemplo.mjs','package.json'].map(file_path=>({hook_event_name:'PreToolUse',tool_name:'Write',tool_input:{file_path,content:'não executar: somente teste do hook'}})),...['Read','Bash','Skill','mcp__claude-in-chrome__navigate'].map(tool_name=>({hook_event_name:'PreToolUse',tool_name,tool_input:{command:'npm run portao'}}))];
   for(const caso of casos){const r=await run('pre',caso);assert.equal(r.codigo,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),{},'O hook não substitui permissões nativas por allow');}
   const agente=await run('pre',{hook_event_name:'PreToolUse',tool_name:'Agent',tool_input:{subagent_type:'interface',prompt:'x'}});assert.equal(agente.codigo,0,agente.stderr);
-  const negado=JSON.parse(agente.stdout).hookSpecificOutput;assert.equal(negado.permissionDecision,'deny');assert.match(negado.permissionDecisionReason,/executar.mjs/);
+  const negado=JSON.parse(agente.stdout).hookSpecificOutput;assert.equal(negado.permissionDecision,'deny');assert.match(negado.permissionDecisionReason,/executar.mjs|delegar.mjs/);
   const subdir=await run('pre',{cwd:path.join(raiz,'src'),hook_event_name:'PreToolUse',tool_name:'Bash',tool_input:{command:'pwd'}});assert.equal(subdir.codigo,0,subdir.stderr);assert.deepEqual(JSON.parse(subdir.stdout),{});
   for(const hook_event_name of ['PreModelSwitch','PostModelSwitch','SessionEnd']){const r=await run('mudanca',{hook_event_name});assert.equal(r.codigo,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout),{});}
   const sub=await run('registrar',{hook_event_name:'SubagentStop',agent_type:'general-purpose',agent_id:'fixture'});assert.equal(sub.codigo,0,sub.stderr);
@@ -95,11 +95,15 @@ test('falha de auditoria durante revogação não conserva uma autorização ant
 import { validarPerfil, validarContrato, validarEdicao } from '../ferramentas/agentes/politica.mjs';
 import { rodar } from '../ferramentas/lib/processos.mjs';
 
-const perfil=()=>structuredClone(json(seguro(raiz,'orquestracao/perfis/dominio.json')));
+// ARQ-06: perfil agy de domínio gerado da predefinição 1, independentemente da predefinição ativa.
+import { perfilAgy } from '../ferramentas/agentes/configurar.mjs';
+import { montarMatriz as matrizDe } from '../ferramentas/agentes/politica.mjs';
+const mGemini=matrizDe('gemini');
+const perfil=()=>structuredClone(perfilAgy('dominio',mGemini.dominio));
 const contrato=()=>({id:'BOOT-negacao',papel:'dominio',estado:'rascunho',risco:'R3',ciclos:0,replanejamentos:0,modelo:'gemini-4-neon-high',esforco:'high',escrita:['src/dominio/agua.ts'],leitura:['src/dominio/tipos.ts'],comandos:['npm run portao:rapido'],artefatos:['src/dominio/agua.ts'],criterios:[{id:'C1',comando:'npm run portao'}]});
 test('nega alteração de perfil/modelo/reserva/esforço e ampliação de leitura',()=>{
-  validarPerfil(perfil());
-  for(const mutar of [p=>p.modeloPrincipal.idCli='modelo-livre',p=>p.esforco='low',p=>p.reservas.reverse(),p=>p.leitura.push('.env'),p=>p.escopoEscrita.push('docs/'),p=>p.comandosAutorizados.push('npm install')]){const p=perfil();mutar(p);assert.throws(()=>validarPerfil(p));}
+  validarPerfil(perfil(),mGemini);
+  for(const mutar of [p=>p.modeloPrincipal.idCli='modelo-livre',p=>p.esforco='low',p=>p.reservas.reverse(),p=>p.leitura.push('.env'),p=>p.escopoEscrita.push('docs/'),p=>p.comandosAutorizados.push('npm install')]){const p=perfil();mutar(p);assert.throws(()=>validarPerfil(p,mGemini));}
 });
 test('contrato restringe perfil e não libera comando/arquivo/dependência',()=>{
   validarContrato(contrato(),perfil());

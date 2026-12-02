@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "ARQ-06 (pasta de perfis agy ausente na predefinição 4) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ARQ-06/baseline-perfis-vazios.json",
+  "origem": "ARQ-06 (caminho agy testável com predefinição explícita em dry-run) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ARQ-06/baseline-testes-agy.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -2124,8 +2124,8 @@
     },
     "ferramentas/agentes/configurar.mjs": {
       "tipo": "arquivo",
-      "bytes": 7560,
-      "sha256": "95aa2f3fba5fb77152bdb84657f7db3f26fd39d2c68d8c035756d3ad12e0b55f"
+      "bytes": 7721,
+      "sha256": "cea729458acff1ad7004a945574879f81281a148f63ff6ff85fc5ab13046f63e"
     },
     "ferramentas/agentes/contexto_isolado.mjs": {
       "tipo": "arquivo",
@@ -2139,8 +2139,8 @@
     },
     "ferramentas/agentes/executar.mjs": {
       "tipo": "arquivo",
-      "bytes": 9292,
-      "sha256": "d6bc767cb3841e1583b9a76c2c467958e6c127eca4899cf10d203b02b25565f5"
+      "bytes": 9952,
+      "sha256": "e636edfce480c43fa5db7871cd3ff1d9223c0745b116b35a1d82eac0a3f49dee"
     },
     "ferramentas/agentes/ferramentas_locais.mjs": {
       "tipo": "arquivo",
@@ -2164,8 +2164,8 @@
     },
     "ferramentas/agentes/politica.mjs": {
       "tipo": "arquivo",
-      "bytes": 13187,
-      "sha256": "2650974c1074c6a76406e3a34d0f80164f0b874a2dc7c0e35a9575b10ad3b2f9"
+      "bytes": 13191,
+      "sha256": "d9e4c37b67f78a542c41464049bab4d37a5e627ec65b7461db65f8596d8514f8"
     },
     "ferramentas/agentes/predefinicao.mjs": {
       "tipo": "arquivo",
