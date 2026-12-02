@@ -148,3 +148,12 @@ Decisão do Lucas em 02/12/2026 (ACEITACAO-01, D1, opção A), para o critério 
 - Aparece onde o cartão de água já aparece: etapas 2 a 4 (E00 a E07) e o resumo da Conclusão. As etapas 5 e 6 não mostram o cartão de água e não mudam. Nunca na etapa 1 (Início).
 - Esperado pelas expectativas: "ainda não emitida" em E00 e E01; "emitida" de E02 a E07 e na Conclusão (estado de E14).
 - As falas aprovadas não mudam. Mesmo padrão visual das linhas vizinhas do cartão, sem rolagem do documento nos três tamanhos.
+
+## Complemento v2.5 — ficha técnica visível sem rolar (FICHA-01)
+
+Pedido do Lucas no R3 da ACEITACAO-01, em 02/12/2026: com o v2.4, a linha da ficha técnica fica abaixo da área visível da região "Assuntos em destaque" em 1280 × 720 e cortada na borda inferior em 1440 × 900. Este complemento substitui só a **posição** definida no v2.4. Os dois textos, a origem em `routine_finding_issued`, as etapas em que a linha aparece e a regra de não citar a D19 continuam iguais.
+
+- A linha "Ficha técnica: ainda não emitida" / "Ficha técnica: emitida" passa para o **cabeçalho do cartão "Água da rede"**, logo depois do título h2 na ordem do DOM, e sai do resumo do cartão. Ela aparece uma única vez no cartão. O título continua sendo o nome acessível da região.
+- Visual: mesmo tamanho e cor de texto das linhas de dado do cartão, sem selo, ícone ou cor nova, com os tokens do kit. Fica na mesma linha do título, à direita, quando couber; quando não couber, quebra para baixo do título, como o cabeçalho do cartão "Aporte comunitário" já faz com o selo.
+- Em 1280 × 720, 1440 × 900 e 1920 × 1080, em cada passo de E00 a E07 alcançado pela navegação da jornada e no resumo da Conclusão, a linha fica **inteira** dentro da área visível da região rolável que a contém e dentro da janela, sem rolar a região nem o documento.
+- Nada mais muda: blocos, resumo (que termina em "Procedimento"), outros cartões, falas, evidências, ordem do DOM e as regras de rolagem e foco do ACABAMENTO-01.
