@@ -421,6 +421,426 @@ async function temFocoVisivel(alvo: Locator): Promise<boolean> {
   });
 }
 
+interface MedicaoRolagem {
+  readonly scrollHeight: number;
+  readonly clientHeight: number;
+  readonly scrollWidth: number;
+  readonly clientWidth: number;
+  readonly excede: boolean;
+  readonly tabindex: string | null;
+}
+
+type PosicaoFocoRelativa = 'antes' | 'proprio' | 'dentro' | 'depois' | 'fora';
+
+async function medirConteinerRolavel(alvo: Locator): Promise<MedicaoRolagem> {
+  return alvo.evaluate((el) => {
+    const excedeVertical = el.scrollHeight - el.clientHeight > 1;
+    const excedeHorizontal = el.scrollWidth - el.clientWidth > 1;
+    return {
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+      excede: excedeVertical || excedeHorizontal,
+      tabindex: el.getAttribute('tabindex'),
+    };
+  });
+}
+
+async function escolherConteinerRolavel(candidatos: Locator, contexto: string): Promise<Locator> {
+  await expect
+    .poll(async () => candidatos.count(), {
+      message: `${contexto}: contêiner rolável deve existir`,
+    })
+    .toBeGreaterThanOrEqual(1);
+
+  const total = await candidatos.count();
+  if (total === 1) {
+    const unico = candidatos.first();
+    await expect(unico, `${contexto}: contêiner rolável deve estar visível`).toBeVisible();
+    return unico;
+  }
+
+  for (let i = 0; i < total; i += 1) {
+    const candidato = candidatos.nth(i);
+    const permiteRolagem = await candidato.evaluate((el) => {
+      const estilo = getComputedStyle(el);
+      return (
+        estilo.overflowY === 'auto' ||
+        estilo.overflowY === 'scroll' ||
+        estilo.overflowY === 'overlay' ||
+        estilo.overflowX === 'auto' ||
+        estilo.overflowX === 'scroll' ||
+        estilo.overflowX === 'overlay'
+      );
+    });
+    if (permiteRolagem) {
+      await expect(candidato, `${contexto}: contêiner rolável deve estar visível`).toBeVisible();
+      return candidato;
+    }
+  }
+
+  const primeiro = candidatos.first();
+  await expect(primeiro, `${contexto}: contêiner rolável deve estar visível`).toBeVisible();
+  return primeiro;
+}
+
+async function lerPosicaoFocoRelativa(conteiner: Locator): Promise<PosicaoFocoRelativa> {
+  return conteiner.evaluate((el): PosicaoFocoRelativa => {
+    const ativo = document.activeElement;
+    if (!ativo || ativo === document.body || ativo === document.documentElement) {
+      return 'fora';
+    }
+    if (ativo === el) {
+      return 'proprio';
+    }
+    if (el.contains(ativo)) {
+      return 'dentro';
+    }
+    const rel = el.compareDocumentPosition(ativo);
+    if ((rel & Node.DOCUMENT_POSITION_PRECEDING) !== 0) {
+      return 'antes';
+    }
+    if ((rel & Node.DOCUMENT_POSITION_FOLLOWING) !== 0) {
+      return 'depois';
+    }
+    return 'fora';
+  });
+}
+
+async function posicionarFocoNoInicioDaPagina(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const linkPular = [...document.querySelectorAll('a')].find((a) =>
+      (a.textContent ?? '').includes('Pular para o conteúdo'),
+    );
+    if (linkPular instanceof HTMLElement) {
+      linkPular.focus();
+      return;
+    }
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  });
+}
+
+async function conferirRegiaoRolavelA1NaPagina(
+  page: Page,
+  conteiner: Locator,
+  contexto: string,
+): Promise<boolean> {
+  await expect(conteiner, `${contexto}: contêiner rolável deve estar visível`).toBeVisible();
+
+  await expect
+    .poll(
+      async () => {
+        const m = await medirConteinerRolavel(conteiner);
+        return {
+          scrollHeight: m.scrollHeight,
+          clientHeight: m.clientHeight,
+          scrollWidth: m.scrollWidth,
+          clientWidth: m.clientWidth,
+          excede: m.excede,
+          tabindex: m.tabindex,
+          valido: m.excede ? m.tabindex === '0' : m.tabindex === null,
+        };
+      },
+      {
+        message: `${contexto}: tabindex deve ser "0" somente quando o conteúdo exceder a área visível (> 1 px)`,
+      },
+    )
+    .toMatchObject({ valido: true });
+
+  const medicao = await medirConteinerRolavel(conteiner);
+  await posicionarFocoNoInicioDaPagina(page);
+
+  let viuAntes = (await lerPosicaoFocoRelativa(conteiner)) === 'antes';
+
+  if (!medicao.excede) {
+    await expect(
+      conteiner,
+      `${contexto}: contêiner sem excesso não pode ter atributo tabindex`,
+    ).not.toHaveAttribute('tabindex');
+
+    let atravessouDireto = false;
+    for (let passo = 0; passo < 60; passo += 1) {
+      await page.keyboard.press('Tab');
+      await expect
+        .poll(async () => lerPosicaoFocoRelativa(conteiner), {
+          message: `${contexto}: foco após Tab #${passo + 1} deve permanecer em controle da página`,
+        })
+        .not.toBe('fora');
+
+      const pos = await lerPosicaoFocoRelativa(conteiner);
+      expect(
+        pos,
+        `${contexto}: contêiner sem excesso não pode receber foco por Tab (passo #${passo + 1})`,
+      ).not.toBe('proprio');
+
+      if (pos === 'antes') {
+        viuAntes = true;
+      } else if (pos === 'dentro' || pos === 'depois') {
+        expect(
+          viuAntes,
+          `${contexto}: deve existir controle focável anterior ao contêiner na sequência de Tab`,
+        ).toBe(true);
+        atravessouDireto = true;
+        break;
+      }
+    }
+
+    expect(
+      atravessouDireto,
+      `${contexto}: sequência de Tab deve passar do controle anterior ao seguinte sem parar no contêiner`,
+    ).toBe(true);
+
+    return false;
+  }
+
+  await expect(
+    conteiner,
+    `${contexto}: contêiner com excesso deve ter tabindex="0"`,
+  ).toHaveAttribute('tabindex', '0');
+
+  let alcancouPorTab = false;
+  for (let passo = 0; passo < 60; passo += 1) {
+    await page.keyboard.press('Tab');
+    await expect
+      .poll(async () => lerPosicaoFocoRelativa(conteiner), {
+        message: `${contexto}: foco após Tab #${passo + 1} deve permanecer em controle da página`,
+      })
+      .not.toBe('fora');
+
+    const pos = await lerPosicaoFocoRelativa(conteiner);
+    if (pos === 'proprio') {
+      alcancouPorTab = true;
+      break;
+    }
+    if (pos === 'dentro' || pos === 'depois') {
+      break;
+    }
+  }
+
+  expect(
+    alcancouPorTab,
+    `${contexto}: contêiner com excesso deve receber foco por Tab`,
+  ).toBe(true);
+
+  await expect
+    .poll(async () => temFocoVisivel(conteiner), {
+      message: `${contexto}: contêiner com excesso deve exibir foco visível quando alcançado por Tab`,
+    })
+    .toBe(true);
+
+  return true;
+}
+
+async function conferirRegiaoRolavelA1NoDialogo(
+  page: Page,
+  dialogo: Locator,
+  conteiner: Locator,
+  contexto: string,
+): Promise<boolean> {
+  await expect(dialogo, `${contexto}: diálogo deve estar visível`).toBeVisible();
+  await expect(conteiner, `${contexto}: contêiner rolável deve estar visível`).toBeVisible();
+
+  await expect
+    .poll(
+      async () => {
+        const m = await medirConteinerRolavel(conteiner);
+        return {
+          scrollHeight: m.scrollHeight,
+          clientHeight: m.clientHeight,
+          scrollWidth: m.scrollWidth,
+          clientWidth: m.clientWidth,
+          excede: m.excede,
+          tabindex: m.tabindex,
+          valido: m.excede ? m.tabindex === '0' : m.tabindex === null,
+        };
+      },
+      {
+        message: `${contexto}: tabindex deve ser "0" somente quando o conteúdo exceder a área visível (> 1 px)`,
+      },
+    )
+    .toMatchObject({ valido: true });
+
+  const medicao = await medirConteinerRolavel(conteiner);
+
+  await expect
+    .poll(async () => dialogo.evaluate((el) => el.contains(document.activeElement)), {
+      message: `${contexto}: foco deve estar contido no diálogo`,
+    })
+    .toBe(true);
+
+  if (!medicao.excede) {
+    await expect(
+      conteiner,
+      `${contexto}: contêiner sem excesso não pode ter atributo tabindex`,
+    ).not.toHaveAttribute('tabindex');
+
+    const totalFocaveisDialogo = await dialogo.evaluate(
+      (el) =>
+        el.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ).length,
+    );
+    const passosTab = Math.max(6, totalFocaveisDialogo + 3);
+
+    for (let passo = 0; passo < passosTab; passo += 1) {
+      await page.keyboard.press('Tab');
+      await expect
+        .poll(async () => dialogo.evaluate((el) => el.contains(document.activeElement)), {
+          message: `${contexto}: foco deve permanecer dentro do diálogo após Tab #${passo + 1}`,
+        })
+        .toBe(true);
+
+      const parouNoConteiner = await conteiner.evaluate((el) => el === document.activeElement);
+      expect(
+        parouNoConteiner,
+        `${contexto}: contêiner sem excesso não pode receber foco por Tab (passo #${passo + 1})`,
+      ).toBe(false);
+    }
+
+    return false;
+  }
+
+  await expect(
+    conteiner,
+    `${contexto}: contêiner com excesso deve ter tabindex="0"`,
+  ).toHaveAttribute('tabindex', '0');
+
+  let alcancouPorTab = false;
+  for (let passo = 0; passo < 25; passo += 1) {
+    await page.keyboard.press('Tab');
+    await expect
+      .poll(async () => dialogo.evaluate((el) => el.contains(document.activeElement)), {
+        message: `${contexto}: foco deve permanecer dentro do diálogo após Tab #${passo + 1}`,
+      })
+      .toBe(true);
+
+    if (await conteiner.evaluate((el) => el === document.activeElement)) {
+      alcancouPorTab = true;
+      break;
+    }
+  }
+
+  expect(
+    alcancouPorTab,
+    `${contexto}: contêiner com excesso deve ser alcançável por Tab dentro do diálogo`,
+  ).toBe(true);
+
+  await expect
+    .poll(async () => temFocoVisivel(conteiner), {
+      message: `${contexto}: contêiner com excesso deve exibir foco visível quando alcançado por Tab`,
+    })
+    .toBe(true);
+
+  return true;
+}
+
+async function conferirSeloComIconeDecorativo(
+  escopo: Locator,
+  textoSelo: string,
+  contexto: string,
+): Promise<void> {
+  const candidatos = escopo.getByText(textoSelo, { exact: true });
+  await expect(
+    candidatos.first(),
+    `${contexto}: selo "${textoSelo}" deve estar visível`,
+  ).toBeVisible();
+
+  const resultado = await escopo.evaluate((raiz, textoEsperado) => {
+    const normalizar = (t: string): string => t.replace(/[\s\u00a0\u202f]+/g, ' ').trim();
+    const lerTexto = (el: Element): string =>
+      normalizar(el instanceof HTMLElement ? el.innerText : (el.textContent ?? ''));
+    const estaVisivel = (el: Element): boolean => {
+      const estilo = getComputedStyle(el);
+      if (
+        estilo.display === 'none' ||
+        estilo.visibility === 'hidden' ||
+        estilo.visibility === 'collapse' ||
+        Number.parseFloat(estilo.opacity) === 0
+      ) {
+        return false;
+      }
+      const rect = el.getBoundingClientRect();
+      return rect.width > 1 && rect.height > 1;
+    };
+
+    const estaOcultoParaLeitorDeTela = (grafico: Element, limite: Element): boolean => {
+      if (
+        grafico.tagName.toLowerCase() === 'img' &&
+        grafico.hasAttribute('alt') &&
+        grafico.getAttribute('alt') === ''
+      ) {
+        return true;
+      }
+      let atual: Element | null = grafico;
+      while (atual) {
+        if (atual.getAttribute('aria-hidden') === 'true') {
+          return true;
+        }
+        if (atual === limite) {
+          break;
+        }
+        atual = atual.parentElement;
+      }
+      return false;
+    };
+
+    const todos = [raiz, ...raiz.querySelectorAll('*')];
+    const elementosComTextoExato = todos.filter(
+      (el) => lerTexto(el) === textoEsperado && estaVisivel(el),
+    );
+
+    for (const candidato of elementosComTextoExato) {
+      let containerSelo: Element = candidato;
+      while (
+        containerSelo !== raiz &&
+        containerSelo.parentElement &&
+        lerTexto(containerSelo.parentElement) === textoEsperado
+      ) {
+        containerSelo = containerSelo.parentElement;
+      }
+
+      const graficos = [...containerSelo.querySelectorAll('svg, img')];
+      for (const grafico of graficos) {
+        const estiloGrafico = getComputedStyle(grafico);
+        const rectGrafico = grafico.getBoundingClientRect();
+        const graficoVisivel =
+          estiloGrafico.display !== 'none' &&
+          estiloGrafico.visibility !== 'hidden' &&
+          estiloGrafico.visibility !== 'collapse' &&
+          Number.parseFloat(estiloGrafico.opacity) > 0 &&
+          rectGrafico.width > 0 &&
+          rectGrafico.height > 0 &&
+          (!(grafico instanceof HTMLImageElement) ||
+            (grafico.complete && grafico.naturalWidth > 0));
+
+        if (graficoVisivel && estaOcultoParaLeitorDeTela(grafico, containerSelo)) {
+          return {
+            encontrouSelo: true,
+            encontrouGraficoVisivelDecorativo: true,
+          };
+        }
+      }
+    }
+
+    return {
+      encontrouSelo: elementosComTextoExato.length > 0,
+      encontrouGraficoVisivelDecorativo: false,
+    };
+  }, textoSelo);
+
+  expect(
+    resultado.encontrouSelo,
+    `${contexto}: selo visível com texto "${textoSelo}" deve existir`,
+  ).toBe(true);
+  expect(
+    resultado.encontrouGraficoVisivelDecorativo,
+    `${contexto}: selo "${textoSelo}" deve conter elemento gráfico visível (svg ou img) oculto para leitores de tela (aria-hidden="true" ou alt vazio)`,
+  ).toBe(true);
+}
+
 async function focarElementoPorTab(
   page: Page,
   alvo: Locator,
@@ -689,6 +1109,7 @@ async function abrirEConferirVisorDocumento(
     dialogo.getByText(SELO_DOCUMENTO_SINTETICO, { exact: false }),
     `${contexto}: selo "${SELO_DOCUMENTO_SINTETICO}" deve estar visível no visor`,
   ).toBeVisible();
+  await conferirSeloComIconeDecorativo(dialogo, SELO_DOCUMENTO_SINTETICO, contexto);
 
   expect(
     textoDialogo,
@@ -1531,11 +1952,16 @@ test('sem rolagem do documento no viewport atual em E00 com os oito documentos a
   const rectUltimoInicial = await obterRetanguloSemEsperarVisibilidade(botaoUltimo);
   const listaInteiraNaJanela =
     estaInteiroNoViewport(rectPrimeiroInicial, viewport) &&
-    estaInteiroNoViewport(rectUltimoInicial, viewport);
+    estaInteiroNoViewport(rectUltimoInicial, viewport) &&
+    rectUltimoInicial.bottom <= rectSecao.bottom + 1;
 
   if (listaInteiraNaJanela) {
     await expect(botaoPrimeiro).toBeVisible();
     await expect(botaoUltimo).toBeVisible();
+    expect(
+      rectUltimoInicial.bottom,
+      `último botão (${ultimoDocE00.document_id}) deve terminar dentro da seção "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
+    ).toBeLessThanOrEqual(rectSecao.bottom + 1);
     await conferirSemRolagemDoDocumento(page, `E00 lista inteira na janela em ${rotuloViewport}`);
     return;
   }
@@ -1769,4 +2195,98 @@ test('acessibilidade do visor e da lista na amostra E00 (D05, D21) e E13 (D16): 
 
   await botaoFecharReduzido.click();
   await expect(dialogoReduzido).toBeHidden();
+});
+
+test('ACABAMENTO-01 A1 — região rolável Evidências deste passo (e eventual tabela no visor) só entra na ordem de Tab quando o conteúdo excede a área visível, inclusive ao trocar de passo e redimensionar (ACABAMENTO-01 §A1; ACCESSIBILITY §Teclado e foco)', async ({
+  page,
+}) => {
+  const viewportInicial = page.viewportSize();
+  if (!viewportInicial) {
+    throw new Error('Viewport atual do projeto Playwright não definido');
+  }
+  const rotuloInicial = `${viewportInicial.width}×${viewportInicial.height}`;
+
+  const obterRegiaoRolavelEvidencias = async (contexto: string): Promise<Locator> =>
+    escolherConteinerRolavel(
+      page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS }),
+      contexto,
+    );
+
+  // 1. Montagem em E00 (oito documentos) no viewport atual do projeto
+  await page.goto('/?v=2.0&evento=E00');
+  await esperarTituloEtapa(page, obterEtapaPorNumero(2));
+  await esperarPosicaoEvento(page, 1);
+
+  const regiaoE00Inicial = await obterRegiaoRolavelEvidencias(
+    `E00 Evidências deste passo em ${rotuloInicial}`,
+  );
+  await conferirRegiaoRolavelA1NaPagina(
+    page,
+    regiaoE00Inicial,
+    `E00 Evidências deste passo em ${rotuloInicial}`,
+  );
+
+  // 2. Troca de passo para E01 (um documento): reavaliação da condição na troca de passo
+  await page.getByRole('button', { name: 'Avançar história', exact: true }).click();
+  await esperarTituloEtapa(page, obterEtapaPorNumero(3));
+  await esperarPosicaoEvento(page, 2);
+
+  const regiaoE01Inicial = await obterRegiaoRolavelEvidencias(
+    `E01 Evidências deste passo em ${rotuloInicial}`,
+  );
+  await conferirRegiaoRolavelA1NaPagina(
+    page,
+    regiaoE01Inicial,
+    `E01 Evidências deste passo em ${rotuloInicial}`,
+  );
+
+  // 3. Redimensionamento para 1920 × 1080 em E01 (reavaliação ao redimensionar)
+  if (viewportInicial.width !== 1920 || viewportInicial.height !== 1080) {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    const regiaoE01Grande = await obterRegiaoRolavelEvidencias(
+      'E01 Evidências deste passo após redimensionar para 1920×1080',
+    );
+    await conferirRegiaoRolavelA1NaPagina(
+      page,
+      regiaoE01Grande,
+      'E01 Evidências deste passo após redimensionar para 1920×1080',
+    );
+  }
+
+  // 4. Volta para E00 e redimensiona para 1280 × 720 (reavaliação ao trocar de passo e redimensionar)
+  await page.getByRole('button', { name: 'Voltar', exact: true }).click();
+  await esperarTituloEtapa(page, obterEtapaPorNumero(2));
+  await esperarPosicaoEvento(page, 1);
+
+  const viewportAtualAntesE00 = page.viewportSize();
+  if (!viewportAtualAntesE00 || viewportAtualAntesE00.width !== 1280 || viewportAtualAntesE00.height !== 720) {
+    await page.setViewportSize({ width: 1280, height: 720 });
+  }
+  const regiaoE00Compacto = await obterRegiaoRolavelEvidencias(
+    'E00 Evidências deste passo em 1280×720',
+  );
+  await conferirRegiaoRolavelA1NaPagina(
+    page,
+    regiaoE00Compacto,
+    'E00 Evidências deste passo em 1280×720',
+  );
+
+  // 5. Visor de documento: se o corpo renderizar tabela em região rolável, confere a regra A1 nela
+  const secaoE00 = await obterSecaoEvidencias(page, 'E00 visor A1');
+  const docD01 = obterManifesto('D01');
+  const { dialogo: dialogoD01 } = await abrirVisorLeve(page, secaoE00, docD01, 'E00 / D01 A1');
+
+  const regioesComTabela = dialogoD01.getByRole('region').filter({ has: dialogoD01.locator('table') });
+  const totalRegioesTabela = await regioesComTabela.count();
+  for (let i = 0; i < totalRegioesTabela; i += 1) {
+    await conferirRegiaoRolavelA1NoDialogo(
+      page,
+      dialogoD01,
+      regioesComTabela.nth(i),
+      `visor D01 tabela rolável #${i + 1}`,
+    );
+  }
+
+  await dialogoD01.getByRole('button', { name: ROTULO_FECHAR_DOCUMENTO, exact: true }).click();
+  await expect(dialogoD01).toBeHidden();
 });
