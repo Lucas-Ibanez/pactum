@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "lote": "RF-01",
+  "branch": "refino/RF-01-layout-jornada",
+  "base": "6958af526ee87af917579d2ed4b019e018df7105",
+  "observacao": "Candidato sem commit. Hashes dos arquivos de fonte e e2e modificados. Não confundir commit-base com o conteúdo candidato.",
+  "candidatoInicial": {
+    "portao": "BOOT-completo-54f11dbb-2601-470a-a5ab-6d20c87841e3",
+    "codigo": 0,
+    "arquivos": [
+      {
+        "arquivo": "src/telas/Jornada.tsx",
+        "sha256": "91d808194d772a1c7b8d697c20420e8f2ad4c215bf03df5b566aa543fb22a049"
+      },
+      {
+        "arquivo": "src/estilos/app.css",
+        "sha256": "12f480912d5badfd74ccecb49854a235b693831baf6cf198f5ca5c333c238cd5"
+      },
+      {
+        "arquivo": "src/ui/ControlesHistoria.tsx",
+        "sha256": "481737d3fc30ca155dbaa47133515dd2f767bba6b95ea824a06bf89ee2136ee2"
+      },
+      {
+        "arquivo": "src/ui/EvidenciasPasso.tsx",
+        "sha256": "04f930d4844f7a04b8754ef861f52626ea1c6a906b357ac766a4e12778f8fd6c"
+      },
+      {
+        "arquivo": "e2e/jornada.spec.ts",
+        "sha256": "c527204bad31fd0c2c82ac28f849ed8a374b6f1879c3aaf05d8ab0d89ef6597c"
+      },
+      {
+        "arquivo": "e2e/evidencias.spec.ts",
+        "sha256": "9d6f5edfbc61342f2c2d7052500803703a3dfc36384729cb7ed732c4fd317539"
+      }
+    ]
+  },
+  "candidatoFinal": {
+    "correcao": 2,
+    "build": "BOOT-build-fa0dda2c-2e1e-4763-b31e-239da57fb00f",
+    "portao": "BOOT-completo-bdda6210-5ec6-4771-9a6d-91de8c9b4736",
+    "codigo": 0,
+    "vitest": 79,
+    "e2e": 147,
+    "guardas": 52,
+    "arquivos": [
+      {
+        "arquivo": "src/telas/Jornada.tsx",
+        "sha256": "9c35299fd227fbae73947f795d9a72e0e259a467e9c37054de179920c1544336"
+      },
+      {
+        "arquivo": "src/estilos/app.css",
+        "sha256": "5b3a2db5527b65cc121630f88511ed0cff99d93ef2f0ef645dec29b91cdeb79a"
+      },
+      {
+        "arquivo": "src/ui/ControlesHistoria.tsx",
+        "sha256": "481737d3fc30ca155dbaa47133515dd2f767bba6b95ea824a06bf89ee2136ee2"
+      },
+      {
+        "arquivo": "src/ui/EvidenciasPasso.tsx",
+        "sha256": "04f930d4844f7a04b8754ef861f52626ea1c6a906b357ac766a4e12778f8fd6c"
+      },
+      {
+        "arquivo": "src/ui/ContaProprietario.tsx",
+        "sha256": "4db24eda3d068874d1b29de8f639d09e05bda9a1850700d9c7161c2d6f1a6bb4"
+      },
+      {
+        "arquivo": "e2e/jornada.spec.ts",
+        "sha256": "d6bca5805d5b463ecf0ad653ef57f1783653c2a5c332c5820abe01d8e3aecef7"
+      },
+      {
+        "arquivo": "e2e/evidencias.spec.ts",
+        "sha256": "9d6f5edfbc61342f2c2d7052500803703a3dfc36384729cb7ed732c4fd317539"
+      }
+    ]
+  }
+}

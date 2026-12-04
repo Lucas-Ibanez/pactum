@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FileWarning } from 'lucide-react';
+import { ChevronsUpDown, FileWarning } from 'lucide-react';
 import Palco from '../cena/Palco';
+import { roteiroVisual } from '../cena/roteiroVisual';
 import { economiaDoCaso } from '../dominio/economia';
 import { textos } from '../textos/pt-BR';
 import Cabecalho from '../ui/Cabecalho';
@@ -24,6 +25,26 @@ const ID_TITULO_ASSUNTO: Readonly<Record<AssuntoId, string>> = {
   garantia: 'titulo-garantia',
   transicao: 'titulo-transicao',
 };
+
+const ASSUNTO_POR_TITULO: ReadonlyMap<string, AssuntoId> = new Map(
+  (Object.entries(ID_TITULO_ASSUNTO) as [AssuntoId, string][]).map(([assunto, id]) => [id, assunto]),
+);
+
+/** Enquadramentos já existentes, usados somente após escolha explícita de assunto. */
+const PASSO_CAMERA_POR_ASSUNTO = {
+  agua: 'E02',
+  aporte: 'E13B',
+  garantia: 'E08',
+  transicao: 'E14',
+} as const;
+
+/** Assunto do cartão da direita que contém o alvo do ponteiro ou do foco. */
+function assuntoDoAlvo(alvo: EventTarget | null): AssuntoId | undefined {
+  if (!(alvo instanceof Element)) return undefined;
+  const cartao = alvo.closest('.cartao-assunto[aria-labelledby]');
+  const titulo = cartao?.getAttribute('aria-labelledby');
+  return titulo ? ASSUNTO_POR_TITULO.get(titulo) : undefined;
+}
 
 export default function Jornada() {
   const {
@@ -70,6 +91,66 @@ export default function Jornada() {
   const visitaSensibilidadesAbertoRef = useRef<number | null>(null);
   const assuntosRegiaoRef = useRef<HTMLDivElement | null>(null);
   const assuntosRolavel = useRegiaoRolavel(assuntosRegiaoRef, passoChave);
+  const [exploracao, setExploracao] = useState<{
+    readonly visita: number;
+    readonly assunto: AssuntoId;
+  } | null>(null);
+  const [realcePonteiro, setRealcePonteiro] = useState<{
+    readonly visita: number;
+    readonly assunto: AssuntoId;
+  } | null>(null);
+  const [realceFoco, setRealceFoco] = useState<{
+    readonly visita: number;
+    readonly assunto: AssuntoId;
+  } | null>(null);
+  const assuntoExplorado = exploracao?.visita === idVisita ? exploracao.assunto : undefined;
+  const passoCamera = assuntoExplorado !== undefined
+    ? PASSO_CAMERA_POR_ASSUNTO[assuntoExplorado]
+    : passoChave;
+  const visual = roteiroVisual(passoCamera);
+  const assuntoContexto = assuntosVisiveis.includes('agua') && destaquePalco === 'um01'
+    ? 'agua'
+    : assuntosVisiveis.includes('transicao') && tela !== 'conclusao'
+      ? 'transicao'
+      : assuntosVisiveis.includes('garantia') && passoChave !== 'E13B'
+        ? 'garantia'
+        : assuntosVisiveis[0];
+  const realceAtual = realceFoco?.visita === idVisita
+    ? realceFoco.assunto
+    : realcePonteiro?.visita === idVisita ? realcePonteiro.assunto : assuntoExplorado;
+
+  const realcarPeloAlvo = useCallback((alvo: EventTarget | null, origem: 'ponteiro' | 'foco') => {
+    const assunto = assuntoDoAlvo(alvo);
+    const atualizar = origem === 'foco' ? setRealceFoco : setRealcePonteiro;
+    atualizar((anterior) => {
+      if (assunto === undefined) return anterior === null ? anterior : null;
+      if (anterior?.visita === idVisita && anterior.assunto === assunto) return anterior;
+      return { visita: idVisita, assunto };
+    });
+  }, [idVisita]);
+  const realcarAssunto = useCallback((assunto: AssuntoId | undefined, origem: 'ponteiro' | 'foco') => {
+    const atualizar = origem === 'foco' ? setRealceFoco : setRealcePonteiro;
+    atualizar(assunto !== undefined && assuntosVisiveis.includes(assunto)
+      ? { visita: idVisita, assunto }
+      : null);
+  }, [assuntosVisiveis, idVisita]);
+
+  const explorarAssunto = useCallback((assunto: AssuntoId) => {
+    if (!assuntosVisiveis.includes(assunto)) return;
+    const titulo = document.getElementById(ID_TITULO_ASSUNTO[assunto]);
+    if (titulo === null) return;
+    setExploracao({ visita: idVisita, assunto });
+    titulo.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    titulo.focus({ preventScroll: true });
+  }, [assuntosVisiveis, idVisita]);
+
+  const explorarAgua = assuntosVisiveis.includes('agua')
+    ? () => explorarAssunto('agua')
+    : undefined;
+  const assuntoAcordo = assuntosVisiveis.find((assunto) => assunto === 'aporte' || assunto === 'garantia');
+  const explorarAcordo = assuntoAcordo !== undefined
+    ? () => explorarAssunto(assuntoAcordo)
+    : undefined;
 
   const economia = useMemo(
     () => (tela === 'conta' ? economiaDoCaso() : null),
@@ -217,13 +298,28 @@ export default function Jornada() {
           onIrParaEtapa={irParaEtapa}
         />
 
-        <h1 className="jornada-titulo">{tituloEtapa}</h1>
-
-        <div className="jornada-colunas">
-          <Palco etapa={etapa} destaque={destaquePalco} />
+        <div className="jornada-area" data-tela={tela} data-assunto-realce={realceAtual}>
+        <div className="jornada-colunas" data-tela={tela}>
+          <div className="coluna-cena" data-guia={visual.guia} data-foco={visual.foco}>
+            <Palco
+              etapa={etapa}
+              destaque={destaquePalco}
+              passo={passoChave}
+              onExplorarAgua={explorarAgua}
+              onExplorarAcordo={explorarAcordo}
+              realce={realceAtual}
+              assuntos={assuntosVisiveis}
+              assuntoMarcado={assuntoExplorado}
+              assuntoContexto={assuntoContexto}
+              passoCamera={passoCamera}
+              onExplorarAssunto={explorarAssunto}
+              onRealcarAssunto={realcarAssunto}
+            />
+            <GuiaAnalista passo={passoChave} fala={falaAtual} />
+          </div>
 
           <div className="coluna-narrativa">
-            <GuiaAnalista passo={passoChave} fala={falaAtual} />
+            <h1 className="jornada-titulo">{tituloEtapa}</h1>
 
             {tela === 'conta' && economia !== null ? (
               <ContaProprietario
@@ -268,28 +364,42 @@ export default function Jornada() {
                 <div
                   ref={assuntosRegiaoRef}
                   className="assuntos-regiao"
+                  data-rolavel={assuntosRolavel}
+                  data-assunto-explorado={assuntoExplorado}
+                  data-assunto-realce={realceAtual}
                   role="group"
                   aria-labelledby={idsTitulosAssuntos}
                   tabIndex={assuntosRolavel ? 0 : undefined}
+                  onPointerOver={(evento) => realcarPeloAlvo(evento.target, 'ponteiro')}
+                  onPointerLeave={() => setRealcePonteiro(null)}
+                  onFocus={(evento) => realcarPeloAlvo(evento.target, 'foco')}
+                  onBlur={(evento) => realcarPeloAlvo(evento.relatedTarget, 'foco')}
                 >
                   <CartoesAssunto
                     assuntos={assuntosVisiveis}
                     projecao={projecao}
                   />
-                </div>
 
-                {tela === 'evento' &&
-                  eventoAtual !== null &&
-                  evidenciasPasso.length > 0 && (
-                    <EvidenciasPasso
-                      passoId={eventoAtual.id}
-                      evidencias={evidenciasPasso}
-                      documentoAbertoId={documentoVisor?.id ?? null}
-                      onAbrirDocumento={abrirEvidencia}
-                    />
-                  )}
+                  {tela === 'evento' &&
+                    eventoAtual !== null &&
+                    evidenciasPasso.length > 0 && (
+                      <EvidenciasPasso
+                        passoId={eventoAtual.id}
+                        evidencias={evidenciasPasso}
+                        documentoAbertoId={documentoVisor?.id ?? null}
+                        onAbrirDocumento={abrirEvidencia}
+                      />
+                    )}
+                </div>
               </>
             )}
+            <ChevronsUpDown
+              className="indicador-rolagem"
+              aria-hidden="true"
+              focusable="false"
+              size={24}
+              strokeWidth={1.75}
+            />
           </div>
         </div>
 
@@ -301,6 +411,7 @@ export default function Jornada() {
           onReiniciar={reiniciar}
           onAbrirAcordo={abrirAcordo}
         />
+        </div>
 
         {tela === 'inicio' && (
           <CartaoAcordo

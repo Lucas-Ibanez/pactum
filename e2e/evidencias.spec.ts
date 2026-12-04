@@ -1897,158 +1897,57 @@ test('carregamento sob demanda na rede na amostra E00 (D05), E01 (D07) e E13B (D
   await expect(dialogoD22).toBeHidden();
 });
 
-test('sem rolagem do documento no viewport atual em E00 com os oito documentos alcançáveis na janela ou via rolagem interna da região Evidências deste passo (API-EVIDENCIAS §Evidências do passo; API-JORNADA §Princípios, §Visual e acessibilidade; roteiro §4.2)', async ({
+test('RF-01 — E00 mantém os oito documentos alcançáveis no fluxo único de assuntos e evidências, sem rolagem do documento nem janela própria de fontes (RF-01 §Painel; API-EVIDENCIAS §Evidências do passo)', async ({
   page,
 }) => {
   const viewport = page.viewportSize();
-  if (!viewport) {
-    throw new Error('Viewport atual do projeto Playwright não definido');
-  }
-  const rotuloViewport = `${viewport.width}×${viewport.height}`;
-
+  if (!viewport) throw new Error('Viewport atual do projeto Playwright não definido');
+  const rotuloViewport = viewport.width + '×' + viewport.height;
   const passoE00 = obterPassoEvento('E00');
-  const primeiroDocE00 = passoE00.documentosPasso[0];
-  const ultimoDocE00 = passoE00.documentosPasso[passoE00.documentosPasso.length - 1];
-  if (!primeiroDocE00 || !ultimoDocE00) {
-    throw new Error('Lista de documentos de E00 está vazia');
-  }
 
   await page.goto('/?v=2.0&evento=E00');
   await esperarTituloEtapa(page, passoE00.etapa);
   await esperarPosicaoEvento(page, passoE00.numeroEvento);
+  await conferirSemRolagemDoDocumento(page, 'E00 inicial em ' + rotuloViewport);
 
-  await conferirSemRolagemDoDocumento(page, `E00 inicial em ${rotuloViewport}`);
-
-  const secao = await obterSecaoEvidencias(page, `E00 em ${rotuloViewport}`);
+  const painel = page.locator('.assuntos-regiao');
+  await expect(painel).toHaveAttribute('role', 'group');
+  expect(await painel.getAttribute('aria-labelledby'), 'painel comum deve ter nome acessível').toBeTruthy();
+  const secao = await obterSecaoEvidencias(page, 'E00 em ' + rotuloViewport);
+  await expect(painel.getByRole('region', { name: NOME_SECAO_EVIDENCIAS })).toHaveCount(1);
+  await expect(painel.getByRole('region', { name: 'Água da rede', exact: true })).toHaveCount(1);
   await expect(secao.getByRole('list')).toHaveCount(1);
   await expect(secao.getByRole('listitem')).toHaveCount(8);
   await expect(secao.getByRole('button')).toHaveCount(8);
 
-  const rectSecao = await obterRetanguloViewport(
-    secao,
-    `seção "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
-  );
-  expect(rectSecao.width, `seção deve ter largura positiva em ${rotuloViewport}`).toBeGreaterThan(0);
-  expect(rectSecao.height, `seção deve ter altura positiva em ${rotuloViewport}`).toBeGreaterThan(0);
-  expect(
-    rectSecao.left,
-    `seção não pode vazar à esquerda do viewport em ${rotuloViewport}`,
-  ).toBeGreaterThanOrEqual(-1);
-  expect(
-    rectSecao.right,
-    `seção não pode vazar à direita do viewport em ${rotuloViewport}`,
-  ).toBeLessThanOrEqual(viewport.width + 1);
-
-  const botaoPrimeiro = secao.getByRole('button', {
-    name: nomeBotaoAbrir(primeiroDocE00),
-    exact: true,
+  const rolagens = await secao.evaluate((el) => {
+    const estilo = getComputedStyle(el);
+    const propria = /^(auto|scroll)$/.test(estilo.overflowY);
+    const painelComum = el.closest('.assuntos-regiao');
+    if (!painelComum) throw new Error('Evidências devem pertencer ao painel comum');
+    return {
+      propria,
+      overflowComum: getComputedStyle(painelComum).overflowY,
+      tabindexProprio: el.getAttribute('tabindex'),
+    };
   });
-  const botaoUltimo = secao.getByRole('button', {
-    name: nomeBotaoAbrir(ultimoDocE00),
-    exact: true,
-  });
+  expect(rolagens.propria, 'fontes não devem formar uma segunda janela rolável').toBe(false);
+  expect(rolagens.tabindexProprio, 'fontes sem excesso próprio não devem ganhar parada de Tab').toBeNull();
+  expect(['auto', 'scroll']).toContain(rolagens.overflowComum);
 
-  const rectPrimeiroInicial = await obterRetanguloSemEsperarVisibilidade(botaoPrimeiro);
-  const rectUltimoInicial = await obterRetanguloSemEsperarVisibilidade(botaoUltimo);
-  const listaInteiraNaJanela =
-    estaInteiroNoViewport(rectPrimeiroInicial, viewport) &&
-    estaInteiroNoViewport(rectUltimoInicial, viewport) &&
-    rectUltimoInicial.bottom <= rectSecao.bottom + 1;
-
-  if (listaInteiraNaJanela) {
-    await expect(botaoPrimeiro).toBeVisible();
-    await expect(botaoUltimo).toBeVisible();
-    expect(
-      rectUltimoInicial.bottom,
-      `último botão (${ultimoDocE00.document_id}) deve terminar dentro da seção "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
-    ).toBeLessThanOrEqual(rectSecao.bottom + 1);
-    await conferirSemRolagemDoDocumento(page, `E00 lista inteira na janela em ${rotuloViewport}`);
-    return;
+  // Cada fonte, e não só as extremidades, precisa ser alcançável no mesmo painel.
+  for (const doc of passoE00.documentosPasso) {
+    const botao = secao.getByRole('button', { name: nomeBotaoAbrir(doc), exact: true });
+    await botao.scrollIntoViewIfNeeded();
+    const rectBotao = await obterRetanguloViewport(botao, 'E00 fonte ' + doc.document_id);
+    const rectPainel = await obterRetanguloViewport(painel, 'E00 painel comum');
+    expect(estaInteiroNoViewport(rectBotao, viewport), doc.document_id + ' deve caber na janela após rolagem interna').toBe(true);
+    expect(rectBotao.top, doc.document_id + ' deve caber na borda superior do painel').toBeGreaterThanOrEqual(rectPainel.top - 1);
+    expect(rectBotao.bottom, doc.document_id + ' deve caber na borda inferior do painel').toBeLessThanOrEqual(rectPainel.bottom + 1);
+    expect(rectBotao.left, doc.document_id + ' deve caber na borda esquerda do painel').toBeGreaterThanOrEqual(rectPainel.left - 1);
+    expect(rectBotao.right, doc.document_id + ' deve caber na borda direita do painel').toBeLessThanOrEqual(rectPainel.right + 1);
+    await conferirSemRolagemDoDocumento(page, 'E00 após alcançar ' + doc.document_id + ' em ' + rotuloViewport);
   }
-
-  // Quando a lista de 8 itens não cabe inteira na janela, deve rolar dentro de uma região rotulada "Evidências deste passo"
-  const regioesEvidencias = page.getByRole('region', { name: NOME_SECAO_EVIDENCIAS });
-  const totalRegioes = await regioesEvidencias.count();
-  let regiaoRolavel: Locator | null = null;
-
-  for (let i = 0; i < totalRegioes; i += 1) {
-    const candidata = regioesEvidencias.nth(i);
-    const temRolagemInterna = await candidata.evaluate((el) => {
-      const estilo = getComputedStyle(el);
-      const permiteRolar = estilo.overflowY === 'auto' || estilo.overflowY === 'scroll';
-      return permiteRolar && el.scrollHeight > el.clientHeight + 1;
-    });
-    if (temRolagemInterna) {
-      regiaoRolavel = candidata;
-      break;
-    }
-  }
-
-  expect(
-    regiaoRolavel,
-    `E00 em ${rotuloViewport}: lista que não cabe inteira na janela deve estar numa região rotulada "${NOME_SECAO_EVIDENCIAS}" com rolagem interna`,
-  ).not.toBeNull();
-  if (!regiaoRolavel) {
-    throw new Error(`Região rolável "${NOME_SECAO_EVIDENCIAS}" não encontrada em ${rotuloViewport}`);
-  }
-
-  const rectRegiao = await obterRetanguloViewport(
-    regiaoRolavel,
-    `região rolável "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
-  );
-  expect(
-    rectRegiao.top,
-    `início da região "${NOME_SECAO_EVIDENCIAS}" deve estar visível dentro da janela em ${rotuloViewport}`,
-  ).toBeGreaterThanOrEqual(-1);
-  expect(
-    rectRegiao.top,
-    `início da região "${NOME_SECAO_EVIDENCIAS}" deve aparecer antes do fim da janela em ${rotuloViewport}`,
-  ).toBeLessThan(viewport.height);
-
-  await expect(
-    botaoPrimeiro,
-    `primeiro botão (${primeiroDocE00.document_id}) deve estar visível no início da região em ${rotuloViewport}`,
-  ).toBeVisible();
-  expect(
-    rectPrimeiroInicial.top,
-    `primeiro botão (${primeiroDocE00.document_id}) deve iniciar dentro da área visível da região em ${rotuloViewport}`,
-  ).toBeGreaterThanOrEqual(Math.max(0, rectRegiao.top) - 1);
-  expect(
-    rectPrimeiroInicial.bottom,
-    `primeiro botão (${primeiroDocE00.document_id}) deve caber na área visível inicial da região em ${rotuloViewport}`,
-  ).toBeLessThanOrEqual(Math.min(viewport.height, rectRegiao.bottom) + 1);
-
-  // Rola somente a região "Evidências deste passo" e confere que o último botão fica visível sem rolar o documento
-  const scrollTopApos = await regiaoRolavel.evaluate((el) => {
-    el.scrollTop = el.scrollHeight;
-    return el.scrollTop;
-  });
-  expect(
-    scrollTopApos,
-    `rolar a região "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport} deve deslocar scrollTop`,
-  ).toBeGreaterThan(0);
-
-  await expect(
-    botaoUltimo,
-    `último botão (${ultimoDocE00.document_id}) deve ficar visível após rolar só a região "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
-  ).toBeVisible();
-  const rectUltimoApos = await obterRetanguloViewport(
-    botaoUltimo,
-    `último botão (${ultimoDocE00.document_id}) após rolagem interna em ${rotuloViewport}`,
-  );
-  expect(
-    rectUltimoApos.top,
-    `último botão (${ultimoDocE00.document_id}) deve estar dentro da área visível superior após rolagem interna em ${rotuloViewport}`,
-  ).toBeGreaterThanOrEqual(Math.max(0, rectRegiao.top) - 1);
-  expect(
-    rectUltimoApos.bottom,
-    `último botão (${ultimoDocE00.document_id}) deve estar dentro da janela após rolagem interna em ${rotuloViewport}`,
-  ).toBeLessThanOrEqual(Math.min(viewport.height, rectRegiao.bottom) + 1);
-
-  await conferirSemRolagemDoDocumento(
-    page,
-    `E00 após rolar somente a região "${NOME_SECAO_EVIDENCIAS}" em ${rotuloViewport}`,
-  );
 });
 
 test('acessibilidade do visor e da lista na amostra E00 (D05, D21) e E13 (D16): axe sem violação séria ou crítica com o visor aberto, alvos >= 44 × 44 px, foco visível e prefers-reduced-motion (API-EVIDENCIAS §Acessibilidade e visual; ACCESSIBILITY §Alvos e dispositivos de toque, §Teclado e foco, §Movimento; stack §8.5, §8.6, §13.2)', async ({

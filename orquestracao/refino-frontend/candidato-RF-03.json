@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "lote": "RF-03",
+  "data": "04/12/2026",
+  "branch": "refino/RF-03-laura-conexao",
+  "baseGit": "6958af526ee87af917579d2ed4b019e018df7105",
+  "baselineProduto": {
+    "lote": "RF-02",
+    "portao": "BOOT-completo-7de57689-7bf9-412e-b0c9-0cab42f14820",
+    "snapshot": "candidato-RF-02.json"
+  },
+  "observacao": "Snapshot cumulativo sem commit; RF-03 altera somente os cinco arquivos listados em deltaRF03. Mudanças protegidas de GRAPHIFY-01 surgiram em paralelo e não integram este lote.",
+  "build": "BOOT-build-e16937d8-0c18-4502-8423-2d989255e2ec",
+  "jsInicialGzip": 124167,
+  "portao": "BOOT-completo-98213c8d-d1d8-4635-8bf0-42e9c0a902fe",
+  "codigo": 0,
+  "vitest": 79,
+  "e2e": 162,
+  "guardas": 52,
+  "hashesConferidosAposPortao": true,
+  "deltaRF03": [
+    "e2e/jornada.spec.ts",
+    "src/cena/Palco.tsx",
+    "src/estilos/app.css",
+    "src/telas/Jornada.tsx",
+    "src/ui/GuiaAnalista.tsx"
+  ],
+  "arquivos": [
+    {
+      "arquivo": "e2e/evidencias.spec.ts",
+      "sha256": "9d6f5edfbc61342f2c2d7052500803703a3dfc36384729cb7ed732c4fd317539"
+    },
+    {
+      "arquivo": "e2e/jornada.spec.ts",
+      "sha256": "11bc570c7cc613455379c7b992bba3c46828c508e987e268a039baf4bba073dd"
+    },
+    {
+      "arquivo": "src/cena/CampusIsometrico.tsx",
+      "sha256": "a2806dd8479950245ba29b1f99e9c0765298e167d2a7ead401613b59902937d1"
+    },
+    {
+      "arquivo": "src/cena/mundo.ts",
+      "sha256": "56902c9b2df4787221f90007bbc29172637a179a04cb6c969f914029622e381d"
+    },
+    {
+      "arquivo": "src/cena/Palco.tsx",
+      "sha256": "44743b9c1edbce090dd291a4c2fb50bf874e10b7b0aa553aa3a1ab1fa204d8bd"
+    },
+    {
+      "arquivo": "src/cena/primitivas.ts",
+      "sha256": "7f65d3e314365c83719a50589ea0c95ed7667b10f56952b32b49d400ed91b87b"
+    },
+    {
+      "arquivo": "src/cena/roteiroVisual.ts",
+      "sha256": "dd458e578f86b79b808db2b97f04e790b56bec842b94853da508b5efb16200eb"
+    },
+    {
+      "arquivo": "src/estilos/app.css",
+      "sha256": "a50cc017a3bacd043701f3229fdb37c16430b868522d2e2e3cc09de7cd73f59e"
+    },
+    {
+      "arquivo": "src/telas/Jornada.tsx",
+      "sha256": "19697bbfd5549ca6f59684ed598cd2785b5c99d5b7c9fe2ff6a9bec521b634e9"
+    },
+    {
+      "arquivo": "src/ui/CartoesAssunto.tsx",
+      "sha256": "a82908ca835f85f0012a37d8b920a6774165c77838a40f9bb748bb6947a7c2dc"
+    },
+    {
+      "arquivo": "src/ui/ContaProprietario.tsx",
+      "sha256": "4db24eda3d068874d1b29de8f639d09e05bda9a1850700d9c7161c2d6f1a6bb4"
+    },
+    {
+      "arquivo": "src/ui/ControlesHistoria.tsx",
+      "sha256": "9ea09d1c92107f335de561140e5f4805dd6c0b0e571015417fea397fd68cdfde"
+    },
+    {
+      "arquivo": "src/ui/EvidenciasPasso.tsx",
+      "sha256": "04f930d4844f7a04b8754ef861f52626ea1c6a906b357ac766a4e12778f8fd6c"
+    },
+    {
+      "arquivo": "src/ui/GuiaAnalista.tsx",
+      "sha256": "acdfd6996efc0b4cfcb2875d4ca43cc4bf195c665f60b3fe6f8ea9f78099f341"
+    }
+  ]
+}

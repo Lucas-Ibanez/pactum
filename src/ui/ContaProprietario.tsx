@@ -55,6 +55,7 @@ export default function ContaProprietario({
     <div
       ref={regiaoRef}
       className="conta-regiao"
+      data-rolavel={regiaoRolavel}
       role="region"
       aria-label={textos.conta.regiao}
       tabIndex={regiaoRolavel ? 0 : undefined}
