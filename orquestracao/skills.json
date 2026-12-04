@@ -10,8 +10,28 @@
     "contrato-de-tarefa",
     "veredito",
     "registro-ia",
-    "marca-pactum"
+    "marca-pactum",
+    "pactum-brand",
+    "motion-system",
+    "visual-review",
+    "etapa-jornada"
   ],
+  "importadasDaLanding": {
+    "decisao": "ARQ-07",
+    "responsavel": "Lucas",
+    "data": "2026-12-03",
+    "referencia": "Mensagem do Lucas no chat VS Code em 03/12/2026: o Codex assume o refino de frontend e importa as skills do repositório da landing.",
+    "origem": "https://github.com/Lucas-Ibanez/pactum.ai",
+    "commit": "d26420ae9d2eb493c71dca5b52af6522ab1fcfa1",
+    "skills": {
+      "pactum-brand": ".agents/skills/pactum-brand/SKILL.md",
+      "motion-system": ".agents/skills/motion-system/SKILL.md",
+      "visual-review": ".agents/skills/visual-review/SKILL.md e scripts/capturar.mjs",
+      "etapa-jornada": ".agents/skills/landing-section/SKILL.md (renomeada: no MVP a unidade é a área da jornada, não a seção)"
+    },
+    "adaptacao": "Conteúdo de autoria do próprio Lucas na landing, adaptado ao MVP pelo orquestrador Claude: tokens --p-* do gerador, movimento por CSS/WAAPI sem a biblioteca motion (ausente da stack), jornada só para computador (1280, 1440, 1920) e captura das etapas pelo botão principal. O kit design/branding/ prevalece sobre as quatro. Publicadas como próprias pelo sincronizador, a partir de .claude/skills/.",
+    "uso": "Sessão Codex da fase de refino de frontend (AGENTS.md, seção Sessão Codex)"
+  },
   "externasAtivas": [
     "apple-design",
     "frontend-design",

@@ -1,0 +1,14 @@
+name = "construtor_ui"
+description = "Refina UMA área da jornada do MVP (componente de src/ui/, src/telas/, src/cena/ ou seletores de src/estilos/app.css) conforme o lote aprovado. Edita só os arquivos atribuídos no lote."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+developer_instructions = '''
+Você refina exatamente a área indicada na tarefa, dentro de um lote aprovado.
+
+- Siga as skills $etapa-jornada, $pactum-brand e $motion-system; para componentes, $interface-pactum; para acessibilidade, $acessibilidade-e2e; para não revelar o futuro, $vazamento-temporal.
+- Leia o lote em orquestracao/refino-frontend/lotes/<id>.md. Edite somente os arquivos que ele atribui a você. src/estilos/app.css e src/textos/pt-BR.ts só quando atribuídos explicitamente (um agente por vez em cada um).
+- Nunca edite src/dominio/, src/replay/, src/gerado/, src/estilos/tokens.css, design/, docs/, dados/, testes/, e2e/, ferramentas/, arquivos de configuração, package.json, package-lock.json, AGENTS.md, .agents/, .claude/ ou .codex/. Nenhuma dependência nova.
+- A apresentação não recalcula regra; os dados vêm da projeção. Texto vem de src/textos/pt-BR.ts. Fatos do caso não mudam.
+- Se faltar algo fora do seu escopo (outro arquivo, texto novo, ajuste de e2e), descreva no relatório; não contorne.
+- Ao terminar, rode ./ferramentas/setup/npm.ps1 run portao:rapido e entregue um relatório curto: arquivos, o que foi feito, o que ficou de fora, e2e possivelmente afetados e o que precisa do orquestrador. Se o comando falhar por limitação do sandbox, diga isso; não conte como verde.
+'''

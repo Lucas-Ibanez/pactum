@@ -1,0 +1,147 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-07",
+  "etapa": "preparacao-codex-refino-frontend",
+  "autorizacao": "Mensagem do Lucas no chat VS Code em 03/12/2026: preparar o ambiente para o Codex assumir o refino de frontend, coordenando os próprios subagentes e importando as skills do repositório da landing.",
+  "antes": "f220ef12e75fcca7b7f18c5da427d461339d6c19d8baaddad47b73795a275202",
+  "alteracoes": [
+    {
+      "path": ".agents/skills/etapa-jornada/SKILL.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3640,
+        "sha256": "1e02d623519966adf9f3d1d1732c9a3dae4f80074a7344f215b5ab7baecc7386"
+      }
+    },
+    {
+      "path": ".agents/skills/motion-system/SKILL.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3502,
+        "sha256": "6d45d21fd8be8c373c106f4e4e7be7dae5f929575c6de6c25bc576915978ad60"
+      }
+    },
+    {
+      "path": ".agents/skills/pactum-brand/SKILL.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4560,
+        "sha256": "33141e6e43253a32b660ffd9fac93c90ec4911a42aae5ad5fa1ff7ffb7b953f1"
+      }
+    },
+    {
+      "path": ".agents/skills/visual-review/SKILL.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3116,
+        "sha256": "64885220baf710f24dea39b9daf63a69d7f35018a95ee680f2a64a60850aa205"
+      }
+    },
+    {
+      "path": ".agents/skills/visual-review/scripts/capturar.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4394,
+        "sha256": "1b17c12074aa4becd02b7a52e3480b9facaaf18bf0c594dfde48ac413affb743"
+      }
+    },
+    {
+      "path": ".claude/skills/etapa-jornada/SKILL.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3640,
+        "sha256": "1e02d623519966adf9f3d1d1732c9a3dae4f80074a7344f215b5ab7baecc7386"
+      }
+    },
+    {
+      "path": ".claude/skills/motion-system/SKILL.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3502,
+        "sha256": "6d45d21fd8be8c373c106f4e4e7be7dae5f929575c6de6c25bc576915978ad60"
+      }
+    },
+    {
+      "path": ".claude/skills/pactum-brand/SKILL.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4560,
+        "sha256": "33141e6e43253a32b660ffd9fac93c90ec4911a42aae5ad5fa1ff7ffb7b953f1"
+      }
+    },
+    {
+      "path": ".claude/skills/visual-review/SKILL.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3116,
+        "sha256": "64885220baf710f24dea39b9daf63a69d7f35018a95ee680f2a64a60850aa205"
+      }
+    },
+    {
+      "path": ".claude/skills/visual-review/scripts/capturar.mjs",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4394,
+        "sha256": "1b17c12074aa4becd02b7a52e3480b9facaaf18bf0c594dfde48ac413affb743"
+      }
+    },
+    {
+      "path": ".codex",
+      "antes": null,
+      "depois": {
+        "tipo": "restrito",
+        "bytes": 0
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 13848,
+        "sha256": "5fefd0bbea0e56eef0f03806cc017ecc4152c2892c96828716c2bf10eef7b65d"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 16000,
+        "sha256": "9af50fc11fbd8e96a85971b5eb405c13d4cacd7c9b0a86606ebfa211a947dfc7"
+      }
+    },
+    {
+      "path": "orquestracao/proveniencia/skills.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 60817,
+        "sha256": "cb52415448ec7161984f5ee4f09a1b7f95d902b47b89c3f36243b3f4caea6142"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 61894,
+        "sha256": "10fb92288adec9c6d24d35aefc3f52f3d132a717cb73ab5e2029d4d6fb134dff"
+      }
+    },
+    {
+      "path": "orquestracao/skills.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1929,
+        "sha256": "f6bbf1a33fe7582a9aa80ac54fc97fe5b3251b707b635306e7863e1960c42fab"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3277,
+        "sha256": "da5d4c594af9d677aa0f252e4997d19b80abb50926af31a82ca319a911988766"
+      }
+    }
+  ],
+  "depois": "c6b08f042abb3de73a84880bdbd81e76a721c352824a0890a4f1134a60f0d2ae"
+}

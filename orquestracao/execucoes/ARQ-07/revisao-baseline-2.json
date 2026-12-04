@@ -1,0 +1,75 @@
+{
+  "origem": "setup",
+  "decisao": "ARQ-07",
+  "etapa": "correcao-porta-da-captura",
+  "autorizacao": "Mesma autorização do Lucas (chat VS Code, 03/12/2026). Correção na validação: a landing ocupa 127.0.0.1:4173; o script de captura passou a recusar página que não seja o MVP e a skill documenta a porta 4174.",
+  "antes": "c6b08f042abb3de73a84880bdbd81e76a721c352824a0890a4f1134a60f0d2ae",
+  "alteracoes": [
+    {
+      "path": ".agents/skills/visual-review/SKILL.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3116,
+        "sha256": "64885220baf710f24dea39b9daf63a69d7f35018a95ee680f2a64a60850aa205"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3722,
+        "sha256": "9585b94fd3ed059dde2c4db1ebcc7c2b0348b996962cba1b52fb31a1d7e0bddf"
+      }
+    },
+    {
+      "path": ".agents/skills/visual-review/scripts/capturar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4394,
+        "sha256": "1b17c12074aa4becd02b7a52e3480b9facaaf18bf0c594dfde48ac413affb743"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5038,
+        "sha256": "47818a534a7b2e343c7b594bd4e9074bdc7c7d27c5f814ef4821581659353bd9"
+      }
+    },
+    {
+      "path": ".claude/skills/visual-review/SKILL.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3116,
+        "sha256": "64885220baf710f24dea39b9daf63a69d7f35018a95ee680f2a64a60850aa205"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3722,
+        "sha256": "9585b94fd3ed059dde2c4db1ebcc7c2b0348b996962cba1b52fb31a1d7e0bddf"
+      }
+    },
+    {
+      "path": ".claude/skills/visual-review/scripts/capturar.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4394,
+        "sha256": "1b17c12074aa4becd02b7a52e3480b9facaaf18bf0c594dfde48ac413affb743"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5038,
+        "sha256": "47818a534a7b2e343c7b594bd4e9074bdc7c7d27c5f814ef4821581659353bd9"
+      }
+    },
+    {
+      "path": "orquestracao/proveniencia/skills.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 61894,
+        "sha256": "10fb92288adec9c6d24d35aefc3f52f3d132a717cb73ab5e2029d4d6fb134dff"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 61894,
+        "sha256": "1e314bd2533cbd2aa64c25a1e2ff2e961d8fbba59ea1c1f8eefcfbfa06fbb425"
+      }
+    }
+  ],
+  "depois": "a8f45a9bcf1160a140fe3db30be5fc1a3939865d3b40b77a9241a33c43281cae"
+}

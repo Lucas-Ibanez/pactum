@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "ARQ-06 (caminho agy testável com predefinição explícita em dry-run) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ARQ-06/baseline-testes-agy.json",
+  "origem": "ARQ-07 (correcao-porta-da-captura) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ARQ-07/revisao-baseline-2.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -677,6 +677,11 @@
       "bytes": 934,
       "sha256": "910636e6c1f15da7165e2d52b3e708dd74d2dd5d693dd6614d81ac82ec10cfeb"
     },
+    ".agents/skills/etapa-jornada/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 3640,
+      "sha256": "1e02d623519966adf9f3d1d1732c9a3dae4f80074a7344f215b5ab7baecc7386"
+    },
     ".agents/skills/frontend-design/ADAPTACAO-PACTUM.md": {
       "tipo": "arquivo",
       "bytes": 952,
@@ -812,10 +817,20 @@
       "bytes": 2709,
       "sha256": "69e5aaeee108231d51187143ae3fce4db7a42936f10682908ca9462a008a047a"
     },
+    ".agents/skills/motion-system/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 3502,
+      "sha256": "6d45d21fd8be8c373c106f4e4e7be7dae5f929575c6de6c25bc576915978ad60"
+    },
     ".agents/skills/oraculo-independente/SKILL.md": {
       "tipo": "arquivo",
       "bytes": 897,
       "sha256": "9c5f162ddd1738fb50a4bdc559b8723ce10fbbc17ac70cf6d057e95b486a0809"
+    },
+    ".agents/skills/pactum-brand/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 4560,
+      "sha256": "33141e6e43253a32b660ffd9fac93c90ec4911a42aae5ad5fa1ff7ffb7b953f1"
     },
     ".agents/skills/registro-ia/SKILL.md": {
       "tipo": "arquivo",
@@ -1022,6 +1037,16 @@
       "bytes": 854,
       "sha256": "523a81808c5a990c3802ccc8a96599b8648d47a441a8f6f31e24b4cda679f0d5"
     },
+    ".agents/skills/visual-review/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 3722,
+      "sha256": "9585b94fd3ed059dde2c4db1ebcc7c2b0348b996962cba1b52fb31a1d7e0bddf"
+    },
+    ".agents/skills/visual-review/scripts/capturar.mjs": {
+      "tipo": "arquivo",
+      "bytes": 5038,
+      "sha256": "47818a534a7b2e343c7b594bd4e9074bdc7c7d27c5f814ef4821581659353bd9"
+    },
     ".agents/skills/web-design-guidelines/ADAPTACAO-PACTUM.md": {
       "tipo": "arquivo",
       "bytes": 813,
@@ -1107,6 +1132,11 @@
       "bytes": 934,
       "sha256": "910636e6c1f15da7165e2d52b3e708dd74d2dd5d693dd6614d81ac82ec10cfeb"
     },
+    ".claude/skills/etapa-jornada/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 3640,
+      "sha256": "1e02d623519966adf9f3d1d1732c9a3dae4f80074a7344f215b5ab7baecc7386"
+    },
     ".claude/skills/interface-pactum/SKILL.md": {
       "tipo": "arquivo",
       "bytes": 901,
@@ -1117,10 +1147,20 @@
       "bytes": 919,
       "sha256": "ba61fb8651d2571a8ce73c03ce2aec71e32d480b76f94e2225b012edd42a88ec"
     },
+    ".claude/skills/motion-system/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 3502,
+      "sha256": "6d45d21fd8be8c373c106f4e4e7be7dae5f929575c6de6c25bc576915978ad60"
+    },
     ".claude/skills/oraculo-independente/SKILL.md": {
       "tipo": "arquivo",
       "bytes": 897,
       "sha256": "9c5f162ddd1738fb50a4bdc559b8723ce10fbbc17ac70cf6d057e95b486a0809"
+    },
+    ".claude/skills/pactum-brand/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 4560,
+      "sha256": "33141e6e43253a32b660ffd9fac93c90ec4911a42aae5ad5fa1ff7ffb7b953f1"
     },
     ".claude/skills/registro-ia/SKILL.md": {
       "tipo": "arquivo",
@@ -1146,6 +1186,20 @@
       "tipo": "arquivo",
       "bytes": 854,
       "sha256": "523a81808c5a990c3802ccc8a96599b8648d47a441a8f6f31e24b4cda679f0d5"
+    },
+    ".claude/skills/visual-review/SKILL.md": {
+      "tipo": "arquivo",
+      "bytes": 3722,
+      "sha256": "9585b94fd3ed059dde2c4db1ebcc7c2b0348b996962cba1b52fb31a1d7e0bddf"
+    },
+    ".claude/skills/visual-review/scripts/capturar.mjs": {
+      "tipo": "arquivo",
+      "bytes": 5038,
+      "sha256": "47818a534a7b2e343c7b594bd4e9074bdc7c7d27c5f814ef4821581659353bd9"
+    },
+    ".codex": {
+      "tipo": "restrito",
+      "bytes": 0
     },
     ".gitattributes": {
       "tipo": "arquivo",
@@ -1174,8 +1228,8 @@
     },
     "AGENTS.md": {
       "tipo": "arquivo",
-      "bytes": 13848,
-      "sha256": "5fefd0bbea0e56eef0f03806cc017ecc4152c2892c96828716c2bf10eef7b65d"
+      "bytes": 16000,
+      "sha256": "9af50fc11fbd8e96a85971b5eb405c13d4cacd7c9b0a86606ebfa211a947dfc7"
     },
     "CLAUDE.md": {
       "tipo": "arquivo",
@@ -3484,8 +3538,8 @@
     },
     "orquestracao/proveniencia/skills.json": {
       "tipo": "arquivo",
-      "bytes": 60817,
-      "sha256": "cb52415448ec7161984f5ee4f09a1b7f95d902b47b89c3f36243b3f4caea6142"
+      "bytes": 61894,
+      "sha256": "1e314bd2533cbd2aa64c25a1e2ff2e961d8fbba59ea1c1f8eefcfbfa06fbb425"
     },
     "orquestracao/roteamento.json": {
       "tipo": "arquivo",
@@ -3494,8 +3548,8 @@
     },
     "orquestracao/skills.json": {
       "tipo": "arquivo",
-      "bytes": 1929,
-      "sha256": "f6bbf1a33fe7582a9aa80ac54fc97fe5b3251b707b635306e7863e1960c42fab"
+      "bytes": 3277,
+      "sha256": "da5d4c594af9d677aa0f252e4997d19b80abb50926af31a82ca319a911988766"
     },
     "package-lock.json": {
       "tipo": "arquivo",

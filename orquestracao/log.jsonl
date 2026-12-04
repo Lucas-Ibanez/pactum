@@ -245,3 +245,5 @@
 {"origem":"native","canal":"vscode","evento":"SubagentStop","instante":"2026-12-02T23:22:58.500Z","papel":"juiz-gemini","agentId":"a15b6fbb8329c27f5","modelosObservados":["claude-opus-5-5"],"transcricaoLida":true}
 {"origem":"setup","id":"BOOT-completo-d06aa397-e683-4b38-bdb2-cd0d2374dac6","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-completo-8aafeabb-2fc9-4105-9f5f-00a008be02e7","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-completo-b2f1ab70-1eaf-4d82-951b-3731b1346f25","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-completo-ad3c6199-21ab-4953-aa33-6ce42065810d","evento":"pipeline","modo":"completo","codigo":0,"node":"26.13.1","produto":"nao_implementado"}

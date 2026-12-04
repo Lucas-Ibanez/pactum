@@ -1,0 +1,11 @@
+# Configuração do projeto para o Codex — fase de refino de frontend (ARQ-07, 03/12/2026).
+# Mesmo padrão da landing (pactum.ai). Confirme os IDs de modelo com /model antes de usar.
+# Regras da fase: AGENTS.md (seção "Sessão Codex") e orquestracao/refino-frontend/LEIA-ME.md.
+# Só o Lucas altera este arquivo e os perfis em .codex/agents/.
+
+model = "gpt-6.1-sol"
+model_reasoning_effort = "high"
+
+[agents]
+# Até 4 subagentes abertos ao mesmo tempo (a sessão principal não conta).
+max_concurrent_threads_per_session = 4
