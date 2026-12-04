@@ -1,8 +1,9 @@
 import { abertura } from './gerado/abertura';
 import Jornada from './telas/Jornada';
-import { textos } from './textos/pt-BR';
+import { IdiomaProvider, useIdioma } from './textos/idioma';
 
-export default function App() {
+function ConteudoApp() {
+  const { textos } = useIdioma();
   return (
     <div className="pactum-ui">
       <a className="pular" href="#conteudo">
@@ -17,4 +18,8 @@ export default function App() {
       </footer>
     </div>
   );
+}
+
+export default function App() {
+  return <IdiomaProvider><ConteudoApp /></IdiomaProvider>;
 }

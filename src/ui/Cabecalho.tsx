@@ -1,4 +1,5 @@
-import { textos } from '../textos/pt-BR';
+import { useIdioma } from '../textos/idioma';
+import { SeletorIdioma } from './idioma';
 import { formatarInstante } from './formatos';
 
 export interface CabecalhoProps {
@@ -6,6 +7,7 @@ export interface CabecalhoProps {
 }
 
 export default function Cabecalho({ instante }: CabecalhoProps) {
+  const { textos } = useIdioma();
   const instanteFormatado =
     instante !== null ? formatarInstante(instante) : null;
 
@@ -26,6 +28,7 @@ export default function Cabecalho({ instante }: CabecalhoProps) {
           </div>
         </div>
 
+        <div className="cabecalho-acoes">
         {instanteFormatado !== null && (
           <div className="cabecalho-tempo">
             <span className="cabecalho-posicao valor-numerico">
@@ -33,6 +36,8 @@ export default function Cabecalho({ instante }: CabecalhoProps) {
             </span>
           </div>
         )}
+        <SeletorIdioma />
+        </div>
       </div>
     </header>
   );

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { AlertCircle, Info } from 'lucide-react';
 import { carregarDocumento } from '../gerado/documentos/index';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import type { EvidenciaPassoItem } from './EvidenciasPasso';
 import { formatarInstante } from './formatos';
 

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { ArrowUpRight, Building2, Droplets, Landmark, Shield } from 'lucide-react';
 import type { AssuntoId, DestaquePalco } from '../telas/useJornada';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import type { EtapaJornada } from '../textos/pt-BR';
 import type { PassoAnalista } from '../ui/posesAnalista';
 import CampusIsometrico, {
@@ -13,10 +13,10 @@ import { CENTRO_BANCO_3D, CENTRO_CAMPUS_3D, CENTRO_FUNDACAO_3D, MEDIDOR_3D } fro
 import { coordenadaEmPorcentagem } from './primitivas';
 
 const VINCULOS = {
-  agua: { titulo: textos.cartoes.agua.titulo, id: 'titulo-agua', Icone: Droplets, posicao: coordenadaEmPorcentagem(...MEDIDOR_3D) },
-  aporte: { titulo: textos.cartoes.aporte.titulo, id: 'titulo-aporte', Icone: Landmark, posicao: coordenadaEmPorcentagem(...CENTRO_FUNDACAO_3D) },
-  garantia: { titulo: textos.cartoes.garantia.titulo, id: 'titulo-garantia', Icone: Shield, posicao: coordenadaEmPorcentagem(...CENTRO_BANCO_3D) },
-  transicao: { titulo: textos.cartoes.continuidade.titulo, id: 'titulo-transicao', Icone: Building2, posicao: coordenadaEmPorcentagem(...CENTRO_CAMPUS_3D) },
+  agua: { get titulo() { return textos.cartoes.agua.titulo; }, id: 'titulo-agua', Icone: Droplets, posicao: coordenadaEmPorcentagem(...MEDIDOR_3D) },
+  aporte: { get titulo() { return textos.cartoes.aporte.titulo; }, id: 'titulo-aporte', Icone: Landmark, posicao: coordenadaEmPorcentagem(...CENTRO_FUNDACAO_3D) },
+  garantia: { get titulo() { return textos.cartoes.garantia.titulo; }, id: 'titulo-garantia', Icone: Shield, posicao: coordenadaEmPorcentagem(...CENTRO_BANCO_3D) },
+  transicao: { get titulo() { return textos.cartoes.continuidade.titulo; }, id: 'titulo-transicao', Icone: Building2, posicao: coordenadaEmPorcentagem(...CENTRO_CAMPUS_3D) },
 } as const;
 
 export interface PalcoProps {

@@ -3,6 +3,15 @@ import { resolve } from 'node:path';
 import { test as base, expect, type Locator, type Page, type Route } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+
+// RF-06: as conferências factuais usam a redação canônica em PT-BR.
+// A escolha ocorre pela interface após cada abertura, que agora começa em EN.
+async function selecionarPortugues(page: Page): Promise<void> {
+  await page.locator('button[data-idioma="pt-BR"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await page.getByRole('main').focus();
+}
+
 // Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
 // eslint-disable-next-line no-empty-pattern
 const test = base.extend({
@@ -1226,7 +1235,8 @@ test('lista Evidências deste passo (ausente nas etapas 1 e 8; ordem canônica d
 
   const documentosVerificados = new Set<string>();
 
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
 
   // Etapa 1: sem seção "Evidências deste passo", mantém "Ler o acordo"
@@ -1334,7 +1344,8 @@ test('lista Evidências deste passo (ausente nas etapas 1 e 8; ordem canônica d
 test('fechamento por botão e Escape com contenção e retorno de foco, bloqueio de ArrowRight/ArrowLeft/Home com visor aberto e fechamento na troca de passo pelo histórico na amostra E00 (D05, D21), E01 (D07) e E13 (D16) (API-EVIDENCIAS §Visor, §Acessibilidade e visual; API-JORNADA §Navegação, URL e teclado; ACCESSIBILITY §Teclado e foco; stack §8.2)', async ({
   page,
 }) => {
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(2));
   await esperarPosicaoEvento(page, 1);
 
@@ -1495,7 +1506,8 @@ test('fechamento por botão e Escape com contenção e retorno de foco, bloqueio
   ).toBeHidden();
 
   // 4. Amostra na etapa 5 (E13 / D16): fechamento por Escape com retorno de foco
-  await page.goto('/?v=2.0&evento=E13');
+  await page.goto('/?v=2.0&evento=E13', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(5));
   await esperarPosicaoEvento(page, 14);
 
@@ -1522,7 +1534,8 @@ test('estados do visor em E01 / D07: role="status" durante carregamento lento e 
   const trechosD07 = obterTrechos('D07');
 
   // 1. Estado de carregamento: atrasa somente a requisição disparada pelo clique em Abrir D07
-  await page.goto('/?v=2.0&evento=E01');
+  await page.goto('/?v=2.0&evento=E01', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(3));
   await esperarPosicaoEvento(page, 2);
 
@@ -1592,7 +1605,8 @@ test('estados do visor em E01 / D07: role="status" durante carregamento lento e 
   }
 
   // 2. Estado de erro: recarrega página limpa em E01 (evitando cache do módulo ES) e faz falhar a requisição do clique
-  await page.goto('/?v=2.0&evento=E01');
+  await page.goto('/?v=2.0&evento=E01', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(3));
   await esperarPosicaoEvento(page, 2);
 
@@ -1732,7 +1746,8 @@ test('vazamento temporal no DOM, atributos (ARIA e data-*), botões, região viv
     }
   };
 
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
 
   // Etapa 1 (Início): nenhum documento além de D01 pode vazar no DOM, atributos, botões, região viva ou rede
@@ -1786,7 +1801,8 @@ test('carregamento sob demanda na rede na amostra E00 (D05), E01 (D07) e E13B (D
   const docD07 = obterManifesto('D07');
   const docD22 = obterManifesto('D22');
 
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, passoE00.etapa);
   await esperarPosicaoEvento(page, passoE00.numeroEvento);
 
@@ -1861,7 +1877,8 @@ test('carregamento sob demanda na rede na amostra E00 (D05), E01 (D07) e E13B (D
   await expect(dialogoD07).toBeHidden();
 
   // Fronteira E13B -> E14: em E13B, D22 só carrega ao clicar e D17 (de E14) continua ausente da rede
-  await page.goto('/?v=2.0&evento=E13B');
+  await page.goto('/?v=2.0&evento=E13B', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, passoE13B.etapa);
   await esperarPosicaoEvento(page, passoE13B.numeroEvento);
 
@@ -1905,7 +1922,8 @@ test('RF-01 — E00 mantém os oito documentos alcançáveis no fluxo único de 
   const rotuloViewport = viewport.width + '×' + viewport.height;
   const passoE00 = obterPassoEvento('E00');
 
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, passoE00.etapa);
   await esperarPosicaoEvento(page, passoE00.numeroEvento);
   await conferirSemRolagemDoDocumento(page, 'E00 inicial em ' + rotuloViewport);
@@ -1972,7 +1990,8 @@ test('acessibilidade do visor e da lista na amostra E00 (D05, D21) e E13 (D16): 
   };
 
   // 1. E00: alvos >= 44 px nos oito botões da lista + axe, alvos e foco visível com D05 aberto
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(2));
   await esperarPosicaoEvento(page, 1);
 
@@ -2025,7 +2044,8 @@ test('acessibilidade do visor e da lista na amostra E00 (D05, D21) e E13 (D16): 
   await expect(dialogoE00).toBeHidden();
 
   // 2. E13: alvo >= 44 px no botão da lista (D16) + axe e alvos com D16 aberto
-  await page.goto('/?v=2.0&evento=E13');
+  await page.goto('/?v=2.0&evento=E13', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(5));
   await esperarPosicaoEvento(page, 14);
 
@@ -2056,7 +2076,8 @@ test('acessibilidade do visor e da lista na amostra E00 (D05, D21) e E13 (D16): 
 
   // 3. prefers-reduced-motion em E00 com D21: sem transições ou animações contínuas
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(2));
   await esperarPosicaoEvento(page, 1);
 
@@ -2112,7 +2133,8 @@ test('ACABAMENTO-01 A1 — região rolável Evidências deste passo (e eventual 
     );
 
   // 1. Montagem em E00 (oito documentos) no viewport atual do projeto
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(2));
   await esperarPosicaoEvento(page, 1);
 

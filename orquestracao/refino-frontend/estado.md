@@ -73,3 +73,7 @@ Registrados como "para decisão futura" no R3-ACABAMENTO-01 (`orquestracao/decis
 - Avaliar o candidato cumulativo RF-01/RF-02/RF-03 no link local e concluir R3. Falas, fatos e duas colunas permanecem preservados, com os limites de verificação descritos nos relatórios.
 - Decidir os itens condicionais da seção 6 da direção apenas se necessários ao respectivo lote. Nenhum deles autoriza mudança automática de testes.
 - Preparação e candidatos sem commit preservados na branch RF-03. Commits continuam dependendo de pedido do Lucas; não houve integração Git implícita.
+
+## RF-06 — 04/12/2026
+
+Interface implementada na branch `refino/RF-06-idioma-progresso`: destaque suave dos cartões, progresso conectado com animação finita, EN padrão e seletor EN/PT-BR conforme landing. Commit autorizado por Lucas. **Validação completa pendente:** C1 `3c8cd4e3` código 1, timeout global e2e 600 s; 79 Vitest verdes, 152 e2e positivos antes da interrupção, três timeouts. Ver ficha `lotes/RF-06.md` e snapshot `candidato-RF-06.json`. As 12 aceitações mantêm conferências. O estado histórico acima descreve lotes anteriores e não certifica este candidato. Link 5174 HTTP 200.

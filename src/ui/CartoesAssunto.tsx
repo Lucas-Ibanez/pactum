@@ -25,7 +25,7 @@ import type {
   ProcedimentoHidricoCanonico,
 } from '../dominio/tipos';
 import type { AssuntoId } from '../telas/useJornada';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import {
   calcularPercentualRecebido,
   formatarDinheiro,

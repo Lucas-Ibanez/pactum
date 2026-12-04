@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react';
 import type { ReactNode } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import { useRegiaoRolavel } from './useRegiaoRolavel';
 
 export interface DocumentoMarkdownProps {

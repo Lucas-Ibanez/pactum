@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, FileText, RotateCcw } from 'lucide-react';
 import type { TelaJornada } from '../telas/useJornada';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 
 export interface ControlesHistoriaProps {
   readonly tela: TelaJornada;

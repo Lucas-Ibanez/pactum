@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import type { ResultadoEconomia } from '../dominio/economia';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import { formatarDiferencaDinheiro, formatarDinheiro } from './formatos';
 import { useRegiaoRolavel } from './useRegiaoRolavel';
 

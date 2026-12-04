@@ -14,7 +14,7 @@ import {
   versaoCenario,
 } from '../replay/navegacao';
 import type { Capitulo, EstadoNavegacao } from '../replay/navegacao';
-import { textos } from '../textos/pt-BR';
+import { textos, useIdioma } from '../textos/idioma';
 import type { AvisoUrlJornada, EtapaJornada, PassoFala } from '../textos/pt-BR';
 import type { EvidenciaPassoItem } from '../ui/EvidenciasPasso';
 
@@ -351,6 +351,7 @@ export interface ResultadoJornada {
 }
 
 export function useJornada(): ResultadoJornada {
+  const { idioma } = useIdioma();
   const [posicao, setPosicao] = useState<PosicaoJornada>(
     () => lerUrlJornada(window.location.search).posicao,
   );
@@ -386,6 +387,14 @@ export function useJornada(): ResultadoJornada {
   useEffect(() => {
     idVisitaRef.current = idVisita;
   }, [idVisita]);
+
+  // A região viva permanece silenciosa na abertura; após navegação, acompanha
+  // uma troca de idioma sem manter a fala anterior para leitores de tela.
+  useEffect(() => {
+    setAnuncioPasso((anterior) =>
+      anterior === '' ? anterior : montarAnuncioPasso(posicaoRef.current),
+    );
+  }, [idioma]);
 
   // Quando a URL inicial gerou aviso, reescreve a barra de endereço com a URL canônica.
   useEffect(() => {

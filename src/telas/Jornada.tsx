@@ -3,7 +3,7 @@ import { ChevronsUpDown, FileWarning } from 'lucide-react';
 import Palco from '../cena/Palco';
 import { roteiroVisual } from '../cena/roteiroVisual';
 import { economiaDoCaso } from '../dominio/economia';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import Cabecalho from '../ui/Cabecalho';
 import CartaoAcordo from '../ui/CartaoAcordo';
 import CartoesAssunto from '../ui/CartoesAssunto';

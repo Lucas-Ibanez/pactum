@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ChevronsUpDown } from 'lucide-react';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import { obterRetratoAnalista } from './posesAnalista';
 import { useRegiaoRolavel } from './useRegiaoRolavel';
 import type { PassoAnalista } from './posesAnalista';

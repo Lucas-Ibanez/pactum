@@ -1,5 +1,5 @@
 import { FileText } from 'lucide-react';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import { formatarInstante } from './formatos';
 
 export interface EvidenciaPassoItem {
