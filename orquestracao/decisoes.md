@@ -119,3 +119,5 @@ RF-09 — Lucas autorizou tema claro/escuro com claro padrão e seletores no top
 RF-10 — Lucas pediu uma forma de retornar à visão macro anterior após focar água/aporte nos botões do mapa.
 
 RF-11 — Lucas autorizou cabeçalho claro no tema escuro e modos guiado/livre, com guiado padrão e escolha nas preferências do header. Livre autoriza saltos fora da ordem cronológica; apresentação continua usando o instante selecionado.
+
+ABA-01 — Lucas autorizou alterar o nome da aba para Pactum Campus e utilizar a logo Pactum como favicon; autorização específica para index.html.
