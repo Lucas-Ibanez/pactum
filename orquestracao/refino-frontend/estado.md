@@ -95,3 +95,7 @@ Implementado claro/escuro com light padrão a cada abertura. Tema e idioma expos
 ## RF-10 — retorno ao mapa
 
 Botão Visão geral/Overview disponível após seleção explícita de assunto, restaurando o enquadramento padrão da etapa sem mudar URL/dados. Conferência local por clique e Enter passou; sem suítes. Ver `lotes/RF-10.md`.
+
+## RF-11 — guiado e livre
+
+Guiado padrão preservado; livre libera marcos e acontecimentos por seletor e mantém a projeção/evidências do instante escolhido. Retorno ao guiado retoma cursor salvo sem desbloquear seu progresso por saltos livres. Cabeçalho claro/logo color no escuro, roxo/reverse no claro. Typecheck verde e conferência local concluída; sem suítes. Ver `lotes/RF-11.md`.

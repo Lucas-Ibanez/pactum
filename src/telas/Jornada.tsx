@@ -18,6 +18,8 @@ import { useRegiaoRolavel } from '../ui/useRegiaoRolavel';
 import VisorDocumento from '../ui/VisorDocumento';
 import { useJornada } from './useJornada';
 import type { AssuntoId } from './useJornada';
+import { useModoNavegacao } from '../ui/ModoNavegacao';
+import NavegacaoLivre from '../ui/NavegacaoLivre';
 
 const ID_TITULO_ASSUNTO: Readonly<Record<AssuntoId, string>> = {
   agua: 'titulo-agua',
@@ -47,6 +49,7 @@ function assuntoDoAlvo(alvo: EventTarget | null): AssuntoId | undefined {
 }
 
 export default function Jornada() {
+  const { modo } = useModoNavegacao();
   const {
     tela,
     etapa,
@@ -74,6 +77,7 @@ export default function Jornada() {
     voltar,
     reiniciar,
     irParaEtapa,
+    irParaEvento,
     abrirDocumentoVisor,
     fecharDocumentoVisor,
     abrirSensibilidades,
@@ -304,6 +308,8 @@ export default function Jornada() {
           maiorEtapaVisitada={maiorEtapaVisitada}
           onIrParaEtapa={irParaEtapa}
         />
+
+        {modo === 'livre' && <NavegacaoLivre tela={tela} evento={eventoAtual?.id} onEvento={irParaEvento} onEtapa={irParaEtapa} />}
 
         <div className="jornada-area" data-tela={tela} data-assunto-realce={realceAtual}>
         <div className="jornada-colunas" data-tela={tela}>

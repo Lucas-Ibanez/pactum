@@ -220,6 +220,55 @@ button {
   gap: var(--p-space-3);
 }
 
+.seletor-modo {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-pill);
+  background: var(--p-surface);
+}
+.seletor-modo button {
+  border: 0;
+  border-radius: var(--p-radius-pill);
+  min-height: 44px;
+  padding: 0 var(--p-space-3);
+  background: transparent;
+  color: var(--p-text-muted);
+  cursor: pointer;
+}
+.seletor-modo button[aria-pressed="true"] {
+  background: var(--p-selection);
+  color: var(--p-primary);
+  box-shadow: inset 0 0 0 1px var(--p-primary);
+}
+.preferencias-ajuda { font-size: var(--p-type-meta-size); color: var(--p-text-muted); margin: var(--p-space-2) 0 var(--p-space-4); }
+.navegacao-livre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: var(--p-space-4);
+  padding: var(--p-space-2) var(--p-space-4);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-md);
+  background: var(--p-surface);
+  font-size: var(--p-type-table-size);
+}
+.navegacao-livre p { margin: 0; color: var(--p-text-muted); font-size: var(--p-type-meta-size); }
+.navegacao-livre-escolha { display: flex; align-items: center; gap: var(--p-space-3); min-width: 0; }
+.navegacao-livre select {
+  width: min(420px, 35vw);
+  min-height: 44px;
+  padding: var(--p-space-2);
+  border: 1px solid var(--p-control-border);
+  border-radius: var(--p-radius-sm);
+  background: var(--p-surface);
+  color: var(--p-text);
+  font: inherit;
+}
+
 .seletor-tema button { color: var(--p-text-muted); }
 .seletor-tema button[aria-pressed="true"] { color: var(--p-primary); }
 .seletor-tema button svg { box-shadow: none; border-radius: 0; opacity: 1; }
@@ -245,7 +294,7 @@ button {
 
 .preferencias-posicao { z-index: 55; }
 .preferencias-painel {
-  width: 300px;
+  width: 340px;
   max-width: calc(100vw - 32px);
   padding: var(--p-space-4);
   background: var(--p-surface);

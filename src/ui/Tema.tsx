@@ -30,3 +30,9 @@ export function SeletorTema() {
     </fieldset>
   );
 }
+
+export function useTema() {
+  const contexto = useContext(ContextoTema);
+  if (!contexto) throw new Error('TemaProvider ausente');
+  return contexto;
+}

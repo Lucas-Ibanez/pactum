@@ -1,5 +1,6 @@
 import { useIdioma } from '../textos/idioma';
 import type { EtapaJornada } from '../textos/pt-BR';
+import { useModoNavegacao } from './ModoNavegacao';
 
 const ETAPAS: readonly EtapaJornada[] = [1, 2, 3, 4, 5, 6, 7, 8];
 
@@ -15,6 +16,7 @@ export default function ProgressoJornada({
   onIrParaEtapa,
 }: ProgressoJornadaProps) {
   const { textos } = useIdioma();
+  const { modo } = useModoNavegacao();
   return (
     <nav
       className="progresso-jornada"
@@ -28,11 +30,11 @@ export default function ProgressoJornada({
 
           return (
             <li key={numero} className="item-etapa" data-visitada={visitada} data-atual={ehAtual}>
-              {visitada ? (
+              {visitada || modo === 'livre' ? (
                 <button
                   type="button"
                   className={
-                    ehAtual ? 'etapa-botao atual' : 'etapa-botao visitada'
+                    ehAtual ? 'etapa-botao atual' : visitada ? 'etapa-botao visitada' : 'etapa-botao'
                   }
                   aria-current={ehAtual ? 'step' : undefined}
                   onClick={() => onIrParaEtapa(numero)}
