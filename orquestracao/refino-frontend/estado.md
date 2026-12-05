@@ -8,7 +8,7 @@ Mantido pelo orquestrador Codex ao fim de cada etapa. Datas absolutas (DD/MM/AAA
 - Preparação: orquestrador Claude Opus 5.5 (painel VS Code), 03/12/2026: `.codex/`, 4 skills importadas da landing, seção Codex no AGENTS.md, esta pasta e baseline revisada (`orquestracao/execucoes/ARQ-07/revisao-baseline.json` e `revisao-baseline-2.json`).
 - Ponto de partida confirmado: `main` em `6958af5`, com a preparação ARQ-07 em `8941a64` e o ajuste de terminações de linha em `6958af5`. Árvore limpa no início desta sessão.
 - P0: demonstrado e aprovado, com deploy e submissão pendentes, conforme o pedido atual do Lucas em 03/12/2026. Registros de candidatos históricos não foram reescritos.
-- Etapa atual: **1 — RF-03 concluído, aguardando R3**, na branch `refino/RF-03-laura-conexao`, sobre os candidatos RF-01/RF-02 sem commit. Retrato e fala da Laura refinados; assuntos visíveis ligam campus e painel. C1 final verde: 79 Vitest, 162 e2e e 52 guardas. [Ficha](lotes/RF-03.md), [relatório](verificacao-RF-03.md) e [snapshot](candidato-RF-03.json).
+- Etapa atual: **refinamentos integrados na main**, por pedido expresso do Lucas. Merge `5669378`, sem conflitos e com árvore idêntica ao candidato `ec0a6fa`. RF-01/RF-02/RF-03 e RF-06 a RF-12 estão integrados; RF-04/RF-05 permanecem propostas. Registros de validação e limitações históricas continuam válidos, sem nova alegação de C1 verde.
 
 ## Preparação RF-00 — 03/12/2026
 
@@ -45,7 +45,7 @@ Mantido pelo orquestrador Codex ao fim de cada etapa. Datas absolutas (DD/MM/AAA
 - Pendente baixo: espaço branco no quadro do campus em 1920, sem prejuízo funcional. Modos, idioma, tema e pontos interativos do campus continuam separados desta entrega.
 - Sem commit, merge, push, tag ou deploy; R3 do Lucas pendente.
 
-## Backlog proposto (aguarda aprovação da direção)
+## Histórico dos candidatos e propostas de backlog
 
 RF-02 entregue em 04/12/2026: [relatório](verificacao-RF-02.md), [snapshot cumulativo do candidato](candidato-RF-02.json), C1 `BOOT-completo-7de57689-7bf9-412e-b0c9-0cab42f14820`, código 0 (79/156/52). Link ativo: `http://127.0.0.1:5174/`. Ações à direita, palco único mais elaborado, câmera/efeitos por passo, Laura compacta sobreposta e exploração nos dois sentidos. Quatorze hashes de fontes/e2e conferidos após o portão. Aceitações, domínio, dados, textos, tokens, dependências e configurações intactos. O corpo de 13 px da fala longa permanece íntegro, ponto para avaliação humana. Sem commit/merge/deploy; R3 pendente.
 
@@ -68,11 +68,11 @@ Registrados como "para decisão futura" no R3-ACABAMENTO-01 (`orquestracao/decis
 3. `useRegiaoRolavel` pressupõe que a montagem condicional mude a dependência.
 4. A tabela do `DocumentoMarkdown` é recriada se os rótulos mudarem.
 
-## Pendências para o Lucas
+## Estado após integração
 
-- Avaliar o candidato cumulativo RF-01/RF-02/RF-03 no link local e concluir R3. Falas, fatos e duas colunas permanecem preservados, com os limites de verificação descritos nos relatórios.
-- Decidir os itens condicionais da seção 6 da direção apenas se necessários ao respectivo lote. Nenhum deles autoriza mudança automática de testes.
-- Preparação e candidatos sem commit preservados na branch RF-03. Commits continuam dependendo de pedido do Lucas; não houve integração Git implícita.
+- Integração local autorizada pelo Lucas e concluída na main. As seções anteriores preservam a evolução dos candidatos e não representam branches pendentes.
+- RF-04/RF-05 continuam propostas; deploy e submissão permanecem fora desta integração.
+- Limites de validação: RF-06 teve timeouts no C1; a partir dos pedidos posteriores, Lucas dispensou suítes de design/e2e. Foram preservadas as verificações documentais, typecheck e conferências locais realmente executadas. Não houve reexecução de suítes nesta integração.
 
 ## RF-06 — 04/12/2026
 

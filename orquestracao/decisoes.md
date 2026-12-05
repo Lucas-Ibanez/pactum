@@ -123,3 +123,5 @@ RF-11 — Lucas autorizou cabeçalho claro no tema escuro e modos guiado/livre, 
 ABA-01 — Lucas autorizou alterar o nome da aba para Pactum Campus e utilizar a logo Pactum como favicon; autorização específica para index.html.
 
 RF-12 — Lucas autorizou saudação breve anterior à abertura atual, com Laura, preferências e forte recomendação guiada em painel retangular central sobre plataforma ofuscada; botão Começar revela a tela existente. A fala canônica inicial permanece intacta.
+
+INTEGRACAO-FRONTEND — Lucas pediu integrar tudo na main e deixar o repositório limpo e organizado. Autorizado merge local dos refinamentos e registro das alterações Graphify/evidências pendentes. Merge `5669378`, sem conflitos; sem push/deploy e sem repetir suítes dispensadas.
