@@ -87,7 +87,7 @@ button {
   transform: translateY(0);
 }
 
-/* Faixa clara da landing, compacta para a jornada. */
+/* Formato da landing com o fundo roxo grafite original da jornada. */
 .cabecalho {
   position: relative;
   flex-shrink: 0;

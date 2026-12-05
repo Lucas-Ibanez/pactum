@@ -1,7 +1,7 @@
 import { useIdioma } from '../textos/idioma';
 import { SeletorIdioma } from './idioma';
 import { formatarInstante } from './formatos';
-import logo from '../../design/branding/assets/logos/svg/pactum-horizontal-color.svg';
+import logo from '../../design/branding/assets/logos/svg/pactum-horizontal-reverse.svg';
 
 export interface CabecalhoProps {
   readonly instante: string | null;
@@ -13,7 +13,7 @@ export default function Cabecalho({ instante }: CabecalhoProps) {
     instante !== null ? formatarInstante(instante) : null;
 
   return (
-    <header className="cabecalho" data-pactum-theme="light">
+    <header className="cabecalho" data-pactum-theme="dark">
       <div className="cabecalho-interior">
         <div className="cabecalho-identidade">
           <img

@@ -85,3 +85,5 @@ Interface implementada na branch `refino/RF-06-idioma-progresso`: destaque suave
 ## RF-08 — 04/12/2026
 
 Cabeçalho claro inspirado na landing, com logo oficial colorida, contexto central e idioma à direita. Conferência local EN/PT em 1280×720, sem corte horizontal. Suítes dispensadas pelo Lucas; commit autorizado. Ver `lotes/RF-08.md`.
+
+RF-08, ajuste posterior: Lucas pediu o fundo roxo anterior com o novo formato. Tema escuro roxo grafite restaurado e logo reversa oficial aplicada. Conferência local do cabeçalho concluída, sem suítes.

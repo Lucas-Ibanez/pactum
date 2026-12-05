@@ -111,3 +111,5 @@ RF-06 — 04/12/2026, Lucas: autorizados realce visual refinado dos assuntos, pr
 RF-07 — 04/12/2026, Lucas: autorizou revisão integral dos documentos sintéticos em português (acentos, espaços, gramática e Pactum), traduções correspondentes EN e integração ao seletor. Pediu somente conferência documental, dispensando design/e2e/portão e autorizando commit. Os originais históricos permanecem rastreáveis; a apresentação utiliza edições revisadas.
 
 RF-08 — 04/12/2026, Lucas: autorizou adaptar o cabeçalho ao design da landing a partir da referência anexada, com conferência local sem testes de design/e2e e commit ao final.
+
+RF-08 ajuste — Lucas solicitou restaurar o fundo roxo anterior do cabeçalho, mantendo o novo design e escolhendo a variante de logo adequada ao contraste.
