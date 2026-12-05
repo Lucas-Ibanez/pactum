@@ -179,4 +179,15 @@ export const textos = {
   },
   campusCena: { visaoGeral: 'Overview', titulo: 'Schematic campus map', legenda: 'Schematic representation', rotuloUm01: 'UM-01', rotuloAcordo: 'Agreement' },
   rodape: { cenario: 'Scenario' },
+  boasVindas: {
+    titulo: 'Before we start, a few preferences',
+    saudacao: 'Hello! Shall we get your visit ready? Choose your language, appearance and how you would like to explore the case.',
+    idioma: 'Language',
+    aparencia: 'Appearance',
+    navegacao: 'How would you like to explore?',
+    recomendado: 'Guided: recommended for your first visit',
+    orientacao: 'I recommend starting with Guided mode: I will introduce the evidence in order and explain each change in the case. In Free mode, you choose the moments you want to explore directly.',
+    alterarDepois: 'You can change these options at any time in the header menu.',
+    comecar: 'Get started',
+  },
 } satisfies ConteudoTraduzido<typeof pt>;

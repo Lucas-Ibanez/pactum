@@ -99,3 +99,7 @@ Botão Visão geral/Overview disponível após seleção explícita de assunto, 
 ## RF-11 — guiado e livre
 
 Guiado padrão preservado; livre libera marcos e acontecimentos por seletor e mantém a projeção/evidências do instante escolhido. Retorno ao guiado retoma cursor salvo sem desbloquear seu progresso por saltos livres. Cabeçalho claro/logo color no escuro, roxo/reverse no claro. Typecheck verde e conferência local concluída; sem suítes. Ver `lotes/RF-11.md`.
+
+## RF-12 — boas-vindas
+
+Entrada modal com Laura, breve saudação de preparação e preferências EN/PT, claro/escuro e guiado/livre. Guiado selecionado e recomendado para primeira visita. Começar revela a abertura existente preservando escolhas; fundo desfocado/inativo. Conferência local e typecheck concluídos, sem suítes. Ver `lotes/RF-12.md`.
