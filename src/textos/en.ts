@@ -177,6 +177,6 @@ export const textos = {
       notaEmpate: 'At a US$ 190,000 alternative, costs break even; below that, Pactum costs more. Pactum does not make sense for every agreement.',
     },
   },
-  campusCena: { titulo: 'Schematic campus map', legenda: 'Schematic representation', rotuloUm01: 'UM-01', rotuloAcordo: 'Agreement' },
+  campusCena: { visaoGeral: 'Overview', titulo: 'Schematic campus map', legenda: 'Schematic representation', rotuloUm01: 'UM-01', rotuloAcordo: 'Agreement' },
   rodape: { cenario: 'Scenario' },
 } satisfies ConteudoTraduzido<typeof pt>;

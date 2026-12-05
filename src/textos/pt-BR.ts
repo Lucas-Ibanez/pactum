@@ -329,6 +329,7 @@ export const textos = {
   },
 
   campusCena: {
+    visaoGeral: 'Visão geral',
     titulo: 'Mapa esquemático do campus',
     legenda: 'Representação esquemática',
     rotuloUm01: 'UM-01',

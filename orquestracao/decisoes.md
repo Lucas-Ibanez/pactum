@@ -115,3 +115,5 @@ RF-08 — 04/12/2026, Lucas: autorizou adaptar o cabeçalho ao design da landing
 RF-08 ajuste — Lucas solicitou restaurar o fundo roxo anterior do cabeçalho, mantendo o novo design e escolhendo a variante de logo adequada ao contraste.
 
 RF-09 — Lucas autorizou tema claro/escuro com claro padrão e seletores no topo direito. Ao iniciar o caso, ambos passam a um menu de três barras, liberando espaço para data e horário de Nova York.
+
+RF-10 — Lucas pediu uma forma de retornar à visão macro anterior após focar água/aporte nos botões do mapa.

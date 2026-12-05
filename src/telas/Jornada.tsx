@@ -144,6 +144,13 @@ export default function Jornada() {
     titulo.focus({ preventScroll: true });
   }, [assuntosVisiveis, idVisita]);
 
+  const restaurarVisao = useCallback(() => {
+    setExploracao(null);
+    setRealceFoco(null);
+    setRealcePonteiro(null);
+    document.getElementById('titulo-mapa-campus')?.focus({ preventScroll: true });
+  }, []);
+
   const explorarAgua = assuntosVisiveis.includes('agua')
     ? () => explorarAssunto('agua')
     : undefined;
@@ -313,6 +320,7 @@ export default function Jornada() {
               assuntoContexto={assuntoContexto}
               passoCamera={passoCamera}
               onExplorarAssunto={explorarAssunto}
+              onRestaurarVisao={restaurarVisao}
               onRealcarAssunto={realcarAssunto}
             />
             <GuiaAnalista passo={passoChave} fala={falaAtual} />

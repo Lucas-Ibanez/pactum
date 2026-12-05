@@ -91,3 +91,7 @@ RF-08, ajuste posterior: Lucas pediu o fundo roxo anterior com o novo formato. T
 ## RF-09 — preferências de aparência
 
 Implementado claro/escuro com light padrão a cada abertura. Tema e idioma expostos no início e recolhidos em menu de três barras durante o caso. Popover não desloca instante de Nova York. Conferência local de alternância, reload e Escape/foco concluída, sem suítes. Ver `lotes/RF-09.md`.
+
+## RF-10 — retorno ao mapa
+
+Botão Visão geral/Overview disponível após seleção explícita de assunto, restaurando o enquadramento padrão da etapa sem mudar URL/dados. Conferência local por clique e Enter passou; sem suítes. Ver `lotes/RF-10.md`.

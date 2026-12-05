@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { ArrowUpRight, Building2, Droplets, Landmark, Shield } from 'lucide-react';
+import { ArrowUpRight, Building2, Droplets, Landmark, Shield, Maximize2 } from 'lucide-react';
 import type { AssuntoId, DestaquePalco } from '../telas/useJornada';
 import { textos } from '../textos/idioma';
 import type { EtapaJornada } from '../textos/pt-BR';
@@ -32,6 +32,7 @@ export interface PalcoProps {
   readonly assuntoContexto?: AssuntoId;
   readonly passoCamera?: PassoAnalista;
   readonly onExplorarAssunto: (assunto: AssuntoId) => void;
+  readonly onRestaurarVisao: () => void;
   readonly onRealcarAssunto: (assunto: AssuntoId | undefined, origem: 'ponteiro' | 'foco') => void;
 }
 
@@ -47,6 +48,7 @@ export default function Palco({
   assuntoContexto,
   passoCamera,
   onExplorarAssunto,
+  onRestaurarVisao,
   onRealcarAssunto,
 }: PalcoProps) {
   const roteiro = roteiroVisual(passoCamera ?? passo);
@@ -66,7 +68,7 @@ export default function Palco({
       data-assunto-ativo={realce ?? assuntoMarcado ?? assuntoContexto}
     >
       <div className="palco-cabecalho">
-        <h2 id="titulo-mapa-campus">{textos.campusCena.titulo}</h2>
+        <h2 id="titulo-mapa-campus" tabIndex={-1}>{textos.campusCena.titulo}</h2>
         <p className="mapa-legenda">{textos.campusCena.legenda}</p>
       </div>
 
@@ -94,6 +96,12 @@ export default function Palco({
               </button>
             );
           })}
+          {assuntoMarcado !== undefined && (
+            <button type="button" className="palco-conexao palco-visao-geral" onClick={onRestaurarVisao}>
+              <Maximize2 size={16} aria-hidden="true" />
+              <span>{textos.campusCena.visaoGeral}</span>
+            </button>
+          )}
         </div>
       )}
 
