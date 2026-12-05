@@ -1,0 +1,47 @@
+{
+  "id": "BOOT-rapido-44d8c179-8d89-436c-87bc-e6bb2ba6055d",
+  "origem": "setup",
+  "modo": "rapido",
+  "codigo": 1,
+  "node": "26.13.1",
+  "npm": "11.19.0",
+  "runtimeAprovado": true,
+  "commit": "13f165ae0b66f952d75a23239f9ccd2fb2f99ff3",
+  "duracaoMs": 7319,
+  "passos": [
+    {
+      "passo": "tokens",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 2820
+    },
+    {
+      "passo": "dados",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Pacote HZ-2031-01 validado: 16 eventos, 16 referências de estado, 23 documentos; hash 7dd2cc84f2c192c57211e4340f9735308b27a2ce0609a8b5d0c44751405660c1\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1245
+    },
+    {
+      "passo": "typecheck",
+      "codigo": 1,
+      "sinal": null,
+      "stdout": "src/ui/Cabecalho.tsx(1,27): error TS2307: Cannot find module '../textos/idioma' or its corresponding type declarations.\nsrc/ui/ProgressoJornada.tsx(1,27): error TS2307: Cannot find module '../textos/idioma' or its corresponding type declarations.\nsrc/ui/idioma.tsx(1,27): error TS2307: Cannot find module '../textos/idioma' or its corresponding type declarations.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1291
+    }
+  ],
+  "produto": "nao_implementado"
+}
