@@ -1,0 +1,116 @@
+{
+  "estado": "implementado_validacao_completa_pendente",
+  "data": "04/12/2026",
+  "schema": 1,
+  "branch": "refino/RF-06-idioma-progresso",
+  "portao": "BOOT-completo-3c8cd4e3-3d16-4fd5-a81c-d3e766c48bf0",
+  "arquivos": [
+    {
+      "sha256": "1a12c01c8ee49281c3efe7b8850b8781a65b350ef3ef276c2410877a41a757a2",
+      "arquivo": "e2e/aceitacao.spec.ts"
+    },
+    {
+      "sha256": "23ada03efe63b4802c7ca2574630d3d489f6d3d28dcab15644de71c996732084",
+      "arquivo": "e2e/bootstrap.spec.ts"
+    },
+    {
+      "sha256": "3e92bd3f9e07b6956a9cc80b480c8d6a78dd92cf377b57bab83bc637cbb09c1a",
+      "arquivo": "e2e/economia.spec.ts"
+    },
+    {
+      "sha256": "e3f2a3717b5ba3717ff2c0b59827a0d1d820d03a60003146813c6bcaff36d377",
+      "arquivo": "e2e/evidencias.spec.ts"
+    },
+    {
+      "sha256": "7a6c7a3af2ecae61b75bacccd60e67090165dc0b23e71bce3bc946de91b170e7",
+      "arquivo": "e2e/idioma.spec.ts"
+    },
+    {
+      "sha256": "7f2de60d104e5e843328f9d3341ce549ce89bd11dda011a471f6c202776ac66e",
+      "arquivo": "e2e/jornada.spec.ts"
+    },
+    {
+      "sha256": "8fca0f30e9c0060f76e6ed26d6fbb3e9ee4d87cb3789069482108b7c7eeba78e",
+      "arquivo": "src/App.tsx"
+    },
+    {
+      "sha256": "1c5918c641c93668ac47767f5d7595e07633c50d0f79cb30fb3e1d252abc6991",
+      "arquivo": "src/cena/Palco.tsx"
+    },
+    {
+      "sha256": "63707900a6517028035d85dde63df42a6a9f78b65534926bcd374f8ba29db936",
+      "arquivo": "src/estilos/app.css"
+    },
+    {
+      "sha256": "01920cf164e2bebaf92d6df9c25cc766f34fa90b10b6749384b46af8970209ce",
+      "arquivo": "src/telas/Jornada.tsx"
+    },
+    {
+      "sha256": "8cf1799bdfb5f17be275447fc454e2c10dd4435c86dc52681a4e6822e0c0a772",
+      "arquivo": "src/telas/useJornada.ts"
+    },
+    {
+      "sha256": "fd50581e976bce45608355215ad01b1d615b8d61f9ca8aec54aa94b50757b1c6",
+      "arquivo": "src/textos/en.ts"
+    },
+    {
+      "sha256": "63807409b5c5dc2c96fb15e188af6c1cdab7d4fe6ce9dada4c451b0ea6cb4219",
+      "arquivo": "src/textos/idioma.tsx"
+    },
+    {
+      "sha256": "3e08df25854606a2785b471380e25a4f74e27afe400ea2c5ad74da57bbed00c9",
+      "arquivo": "src/ui/Cabecalho.tsx"
+    },
+    {
+      "sha256": "aac544b0e08d00bdf9ae36aa0e0e986ebc49e637c179eaf88eb38dc8883020ff",
+      "arquivo": "src/ui/CartaoAcordo.tsx"
+    },
+    {
+      "sha256": "281d3aac791491361af2d27d9f9fb38613919090d850ef3dfe3c914400aad5aa",
+      "arquivo": "src/ui/CartoesAssunto.tsx"
+    },
+    {
+      "sha256": "46d3b07e8c667ed948ef67cce915a2fbc4d6e9f8acf333991cfd0fc708eda2a5",
+      "arquivo": "src/ui/ContaProprietario.tsx"
+    },
+    {
+      "sha256": "40aee0629e622e45b5c26732863f58ec5d0ed82def974a58663e5a0c12c15964",
+      "arquivo": "src/ui/ControlesHistoria.tsx"
+    },
+    {
+      "sha256": "4bb176a575d1ccb15500b3b6b3ee426bc7730ef8334f3b496d1f33c9f561e8b8",
+      "arquivo": "src/ui/DocumentoMarkdown.tsx"
+    },
+    {
+      "sha256": "f294f0637d8fe064b91f85976eaac8aa72ae99162e5d0ca960f2e8f5135eaf9a",
+      "arquivo": "src/ui/EvidenciasPasso.tsx"
+    },
+    {
+      "sha256": "96f953d113f627c2dac0574156ab54d76c17ab76b3eb8554e0dd8eb95b091c03",
+      "arquivo": "src/ui/formatos.ts"
+    },
+    {
+      "sha256": "b798fdf75d60822fbd4c0ee082e825019391f5264c1e6e79bf5525be042cb5bc",
+      "arquivo": "src/ui/GuiaAnalista.tsx"
+    },
+    {
+      "sha256": "239f11b782b83ee1d2cc396f3b6ac75c68760f165154e257752870b53838c04d",
+      "arquivo": "src/ui/idioma.tsx"
+    },
+    {
+      "sha256": "f1ae93d5f3368ade75902426aae2d0f2d0953584c6ee46c3587df815bb8a8261",
+      "arquivo": "src/ui/ProgressoJornada.tsx"
+    },
+    {
+      "sha256": "c9f66e10acfb0d166cbdf994a4dcaa15fcd0b89bdd1a4f9d975ff4ff03aa48e4",
+      "arquivo": "src/ui/SensibilidadesDialogo.tsx"
+    },
+    {
+      "sha256": "97288b9f9637f1dba7453a3aa3cdfdc2a8eb9e3dfcb0d56ef43663a542ec2b3c",
+      "arquivo": "src/ui/VisorDocumento.tsx"
+    }
+  ],
+  "baseGit": "13f165ae0b66f952d75a23239f9ccd2fb2f99ff3",
+  "lote": "RF-06",
+  "codigo": 1
+}

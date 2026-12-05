@@ -25,7 +25,7 @@ import type {
   ProcedimentoHidricoCanonico,
 } from '../dominio/tipos';
 import type { AssuntoId } from '../telas/useJornada';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import {
   calcularPercentualRecebido,
   formatarDinheiro,
@@ -142,7 +142,7 @@ function CartaoAgua({ projecao }: { readonly projecao: ProjecaoCaso }) {
   return (
     <section className="cartao-assunto" aria-labelledby="titulo-agua">
       <div className="cartao-cabecalho">
-        <h2 id="titulo-agua">{textos.cartoes.agua.titulo}</h2>
+        <h2 id="titulo-agua" tabIndex={-1}>{textos.cartoes.agua.titulo}</h2>
         <p className="linha-dado">
           {projecao.routine_finding_issued
             ? textos.cartoes.agua.fichaTecnicaEmitida
@@ -202,7 +202,7 @@ function CartaoAporte({ projecao }: { readonly projecao: ProjecaoCaso }) {
   return (
     <section className="cartao-assunto" aria-labelledby="titulo-aporte">
       <div className="cartao-cabecalho">
-        <h2 id="titulo-aporte">{textos.cartoes.aporte.titulo}</h2>
+        <h2 id="titulo-aporte" tabIndex={-1}>{textos.cartoes.aporte.titulo}</h2>
         <SeloEstado
           rotulo={textos.statusFinanceiro[projecao.financial_status]}
           visual={visualStatusFinanceiro[projecao.financial_status]}
@@ -278,7 +278,7 @@ function CartaoGarantia({ projecao }: { readonly projecao: ProjecaoCaso }) {
   return (
     <section className="cartao-assunto" aria-labelledby="titulo-garantia">
       <div className="cartao-cabecalho">
-        <h2 id="titulo-garantia">{textos.cartoes.garantia.titulo}</h2>
+        <h2 id="titulo-garantia" tabIndex={-1}>{textos.cartoes.garantia.titulo}</h2>
       </div>
 
       <div className="resumo-cartao">
@@ -327,7 +327,7 @@ function CartaoContinuidade({ projecao }: { readonly projecao: ProjecaoCaso }) {
   return (
     <section className="cartao-assunto" aria-labelledby="titulo-transicao">
       <div className="cartao-cabecalho">
-        <h2 id="titulo-transicao">{textos.cartoes.continuidade.titulo}</h2>
+        <h2 id="titulo-transicao" tabIndex={-1}>{textos.cartoes.continuidade.titulo}</h2>
       </div>
 
       <div className="resumo-cartao">
@@ -369,7 +369,7 @@ export default function CartoesAssunto({
                 aria-labelledby="titulo-agua"
               >
                 <div className="cartao-cabecalho">
-                  <h2 id="titulo-agua">{textos.cartoes.agua.titulo}</h2>
+                  <h2 id="titulo-agua" tabIndex={-1}>{textos.cartoes.agua.titulo}</h2>
                 </div>
                 <p className="descricao-obrigacao">
                   {textos.jornada.obrigacoesInicio.agua}
@@ -385,7 +385,7 @@ export default function CartoesAssunto({
                 aria-labelledby="titulo-aporte"
               >
                 <div className="cartao-cabecalho">
-                  <h2 id="titulo-aporte">{textos.cartoes.aporte.titulo}</h2>
+                  <h2 id="titulo-aporte" tabIndex={-1}>{textos.cartoes.aporte.titulo}</h2>
                 </div>
                 <p className="descricao-obrigacao">
                   {textos.jornada.obrigacoesInicio.aporte}

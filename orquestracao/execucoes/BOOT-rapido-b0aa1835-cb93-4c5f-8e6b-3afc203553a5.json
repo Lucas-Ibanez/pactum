@@ -1,0 +1,69 @@
+{
+  "id": "BOOT-rapido-b0aa1835-cb93-4c5f-8e6b-3afc203553a5",
+  "origem": "setup",
+  "modo": "rapido",
+  "codigo": 0,
+  "node": "26.13.1",
+  "npm": "11.19.0",
+  "runtimeAprovado": true,
+  "commit": "6958af526ee87af917579d2ed4b019e018df7105",
+  "duracaoMs": 7950,
+  "passos": [
+    {
+      "passo": "tokens",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1735
+    },
+    {
+      "passo": "dados",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Pacote HZ-2031-01 validado: 16 eventos, 16 referências de estado, 23 documentos; hash 7dd2cc84f2c192c57211e4340f9735308b27a2ce0609a8b5d0c44751405660c1\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 948
+    },
+    {
+      "passo": "typecheck",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 979
+    },
+    {
+      "passo": "lint",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "e2e/jornada.spec.ts:9:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ntestes/executores.node.test.mjs:227:20: warning eslint(no-unused-vars): Variable 'p' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.\ne2e/evidencias.spec.ts:9:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/economia.spec.ts:9:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/bootstrap.spec.ts:7:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/aceitacao.spec.ts:8:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 610
+    },
+    {
+      "passo": "test",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "\n RUN  v5.1.2 <repo>\n\n\n Test Files  4 passed (4)\n      Tests  79 passed (79)\n   Start at  22:02:22\n   Duration  2.03s (tests 89%, import 6%, transform 4%, worker 1%)\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 2759
+    }
+  ],
+  "produto": "nao_implementado"
+}

@@ -1,4 +1,23 @@
+import { idiomaAtual } from '../textos/idioma';
+
 export const FUSO_CENARIO = 'America/New_York';
+
+const formatadorInstanteEn = new Intl.DateTimeFormat('en-US', {
+  timeZone: FUSO_CENARIO,
+  month: 'short', day: 'numeric', year: 'numeric',
+  hour: '2-digit', minute: '2-digit', hour12: true,
+});
+const formatadorNumeroEn = new Intl.NumberFormat('en-US');
+const formatadorDinheiroEn = new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1,
+});
+const formatadorDiferencaDinheiroEn = new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1,
+  signDisplay: 'exceptZero',
+});
+const formatadorPercentualFracaoEn = new Intl.NumberFormat('en-US', {
+  style: 'percent', maximumFractionDigits: 1,
+});
 
 const formatadorPartesInstante = new Intl.DateTimeFormat('pt-BR', {
   timeZone: FUSO_CENARIO,
@@ -37,6 +56,7 @@ const formatadorPercentualFracao = new Intl.NumberFormat('pt-BR', {
  * `DD/MM/AAAA, HHh` quando minutos são 00; caso contrário `DD/MM/AAAA, HHhMM`.
  */
 export function formatarInstante(instante: string): string {
+  if (idiomaAtual() === 'en') return formatadorInstanteEn.format(new Date(instante));
   const partes = formatadorPartesInstante.formatToParts(new Date(instante));
   let dia = '';
   let mes = '';
@@ -73,19 +93,19 @@ export function formatarInstante(instante: string): string {
 
 /** Formata volume em m³ inteiros com separador pt-BR. */
 export function formatarVolume(m3: number): string {
-  return `${formatadorNumero.format(m3)} m³`;
+  return `${(idiomaAtual() === 'en' ? formatadorNumeroEn : formatadorNumero).format(m3)} m³`;
 }
 
 /** Formata valor monetário em centavos inteiros como USD compacto pt-BR. */
 export function formatarDinheiro(centavos: number): string {
   const valor = centavos === 0 ? 0 : centavos / 100;
-  return formatadorDinheiro.format(valor);
+  return (idiomaAtual() === 'en' ? formatadorDinheiroEn : formatadorDinheiro).format(valor);
 }
 
 /** Formata diferença monetária em centavos inteiros como USD compacto pt-BR com sinal exceto zero. */
 export function formatarDiferencaDinheiro(centavos: number): string {
   const valor = centavos === 0 ? 0 : centavos / 100;
-  return formatadorDiferencaDinheiro.format(valor);
+  return (idiomaAtual() === 'en' ? formatadorDiferencaDinheiroEn : formatadorDiferencaDinheiro).format(valor);
 }
 
 /** Calcula o percentual inteiro recebido para exibição (formatação, sem regra de negócio). */
@@ -107,5 +127,5 @@ export function formatarPercentual(percentual: number): string {
 /** Formata proporção (ex.: 0,24) como percentual pt-BR (ex.: "24%"). */
 export function formatarPercentualFracao(fracao: number): string {
   const valor = fracao === 0 ? 0 : fracao;
-  return formatadorPercentualFracao.format(valor);
+  return (idiomaAtual() === 'en' ? formatadorPercentualFracaoEn : formatadorPercentualFracao).format(valor);
 }

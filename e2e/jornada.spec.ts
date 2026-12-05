@@ -3,6 +3,15 @@ import { resolve } from 'node:path';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+
+// RF-06: as conferências factuais usam a redação canônica em PT-BR.
+// A escolha ocorre pela interface após cada abertura, que agora começa em EN.
+async function selecionarPortugues(page: Page): Promise<void> {
+  await page.locator('button[data-idioma="pt-BR"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await page.getByRole('main').focus();
+}
+
 // Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
 // eslint-disable-next-line no-empty-pattern
 const test = base.extend({
@@ -1064,6 +1073,90 @@ async function obterRetanguloViewport(alvo: Locator, descricao: string): Promise
   });
 }
 
+async function conferirConteudoInteiroNaAreaVisivel(alvo: Locator, contexto: string): Promise<void> {
+  await expect(alvo, `${contexto}: elemento deve estar visível`).toBeVisible();
+  await expect
+    .poll(
+      () => alvo.evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        const limite = { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
+        let ancestral = el.parentElement;
+        while (ancestral) {
+          const estilo = getComputedStyle(ancestral);
+          const area = ancestral.getBoundingClientRect();
+          if (/^(auto|scroll|hidden|clip)$/.test(estilo.overflowX)) {
+            limite.left = Math.max(limite.left, area.left);
+            limite.right = Math.min(limite.right, area.right);
+          }
+          if (/^(auto|scroll|hidden|clip)$/.test(estilo.overflowY)) {
+            limite.top = Math.max(limite.top, area.top);
+            limite.bottom = Math.min(limite.bottom, area.bottom);
+          }
+          ancestral = ancestral.parentElement;
+        }
+        return {
+          inteiro: rect.width > 0 && rect.height > 0 &&
+            rect.left >= limite.left - 1 && rect.right <= limite.right + 1 &&
+            rect.top >= limite.top - 1 && rect.bottom <= limite.bottom + 1,
+          semCorteInterno: el.scrollHeight <= el.clientHeight + 1 &&
+            el.scrollWidth <= el.clientWidth + 1,
+        };
+      }),
+      { message: `${contexto}: conteúdo deve caber inteiro na janela e nos ancestrais que recortam` },
+    )
+    .toEqual({ inteiro: true, semCorteInterno: true });
+}
+
+async function esperarMovimentoFinitoTerminar(area: Locator, contexto: string): Promise<void> {
+  const infinitas = await area.evaluate((el) => el.getAnimations({ subtree: true }).filter(
+    (animacao) => animacao.effect?.getTiming().iterations === Infinity,
+  ).length);
+  expect(infinitas, `${contexto}: a cena e a guia não devem manter animação infinita`).toBe(0);
+  await expect.poll(
+    () => area.evaluate((el) => el.getAnimations({ subtree: true }).filter(
+      (animacao) => animacao.playState !== 'finished' && animacao.playState !== 'idle',
+    ).length),
+    { message: `${contexto}: enquadramento e ênfases finitas devem assentar` },
+  ).toBe(0);
+}
+
+async function conferirGuiaSobrepostaSemBloquearPontos(page: Page, contexto: string): Promise<void> {
+  const cartao = page.locator('.coluna-cena');
+  const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
+  const palco = page.getByRole('region', { name: NOME_REGIAO_PALCO });
+  await esperarMovimentoFinitoTerminar(cartao, contexto);
+  const rectCartao = await obterRetanguloViewport(cartao, `${contexto}: cartão único`);
+  const rectGuia = await obterRetanguloViewport(guia, `${contexto}: guia`);
+  const rectPalco = await obterRetanguloViewport(palco.locator('.cena-palco'), `${contexto}: área ilustrada`);
+  const rectLegenda = await obterRetanguloViewport(palco.locator('.palco-cabecalho'), `${contexto}: título e legenda`);
+  expect(rectGuia.left, `${contexto}: guia contida à esquerda`).toBeGreaterThanOrEqual(rectCartao.left - 1);
+  expect(rectGuia.right, `${contexto}: guia contida à direita`).toBeLessThanOrEqual(rectCartao.right + 1);
+  expect(rectGuia.top, `${contexto}: guia contida no topo`).toBeGreaterThanOrEqual(rectCartao.top - 1);
+  expect(rectGuia.bottom, `${contexto}: guia contida na base`).toBeLessThanOrEqual(rectCartao.bottom + 1);
+  expect(rectGuia.top, `${contexto}: guia não pode encobrir título ou legenda do campus`).toBeGreaterThanOrEqual(rectLegenda.bottom - 1);
+  const intersecaoX = Math.min(rectGuia.right, rectPalco.right) - Math.max(rectGuia.left, rectPalco.left);
+  const intersecaoY = Math.min(rectGuia.bottom, rectPalco.bottom) - Math.max(rectGuia.top, rectPalco.top);
+  expect(intersecaoX, `${contexto}: guia sobreposta à área do palco`).toBeGreaterThan(0);
+  expect(intersecaoY, `${contexto}: guia sobreposta à área do palco`).toBeGreaterThan(0);
+
+  const pontos = palco.getByRole('button');
+  for (let i = 0; i < await pontos.count(); i += 1) {
+    const ponto = pontos.nth(i);
+    await conferirConteudoInteiroNaAreaVisivel(ponto, `${contexto}: ponto ${i + 1}`);
+    const rectPonto = await obterRetanguloViewport(ponto, `${contexto}: ponto ${i + 1}`);
+    expect(rectPonto.width, `${contexto}: largura do alvo do ponto`).toBeGreaterThanOrEqual(44);
+    expect(rectPonto.height, `${contexto}: altura do alvo do ponto`).toBeGreaterThanOrEqual(44);
+    const sobrepoeX = Math.min(rectGuia.right, rectPonto.right) - Math.max(rectGuia.left, rectPonto.left);
+    const sobrepoeY = Math.min(rectGuia.bottom, rectPonto.bottom) - Math.max(rectGuia.top, rectPonto.top);
+    expect(sobrepoeX > 1 && sobrepoeY > 1, `${contexto}: Laura não pode encobrir o ponto`).toBe(false);
+    expect(await ponto.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const alvo = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      return alvo !== null && (alvo === el || el.contains(alvo));
+    }), `${contexto}: centro do ponto deve receber ponteiro`).toBe(true);
+  }
+}
+
 async function conferirPrecedenciaDom(
   anterior: Locator,
   posterior: Locator,
@@ -1196,7 +1289,8 @@ test('jornada inteira só com o botão primário (Início → E00..E14 → A con
   expect(TOTAL_EVENTOS).toBe(16);
   expect(PASSOS_JORNADA).toHaveLength(19);
 
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
 
   const cabecalho = page.getByRole('banner');
   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
@@ -1264,7 +1358,8 @@ test('vazamento temporal em todos os passos e após reiniciar: corpo, atributos 
   expect(marcadoresFuturos.some((m) => m.texto === obterFalaEsperada('conta'))).toBe(true);
   expect(marcadoresFuturos.some((m) => m.texto === obterFalaEsperada('conclusao'))).toBe(true);
 
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
 
   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
@@ -1388,7 +1483,8 @@ test('retrato da analista como img com alt do contrato, sem role redundante, nom
   ];
 
   for (const item of conferencias) {
-    await page.goto(item.url);
+    await page.goto(item.url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
     await esperarTituloEtapa(page, item.etapa);
 
     const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
@@ -1429,7 +1525,8 @@ test('região viva silenciosa no carregamento e anuncia "<título>. <fala>" depo
   page,
 }) => {
   const conferirSilencioInicial = async (url: string, etapa: DefinicaoEtapa): Promise<void> => {
-    await page.goto(url);
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
     await esperarTituloEtapa(page, etapa);
 
     const regioesPolite = page.getByRole('status').and(page.locator('[aria-live="polite"]'));
@@ -1479,7 +1576,8 @@ test('região viva silenciosa no carregamento e anuncia "<título>. <fala>" depo
   await esperarPosicaoEvento(page, 2);
   await conferirAnuncio(obterEtapaPorNumero(3), 'E01');
 
-  await page.goto('/?v=2.0&evento=E14');
+  await page.goto('/?v=2.0&evento=E14', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
   await botaoAvancar.click();
   await esperarTituloEtapa(page, obterEtapaPorNumero(7));
@@ -1497,7 +1595,8 @@ test('região viva silenciosa no carregamento e anuncia "<título>. <fala>" depo
 test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapas futuras não são clicáveis (API-JORNADA §Etapas, §Estrutura de cada tela; roteiro §4.2)', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
 
   const nav = page.getByRole('navigation', { name: NOME_NAV_PROGRESSO });
@@ -1583,13 +1682,15 @@ test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapa
   }
 
   // Reiniciar caso a partir de uma etapa intermediária e da Conclusão
-  await page.goto('/?v=2.0&evento=E14');
+  await page.goto('/?v=2.0&evento=E14', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
   await botaoReiniciar.click();
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
 
-  await page.goto('/?v=2.0&tela=conclusao');
+  await page.goto('/?v=2.0&tela=conclusao', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   await botaoReiniciar.click();
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
@@ -1599,7 +1700,8 @@ test('controles Voltar, Reiniciar caso e itens de progresso já visitados; etapa
 test('teclado ArrowRight, ArrowLeft, Home, exclusão de Alt+ArrowRight e diálogo aberto, e ArrowRight sem efeito na etapa 8 (API-JORNADA §Navegação, URL e teclado, v2.3; API-ECONOMIA Parte B; stack §8.2)', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
 
   // Modificadores não navegam
@@ -1649,7 +1751,8 @@ test('teclado ArrowRight, ArrowLeft, Home, exclusão de Alt+ArrowRight e diálog
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
 
   // Em E14, ArrowRight leva à etapa 7 (A conta); na etapa 7, ArrowRight leva à etapa 8 (Conclusão); na etapa 8, ArrowRight não tem efeito
-  await page.goto('/?v=2.0&evento=E14');
+  await page.goto('/?v=2.0&evento=E14', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPosicaoEvento(page, TOTAL_EVENTOS);
   await page.keyboard.press('ArrowRight');
   await esperarTituloEtapa(page, obterEtapaPorNumero(7));
@@ -1685,18 +1788,21 @@ test('URL direta (?v=2.0&tela=inicio, ?v=2.0&tela=conclusao, ?v=2.0&evento=E09),
   page,
 }) => {
   // ?v=2.0&tela=inicio
-  await page.goto('/?v=2.0&tela=inicio');
+  await page.goto('/?v=2.0&tela=inicio', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await conferirProgressoAtivo(page, obterEtapaPorNumero(1));
   await conferirFalaDaAnalista(page, obterFalaEsperada('inicio'), '?v=2.0&tela=inicio');
 
   // ?v=2.0&tela=conclusao + reload
-  await page.goto('/?v=2.0&tela=conclusao');
+  await page.goto('/?v=2.0&tela=conclusao', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   await conferirProgressoAtivo(page, obterEtapaPorNumero(8));
   await conferirFalaDaAnalista(page, obterFalaEsperada('conclusao'), '?v=2.0&tela=conclusao');
 
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   expect(new URL(page.url()).search).toBe('?v=2.0&tela=conclusao');
 
@@ -1705,20 +1811,23 @@ test('URL direta (?v=2.0&tela=inicio, ?v=2.0&tela=conclusao, ?v=2.0&evento=E09),
   if (!passoE09 || passoE09.numeroEvento === null) {
     throw new Error('Passo E09 não encontrado');
   }
-  await page.goto('/?v=2.0&evento=E09');
+  await page.goto('/?v=2.0&evento=E09', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(5));
   await conferirProgressoAtivo(page, obterEtapaPorNumero(5));
   await conferirFalaDaAnalista(page, passoE09.fala, '?v=2.0&evento=E09');
   await conferirAcontecimentoDoEvento(page, obterEstadoEsperado('E09'), passoE09.numeroEvento);
   await conferirCartoesDaEtapa(page, passoE09);
 
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(5));
   await esperarPosicaoEvento(page, passoE09.numeroEvento);
   expect(new URL(page.url()).search).toBe('?v=2.0&evento=E09');
 
   // Voltar do navegador volta um passo no mesmo documento (sentinela em window)
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await page.getByRole('button', { name: 'Começar caso', exact: true }).click();
   await esperarPosicaoEvento(page, 1);
@@ -1766,7 +1875,8 @@ test('URL direta (?v=2.0&tela=inicio, ?v=2.0&tela=conclusao, ?v=2.0&evento=E09),
   ).toBe('sem-recarregar');
 
   // Aviso de versão diferente abre a etapa 1
-  await page.goto('/?v=1.0&evento=E10');
+  await page.goto('/?v=1.0&evento=E10', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await conferirProgressoAtivo(page, obterEtapaPorNumero(1));
   await expect(
@@ -1778,7 +1888,8 @@ test('URL direta (?v=2.0&tela=inicio, ?v=2.0&tela=conclusao, ?v=2.0&evento=E09),
   );
 
   // Aviso de evento desconhecido abre a etapa 1
-  await page.goto('/?v=2.0&evento=E99');
+  await page.goto('/?v=2.0&evento=E99', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await conferirProgressoAtivo(page, obterEtapaPorNumero(1));
   await expect(
@@ -1787,7 +1898,8 @@ test('URL direta (?v=2.0&tela=inicio, ?v=2.0&tela=conclusao, ?v=2.0&evento=E09),
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
 
   // Aviso de tela desconhecida mostra aviso de evento desconhecido e abre a etapa 1
-  await page.goto('/?v=2.0&tela=desconhecida');
+  await page.goto('/?v=2.0&tela=desconhecida', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await conferirProgressoAtivo(page, obterEtapaPorNumero(1));
   await expect(
@@ -1796,7 +1908,7 @@ test('URL direta (?v=2.0&tela=inicio, ?v=2.0&tela=conclusao, ?v=2.0&evento=E09),
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
 });
 
-test('palco com legenda Representação esquemática, SVG decorativo sem texto, dígitos nem cor literal, sem pinos interativos e rótulo de destaque por etapa (API-JORNADA §Etapas, §Estrutura de cada tela; API-CENA §Desenho; DESIGN §8; stack §8.3)', async ({
+test('RF-02 — palco com legenda, SVG decorativo seguro e pontos HTML de exploração apenas no contexto disponível; sem animação infinita (RF-02 §Composição; API-CENA §Desenho)', async ({
   page,
 }) => {
   const verificacoes: readonly {
@@ -1815,7 +1927,8 @@ test('palco com legenda Representação esquemática, SVG decorativo sem texto, 
   ];
 
   for (const item of verificacoes) {
-    await page.goto(item.url);
+    await page.goto(item.url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
     await esperarTituloEtapa(page, item.etapa);
 
     const palco = page.getByRole('region', { name: NOME_REGIAO_PALCO });
@@ -1824,8 +1937,14 @@ test('palco com legenda Representação esquemática, SVG decorativo sem texto, 
 
     await auditarSvgDecorativoDoPalco(palco, `etapa ${item.etapa.numero} (${item.url})`);
 
-    // Pinos não são interativos nesta versão e a lista "Pontos do campus" sai
-    await expect(palco.getByRole('button')).toHaveCount(0);
+    // RF-03 mantém o pino físico do RF-02 e acrescenta vínculos somente para os
+    // assuntos já visíveis nesta etapa, com nomes iguais aos dos cartões.
+    await expect(palco.locator('.rotulo-palco')).toHaveCount(item.rotuloDestaque === null ? 0 : 1);
+    const conexoes = palco.locator('.palco-conexoes').getByRole('button');
+    await expect(conexoes).toHaveCount(item.etapa.assuntos.length);
+    for (const assunto of TODOS_ASSUNTOS) {
+      await expect(conexoes.filter({ hasText: assunto })).toHaveCount(item.etapa.assuntos.includes(assunto) ? 1 : 0);
+    }
     await expect(palco.getByRole('list', { name: 'Pontos do campus' })).toHaveCount(0);
 
     if (item.rotuloDestaque !== null) {
@@ -1833,19 +1952,352 @@ test('palco com legenda Representação esquemática, SVG decorativo sem texto, 
         palco.getByText(item.rotuloDestaque, { exact: false }),
         `destaque "${item.rotuloDestaque}" deve aparecer em HTML no palco na etapa ${item.etapa.numero}`,
       ).toBeVisible();
+      await expect(palco.getByRole('button', { name: item.rotuloDestaque, exact: true })).toHaveCount(1);
     }
+    await esperarMovimentoFinitoTerminar(page.locator('.coluna-cena'), `etapa ${item.etapa.numero}`);
   }
-
-  // Sem animação contínua no palco parado
-  await page.waitForTimeout(500);
-  const palcoFinal = page.getByRole('region', { name: NOME_REGIAO_PALCO });
-  const animacoesContinuas = await palcoFinal.evaluate(
-    (el) => el.getAnimations({ subtree: true }).length,
-  );
-  expect(animacoesContinuas).toBe(0);
 });
 
-test('ordem do DOM igual à ordem visual do contrato (cabeçalho → progresso → título → palco → guia → acontecimento → assuntos → controles) em duas colunas (API-JORNADA §Visual e acessibilidade; ACCESSIBILITY §Teclado e foco)', async ({
+test('RF-02 — pontos UM-01 e Acordo exploram o assunto conhecido com clique, Enter e Espaço sem mudar evento, dados ou URL (RF-02 §Exploração; ACCESSIBILITY §Teclado e foco)', async ({
+  page,
+}) => {
+  const casos: readonly {
+    readonly evento: string;
+    readonly ponto: 'UM-01' | 'Acordo';
+    readonly assunto: AssuntoCartao;
+    readonly tecla?: 'Enter' | 'Space';
+  }[] = [
+    { evento: 'E00', ponto: 'UM-01', assunto: 'Água da rede' },
+    { evento: 'E05', ponto: 'UM-01', assunto: 'Água da rede', tecla: 'Space' },
+    { evento: 'E08', ponto: 'Acordo', assunto: 'Aporte comunitário' },
+    { evento: 'E13', ponto: 'Acordo', assunto: 'Aporte comunitário' },
+    { evento: 'E13B', ponto: 'Acordo', assunto: 'Aporte comunitário', tecla: 'Enter' },
+  ];
+
+  for (const caso of casos) {
+    const passo = PASSOS_JORNADA.find((item) => item.id === caso.evento);
+    if (!passo || passo.numeroEvento === null) throw new Error(`Passo esperado ausente: ${caso.evento}`);
+    await page.goto(`/?v=2.0&evento=${caso.evento}`, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
+    await esperarTituloEtapa(page, passo.etapa);
+    await esperarPosicaoEvento(page, passo.numeroEvento);
+    await conferirGuiaSobrepostaSemBloquearPontos(page, `${caso.evento}: antes de explorar`);
+
+    if (caso.evento === 'E13' || caso.evento === 'E13B') {
+      // A honra ainda é um marco do banco; apenas a confirmação marca a Fundação.
+      // Comparamos o efeito com os objetos desenhados, sem importar suas coordenadas.
+      const efeito = page.locator('.cena-efeitos .cena-fx-marcador');
+      await expect(efeito).toHaveCount(1);
+      const alvoMaisProximo = await efeito.evaluate((el) => {
+        if (!(el instanceof SVGGraphicsElement)) throw new Error('Marcador precisa ser gráfico SVG');
+        const svg = el.ownerSVGElement;
+        const banco = svg?.querySelector('.cena-obj.cena-alvo-garantia');
+        const fundacao = svg?.querySelector('.cena-obj.cena-alvo-aporte');
+        if (!(banco instanceof SVGGraphicsElement) || !(fundacao instanceof SVGGraphicsElement)) {
+          throw new Error('Banco e Fundação precisam estar representados');
+        }
+        const marcador = el.getBBox();
+        const cx = marcador.x + marcador.width / 2;
+        const cy = marcador.y + marcador.height / 2;
+        const distancia = (objeto: SVGGraphicsElement) => {
+          const rect = objeto.getBBox();
+          return Math.hypot(cx - rect.x - rect.width / 2, cy - rect.y - rect.height / 2);
+        };
+        return distancia(banco) < distancia(fundacao) ? 'banco' : 'fundacao';
+      });
+      expect(alvoMaisProximo, `${caso.evento}: efeito não antecipa crédito da beneficiária`).toBe(caso.evento === 'E13' ? 'banco' : 'fundacao');
+      if (caso.evento === 'E13') await expect(page.locator('.cena-efeitos .cena-fx-cometa')).toHaveCount(0);
+      await conferirCartaoAporte(page, obterEstadoEsperado(caso.evento));
+    }
+
+    const ponto = page.getByRole('region', { name: NOME_REGIAO_PALCO })
+      .getByRole('button', { name: caso.ponto, exact: true });
+    const tituloAssunto = page.getByRole('heading', { name: caso.assunto, exact: true });
+    const urlAntes = page.url();
+    const narrativaAntes = normalizarEspacos(await page.locator('.coluna-narrativa').innerText());
+    const falaAntes = normalizarEspacos(await page.locator('.guia-fala').innerText());
+
+    if (caso.tecla) {
+      await ponto.focus();
+      await expect(ponto, `${caso.evento}: ponto deve receber foco de teclado`).toBeFocused();
+      await page.keyboard.press(caso.tecla);
+    } else {
+      await ponto.click();
+    }
+
+    await expect(tituloAssunto, `${caso.evento}: exploração deve levar o foco ao assunto equivalente`).toBeFocused();
+    await expect(tituloAssunto, `${caso.evento}: destino programático não cria parada extra de Tab`).toHaveAttribute('tabindex', '-1');
+    await conferirConteudoInteiroNaAreaVisivel(tituloAssunto, `${caso.evento}: assunto explorado`);
+    expect(page.url(), `${caso.evento}: explorar não navega nem troca a versão`).toBe(urlAntes);
+    await esperarPosicaoEvento(page, passo.numeroEvento);
+    expect(normalizarEspacos(await page.locator('.coluna-narrativa').innerText()), `${caso.evento}: explorar não altera fatos ou dados do painel`).toBe(narrativaAntes);
+    expect(normalizarEspacos(await page.locator('.guia-fala').innerText()), `${caso.evento}: explorar não altera a fala do passo`).toBe(falaAntes);
+    await conferirSemRolagemDoDocumento(page, `${caso.evento}: após explorar por ${caso.tecla ?? 'clique'}`);
+  }
+});
+
+test('RF-02 — leitura por ponteiro e foco realça a cena sem alterar dados; foco prevalece e os realces não sobrevivem ao passo ou reinício (RF-02 §Realce bidirecional)', async ({
+  page,
+}) => {
+  // Aqui não exercitamos coreografia: reduzir o movimento permite conferir a interação
+  // e seu estilo final sem esperar novamente por todos os efeitos narrativos do passo.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const casos: readonly {
+    readonly evento: string;
+    readonly assunto: AssuntoCartao;
+    readonly id: 'agua' | 'aporte' | 'garantia' | 'transicao';
+    readonly outro: AssuntoCartao;
+    readonly outroId: 'aporte' | 'garantia';
+    readonly alvo: string;
+    readonly outroAlvo: string;
+  }[] = [
+    { evento: 'E00', assunto: 'Água da rede', id: 'agua', outro: 'Aporte comunitário', outroId: 'aporte', alvo: '.cena-obj.cena-alvo-agua', outroAlvo: '.cena-obj.cena-alvo-aporte' },
+    { evento: 'E08', assunto: 'Aporte comunitário', id: 'aporte', outro: 'Garantia', outroId: 'garantia', alvo: '.cena-obj.cena-alvo-aporte', outroAlvo: '.cena-obj.cena-alvo-garantia' },
+    { evento: 'E08', assunto: 'Garantia', id: 'garantia', outro: 'Aporte comunitário', outroId: 'aporte', alvo: '.cena-obj.cena-alvo-garantia', outroAlvo: '.cena-obj.cena-alvo-campus' },
+    { evento: 'E14', assunto: 'Continuidade', id: 'transicao', outro: 'Garantia', outroId: 'garantia', alvo: '.cena-obj.cena-alvo-transicao', outroAlvo: '.cena-obj.cena-alvo-garantia' },
+  ];
+  const cena = page.locator('.cena-svg');
+  const fora = page.getByRole('heading', { level: 1 });
+  const acaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
+
+  for (const caso of casos) {
+    await page.goto(`/?v=2.0&evento=${caso.evento}`, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
+    const passo = PASSOS_JORNADA.find((item) => item.id === caso.evento);
+    if (!passo || passo.numeroEvento === null) throw new Error(`Passo ausente: ${caso.evento}`);
+    await esperarTituloEtapa(page, passo.etapa);
+    await esperarPosicaoEvento(page, passo.numeroEvento);
+    await fora.hover();
+    const titulo = page.getByRole('heading', { name: caso.assunto, exact: true });
+    const outroTitulo = page.getByRole('heading', { name: caso.outro, exact: true });
+    const urlAntes = page.url();
+    const textoAntes = normalizarEspacos(await page.locator('.coluna-narrativa').innerText());
+
+    await titulo.hover();
+    await expect(cena).toHaveAttribute('data-realce', caso.id);
+    const destaque = await cena.evaluate((svg, seletores) => {
+      const alvo = svg.querySelector(seletores.alvo);
+      const secundario = svg.querySelector(seletores.outroAlvo);
+      if (!alvo || !secundario) throw new Error('Alvos de realce devem existir no SVG');
+      return { alvo: Number(getComputedStyle(alvo).opacity), secundario: Number(getComputedStyle(secundario).opacity) };
+    }, { alvo: caso.alvo, outroAlvo: caso.outroAlvo });
+    expect(destaque.alvo, `${caso.id}: o alvo precisa ficar mais evidente que os demais objetos`).toBeGreaterThan(destaque.secundario);
+
+    await titulo.focus();
+    await fora.hover();
+    await expect(titulo).toBeFocused();
+    await expect(cena, `${caso.id}: sair com ponteiro mantém o assunto do foco`).toHaveAttribute('data-realce', caso.id);
+    await outroTitulo.hover();
+    await expect(cena, `${caso.id}: foco prevalece sobre outro cartão sob o ponteiro`).toHaveAttribute('data-realce', caso.id);
+    await acaoAvancar.focus();
+    await expect(cena, `${caso.id}: ao perder foco, restaura o assunto sob o ponteiro`).toHaveAttribute('data-realce', caso.outroId);
+    await fora.hover();
+    await expect(cena, `${caso.id}: sem foco ou ponteiro em cartão, realce termina`).not.toHaveAttribute('data-realce');
+    expect(page.url()).toBe(urlAntes);
+    expect(normalizarEspacos(await page.locator('.coluna-narrativa').innerText())).toBe(textoAntes);
+
+    // Um realce ativo de teclado não pode deixar atributos do passo anterior.
+    await titulo.focus();
+    await expect(cena).toHaveAttribute('data-realce', caso.id);
+    if (caso.evento === 'E14') {
+      await page.getByRole('button', { name: 'Reiniciar caso', exact: true }).click();
+      await esperarTituloEtapa(page, obterEtapaPorNumero(1));
+      await expect(page.locator('[data-assunto-explorado]')).toHaveCount(0);
+    } else {
+      await page.keyboard.press('ArrowRight');
+      await esperarPosicaoEvento(page, passo.numeroEvento + 1);
+    }
+    await expect(cena, `${caso.id}: mudança do cursor elimina o realce da visita anterior`).not.toHaveAttribute('data-realce');
+    await conferirSemRolagemDoDocumento(page, `${caso.id}: realce bidirecional`);
+  }
+});
+
+test('RF-03 — vínculos disponíveis ligam campus e cartão por ponteiro e teclado, sem navegar nem alterar os fatos (RF-03 §Conexão)', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const casos: readonly {
+    readonly evento: string;
+    readonly assunto: AssuntoCartao;
+    readonly id: 'agua' | 'aporte' | 'garantia' | 'transicao';
+    readonly tecla?: 'Enter' | 'Space';
+  }[] = [
+    { evento: 'E00', assunto: 'Água da rede', id: 'agua' },
+    { evento: 'E00', assunto: 'Aporte comunitário', id: 'aporte', tecla: 'Enter' },
+    { evento: 'E08', assunto: 'Garantia', id: 'garantia', tecla: 'Space' },
+    { evento: 'E13', assunto: 'Aporte comunitário', id: 'aporte', tecla: 'Enter' },
+    { evento: 'E13B', assunto: 'Aporte comunitário', id: 'aporte' },
+    { evento: 'E14', assunto: 'Continuidade', id: 'transicao', tecla: 'Space' },
+  ];
+
+  for (const caso of casos) {
+    await page.goto(`/?v=2.0&evento=${caso.evento}`, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
+    const passo = PASSOS_JORNADA.find((item) => item.id === caso.evento);
+    if (!passo || passo.numeroEvento === null) throw new Error(`Passo esperado ausente: ${caso.evento}`);
+    await esperarTituloEtapa(page, passo.etapa);
+    const palco = page.getByRole('region', { name: NOME_REGIAO_PALCO });
+    const vinculo = palco.locator('.palco-conexoes').getByRole('button', { name: caso.assunto, exact: true });
+    const titulo = page.getByRole('heading', { name: caso.assunto, exact: true });
+    const urlAntes = page.url();
+    const textoAntes = normalizarEspacos(await page.locator('.coluna-narrativa').innerText());
+    const falaAntes = normalizarEspacos(await page.locator('.guia-fala').innerText());
+    const cameraAntes = await palco.locator('.cena-camera').evaluate((el) => getComputedStyle(el).transform);
+
+    await conferirGuiaSobrepostaSemBloquearPontos(page, `${caso.evento}/${caso.id}: controles disponíveis`);
+    await vinculo.hover();
+    await expect(page.locator('.cena-svg')).toHaveAttribute('data-realce', caso.id);
+    await expect(page.locator('.assuntos-regiao')).toHaveAttribute('data-assunto-realce', caso.id);
+    await expect(vinculo).toHaveAttribute('data-ativo', 'true');
+    const realceCartao = await page.getByRole('region', { name: caso.assunto, exact: true }).evaluate((el) => {
+      const estilo = getComputedStyle(el);
+      const titulo = getComputedStyle(el.querySelector('h2') ?? el);
+      return { filete: estilo.boxShadow.includes('inset') && estilo.boxShadow.includes('3px'),
+        superficie: estilo.backgroundImage.includes('linear-gradient'),
+        tituloDestacado: titulo.color === getComputedStyle(document.documentElement).getPropertyValue('--p-primary').trim()
+          || titulo.color !== getComputedStyle(el.querySelector('p') ?? el).color };
+    });
+    expect(realceCartao, `${caso.id}: vínculo usa filete, superfície e título destacado no cartão equivalente`).toEqual({ filete: true, superficie: true, tituloDestacado: true });
+    expect(await palco.locator('.cena-camera').evaluate((el) => getComputedStyle(el).transform), `${caso.id}: hover preserva o enquadramento`).toBe(cameraAntes);
+
+    await vinculo.focus();
+    await page.getByRole('heading', { level: 1 }).hover();
+    await expect(vinculo).toBeFocused();
+    await expect(page.locator('.cena-svg'), `${caso.id}: foco mantém vínculo ao sair com ponteiro`).toHaveAttribute('data-realce', caso.id);
+    await expect(vinculo).toHaveAttribute('aria-controls', `titulo-${caso.id}`);
+    if (caso.tecla) await page.keyboard.press(caso.tecla);
+    else await vinculo.click();
+
+    await expect(titulo, `${caso.id}: ativação conduz ao título correto na direita`).toBeFocused();
+    await conferirConteudoInteiroNaAreaVisivel(titulo, `${caso.id}: cartão destino alcançável`);
+    await expect(palco.locator('.palco-vinculo')).toHaveText(caso.assunto);
+    await expect(palco.locator('.palco-vinculo')).toHaveAttribute('aria-controls', `titulo-${caso.id}`);
+    await conferirGuiaSobrepostaSemBloquearPontos(page, `${caso.evento}/${caso.id}: enquadramento escolhido`);
+    expect(page.url()).toBe(urlAntes);
+    expect(normalizarEspacos(await page.locator('.coluna-narrativa').innerText())).toBe(textoAntes);
+    expect(normalizarEspacos(await page.locator('.guia-fala').innerText())).toBe(falaAntes);
+    if (caso.evento === 'E00') {
+      await conferirCartaoAgua(page, obterEstadoEsperado('E00'));
+      expect(await page.locator('.coluna-narrativa').innerText()).not.toMatch(/13[.\s]?000|580/);
+    }
+    if (caso.evento === 'E13' || caso.evento === 'E13B') await conferirCartaoAporte(page, obterEstadoEsperado(caso.evento));
+    await conferirSemRolagemDoDocumento(page, `${caso.id}: vínculo RF-03 reduzido`);
+    expect(await palco.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length)).toBe(0);
+  }
+});
+
+test('RF-03 — falas longas da Laura permanecem integrais e podem ser lidas até o fim por teclado sem rolar o documento (RF-03 §Laura; ACCESSIBILITY §Teclado e foco)', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const casos = [
+    { url: '/', id: 'inicio' },
+    { url: '/?v=2.0&tela=conta', id: 'conta' },
+    { url: '/?v=2.0&tela=conclusao', id: 'conclusao' },
+  ];
+  for (const caso of casos) {
+    await page.goto(caso.url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
+    await conferirFalaDaAnalista(page, obterFalaEsperada(caso.id), caso.id);
+    const conteudo = page.locator('.guia-conteudo');
+    const rolavel = await conferirRegiaoRolavelA1NaPaginaJornada(page, conteudo, `${caso.id}: fala da Laura`);
+    if (rolavel) {
+      await expect(conteudo).toBeFocused();
+      await page.keyboard.press('End');
+      await expect.poll(() => conteudo.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop), {
+        message: `${caso.id}: End deve alcançar a última linha da fala`,
+      }).toBeLessThanOrEqual(1);
+      const finalVisivel = await conteudo.evaluate((el) => {
+        const texto = el.querySelector('.guia-fala')?.firstChild;
+        if (!texto || !texto.textContent) return false;
+        const faixa = document.createRange();
+        faixa.setStart(texto, texto.textContent.length - 1);
+        faixa.setEnd(texto, texto.textContent.length);
+        const fim = faixa.getBoundingClientRect();
+        const area = el.getBoundingClientRect();
+        return fim.top >= area.top - 1 && fim.bottom <= area.bottom + 1;
+      });
+      expect(finalVisivel, `${caso.id}: último caractere da fala precisa ficar visível`).toBe(true);
+      await page.keyboard.press('Home');
+      await expect.poll(() => conteudo.evaluate((el) => el.scrollTop)).toBeLessThanOrEqual(1);
+      await page.keyboard.press('Tab');
+      await expect(conteudo, `${caso.id}: leitura não prende o foco`).not.toBeFocused();
+    } else {
+      await conferirConteudoInteiroNaAreaVisivel(conteudo.locator('.guia-fala'), `${caso.id}: fala integral sem excesso`);
+    }
+    await conferirGuiaSobrepostaSemBloquearPontos(page, `${caso.id}: balão horizontal`);
+    await conferirSemRolagemDoDocumento(page, `${caso.id}: leitura da fala`);
+  }
+});
+
+test('RF-02 — oito etapas variam o enquadramento de acordo com o contexto e mantêm o mesmo estado final sem movimento quando reduzido (RF-02 §Câmera e redução)', async ({
+  page,
+}) => {
+  // Expectativas de apresentação derivadas dos capítulos do roteiro, sem importar roteiroVisual().
+  const capitulos: readonly {
+    readonly url: string;
+    readonly etapa: NumeroEtapa;
+    readonly foco: 'panorama' | 'agua' | 'acordo' | 'perimetro' | 'economia';
+  }[] = [
+    { url: '/?v=2.0&tela=inicio', etapa: 1, foco: 'panorama' },
+    { url: '/?v=2.0&evento=E00', etapa: 2, foco: 'agua' },
+    { url: '/?v=2.0&evento=E01', etapa: 3, foco: 'agua' },
+    { url: '/?v=2.0&evento=E05', etapa: 4, foco: 'agua' },
+    { url: '/?v=2.0&evento=E08', etapa: 5, foco: 'acordo' },
+    { url: '/?v=2.0&evento=E14', etapa: 6, foco: 'perimetro' },
+    { url: '/?v=2.0&tela=conta', etapa: 7, foco: 'economia' },
+    { url: '/?v=2.0&tela=conclusao', etapa: 8, foco: 'panorama' },
+  ];
+  const enquadramentos = new Map<NumeroEtapa, string>();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const capitulo of capitulos) {
+    await page.goto(capitulo.url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
+    await esperarTituloEtapa(page, obterEtapaPorNumero(capitulo.etapa));
+    await page.evaluate(() => document.fonts.ready);
+    await esperarMovimentoFinitoTerminar(page.locator('.coluna-cena'), `etapa ${capitulo.etapa}: movimento normal`);
+    const camera = page.locator('.cena-camera');
+    await expect(camera).toHaveAttribute('data-camera', capitulo.foco);
+    const transform = await camera.evaluate((el) => getComputedStyle(el).transform);
+    expect(transform, `etapa ${capitulo.etapa}: câmera deve produzir enquadramento`).not.toBe('none');
+    const anterior = enquadramentos.get((capitulo.etapa - 1) as NumeroEtapa);
+    if (anterior) expect(transform, `etapa ${capitulo.etapa}: enquadramento deve responder à mudança de capítulo`).not.toBe(anterior);
+    enquadramentos.set(capitulo.etapa, transform);
+  }
+  expect(new Set(enquadramentos.values()).size, 'contextos distintos precisam de enquadramentos visivelmente distintos').toBeGreaterThanOrEqual(5);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const capitulo of capitulos) {
+    await page.goto(capitulo.url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
+    await esperarTituloEtapa(page, obterEtapaPorNumero(capitulo.etapa));
+    await page.evaluate(() => document.fonts.ready);
+    const diagnostico = await page.locator('.coluna-cena').evaluate((el) => {
+      const camera = el.querySelector('.cena-camera');
+      const guia = el.querySelector('.guia-analista');
+      if (!camera || !guia) throw new Error('Câmera e guia precisam existir com movimento reduzido');
+      const duracoes = [camera, guia].flatMap((alvo) => {
+        const estilo = getComputedStyle(alvo);
+        return [...estilo.transitionDuration.split(','), ...estilo.animationDuration.split(',')]
+          .map((duracao) => Number.parseFloat(duracao.trim()));
+      });
+      return {
+        transform: getComputedStyle(camera).transform,
+        duracoes,
+        ativas: el.getAnimations({ subtree: true }).filter((animacao) =>
+          animacao.playState !== 'finished' && animacao.playState !== 'idle',
+        ).length,
+      };
+    });
+    expect(diagnostico.transform, `etapa ${capitulo.etapa}: reduzir movimento preserva o enquadramento final`).toBe(enquadramentos.get(capitulo.etapa));
+    expect(diagnostico.duracoes.every((duracao) => duracao === 0), `etapa ${capitulo.etapa}: câmera e guia sem transição ou animação`).toBe(true);
+    expect(diagnostico.ativas, `etapa ${capitulo.etapa}: nenhum movimento ativo na cena reduzida`).toBe(0);
+    await conferirGuiaSobrepostaSemBloquearPontos(page, `etapa ${capitulo.etapa}: movimento reduzido`);
+    await conferirSemRolagemDoDocumento(page, `etapa ${capitulo.etapa}: movimento reduzido`);
+  }
+});
+
+test('RF-02 — palco único com guia sobreposta na esquerda e leitura/ações na direita, com ordem DOM e teclado coerentes (RF-02 §Composição; ACCESSIBILITY §Teclado e foco)', async ({
   page,
 }) => {
   const conferirComposicao = async (opcoes: {
@@ -1855,7 +2307,8 @@ test('ordem do DOM igual à ordem visual do contrato (cabeçalho → progresso �
     readonly primeiroAssunto: AssuntoCartao;
     readonly botaoPrimario: string;
   }): Promise<void> => {
-    await page.goto(opcoes.url);
+    await page.goto(opcoes.url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
     await esperarTituloEtapa(page, opcoes.etapa);
     if (opcoes.numeroEvento !== null) {
       await esperarPosicaoEvento(page, opcoes.numeroEvento);
@@ -1869,13 +2322,17 @@ test('ordem do DOM igual à ordem visual do contrato (cabeçalho → progresso �
     const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
     const assuntos = page.getByRole('region', { name: opcoes.primeiroAssunto });
     const controles = page.getByRole('button', { name: opcoes.botaoPrimario, exact: true });
+    const cartaoCena = page.locator('.coluna-cena');
+    const painelLeitura = page.locator('.coluna-narrativa');
+
+    await esperarMovimentoFinitoTerminar(cartaoCena, `${opcoes.url}: composição`);
 
     const sequenciaDom: { readonly nome: string; readonly locator: Locator }[] = [
       { nome: 'cabeçalho (logo)', locator: logo },
       { nome: 'progresso', locator: progresso },
-      { nome: 'título', locator: titulo },
       { nome: 'palco', locator: palco },
       { nome: 'guia', locator: guia },
+      { nome: 'título', locator: titulo },
     ];
 
     let acontecimento: Locator | null = null;
@@ -1914,6 +2371,9 @@ test('ordem do DOM igual à ordem visual do contrato (cabeçalho → progresso �
     const rectGuia = await obterRetanguloViewport(guia, 'guia');
     const rectAssuntos = await obterRetanguloViewport(assuntos, 'assuntos');
     const rectControles = await obterRetanguloViewport(controles, 'controles');
+    const rectCartaoCena = await obterRetanguloViewport(cartaoCena, 'cartão único da cena');
+    const rectPainelLeitura = await obterRetanguloViewport(painelLeitura, 'painel direito');
+    const rectGrupoAcoes = await obterRetanguloViewport(page.locator('.controles-jornada'), 'grupo das ações');
     const alturaViewport = await page.evaluate(() => window.innerHeight);
 
     expect(
@@ -1938,31 +2398,31 @@ test('ordem do DOM igual à ordem visual do contrato (cabeçalho → progresso �
       `${opcoes.url}: progresso não pode ficar abaixo do título`,
     ).toBeLessThanOrEqual(rectTitulo.top + 1);
 
+    // RF-02 libera toda a altura à esquerda e contém Laura como sobreposição.
+    await conferirGuiaSobrepostaSemBloquearPontos(page, `${opcoes.url}: sobreposição`);
     expect(
-      rectTitulo.top,
-      `${opcoes.url}: título deve ficar acima do palco`,
-    ).toBeLessThanOrEqual(rectPalco.top + 1);
+      rectCartaoCena.bottom,
+      `${opcoes.url}: cartão esquerdo ocupa também a altura da faixa de ações`,
+    ).toBeGreaterThanOrEqual(rectGrupoAcoes.bottom - 1);
     expect(
-      rectTitulo.top,
-      `${opcoes.url}: título deve ficar acima do guia`,
-    ).toBeLessThanOrEqual(rectGuia.top + 1);
+      rectGrupoAcoes.left,
+      `${opcoes.url}: ações devem ficar inteiramente na coluna direita`,
+    ).toBeGreaterThanOrEqual(rectPainelLeitura.left - 1);
+    expect(
+      Math.max(rectPalco.right, rectGuia.right),
+      `${opcoes.url}: cena e guia não podem invadir o painel de leitura`,
+    ).toBeLessThanOrEqual(Math.min(rectTitulo.left, rectAssuntos.left) + 1);
+    expect(
+      rectProgresso.bottom,
+      `${opcoes.url}: progresso deve terminar antes das duas áreas de conteúdo`,
+    ).toBeLessThanOrEqual(Math.min(rectPalco.top, rectTitulo.top) + 1);
+    expect(
+      rectTitulo.bottom,
+      `${opcoes.url}: título deve preceder os assuntos no painel`,
+    ).toBeLessThanOrEqual(rectAssuntos.top + 1);
 
-    // Duas colunas: palco à esquerda; guia, acontecimento e assuntos à direita
-    expect(
-      rectPalco.left,
-      `${opcoes.url}: palco deve ficar à esquerda do guia`,
-    ).toBeLessThan(rectGuia.left);
-    expect(
-      rectPalco.right,
-      `${opcoes.url}: palco não pode invadir a coluna do guia`,
-    ).toBeLessThanOrEqual(rectGuia.left + 1);
-    expect(
-      rectPalco.right,
-      `${opcoes.url}: palco não pode invadir a coluna de assuntos`,
-    ).toBeLessThanOrEqual(rectAssuntos.left + 1);
-
-    const inicioSobreposicaoY = Math.max(rectPalco.top, rectGuia.top);
-    const fimSobreposicaoY = Math.min(rectPalco.bottom, Math.max(rectGuia.bottom, rectAssuntos.bottom));
+    const inicioSobreposicaoY = Math.max(rectPalco.top, rectTitulo.top);
+    const fimSobreposicaoY = Math.min(rectGuia.bottom, rectAssuntos.bottom);
     expect(
       fimSobreposicaoY,
       `${opcoes.url}: palco e coluna direita devem estar lado a lado`,
@@ -1975,20 +2435,19 @@ test('ordem do DOM igual à ordem visual do contrato (cabeçalho → progresso �
         `${opcoes.url}: acontecimento deve ficar à direita do palco`,
       ).toBeLessThanOrEqual(rectAcontecimento.left + 1);
       expect(
-        rectGuia.bottom,
-        `${opcoes.url}: guia deve ficar acima do acontecimento`,
+        rectTitulo.bottom,
+        `${opcoes.url}: título deve ficar acima do acontecimento`,
       ).toBeLessThanOrEqual(rectAcontecimento.top + 1);
       expect(
         rectAcontecimento.bottom,
         `${opcoes.url}: acontecimento deve ficar acima dos assuntos`,
       ).toBeLessThanOrEqual(rectAssuntos.top + 1);
-    } else {
-      expect(
-        rectGuia.bottom,
-        `${opcoes.url}: guia deve ficar acima dos assuntos`,
-      ).toBeLessThanOrEqual(rectAssuntos.top + 1);
     }
 
+    expect(
+      rectCartaoCena.right,
+      `${opcoes.url}: cartão da cena não pode invadir a faixa de ações`,
+    ).toBeLessThanOrEqual(rectGrupoAcoes.left + 1);
     expect(
       rectAssuntos.top,
       `${opcoes.url}: assuntos devem começar acima dos controles`,
@@ -2001,6 +2460,28 @@ test('ordem do DOM igual à ordem visual do contrato (cabeçalho → progresso �
       rectControles.bottom,
       `${opcoes.url}: controles devem permanecer sempre visíveis no viewport`,
     ).toBeLessThanOrEqual(alturaViewport + 1);
+
+    // Todas as ações ficam à direita; Tab e Shift+Tab seguem a ordem visual.
+    const acoes = page.locator('.controles-jornada').getByRole('button');
+    await expect(acoes.last()).toHaveText(opcoes.botaoPrimario);
+    await acoes.first().focus();
+    for (let i = 0; i < await acoes.count(); i += 1) {
+      const acao = acoes.nth(i);
+      const rectAcao = await obterRetanguloViewport(acao, 'ação à direita');
+      expect(rectAcao.left, `${opcoes.url}: cada ação deve começar na coluna direita`).toBeGreaterThanOrEqual(rectPainelLeitura.left - 1);
+      expect(rectAcao.right, `${opcoes.url}: cada ação deve terminar dentro da janela`).toBeLessThanOrEqual(rectPainelLeitura.right + 1);
+      if (i > 0) {
+        const anterior = await obterRetanguloViewport(acoes.nth(i - 1), 'ação anterior');
+        const atual = await obterRetanguloViewport(acao, 'ação atual');
+        expect(anterior.right, `${opcoes.url}: ações devem seguir a ordem de leitura horizontal`).toBeLessThanOrEqual(atual.left + 1);
+        await page.keyboard.press('Tab');
+      }
+      await expect(acao, `${opcoes.url}: Tab deve acompanhar a ordem visual das ações`).toBeFocused();
+    }
+    for (let i = await acoes.count() - 2; i >= 0; i -= 1) {
+      await page.keyboard.press('Shift+Tab');
+      await expect(acoes.nth(i), `${opcoes.url}: Shift+Tab deve percorrer as ações na ordem inversa`).toBeFocused();
+    }
   };
 
   await conferirComposicao({
@@ -2028,6 +2509,57 @@ test('ordem do DOM igual à ordem visual do contrato (cabeçalho → progresso �
   });
 });
 
+test('RF-01 — estados essenciais de E00, E02, E08 e E14 aparecem inteiros na primeira vista, sem rolagem prévia (RF-01 §Critérios de pronto)', async ({
+  page,
+}) => {
+  const checkpoints: readonly {
+    readonly evento: string;
+    readonly etapa: NumeroEtapa;
+    readonly assunto: AssuntoCartao;
+  }[] = [
+    { evento: 'E00', etapa: 2, assunto: 'Água da rede' },
+    { evento: 'E02', etapa: 3, assunto: 'Água da rede' },
+    { evento: 'E08', etapa: 5, assunto: 'Aporte comunitário' },
+    { evento: 'E14', etapa: 6, assunto: 'Continuidade' },
+  ];
+
+  for (const checkpoint of checkpoints) {
+    await page.goto(`/?v=2.0&evento=${checkpoint.evento}`, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
+    await esperarTituloEtapa(page, obterEtapaPorNumero(checkpoint.etapa));
+    await page.evaluate(() => document.fonts.ready);
+
+    const cartao = page.getByRole('region', { name: checkpoint.assunto, exact: true });
+    const painel = page.locator('.assuntos-regiao');
+    expect(await painel.evaluate((el) => el.scrollTop), `${checkpoint.evento}: painel deve iniciar no topo`).toBe(0);
+
+    await conferirConteudoInteiroNaAreaVisivel(
+      cartao.getByRole('heading', { name: checkpoint.assunto, exact: true }),
+      `${checkpoint.evento}: cabeçalho do primeiro assunto`,
+    );
+    if (checkpoint.assunto === 'Água da rede') {
+      await conferirConteudoInteiroNaAreaVisivel(
+        cartao.getByText(/^Ficha técnica:/),
+        `${checkpoint.evento}: linha Ficha técnica`,
+      );
+      const estadosBlocos = cartao.locator('.bloco-agua .selo-estado');
+      await expect(estadosBlocos).toHaveCount(2);
+      for (let i = 0; i < 2; i += 1) {
+        await conferirConteudoInteiroNaAreaVisivel(
+          estadosBlocos.nth(i),
+          `${checkpoint.evento}: estado do bloco de água ${i + 1}`,
+        );
+      }
+    } else {
+      await conferirConteudoInteiroNaAreaVisivel(
+        cartao.locator('.selo-estado').first(),
+        `${checkpoint.evento}: estado atual do primeiro assunto`,
+      );
+    }
+    await conferirSemRolagemDoDocumento(page, `${checkpoint.evento}: estados na primeira vista`);
+  }
+});
+
 test('acessibilidade axe sem violação séria ou crítica e sem rolagem do documento nas oito etapas (API-JORNADA §Princípios, §Etapas, §Visual e acessibilidade, v2.3; API-ECONOMIA Parte B; ACCESSIBILITY; stack §13.2)', async ({
   page,
 }) => {
@@ -2047,7 +2579,8 @@ test('acessibilidade axe sem violação séria ou crítica e sem rolagem do docu
   ];
 
   for (const item of oitoEtapas) {
-    await page.goto(item.url);
+    await page.goto(item.url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
     await esperarTituloEtapa(page, item.etapa);
     await conferirProgressoAtivo(page, item.etapa);
     if (item.numeroEvento !== null) {
@@ -2064,12 +2597,13 @@ test('acessibilidade axe sem violação séria ou crítica e sem rolagem do docu
   }
 });
 
-test('Complemento v2.2 — retrato da analista nos 19 passos com alt exato, data-pose da tabela, carga completa, srcset 512w e 1024w, sizes, width e height explícitos, proporção 1:1, sem title e sem pose futura no DOM (API-JORNADA §Complemento v2.2, v2.3; API-ECONOMIA Parte B)', async ({
+test('Complemento v2.2 e RF-03 — retrato maior e fala integral da analista nos 19 passos, com leitura alcançável; alt, pose, carga, srcset, sizes e proporção preservados, sem pose futura no DOM (API-JORNADA §Complemento v2.2, v2.3; RF-03 §Critérios)', async ({
   page,
 }) => {
   expect(PASSOS_JORNADA).toHaveLength(19);
 
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
 
   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
@@ -2150,12 +2684,37 @@ test('Complemento v2.2 — retrato da analista nos 19 passos com alt exato, data
     ).toBe(Number(heightAttr));
 
     const rectRetrato = await obterRetanguloViewport(retrato, `retrato em ${passo.id}`);
-    expect(rectRetrato.width, `largura do retrato em ${passo.id}`).toBeGreaterThan(0);
-    expect(rectRetrato.height, `altura do retrato em ${passo.id}`).toBeGreaterThan(0);
+    expect(Math.round(rectRetrato.width), `RF-03: largura do retrato identificável em ${passo.id}`).toBeGreaterThanOrEqual(96);
+    expect(Math.round(rectRetrato.height), `RF-03: altura do retrato identificável em ${passo.id}`).toBeGreaterThanOrEqual(96);
     expect(
       Math.abs(rectRetrato.width - rectRetrato.height),
       `retrato em ${passo.id} deve ter proporção 1:1 com tolerância de 1 px (atual: ${rectRetrato.width} × ${rectRetrato.height})`,
     ).toBeLessThanOrEqual(1);
+
+    // A guia sobreposta precisa caber inclusive nas falas longas e não encobrir
+    // os pontos de exploração do passo, independentemente da sua posição no cartão.
+    await conferirGuiaSobrepostaSemBloquearPontos(page, `${passo.id}: sobreposição íntegra`);
+    await conferirConteudoInteiroNaAreaVisivel(guia, `${passo.id}: região da guia`);
+    const fala = guia.locator('.guia-fala');
+    const conteudo = guia.locator('.guia-conteudo');
+    const rectFala = await obterRetanguloViewport(conteudo, `${passo.id}: área de leitura`);
+    expect(rectFala.left, `${passo.id}: referência horizontal deixa a fala à direita do retrato`).toBeGreaterThanOrEqual(rectRetrato.right);
+    await expect(fala, `${passo.id}: fala canônica integral, inclusive trecho fora da dobra do balão`).toHaveText(passo.fala);
+    await expect.poll(() => conteudo.evaluate((el) => ({
+      semCorteHorizontal: el.scrollWidth <= el.clientWidth + 1,
+      rolavel: el.scrollHeight > el.clientHeight + 1,
+      tabulavel: el.getAttribute('tabindex') === '0',
+      noInicio: el.scrollTop <= 1,
+    }))).toMatchObject({ semCorteHorizontal: true, noInicio: true });
+    const medidasFala = await conteudo.evaluate((el) => ({
+      rolavel: el.scrollHeight > el.clientHeight + 1,
+      tabulavel: el.getAttribute('tabindex') === '0',
+    }));
+    expect(medidasFala.tabulavel, `${passo.id}: fala entra no Tab somente quando precisa de rolagem`).toBe(medidasFala.rolavel);
+    if (!medidasFala.rolavel) {
+      await conferirConteudoInteiroNaAreaVisivel(fala, `${passo.id}: fala sem excesso deve caber inteira`);
+    }
+    await conferirConteudoInteiroNaAreaVisivel(retrato, `${passo.id}: retrato`);
 
     if (passo.id === 'inicio') {
       await botaoComecar.click();
@@ -2187,7 +2746,8 @@ test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da 
     }
   });
 
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
 
   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
@@ -2246,7 +2806,8 @@ test('Complemento v2.2 — imagem do retrato da analista vem da mesma origem da 
 test('Complemento v2.2 — diálogo do D01 fecha ao sair da etapa 1 pelo histórico e não reabre sozinho ao voltar pelo histórico ou por Home (API-JORNADA §Complemento v2.2)', async ({
   page,
 }) => {
-  await page.goto('/?v=2.0&tela=inicio');
+  await page.goto('/?v=2.0&tela=inicio', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
 
   const botaoAcordo = page.getByRole('button', { name: 'Ler o acordo', exact: true });
@@ -2319,14 +2880,16 @@ test('Complemento v2.2 — parâmetro foco na URL é ignorado sem aviso em ?v=2.
   page,
 }) => {
   // ?v=2.0&foco=agua abre a etapa 1 sem aviso
-  await page.goto('/?v=2.0&foco=agua');
+  await page.goto('/?v=2.0&foco=agua', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await conferirProgressoAtivo(page, obterEtapaPorNumero(1));
   await conferirFalaDaAnalista(page, obterFalaEsperada('inicio'), '?v=2.0&foco=agua');
   await conferirSemAvisoDeUrl(page, '/?v=2.0&foco=agua');
 
   // ?v=2.0&foco=invalido abre a etapa 1 sem aviso
-  await page.goto('/?v=2.0&foco=invalido');
+  await page.goto('/?v=2.0&foco=invalido', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await conferirProgressoAtivo(page, obterEtapaPorNumero(1));
   await conferirFalaDaAnalista(page, obterFalaEsperada('inicio'), '?v=2.0&foco=invalido');
@@ -2338,7 +2901,8 @@ test('Complemento v2.2 — parâmetro foco na URL é ignorado sem aviso em ?v=2.
     throw new Error('Passo E05 não encontrado na definição da jornada');
   }
 
-  await page.goto('/?v=2.0&evento=E05&foco=invalido');
+  await page.goto('/?v=2.0&evento=E05&foco=invalido', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, passoE05.etapa);
   await conferirProgressoAtivo(page, passoE05.etapa);
   await conferirFalaDaAnalista(page, passoE05.fala, '?v=2.0&evento=E05&foco=invalido');
@@ -2366,7 +2930,8 @@ test('Complemento v2.2 — palco omite o rótulo de destaque UM-01 ou Acordo nas
   ];
 
   for (const item of etapasPalco) {
-    await page.goto(item.url);
+    await page.goto(item.url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
     await esperarTituloEtapa(page, item.etapa);
 
     const palco = page.getByRole('region', { name: NOME_REGIAO_PALCO });
@@ -2472,7 +3037,8 @@ test('Complemento v2.2 — composição com cabeçalho terminando antes do progr
   ];
 
   for (const item of verificacoesEtapas) {
-    await page.goto(item.url);
+    await page.goto(item.url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
     await esperarTituloEtapa(page, item.etapa);
     if (item.numeroEvento !== null) {
       await esperarPosicaoEvento(page, item.numeroEvento);
@@ -2511,7 +3077,8 @@ test('Complemento v2.2 — com prefers-reduced-motion, a troca de passo não dei
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
 
   const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
   const retrato = guia.getByRole('img', { name: NOME_ACESSIVEL_RETRATO, exact: true });
@@ -2905,7 +3472,7 @@ async function conferirRegiaoRolavelA1NoDialogoJornada(
   return true;
 }
 
-test('ACABAMENTO-01 A1 — regiões roláveis de assuntos (.assuntos-regiao) e Metadados do documento (diálogo do D01) só entram na ordem de Tab quando o conteúdo excede a área visível, inclusive ao trocar de passo e redimensionar (ACABAMENTO-01 §A1; ACCESSIBILITY §Teclado e foco)', async ({
+test('ACABAMENTO-01 A1 e RF-01 — regiões roláveis só entram no Tab quando há excesso; pista de continuação acompanha o excesso de assuntos sem interceptar interação, inclusive ao trocar de passo e redimensionar (ACABAMENTO-01 §A1; RF-01 §Critérios; ACCESSIBILITY §Teclado e foco)', async ({
   page,
 }) => {
   const viewportInicial = page.viewportSize();
@@ -2913,15 +3480,46 @@ test('ACABAMENTO-01 A1 — regiões roláveis de assuntos (.assuntos-regiao) e M
     throw new Error('Viewport atual do projeto Playwright não definido');
   }
   const rotuloInicial = `${viewportInicial.width}×${viewportInicial.height}`;
+  const estadosDaPista = new Set<boolean>();
+
+  const conferirPainelEPista = async (painel: Locator, contexto: string): Promise<void> => {
+    const excede = await conferirRegiaoRolavelA1NaPaginaJornada(page, painel, contexto);
+    estadosDaPista.add(excede);
+    const pista = page.locator('.coluna-narrativa > .indicador-rolagem');
+    await expect(pista, `${contexto}: painel deve ter uma pista de continuação`).toHaveCount(1);
+    await expect(pista).toHaveAttribute('aria-hidden', 'true');
+    await expect(pista).toHaveAttribute('focusable', 'false');
+    await expect(pista).not.toHaveAttribute('tabindex');
+    if (!excede) {
+      await expect(pista, `${contexto}: sem conteúdo excedente a pista deve ficar oculta`).toBeHidden();
+      return;
+    }
+
+    await expect(pista, `${contexto}: conteúdo excedente deve ter pista visível`).toBeVisible();
+    await expect(pista, `${contexto}: pista não pode ser recortada`).toBeInViewport({ ratio: 1 });
+    const hitNaPista = await pista.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const alvo = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      return alvo !== null && (alvo === el || el.contains(alvo));
+    });
+    expect(hitNaPista, `${contexto}: pista decorativa não pode interceptar o ponteiro`).toBe(false);
+    const rectPista = await obterRetanguloViewport(pista, 'pista de continuação');
+    const rectPainel = await obterRetanguloViewport(painel, 'painel de leitura');
+    expect(
+      rectPista.right <= rectPainel.left + 1 || rectPista.left >= rectPainel.right - 1 ||
+        rectPista.bottom <= rectPainel.top + 1 || rectPista.top >= rectPainel.bottom - 1,
+      `${contexto}: pista deve ficar fora da área de conteúdo e do foco rolável`,
+    ).toBe(true);
+  };
 
   // 1. Etapa 1 (Início): .assuntos-regiao e "Metadados do documento" no diálogo do D01
-  await page.goto('/?v=2.0&tela=inicio');
+  await page.goto('/?v=2.0&tela=inicio', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
 
   const assuntosInicio = page.locator('.assuntos-regiao');
   await expect(assuntosInicio).toHaveCount(1);
-  await conferirRegiaoRolavelA1NaPaginaJornada(
-    page,
+  await conferirPainelEPista(
     assuntosInicio,
     `Início .assuntos-regiao em ${rotuloInicial}`,
   );
@@ -2955,8 +3553,7 @@ test('ACABAMENTO-01 A1 — regiões roláveis de assuntos (.assuntos-regiao) e M
 
   const assuntosE00 = page.locator('.assuntos-regiao');
   await expect(assuntosE00).toHaveCount(1);
-  await conferirRegiaoRolavelA1NaPaginaJornada(
-    page,
+  await conferirPainelEPista(
     assuntosE00,
     `E00 .assuntos-regiao em ${rotuloInicial}`,
   );
@@ -2967,8 +3564,7 @@ test('ACABAMENTO-01 A1 — regiões roláveis de assuntos (.assuntos-regiao) e M
 
   const assuntosE01 = page.locator('.assuntos-regiao');
   await expect(assuntosE01).toHaveCount(1);
-  await conferirRegiaoRolavelA1NaPaginaJornada(
-    page,
+  await conferirPainelEPista(
     assuntosE01,
     `E01 .assuntos-regiao em ${rotuloInicial}`,
   );
@@ -2976,15 +3572,15 @@ test('ACABAMENTO-01 A1 — regiões roláveis de assuntos (.assuntos-regiao) e M
   // 3. Redimensionamento em E01 para 1920 × 1080 (reavaliação ao redimensionar)
   if (viewportInicial.width !== 1920 || viewportInicial.height !== 1080) {
     await page.setViewportSize({ width: 1920, height: 1080 });
-    await conferirRegiaoRolavelA1NaPaginaJornada(
-      page,
+    await conferirPainelEPista(
       assuntosE01,
       'E01 .assuntos-regiao após redimensionar para 1920×1080',
     );
   }
 
   // 4. Etapa 8 (Conclusão, quatro cartões de assuntos) em 1280 × 720
-  await page.goto('/?v=2.0&tela=conclusao');
+  await page.goto('/?v=2.0&tela=conclusao', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(8));
 
   const viewportAtualConclusao = page.viewportSize();
@@ -2997,9 +3593,10 @@ test('ACABAMENTO-01 A1 — regiões roláveis de assuntos (.assuntos-regiao) e M
   }
   const assuntosConclusao = page.locator('.assuntos-regiao');
   await expect(assuntosConclusao).toHaveCount(1);
-  await conferirRegiaoRolavelA1NaPaginaJornada(
-    page,
+  await conferirPainelEPista(
     assuntosConclusao,
     'Conclusão .assuntos-regiao em 1280×720',
   );
+  expect(estadosDaPista.has(false), 'percurso deve conferir painel sem excesso e pista oculta').toBe(true);
+  expect(estadosDaPista.has(true), 'percurso deve conferir painel com excesso e pista visível').toBe(true);
 });

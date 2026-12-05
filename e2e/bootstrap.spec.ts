@@ -1,5 +1,14 @@
-import { test as base, expect, type Locator } from '@playwright/test';
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+
+// RF-06: as conferências factuais usam a redação canônica em PT-BR.
+// A escolha ocorre pela interface após cada abertura, que agora começa em EN.
+async function selecionarPortugues(page: Page): Promise<void> {
+  await page.locator('button[data-idioma="pt-BR"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await page.getByRole('main').focus();
+}
 
 // Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
 // eslint-disable-next-line no-empty-pattern
@@ -59,6 +68,7 @@ test('shell da jornada na etapa 1, identidade local, foco visível e diálogo do
   });
 
   await page.goto('/');
+  await selecionarPortugues(page);
 
   const cabecalho = page.getByRole('banner');
   await expect(cabecalho).toBeVisible();
@@ -93,7 +103,9 @@ test('shell da jornada na etapa 1, identidade local, foco visível e diálogo do
   expect(fontes.carregadas.join(' ')).toContain('IBM Plex Mono');
 
   const pular = page.getByRole('link', { name: 'Pular para o conteúdo' });
-  await page.keyboard.press('Tab');
+  await page.locator('button[data-idioma="pt-BR"]').focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+Tab');
   await expect(pular).toBeFocused();
   await expect(pular).toHaveAttribute('href', '#conteudo');
   await expect(page.getByRole('main')).toHaveAttribute('id', 'conteudo');
@@ -174,6 +186,7 @@ test('preferência de movimento reduzido zera transições e animações na jorn
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
+  await selecionarPortugues(page);
 
   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
   const botaoAcordo = page.getByRole('button', { name: 'Ler o acordo', exact: true });

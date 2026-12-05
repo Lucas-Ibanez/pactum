@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Boletim operacional SAVH HZ-2035-11",
+    "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01",
+    "conteudo": "# D04 — Boletim operacional SAVH HZ-2035-11\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Serviço de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01  \n**Disponível no replay:** 2035-11-10T09:00:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nEmitido em 10/11/2035, sem retroatividade. Zona HZ, incluindo UM-01. Ativa alerta contratual de 11/11/2035 00:00 até 21/11/2035 00:00, com extremo final exclusivo. Dias 11 a 20, inclusive. Retorno à condição normal em 21/11.\nEste é um boletim fictício da prestadora local nomeada no acordo. Não representa alerta estadual real, previsão de seca, decreto do governador ou poder da Pactum para alterar limites.\n"
+  },
+  "en": {
+    "titulo": "SAVH operational bulletin HZ-2035-11",
+    "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — bulletin and UM-01 records",
+    "conteudo": "# D04 — SAVH operational bulletin HZ-2035-11\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Serviço de Abastecimento de Vale Horizonte (SAVH) — bulletin and UM-01 records  \n**Available in the replay:** 2035-11-10T09:00:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nIssued on 10/11/2035, without retroactive effect. Zone HZ, including UM-01. Activates a contractual alert from 11/11/2035 00:00 until 21/11/2035 00:00, with an exclusive end boundary. Days 11 through 20, inclusive. Return to normal conditions on 21/11.\nThis is a fictional bulletin from the local supplier named in the agreement. It does not represent an actual state alert, drought forecast, governor's decree or any power of Pactum to change limits.\n"
+  }
+}

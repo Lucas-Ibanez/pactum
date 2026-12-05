@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Info, SlidersHorizontal } from 'lucide-react';
 import type { ResultadoEconomia } from '../dominio/economia';
 import { cenariosEconomia } from '../gerado/economia';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import EvidenciasPasso from './EvidenciasPasso';
 import type { EvidenciaPassoItem } from './EvidenciasPasso';
 import {
@@ -55,6 +55,7 @@ export default function ContaProprietario({
     <div
       ref={regiaoRef}
       className="conta-regiao"
+      data-rolavel={regiaoRolavel}
       role="region"
       aria-label={textos.conta.regiao}
       tabIndex={regiaoRolavel ? 0 : undefined}

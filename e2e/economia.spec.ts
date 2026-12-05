@@ -3,6 +3,15 @@ import { resolve } from 'node:path';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+
+// RF-06: as conferências factuais usam a redação canônica em PT-BR.
+// A escolha ocorre pela interface após cada abertura, que agora começa em EN.
+async function selecionarPortugues(page: Page): Promise<void> {
+  await page.locator('button[data-idioma="pt-BR"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await page.getByRole('main').focus();
+}
+
 // Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
 // eslint-disable-next-line no-empty-pattern
 const test = base.extend({
@@ -705,7 +714,8 @@ test('etapa 7 (A conta): chegada por Avançar história em E14 e por URL direta,
   expect(formatarMoeda(anoRecorrente.difference_usd)).toBe('US$ 80 mil');
 
   // 1. Chegada por "Avançar história" em E14
-  await page.goto('/?v=2.0&evento=E14');
+  await page.goto('/?v=2.0&evento=E14', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTINUIDADE);
   await esperarPosicaoEvento(page, 16);
 
@@ -996,7 +1006,8 @@ test('etapa 7 (A conta): chegada por Avançar história em E14 e por URL direta,
   expect(new URL(page.url()).search).toBe('?v=2.0&tela=conta');
 
   // 2. Chegada direta por URL ?v=2.0&tela=conta: região viva silenciosa no carregamento e reload mantém etapa 7
-  await page.goto('/?v=2.0&tela=conta');
+  await page.goto('/?v=2.0&tela=conta', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTA);
   await conferirProgressoOitoEtapas(page, 'A conta');
 
@@ -1013,7 +1024,8 @@ test('etapa 7 (A conta): chegada por Avançar história em E14 e por URL direta,
     );
   }
 
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTA);
   expect(new URL(page.url()).search).toBe('?v=2.0&tela=conta');
 });
@@ -1022,7 +1034,8 @@ test('diálogo Sensibilidades do cenário: texto, tabela Dez cenários na ordem 
   page,
 }) => {
   // Cria histórico E14 -> etapa 7 para testar fechamento pelo histórico
-  await page.goto('/?v=2.0&evento=E14');
+  await page.goto('/?v=2.0&evento=E14', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTINUIDADE);
   await esperarPosicaoEvento(page, 16);
 
@@ -1195,7 +1208,8 @@ test('diálogo Sensibilidades do cenário: texto, tabela Dez cenários na ordem 
 test('controles Ir para a conclusão, Voltar e Reiniciar caso com pushState/popstate no mesmo documento e teclado ArrowRight, ArrowLeft e Home na etapa 7 (API-ECONOMIA Parte B §Etapas; API-JORNADA v2.3)', async ({
   page,
 }) => {
-  await page.goto('/?v=2.0&evento=E14');
+  await page.goto('/?v=2.0&evento=E14', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTINUIDADE);
   await esperarPosicaoEvento(page, 16);
 
@@ -1282,7 +1296,8 @@ test('controles Ir para a conclusão, Voltar e Reiniciar caso com pushState/pops
   await expect.poll(() => new URL(page.url()).search).toBe('?v=2.0&tela=inicio');
 
   // Botão "Reiniciar caso" na etapa 7 leva à etapa 1
-  await page.goto('/?v=2.0&tela=conta');
+  await page.goto('/?v=2.0&tela=conta', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTA);
   await page.getByRole('button', { name: 'Reiniciar caso', exact: true }).click();
   await esperarH1(page, TITULO_INICIO);
@@ -1299,7 +1314,8 @@ test('sem rolagem do documento, axe sem violação séria/crítica na etapa 7 e 
   const rotuloViewport = `${viewport.width}×${viewport.height}`;
 
   // 1. Rolagem, axe e alvos de 44 px na etapa 7 e no diálogo de sensibilidades
-  await page.goto('/?v=2.0&tela=conta');
+  await page.goto('/?v=2.0&tela=conta', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTA);
   await conferirSemRolagemDoDocumento(page, `etapa 7 em ${rotuloViewport}`);
 
@@ -1388,7 +1404,8 @@ test('sem rolagem do documento, axe sem violação séria/crítica na etapa 7 e 
 
   // 2. prefers-reduced-motion: sem transições nem animações contínuas
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/?v=2.0&tela=conta');
+  await page.goto('/?v=2.0&tela=conta', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTA);
 
   await conferirMovimentoZerado(
@@ -1453,7 +1470,8 @@ test('sem rolagem do documento, axe sem violação séria/crítica na etapa 7 e 
   ];
 
   for (const passo of passosAnteriores) {
-    await page.goto(passo.url);
+    await page.goto(passo.url, { waitUntil: 'domcontentloaded' });
+    await selecionarPortugues(page);
     await esperarH1(page, passo.titulo);
     await esperarPosicaoEvento(page, passo.numeroEvento);
 
@@ -1992,7 +2010,8 @@ test('ACABAMENTO-01 A1 — regiões roláveis da etapa 7 (Conta do cenário, Evi
   }
   const rotuloInicial = `${viewportInicial.width}×${viewportInicial.height}`;
 
-  await page.goto('/?v=2.0&tela=conta');
+  await page.goto('/?v=2.0&tela=conta', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTA);
 
   const conferirEtapa7NoViewportAtual = async (rotulo: string): Promise<void> => {
@@ -2071,7 +2090,8 @@ test('ACABAMENTO-01 A2 — contorno de foco do botão Ver sensibilidades focado 
   }
   const rotuloViewport = `${viewport.width}×${viewport.height}`;
 
-  await page.goto('/?v=2.0&tela=conta');
+  await page.goto('/?v=2.0&tela=conta', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTA);
 
   const botaoSensibilidades = page.getByRole('button', {
@@ -2200,7 +2220,8 @@ test('ACABAMENTO-01 A2 — contorno de foco do botão Ver sensibilidades focado 
 test('ACABAMENTO-01 A3 — selos Hipótese do caso e Documento sintético contêm elemento gráfico visível oculto para leitores de tela; células numéricas de Comparação em três anos e Dez cenários usam text-align right/end e tabular-nums (ACABAMENTO-01 §A3; API-ECONOMIA Parte B; API-EVIDENCIAS §Acessibilidade e visual; COMPONENTS)', async ({
   page,
 }) => {
-  await page.goto('/?v=2.0&tela=conta');
+  await page.goto('/?v=2.0&tela=conta', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarH1(page, TITULO_CONTA);
 
   // 1. Selo "Hipótese do caso" na etapa 7

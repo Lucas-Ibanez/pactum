@@ -329,10 +329,23 @@ export const textos = {
   },
 
   campusCena: {
+    visaoGeral: 'Visão geral',
     titulo: 'Mapa esquemático do campus',
     legenda: 'Representação esquemática',
     rotuloUm01: 'UM-01',
     rotuloAcordo: 'Acordo',
+  },
+
+  boasVindas: {
+    titulo: 'Antes de começar, algumas preferências',
+    saudacao: 'Olá! Vamos preparar a sua visita? Escolha o idioma, a aparência e como prefere explorar o caso.',
+    idioma: 'Idioma',
+    aparencia: 'Aparência',
+    navegacao: 'Como você quer explorar?',
+    recomendado: 'Guiado: recomendado para a primeira visita',
+    orientacao: 'Recomendo começar pelo modo guiado: vou apresentar as evidências na ordem e explicar cada mudança do caso. No modo livre, você escolhe diretamente os momentos que quer explorar.',
+    alterarDepois: 'Você pode mudar essas opções a qualquer momento no menu do cabeçalho.',
+    comecar: 'Começar',
   },
 
   rodape: {

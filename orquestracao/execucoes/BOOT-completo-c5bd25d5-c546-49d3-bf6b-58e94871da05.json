@@ -1,0 +1,113 @@
+{
+  "id": "BOOT-completo-c5bd25d5-c546-49d3-bf6b-58e94871da05",
+  "origem": "setup",
+  "modo": "completo",
+  "codigo": 1,
+  "node": "26.13.1",
+  "npm": "11.19.0",
+  "runtimeAprovado": true,
+  "commit": "13f165ae0b66f952d75a23239f9ccd2fb2f99ff3",
+  "duracaoMs": 14621,
+  "passos": [
+    {
+      "passo": "integridade",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "{\n  \"schema\": 1,\n  \"fontes\": {\n    \"mvp\": {\n      \"raiz\": \"pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"3690d2633311b95310f7e06c8b428fb9d935298e2d52647c8cc6c192b721837a\",\n      \"versao\": \"3.0\",\n      \"arquivos\": 68,\n      \"entradas\": 67,\n      \"manifesto\": \"04_conferencia_e_rastreabilidade/manifesto_sha256.json\",\n      \"sha256\": \"dd203959a0f0fc2a9ea52244b4e10ecc2edc7226515997e9fbb468c7185ed957\",\n      \"extras\": []\n    },\n    \"branding\": {\n      \"raiz\": \"pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"456e44b23648ca85bd8647011075b06cbd2a8faab772fcd89752dedc6f0e91c6\",\n      \"versao\": \"1.1.0\",\n      \"arquivos\": 93,\n      \"entradas\": 92,\n      \"manifesto\": \"MANIFEST.json\",\n      \"sha256\": \"a7e90cd93bd9205d0267afc7eb3df7ca1b2bcc943919b83d49ba691eba5afa9a\",\n      \"extras\": []\n    }\n  },\n  \"versoes\": {\n    \"pacote\": \"3.0\",\n    \"cenario\": \"2.0\",\n    \"roteiro\": \"2.1\",\n    \"branding\": \"1.1.0\"\n  },\n  \"anexos\": [\n    {\n      \"id\": \"arquitetura-agentica-v3\",\n      \"destino\": \"docs/arquitetura-agentica-v3.md\",\n      \"sha256\": \"ff9dee0ba6836dab5d0758b65dd9ac58bc61e5080b114a692444ef2c3ae266c5\"\n    },\n    {\n      \"id\": \"stack-v2\",\n      \"destino\": \"docs/stack-v2.md\",\n      \"sha256\": \"a185e67895bb808c99c4e535d965b03dd2425d0a1999a86f32e0691ddcdca155\"\n    },\n    {\n      \"id\": \"guia-pacote-mvp-v3\",\n      \"destino\": \"docs/guias/guia-pacote-mvp-v3.md\",\n      \"sha256\": \"9cc9fd4c5703a112fc159d62a8bed0717514d443fbc51e13dfe8dd5b72a354a5\"\n    },\n    {\n      \"id\": \"guia-branding-v1.1\",\n      \"destino\": \"docs/guias/guia-branding-v1.1.md\",\n      \"sha256\": \"1d594c461fce3f94212fe1b7cd02f8b3c37421526205cc4e5b737328f38d1e53\"\n    }\n  ]\n}\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 2015
+    },
+    {
+      "passo": "skills",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "16 arquivos de skills próprias e 7 skills externas aprovadas conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 923
+    },
+    {
+      "passo": "agentes",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "{\n  \"predefinicao\": {\n    \"ativa\": \"claude\",\n    \"numero\": 4,\n    \"titulo\": \"Todos os agentes com Claude na assinatura do Claude Code (subagentes nativos)\",\n    \"verificadorDeOutroProvedor\": false\n  },\n  \"papeis\": 9,\n  \"nativos\": 9,\n  \"externos\": 0,\n  \"provedores\": [\n    \"anthropic\",\n    \"google\"\n  ],\n  \"status\": \"validado_offline\",\n  \"online\": \"nao_executado\",\n  \"observacao\": \"ARQ-05: o orquestrador fica na assinatura Claude; os demais papéis seguem a predefinição ativa. Sintaxe/campos conforme docs e CLI local; não consome assinatura.\"\n}\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 694
+    },
+    {
+      "passo": "tokens",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1254
+    },
+    {
+      "passo": "dados",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Pacote HZ-2031-01 validado: 16 eventos, 16 referências de estado, 23 documentos; hash 7dd2cc84f2c192c57211e4340f9735308b27a2ce0609a8b5d0c44751405660c1\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1361
+    },
+    {
+      "passo": "typecheck",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1316
+    },
+    {
+      "passo": "lint",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "testes/executores.node.test.mjs:227:20: warning eslint(no-unused-vars): Variable 'p' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.\ne2e/aceitacao.spec.ts:17:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/bootstrap.spec.ts:16:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/jornada.spec.ts:18:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/evidencias.spec.ts:18:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\ne2e/economia.spec.ts:18:19: warning eslint(no-empty-pattern): Empty object binding pattern help: Passing `null` or `undefined` will result in runtime error because `null` and `undefined` cannot be destructured.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 701
+    },
+    {
+      "passo": "test",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "\n RUN  v5.1.2 <repo>\n\n\n Test Files  4 passed (4)\n      Tests  79 passed (79)\n   Start at  19:54:00\n   Duration  3.22s (tests 91%, import 6%, transform 3%, worker 1%)\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 4176
+    },
+    {
+      "passo": "varredura",
+      "codigo": 1,
+      "sinal": null,
+      "stdout": "",
+      "stderr": "Cor literal no consumo: ui/idioma.tsx\n",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 682
+    }
+  ],
+  "produto": "nao_implementado"
+}

@@ -1,8 +1,8 @@
 export const VIEWBOX_LARGURA = 800;
-export const VIEWBOX_ALTURA = 520;
+export const VIEWBOX_ALTURA = 640;
 
-const ORIGEM_X = 400;
-const ORIGEM_Y = 38;
+const ORIGEM_X = 344;
+const ORIGEM_Y = 100;
 const PASSO_X = 11.4;
 const PASSO_Y = 7.0;
 const PASSO_Z = 10.5;
@@ -87,5 +87,14 @@ export function coordenadaEmPorcentagem(
   return {
     left: `${((ponto.x / VIEWBOX_LARGURA) * 100).toFixed(2)}%`,
     top: `${((ponto.y / VIEWBOX_ALTURA) * 100).toFixed(2)}%`,
+  };
+}
+
+/** Mesmo ponto de coordenadaEmPorcentagem, como números (0–100) para o enquadramento da câmera. */
+export function porcentagemNumerica(x: number, y: number, z = 0): Ponto2D {
+  const ponto = projetarIso(x, y, z);
+  return {
+    x: (ponto.x / VIEWBOX_LARGURA) * 100,
+    y: (ponto.y / VIEWBOX_ALTURA) * 100,
   };
 }

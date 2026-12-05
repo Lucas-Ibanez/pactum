@@ -14,8 +14,9 @@ import {
   versaoCenario,
 } from '../replay/navegacao';
 import type { Capitulo, EstadoNavegacao } from '../replay/navegacao';
-import { textos } from '../textos/pt-BR';
+import { textos, useIdioma } from '../textos/idioma';
 import type { AvisoUrlJornada, EtapaJornada, PassoFala } from '../textos/pt-BR';
+import { useModoNavegacao } from '../ui/ModoNavegacao';
 import type { EvidenciaPassoItem } from '../ui/EvidenciasPasso';
 
 export type TelaJornada = 'inicio' | 'evento' | 'conta' | 'conclusao';
@@ -343,6 +344,7 @@ export interface ResultadoJornada {
   readonly avancar: () => void;
   readonly voltar: () => void;
   readonly reiniciar: () => void;
+  readonly irParaEvento: (evento: string) => void;
   readonly irParaEtapa: (destino: EtapaJornada) => void;
   readonly abrirDocumentoVisor: (documentoId: string) => void;
   readonly fecharDocumentoVisor: () => void;
@@ -351,6 +353,8 @@ export interface ResultadoJornada {
 }
 
 export function useJornada(): ResultadoJornada {
+  const { modo } = useModoNavegacao();
+  const { idioma } = useIdioma();
   const [posicao, setPosicao] = useState<PosicaoJornada>(
     () => lerUrlJornada(window.location.search).posicao,
   );
@@ -387,6 +391,14 @@ export function useJornada(): ResultadoJornada {
     idVisitaRef.current = idVisita;
   }, [idVisita]);
 
+  // A região viva permanece silenciosa na abertura; após navegação, acompanha
+  // uma troca de idioma sem manter a fala anterior para leitores de tela.
+  useEffect(() => {
+    setAnuncioPasso((anterior) =>
+      anterior === '' ? anterior : montarAnuncioPasso(posicaoRef.current),
+    );
+  }, [idioma]);
+
   // Quando a URL inicial gerou aviso, reescreve a barra de endereço com a URL canônica.
   useEffect(() => {
     if (avisoUrl === null) {
@@ -410,7 +422,7 @@ export function useJornada(): ResultadoJornada {
       }
 
       const novaEtapa = etapaDe(proxima);
-      const proximaMaior: EtapaJornada = opcoes?.resetarVisitadas
+      const proximaMaior: EtapaJornada = modo === 'livre' ? maiorEtapaRef.current : opcoes?.resetarVisitadas
         ? 1
         : novaEtapa > maiorEtapaRef.current
           ? novaEtapa
@@ -434,8 +446,23 @@ export function useJornada(): ResultadoJornada {
       const buscaCanonica = escreverUrlJornada(proxima);
       window.history.pushState(null, '', buscaCanonica);
     },
-    [],
+    [modo],
   );
+
+  const modoAnteriorRef = useRef(modo);
+  const posicaoGuiadaRef = useRef(posicao);
+  useEffect(() => {
+    if (modoAnteriorRef.current === modo) return;
+    if (modo === 'livre') posicaoGuiadaRef.current = posicaoRef.current;
+    else navegarPara(posicaoGuiadaRef.current);
+    modoAnteriorRef.current = modo;
+  }, [modo, navegarPara]);
+
+  const irParaEvento = useCallback((evento: string) => {
+    if (modo !== 'livre' || !eventosPorId.has(evento)) return;
+    const replay = reduzirNavegacao(posicaoRef.current.replay, { tipo: 'irPara', evento });
+    navegarPara({ tela: 'evento', replay });
+  }, [modo, navegarPara]);
 
   const abrirDocumentoVisor = useCallback((documentoId: string) => {
     const atual = posicaoRef.current;
@@ -541,7 +568,7 @@ export function useJornada(): ResultadoJornada {
     });
     const destino: PosicaoJornada = { tela: 'inicio', replay: replayReiniciado };
     if (posicoesIguais(posicaoRef.current, destino)) {
-      if (maiorEtapaRef.current !== 1) {
+      if (modo === 'guiado' && maiorEtapaRef.current !== 1) {
         maiorEtapaRef.current = 1;
         setMaiorEtapaVisitada(1);
       }
@@ -549,11 +576,11 @@ export function useJornada(): ResultadoJornada {
       return;
     }
     navegarPara(destino, { resetarVisitadas: true });
-  }, [navegarPara]);
+  }, [navegarPara, modo]);
 
   const irParaEtapa = useCallback(
     (destino: EtapaJornada) => {
-      if (destino > maiorEtapaRef.current) {
+      if (modo !== 'livre' && destino > maiorEtapaRef.current) {
         return;
       }
       if (destino === 1) {
@@ -575,7 +602,7 @@ export function useJornada(): ResultadoJornada {
       });
       navegarPara({ tela: 'evento', replay: replayDestino });
     },
-    [navegarPara],
+    [navegarPara, modo],
   );
 
   // Sincroniza ao usar Voltar/Avançar do navegador.
@@ -587,7 +614,7 @@ export function useJornada(): ResultadoJornada {
 
       const novaEtapa = etapaDe(leitura.posicao);
       const proximaMaior: EtapaJornada =
-        novaEtapa > maiorEtapaRef.current ? novaEtapa : maiorEtapaRef.current;
+        modo === 'guiado' && novaEtapa > maiorEtapaRef.current ? novaEtapa : maiorEtapaRef.current;
 
       posicaoRef.current = leitura.posicao;
       maiorEtapaRef.current = proximaMaior;
@@ -628,7 +655,7 @@ export function useJornada(): ResultadoJornada {
     return () => {
       window.removeEventListener('popstate', aoPopState);
     };
-  }, []);
+  }, [modo]);
 
   // Atalhos de teclado no documento com as exclusões do contrato.
   useEffect(() => {
@@ -748,6 +775,7 @@ export function useJornada(): ResultadoJornada {
     voltar,
     reiniciar,
     irParaEtapa,
+    irParaEvento,
     abrirDocumentoVisor,
     fecharDocumentoVisor,
     abrirSensibilidades,

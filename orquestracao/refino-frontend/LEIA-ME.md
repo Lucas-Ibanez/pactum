@@ -60,6 +60,7 @@ Lotes pequenos e de risco baixo vêm primeiro. Um lote que precise mexer em arqu
 - `src/textos/pt-BR.ts`: rótulos de interface aprovados no backlog e chaves novas de texto de interface. Falas da analista, números, títulos e textos de documentos e nomes canônicos não mudam.
 - `e2e/*.spec.ts` (só `guardiao_e2e`), com as regras da seção 8.
 - `orquestracao/refino-frontend/`, `orquestracao/decisoes.md` (só registrar decisões do Lucas) e `processo/registro-ia.md`.
+- `graphify-out/`: só pela atualização do grafo com `graphify update .` (GRAPHIFY-01), nunca editado à mão.
 
 **Sensível (só com item explícito no lote e e2e verdes):** `src/telas/useJornada.ts` (navegação, URL, teclado, histórico), `src/ui/useRegiaoRolavel.ts`, `src/main.tsx`.
 

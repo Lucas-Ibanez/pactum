@@ -1,0 +1,23 @@
+{
+  "origem": "setup",
+  "decisao": "GRAPHIFY-01",
+  "etapa": "remove os hooks do Graphify do painel (verificador exige só a guarda)",
+  "autorizacao": "Lucas no chat VS Code em 04/12/2026",
+  "antes": "d7bf2e69dbc695655c402ecf6c72dad646eaa79f637ac6add8fc52f7c73cc7be",
+  "alteracoes": [
+    {
+      "path": ".claude/settings.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4029,
+        "sha256": "42873a34803ea4d5b8188ba30c28d1b0fc97a25a1a573beb273bef81d9d1cd26"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 3397,
+        "sha256": "e58df5c64a774948f1f086a01626b3d9fbd339f2ddf76c405c92b9dae0e17ad4"
+      }
+    }
+  ],
+  "depois": "68df3b4b1804b31999da66ed045bd871fb7ecd33c6515471d796a01219e590e9"
+}

@@ -1,8 +1,7 @@
-import { useEffect, useRef } from 'react';
 import { FileText } from 'lucide-react';
-import { textos } from '../textos/pt-BR';
+import { textos, useIdioma } from '../textos/idioma';
+import { metadadosDocumento } from '../textos/documentos';
 import { formatarInstante } from './formatos';
-import { useRegiaoRolavel } from './useRegiaoRolavel';
 
 export interface EvidenciaPassoItem {
   readonly id: string;
@@ -24,33 +23,19 @@ export interface EvidenciasPassoProps {
 }
 
 export default function EvidenciasPasso({
-  passoId,
   evidencias,
   documentoAbertoId,
   onAbrirDocumento,
 }: EvidenciasPassoProps) {
-  const secaoRef = useRef<HTMLElement | null>(null);
-  const secaoRolavel = useRegiaoRolavel(
-    secaoRef,
-    `${passoId}:${evidencias.length}`,
-  );
-
-  useEffect(() => {
-    if (secaoRef.current !== null) {
-      secaoRef.current.scrollTop = 0;
-    }
-  }, [passoId]);
-
+  const { idioma } = useIdioma();
   if (evidencias.length === 0) {
     return null;
   }
 
   return (
     <section
-      ref={secaoRef}
       className="evidencias-passo"
       aria-labelledby="titulo-evidencias-passo"
-      tabIndex={secaoRolavel ? 0 : undefined}
     >
       <h2 id="titulo-evidencias-passo">{textos.evidencias.tituloSecao}</h2>
 
@@ -85,7 +70,7 @@ export default function EvidenciasPasso({
                   </span>
                   <span className="referencia">{doc.id}</span>
                   <span>{' — '}</span>
-                  <span className="evidencia-titulo">{doc.titulo}</span>
+                  <span className="evidencia-titulo">{metadadosDocumento(doc.id, idioma)?.titulo ?? doc.titulo}</span>
                 </span>
               </button>
               <p

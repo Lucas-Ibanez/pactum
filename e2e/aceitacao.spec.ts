@@ -2,6 +2,15 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
+
+// RF-06: as conferências factuais usam a redação canônica em PT-BR.
+// A escolha ocorre pela interface após cada abertura, que agora começa em EN.
+async function selecionarPortugues(page: Page): Promise<void> {
+  await page.locator('button[data-idioma="pt-BR"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await page.getByRole('main').focus();
+}
+
 // Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
 // eslint-disable-next-line no-empty-pattern
 const test = base.extend({
@@ -989,7 +998,8 @@ test('Aceitação 1 — S0 apresenta comprador, serviço e cláusula W1 sem inte
   expect(d01Canonico).toContain('500 m3 por dia normal');
   expect(d01Canonico).toContain('350 m3 por dia abrangido');
 
-  await page.goto('/?v=2.0&tela=inicio');
+  await page.goto('/?v=2.0&tela=inicio', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   await esperarFalaDaAnalista(page, obterFalaEsperada('inicio'), 'etapa 1 (Início)');
 
@@ -1198,11 +1208,13 @@ test('Aceitação 2 — em 03/12 (E00) não há 13.000 nem 580; aparecem 12.420 
   };
 
   // 1. Abertura direta em E00
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await conferirE00SemVazamento('E00 inicial');
 
   // 2. Ir até E14, reiniciar caso (volta ao Início) e começar caso (abre E00)
-  await page.goto('/?v=2.0&evento=E14');
+  await page.goto('/?v=2.0&evento=E14', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPassoEvento(page, 'E14');
 
   await page.getByRole('button', { name: 'Reiniciar caso', exact: true }).click();
@@ -1227,7 +1239,8 @@ test('Aceitação 3 — regra especial usa 11–20 inclusive com fim exclusivo 2
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
 
   // 1. No visor do D04 (lista de E00): janela exclusiva e dias 11 a 20 inclusive
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPassoEvento(page, 'E00');
 
   const visorD04 = await abrirVisorDoPasso(
@@ -1301,7 +1314,8 @@ test('Aceitação 4 — antes da ficha D19, cálculo não aparece como revisão 
   expect(e14.routine_finding_issued).toBe(true);
 
   // 1. Etapa 1 (Início): ausência total da linha "Ficha técnica" (API-JORNADA v2.4)
-  await page.goto('/?v=2.0&tela=inicio');
+  await page.goto('/?v=2.0&tela=inicio', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(1));
   const cartaoAguaInicio = page.getByRole('region', { name: 'Água da rede' });
   await expect(cartaoAguaInicio).toBeVisible();
@@ -1369,7 +1383,8 @@ test('Aceitação 4 — antes da ficha D19, cálculo não aparece como revisão 
   //    (vermelho documentado até T-031):
   //    - E00 e E01: "Ficha técnica: ainda não emitida" (sem citar D19)
   //    - E02 em diante (onde o cartão de água aparece: E02..E07) e resumo da Conclusão: "Ficha técnica: emitida"
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPassoEvento(page, 'E00');
   const textoAguaE00 = await lerTextoVisivelNormalizado(
     page.getByRole('region', { name: 'Água da rede' }),
@@ -1395,7 +1410,8 @@ test('Aceitação 4 — antes da ficha D19, cálculo não aparece como revisão 
     conferirLinhaFichaTecnicaNoCartao(textoAgua, estado.routine_finding_issued, idEvento);
   }
 
-  await page.goto('/?v=2.0&tela=conclusao');
+  await page.goto('/?v=2.0&tela=conclusao', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   const textoAguaConclusao = await lerTextoVisivelNormalizado(
     page.getByRole('region', { name: 'Água da rede' }),
@@ -1421,7 +1437,8 @@ test('Aceitação 5 — contestação preserva dados e resultado e altera o proc
   expect(e05.available_documents).toContain('D09');
 
   // 1. Lê o cartão de água completo em E04
-  await page.goto('/?v=2.0&evento=E04');
+  await page.goto('/?v=2.0&evento=E04', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPassoEvento(page, 'E04');
 
   const cartaoAgua = page.getByRole('region', { name: 'Água da rede' });
@@ -1510,7 +1527,8 @@ test('Aceitação 6 — comunicação e plano sem multa, dano causal, suspensão
   );
   expect(lerDocumentoCanonico('D10')).toContain('Nao decide dano, multa, licenca');
 
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
 
   const botaoComecar = page.getByRole('button', { name: 'Começar caso', exact: true });
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
@@ -1604,7 +1622,8 @@ test('Aceitação 7 — autorização e aceite não aumentam recebido; honra bai
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
 
   // E09: pedido autorizado, recebido não aumenta, pedido em curso aparece
-  await page.goto('/?v=2.0&evento=E09');
+  await page.goto('/?v=2.0&evento=E09', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPassoEvento(page, 'E09');
 
   const textoAporteE09 = await lerTextoVisivelNormalizado(cartaoAporte);
@@ -1638,7 +1657,8 @@ test('Aceitação 7 — autorização e aceite não aumentam recebido; honra bai
   );
 
   // E13: honra baixa a garantia e move o valor para conciliação, sem somar ao recebido
-  await page.goto('/?v=2.0&evento=E13');
+  await page.goto('/?v=2.0&evento=E13', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPassoEvento(page, 'E13');
 
   const textoAporteE13 = await lerTextoVisivelNormalizado(cartaoAporte);
@@ -1686,7 +1706,8 @@ test('Aceitação 8 — valor em pedido ou conciliação não gera segundo acion
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
 
   // Em E08: exposição positiva das expectativas
-  await page.goto('/?v=2.0&evento=E08');
+  await page.goto('/?v=2.0&evento=E08', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPassoEvento(page, 'E08');
   await expect(cartaoGarantia).toBeVisible();
   expect(await lerTextoVisivelNormalizado(cartaoGarantia)).toContain(
@@ -1736,7 +1757,8 @@ test('Aceitação 9 — plano recebido não encerra o achado de novembro nem com
   // 1. De E08 a E14 (etapas 5 e 6): cartão "Água da rede" não aparece; cada etapa exibe só os seus cartões;
   //    E11 traz a fala e a D12; E12 traz a fala e a D13; de E11 a E14 nenhum texto visível fora do visor
   //    dá o achado por encerrado nem o plano por eficaz (ACEITACAO-01 item 9)
-  await page.goto('/?v=2.0&evento=E08');
+  await page.goto('/?v=2.0&evento=E08', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
 
   const eventosEtapas5e6 = ['E08', 'E09', 'E10', 'E11', 'E12', 'E13', 'E13B', 'E14'] as const;
   const eventosAposPlano: ReadonlySet<string> = new Set(['E11', 'E12', 'E13', 'E13B', 'E14']);
@@ -1817,7 +1839,8 @@ test('Aceitação 9 — plano recebido não encerra o achado de novembro nem com
   }
 
   // 2. Resumo da Conclusão mantém "Procedimento: Implementação em acompanhamento" e janela de alerta "Acima da regra"
-  await page.goto('/?v=2.0&tela=conclusao');
+  await page.goto('/?v=2.0&tela=conclusao', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   const cartaoAguaConclusao = page.getByRole('region', { name: 'Água da rede' });
   await expect(cartaoAguaConclusao).toBeVisible();
@@ -1851,7 +1874,8 @@ test('Aceitação 10 — em 17/12, recomposição até 21/12 está no prazo, tra
   const instanteE14 = formatarInstanteNy(e14.as_of);
   const prazoRecomposicao = formatarInstanteNy(e14.replenishment_deadline ?? '');
 
-  await page.goto('/?v=2.0&evento=E14');
+  await page.goto('/?v=2.0&evento=E14', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPassoEvento(page, 'E14');
 
   const cabecalho = page.getByRole('banner');
@@ -1942,7 +1966,8 @@ test('Aceitação 11 — economia marcada como cenário, com implantação, reti
 
   // 1. Antes da etapa "A conta": Início (etapa 1) e um evento de cada etapa 2 a 6 (E00, E02, E05, E09, E14),
   //    todos alcançados por clique para que a região viva anuncie antes da verificação
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   await esperarPassoEvento(page, 'E00');
 
   // Etapa 1 (Início) via clique em Voltar
@@ -2068,7 +2093,8 @@ test('Aceitação 12 — documentos sintéticos, cabeçalho e analista fictício
     }
   });
 
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
 
   const cabecalho = page.getByRole('banner');
   const guia = page.getByRole('region', { name: NOME_REGIAO_GUIA });
@@ -2177,7 +2203,8 @@ test('FICHA-01 — linha Ficha técnica inteira na área visível, sem rolar, de
   const botaoAvancar = page.getByRole('button', { name: 'Avançar história', exact: true });
   const eventosComCartaoAgua = ['E00', 'E01', 'E02', 'E03', 'E04', 'E05', 'E06', 'E07'] as const;
 
-  await page.goto('/?v=2.0&evento=E00');
+  await page.goto('/?v=2.0&evento=E00', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
 
   for (const [indice, idEvento] of eventosComCartaoAgua.entries()) {
     if (indice > 0) {
@@ -2206,7 +2233,8 @@ test('FICHA-01 — linha Ficha técnica inteira na área visível, sem rolar, de
     );
   }
 
-  await page.goto('/?v=2.0&tela=conclusao');
+  await page.goto('/?v=2.0&tela=conclusao', { waitUntil: 'domcontentloaded' });
+  await selecionarPortugues(page);
   const contextoConclusao = `FICHA-01 (Conclusão, ${rotuloViewport})`;
   await esperarTituloEtapa(page, obterEtapaPorNumero(8));
   await esperarFalaDaAnalista(page, obterFalaEsperada('conclusao'), contextoConclusao);

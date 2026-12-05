@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Notificação financeira e recebimento",
+    "emissor": "Fundação Horizonte Comunitário — administra o Fundo Horizonte e é beneficiária da garantia",
+    "conteudo": "# D08F — Notificação financeira e recebimento\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Fundação Horizonte Comunitário — administra o Fundo Horizonte e é beneficiária da garantia  \n**Disponível no replay:** 2035-12-03T14:05:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nA Fundação notifica o saldo principal de US$ 150.000 da parcela vencida em 30/11, com base em F1-F2 e SIM-TX-350. O recebimento da notificação pelo proprietário foi registrado em 03/12/2035 às 14h05.\nCura: cinco dias úteis do calendário fictício, de 04/12 a 10/12, com vencimento em 10/12/2035 às 17h. Sem novo pagamento confirmado até a autorização de 11/12. Esse prazo é inventado, não é regra geral da Pensilvânia. A controvérsia hídrica não suspende esta obrigação financeira no cenário.\n"
+  },
+  "en": {
+    "titulo": "Financial notice and receipt",
+    "emissor": "Fundação Horizonte Comunitário — administers Fundo Horizonte and is the guarantee beneficiary",
+    "conteudo": "# D08F — Financial notice and receipt\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Fundação Horizonte Comunitário — administers Fundo Horizonte and is the guarantee beneficiary  \n**Available in the replay:** 2035-12-03T14:05:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nThe Foundation gives notice of the principal balance of US$ 150,000 on the installment due on 30/11, based on F1-F2 and SIM-TX-350. Receipt of the notice by the owner was recorded on 03/12/2035 at 14h05.\nCure: five business days under the fictional calendar, from 04/12 to 10/12, expiring on 10/12/2035 at 17h. No new payment is confirmed before the authorization on 11/12. This deadline is invented, not a general Pennsylvania rule. The water dispute does not suspend this financial obligation in the scenario.\n"
+  }
+}

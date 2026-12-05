@@ -2,8 +2,8 @@ import { Component, lazy, Suspense, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { AlertCircle, Info } from 'lucide-react';
-import { carregarDocumento } from '../gerado/documentos/index';
-import { textos } from '../textos/pt-BR';
+import { carregarEdicaoDocumento, metadadosDocumento } from '../textos/documentos';
+import { textos, useIdioma } from '../textos/idioma';
 import type { EvidenciaPassoItem } from './EvidenciasPasso';
 import { formatarInstante } from './formatos';
 
@@ -25,8 +25,8 @@ class LimiteDocumentoVisor extends Component<
 }
 
 type EstadoCarga =
-  | { readonly status: 'pronto'; readonly chave: number; readonly conteudo: string }
-  | { readonly status: 'erro'; readonly chave: number };
+  | { readonly status: 'pronto'; readonly chave: number; readonly idioma: string; readonly conteudo: string }
+  | { readonly status: 'erro'; readonly chave: number; readonly idioma: string };
 
 export interface VisorDocumentoProps {
   readonly documento: EvidenciaPassoItem | null;
@@ -41,6 +41,7 @@ export default function VisorDocumento({
   versaoCenario,
   onFechar,
 }: VisorDocumentoProps) {
+  const { idioma } = useIdioma();
   const [carga, setCarga] = useState<EstadoCarga | null>(null);
 
   const documentoId = documento?.id ?? null;
@@ -51,41 +52,36 @@ export default function VisorDocumento({
     }
 
     let cancelado = false;
-    const carregador = carregarDocumento[documentoId];
-
-    const promessa =
-      carregador !== undefined
-        ? carregador()
-        : Promise.reject(new Error(`Documento indisponível: ${documentoId}`));
-
-    promessa
+    carregarEdicaoDocumento(documentoId, idioma)
       .then((modulo) => {
         if (!cancelado) {
           setCarga({
             status: 'pronto',
             chave: chaveAbertura,
-            conteudo: modulo.default,
+            conteudo: modulo.conteudo,
+            idioma,
           });
         }
       })
       .catch(() => {
         if (!cancelado) {
-          setCarga({ status: 'erro', chave: chaveAbertura });
+          setCarga({ status: 'erro', chave: chaveAbertura, idioma });
         }
       });
 
     return () => {
       cancelado = true;
     };
-  }, [documentoId, chaveAbertura]);
+  }, [documentoId, chaveAbertura, idioma]);
 
   const aberto = documento !== null;
   const cargaAtual =
-    aberto && carga !== null && carga.chave === chaveAbertura ? carga : null;
+    aberto && carga !== null && carga.chave === chaveAbertura && carga.idioma === idioma ? carga : null;
 
+  const metadados = documento ? metadadosDocumento(documento.id, idioma) : undefined;
   const tituloVisor =
     documento !== null
-      ? textos.evidencias.tituloVisor(documento.id, documento.titulo)
+      ? textos.evidencias.tituloVisor(documento.id, metadados?.titulo ?? documento.titulo)
       : '';
   const disponibilidadeFormatada =
     documento !== null ? formatarInstante(documento.disponivelEm) : '';
@@ -148,7 +144,7 @@ export default function VisorDocumento({
                   <span className="visor-meta-rotulo">
                     {textos.evidencias.emissorPrefixo}
                   </span>{' '}
-                  <span>{documento.emissor}</span>
+                  <span>{metadados?.emissor ?? documento.emissor}</span>
                 </p>
                 <p className="visor-meta-linha valor-numerico">
                   <span className="visor-meta-rotulo">
@@ -162,7 +158,7 @@ export default function VisorDocumento({
                   </span>{' '}
                   <span>{versaoCenario}</span>
                   {' · '}
-                  <span className="referencia">{hashCurto}</span>
+                  <span className="referencia" title={idioma === 'en' ? 'SHA-256 of the original source' : 'SHA-256 da fonte original'}>{hashCurto}</span>
                 </p>
               </div>
 

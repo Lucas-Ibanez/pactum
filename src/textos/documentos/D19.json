@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Ficha técnica e achado preliminar",
+    "emissor": "Pactum — prepara, calcula, verifica a rotina e coordena; não decide direitos controversos",
+    "conteudo": "# D19 — Ficha técnica e achado preliminar\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Pactum — prepara, calcula, verifica a rotina e coordena; não decide direitos controversos  \n**Disponível no replay:** 2035-12-03T11:30:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nAs fichas F1 e W1 estão aprovadas por D01-D03. Fonte recebida: D05, complemento D07 e boletim D04. Dados suficientes para o teste sintético: normal 9.000/orçamento 10.000; alerta 4.000/orçamento 3.500. Faixas: 8.820-9.180 e 3.920-4.080.\nO total mensal de 13.000 não basta para testar a regra especial; o limite mensal normal de 15.000 é somente comparação didática, não outro critério alternativo de conformidade. Regra e resultado permanecem ligados a versões. A Pactum não concede quitação geral.\n"
+  },
+  "en": {
+    "titulo": "Technical sheet and preliminary finding",
+    "emissor": "Pactum — prepares, calculates, verifies routine processes and coordinates; does not decide disputed rights",
+    "conteudo": "# D19 — Technical sheet and preliminary finding\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Pactum — prepares, calculates, verifies routine processes and coordinates; does not decide disputed rights  \n**Available in the replay:** 2035-12-03T11:30:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nSheets F1 and W1 are approved by D01-D03. Source received: D05, supplement D07 and bulletin D04. Sufficient data for the synthetic test: normal 9,000/budget 10,000; alert 4,000/budget 3,500. Ranges: 8,820-9,180 and 3,920-4,080.\nThe monthly total of 13,000 is insufficient to test the special rule; the normal monthly limit of 15,000 is only an instructional comparison, not another alternative compliance criterion. Rule and result remain linked to versions. Pactum does not grant a general discharge.\n"
+  }
+}

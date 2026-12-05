@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Registro tardio UM-01 de 15/11",
+    "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01",
+    "conteudo": "# D07 — Registro tardio UM-01 de 15/11\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Serviço de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01  \n**Disponível no replay:** 2035-12-03T11:00:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nRegistro SIM-UM01-20351115. Medição de 15/11/2035 00:00 -05:00 a 16/11/2035 00:00 -05:00. Contador inicial: 106.020 m3; final: 106.600 m3; diferença: 580 m3. Janela de 24h, sem sobreposição declarada no cenário.\nExtrato de origem disponibilizado em 03/12 às 11h. A camada de evidência recebida ganhou um registro; não se alterou o valor medido de um registro anterior. A reexportação completa v2 preserva o manifesto v1. O hash local verifica a integridade do arquivo sintético, não a autenticidade externa ou uma assinatura real.\n"
+  },
+  "en": {
+    "titulo": "Late UM-01 record for 15/11",
+    "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — bulletin and UM-01 records",
+    "conteudo": "# D07 — Late UM-01 record for 15/11\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Serviço de Abastecimento de Vale Horizonte (SAVH) — bulletin and UM-01 records  \n**Available in the replay:** 2035-12-03T11:00:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nRecord SIM-UM01-20351115. Measurement from 15/11/2035 00:00 -05:00 to 16/11/2035 00:00 -05:00. Initial counter: 106,020 m3; final: 106,600 m3; difference: 580 m3. A 24h window, with no overlap declared in the scenario.\nThe source extract was made available on 03/12 at 11h. The received-evidence layer gained one record; the measured value of a previous record was not changed. The complete v2 re-export preserves the v1 manifest. The local hash verifies the integrity of the synthetic file, not external authenticity or a real signature.\n"
+  }
+}

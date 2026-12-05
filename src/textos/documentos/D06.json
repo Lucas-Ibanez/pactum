@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Confirmação de recebimento parcial",
+    "emissor": "Banco Demonstrativo do Vale — emissor fictício da garantia e responsável pela confirmação de liquidação",
+    "conteudo": "# D06 — Confirmação de recebimento parcial\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Banco Demonstrativo do Vale — emissor fictício da garantia e responsável pela confirmação de liquidação  \n**Disponível no replay:** 2035-11-30T15:10:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nReferência SIM-TX-350. Liquidação sintética de US$ 350.000 em 30/11/2035, às 15h10, da Campus Horizonte LLC para a Fundação Horizonte Comunitário, conta mascarada DEMO-***-01, com a finalidade de pagar a parcela F1.\nBenefício recebido: US$ 350.000 de US$ 500.000. Nenhum honorário da Pactum está nesta transferência. O dinheiro recebido pela Fundação não comprova distribuição a moradores ou impacto social.\n"
+  },
+  "en": {
+    "titulo": "Confirmation of partial receipt",
+    "emissor": "Banco Demonstrativo do Vale — fictional guarantee issuer and responsible for settlement confirmation",
+    "conteudo": "# D06 — Confirmation of partial receipt\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Banco Demonstrativo do Vale — fictional guarantee issuer and responsible for settlement confirmation  \n**Available in the replay:** 2035-11-30T15:10:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nReference SIM-TX-350. Synthetic settlement of US$ 350,000 on 30/11/2035, at 15h10, from Campus Horizonte LLC to Fundação Horizonte Comunitário, masked account DEMO-***-01, for payment of installment F1.\nBenefit received: US$ 350,000 out of US$ 500,000. No Pactum fee is included in this transfer. Money received by the Foundation does not establish distribution to residents or social impact.\n"
+  }
+}

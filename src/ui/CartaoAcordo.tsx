@@ -2,7 +2,7 @@ import { Component, lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { abertura } from '../gerado/abertura';
-import { textos } from '../textos/pt-BR';
+import { textos } from '../textos/idioma';
 import { formatarInstante } from './formatos';
 
 const Documento = lazy(() => import('./DocumentoAbertura'));
