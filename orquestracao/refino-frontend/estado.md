@@ -81,3 +81,7 @@ Interface implementada na branch `refino/RF-06-idioma-progresso`: destaque suave
 ## RF-07 — 04/12/2026
 
 23 documentos sintéticos revisados em PT e traduzidos integralmente em EN. Visor, títulos, emissores e Ler o acordo sincronizados com idioma. Conferência documental em `RF-07/conferencia.json` (46 edições, carregamento e renderização integrais, números/datas/IDs); revisão textual independente sem omissão material. Escopo e limites em `lotes/RF-07.md`. Design/e2e/C1 dispensados expressamente pelo Lucas; sem alegação de portão verde. Commit autorizado na branch `codex/RF-07-documentos-bilingues`.
+
+## RF-08 — 04/12/2026
+
+Cabeçalho claro inspirado na landing, com logo oficial colorida, contexto central e idioma à direita. Conferência local EN/PT em 1280×720, sem corte horizontal. Suítes dispensadas pelo Lucas; commit autorizado. Ver `lotes/RF-08.md`.

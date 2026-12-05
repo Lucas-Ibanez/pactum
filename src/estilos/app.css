@@ -87,19 +87,21 @@ button {
   transform: translateY(0);
 }
 
-/* Cabeçalho institucional em grafite */
+/* Faixa clara da landing, compacta para a jornada. */
 .cabecalho {
   position: relative;
   flex-shrink: 0;
   background: var(--p-canvas);
   color: var(--p-text);
-  border-bottom: 1px solid var(--p-border);
+  margin: var(--p-space-2) var(--p-space-8) 0;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-xl);
 }
 
 .cabecalho-interior {
   max-width: 1440px;
   margin: 0 auto;
-  padding: var(--p-space-2) var(--p-space-8);
+  padding: var(--p-space-2) var(--p-space-6);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -111,10 +113,12 @@ button {
   align-items: center;
   gap: var(--p-space-5);
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .cabecalho-logo {
-  width: 152px;
+  width: 168px;
+  flex: 0 0 auto;
   max-width: 100%;
   height: auto;
   display: block;
@@ -122,15 +126,18 @@ button {
 
 .cabecalho-contexto {
   display: flex;
-  align-items: baseline;
-  gap: var(--p-space-3);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  gap: 0;
   min-width: 0;
 }
 
 .cabecalho-campus {
   font-size: var(--p-type-table-size);
   line-height: var(--p-type-table-line);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--p-text);
 }
 
@@ -150,7 +157,7 @@ button {
 }
 
 .cabecalho-posicao {
-  color: var(--p-text);
+  color: var(--p-text-muted);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -160,6 +167,10 @@ button {
   align-items: center;
   gap: var(--p-space-4);
   flex: 0 0 auto;
+}
+
+.cabecalho .seletor-idioma {
+  border-color: var(--p-border);
 }
 
 .seletor-idioma {

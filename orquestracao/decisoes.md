@@ -109,3 +109,5 @@ RF-03 plano — 04/12/2026, pedido do Lucas no chat Codex: ampliar a imagem da a
 RF-06 — 04/12/2026, Lucas: autorizados realce visual refinado dos assuntos, progresso conectado/animado e EN/PT-BR com EN padrão e seletor da landing no canto superior direito. No pedido de continuação, autorizou finalizar e fazer commit. A autorização de commit não transforma execução C1 interrompida em validação verde.
 
 RF-07 — 04/12/2026, Lucas: autorizou revisão integral dos documentos sintéticos em português (acentos, espaços, gramática e Pactum), traduções correspondentes EN e integração ao seletor. Pediu somente conferência documental, dispensando design/e2e/portão e autorizando commit. Os originais históricos permanecem rastreáveis; a apresentação utiliza edições revisadas.
+
+RF-08 — 04/12/2026, Lucas: autorizou adaptar o cabeçalho ao design da landing a partir da referência anexada, com conferência local sem testes de design/e2e e commit ao final.
