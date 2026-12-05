@@ -1,0 +1,103 @@
+{
+  "codigo": 0,
+  "dataUTC": "2026-12-05T23:29:08.132Z",
+  "limite": "Servidor local com _headers; não certifica interpretação dos cabeçalhos ou configuração da Cloudflare em produção.",
+  "resultados": [
+    {
+      "width": 1280,
+      "height": 720,
+      "reducedMotion": "no-preference",
+      "idiomas": [
+        "pt-BR",
+        "en"
+      ],
+      "temas": [
+        "dark",
+        "light"
+      ],
+      "erros": [],
+      "violacoes": [],
+      "externos": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "reducedMotion": "no-preference",
+      "idiomas": [
+        "pt-BR",
+        "en"
+      ],
+      "temas": [
+        "dark",
+        "light"
+      ],
+      "erros": [],
+      "violacoes": [],
+      "externos": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "reducedMotion": "no-preference",
+      "idiomas": [
+        "pt-BR",
+        "en"
+      ],
+      "temas": [
+        "dark",
+        "light"
+      ],
+      "erros": [],
+      "violacoes": [],
+      "externos": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "reducedMotion": "reduce",
+      "idiomas": [
+        "pt-BR",
+        "en"
+      ],
+      "temas": [
+        "dark",
+        "light"
+      ],
+      "erros": [],
+      "violacoes": [],
+      "externos": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "reducedMotion": "reduce",
+      "idiomas": [
+        "pt-BR",
+        "en"
+      ],
+      "temas": [
+        "dark",
+        "light"
+      ],
+      "erros": [],
+      "violacoes": [],
+      "externos": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "reducedMotion": "reduce",
+      "idiomas": [
+        "pt-BR",
+        "en"
+      ],
+      "temas": [
+        "dark",
+        "light"
+      ],
+      "erros": [],
+      "violacoes": [],
+      "externos": []
+    }
+  ]
+}

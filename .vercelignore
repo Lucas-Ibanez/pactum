@@ -1,0 +1,29 @@
+# Caches, segredos e resultados locais não entram no contexto de build.
+.git/
+.vercel/
+node_modules/
+dist/
+.cache/
+graphify-out/
+coverage/
+test-results/
+playwright-report/
+.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+.claude/settings.local.json
+.codex/auth.json
+.codex/auth.*.json
+.codex/sessions/
+.codex/log/
+orquestracao/execucoes/
+orquestracao/log.jsonl
+# Fontes e arquitetura verificadas pela baseline permanecem no build.
+# Só dist/ é servido publicamente (outputDirectory em vercel.json).

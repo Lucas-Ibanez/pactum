@@ -4,18 +4,13 @@ import { test as base, expect, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright';
 
 
-// RF-06: as conferências factuais usam a redação canônica em PT-BR.
-// A escolha ocorre pela interface após cada abertura, que agora começa em EN.
-async function selecionarPortugues(page: Page): Promise<void> {
-  await page.locator('button[data-idioma="pt-BR"]').click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await page.getByRole('main').focus();
-}
+import { selecionarPortugues } from './apoio/jornada';
 
-// Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
-// eslint-disable-next-line no-empty-pattern
+// Fixture compartilhada pelos projetos Chromium.
+// O runner fornece uma URL local exclusiva para cada execução.
 const test = base.extend({
-  baseURL: async ({}, use) => {
+  baseURL: async ({ browserName }, use) => {
+    if (browserName !== 'chromium') throw new Error('Navegador não previsto');
     const url = process.env.PACTUM_E2E_BASE_URL;
     if (!url || !/^http:\/\/127\.0\.0\.1:\d+$/.test(url)) {
       throw new Error('URL local do runner não fornecida');

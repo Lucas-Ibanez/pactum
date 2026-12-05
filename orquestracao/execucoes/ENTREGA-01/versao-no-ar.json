@@ -1,0 +1,11 @@
+{
+  "dataUTC": "2026-12-05T23:56:52.1441382Z",
+  "url": "http://127.0.0.1:5174/",
+  "http": 200,
+  "titulo": "Pactum Campus",
+  "asset": "/assets/index-C7guV0VK.js",
+  "assetHttp": 200,
+  "sha256": "8a4072cb3acf95495c30d55520edc17ecc90ac89752ed9f125ef8524f945e5d2",
+  "build": "BOOT-build-3f33d177-994e-4c44-ac52-6968392ca256",
+  "observacao": "Conferência HTTP do build, sem suíte de testes; não é deploy remoto."
+}

@@ -1,6 +1,6 @@
 {
   "algoritmo": "sha256",
-  "origem": "GRAPHIFY-01 (remove os hooks do Graphify do painel (verificador exige só a guarda)) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/GRAPHIFY-01/baseline-2.json",
+  "origem": "ENTREGA-01 (vercel-sem-testes) autorizado pelo Lucas no chat VS Code; revisão em orquestracao/execucoes/ENTREGA-01/revisao-baseline-vercel.json",
   "arquivos": {
     ".agents/skills/acessibilidade-e2e/SKILL.md": {
       "tipo": "arquivo",
@@ -1208,8 +1208,8 @@
     },
     ".gitignore": {
       "tipo": "arquivo",
-      "bytes": 229,
-      "sha256": "c0b28b1b83d68f393a225e8e7a4dcd962a0bb7eea966be1676d292ee55c306e4"
+      "bytes": 549,
+      "sha256": "e9b9047049b919ce6e7e3f0e32b7de2d11382201d6c2b8409b83cb55d936f0a4"
     },
     ".node-version": {
       "tipo": "arquivo",
@@ -2088,8 +2088,8 @@
     },
     "docs/README.md": {
       "tipo": "arquivo",
-      "bytes": 1773,
-      "sha256": "8537e52ac175ba371679318ea4e4def45807b9ab9c45a3848110084295c994bc"
+      "bytes": 2274,
+      "sha256": "0b6a39d3876f8ca5bed53ab103d58b1813295a729a9a85cc005121c68e8c2f59"
     },
     "docs/agentes-e-guardas.md": {
       "tipo": "arquivo",
@@ -2121,6 +2121,11 @@
       "bytes": 8410,
       "sha256": "77dce008f1b09cffeea13d356c11e70ada146bc55941e0b0a51f7001d1ff8156"
     },
+    "docs/entrega.md": {
+      "tipo": "arquivo",
+      "bytes": 4957,
+      "sha256": "be3b3abcb84f8659dfc8613a57e32745c8a4cec5ebb973f5bfcea12127a83765"
+    },
     "docs/guias/guia-branding-v1.1.md": {
       "tipo": "arquivo",
       "bytes": 43464,
@@ -2138,8 +2143,8 @@
     },
     "docs/operacao.md": {
       "tipo": "arquivo",
-      "bytes": 6743,
-      "sha256": "3668bd9a3dfaf4204717cadd581041433c4ab5bb9090cdcb2fbd44164bd5219b"
+      "bytes": 6552,
+      "sha256": "09cf77499b12a6bdaf75d30ad331ef20193e6747f7c9a4a6b731b4ff14532b4b"
     },
     "docs/roteiro-v2.md": {
       "tipo": "arquivo",
@@ -2203,8 +2208,8 @@
     },
     "ferramentas/agentes/integridade.mjs": {
       "tipo": "arquivo",
-      "bytes": 4352,
-      "sha256": "9f49ebb9e6eab8d6e6cd1bb0c4e57d31f128d0c625bb51cecea2d7bb1261e042"
+      "bytes": 4555,
+      "sha256": "c4b245d66ea23e39129b066962774f9f9e7518723f3f7e3907bc4a1d80406d7a"
     },
     "ferramentas/agentes/isolamento.mjs": {
       "tipo": "arquivo",
@@ -3554,12 +3559,12 @@
     "package-lock.json": {
       "tipo": "arquivo",
       "bytes": 212239,
-      "sha256": "03c8ea40c83e9d84482869084543ec0b25a60517c0881d35e1402ff70323ab87"
+      "sha256": "42d423d290fe38c10aacbd63f0edd6315ab7d4b0334494192190fc9fa76dc917"
     },
     "package.json": {
       "tipo": "arquivo",
       "bytes": 2042,
-      "sha256": "18993e17a4b1f245d40b8a265e5503bf900afbd38f627a84fe96f51b8ba38ca7"
+      "sha256": "62b51f618fb2eea60ae78c0253a2af82b6360bc4230b0fb69b4fdbdcfd82b2b9"
     },
     "pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3/00_COMECE_AQUI.md": {
       "tipo": "arquivo",
@@ -4539,7 +4544,7 @@
     "src/gerado/manifesto-build.json": {
       "tipo": "arquivo",
       "bytes": 5766,
-      "sha256": "dba53b70facddc1bc842d0f084f1ad339dc877e4af09b5a215868927ea1124c1"
+      "sha256": "4179233eed0d6d671fafc0529d60c35a0aac3d22801f01990b24112d5cd58cbd"
     },
     "src/gerado/pacote.ts": {
       "tipo": "arquivo",

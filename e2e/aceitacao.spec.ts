@@ -3,18 +3,13 @@ import { resolve } from 'node:path';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
 
-// RF-06: as conferências factuais usam a redação canônica em PT-BR.
-// A escolha ocorre pela interface após cada abertura, que agora começa em EN.
-async function selecionarPortugues(page: Page): Promise<void> {
-  await page.locator('button[data-idioma="pt-BR"]').click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await page.getByRole('main').focus();
-}
+import { documentoRevisadoPt, selecionarPortugues } from './apoio/jornada';
 
-// Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
-// eslint-disable-next-line no-empty-pattern
+// Fixture compartilhada pelos projetos Chromium.
+// O runner fornece uma URL local exclusiva para cada execução.
 const test = base.extend({
-  baseURL: async ({}, use) => {
+  baseURL: async ({ browserName }, use) => {
+    if (browserName !== 'chromium') throw new Error('Navegador não previsto');
     const url = process.env.PACTUM_E2E_BASE_URL;
     if (!url || !/^http:\/\/127\.0\.0\.1:\d+$/.test(url)) {
       throw new Error('URL local do runner não fornecida');
@@ -501,11 +496,11 @@ function lerDocumentoCanonico(idDocumento: string): string {
 }
 
 function nomeBotaoAbrir(doc: EntradaManifesto): string {
-  return `Abrir ${doc.document_id} — ${doc.title}`;
+  return `Abrir ${doc.document_id} — ${documentoRevisadoPt(doc.document_id).titulo}`;
 }
 
 function tituloDialogoDocumento(doc: EntradaManifesto): string {
-  return `${doc.document_id} — ${doc.title}`;
+  return `${doc.document_id} — ${documentoRevisadoPt(doc.document_id).titulo}`;
 }
 
 function obterFalaEsperada(chave: string): string {
@@ -1246,12 +1241,12 @@ test('Aceitação 3 — regra especial usa 11–20 inclusive com fim exclusivo 2
   const visorD04 = await abrirVisorDoPasso(
     page,
     d04,
-    '11/11/2035 00:00 ate 21/11/2035 00:00, intervalo final exclusivo',
+    '11/11/2035 00:00 até 21/11/2035 00:00, com extremo final exclusivo',
     'Aceitação 3 (D04 em E00)',
   );
   const textoD04 = await lerTextoVisivelNormalizado(visorD04);
-  expect(textoD04).toContain('11/11/2035 00:00 ate 21/11/2035 00:00, intervalo final exclusivo');
-  expect(textoD04).toContain('Dias 11 a 20 inclusive');
+  expect(textoD04).toContain('11/11/2035 00:00 até 21/11/2035 00:00, com extremo final exclusivo');
+  expect(textoD04).toContain('Dias 11 a 20, inclusive');
   await fecharVisor(visorD04);
 
   // 2. Em E01 (por clique): blocos "Período normal" e "Janela de alerta" separados, sem bloco somado
@@ -1576,7 +1571,7 @@ test('Aceitação 6 — comunicação e plano sem multa, dano causal, suspensão
       const visorD08A = await abrirVisorDoPasso(
         page,
         d08a,
-        'Nenhuma multa, corte ou suspensao financeira e executada',
+        'Nenhuma multa, corte ou suspensão financeira é executada',
         'Aceitação 6 (D08A em E03)',
       );
       await fecharVisor(visorD08A);
@@ -1586,7 +1581,7 @@ test('Aceitação 6 — comunicação e plano sem multa, dano causal, suspensão
       const visorD10 = await abrirVisorDoPasso(
         page,
         d10,
-        'Nao decide dano, multa, licenca',
+        'Não decide dano, multa, licença',
         'Aceitação 6 (D10 em E06)',
       );
       await fecharVisor(visorD10);

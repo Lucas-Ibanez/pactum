@@ -5,13 +5,30 @@ coverage/
 test-results/
 playwright-report/
 .wrangler/
+.vercel/
 .env
 .env.*
 .dev.vars
 .dev.vars.*
 *.pem
 *.key
+*.pfx
+*.p12
+.claude/settings.local.json
+.codex/auth.json
+.codex/auth.*.json
+.codex/sessions/
+.codex/log/
+*.log
+*.tmp
+*.tsbuildinfo
+Thumbs.db
+.DS_Store
 orquestracao/execucoes/isolados/
+
+# Aliases regravados a cada comando; versionar as evidências por UUID.
+/orquestracao/execucoes/BOOT-*-ultimo.json
+/orquestracao/execucoes/BOOT-orcamento.json
 
 # Grafo do Graphify (GRAPHIFY-01), gerado localmente
 graphify-out/

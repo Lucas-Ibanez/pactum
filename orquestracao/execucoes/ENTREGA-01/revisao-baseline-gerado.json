@@ -1,0 +1,23 @@
+{
+  "origem": "setup",
+  "decisao": "ENTREGA-01",
+  "etapa": "manifesto-gerado-pelo-build",
+  "autorizacao": "Atualização pontual de segurança autorizada no pedido de 05/12/2026; compilador reproduziu somente versoesFerramentas.wrangler=4.171.0 no manifesto. Diff revisado, sem mudança dos dados.",
+  "antes": "63845c9d187ef946989f82d8f85f8d61a6f2b1ddc47087b9d206d62842576e1a",
+  "alteracoes": [
+    {
+      "path": "src/gerado/manifesto-build.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 5766,
+        "sha256": "dba53b70facddc1bc842d0f084f1ad339dc877e4af09b5a215868927ea1124c1"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5766,
+        "sha256": "4179233eed0d6d671fafc0529d60c35a0aac3d22801f01990b24112d5cd58cbd"
+      }
+    }
+  ],
+  "depois": "2abccf24611040848e6176de70cd4301439813d1d095630e6cda97672a32b428"
+}

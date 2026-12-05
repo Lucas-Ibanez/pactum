@@ -287,3 +287,8 @@
 {"origem":"setup","id":"BOOT-completo-c7888aa1-a1b8-4747-9cf0-6f7d5dc41cc8","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-rapido-91449eb4-46ab-4bb5-b556-73b5495ecce0","evento":"pipeline","modo":"rapido","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-completo-3c8cd4e3-3d16-4fd5-a81c-d3e766c48bf0","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-completo-5a3098b8-4d34-4ed3-9ead-619988840eb2","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-build-1bfac64c-4dad-4e09-b571-9a33e6da6c11","evento":"pipeline","modo":"build","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-build-ecaafc42-5bed-45af-b99f-aeed02083ae3","evento":"pipeline","modo":"build","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-completo-cc3e42a8-2c40-40d4-9ecb-b0101463039d","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-build-3f33d177-994e-4c44-ac52-6968392ca256","evento":"pipeline","modo":"build","codigo":0,"node":"26.13.1","produto":"nao_implementado"}

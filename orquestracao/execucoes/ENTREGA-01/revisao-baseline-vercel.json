@@ -1,0 +1,62 @@
+{
+  "origem": "setup",
+  "decisao": "ENTREGA-01",
+  "etapa": "vercel-sem-testes",
+  "autorizacao": "Lucas redirecionou explicitamente para Vercel, sem executar testes, encerrando runners. Documentação e ignore atualizados; diretórios restritos normalizados para tamanho zero entre NTFS/Linux sem leitura ou alteração de acesso.",
+  "antes": "788faa947deb4f2b68ff2b23733895307845167c31297ed82f531ee381e9e83a",
+  "alteracoes": [
+    {
+      "path": ".gitignore",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 540,
+        "sha256": "81f0f2ab296ece260c6937efe7e2806abc9a9a7d4e35bafb9273b18dc970b413"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 549,
+        "sha256": "e9b9047049b919ce6e7e3f0e32b7de2d11382201d6c2b8409b83cb55d936f0a4"
+      }
+    },
+    {
+      "path": "docs/entrega.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4467,
+        "sha256": "74730166549509b57b47bac5d97e408308cbb622d3ed675229ce2ee34e35a1ef"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4957,
+        "sha256": "be3b3abcb84f8659dfc8613a57e32745c8a4cec5ebb973f5bfcea12127a83765"
+      }
+    },
+    {
+      "path": "docs/operacao.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 5370,
+        "sha256": "38c71f7bc4d353dd21e2da4d762ed98a261faddb79b00aa794de7770aad53248"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 6552,
+        "sha256": "09cf77499b12a6bdaf75d30ad331ef20193e6747f7c9a4a6b731b4ff14532b4b"
+      }
+    },
+    {
+      "path": "ferramentas/agentes/integridade.mjs",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4352,
+        "sha256": "9f49ebb9e6eab8d6e6cd1bb0c4e57d31f128d0c625bb51cecea2d7bb1261e042"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4555,
+        "sha256": "c4b245d66ea23e39129b066962774f9f9e7518723f3f7e3907bc4a1d80406d7a"
+      }
+    }
+  ],
+  "depois": "654937be0c0a7162192269f27461a325dfec0143d8bcb9b97e8eeeafadfff80b"
+}

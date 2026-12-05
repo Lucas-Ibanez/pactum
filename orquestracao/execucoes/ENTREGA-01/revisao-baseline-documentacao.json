@@ -1,0 +1,36 @@
+{
+  "origem": "setup",
+  "decisao": "ENTREGA-01",
+  "etapa": "terminacoes-documentacao-operacional",
+  "autorizacao": "Normalização LF somente da documentação operacional reescrita nesta manutenção, preservando anexos originais. Pedido de organização do Lucas em 05/12/2026.",
+  "antes": "2abccf24611040848e6176de70cd4301439813d1d095630e6cda97672a32b428",
+  "alteracoes": [
+    {
+      "path": "docs/README.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2275,
+        "sha256": "c07b4205f483631cdfe2af0b30f28401bb44a0c246903141ed23b1cae33e7ffb"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2274,
+        "sha256": "0b6a39d3876f8ca5bed53ab103d58b1813295a729a9a85cc005121c68e8c2f59"
+      }
+    },
+    {
+      "path": "docs/operacao.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 5371,
+        "sha256": "b869e77376352a6581fdc4e35bf189519afb37bfc53cf211df1c374d50e4d605"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5370,
+        "sha256": "38c71f7bc4d353dd21e2da4d762ed98a261faddb79b00aa794de7770aad53248"
+      }
+    }
+  ],
+  "depois": "788faa947deb4f2b68ff2b23733895307845167c31297ed82f531ee381e9e83a"
+}

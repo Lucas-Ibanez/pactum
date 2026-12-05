@@ -6,7 +6,7 @@ export const aprovadas = {
   typescript:'7.0.2', vite:'8.4.0', '@vitejs/plugin-react':'6.3.0', react:'19.3.1', 'react-dom':'19.3.1',
   tailwindcss:'4.3.5', '@tailwindcss/vite':'4.3.5', '@base-ui/react':'1.9.0', shadcn:'4.23.1', zod:'4.6.7',
   'react-markdown':'10.1.0', 'remark-gfm':'4.0.1', 'lucide-react':'1.84.0', vitest:'5.1.2',
-  '@playwright/test':'1.65.1', '@axe-core/playwright':'4.14.1', oxlint:'1.95.0', wrangler:'4.169.1'
+  '@playwright/test':'1.65.1', '@axe-core/playwright':'4.14.1', oxlint:'1.95.0', wrangler:'4.171.0'
 };
 export const npmCli = path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
 export function executar(cmd, args, options = {}) {

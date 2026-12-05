@@ -1,0 +1,328 @@
+{
+  "tarefa": "ENTREGA-01",
+  "dataUTC": "2026-12-05T23:32:08.925Z",
+  "codigo": 0,
+  "arquivosTextoConferidos": 4957,
+  "blobsHistoricos": 2824,
+  "assinaturasReconheciveis": [],
+  "limites": "Não lê autenticação/ambiente/.npmrc. Assinaturas selecionadas não detectam todo segredo. Cabeçalhos locais não certificam produção.",
+  "linksLocais": 53,
+  "preservacao": [
+    {
+      "arquivo": "BOOT-build-ultimo.json",
+      "sha256": "6945c2378aaa4be5b1e42477182b7501129dc54d5135a2f5c3ac0176210020c3"
+    },
+    {
+      "arquivo": "BOOT-completo-ultimo.json",
+      "sha256": "e8a70b9313a9f620f7f8dd29678080989016ee1c5a5f3022f8621cb333108445"
+    },
+    {
+      "arquivo": "BOOT-rapido-ultimo.json",
+      "sha256": "25cbe1dbda22a0e046f284cef3d689bf98397b38632b469526a1b69ee6044b87"
+    },
+    {
+      "arquivo": "BOOT-setup-ultimo.json",
+      "sha256": "2c8cdaf2bb2a82ca711005acfed3dc40849977e64494e6e40abf2e50a6ca9f7f"
+    },
+    {
+      "arquivo": "BOOT-orcamento.json",
+      "sha256": "3bfb66f62c4cae97a0868945e7a29d874f2286f02bd7cfeb734a60f1d1209503"
+    }
+  ],
+  "promptSha256": "9305eec2e08f35d3e5ed209b48410f3a126b00e260c5c1e95bb737d2543fa374",
+  "npmAudit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 117,
+      "dev": 267,
+      "optional": 145,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 383
+    }
+  },
+  "arquivosDist": [
+    {
+      "caminho": ".vite/manifest.json",
+      "bytes": 10564,
+      "sha256": "51312bed5a091ec6930ca66009559bf557a8595e9380288ff53179bb4d77a4cf"
+    },
+    {
+      "caminho": "assets/analista_analisando_1024-D17dbQFV.webp",
+      "bytes": 58234,
+      "sha256": "19e28af7bc4308690de64f5af92570bebc566d6a654546b72db70591c39e225b"
+    },
+    {
+      "caminho": "assets/analista_analisando_512-ClB7P_3R.webp",
+      "bytes": 26280,
+      "sha256": "7e6ec38fc9968c5bdefc8d019d171c0512f3ad126ffe35e69757ec3b9c9a3b25"
+    },
+    {
+      "caminho": "assets/analista_apresentando_1024-GkpUhcHJ.webp",
+      "bytes": 67012,
+      "sha256": "253b30a7af4e45347439466c7b38fcdae7b95c4051c46a329274412d908611b5"
+    },
+    {
+      "caminho": "assets/analista_apresentando_512-DBHau0l0.webp",
+      "bytes": 29672,
+      "sha256": "add6afabfa2692de7b5e7802fff69e94ec6c5ff005f80370143518ad8a8455ea"
+    },
+    {
+      "caminho": "assets/analista_atencao_1024-CpVShfbO.webp",
+      "bytes": 66762,
+      "sha256": "00353c2045170959a4f46be75f9e4205a2aa77f8de2fc690aa58d2a9f2e3b1bc"
+    },
+    {
+      "caminho": "assets/analista_atencao_512-FqhpCFns.webp",
+      "bytes": 29524,
+      "sha256": "be8f9e3d5a38f7d616a95622d79f1fc0c0e89401cc28fe56b2e1f0f6f7e0da05"
+    },
+    {
+      "caminho": "assets/analista_avatar_1024-C560kvqC.webp",
+      "bytes": 50732,
+      "sha256": "1c928cb367cbd71a0c56a1728e2736538732d1177f8dcb6b80e1e6ecbaff9222"
+    },
+    {
+      "caminho": "assets/analista_avatar_512-B_Qewi7K.webp",
+      "bytes": 23358,
+      "sha256": "9aac51c7af561a9b3be05d2c5638aa4e6908a524224f80b56974a150ef1047bc"
+    },
+    {
+      "caminho": "assets/analista_boas_vindas_1024-C-zK6pNq.webp",
+      "bytes": 67744,
+      "sha256": "652df3b0aed0218535c6837686483bcd87da9429cf9d606ea4861076859ea979"
+    },
+    {
+      "caminho": "assets/analista_boas_vindas_512-BmIbvdOt.webp",
+      "bytes": 30348,
+      "sha256": "d992b33f034ebeaac8a9dd9310ec4c61434a8c376775f3cf440e7c71953e159e"
+    },
+    {
+      "caminho": "assets/analista_confirmacao_1024-0R6qBq67.webp",
+      "bytes": 66444,
+      "sha256": "36c23165e4473c1ac8896864c7b5b79e5598d5e8e9d53ca0727b27f1e9f928a2"
+    },
+    {
+      "caminho": "assets/analista_confirmacao_512-DvYrLc-V.webp",
+      "bytes": 29402,
+      "sha256": "13d2d2349754b35214197c76698872166c1e39aaf4a9d2b8d123b594ee69fe78"
+    },
+    {
+      "caminho": "assets/analista_pensativa_1024-2JStPgHT.webp",
+      "bytes": 59672,
+      "sha256": "3481417ab64e915335d5ad1ce017f5da9edf13c5179579ae0a8a508b6651639e"
+    },
+    {
+      "caminho": "assets/analista_pensativa_512-B2viUdYe.webp",
+      "bytes": 26872,
+      "sha256": "611affe24781ba8eeb47a1d759357ffa555a5b2a856e61098f936a2f59ff21e4"
+    },
+    {
+      "caminho": "assets/analista_sem_dados_1024-Csi04d31.webp",
+      "bytes": 70012,
+      "sha256": "7152ce6e308119c7090ec56264b50797d1cb05ac21d9c47d7d8396e27fe7885f"
+    },
+    {
+      "caminho": "assets/analista_sem_dados_512-sTH_vIf0.webp",
+      "bytes": 31588,
+      "sha256": "21ff43b0bcfeafdc7a79bb35562b82002e0c5f405aad7e3d2dbc04a8466d629a"
+    },
+    {
+      "caminho": "assets/D01-Dqo0dcAr.js",
+      "bytes": 6011,
+      "sha256": "97811d5c07a5dae9c2e2fd5576ae433c492ac4a0223f59b2e03e1a275c2a5c98"
+    },
+    {
+      "caminho": "assets/D02-CWJ8APT-.js",
+      "bytes": 2998,
+      "sha256": "32454c45f7f1b3c93e77f69d36ab3f85f69bfe9583ae38c84b0435055a6d4d14"
+    },
+    {
+      "caminho": "assets/D03-FdjpLRaL.js",
+      "bytes": 3819,
+      "sha256": "be16138a3b6b138f274e0b176ee26923aad15ce22799ae095fb316843b2b9a31"
+    },
+    {
+      "caminho": "assets/D04-CYmK3vEh.js",
+      "bytes": 2182,
+      "sha256": "ed4a72f9a0620ee0ed2f3a54936b52cac47d1ea163fee88c1798141abbc6a411"
+    },
+    {
+      "caminho": "assets/D05-asROUVPD.js",
+      "bytes": 2192,
+      "sha256": "bf972ee0fb81df832629fde32519fa8ad7909633016ac1e613535cf444c95d02"
+    },
+    {
+      "caminho": "assets/D06-WO6bCqAO.js",
+      "bytes": 2230,
+      "sha256": "5632e4cddb42ae2c1b95500d2c3092d63e8738cb2ff5e7be47e9b2b695aa9edb"
+    },
+    {
+      "caminho": "assets/D07-Bk59NPtR.js",
+      "bytes": 2368,
+      "sha256": "897cb85e9cd167e437d9381e33007562cbfbe01c546144c843392e67556c309b"
+    },
+    {
+      "caminho": "assets/D08A-Bukfe4-N.js",
+      "bytes": 2259,
+      "sha256": "d63c82252873b8564ffe6c772c47cd6d3c4d1e87b531008394190306a8d0d7f3"
+    },
+    {
+      "caminho": "assets/D08F-CxMBvRJa.js",
+      "bytes": 2400,
+      "sha256": "dc3e4b01a13dabb046640fa65b03ab6803e992b9833fb2e179482d6dfe68ab35"
+    },
+    {
+      "caminho": "assets/D09-CLIQJS1W.js",
+      "bytes": 2027,
+      "sha256": "eeffec4a7264d62a8c247d2b1f9ac6347ce131ca1cc3fa5f38cb6b801f36c9d2"
+    },
+    {
+      "caminho": "assets/D10-BLsMGHwK.js",
+      "bytes": 2298,
+      "sha256": "e6ecb723ada6a45e02ec3c4a4f7a05dd105176b8c42f770c480720c0878e5f85"
+    },
+    {
+      "caminho": "assets/D11-DNy9DVby.js",
+      "bytes": 2404,
+      "sha256": "a5a91c0c572190c8d63619dba4dc46a4fa86f6deeba90d82adff89222afbbac5"
+    },
+    {
+      "caminho": "assets/D12-DcJyY-jy.js",
+      "bytes": 2188,
+      "sha256": "1c8a3ea4a429c0479fc155a88f06cd1d5cb82efa6cd2e54585eceb5dc7e084e0"
+    },
+    {
+      "caminho": "assets/D13-DyOYRoF2.js",
+      "bytes": 2147,
+      "sha256": "8d209fa94417e34565c71741ccf5ae17c0a8c43e940149f33c4c1078de9e1735"
+    },
+    {
+      "caminho": "assets/D14-f3UHuk0_.js",
+      "bytes": 2557,
+      "sha256": "e6a03d4fcbc3ceb80214c996ab0ac3900303e53cda050cee1e0424f14f3a3cb2"
+    },
+    {
+      "caminho": "assets/D15-BfHtG-2G.js",
+      "bytes": 2216,
+      "sha256": "66e5bf0a0183eaf0e8ea3abe8d701202f39cfc368fd24b23455fb36db87d61c1"
+    },
+    {
+      "caminho": "assets/D16-CYpxloBd.js",
+      "bytes": 2810,
+      "sha256": "b5408a44483f35ba020c31a4c26b15c6301cb6cccce96a881e8afa9d85d1bf69"
+    },
+    {
+      "caminho": "assets/D17-CtbM9cxe.js",
+      "bytes": 2431,
+      "sha256": "3cd4594eb85cca602b9075dfa261910a3f9148bb9f3a35b47ae9d8a7a13198af"
+    },
+    {
+      "caminho": "assets/D18-Db6FyCa6.js",
+      "bytes": 3422,
+      "sha256": "38704a820579a815e7cb0753fbf1bbd92d32c6e89b47969b1051817969b40ecf"
+    },
+    {
+      "caminho": "assets/D19-DfM7Rjd2.js",
+      "bytes": 2411,
+      "sha256": "7685fdbfaaccddfdc78ce7d8000a76e084b934ce040f2bd58b47d902da9d2287"
+    },
+    {
+      "caminho": "assets/D20-hfBk9I2Q.js",
+      "bytes": 2507,
+      "sha256": "4d9b9167c8f3e23ab8ad10a525457b12d113a885f0488164dede69e8eabf7678"
+    },
+    {
+      "caminho": "assets/D21-BVQRtwZP.js",
+      "bytes": 3091,
+      "sha256": "11033956c1b5a9d649a718a327d1f4dba6cb8d25fbe22aa4814819d01f53ba88"
+    },
+    {
+      "caminho": "assets/D22-DOWHqJrE.js",
+      "bytes": 2488,
+      "sha256": "0650108c0808fd42c879e8256f374759444c27fe14f69d738782079e20d90a96"
+    },
+    {
+      "caminho": "assets/DocumentoAbertura-C7jihiQF.js",
+      "bytes": 917,
+      "sha256": "e71af66803ab7ee2e4560f03473d54834b6c15c05c12908b5f7318da65cc63ed"
+    },
+    {
+      "caminho": "assets/DocumentoMarkdown-DqKMssLT.js",
+      "bytes": 165096,
+      "sha256": "c8d129d36af9d3e541b240f1cb3016e6a6e5f42393f71c3f193dc526cf6d789f"
+    },
+    {
+      "caminho": "assets/index-C7guV0VK.js",
+      "bytes": 488665,
+      "sha256": "8a4072cb3acf95495c30d55520edc17ecc90ac89752ed9f125ef8524f945e5d2"
+    },
+    {
+      "caminho": "assets/index-CyRISbp8.css",
+      "bytes": 105254,
+      "sha256": "75066020c76ddc4398f3dea4ced4777064da53bb31b9d81b0661f99499f4747a"
+    },
+    {
+      "caminho": "assets/pactum-horizontal-color-BMuxccEn.svg",
+      "bytes": 7461,
+      "sha256": "90a5c0d3b95a623d497c22e9577aa912956abe72ec8ddc9d953a2e1fb527d793"
+    },
+    {
+      "caminho": "assets/pactum-horizontal-reverse-E8Wz5EiD.svg",
+      "bytes": 7461,
+      "sha256": "7067ae5ac087c101d1226b3a93d455034edc60b55b5c44314ca55d082d5069de"
+    },
+    {
+      "caminho": "assets/pactum-symbol-color-XwkQ7Uya.svg",
+      "bytes": 4354,
+      "sha256": "1a8165b80ef82b95df20db39286e3cc874508e4f76ab7e5d28e90f2107f20204"
+    },
+    {
+      "caminho": "branding/assets/fonts/fonts.css",
+      "bytes": 440,
+      "sha256": "367efabaa99c8e2ec121b207181c3a17c235c751cea9f6f297d9244d00ffc200"
+    },
+    {
+      "caminho": "branding/assets/fonts/IBMPlexMono-Regular.woff2",
+      "bytes": 39144,
+      "sha256": "65268859570fa028811d4450aa38116074767b31b5dcd8fdf8fa403c9c8530a4"
+    },
+    {
+      "caminho": "branding/assets/fonts/IBMPlexSans-Variable.woff2",
+      "bytes": 230208,
+      "sha256": "d1f20faa21b96ea65ca9555100587bbeb534ed55e96ccb684d92550610038e59"
+    },
+    {
+      "caminho": "branding/assets/fonts/OFL-Mono.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "caminho": "branding/assets/fonts/OFL-Sans.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "caminho": "branding/assets/logos/svg/pactum-horizontal-reverse.svg",
+      "bytes": 7461,
+      "sha256": "7067ae5ac087c101d1226b3a93d455034edc60b55b5c44314ca55d082d5069de"
+    },
+    {
+      "caminho": "index.html",
+      "bytes": 585,
+      "sha256": "0e14a0f05372770649c48ccce1e17483cf1a9d21086f331bd691a28f923f4bce"
+    },
+    {
+      "caminho": "_headers",
+      "bytes": 409,
+      "sha256": "8e423e6a428c436bc17e57442321d9ef8db81875d473e0d11aff32d99a7f23d6"
+    }
+  ]
+}

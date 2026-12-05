@@ -1,0 +1,80 @@
+{
+  "id": "BOOT-build-3f33d177-994e-4c44-ac52-6968392ca256",
+  "origem": "setup",
+  "modo": "build",
+  "codigo": 0,
+  "node": "26.13.1",
+  "npm": "11.19.0",
+  "runtimeAprovado": true,
+  "commit": "fc7ca3de6a4fc73f9d3a9b5277f09a16064d8897",
+  "duracaoMs": 7385,
+  "passos": [
+    {
+      "passo": "integridade",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "{\n  \"schema\": 1,\n  \"fontes\": {\n    \"mvp\": {\n      \"raiz\": \"pacto_mvp_pacote-completo_v3/pacto_mvp_completo_v3\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"3690d2633311b95310f7e06c8b428fb9d935298e2d52647c8cc6c192b721837a\",\n      \"versao\": \"3.0\",\n      \"arquivos\": 68,\n      \"entradas\": 67,\n      \"manifesto\": \"04_conferencia_e_rastreabilidade/manifesto_sha256.json\",\n      \"sha256\": \"dd203959a0f0fc2a9ea52244b4e10ecc2edc7226515997e9fbb468c7185ed957\",\n      \"extras\": []\n    },\n    \"branding\": {\n      \"raiz\": \"pactum_branding-design_kit_v1.1/pactum-branding-design-v1.1\",\n      \"duplicatas\": [],\n      \"hashArvore\": \"456e44b23648ca85bd8647011075b06cbd2a8faab772fcd89752dedc6f0e91c6\",\n      \"versao\": \"1.1.0\",\n      \"arquivos\": 93,\n      \"entradas\": 92,\n      \"manifesto\": \"MANIFEST.json\",\n      \"sha256\": \"a7e90cd93bd9205d0267afc7eb3df7ca1b2bcc943919b83d49ba691eba5afa9a\",\n      \"extras\": []\n    }\n  },\n  \"versoes\": {\n    \"pacote\": \"3.0\",\n    \"cenario\": \"2.0\",\n    \"roteiro\": \"2.1\",\n    \"branding\": \"1.1.0\"\n  },\n  \"anexos\": [\n    {\n      \"id\": \"arquitetura-agentica-v3\",\n      \"destino\": \"docs/arquitetura-agentica-v3.md\",\n      \"sha256\": \"ff9dee0ba6836dab5d0758b65dd9ac58bc61e5080b114a692444ef2c3ae266c5\"\n    },\n    {\n      \"id\": \"stack-v2\",\n      \"destino\": \"docs/stack-v2.md\",\n      \"sha256\": \"a185e67895bb808c99c4e535d965b03dd2425d0a1999a86f32e0691ddcdca155\"\n    },\n    {\n      \"id\": \"guia-pacote-mvp-v3\",\n      \"destino\": \"docs/guias/guia-pacote-mvp-v3.md\",\n      \"sha256\": \"9cc9fd4c5703a112fc159d62a8bed0717514d443fbc51e13dfe8dd5b72a354a5\"\n    },\n    {\n      \"id\": \"guia-branding-v1.1\",\n      \"destino\": \"docs/guias/guia-branding-v1.1.md\",\n      \"sha256\": \"1d594c461fce3f94212fe1b7cd02f8b3c37421526205cc4e5b737328f38d1e53\"\n    }\n  ]\n}\n\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1411
+    },
+    {
+      "passo": "tokens",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 868
+    },
+    {
+      "passo": "dados",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Pacote HZ-2031-01 validado: 16 eventos, 16 referências de estado, 23 documentos; hash 7dd2cc84f2c192c57211e4340f9735308b27a2ce0609a8b5d0c44751405660c1\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 881
+    },
+    {
+      "passo": "vite",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "vite v8.4.0 building client environment for production...\ntransforming...\n✓ 2717 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                         0.58 kB │ gzip:   0.37 kB\ndist/assets/pactum-symbol-color-XwkQ7Uya.svg            4.35 kB │ gzip:   2.10 kB\ndist/assets/pactum-horizontal-color-BMuxccEn.svg        7.46 kB │ gzip:   3.49 kB\ndist/assets/pactum-horizontal-reverse-E8Wz5EiD.svg      7.46 kB │ gzip:   3.49 kB\ndist/.vite/manifest.json                               10.56 kB │ gzip:   1.40 kB\ndist/assets/analista_avatar_512-B_Qewi7K.webp          23.35 kB\ndist/assets/analista_analisando_512-ClB7P_3R.webp      26.28 kB\ndist/assets/analista_pensativa_512-B2viUdYe.webp       26.87 kB\ndist/assets/analista_confirmacao_512-DvYrLc-V.webp     29.40 kB\ndist/assets/analista_atencao_512-FqhpCFns.webp         29.52 kB\ndist/assets/analista_apresentando_512-DBHau0l0.webp    29.67 kB\ndist/assets/analista_boas_vindas_512-BmIbvdOt.webp     30.34 kB\ndist/assets/analista_sem_dados_512-sTH_vIf0.webp       31.58 kB\ndist/assets/analista_avatar_1024-C560kvqC.webp         50.73 kB\ndist/assets/analista_analisando_1024-D17dbQFV.webp     58.23 kB\ndist/assets/analista_pensativa_1024-2JStPgHT.webp      59.67 kB\ndist/assets/analista_confirmacao_1024-0R6qBq67.webp    66.44 kB\ndist/assets/analista_atencao_1024-CpVShfbO.webp        66.76 kB\ndist/assets/analista_apresentando_1024-GkpUhcHJ.webp   67.01 kB\ndist/assets/analista_boas_vindas_1024-C-zK6pNq.webp    67.74 kB\ndist/assets/analista_sem_dados_1024-Csi04d31.webp      70.01 kB\ndist/assets/index-CyRISbp8.css                        105.25 kB │ gzip:  17.49 kB\ndist/assets/DocumentoAbertura-C7jihiQF.js               0.91 kB │ gzip:   0.55 kB\ndist/assets/D09-CLIQJS1W.js                             2.02 kB │ gzip:   0.99 kB\ndist/assets/D13-DyOYRoF2.js                             2.14 kB │ gzip:   1.04 kB\ndist/assets/D04-CYmK3vEh.js                             2.18 kB │ gzip:   1.03 kB\ndist/assets/D12-DcJyY-jy.js                             2.18 kB │ gzip:   1.04 kB\ndist/assets/D05-asROUVPD.js                             2.19 kB │ gzip:   1.05 kB\ndist/assets/D15-BfHtG-2G.js                             2.21 kB │ gzip:   1.02 kB\ndist/assets/D06-WO6bCqAO.js                             2.23 kB │ gzip:   1.02 kB\ndist/assets/D08A-Bukfe4-N.js                            2.25 kB │ gzip:   1.11 kB\ndist/assets/D10-BLsMGHwK.js                             2.29 kB │ gzip:   1.12 kB\ndist/assets/D07-Bk59NPtR.js                             2.36 kB │ gzip:   1.13 kB\ndist/assets/D08F-CxMBvRJa.js                            2.40 kB │ gzip:   1.14 kB\ndist/assets/D11-DNy9DVby.js                             2.40 kB │ gzip:   1.15 kB\ndist/assets/D19-DfM7Rjd2.js                             2.41 kB │ gzip:   1.20 kB\ndist/assets/D17-CtbM9cxe.js                             2.43 kB │ gzip:   1.18 kB\ndist/assets/D22-DOWHqJrE.js                             2.48 kB │ gzip:   1.15 kB\ndist/assets/D20-hfBk9I2Q.js                             2.50 kB │ gzip:   1.17 kB\ndist/assets/D14-f3UHuk0_.js                             2.55 kB │ gzip:   1.19 kB\ndist/assets/D16-CYpxloBd.js                             2.81 kB │ gzip:   1.28 kB\ndist/assets/D02-CWJ8APT-.js                             2.99 kB │ gzip:   1.38 kB\ndist/assets/D21-BVQRtwZP.js                             3.09 kB │ gzip:   1.40 kB\ndist/assets/D18-Db6FyCa6.js                             3.42 kB │ gzip:   1.58 kB\ndist/assets/D03-FdjpLRaL.js                             3.81 kB │ gzip:   1.82 kB\ndist/assets/D01-Dqo0dcAr.js                             6.01 kB │ gzip:   2.73 kB\ndist/assets/DocumentoMarkdown-DqKMssLT.js             165.09 kB │ gzip:  49.54 kB\ndist/assets/index-C7guV0VK.js                         488.66 kB │ gzip: 152.27 kB\n\n✓ built in 1.02s\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1786
+    },
+    {
+      "passo": "orcamento",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "JS inicial: 150617 bytes gzip\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 499
+    },
+    {
+      "passo": "marca",
+      "codigo": 0,
+      "sinal": null,
+      "stdout": "Tokens, ponte Tailwind e seis assets públicos conferidos.\n",
+      "stderr": "",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 956
+    }
+  ],
+  "produto": "nao_implementado"
+}

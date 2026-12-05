@@ -13,7 +13,9 @@ export function capturar(base){
       if(ignorar.has(e.name)||rel==='orquestracao/log.jsonl'||rel.startsWith('orquestracao/execucoes/')||rel==='orquestracao/baseline-protecao.json')continue;
       const p=path.join(dir,e.name);
       if(e.isSymbolicLink()){arquivos[rel]={tipo:'symlink',alvo:fs.readlinkSync(p)};continue;}
-      if(segredo(rel)){arquivos[rel]={tipo:'restrito',bytes:fs.lstatSync(p).size};continue;}
+      // Tamanho de diretório varia entre NTFS/Linux; não é conteúdo nem evidência.
+      // Preserva a restrição sem abrir ou percorrer diretórios de autenticação.
+      if(segredo(rel)){const s=fs.lstatSync(p);arquivos[rel]={tipo:'restrito',bytes:s.isDirectory()?0:s.size};continue;}
       if(e.isDirectory())visitar(p,rel+'/');
       else {
         const s=fs.lstatSync(p);

@@ -4,18 +4,13 @@ import { test as base, expect, type Locator, type Page, type Route } from '@play
 import AxeBuilder from '@axe-core/playwright';
 
 
-// RF-06: as conferências factuais usam a redação canônica em PT-BR.
-// A escolha ocorre pela interface após cada abertura, que agora começa em EN.
-async function selecionarPortugues(page: Page): Promise<void> {
-  await page.locator('button[data-idioma="pt-BR"]').click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await page.getByRole('main').focus();
-}
+import { documentoRevisadoPt, metadadosRevisadosPt, selecionarPortugues } from './apoio/jornada';
 
-// Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
-// eslint-disable-next-line no-empty-pattern
+// Fixture compartilhada pelos projetos Chromium.
+// O runner fornece uma URL local exclusiva para cada execução.
 const test = base.extend({
-  baseURL: async ({}, use) => {
+  baseURL: async ({ browserName }, use) => {
+    if (browserName !== 'chromium') throw new Error('Navegador não previsto');
     const url = process.env.PACTUM_E2E_BASE_URL;
     if (!url || !/^http:\/\/127\.0\.0\.1:\d+$/.test(url)) {
       throw new Error('URL local do runner não fornecida');
@@ -97,7 +92,7 @@ const VERSAO_CENARIO = '2.0';
 
 const manifesto: readonly EntradaManifesto[] = JSON.parse(
   readFileSync(resolve('dados/canonico/documentos_manifesto.json'), 'utf8'),
-) as EntradaManifesto[];
+).map(metadadosRevisadosPt) as EntradaManifesto[];
 
 const eventosCanonicos: readonly EventoCanonico[] = JSON.parse(
   readFileSync(resolve('dados/canonico/eventos.json'), 'utf8'),
@@ -164,23 +159,6 @@ const ETAPAS: readonly DefinicaoEtapa[] = [
   },
 ];
 
-// Correspondência estrita para o valor de "Emissor" no cabeçalho do visor:
-// aceita o código `issuer` exato do manifesto ou o nome completo/canônico do mesmo ator,
-// sem permitir que um ator case com o nome de outro (ex.: municipality vs supplier).
-const PADRAO_VALOR_EMISSOR: Readonly<Record<string, RegExp>> = {
-  owner: /^(?:owner|campus horizonte llc|propriet[aá]rio(?:\s*\(campus horizonte llc\))?)$/i,
-  municipality:
-    /^(?:municipality|munic[ií]pio(?:\s+fict[ií]cio)?\s+de\s+vale\s+horizonte|fiscal(?:\s+municipal)?(?:\s*\(munic[ií]pio(?:\s+fict[ií]cio)?\s+de\s+vale\s+horizonte\))?)$/i,
-  expert:
-    /^(?:expert|n[uú]cleo\s+verifica\s+[aá]gua|especialista(?:\s+(?:externo|t[eé]cnico))?(?:\s*\(n[uú]cleo\s+verifica\s+[aá]gua\))?)$/i,
-  supplier:
-    /^(?:supplier|savh|servi[cç]o\s+de\s+abastecimento\s+de\s+vale\s+horizonte(?:\s*\(savh\))?|prestadora(?:\s*\(savh\))?)$/i,
-  bank: /^(?:bank|banco\s+demonstrativo\s+do\s+vale|banco)$/i,
-  pacto: /^(?:pacto|pactum)$/i,
-  foundation: /^(?:foundation|funda[cç][aã]o\s+horizonte\s+comunit[aá]rio|funda[cç][aã]o)$/i,
-  operator:
-    /^(?:operator|horizonte\s+opera[cç][oõ]es\s+llc|operador(?:\s*\(horizonte\s+opera[cç][oõ]es\s+llc\))?)$/i,
-};
 
 const formatadorInstanteNy = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'America/New_York',
@@ -257,9 +235,10 @@ function tituloDialogoDocumento(doc: EntradaManifesto): string {
   return `${doc.document_id} — ${doc.title}`;
 }
 
-function extrairTrechosCanonicos(doc: EntradaManifesto): TrechosDocumento {
-  const caminhoArquivo = resolve('dados/canonico', doc.path);
-  const bruto = readFileSync(caminhoArquivo, 'utf8');
+function extrairTrechosEdicaoPt(doc: EntradaManifesto): TrechosDocumento {
+  // A revisão editorial RF-07 preserva os fatos, mas corrige a redação dos MD.
+  // IDs, disponibilidade e hashes continuam vindo do manifesto canônico acima.
+  const bruto = documentoRevisadoPt(doc.document_id).conteudo;
   const linhas = bruto.replace(/\r\n/g, '\n').split('\n');
 
   const indiceBaseMonetaria = linhas.findIndex((linha) => linha.includes('Base monetária:'));
@@ -282,7 +261,7 @@ function extrairTrechosCanonicos(doc: EntradaManifesto): TrechosDocumento {
   const primeiroParagrafo = linhasAposCabecalho[0];
   const ultimaLinha = linhasAposCabecalho[linhasAposCabecalho.length - 1];
   if (!primeiroParagrafo || !ultimaLinha) {
-    throw new Error(`Não foi possível extrair corpo canônico de ${doc.document_id} (${doc.path})`);
+    throw new Error(`Não foi possível extrair corpo da edição PT de ${doc.document_id} (${doc.path})`);
   }
 
   return {
@@ -293,13 +272,13 @@ function extrairTrechosCanonicos(doc: EntradaManifesto): TrechosDocumento {
 }
 
 const trechosPorId: ReadonlyMap<string, TrechosDocumento> = new Map(
-  manifesto.map((entrada) => [entrada.document_id, extrairTrechosCanonicos(entrada)]),
+  manifesto.map((entrada) => [entrada.document_id, extrairTrechosEdicaoPt(entrada)]),
 );
 
 function obterTrechos(idDocumento: string): TrechosDocumento {
   const encontrado = trechosPorId.get(idDocumento);
   if (!encontrado) {
-    throw new Error(`Trechos canônicos ausentes para ${idDocumento}`);
+    throw new Error(`Trechos da edição PT ausentes para ${idDocumento}`);
   }
   return encontrado;
 }
@@ -946,11 +925,6 @@ async function coletarSuperficiesDeTexto(page: Page): Promise<{
 }
 
 function conferirCabecalhoEmissor(textoDialogo: string, doc: EntradaManifesto, contexto: string): void {
-  const padraoEsperado = PADRAO_VALOR_EMISSOR[doc.issuer];
-  if (!padraoEsperado) {
-    throw new Error(`Emissor não mapeado no teste: ${doc.issuer} (${doc.document_id})`);
-  }
-
   const padraoCaptura = new RegExp(
     `Emissor:?\\s+(?!fict[ií]cio)(.+?)(?=\\s+Dispon[ií]vel desde\\b|\\s+Vers[aã]o do cen[aá]rio\\b|\\s+${escaparRegex(SELO_DOCUMENTO_SINTETICO)}\\b|\\s+${escaparRegex(ROTULO_FECHAR_DOCUMENTO)}\\b|\\s+CEN[ÁA]RIO SINT[ÉE]TICO\\b|\\s+${escaparRegex(doc.document_id)}\\s+—|$)`,
     'i',
@@ -965,7 +939,7 @@ function conferirCabecalhoEmissor(textoDialogo: string, doc: EntradaManifesto, c
   expect(
     valorEmissor,
     `${contexto}: valor de Emissor ("${valorEmissor}") deve corresponder a "${doc.issuer}" (${doc.document_id})`,
-  ).toMatch(padraoEsperado);
+  ).toBe(doc.issuer);
 }
 
 async function conferirListaEvidenciasPasso(
@@ -1047,7 +1021,7 @@ async function abrirVisorLeve(
 
   await expect
     .poll(async () => lerTextoVisivelNormalizado(dialogo), {
-      message: `${contexto}: corpo de ${doc.document_id} deve carregar o primeiro parágrafo canônico`,
+      message: `${contexto}: corpo de ${doc.document_id} deve carregar o primeiro parágrafo da edição PT`,
     })
     .toContain(obterTrechos(doc.document_id).primeiroParagrafo);
 
@@ -1085,7 +1059,7 @@ async function abrirEConferirVisorDocumento(
   // Aguarda carregamento sob demanda do módulo do documento
   await expect
     .poll(async () => lerTextoVisivelNormalizado(dialogo), {
-      message: `${contexto}: corpo de ${doc.document_id} deve carregar o primeiro parágrafo canônico`,
+      message: `${contexto}: corpo de ${doc.document_id} deve carregar o primeiro parágrafo da edição PT`,
     })
     .toContain(trechos.primeiroParagrafo);
 
@@ -1122,13 +1096,13 @@ async function abrirEConferirVisorDocumento(
 
   expect(
     textoDialogo,
-    `${contexto}: corpo deve conter a última linha do .md canônico de ${doc.document_id}`,
+    `${contexto}: corpo deve conter a última linha da edição PT de ${doc.document_id}`,
   ).toContain(trechos.ultimaLinha);
 
   for (const linhaCorpo of trechos.linhasCorpo) {
     expect(
       textoDialogo,
-      `${contexto}: corpo de ${doc.document_id} deve preservar integralmente a linha canônica`,
+      `${contexto}: corpo de ${doc.document_id} deve preservar integralmente a linha da edição PT`,
     ).toContain(linhaCorpo);
   }
 
@@ -1227,7 +1201,7 @@ function conferirNenhumDocumentoIndisponivelNaRede(
   }
 }
 
-test('lista Evidências deste passo (ausente nas etapas 1 e 8; ordem canônica de E00 a E14; só D18 na etapa 7) e abertura de todos os 23 documentos com cabeçalho completo e texto integral do .md canônico, incluindo D07 com SIM-UM01-20351115 (API-EVIDENCIAS §Evidências do passo, §Visor, §Vazamento e integridade, §Complemento etapa A conta; API-JORNADA §Etapas, v2.3; API-ECONOMIA Parte B; roteiro §4.2; stack §8.5)', async ({
+test('lista Evidências deste passo (ausente nas etapas 1 e 8; ordem canônica de E00 a E14; só D18 na etapa 7) e abertura de todos os 23 documentos com cabeçalho completo e texto integral da edição PT aprovada, incluindo D07 com SIM-UM01-20351115 (API-EVIDENCIAS §Evidências do passo, §Visor, §Vazamento e integridade, §Complemento etapa A conta; API-JORNADA §Etapas, v2.3; API-ECONOMIA Parte B; roteiro §4.2; stack §8.5)', async ({
   page,
 }) => {
   expect(TOTAL_EVENTOS).toBe(16);
@@ -1590,7 +1564,7 @@ test('estados do visor em E01 / D07: role="status" durante carregamento lento e 
 
     await expect
       .poll(async () => lerTextoVisivelNormalizado(dialogoCarregando), {
-        message: 'após liberar a rede, o corpo canônico de D07 deve ser exibido',
+        message: 'após liberar a rede, o corpo da edição PT de D07 deve ser exibido',
       })
       .toContain(trechosD07.primeiroParagrafo);
     await expect(statusCarregando).toHaveCount(0);

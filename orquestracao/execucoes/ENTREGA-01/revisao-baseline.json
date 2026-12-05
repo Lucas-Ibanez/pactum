@@ -1,0 +1,84 @@
+{
+  "origem": "setup",
+  "decisao": "ENTREGA-01",
+  "etapa": "manutencao-autorizada",
+  "autorizacao": "Lucas, pedido de 05/12/2026 nesta sessão Codex: limpar/organizar, conferir segurança e preparar deploy; commits autorizados. Não autoriza publicação.",
+  "antes": "68df3b4b1804b31999da66ed045bd871fb7ecd33c6515471d796a01219e590e9",
+  "alteracoes": [
+    {
+      "path": ".gitignore",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 229,
+        "sha256": "c0b28b1b83d68f393a225e8e7a4dcd962a0bb7eea966be1676d292ee55c306e4"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 540,
+        "sha256": "81f0f2ab296ece260c6937efe7e2806abc9a9a7d4e35bafb9273b18dc970b413"
+      }
+    },
+    {
+      "path": "docs/README.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 1773,
+        "sha256": "8537e52ac175ba371679318ea4e4def45807b9ab9c45a3848110084295c994bc"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2275,
+        "sha256": "c07b4205f483631cdfe2af0b30f28401bb44a0c246903141ed23b1cae33e7ffb"
+      }
+    },
+    {
+      "path": "docs/entrega.md",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4467,
+        "sha256": "74730166549509b57b47bac5d97e408308cbb622d3ed675229ce2ee34e35a1ef"
+      }
+    },
+    {
+      "path": "docs/operacao.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 6743,
+        "sha256": "3668bd9a3dfaf4204717cadd581041433c4ab5bb9090cdcb2fbd44164bd5219b"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5371,
+        "sha256": "b869e77376352a6581fdc4e35bf189519afb37bfc53cf211df1c374d50e4d605"
+      }
+    },
+    {
+      "path": "package-lock.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 212239,
+        "sha256": "03c8ea40c83e9d84482869084543ec0b25a60517c0881d35e1402ff70323ab87"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 212239,
+        "sha256": "42d423d290fe38c10aacbd63f0edd6315ab7d4b0334494192190fc9fa76dc917"
+      }
+    },
+    {
+      "path": "package.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 2042,
+        "sha256": "18993e17a4b1f245d40b8a265e5503bf900afbd38f627a84fe96f51b8ba38ca7"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 2042,
+        "sha256": "62b51f618fb2eea60ae78c0253a2af82b6360bc4230b0fb69b4fdbdcfd82b2b9"
+      }
+    }
+  ],
+  "depois": "63845c9d187ef946989f82d8f85f8d61a6f2b1ddc47087b9d206d62842576e1a"
+}

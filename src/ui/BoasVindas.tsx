@@ -13,10 +13,14 @@ export default function BoasVindas({ aberto, onComecar }: {
   const { textos } = useIdioma();
   const t = textos.boasVindas;
   const retrato = obterRetratoAnalista('inicio');
-  return <Dialog.Root open={aberto} onOpenChange={() => {}}>
+  return <Dialog.Root open={aberto} onOpenChange={(proximoAberto, detalhes) => {
+    if (!proximoAberto && detalhes.reason === 'close-press') onComecar();
+  }} onOpenChangeComplete={(proximoAberto) => {
+    if (!proximoAberto) document.getElementById('conteudo')?.focus({ preventScroll: true });
+  }}>
     <Dialog.Portal>
       <Dialog.Backdrop className="boas-vindas-fundo" />
-      <Dialog.Popup className="boas-vindas" finalFocus={() => document.getElementById('conteudo')}>
+      <Dialog.Popup className="boas-vindas" finalFocus={false}>
         <aside className="boas-vindas-laura">
           <img src={retrato.src} srcSet={retrato.srcset} sizes="220px" width={220} height={220} alt={textos.jornada.analista.retratoAlt} />
           <strong>{textos.jornada.analista.nome}</strong>
@@ -36,7 +40,7 @@ export default function BoasVindas({ aberto, onComecar }: {
             <p>{t.orientacao}</p>
           </div>
           <p className="boas-vindas-nota">{t.alterarDepois}</p>
-          <button type="button" className="botao primario boas-vindas-comecar" onClick={onComecar}>{t.comecar}<ArrowRight size={18} aria-hidden="true" /></button>
+          <Dialog.Close className="botao primario boas-vindas-comecar">{t.comecar}<ArrowRight size={18} aria-hidden="true" /></Dialog.Close>
         </div>
       </Dialog.Popup>
     </Dialog.Portal>

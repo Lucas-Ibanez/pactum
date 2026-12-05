@@ -4,18 +4,13 @@ import { test as base, expect, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright';
 
 
-// RF-06: as conferências factuais usam a redação canônica em PT-BR.
-// A escolha ocorre pela interface após cada abertura, que agora começa em EN.
-async function selecionarPortugues(page: Page): Promise<void> {
-  await page.locator('button[data-idioma="pt-BR"]').click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await page.getByRole('main').focus();
-}
+import { documentoRevisadoPt, metadadosRevisadosPt, selecionarPortugues } from './apoio/jornada';
 
-// Exceção: o Playwright exige desestruturação de objeto no 1º argumento da fixture; `{}` não pode virar identificador.
-// eslint-disable-next-line no-empty-pattern
+// Fixture compartilhada pelos projetos Chromium.
+// O runner fornece uma URL local exclusiva para cada execução.
 const test = base.extend({
-  baseURL: async ({}, use) => {
+  baseURL: async ({ browserName }, use) => {
+    if (browserName !== 'chromium') throw new Error('Navegador não previsto');
     const url = process.env.PACTUM_E2E_BASE_URL;
     if (!url || !/^http:\/\/127\.0\.0\.1:\d+$/.test(url)) {
       throw new Error('URL local do runner não fornecida');
@@ -136,8 +131,6 @@ const ROTULOS_SENSIBILIDADES: Readonly<Record<string, string>> = {
     'Conjunto: retidos US$ 80 mil, implantação US$ 120 mil, alternativa US$ 220 mil',
 };
 
-const PADRAO_EMISSOR_OWNER =
-  /^(?:owner|campus horizonte llc|propriet[aá]rio(?:\s*\(campus horizonte llc\))?)$/i;
 
 const formatadorMoeda = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -329,15 +322,15 @@ const PREMISSAS_ESPERADAS: readonly string[] = [
 
 const manifesto: readonly EntradaManifesto[] = JSON.parse(
   readFileSync(resolve('dados/canonico/documentos_manifesto.json'), 'utf8'),
-) as EntradaManifesto[];
+).map(metadadosRevisadosPt) as EntradaManifesto[];
 
 const docD18 = manifesto.find((entrada) => entrada.document_id === 'D18');
 if (!docD18) {
   throw new Error('Documento D18 ausente em documentos_manifesto.json');
 }
 
-function extrairTrechosCanonicos(doc: EntradaManifesto): TrechosDocumento {
-  const bruto = readFileSync(resolve('dados/canonico', doc.path), 'utf8');
+function extrairTrechosEdicaoPt(doc: EntradaManifesto): TrechosDocumento {
+  const bruto = documentoRevisadoPt(doc.document_id).conteudo;
   const linhas = bruto.replace(/\r\n/g, '\n').split('\n');
   const indiceBaseMonetaria = linhas.findIndex((linha) => linha.includes('Base monetária:'));
   const linhasAposCabecalho =
@@ -353,7 +346,7 @@ function extrairTrechosCanonicos(doc: EntradaManifesto): TrechosDocumento {
   const primeiroParagrafo = linhasAposCabecalho[0];
   const ultimaLinha = linhasAposCabecalho[linhasAposCabecalho.length - 1];
   if (!primeiroParagrafo || !ultimaLinha) {
-    throw new Error(`Corpo canônico vazio em ${doc.document_id}`);
+    throw new Error(`Corpo da edição PT vazio em ${doc.document_id}`);
   }
   return {
     primeiroParagrafo,
@@ -362,7 +355,7 @@ function extrairTrechosCanonicos(doc: EntradaManifesto): TrechosDocumento {
   };
 }
 
-const trechosD18 = extrairTrechosCanonicos(docD18);
+const trechosD18 = extrairTrechosEdicaoPt(docD18);
 const BOTAO_ABRIR_D18 = `Abrir ${docD18.document_id} — ${docD18.title}`;
 const TITULO_VISOR_D18 = `${docD18.document_id} — ${docD18.title}`;
 const INSTANTE_D18 = formatarInstanteNy(docD18.available_at);
@@ -971,7 +964,7 @@ test('etapa 7 (A conta): chegada por Avançar história em E14 e por URL direta,
   expect(textoMain.toLowerCase()).not.toContain('contribuição');
   expect(textoMain).not.toContain('US$ 90 mil');
 
-  // Visor do D18 abre o texto canônico completo e devolve foco ao botão
+  // Visor do D18 abre o texto completo da edição PT aprovada e devolve foco ao botão
   await botaoD18.click();
   const visorD18 = page.getByRole('dialog', { name: TITULO_VISOR_D18, exact: true });
   await expect(visorD18).toBeVisible();
@@ -987,7 +980,7 @@ test('etapa 7 (A conta): chegada por Avançar história em E14 e por URL direta,
     ),
   );
   expect(capturaEmissor).not.toBeNull();
-  expect(capturaEmissor?.[1]?.trim() ?? '').toMatch(PADRAO_EMISSOR_OWNER);
+  expect(capturaEmissor?.[1]?.trim() ?? '').toBe(docD18.issuer);
   expect(textoVisorD18).toMatch(new RegExp(`Disponível desde:?\\s+${escaparRegex(INSTANTE_D18)}`));
   expect(textoVisorD18).toMatch(
     new RegExp(
