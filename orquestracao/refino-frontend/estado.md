@@ -87,3 +87,7 @@ Interface implementada na branch `refino/RF-06-idioma-progresso`: destaque suave
 Cabeçalho claro inspirado na landing, com logo oficial colorida, contexto central e idioma à direita. Conferência local EN/PT em 1280×720, sem corte horizontal. Suítes dispensadas pelo Lucas; commit autorizado. Ver `lotes/RF-08.md`.
 
 RF-08, ajuste posterior: Lucas pediu o fundo roxo anterior com o novo formato. Tema escuro roxo grafite restaurado e logo reversa oficial aplicada. Conferência local do cabeçalho concluída, sem suítes.
+
+## RF-09 — preferências de aparência
+
+Implementado claro/escuro com light padrão a cada abertura. Tema e idioma expostos no início e recolhidos em menu de três barras durante o caso. Popover não desloca instante de Nova York. Conferência local de alternância, reload e Escape/foco concluída, sem suítes. Ver `lotes/RF-09.md`.

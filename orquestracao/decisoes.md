@@ -113,3 +113,5 @@ RF-07 — 04/12/2026, Lucas: autorizou revisão integral dos documentos sintéti
 RF-08 — 04/12/2026, Lucas: autorizou adaptar o cabeçalho ao design da landing a partir da referência anexada, com conferência local sem testes de design/e2e e commit ao final.
 
 RF-08 ajuste — Lucas solicitou restaurar o fundo roxo anterior do cabeçalho, mantendo o novo design e escolhendo a variante de logo adequada ao contraste.
+
+RF-09 — Lucas autorizou tema claro/escuro com claro padrão e seletores no topo direito. Ao iniciar o caso, ambos passam a um menu de três barras, liberando espaço para data e horário de Nova York.

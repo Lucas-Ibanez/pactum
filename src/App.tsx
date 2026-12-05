@@ -1,6 +1,7 @@
 import { abertura } from './gerado/abertura';
 import Jornada from './telas/Jornada';
 import { IdiomaProvider, useIdioma } from './textos/idioma';
+import { TemaProvider } from './ui/Tema';
 
 function ConteudoApp() {
   const { textos } = useIdioma();
@@ -21,5 +22,5 @@ function ConteudoApp() {
 }
 
 export default function App() {
-  return <IdiomaProvider><ConteudoApp /></IdiomaProvider>;
+  return <IdiomaProvider><TemaProvider><ConteudoApp /></TemaProvider></IdiomaProvider>;
 }

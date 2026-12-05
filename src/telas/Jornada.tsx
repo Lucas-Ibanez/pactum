@@ -268,7 +268,7 @@ export default function Jornada() {
 
   return (
     <>
-      <Cabecalho instante={instanteCabecalho} />
+      <Cabecalho instante={instanteCabecalho} compacto={tela !== 'inicio'} />
 
       <main id="conteudo" tabIndex={-1} className="jornada-principal">
         <div
