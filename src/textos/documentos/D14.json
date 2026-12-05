@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Autorização e expediente de acionamento",
+    "emissor": "Fundação Horizonte Comunitário — administra o Fundo Horizonte e é beneficiária da garantia",
+    "conteudo": "# D14 — Autorização e expediente de acionamento\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Fundação Horizonte Comunitário — administra o Fundo Horizonte e é beneficiária da garantia  \n**Disponível no replay:** 2035-12-11T10:00:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nA titular, Fundação, autoriza o pedido SIM-REQ-150 por US$ 150.000. Base: D01 F1-F2, D06 recebido 350, D08F notificado e prazo encerrado, D20 situação atualizada. Declaração sintética: nenhum novo recebimento da parcela após SIM-TX-350; saldo 150 permanece devido. Nenhum outro pedido da mesma parcela está aberto.\nA Pactum preparou o expediente e seus anexos. A autorização é da Fundação. Destino: mesma conta segregada DEMO-***-01. Não autoriza débito pela Pactum nem pagamento condicionado a silêncio comunitário. Pedido não é recebimento.\n"
+  },
+  "en": {
+    "titulo": "Authorization and guarantee draw file",
+    "emissor": "Fundação Horizonte Comunitário — administers Fundo Horizonte and is the beneficiary of the guarantee",
+    "conteudo": "# D14 — Authorization and guarantee draw file\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Fundação Horizonte Comunitário — administers Fundo Horizonte and is the beneficiary of the guarantee  \n**Available in the replay:** 2035-12-11T10:00:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nThe holder, the Foundation, authorizes request SIM-REQ-150 for US$ 150,000. Basis: D01 F1-F2, D06 received 350, D08F notified and deadline expired, D20 updated status. Synthetic declaration: no further receipt for the installment after SIM-TX-350; balance 150 remains due. No other request for the same installment is open.\nPactum prepared the file and its attachments. The authorization is issued by the Foundation. Destination: the same segregated account DEMO-***-01. It does not authorize debiting by Pactum or payment conditional on community silence. A request is not a receipt.\n"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Confirmação de crédito pela beneficiária",
+    "emissor": "Fundação Horizonte Comunitário — administra o Fundo Horizonte e é beneficiária da garantia",
+    "conteudo": "# D22 — Confirmação de crédito pela beneficiária\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Fundação Horizonte Comunitário — administra o Fundo Horizonte e é beneficiária da garantia  \n**Disponível no replay:** 2035-12-14T16:00:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nA Fundação confirma crédito sintético de 150.000 na conta segregada DEMO-***-01, referência SIM-TX-GAR-150 e pedido SIM-REQ-150. Total confirmado da parcela: 350.000 + 150.000 = 500.000. Saldo sem recebimento confirmado: zero; pagamento em conciliação: zero.\nA referência é a mesma de D16; não somar duas vezes. A cobertura permanece em 350.000; recomposição de 150.000 no prazo até 21/12. Novembro segue com achado hídrico e plano em acompanhamento. Este recibo não comprova distribuição aos moradores.\n"
+  },
+  "en": {
+    "titulo": "Credit confirmation by the beneficiary",
+    "emissor": "Fundação Horizonte Comunitário — administers Fundo Horizonte and is the beneficiary of the guarantee",
+    "conteudo": "# D22 — Credit confirmation by the beneficiary\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Fundação Horizonte Comunitário — administers Fundo Horizonte and is the beneficiary of the guarantee  \n**Available in the replay:** 2035-12-14T16:00:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nthe Foundation confirms a synthetic credit of 150,000 to segregated account DEMO-***-01, reference SIM-TX-GAR-150 and request SIM-REQ-150. Confirmed total for the installment: 350,000 + 150,000 = 500,000. Balance without confirmed receipt: zero; payment in reconciliation: zero.\nThe reference is the same as in D16; do not count it twice. Coverage remains at 350,000; replenishment of 150,000 is within the deadline of 21/12. November continues with a water finding and a plan under monitoring. This receipt does not prove distribution to residents.\n"
+  }
+}

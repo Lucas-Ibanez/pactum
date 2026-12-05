@@ -77,3 +77,7 @@ Registrados como "para decisão futura" no R3-ACABAMENTO-01 (`orquestracao/decis
 ## RF-06 — 04/12/2026
 
 Interface implementada na branch `refino/RF-06-idioma-progresso`: destaque suave dos cartões, progresso conectado com animação finita, EN padrão e seletor EN/PT-BR conforme landing. Commit autorizado por Lucas. **Validação completa pendente:** C1 `3c8cd4e3` código 1, timeout global e2e 600 s; 79 Vitest verdes, 152 e2e positivos antes da interrupção, três timeouts. Ver ficha `lotes/RF-06.md` e snapshot `candidato-RF-06.json`. As 12 aceitações mantêm conferências. O estado histórico acima descreve lotes anteriores e não certifica este candidato. Link 5174 HTTP 200.
+
+## RF-07 — 04/12/2026
+
+23 documentos sintéticos revisados em PT e traduzidos integralmente em EN. Visor, títulos, emissores e Ler o acordo sincronizados com idioma. Conferência documental em `RF-07/conferencia.json` (46 edições, carregamento e renderização integrais, números/datas/IDs); revisão textual independente sem omissão material. Escopo e limites em `lotes/RF-07.md`. Design/e2e/C1 dispensados expressamente pelo Lucas; sem alegação de portão verde. Commit autorizado na branch `codex/RF-07-documentos-bilingues`.

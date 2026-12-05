@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Situação atualizada antes do pedido",
+    "emissor": "Banco Demonstrativo do Vale — emissor fictício da garantia e responsável pela confirmação de liquidação",
+    "conteudo": "# D20 — Situação atualizada antes do pedido\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Banco Demonstrativo do Vale — emissor fictício da garantia e responsável pela confirmação de liquidação  \n**Disponível no replay:** 2035-12-11T08:45:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nInstrumento fictício SIM-GAR-500, emitido em 02/01/2035, vigente até 31/03/2036; beneficiária: Fundação; devedor: Campus Horizonte LLC. Cobertura remanescente: 500.000, sem outro pedido pendente informado no universo fechado do cenário.\nDocumentos exigidos: identificação do titular, obrigação e saldo, notificação recebida, prazo de cura encerrado, declaração atualizada de não recebimento e autorização. O banco pode recusar documentação insuficiente. O instrumento não cobre dano hídrico nem garante solvência ilimitada.\n"
+  },
+  "en": {
+    "titulo": "Updated status before the request",
+    "emissor": "Banco Demonstrativo do Vale — fictional guarantee issuer and responsible for settlement confirmation",
+    "conteudo": "# D20 — Updated status before the request\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Banco Demonstrativo do Vale — fictional guarantee issuer and responsible for settlement confirmation  \n**Available in the replay:** 2035-12-11T08:45:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nFictional instrument SIM-GAR-500, issued on 02/01/2035, valid through 31/03/2036; beneficiary: the Foundation; debtor: Campus Horizonte LLC. Remaining coverage: 500,000, with no other pending request reported within the scenario's closed universe.\nRequired documents: identification of the holder, obligation and balance, notice received, expired cure period, updated declaration of non-receipt and authorization. The bank may reject insufficient documentation. The instrument does not cover water-related damage or guarantee unlimited solvency.\n"
+  }
+}

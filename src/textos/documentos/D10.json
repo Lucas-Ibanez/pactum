@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Parecer técnico sobre a contestação",
+    "emissor": "Núcleo Verifica Água — especialista externo designado para questão técnica",
+    "conteudo": "# D10 — Parecer técnico sobre a contestação\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Núcleo Verifica Água — especialista externo designado para questão técnica  \n**Disponível no replay:** 2035-12-06T15:00:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nO especialista designado verifica o intervalo de D07: 24h, contador de 106.020 a 106.600, variação de 580. Os demais dias têm identificadores distintos. No conjunto sintético, não há evidência de duplicidade ou janela de 48h. Mantêm-se 4.000 m3 no bloco de alerta e a faixa de 3.920-4.080 perante o orçamento de 3.500.\nO parecer responde apenas à questão de medição. Não decide dano, multa, licença ou controvérsia jurídica. A assinatura e a qualificação não são reais.\n"
+  },
+  "en": {
+    "titulo": "Technical opinion on the challenge",
+    "emissor": "Núcleo Verifica Água — external specialist designated for the technical matter",
+    "conteudo": "# D10 — Technical opinion on the challenge\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Núcleo Verifica Água — external specialist designated for the technical matter  \n**Available in the replay:** 2035-12-06T15:00:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nThe designated specialist checks the D07 interval: 24h, counter from 106,020 to 106,600, variation of 580. The other days have distinct identifiers. In the synthetic dataset, there is no evidence of duplication or a 48h window. The 4,000 m3 in the alert block and the band of 3,920-4,080 against the budget of 3,500 are maintained.\nThe opinion addresses only the measurement matter. It does not decide harm, fines, licensing or legal disputes. The signature and qualification are not real.\n"
+  }
+}

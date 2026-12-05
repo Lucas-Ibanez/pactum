@@ -1,0 +1,261 @@
+{
+  "lote": "RF-07",
+  "documentos": 23,
+  "edicoes": 46,
+  "verificacao": "Conteúdo integral, números, datas, IDs, metadados, marca e renderização Markdown; revisão semântica humana/IA documentada separadamente.",
+  "documentosConferidos": [
+    {
+      "id": "D01",
+      "origemSha256": "f2eecd1b6405e8b24b85dc981b9a0c9456772144fe45ad5f8ccc3c1cf2fabdef",
+      "ptSha256": "8bbce19681ae032eda1791c1085d539d74de6e7c30a41cae98c2ddcdb04f6cf3",
+      "enSha256": "99da243c589a493fa681266e94d382d3d68c8845b51a5af1c8811ca32f4569ef",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "D02",
+      "origemSha256": "47147a3850212c67c36090a96201b4c8dffd4d4da442e30c16947b7da3d4ef85",
+      "ptSha256": "563f58a521c2940c81dbf343c645e7f2fd1c68947881dea0c3fc75b1bec863df",
+      "enSha256": "05d97d23cf64c1629ab4ab315e1954ac4e8853bf59d9fc6e6f79e2217bd6f518",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D03",
+      "origemSha256": "b7090bb822f3bbff86b2bba3e78c6d9d18c8a644e3ec186fb146b8538e2c619d",
+      "ptSha256": "9fc727b154f029c74babedb61c4757003fd34357591b89ea4ec71c2f2f4e4993",
+      "enSha256": "084f6f7251780252ca83e84bc54c755be5ab5a8c6bac5e974d6fbda3c4cbdfa8",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D04",
+      "origemSha256": "bbceace8ae76750f75382d813b58c9a003cfab2d3ff94b82f8ece3c8ffa92971",
+      "ptSha256": "5b66c06c8cd7db80c1c65082f5c80ab1ddcccdf18162eabfe9f6d9faf2b10a83",
+      "enSha256": "992739b8cd433f142356a6f6003f721c9cd1bc92fc19db82f75bc562590b0ef2",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D05",
+      "origemSha256": "be0c448349cdc20bc8ca7855f20a1be7db3a883963a8e86678590643cf34de25",
+      "ptSha256": "3d6de87de2fd4c4ff00f6f7ceff8e02cd7618ca8b2563569714c2927c4d9e03b",
+      "enSha256": "c7295c4c9ad104509b94ebe58fcc714f0cae770eb43b2ff862e9679266781c39",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D06",
+      "origemSha256": "d5c754c763a6f9d1ec24d647179e19571369c87a1d4791d21aaf5f942934141e",
+      "ptSha256": "d8f83540f9b156ca36ec92fad443184e52088df20582e8f605a6501ceb2ada9f",
+      "enSha256": "ded680e8540655842fcddc863df7eb5c9ea78056892803b6f4f9ad8c16c7191a",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D07",
+      "origemSha256": "a2535a6bf915be05168157a87eba7aea8e1c56d6835cf607a011c7e8c6bff561",
+      "ptSha256": "4a911be1d0dfba875549eaf26a36533198695567a4f116f20791c6d41c0a73b1",
+      "enSha256": "186953f8fecb28b04077f3690c6149480ead42ca397f0007a2f6bda0ce6a9d21",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D08A",
+      "origemSha256": "ee773186f594d814fccae7121f034312b5244643c9db5eacfc6b32f54d6cb5fb",
+      "ptSha256": "ad89aa86b94bd724040c39f49fbf93a9e1e95dbf0d359f1f8adf9006901f6b9b",
+      "enSha256": "1298315a26d68c655abd1a849e7ce404adc9696c608ded6c867bea91c63cac9b",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D08F",
+      "origemSha256": "88fbe5c59b0d7214b42c81ed6898b713554ae3ea805cd71de6f0756ee45f8594",
+      "ptSha256": "7fa091be6cf3c3afd898b375e84dee4336a0529a0f88f633b8957f91cb46ecdf",
+      "enSha256": "20a7a6e8a03e4ca384bb4a181e4f01ec39b0f16a6076bb36c0ccc0419c319e16",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D09",
+      "origemSha256": "4c04c2cb9e2acef66d438a3389ad741169eaaa69ff72b575b3db6a243c37edbf",
+      "ptSha256": "c24274f7db39e5084f235c8de8ccf232aa68ca12886096cd4de904367a1ea679",
+      "enSha256": "9e5271ebcbfe1f14432fcb237140e50877268578d51e5bb7ed87877290e01ef4",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D10",
+      "origemSha256": "72092f6bab4345f2c9c2c7f4230fc50e33ba99d760ae2173cc0b891d13d12bf7",
+      "ptSha256": "badd558e7f449f13bca91967760d8b7f34f44de0fbc92a66db3b4b9d3399e9fd",
+      "enSha256": "fa2f148cc4d85ffbbe45305559c1ae04e7da896044725017501f6298b763b6f6",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D11",
+      "origemSha256": "08e157478e48d5363540b8324cb0d1aa165f8f1a713af1daec36ac5bea787a3f",
+      "ptSha256": "7ff74eb71f9850a7b68261a0f55a11ffa5cfcdc77f0319b90608c3e00c6e5684",
+      "enSha256": "e4d7723756c255bb4307e73d68601bb95b55acbdd694afa69688ec25a0526e7f",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D12",
+      "origemSha256": "996f021300b8a95983918ddbff75883ee2a21acbf8d394f2d283ff44b48dc640",
+      "ptSha256": "ec6387a20c91e4cf7adeb2aa01c2719efd456c66d828461d525a1a4124cebff4",
+      "enSha256": "304da43febf69c5cb0e5169d8165fe7835ed480acb1fd05ce0370b74929b003a",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D13",
+      "origemSha256": "2e3499908a81d38ec52593ab7094e996784a1fd9c20cbba57b6b881b41888e31",
+      "ptSha256": "e91ff8bde19eb6c5ffeaf7d6fcdf561366acb998624e77230ccc920d577589da",
+      "enSha256": "649a42b91d47c5fb23becaf73a72d440d2d17f6fa3a55a4190ee253026519e27",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D14",
+      "origemSha256": "717b43e6fb768ec2c51c1b3eaf09b70e5d432659141db2f6fb43715c26454601",
+      "ptSha256": "914a432ba505d5ad0ffa7fd8c543074cda78ab9fad443998c2a59bc6a75905ea",
+      "enSha256": "8d793378d3fefe54542e9547861b6d2184ef5b31ec78b3186ab1e154b8c24e9d",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D15",
+      "origemSha256": "8e82b150d80e5c13637ba12554d408d6b289f90d7d150c4624f82f777220017f",
+      "ptSha256": "4f14a2c7b6f717ce3da0036f0df53fbd97227ccee2cde1424dccbcfc66c78d3f",
+      "enSha256": "82a5e81d44a32a7a3dd6dfe7c425bf5750d862a535cb53371c26007b7aa2fc76",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D16",
+      "origemSha256": "dd58602be6c41cd2c7d1f73602fecba259c3e4822539222b51a147ebdf5ea5db",
+      "ptSha256": "de43f2ed9edfa8ccb60db3d6a424a65723a1ef66c070c9f4976a052248ce23ff",
+      "enSha256": "e0a161551198a391bdd0d9c681d1ba4692522892182c65051abe886532941685",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D17",
+      "origemSha256": "2085f64f1e14fcc5bf45c5cc5f3991c3b5df52ec41cb3deb5f68458ec67ed94e",
+      "ptSha256": "1ea3ddd3e8869f179d6ab255df6b69134576b2f15c6124906a19b11205b97187",
+      "enSha256": "0309c8c0183dd59849cd1b34d58660a3674b3b4ff801f08133912756d206a02d",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D18",
+      "origemSha256": "6e64dfb4caf2c446dbe2db3d19bba911af850cbff02b104b056226e9d2601014",
+      "ptSha256": "f52c839905acde507f32c8206ea372f1fda1910fec8d6d0662a8ff7a4625f962",
+      "enSha256": "63c5f9ea5b01e43e204adf35f0c742ae175659a25c8328a091c1f8834e05e145",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D19",
+      "origemSha256": "09b5a66c92d7c708f256a02d1adfcdd1fc5cbeb2ca279d2226f73bf7c56a38a4",
+      "ptSha256": "efd17451a4ef4a57f85491ffe32aea60d7ea31577b6cb18d527e36ae4d0c03e9",
+      "enSha256": "d4b7ad5fd47ae9c5989470f6cacce5a12625422a86714901872b22d560233059",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D20",
+      "origemSha256": "290d54e1d305b43a652c396f7c16c16e7c0b500343a2e3c4400e4695810a3ea5",
+      "ptSha256": "cc66387d73d16bcf1887fd62be1ca04f941b11995292e7596ba8ba67f77435ac",
+      "enSha256": "da404fa8599e33b2410de57526da65de39fb28118ae41d9f9bcdbddfd03e65c1",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D21",
+      "origemSha256": "7d6fa1a38224a4dac67b61ed9bca5d64cea7b09ace5b39bf8a206770d30022bb",
+      "ptSha256": "3c1a2ff68a1853afd599a1aa7b556725ffed4181934068b854499bf828224710",
+      "enSha256": "e5e12964877aaced58ea2ea25c535286f38daff66d7dcafd210a123ddda73719",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "D22",
+      "origemSha256": "bc33ee71e074ae25bd18f16bace07f332d978814a8a5772867aee3e64c62636d",
+      "ptSha256": "a842e215699fede6ae86e83511c81f1310a3e2e749e9f774b4bd56aadfde318d",
+      "enSha256": "f9a018708acc3790600a1928dfc52df3c29b7e73701ba0cc730cfe014037e523",
+      "originalPtApenasAcentosMarcaEspacos": false,
+      "paragrafos": [
+        4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { FileText } from 'lucide-react';
-import { textos } from '../textos/idioma';
+import { textos, useIdioma } from '../textos/idioma';
+import { metadadosDocumento } from '../textos/documentos';
 import { formatarInstante } from './formatos';
 
 export interface EvidenciaPassoItem {
@@ -26,6 +27,7 @@ export default function EvidenciasPasso({
   documentoAbertoId,
   onAbrirDocumento,
 }: EvidenciasPassoProps) {
+  const { idioma } = useIdioma();
   if (evidencias.length === 0) {
     return null;
   }
@@ -68,7 +70,7 @@ export default function EvidenciasPasso({
                   </span>
                   <span className="referencia">{doc.id}</span>
                   <span>{' — '}</span>
-                  <span className="evidencia-titulo">{doc.titulo}</span>
+                  <span className="evidencia-titulo">{metadadosDocumento(doc.id, idioma)?.titulo ?? doc.titulo}</span>
                 </span>
               </button>
               <p

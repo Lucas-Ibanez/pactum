@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Contestação da janela de leitura",
+    "emissor": "Horizonte Operações LLC — acesso operacional e apresentação de contestação",
+    "conteudo": "# D09 — Contestação da janela de leitura\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Horizonte Operações LLC — acesso operacional e apresentação de contestação  \n**Disponível no replay:** 2035-12-04T10:00:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nO operador, autorizado a apresentar questão técnica por D02, questiona se os 580 m3 de D07 abrangem 48h em vez de 24h. Pede revisão da janela e de eventual sobreposição. É uma alegação; não é um dado corrigido.\nO resultado nominal permanece registrado; o procedimento muda para contestado/em revisão. Pedidos financeiros relativos a F1 seguem independentes.\n"
+  },
+  "en": {
+    "titulo": "Challenge to the reading window",
+    "emissor": "Horizonte Operações LLC — operational access and submission of challenges",
+    "conteudo": "# D09 — Challenge to the reading window\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Horizonte Operações LLC — operational access and submission of challenges  \n**Available in the replay:** 2035-12-04T10:00:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nThe operator, authorized by D02 to raise a technical matter, questions whether the 580 m3 in D07 cover 48h rather than 24h. It requests a review of the window and any overlap. This is an allegation, not corrected data.\nThe nominal result remains on record; the procedure changes to challenged/under review. Financial requests relating to F1 remain independent.\n"
+  }
+}

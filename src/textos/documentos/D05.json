@@ -1,0 +1,12 @@
+{
+  "pt": {
+    "titulo": "Manifesto da exportação parcial de novembro",
+    "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01",
+    "conteudo": "# D05 — Manifesto da exportação parcial de novembro\n\n**CENÁRIO SINTÉTICO — NORTE COMPASS. Não é documento real, assinatura, parecer jurídico ou instrução bancária. Todos os atores do caso são fictícios.**\n\n**Emissor fictício:** Serviço de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01  \n**Disponível no replay:** 2035-12-03T08:30:00-05:00  \n**Fuso:** America/New_York  \n**Base monetária:** USD constantes de 2026; narrativa fictícia em 2035\n\nArquivo dados/leituras_parciais.csv: 29 dias, UM-01; o dia 15/11 está ausente por falha de exportação. Volume observado: 12.420 m3; total mensal completo desconhecido. Normal: 20 dias, 9.000 m3. Alerta: nove dias, 3.420 m3.\nSem acumulados de fronteira, fatura mensal ou arquivo completo disponíveis nesta etapa. A falta é de evidência recebida, não é prova de que não houve consumo nem de falha física do medidor.\n"
+  },
+  "en": {
+    "titulo": "Manifest of the partial November export",
+    "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — bulletin and UM-01 records",
+    "conteudo": "# D05 — Manifest of the partial November export\n\n**SYNTHETIC SCENARIO — NORTE COMPASS. This is not a real document, signature, legal opinion or banking instruction. All actors in the case are fictional.**\n\n**Fictional issuer:** Serviço de Abastecimento de Vale Horizonte (SAVH) — bulletin and UM-01 records  \n**Available in the replay:** 2035-12-03T08:30:00-05:00  \n**Time zone:** America/New_York  \n**Monetary basis:** constant 2026 USD; fictional narrative set in 2035\n\nFile dados/leituras_parciais.csv: 29 days, UM-01; the day 15/11 is missing due to an export failure. Observed volume: 12,420 m3; complete monthly total unknown. Normal: 20 days, 9,000 m3. Alert: nine days, 3,420 m3.\nNo cumulative readings at the start or end of the period, monthly bill or complete file are available at this stage. Received evidence is missing; this is not proof of no consumption or of physical meter failure.\n"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "D01": {
+    "pt": {
+      "titulo": "Extratos do acordo HZ-2031-01",
+      "emissor": "Campus Horizonte LLC — devedor, pagador da Pactum e responsável pela correção"
+    },
+    "en": {
+      "titulo": "Extracts from agreement HZ-2031-01",
+      "emissor": "Campus Horizonte LLC — debtor, payer for Pactum and responsible for corrective action"
+    }
+  },
+  "D02": {
+    "pt": {
+      "titulo": "Designação e competências",
+      "emissor": "Município fictício de Vale Horizonte — fiscal do acordo e responsável pelo encaminhamento hídrico"
+    },
+    "en": {
+      "titulo": "Designation and responsibilities",
+      "emissor": "Fictional Município de Vale Horizonte — agreement inspector and responsible for water-related follow-up"
+    }
+  },
+  "D03": {
+    "pt": {
+      "titulo": "Protocolo sintético de medição e qualidade",
+      "emissor": "Núcleo Verifica Água — especialista externo designado para questão técnica"
+    },
+    "en": {
+      "titulo": "Synthetic measurement and quality protocol",
+      "emissor": "Núcleo Verifica Água — external specialist designated for the technical matter"
+    }
+  },
+  "D04": {
+    "pt": {
+      "titulo": "Boletim operacional SAVH HZ-2035-11",
+      "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01"
+    },
+    "en": {
+      "titulo": "SAVH operational bulletin HZ-2035-11",
+      "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — bulletin and UM-01 records"
+    }
+  },
+  "D05": {
+    "pt": {
+      "titulo": "Manifesto da exportação parcial de novembro",
+      "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01"
+    },
+    "en": {
+      "titulo": "Manifest of the partial November export",
+      "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — bulletin and UM-01 records"
+    }
+  },
+  "D06": {
+    "pt": {
+      "titulo": "Confirmação de recebimento parcial",
+      "emissor": "Banco Demonstrativo do Vale — emissor fictício da garantia e responsável pela confirmação de liquidação"
+    },
+    "en": {
+      "titulo": "Confirmation of partial receipt",
+      "emissor": "Banco Demonstrativo do Vale — fictional guarantee issuer and responsible for settlement confirmation"
+    }
+  },
+  "D07": {
+    "pt": {
+      "titulo": "Registro tardio UM-01 de 15/11",
+      "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — boletim e registros UM-01"
+    },
+    "en": {
+      "titulo": "Late UM-01 record for 15/11",
+      "emissor": "Serviço de Abastecimento de Vale Horizonte (SAVH) — bulletin and UM-01 records"
+    }
+  },
+  "D08A": {
+    "pt": {
+      "titulo": "Comunicação do achado hídrico",
+      "emissor": "Pactum — prepara, calcula, verifica a rotina e coordena; não decide direitos controversos"
+    },
+    "en": {
+      "titulo": "Communication of the water finding",
+      "emissor": "Pactum — prepares, calculates, verifies routine processes and coordinates; does not decide disputed rights"
+    }
+  },
+  "D08F": {
+    "pt": {
+      "titulo": "Notificação financeira e recebimento",
+      "emissor": "Fundação Horizonte Comunitário — administra o Fundo Horizonte e é beneficiária da garantia"
+    },
+    "en": {
+      "titulo": "Financial notice and receipt",
+      "emissor": "Fundação Horizonte Comunitário — administers Fundo Horizonte and is the guarantee beneficiary"
+    }
+  },
+  "D09": {
+    "pt": {
+      "titulo": "Contestação da janela de leitura",
+      "emissor": "Horizonte Operações LLC — acesso operacional e apresentação de contestação"
+    },
+    "en": {
+      "titulo": "Challenge to the reading window",
+      "emissor": "Horizonte Operações LLC — operational access and submission of challenges"
+    }
+  },
+  "D10": {
+    "pt": {
+      "titulo": "Parecer técnico sobre a contestação",
+      "emissor": "Núcleo Verifica Água — especialista externo designado para questão técnica"
+    },
+    "en": {
+      "titulo": "Technical opinion on the challenge",
+      "emissor": "Núcleo Verifica Água — external specialist designated for the technical matter"
+    }
+  },
+  "D11": {
+    "pt": {
+      "titulo": "Encaminhamento contratual após revisão",
+      "emissor": "Município fictício de Vale Horizonte — fiscal do acordo e responsável pelo encaminhamento hídrico"
+    },
+    "en": {
+      "titulo": "Contractual follow-up after review",
+      "emissor": "Fictional Município de Vale Horizonte — agreement inspector and responsible for water-related follow-up"
+    }
+  },
+  "D12": {
+    "pt": {
+      "titulo": "Plano corretivo apresentado",
+      "emissor": "Campus Horizonte LLC — devedor, pagador da Pactum e responsável pela correção"
+    },
+    "en": {
+      "titulo": "Corrective plan submitted",
+      "emissor": "Campus Horizonte LLC — debtor, payer for Pactum and responsible for corrective action"
+    }
+  },
+  "D13": {
+    "pt": {
+      "titulo": "Recebimento do plano e acompanhamento",
+      "emissor": "Município fictício de Vale Horizonte — fiscal do acordo e responsável pelo encaminhamento hídrico"
+    },
+    "en": {
+      "titulo": "Receipt of the plan and monitoring",
+      "emissor": "Fictional Município de Vale Horizonte — agreement inspector and responsible for water-related follow-up"
+    }
+  },
+  "D14": {
+    "pt": {
+      "titulo": "Autorização e expediente de acionamento",
+      "emissor": "Fundação Horizonte Comunitário — administra o Fundo Horizonte e é beneficiária da garantia"
+    },
+    "en": {
+      "titulo": "Authorization and guarantee draw file",
+      "emissor": "Fundação Horizonte Comunitário — administers Fundo Horizonte and is the beneficiary of the guarantee"
+    }
+  },
+  "D15": {
+    "pt": {
+      "titulo": "Aceite documental pelo banco",
+      "emissor": "Banco Demonstrativo do Vale — emissor fictício da garantia e responsável pela confirmação de liquidação"
+    },
+    "en": {
+      "titulo": "Document acceptance by the bank",
+      "emissor": "Banco Demonstrativo do Vale — fictional guarantee issuer and responsible for settlement confirmation"
+    }
+  },
+  "D16": {
+    "pt": {
+      "titulo": "Honra da garantia e crédito a confirmar",
+      "emissor": "Banco Demonstrativo do Vale — emissor fictício da garantia e responsável pela confirmação de liquidação"
+    },
+    "en": {
+      "titulo": "Guarantee honored and credit awaiting confirmation",
+      "emissor": "Banco Demonstrativo do Vale — fictional guarantee issuer and responsible for settlement confirmation"
+    }
+  },
+  "D17": {
+    "pt": {
+      "titulo": "Dossiê de continuidade para venda anunciada",
+      "emissor": "Campus Horizonte LLC — devedor, pagador da Pactum e responsável pela correção"
+    },
+    "en": {
+      "titulo": "Continuity file for the announced sale",
+      "emissor": "Campus Horizonte LLC — debtor, payer for Pactum and responsible for corrective action"
+    }
+  },
+  "D18": {
+    "pt": {
+      "titulo": "Memória econômica ilustrativa",
+      "emissor": "Campus Horizonte LLC — devedor, pagador da Pactum e responsável pela correção"
+    },
+    "en": {
+      "titulo": "Illustrative economic memorandum",
+      "emissor": "Campus Horizonte LLC — debtor, payer for Pactum and responsible for corrective action"
+    }
+  },
+  "D19": {
+    "pt": {
+      "titulo": "Ficha técnica e achado preliminar",
+      "emissor": "Pactum — prepara, calcula, verifica a rotina e coordena; não decide direitos controversos"
+    },
+    "en": {
+      "titulo": "Technical sheet and preliminary finding",
+      "emissor": "Pactum — prepares, calculates, verifies routine processes and coordinates; does not decide disputed rights"
+    }
+  },
+  "D20": {
+    "pt": {
+      "titulo": "Situação atualizada antes do pedido",
+      "emissor": "Banco Demonstrativo do Vale — emissor fictício da garantia e responsável pela confirmação de liquidação"
+    },
+    "en": {
+      "titulo": "Updated status before the request",
+      "emissor": "Banco Demonstrativo do Vale — fictional guarantee issuer and responsible for settlement confirmation"
+    }
+  },
+  "D21": {
+    "pt": {
+      "titulo": "Extrato do instrumento de garantia SIM-GAR-500",
+      "emissor": "Banco Demonstrativo do Vale — emissor fictício da garantia e responsável pela confirmação de liquidação"
+    },
+    "en": {
+      "titulo": "Extract of guarantee instrument SIM-GAR-500",
+      "emissor": "Banco Demonstrativo do Vale — fictional guarantee issuer and responsible for settlement confirmation"
+    }
+  },
+  "D22": {
+    "pt": {
+      "titulo": "Confirmação de crédito pela beneficiária",
+      "emissor": "Fundação Horizonte Comunitário — administra o Fundo Horizonte e é beneficiária da garantia"
+    },
+    "en": {
+      "titulo": "Credit confirmation by the beneficiary",
+      "emissor": "Fundação Horizonte Comunitário — administers Fundo Horizonte and is the beneficiary of the guarantee"
+    }
+  }
+}
