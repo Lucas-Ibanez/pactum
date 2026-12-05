@@ -6,7 +6,7 @@ Lucas decidiu que o refino de UX/UI do MVP, depois do P0, é conduzido **somente
 
 Se você é o Codex, esta seção prevalece sobre as seções de painel, canal, provedores, predefinições e cadeia abaixo (ARQ-01 a ARQ-06), que descrevem o painel Claude Code. Todo o resto vale: dados, marca, stack, segredos, ações externas, vazamento temporal e escopos. Antes de qualquer trabalho, leia [o guia da fase](orquestracao/refino-frontend/LEIA-ME.md) (fluxo por lotes, arquivos permitidos e proibidos, comandos, portão e pronto) e [o estado](orquestracao/refino-frontend/estado.md).
 
-Resumo: escrita só em `src/ui/`, `src/cena/`, `src/telas/Jornada.tsx`, `src/estilos/app.css`, `src/App.tsx`, `src/textos/pt-BR.ts` (sem mudar fatos do caso), `e2e/` (sem afrouxar as 12 aceitações), `orquestracao/refino-frontend/`, `orquestracao/decisoes.md` e `processo/registro-ia.md`. Domínio, replay, gerados, tokens, dados, design, docs, public, testes do oráculo, ferramentas, configurações e dependências ficam intocados. C1 continua sendo `./ferramentas/setup/npm.ps1 run portao`, verde no candidato exato. Skills da fase: `$pactum-brand`, `$etapa-jornada`, `$motion-system` e `$visual-review` (importadas da landing e adaptadas), com `$interface-pactum`, `$marca-pactum`, `$acessibilidade-e2e` e `$vazamento-temporal`. Nenhum código antes de o Lucas aprovar a direção. Commits só com autorização do Lucas; merge, push, tag e deploy são dele.
+Resumo: escrita só em `src/ui/`, `src/cena/`, `src/telas/Jornada.tsx`, `src/estilos/app.css`, `src/App.tsx`, `src/textos/pt-BR.ts` (sem mudar fatos do caso), `e2e/` (sem afrouxar as 12 aceitações), `orquestracao/refino-frontend/`, `orquestracao/decisoes.md`, `processo/registro-ia.md` e `graphify-out/` (só via `graphify update .`, GRAPHIFY-01). Domínio, replay, gerados, tokens, dados, design, docs, public, testes do oráculo, ferramentas, configurações e dependências ficam intocados. C1 continua sendo `./ferramentas/setup/npm.ps1 run portao`, verde no candidato exato. Skills da fase: `$pactum-brand`, `$etapa-jornada`, `$motion-system` e `$visual-review` (importadas da landing e adaptadas), com `$interface-pactum`, `$marca-pactum`, `$acessibilidade-e2e` e `$vazamento-temporal`. Nenhum código antes de o Lucas aprovar a direção. Commits só com autorização do Lucas; merge, push, tag e deploy são dele.
 
 ## Autorização vigente para o painel Claude Code no VS Code
 
@@ -63,3 +63,17 @@ Não leia .env, .dev.vars, tokens, cookies, autenticação, chaves privadas ou v
 Toda tarefa tem contrato autocontido, plano aprovado, C1 portão completo verde, evidências do mesmo candidato e log com origem setup/native/adapter. Três correções, um PRONTO FRACO e um replanejamento no máximo. R1: portão + juiz; R2 adiciona revisor; R3 adiciona aprovação do diff pelo Lucas. Provedores conforme orquestracao/roteamento.json. Não integrar patch sobre baseline alterada; integração/merge pelo Lucas. Commits só a pedido do Lucas; push, tag e publicação são dele.
 
 Primeiras tarefas futuras: conferir contratos/tipos → oráculo independente em vermelho documentado → implementação → portão → revisão → julgamento → aprovação R3 → integração pelo Lucas. Aceitação de produto permanece `nao_implementada`. Testes do setup não certificam as 12 aceitações do MVP. Logs devem refletir apenas execuções reais e não registrar credenciais ou caminhos pessoais.
+
+## graphify
+
+Este projeto tem um grafo de conhecimento em graphify-out/, com os nós centrais, os grupos (comunidades) e as relações entre arquivos.
+
+Quando o usuário digitar `/graphify`, use a skill ou as instruções do graphify instaladas antes de qualquer outra coisa.
+
+Regras:
+- Quando graphify-out/graph.json existir, rode `graphify query "<pergunta>"` antes do primeiro grep, busca ou leitura de arquivo-fonte numa pergunta sobre o código, e inclua esta regra em todo prompt de subagente que explore código. Leia arquivos brutos só nas linhas que o grafo ou uma leitura anterior já localizou. Use `graphify path "<A>" "<B>"` para relações e `graphify explain "<conceito>"` para um conceito específico. Quando a resposta estiver sob um título de Markdown, `graphify section "<título>"` imprime o texto da seção, sem abrir o .md. Esses comandos devolvem um subgrafo recortado, em geral bem menor que o GRAPH_REPORT.md ou a saída bruta do grep.
+- Arquivos sujos em graphify-out/ são esperados depois de hooks ou atualizações incrementais e não são motivo para deixar de usar o graphify. Só deixe de usá-lo se a tarefa for sobre um grafo desatualizado ou incorreto, ou se o Lucas pedir explicitamente.
+- Se graphify-out/wiki/index.md existir, use-o para navegação ampla em vez de percorrer o código-fonte.
+- Leia graphify-out/GRAPH_REPORT.md só para revisão ampla da arquitetura ou quando query/path/explain não trouxerem contexto suficiente.
+- Depois de alterar código, rode `graphify update .` para manter o grafo atual (só AST, sem custo de API).
+- Um graphify-out/graph.json versionado é reescrito inteiro a cada geração, então um diff grande nele é esperado. Não o aponte como ruído nem sugira pular a regeneração do grafo ou seus hooks.

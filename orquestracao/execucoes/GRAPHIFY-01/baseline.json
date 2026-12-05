@@ -1,0 +1,62 @@
+{
+  "origem": "setup",
+  "decisao": "GRAPHIFY-01",
+  "etapa": "liga o grafo Graphify ao Claude Code e ao Codex",
+  "autorizacao": "Lucas no chat VS Code em 04/12/2026",
+  "antes": "a8f45a9bcf1160a140fe3db30be5fc1a3939865d3b40b77a9241a33c43281cae",
+  "alteracoes": [
+    {
+      "path": ".claude/settings.json",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 3397,
+        "sha256": "e58df5c64a774948f1f086a01626b3d9fbd339f2ddf76c405c92b9dae0e17ad4"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 4029,
+        "sha256": "42873a34803ea4d5b8188ba30c28d1b0fc97a25a1a573beb273bef81d9d1cd26"
+      }
+    },
+    {
+      "path": ".gitignore",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 161,
+        "sha256": "ff9b1bc031502de4aaa088ea2d8a883d4914a9ec47bde3e0c1a7e9b351fccd13"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 229,
+        "sha256": "c0b28b1b83d68f393a225e8e7a4dcd962a0bb7eea966be1676d292ee55c306e4"
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 16000,
+        "sha256": "9af50fc11fbd8e96a85971b5eb405c13d4cacd7c9b0a86606ebfa211a947dfc7"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 17846,
+        "sha256": "f9d758e457997c21376d72d38fcb430c29e1710972d292574d97eb6a610201e4"
+      }
+    },
+    {
+      "path": "CLAUDE.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 11,
+        "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 1409,
+        "sha256": "d64733f4c603929781180a6c63ccffe26de1ef9526b0d175334087c62af30970"
+      }
+    }
+  ],
+  "depois": "d7bf2e69dbc695655c402ecf6c72dad646eaa79f637ac6add8fc52f7c73cc7be"
+}

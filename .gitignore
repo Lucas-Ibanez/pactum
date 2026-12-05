@@ -12,3 +12,6 @@ playwright-report/
 *.pem
 *.key
 orquestracao/execucoes/isolados/
+
+# Grafo do Graphify (GRAPHIFY-01), gerado localmente
+graphify-out/
