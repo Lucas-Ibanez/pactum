@@ -1,0 +1,37 @@
+{
+  "metodo": "Conferência estática de links, âncoras, blocos e paridade estrutural; sem executar testes, build ou renderizador Mermaid.",
+  "resultados": [
+    {
+      "arquivo": "README.md",
+      "sha256": "c4eeceeaf5bf1572759ddeaab62b9eb782f9bb4808e71963e3ab937308909e67",
+      "linksLocais": 54,
+      "ancoras": [
+        "mvp",
+        "ai",
+        "agents",
+        "context",
+        "run"
+      ],
+      "diagramasMermaid": 3,
+      "h2": 9,
+      "h3": 3,
+      "tabelas": 9
+    },
+    {
+      "arquivo": "README.pt-BR.md",
+      "sha256": "ae43b49f535b742c79942a74b2c38c1bdaa1f5afe38bbc52356555d510a80197",
+      "linksLocais": 54,
+      "ancoras": [
+        "mvp",
+        "ai",
+        "agents",
+        "context",
+        "run"
+      ],
+      "diagramasMermaid": 3,
+      "h2": 9,
+      "h3": 3,
+      "tabelas": 9
+    }
+  ]
+}
