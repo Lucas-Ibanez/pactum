@@ -25,3 +25,7 @@ Graphify query foi tentado antes da exploração e bloqueado pelo Controle de Ap
 ## Revisão e fechamento
 
 Revisão documental somente leitura concluída pelo guardiao_qa (gpt-6-luna configurado; modelo servido não observado): sem inconsistências factuais concretas ou bloqueios aparentes. Conferiu as predefinições, papéis, modelos configurados, limite do benchmark Graphify, separação construção/runtime, estado histórico de C1 e paridade EN/PT. Não executou testes, build, portão ou renderização de Mermaid. Integração na main, push e deploy não são implícitos nesta entrega; commit local na branch documental.
+
+## Correção Mermaid e skills
+
+A captura enviada pelo Lucas demonstrou erro do parser no identificador de classe graph (token GRAPH). Renomeadas definição e aplicação para contextGraph nos dois diagramas de contexto; estrutura dos fluxos preservada. Acrescentada seção bilíngue de skills com definição, 15 skills do projeto/7 externas conforme manifesto, exemplos por frente, diferenças de carregamento Claude/agy/Codex, leitura pertinente ao contexto, hashes/adaptações e limites de permissão. Adicionado acesso Skills à navegação. Fontes: orquestracao/skills.json, perfis e preparação SKILL-01. Conferência estática em conferencia-ajuste-skills.json; não houve renderização Mermaid nem execução de suítes/build. Graphify query novamente bloqueado pelo Windows, sem contorno. Commit direto na main por pedido expresso.

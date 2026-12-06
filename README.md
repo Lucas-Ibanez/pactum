@@ -22,7 +22,7 @@ Built for the Norte Compass case, with a documented process across Claude, ChatG
 
 **16 events** · **23 documents** · **8 journey stages** · **EN / PT-BR**
 
-[The MVP](#mvp) · [AI contributions](#ai) · [Agent architecture](#agents) · [Context engineering](#context) · [Run locally](#run)
+[The MVP](#mvp) · [AI contributions](#ai) · [Agent architecture](#agents) · [Context engineering](#context) · [Skills](#skills) · [Run locally](#run)
 
 </div>
 
@@ -157,8 +157,8 @@ flowchart LR
     C --> A["Specialist agent"]
     A --> U["Code changes · graphify update ."]
     U -. "Refresh the local graph" .-> G
-    classDef graph fill:#EFEDF4,color:#221F33,stroke:#5B46B2;
-    class G,S,C graph;
+    classDef contextGraph fill:#EFEDF4,color:#221F33,stroke:#5B46B2;
+    class G,S,C contextGraph;
 ```
 
 | Technique | Application in this project |
@@ -174,6 +174,29 @@ flowchart LR
 **The recorded Graphify benchmark** in GRAPHIFY-01 estimated approximately **2,458 tokens per focused query versus 108,933 for the indexed code context**—about **44.3× smaller**. This is a repository-reported context estimate for that indexed snapshot, **not measured project-wide token savings, a model-quality score or a billing result**. Markdown was outside that code-only benchmark.
 
 Actual graph queries/updates during refinement are documented in [RF-03](orquestracao/refino-frontend/verificacao-RF-03.md). Later delivery sessions recorded Windows Application Control blocking Graphify; those sessions used direct inspection and did not claim a refreshed graph. See [GRAPHIFY-01](orquestracao/decisoes.md) and [cleanup limitations](orquestracao/execucoes/LIMPEZA-02/relatorio.md).
+
+<a id="skills"></a>
+
+## 🧰 Skills as reusable agent expertise
+
+Each agent combines **a role, a task contract and the skills relevant to that assignment**. A skill is a versioned `SKILL.md` playbook: it explains which references to consult, how to approach the work and what to verify. This keeps project knowledge reusable across tasks and model presets.
+
+The [skill manifest](orquestracao/skills.json) records **15 project skills**, including four adapted from the Pactum landing repository, and **seven approved external skills**. Examples of how this expertise is assigned:
+
+| Agent / workstream | Example skills | What they contribute |
+| --- | --- | --- |
+| Domain implementation | `regras-do-dominio`, `vazamento-temporal` | Units, domain contracts and evidence availability at each event. |
+| Independent oracle | `oraculo-independente`, `regras-do-dominio` | Expectations derived from the scenario, without inspecting implemented formulas. |
+| Interface and frontend refinement | `interface-pactum`, `marca-pactum`, `etapa-jornada`, `motion-system` | Component conventions, official identity, bounded refinement batches and reduced motion. |
+| Usability and visual review | `acessibilidade-e2e`, `visual-review` | Keyboard/focus checks, accessibility guidance and structured capture comparisons. |
+| Review and judgment | `veredito` | Findings tied to criteria, the exact candidate and supporting evidence. |
+| Platform and delivery | `seguranca-e-deploy` | Reproducible builds, public/private configuration boundaries and publication controls. |
+
+**Loading follows the execution path.** Native Claude profiles declare their skills; the `agy` adapter explicitly lists the assigned skill files and requires reading them; Codex batches identify the applicable playbooks. Agents read the relevant guidance and sections for their task, keeping the context focused.
+
+External skills are pinned to reviewed commits and published with hashes, source references and a project-specific `ADAPTACAO-PACTUM.md`. That adaptation takes precedence over the imported guidance. **A skill does not grant tools, file access or deployment permission**: the task contract, project instructions and execution controls still define those boundaries.
+
+Explore the [project playbooks](.claude/skills/), [published skills](.agents/skills/), [Claude profiles](.claude/agents/) and [external-skill preparation](orquestracao/preparacao-skills/README.md).
 
 ## 🛡️ Controls that made the collaboration reviewable
 

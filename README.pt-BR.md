@@ -22,7 +22,7 @@ Construído para o case Norte Compass, com um processo documentado entre Claude,
 
 **16 eventos** · **23 documentos** · **8 etapas da jornada** · **EN / PT-BR**
 
-[O MVP](#mvp) · [Contribuições da IA](#ai) · [Arquitetura agêntica](#agents) · [Engenharia de contexto](#context) · [Executar localmente](#run)
+[O MVP](#mvp) · [Contribuições da IA](#ai) · [Arquitetura agêntica](#agents) · [Engenharia de contexto](#context) · [Skills](#skills) · [Executar localmente](#run)
 
 </div>
 
@@ -157,8 +157,8 @@ flowchart LR
     C --> A["Agente especialista"]
     A --> U["Mudanças no código · graphify update ."]
     U -. "Atualizar o grafo local" .-> G
-    classDef graph fill:#EFEDF4,color:#221F33,stroke:#5B46B2;
-    class G,S,C graph;
+    classDef contextGraph fill:#EFEDF4,color:#221F33,stroke:#5B46B2;
+    class G,S,C contextGraph;
 ```
 
 | Técnica | Aplicação no projeto |
@@ -174,6 +174,29 @@ flowchart LR
 **O benchmark registrado do Graphify** na GRAPHIFY-01 estimou aproximadamente **2.458 tokens por consulta recortada contra 108.933 para o contexto do código indexado**: cerca de **44,3× menor**. É uma estimativa de contexto registrada para aquele snapshot, **não uma economia medida de tokens no projeto inteiro, uma nota de qualidade do modelo ou um resultado financeiro**. Markdown ficou fora daquele benchmark de código.
 
 Consultas e atualizações reais durante o refino estão documentadas no [RF-03](orquestracao/refino-frontend/verificacao-RF-03.md). Sessões posteriores de entrega registraram o bloqueio do Graphify pelo Controle de Aplicativo do Windows; usaram inspeção direta e não alegaram atualização do grafo. Consulte [GRAPHIFY-01](orquestracao/decisoes.md) e os [limites da limpeza](orquestracao/execucoes/LIMPEZA-02/relatorio.md).
+
+<a id="skills"></a>
+
+## 🧰 Skills como conhecimento reutilizável dos agentes
+
+Cada agente combina **um papel, um contrato de tarefa e as skills pertinentes à atribuição**. Uma skill é um procedimento versionado em `SKILL.md`: explica quais referências consultar, como conduzir o trabalho e o que verificar. Assim, o conhecimento do projeto pode ser reutilizado entre tarefas e predefinições de modelos.
+
+O [manifesto de skills](orquestracao/skills.json) registra **15 skills do projeto**, incluindo quatro adaptadas do repositório da landing Pactum, e **sete skills externas aprovadas**. Exemplos de como esse conhecimento é atribuído:
+
+| Agente / frente de trabalho | Exemplos de skills | Contribuição |
+| --- | --- | --- |
+| Implementação do domínio | `regras-do-dominio`, `vazamento-temporal` | Unidades, contratos do domínio e disponibilidade de evidências em cada evento. |
+| Oráculo independente | `oraculo-independente`, `regras-do-dominio` | Expectativas derivadas do cenário, sem consultar as fórmulas implementadas. |
+| Interface e refino do frontend | `interface-pactum`, `marca-pactum`, `etapa-jornada`, `motion-system` | Convenções de componentes, identidade oficial, lotes delimitados e redução de movimento. |
+| Usabilidade e revisão visual | `acessibilidade-e2e`, `visual-review` | Verificações de teclado/foco, orientação de acessibilidade e comparação estruturada de capturas. |
+| Revisão e julgamento | `veredito` | Achados ligados aos critérios, ao candidato exato e às evidências de suporte. |
+| Plataforma e entrega | `seguranca-e-deploy` | Builds reproduzíveis, limites entre configuração pública/privada e controles de publicação. |
+
+**O carregamento acompanha o caminho de execução.** Perfis nativos Claude declaram suas skills; o adaptador `agy` lista explicitamente os arquivos atribuídos e exige sua leitura; lotes Codex identificam os procedimentos aplicáveis. Os agentes consultam as orientações e seções pertinentes à tarefa, mantendo o contexto focado.
+
+Skills externas são fixadas em commits revisados e publicadas com hashes, referências de origem e um `ADAPTACAO-PACTUM.md` específico do projeto. Essa adaptação prevalece sobre a orientação importada. **Uma skill não concede ferramentas, acesso a arquivos ou permissão de deploy**: o contrato, as instruções do projeto e os controles de execução continuam definindo esses limites.
+
+Consulte os [procedimentos do projeto](.claude/skills/), as [skills publicadas](.agents/skills/), os [perfis Claude](.claude/agents/) e a [preparação das skills externas](orquestracao/preparacao-skills/README.md).
 
 ## 🛡️ Controles que tornaram a colaboração revisável
 

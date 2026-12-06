@@ -13,3 +13,5 @@ Mantida a dispensa de executar testes, portão ou build para esta alteração do
 Estado: em produção documental. Graphify query foi tentado antes da exploração e bloqueado pelo Controle de Aplicativo do Windows; sem contorno.
 
 Fechamento: documentos completos e equivalentes, conferência estática verde e revisão documental somente leitura sem achados bloqueantes. Evidências em orquestracao/execucoes/README-01/. Nenhum teste/build executado. Commit local na branch docs/readme-bilingue-ia.
+
+Ajuste posterior autorizado por Lucas: corrigir erro Mermaid da seção Graphify informado por captura, acrescentar skills nos agentes e commitar diretamente na main, sem branch nova. Escrita adicional restrita aos dois READMEs e registros da tarefa. Mantida dispensa de testes/build.

@@ -1,0 +1,21 @@
+{
+  "metodo": "Conferência estática de links, paridade e remoção do identificador Mermaid reservado informado na captura; sem testes/build ou renderização.",
+  "resumo": [
+    {
+      "arquivo": "README.md",
+      "sha256": "2e9d57fd2cbde8f56763818a6f96e86ae74dd1984d505542824e513936b89ec6",
+      "linksLocais": 59,
+      "h2": 10,
+      "tabelas": 10,
+      "diagramasMermaid": 3
+    },
+    {
+      "arquivo": "README.pt-BR.md",
+      "sha256": "6d3fab57c3b5c72f77657906882bbea102755b1acf24e56852c42484769078a2",
+      "linksLocais": 59,
+      "h2": 10,
+      "tabelas": 10,
+      "diagramasMermaid": 3
+    }
+  ]
+}
