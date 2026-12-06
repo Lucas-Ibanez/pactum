@@ -48,7 +48,7 @@ O build confere integridade, dados, marca e orçamento e produz `dist/`. O previ
 | [orquestracao/](orquestracao/) e [registro de IA](processo/registro-ia.md) | Contratos, decisões, homologações e evidências reais |
 | [docs/](docs/README.md) | Operação, arquitetura, roteiro e passagem para avaliação |
 
-As distribuições originais, espelhos e prompt de setup são entradas verificadas do build e da arquitetura agêntica. Permanecem versionados por integridade e rastreabilidade. Dependências instaladas, capturas, ferramentas locais, aliases de última execução e build ficam fora do Git. Somente `dist/` é publicado.
+As distribuições originais e os espelhos permanecem versionados por integridade e rastreabilidade. Os quatro documentos aprovados são conferidos pelo manifesto independente em `orquestracao/proveniencia/anexos.json`; o prompt de setup foi retirado da árvore ativa e continua recuperável pelo histórico do Git. Dependências instaladas, capturas, ferramentas locais, aliases de última execução e build ficam fora do Git. Somente `dist/` é publicado.
 
 ## Entrega
 

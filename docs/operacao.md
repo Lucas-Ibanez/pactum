@@ -39,6 +39,10 @@ node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4174 --strict
 
 Geradores atualizam `src/gerado/`, tokens e allowlist pública de modo determinístico; não edite essas saídas à mão. Não execute o gerador de cenário sobre as fontes canônicas para adaptar expectativas ao código. O verificador do kit usa sua raiz original com `MANIFEST.json`.
 
+## Fontes e anexos
+
+Os quatro anexos aprovados são os próprios arquivos em docs, conferidos por ferramentas/conferir_anexos.mjs contra orquestracao/proveniencia/anexos.json. Os hashes e a ordem permanecem iguais aos insumos históricos. O prompt de setup não é mais entrada do build nem arquivo da árvore ativa; sua versão original está no histórico Git até d3f338e. Documento ausente ou divergente interrompe o build, sem reconstrução ou atualização automática de hash.
+
 ## Evidências e higiene
 
 Execuções C1 ficam em `orquestracao/execucoes/BOOT-completo-<UUID>.json`; o pipeline acrescenta sua entrada em `orquestracao/log.jsonl`. Preserve evidências citadas em contratos, relatórios e decisões. Aliases `BOOT-*-ultimo.json` e `BOOT-orcamento.json` são locais e ignorados; as cópias retiradas do índice ficam em `orquestracao/execucoes/ENTREGA-01/aliases-historicos/`. A CI continua podendo ler/enviar aliases como artefatos.

@@ -1,5 +1,4 @@
 * text=auto eol=lf
-PACTUM_PROMPT_SETUP_INICIAL_CODEX.md -text
 pacto_mvp_pacote-completo_v3/** -text
 pactum_branding-design_kit_v1.1/** -text
 dados/canonico/** -text

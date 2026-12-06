@@ -1,0 +1,80 @@
+{
+  "origem": "setup",
+  "decisao": "LIMPEZA-02",
+  "etapa": "manifesto-independente-e-exclusoes",
+  "autorizacao": "Lucas pediu nesta sessão corrigir pendências, remover arquivos desnecessários e organizar, preservando arquitetura. Prompt removido após migração dos mesmos quatro hashes/ordem para manifesto protegido; sem leitura de segredos e sem testes.",
+  "antes": "654937be0c0a7162192269f27461a325dfec0143d8bcb9b97e8eeeafadfff80b",
+  "alteracoes": [
+    {
+      "path": ".gitattributes",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 357,
+        "sha256": "69596a3e596541fea04ebd2a59890f15d36ad06b2a8f46e669d5d7cf68011225"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 314,
+        "sha256": "15823e716cd44c6d6dd3e182af25d3d83913aac08f1348ff5b40f08dc3403955"
+      }
+    },
+    {
+      "path": ".gitignore",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 549,
+        "sha256": "e9b9047049b919ce6e7e3f0e32b7de2d11382201d6c2b8409b83cb55d936f0a4"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 822,
+        "sha256": "885f5fa29eb8fc895b697809b76ad2ad7d613c818172b0fba732f670577dfb9a"
+      }
+    },
+    {
+      "path": "PACTUM_PROMPT_SETUP_INICIAL_CODEX.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 291028,
+        "sha256": "12e39893f9e61bafcd19105d0fc68a1b169612fa240184b6797f753d2228488d"
+      },
+      "depois": null
+    },
+    {
+      "path": "docs/entrega.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 4957,
+        "sha256": "be3b3abcb84f8659dfc8613a57e32745c8a4cec5ebb973f5bfcea12127a83765"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 5366,
+        "sha256": "22854c094d18c5ceff168aa927718eccb72de15e698a1ba22d12c3b3cb1d8c54"
+      }
+    },
+    {
+      "path": "docs/operacao.md",
+      "antes": {
+        "tipo": "arquivo",
+        "bytes": 6552,
+        "sha256": "09cf77499b12a6bdaf75d30ad331ef20193e6747f7c9a4a6b731b4ff14532b4b"
+      },
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 7038,
+        "sha256": "699761967f1852c88b38114200cfd5da8d2c7e5c4e04fbdab81655933156f0de"
+      }
+    },
+    {
+      "path": "orquestracao/proveniencia/anexos.json",
+      "antes": null,
+      "depois": {
+        "tipo": "arquivo",
+        "bytes": 866,
+        "sha256": "340f4449b1fe35af6c89dff09de9b69bcd1994c3d2475329513f4f32151022fc"
+      }
+    }
+  ],
+  "depois": "f6428eb2e6be2df0d48376f2cc6abc79fd665d0ce3c284357dd70effebd7327e"
+}

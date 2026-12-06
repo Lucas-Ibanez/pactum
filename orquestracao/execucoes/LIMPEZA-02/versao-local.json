@@ -1,0 +1,9 @@
+{
+  "build": "BOOT-build-2e3cd6b9-9565-46f9-949e-66283603b7d5",
+  "codigoBuild": 0,
+  "url": "http://127.0.0.1:5174/",
+  "htmlHttp": 200,
+  "jsHttp": 200,
+  "jsSha256": "8a4072cb3acf95495c30d55520edc17ecc90ac89752ed9f125ef8524f945e5d2",
+  "testesExecutados": false
+}

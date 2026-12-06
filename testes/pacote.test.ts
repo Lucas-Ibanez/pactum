@@ -23,7 +23,7 @@ describe('importação do pacote entregue, sem motor fictício',()=>{
   it('gera os mesmos bytes e hash em outro caminho da máquina',()=>{
     const copia=temporario('.cache/pacote-');
     try{
-    for(const p of ['package.json','PACTUM_PROMPT_SETUP_INICIAL_CODEX.md','pacto_mvp_pacote-completo_v3','pactum_branding-design_kit_v1.1','dados','design','docs','AGENT.md','orquestracao/insumos.json','orquestracao/proveniencia/arquivos.json']){const dest=path.join(copia,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.cpSync(path.join(raiz,p),dest,{recursive:true});}
+    for(const p of ['package.json','orquestracao/proveniencia/anexos.json','pacto_mvp_pacote-completo_v3','pactum_branding-design_kit_v1.1','dados','design','docs','AGENT.md','orquestracao/insumos.json','orquestracao/proveniencia/arquivos.json']){const dest=path.join(copia,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.cpSync(path.join(raiz,p),dest,{recursive:true});}
     const a=compilar(raiz,true),b=compilar(copia);
     expect(a.hashConteudo).toBe(b.hashConteudo);
     for(const p of ['pacote.ts','abertura.ts','documento-abertura.ts','manifesto-build.json'])expect(fs.readFileSync(path.join(copia,'src/gerado',p)).equals(fs.readFileSync(path.join(raiz,'src/gerado',p)))).toBe(true);

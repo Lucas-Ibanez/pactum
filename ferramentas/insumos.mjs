@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { raiz, seguro, listar, inventario, json, sha256, serializar, gravar, entrada } from './lib/arquivos.mjs';
-import { extrair } from './extrair_anexos.mjs';
+import { conferirAnexos } from './conferir_anexos.mjs';
 
 export const pacotes = {
   mvp: { pasta: 'pacto_mvp_pacote-completo_v3', ancoras: ['00_COMECE_AQUI.md','02_cenario_adotado/cenario.json','02_cenario_adotado/eventos.json','04_conferencia_e_rastreabilidade/manifesto_sha256.json'], manifesto:'04_conferencia_e_rastreabilidade/manifesto_sha256.json' },
@@ -43,7 +43,7 @@ export function conferirManifesto(root, manifesto) {
   return { versao:m.version, arquivos:listar(root).length, entradas:m.files.length, manifesto, sha256:sha256(fs.readFileSync(seguro(root,manifesto))), extras };
 }
 export function sincronizar(base = raiz, verificar = false) {
-  const anexos = extrair(base,verificar);
+  const anexos = conferirAnexos(base);
   const fontes = {};
   for (const [id,p] of Object.entries(pacotes)) {
     const resolvido = resolver(base,p.pasta,p.ancoras);

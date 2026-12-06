@@ -292,3 +292,5 @@
 {"origem":"setup","id":"BOOT-build-ecaafc42-5bed-45af-b99f-aeed02083ae3","evento":"pipeline","modo":"build","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-completo-cc3e42a8-2c40-40d4-9ecb-b0101463039d","evento":"pipeline","modo":"completo","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
 {"origem":"setup","id":"BOOT-build-3f33d177-994e-4c44-ac52-6968392ca256","evento":"pipeline","modo":"build","codigo":0,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-build-862e5d26-5ee9-45d6-8ac0-8a2fe40c8ca2","evento":"pipeline","modo":"build","codigo":1,"node":"26.13.1","produto":"nao_implementado"}
+{"origem":"setup","id":"BOOT-build-2e3cd6b9-9565-46f9-949e-66283603b7d5","evento":"pipeline","modo":"build","codigo":0,"node":"26.13.1","produto":"nao_implementado"}

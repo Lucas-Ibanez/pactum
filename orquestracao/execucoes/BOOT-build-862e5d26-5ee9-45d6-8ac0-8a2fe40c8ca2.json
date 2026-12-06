@@ -1,0 +1,25 @@
+{
+  "id": "BOOT-build-862e5d26-5ee9-45d6-8ac0-8a2fe40c8ca2",
+  "origem": "setup",
+  "modo": "build",
+  "codigo": 1,
+  "node": "26.13.1",
+  "npm": "11.19.0",
+  "runtimeAprovado": true,
+  "commit": "d3f338e3f064e06f09c1785ab65aab9717e7139f",
+  "duracaoMs": 2146,
+  "passos": [
+    {
+      "passo": "integridade",
+      "codigo": 1,
+      "sinal": null,
+      "stdout": "",
+      "stderr": "file:///<repo>/ferramentas/conferir_anexos.mjs:15\r\n      throw new Error('Entrada inválida ou duplicada no manifesto dos anexos');\r\n            ^\r\n\r\nError: Entrada inválida ou duplicada no manifesto dos anexos\r\n    at file:///<repo>/ferramentas/conferir_anexos.mjs:15:13\r\n    at Array.map (<anonymous>)\r\n    at conferirAnexos (file:///<repo>/ferramentas/conferir_anexos.mjs:11:27)\r\n    at sincronizar (file:///<repo>/ferramentas/insumos.mjs:46:18)\r\n    at file:///<repo>/ferramentas/insumos.mjs:79:54\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\r\n    at async node:internal/modules/esm/loader:650:26\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\r\n\r\nNode.js v26.13.1\r\n",
+      "erro": null,
+      "timeout": false,
+      "controleArvore": "Windows Job Object",
+      "duracaoMs": 1086
+    }
+  ],
+  "produto": "nao_implementado"
+}

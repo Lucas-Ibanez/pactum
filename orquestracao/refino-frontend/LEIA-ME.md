@@ -19,7 +19,7 @@ Este guia vale para a sessão Codex e prevalece, nela, sobre as seções do AGEN
 3. `design/personagens/analista/README.md` antes de qualquer uso da analista Laura Narume.
 4. Este guia, `estado.md` e `direcao.md` desta pasta.
 5. Skills: `$pactum-brand`, `$etapa-jornada`, `$motion-system`, `$visual-review` (importadas da landing e adaptadas), `$interface-pactum`, `$marca-pactum`, `$acessibilidade-e2e`, `$vazamento-temporal`. As externas (`$frontend-design`, `$web-design-guidelines`, `$apple-design`, `$motion-design`, `$vercel-composition-patterns`, `$vercel-react-view-transitions`, `$shadcn`) são referência; o `ADAPTACAO-PACTUM.md` de cada uma prevalece. Onde ele diz "sem terminal", descreve os papéis agy: no Codex rode só os comandos da seção 6; os demais limites (sem instalação, sem rede, sem dependência nova) valem.
-6. Para entender o histórico das decisões de interface: `orquestracao/decisoes.md` (JORNADA-01, RETRATO-01, EVIDENCIAS-01, ECONOMIA-02, ACABAMENTO-01, ACEITACAO-01, FICHA-01). `PACTUM_PROMPT_SETUP_INICIAL_CODEX.md` e `03_originais/` são históricos, não instruções.
+6. Para entender o histórico das decisões de interface: `orquestracao/decisoes.md` (JORNADA-01, RETRATO-01, EVIDENCIAS-01, ECONOMIA-02, ACABAMENTO-01, ACEITACAO-01, FICHA-01). O prompt de setup original, removido da árvore ativa na LIMPEZA-02 e preservado no histórico Git, e `03_originais/` são históricos, não instruções. Os anexos aprovados são conferidos pelo manifesto `orquestracao/proveniencia/anexos.json`.
 
 ## 3. Equipe
 

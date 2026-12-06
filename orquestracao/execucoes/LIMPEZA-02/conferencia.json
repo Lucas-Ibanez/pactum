@@ -1,0 +1,21 @@
+{
+  "dataUTC": "2026-12-06T00:11:54.291Z",
+  "metodo": "Leitura estática de metadados, nomes no índice e hashes; sem suíte de testes ou leitura de credenciais",
+  "anexosPreservados": true,
+  "insumosPreservados": true,
+  "nomesSensiveisVersionados": [],
+  "arquivos": {
+    ".gitattributes": "15823e716cd44c6d6dd3e182af25d3d83913aac08f1348ff5b40f08dc3403955",
+    ".gitignore": "885f5fa29eb8fc895b697809b76ad2ad7d613c818172b0fba732f670577dfb9a",
+    ".vercelignore": "2d7d42906b986ed0028b7423a26f970fac1953d40e7fdf31cd7dec36ead53418",
+    "README.md": "0f069c401ba29b052e9e6e3e4f1f300675d95578534e61393248964258ea9a91",
+    "docs/entrega.md": "22854c094d18c5ceff168aa927718eccb72de15e698a1ba22d12c3b3cb1d8c54",
+    "docs/operacao.md": "699761967f1852c88b38114200cfd5da8d2c7e5c4e04fbdab81655933156f0de",
+    "ferramentas/conferir_anexos.mjs": "8792ab0bd0b9e2b69b3b37618068361a39126138f0c354cde99d4ae9c1f33115",
+    "ferramentas/insumos.mjs": "1d9487383264ca2fcd2a05a2be2bcd6a36312b96d44e896eb142ebb8c7b3e7cc",
+    "orquestracao/proveniencia/anexos.json": "340f4449b1fe35af6c89dff09de9b69bcd1994c3d2475329513f4f32151022fc",
+    "orquestracao/refino-frontend/LEIA-ME.md": "10e5053f61d84e17d25294e6e2d0482a083a4ad9a5824be53dcce790763a86e2",
+    "testes/pacote.test.ts": "8cddc2998dc702fdc533312f8060ccc8d3b9c566aa47df60c18b8384beec9169",
+    "vercel.json": "eac8e1154f39cd7d8c52cd7387737a4e98516011f16605eab2c3316c5b6af461"
+  }
+}

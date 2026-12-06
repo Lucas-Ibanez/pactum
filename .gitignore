@@ -14,6 +14,25 @@ playwright-report/
 *.key
 *.pfx
 *.p12
+# Credenciais locais; os tokens de marca em design/ continuam versionados.
+.aws/
+.ssh/
+.netrc
+.pypirc
+credentials
+credentials.*
+secret.json
+secret.*.json
+secrets.json
+secrets.*.json
+auth.json
+auth.*.json
+token.json
+token.txt
+tokens.json
+tokens.txt
+cookies.json
+cookies.txt
 .claude/settings.local.json
 .codex/auth.json
 .codex/auth.*.json

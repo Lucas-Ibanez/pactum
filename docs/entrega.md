@@ -13,12 +13,12 @@ O deploy usa exclusivamente `dist/`: HTML, JS/CSS, fontes locais, logos, retrato
 | Conteúdo | Motivo de permanecer |
 | --- | --- |
 | Distribuições originais e espelhos em dados/design | Entradas do build, hashes e rastreabilidade; remoção quebra a verificação de insumos |
-| Prompt de setup na raiz | Fonte do extrator de anexos; referenciado pelo teste de integridade |
+| Manifesto de anexos em orquestracao/proveniencia | Confere os quatro documentos aprovados sem depender do prompt histórico |
 | Arquitetura agêntica, skills e homologações | Continuidade operacional e verificações offline |
 | Contratos, decisões e execuções históricas | Provas de candidatos específicos; não certificam automaticamente o atual |
 | Prompt da auditoria em orquestracao/auditorias | Referência histórica retirada da entrada principal, com conteúdo preservado |
 
-Aliases de última execução saem do índice e permanecem locais, com cópias históricas estáveis. Dependências instaladas, caches e relatórios Playwright são ignorados. Capturas e binários locais necessários à continuidade não são removidos indiscriminadamente.
+O prompt de setup foi removido na LIMPEZA-02 após confirmar que os quatro anexos existentes preservam exatamente seus hashes originais. O conteúdo do prompt permanece recuperável no Git, sem cópia redundante na árvore ativa. Aliases de última execução saem do índice e permanecem locais, com cópias históricas estáveis. Dependências instaladas, caches e relatórios Playwright são ignorados. Capturas e binários locais necessários à continuidade não são removidos indiscriminadamente.
 
 ## Segurança verificada e seus limites
 
@@ -26,7 +26,7 @@ Aliases de última execução saem do índice e permanecem locais, com cópias h
 - Não há autenticação, backend, upload, pagamento, analytics ou chave de API no runtime. A projeção temporal é narrativa; não oculta os dados do navegador. Markdown é renderizado sem HTML bruto/MDX.
 - O C1 preserva as 12 aceitações, oráculos, testes de teclado, redução de movimento, vazamento temporal e verificações axe. Automação não equivale a certificação integral de acessibilidade ou teste com usuários.
 - Cabeçalhos configurados: CSP, bloqueio de enquadramento, nosniff, política de referência e bloqueio de câmera/microfone/geolocalização. CSP sem scripts inline ou unsafe-eval; atributos de estilo continuam permitidos para os primitivos.
-- Arquivos de ambiente, autenticação e segredos não são abertos. A conferência de assinaturas reconhecíveis em código/artefatos/histórico deve registrar apenas caminho/tipo de achado, nunca valores. Ausência de assinatura conhecida não constitui prova absoluta de ausência de segredo.
+- Arquivos de ambiente, autenticação e segredos não são abertos. Git e envio Vercel excluem também credentials/secrets/auth, arquivos de tokens/cookies, .aws e .ssh; isso não exclui os tokens públicos de marca. A conferência de assinaturas reconhecíveis em código/artefatos/histórico deve registrar apenas caminho/tipo de achado, nunca valores. Ausência de assinatura conhecida não constitui prova absoluta de ausência de segredo.
 
 ## Hospedagem vigente: Vercel
 
