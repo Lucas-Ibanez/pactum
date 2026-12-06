@@ -15,6 +15,8 @@ Built for the Norte Compass case, with a documented process across Claude, ChatG
 
 [**English**](README.md) · [Português brasileiro](README.pt-BR.md)
 
+### 🌐 [Explore the live MVP](https://pactum-three.vercel.app/)
+
 <a href="https://claude.com/"><img src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&amp;logo=claude&amp;logoColor=white" alt="Claude — Anthropic"></a>
 <a href="https://chatgpt.com/"><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT symbol — OpenAI" width="28" height="28"> <img src="https://img.shields.io/badge/ChatGPT-0B8067?style=for-the-badge" alt="ChatGPT — OpenAI"></a>
 <a href="https://gemini.google.com/"><img src="https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&amp;logo=googlegemini&amp;logoColor=white" alt="Gemini — Google"></a>
@@ -260,7 +262,7 @@ npm run preview
 
 The preview defaults to `http://127.0.0.1:4173/`. On the prepared Windows environment, use `./ferramentas/setup/npm.ps1` in place of `npm`; it verifies the local Node binary. Prefer a desktop viewport of at least **1280 × 720**.
 
-**Vercel:** import the repository with root directory `.`. [vercel.json](vercel.json) defines Vite, the install/build commands, `dist/` and security headers. No environment variables or AI API keys are required. Repository history, agent tools and reference packages are build/development material; only `dist/` is served. [Operations →](docs/operacao.md)
+**Live on Vercel:** [pactum-three.vercel.app](https://pactum-three.vercel.app/). To deploy your own instance, import the repository with root directory `.`. [vercel.json](vercel.json) defines Vite, the install/build commands, `dist/` and security headers. No environment variables or AI API keys are required. Repository history, agent tools and reference packages are build/development material; only `dist/` is served. [Operations →](docs/operacao.md)
 
 ## 🗂️ Repository map
 
